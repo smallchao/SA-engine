@@ -1,0 +1,10 @@
+Name:Muad'Dib, Prophet Foretold
+ManaCost:G U R
+Types:Legendary Creature Human Noble Warrior
+PT:3/3
+S:Mode$ Continuous | Affected$ Card.TopLibrary+YouOwn | AffectedZone$ Library | MayLookAt$ You | Description$ You may look at the top card of your library any time.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigMill | TriggerDescription$ Landfall — Whenever a land you control enters, you may mill a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Card.TopLibrary+YouOwn | AffectedZone$ Library | MayPlay$ True | CheckSVar$ X | SVarCompare$ GE1 | Description$ Delirium — As long as there are four or more card types among cards in your graveyard, you may play the top card of your library.
+SVar:X:Count$Delirium.1.0
+Oracle:You may look at the top card of your library any time.\nLandfall — Whenever a land you control enters, you may mill a card.\nDelirium — As long as there are four or more card types among cards in your graveyard, you may play the top card of your library.

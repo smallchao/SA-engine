@@ -1,0 +1,12 @@
+Name:Selenia, the Cursed Heart
+ManaCost:4 W B
+Types:Legendary Creature Angel Warrior
+PT:2/5
+K:Flying
+K:Lifelink
+R:Event$ GainLife | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ DBDouble | Description$ If you would gain life, you gain twice that much life instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ LifeGained | VarValue$ X
+SVar:X:ReplaceCount$LifeGained/Twice
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCurse | TriggerDescription$ When Selenia dies, create a legendary black Aura Curse enchantment token named Selenia's Curse attached to target opponent. The token has enchant player and "If enchanted player would lose life, they lose twice that much life instead."
+SVar:TrigCurse:DB$ Token | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TokenAmount$ 1 | TokenScript$ b_e_curse_selenia2 | TokenOwner$ You | AttachedTo$ Targeted
+Oracle:Flying, lifelink\nIf you would gain life, you gain twice that much life instead.\nWhen Selenia dies, create a legendary black Aura Curse enchantment token named Selenia's Curse attached to target opponent. The token has enchant player and "If enchanted player would lose life, they lose twice that much life instead."

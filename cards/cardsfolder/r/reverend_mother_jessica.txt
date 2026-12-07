@@ -1,0 +1,12 @@
+Name:Reverend Mother Jessica
+ManaCost:2 U
+Types:Legendary Creature Human Noble Advisor
+PT:2/2
+K:Prowess
+K:Prowess
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ Whenever Reverend Mother Jessica attacks, for each opponent, tap up to one target creature that player controls with lesser power and goad it.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl+powerLTX | TgtPrompt$ Select up to one target creature each opponent controls with lesser power | TargetMin$ 0 | TargetMax$ MaxTargets | TargetsWithDifferentControllers$ True | SubAbility$ DBGoad
+SVar:MaxTargets:PlayerCountOpponents$Amount
+SVar:X:Count$CardPower
+SVar:DBGoad:DB$ Goad | Defined$ Targeted
+Oracle:Prowess, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn twice.)\nWhenever Reverend Mother Jessica attacks, for each opponent, tap up to one target creature that player controls with lesser power and goad it. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)

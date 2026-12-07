@@ -1,0 +1,12 @@
+Name:Padishah Emperor Shaddam IV
+ManaCost:5 B B
+Types:Legendary Creature Human Noble
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When Padishah Emperor Shaddam IV enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+nonToken | TriggerZones$ Battlefield | CheckSVar$ IsMonarch | SVarCompare$ GE1 | Execute$ TrigPay | TriggerDescription$ Whenever another nontoken creature dies while you're the monarch, you may pay 1 life. If you do, create a Treasure token.
+SVar:IsMonarch:Count$Monarch.1.0
+SVar:TrigPay:AB$ Token | Cost$ PayLife<1> | Optional$ True | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ At the beginning of your end step, destroy target creature with the greatest power among creatures your opponents control.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.OppCtrl+greatestPowerControlledByOpponent | TgtPrompt$ Select target creature with the greatest power among creatures your opponents control
+Oracle:When Padishah Emperor Shaddam IV enters, you become the monarch.\nWhenever another nontoken creature dies while you're the monarch, you may pay 1 life. If you do, create a Treasure token.\nAt the beginning of your end step, destroy target creature with the greatest power among creatures your opponents control.

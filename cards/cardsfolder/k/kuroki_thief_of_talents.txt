@@ -1,0 +1,12 @@
+Name:Kuroki, Thief of Talents
+ManaCost:4 B
+Types:Legendary Creature Spirit
+PT:4/4
+K:Menace
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, target opponent may draw four cards. If they do, look at that player's hand and you may cast a spell from their hand without paying its mana cost. If they don't, put two +1/+1 counters on Kuroki.
+SVar:TrigEnd:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBDraw,DBCounter
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ 4 | SubAbility$ DBReveal | SpellDescription$ Draw four cards.
+SVar:DBReveal:DB$ RevealHand | Defined$ Targeted | Look$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | ValidZone$ Hand | Valid$ Card.nonLand+OwnedBy Targeted | Amount$ 1 | WithoutManaCost$ True | Optional$ True
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on Kuroki.
+Oracle:Menace\nAt the beginning of your end step, target opponent may draw four cards. If they do, look at that player's hand and you may cast a spell from their hand without paying its mana cost. If they don't, put two +1/+1 counters on Kuroki.

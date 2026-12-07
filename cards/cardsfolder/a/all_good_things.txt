@@ -1,0 +1,9 @@
+Name:All Good Things...
+ManaCost:3 G U
+Types:Enchantment Saga
+K:Chapter:4:DBDraw,DBDraw,DBDraw,DBGain
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBExile | SpellDescription$ Draw two cards, then exile a card from your hand.
+SVar:DBExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | RememberChanged$ True
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 10 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SpellDescription$ If all cards exiled with this Saga share a card type, you gain 10 life.
+SVar:X:Count$RememberedWithSharedCardType
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II, III — Draw two cards, then exile a card from your hand.\nIV — If all cards exiled with this Saga share a card type, you gain 10 life.

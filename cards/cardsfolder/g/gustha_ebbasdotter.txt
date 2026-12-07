@@ -1,0 +1,10 @@
+Name:Gustha Ebbasdotter
+ManaCost:3 U U
+Types:Legendary Creature Human Wizard
+PT:3/3
+K:Protection:Red
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | PlayerTurn$ False | CheckSVar$ X | SVarCompare$ EQ1 | Execute$ TrigDraw | TriggerDescription$ Whenever you cast your first spell during each opponent's turn, draw three cards, then put two cards from your hand on top of your library in any order.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 2 | Mandatory$ True
+SVar:X:Count$ThisTurnCast_Card.YouCtrl
+Oracle:Protection from red\nWhenever you cast your first spell during each opponent's turn, draw three cards, then put two cards from your hand on top of your library in any order.

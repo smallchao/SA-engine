@@ -1,0 +1,14 @@
+Name:Mohiam, Imperial Truthsayer
+ManaCost:1 U B
+Types:Legendary Creature Human Advisor
+PT:1/3
+A:AB$ Dig | Cost$ T | ValidTgts$ Player | TgtPrompt$ Select target player | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Graveyard | Optional$ True | LibraryPosition$ 0 | SpellDescription$ Look at the top card of target player's library. You may put it into their graveyard.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of your end step, you may pay {2}. When you do, exile the top card of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 2 | Execute$ DBExile | TriggerDescription$ When you do, exile the top card of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted.
+SVar:DBExile:DB$ Dig | ValidTgts$ Player | TgtPrompt$ Select two target players | TargetMin$ 2 | TargetMax$ 2 | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered+nonLand | RepeatSubAbility$ DBLosePlot | SubAbility$ DBCleanup
+SVar:DBLosePlot:DB$ LoseLife | Defined$ RememberedOwner | LifeAmount$ X | SubAbility$ DBPlot
+SVar:X:Remembered$CardManaCost
+SVar:DBPlot:DB$ AlterAttribute | Defined$ Remembered | Attributes$ Plotted
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Look at the top card of target player's library. You may put it into their graveyard.\nAt the beginning of your end step, you may pay {2}. When you do, exile the top card of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)

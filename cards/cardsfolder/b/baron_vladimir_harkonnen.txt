@@ -1,0 +1,9 @@
+Name:Baron Vladimir Harkonnen
+ManaCost:3 U B R
+Types:Legendary Creature Human Noble
+PT:3/5
+T:Mode$ Sacrificed | ValidCard$ Creature.nonToken | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever an opponent sacrifices a nontoken creature, you draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ Sacrifice | Cost$ T Sac<1/Creature.Legendary+Other/another legendary creature> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | SacValid$ Creature.nonToken | SubAbility$ DBLose | SpellDescription$ Target opponent sacrifices a nontoken creature of their choice and loses 3 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 3
+Oracle:Whenever an opponent sacrifices a nontoken creature, you draw a card.\n{T}, Sacrifice another legendary creature: Target opponent sacrifices a nontoken creature of their choice and loses 3 life.

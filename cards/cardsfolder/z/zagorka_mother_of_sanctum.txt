@@ -1,0 +1,12 @@
+Name:Zagorka, Mother of Sanctum
+ManaCost:1 G U R
+Types:Legendary Creature Human Peasant
+PT:4/2
+K:Vigilance
+K:Trample
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSanctum | TriggerDescription$ At the beginning of your end step, each player may create a tapped land token named Sanctum with "{T}: Add one mana of any color." Each opponent who does can't attack you during their next turn.
+SVar:TrigSanctum:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBOpt
+SVar:DBOpt:DB$ Token | TokenAmount$ 1 | TokenScript$ c_l_sanctum | TokenOwner$ Remembered | TokenTapped$ True | Optional$ True | RememberTokens$ True | SubAbility$ DBNoAtk
+SVar:DBNoAtk:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STNoAtk | Duration$ UntilYourNextTurn | ConditionDefined$ Remembered | ConditionPresent$ Player.Opponent | ConditionCompare$ GE1
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Creature.RememberedPlayerCtrl | Target$ You
+Oracle:Vigilance, trample\nAt the beginning of your end step, each player may create a tapped land token named Sanctum with "{T}: Add one mana of any color." Each opponent who does can't attack you during their next turn.

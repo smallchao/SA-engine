@@ -1,0 +1,16 @@
+Name:Grizzlegom, Hurloon Hero
+ManaCost:5 R G
+Types:Legendary Creature Minotaur Warrior
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever Grizzlegom attacks, create a 1/1 white Soldier creature token for each Plains you control. Draw a card for each Island you control. Each opponent loses 1 life for each Swamp you control. Put a +1/+1 counter on Grizzlegom for each Mountain you control. You gain 1 life for each Forest you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ PlainsCount | TokenScript$ w_1_1_soldier | TokenOwner$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ IslandCount | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ SwampCount | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ MountainCount | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ ForestCount
+SVar:PlainsCount:Count$Valid Plains.YouCtrl
+SVar:IslandCount:Count$Valid Island.YouCtrl
+SVar:SwampCount:Count$Valid Swamp.YouCtrl
+SVar:MountainCount:Count$Valid Mountain.YouCtrl
+SVar:ForestCount:Count$Valid Forest.YouCtrl
+Oracle:Rulebreaker — A deck with this commander can have any land cards.\nWhenever Grizzlegom attacks, create a 1/1 white Soldier creature token for each Plains you control. Draw a card for each Island you control. Each opponent loses 1 life for each Swamp you control. Put a +1/+1 counter on Grizzlegom for each Mountain you control. You gain 1 life for each Forest you control.

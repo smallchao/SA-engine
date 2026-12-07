@@ -1,0 +1,10 @@
+Name:Hela's Arcanum
+ManaCost:3 B B
+Types:Instant Arcane
+A:SP$ Charm | Pawprint$ 5 | CanRepeatModes$ True | CharmNum$ 5 | MinCharmNum$ 0 | Choices$ DBPump,DBReturn,DBDestroy
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +1 | KW$ Deathtouch | Pawprint$ 1 | SpellDescription$ Target creature gets +1/+0 and gains deathtouch until end of turn.
+SVar:DBReturn:DB$ Animate | ValidTgts$ Creature | TgtPrompt$ Select target creature | Triggers$ TrigDie | Duration$ EndOfTurn | Pawprint$ 2 | SpellDescription$ Until end of turn, target creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBReanimate | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control.
+SVar:DBReanimate:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.nonZombie+powerLE3 | Pawprint$ 3 | SpellDescription$ Destroy each non-Zombie creature with power 3 or less.
+Oracle:Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Target creature gets +1/+0 and gains deathtouch until end of turn.\n{P}{P} — Until end of turn, target creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."\n{P}{P}{P} — Destroy each non-Zombie creature with power 3 or less.

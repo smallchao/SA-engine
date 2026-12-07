@@ -1,0 +1,16 @@
+Name:Aminatou's Augury
+ManaCost:6 U U
+Types:Sorcery
+A:SP$ Dig | DigNum$ 8 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPutLand | SpellDescription$ Exile the top eight cards of your library. You may put a land card from among them onto the battlefield. Until end of turn, for each nonland card type, you may cast a spell of that type from among the exiled cards without paying its mana cost.
+SVar:DBPutLand:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | ChooseFromDefined$ Remembered.Land | ChangeNum$ 1 | Optional$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STArtifact,STBattle,STCreature,STEnchantment,STInstant,STKindred,STPlaneswalker,STSorcery | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STArtifact:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Artifact.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STBattle:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Battle.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STCreature:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Creature.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STEnchantment:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Enchantment.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STInstant:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Instant.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STKindred:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Kindred.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STPlaneswalker:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Planeswalker.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:STSorcery:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayLimit$ 1 | ValidSA$ Spell | Affected$ Sorcery.IsRemembered | AffectedZone$ Exile | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile the top eight cards of your library. You may put a land card from among them onto the battlefield. Until end of turn, for each nonland card type, you may cast a spell of that type from among the exiled cards without paying its mana cost.

@@ -1,0 +1,11 @@
+Name:Greensleeves
+ManaCost:4 G G
+Types:Legendary Planeswalker Greensleeves
+Loyalty:5
+A:AB$ Token | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ g_2_2_badger_giant | TokenOwner$ You | SpellDescription$ Create a Giant Badger token.
+A:AB$ Mill | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | NumCards$ 3 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill three cards. Put all permanent cards from among them into your hand.
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Permanent.IsRemembered | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ AnimateAll | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | ValidCards$ Creature.YouCtrl | Power$ 8 | Toughness$ 8 | Keywords$ Trample | SpellDescription$ Until end of turn, creatures you control have base power and toughness 8/8 and gain trample.
+K:CARDNAME can be your commander.
+Oracle:[+2]: Create a Giant Badger token. (It's a {1}{G}{G} 2/2 Badger creature with "Whenever this token blocks, it gets +2/+2 until end of turn.")\n[−3]: Mill three cards. Put all permanent cards from among them into your hand.\n[−8]: Until end of turn, creatures you control have base power and toughness 8/8 and gain trample.\nGreensleeves can be your commander.

@@ -1,0 +1,11 @@
+Name:The Weaver King
+ManaCost:4 U B
+Types:Legendary Creature Horror Wizard
+PT:3/6
+K:Shadow
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever The Weaver King deals combat damage to a player, they mill that many cards. Then for each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control.
+SVar:TrigMill:DB$ Mill | Defined$ TriggeredTarget | NumCards$ X | SubAbility$ DBRepeat
+SVar:X:TriggerCount$DamageAmount
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.ThisTurnEnteredFrom_Library | ChangeNum$ 1 | GainControl$ True | Mandatory$ True
+Oracle:Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever The Weaver King deals combat damage to a player, they mill that many cards. Then for each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control.

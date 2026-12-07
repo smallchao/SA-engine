@@ -1,0 +1,15 @@
+Name:Transmute Artifact
+ManaCost:U U
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Artifact | RememberSacrificed$ True | SubAbility$ DBStoreSac | SpellDescription$ Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.
+SVar:DBStoreSac:DB$ StoreSVar | SVar$ DidSac | Type$ Calculate | Expression$ Count$RememberedSize | SubAbility$ DBStoreSacCMC
+SVar:DBStoreSacCMC:DB$ StoreSVar | SVar$ SacCMC | Type$ Calculate | Expression$ Remembered$CardManaCost | SubAbility$ DBClear1
+SVar:DBClear1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | ChangeType$ Artifact | ChangeNum$ 1 | NoShuffle$ True | RememberChanged$ True | ConditionCheckSVar$ DidSac | ConditionSVarCompare$ GE1 | SubAbility$ DBStoreFound
+SVar:DBStoreFound:DB$ StoreSVar | SVar$ Diff | Type$ Calculate | Expression$ Remembered$CardManaCost/Minus.SacCMC/LimitMin.0 | SubAbility$ DBPutFree
+SVar:DBPutFree:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Battlefield | ConditionCheckSVar$ Diff | ConditionSVarCompare$ EQ0 | SubAbility$ DBPutPaid
+SVar:DBPutPaid:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Battlefield | UnlessCost$ Diff | UnlessPayer$ You | UnlessSwitched$ True | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE1 | SubAbility$ DBPutGY
+SVar:DBPutGY:DB$ ChangeZone | Defined$ Remembered.inZoneLibrary | Origin$ Library | Destination$ Graveyard | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE1 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | ConditionCheckSVar$ DidSac | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.
