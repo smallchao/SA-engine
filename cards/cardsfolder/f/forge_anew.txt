@@ -1,0 +1,9 @@
+Name:Forge Anew
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this enchantment enters, return target Equipment card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Equipment.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target Equipment card in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+S:Mode$ CastWithFlash | ValidSA$ Activated.Equip | Caster$ You | PlayerTurn$ True | Description$ During your turn, you may activate equip abilities any time you could cast an instant.
+S:Mode$ AlternativeCost | ValidSA$ Activated.Equip | ValidPlayer$ You | Cost$ 0 | CostDesc$ 0 | PlayerTurn$ True | CheckSVar$ X | SVarCompare$ EQ0 | Description$ You may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.
+SVar:X:Count$ThisTurnActivated_Activated.Equip
+Oracle:When this enchantment enters, return target Equipment card from your graveyard to the battlefield.\nDuring your turn, you may activate equip abilities any time you could cast an instant.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.

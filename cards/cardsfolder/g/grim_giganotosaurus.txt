@@ -1,0 +1,10 @@
+Name:Grim Giganotosaurus
+ManaCost:5 B G
+Types:Creature Dinosaur
+PT:10/10
+A:AB$ PutCounter | Cost$ 10 B G | Defined$ Self | Monstrosity$ 10 | SpellDescription$ Monstrosity 10. This ability costs {1} less to activate for each creature with power 4 or greater your opponents control.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | Activator$ You | Amount$ X | EffectZone$ All | Description$ This ability costs {1} less to activate for each creature with power 4 or greater your opponents control.
+SVar:X:Count$Valid Creature.OppCtrl+powerGE4
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this creature becomes monstrous, destroy all artifacts and creatures other than this creature.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Artifact.Other,Creature.Other
+Oracle:{10}{B}{G}: Monstrosity 10. This ability costs {1} less to activate for each creature with power 4 or greater your opponents control. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, destroy all artifacts and creatures other than this creature.

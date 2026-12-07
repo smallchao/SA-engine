@@ -1,0 +1,11 @@
+Name:Krang, Master Mind
+ManaCost:6 U U
+Types:Legendary Artifact Creature Utrom Warrior
+PT:1/4
+K:Affinity:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ When Krang enters, if you have fewer than four cards in hand, draw cards equal to the difference.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ Y
+SVar:Y:Count$ValidHand Card.YouOwn/NMinus.4/LimitMin.0
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ Z | Description$ Krang gets +1/+0 for each other artifact you control.
+SVar:Z:Count$Valid Artifact.YouCtrl+Other
+Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen Krang enters, if you have fewer than four cards in hand, draw cards equal to the difference.\nKrang gets +1/+0 for each other artifact you control.

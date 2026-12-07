@@ -1,0 +1,11 @@
+Name:Kros, Defense Contractor
+ManaCost:1 G W U
+Types:Legendary Creature Cat Advisor
+PT:2/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigShield | TriggerDescription$ At the beginning of your upkeep, put a shield counter on target creature an opponent controls.
+SVar:TrigShield:DB$ PutCounter | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | CounterType$ Shield | CounterNum$ 1
+T:Mode$ CounterAddedAll | ValidSource$ You | ValidObject$ Creature.YouDontCtrl | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever you put one or more counters on a creature you don't control, tap that creature and goad it. It gains trample until your next turn.
+SVar:TrigTap:DB$ Tap | Defined$ TriggeredObject | SubAbility$ DBGoad
+SVar:DBGoad:DB$ Goad | Defined$ TriggeredObject | SubAbility$ DBTrample
+SVar:DBTrample:DB$ Pump | Defined$ TriggeredObject | KW$ Trample | Duration$ UntilYourNextTurn
+Oracle:At the beginning of your upkeep, put a shield counter on target creature an opponent controls.\nWhenever you put one or more counters on a creature you don't control, tap that creature and goad it. It gains trample until your next turn. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)

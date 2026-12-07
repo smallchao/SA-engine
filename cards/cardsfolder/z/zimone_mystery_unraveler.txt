@@ -1,0 +1,10 @@
+Name:Zimone, Mystery Unraveler
+ManaCost:2 G U
+Types:Legendary Creature Human Wizard
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLand | TriggerDescription$ Landfall — Whenever a land you control enters, manifest dread if this is the first time this ability has resolved this turn. Otherwise, you may turn a permanent you control face up.
+SVar:TrigLand:DB$ ManifestDread | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1 | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.YouCtrl+faceDown | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2 | SubAbility$ DBFlip
+SVar:DBFlip:DB$ SetState | Defined$ ChosenCard | Mode$ TurnFaceUp | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2
+SVar:X:Count$ResolvedThisTurn
+Oracle:Landfall — Whenever a land you control enters, manifest dread if this is the first time this ability has resolved this turn. Otherwise, you may turn a permanent you control face up. (To manifest dread, look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)

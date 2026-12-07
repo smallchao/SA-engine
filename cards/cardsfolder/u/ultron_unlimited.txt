@@ -1,0 +1,10 @@
+Name:Ultron, Unlimited
+ManaCost:1 U B
+Types:Legendary Artifact Creature Robot Villain
+PT:2/2
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigConnive | TriggerDescription$ Whenever Ultron attacks, he connives.
+SVar:TrigConnive:DB$ Connive | Defined$ Self
+T:Mode$ Connives | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever a creature you control connives, you may pay {1}. If you do, create a 2/2 colorless Robot Villain artifact creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_2_2_a_robot_villain | TokenOwner$ You | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Flying\nWhenever Ultron attacks, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nWhenever a creature you control connives, you may pay {1}. If you do, create a 2/2 colorless Robot Villain artifact creature token.

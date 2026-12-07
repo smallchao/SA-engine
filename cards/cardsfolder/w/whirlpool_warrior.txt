@@ -1,0 +1,17 @@
+Name:Whirlpool Warrior
+ManaCost:2 U
+Types:Creature Merfolk Warrior
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigWheel | TriggerDescription$ When this creature enters, shuffle the cards from your hand into your library, then draw that many cards.
+SVar:TrigWheel:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand | Destination$ Library | RememberChanged$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ RepeatEach | Cost$ R Sac<1/CARDNAME> | RepeatPlayers$ Player | RepeatSubAbility$ DBEachWheel | SpellDescription$ Each player shuffles the cards from their hand into their library, then draws that many cards.
+SVar:DBEachWheel:DB$ ChangeZoneAll | ChangeType$ Card.OwnedBy RememberedPlayer | Origin$ Hand | Destination$ Library | RememberChanged$ True | SubAbility$ DBEachShuffle
+SVar:DBEachShuffle:DB$ Shuffle | Defined$ RememberedPlayer | SubAbility$ DBEachDraw
+SVar:DBEachDraw:DB$ Draw | Defined$ RememberedPlayer | NumCards$ Y | SubAbility$ DBEachCleanup
+SVar:Y:Count$RememberedSize
+SVar:DBEachCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, shuffle the cards from your hand into your library, then draw that many cards.\n{R}, Sacrifice this creature: Each player shuffles the cards from their hand into their library, then draws that many cards.

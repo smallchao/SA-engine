@@ -1,0 +1,14 @@
+Name:Glassworks
+ManaCost:2 R
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigDmg | TriggerDescription$ When you unlock this door, this Room deals 4 damage to target creature an opponent controls.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | NumDmg$ 4
+AlternateMode:Split
+Oracle:When you unlock this door, this Room deals 4 damage to target creature an opponent controls.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+ALTERNATE
+Name:Shattered Yard
+ManaCost:4 R
+Types:Enchantment Room
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your end step, this Room deals 1 damage to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
+Oracle:At the beginning of your end step, this Room deals 1 damage to each opponent.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

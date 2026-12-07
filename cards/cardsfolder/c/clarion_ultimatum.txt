@@ -1,0 +1,8 @@
+Name:Clarion Ultimatum
+ManaCost:G G W W W U U
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Permanent.YouCtrl | ChoiceZone$ Battlefield | Amount$ 5 | Mandatory$ True | SubAbility$ DBRepeat | SpellDescription$ Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ ChosenCard | Zone$ Battlefield | RepeatSubAbility$ DBSearch | SubAbility$ DBShuffle
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 1
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+Oracle:Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle.

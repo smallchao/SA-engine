@@ -1,0 +1,9 @@
+Name:Terisiare's Devastation
+ManaCost:X 2 B B
+Types:Sorcery
+A:SP$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBTokens | SpellDescription$ You lose X life and create X tapped Powerstone tokens. Then all creatures get -1/-1 until end of turn for each artifact you control.
+SVar:DBTokens:DB$ Token | TokenAmount$ X | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SubAbility$ DBShrink
+SVar:DBShrink:DB$ PumpAll | ValidCards$ Creature | NumAtt$ -Y | NumDef$ -Y
+SVar:X:Count$xPaid
+SVar:Y:Count$Valid Artifact.YouCtrl
+Oracle:You lose X life and create X tapped Powerstone tokens. Then all creatures get -1/-1 until end of turn for each artifact you control. (The tokens are artifacts with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")

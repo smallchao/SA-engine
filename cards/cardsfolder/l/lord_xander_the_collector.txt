@@ -1,0 +1,14 @@
+Name:Lord Xander, the Collector
+ManaCost:4 U B R
+Types:Legendary Creature Vampire Demon Noble
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When Lord Xander enters, target opponent discards half the cards in their hand, rounded down.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | NumCards$ X | Mode$ TgtChoose
+SVar:X:TargetedPlayer$CardsInHand/HalfDown
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever Lord Xander attacks, defending player mills half their library, rounded down.
+SVar:TrigMill:DB$ Mill | Defined$ TriggeredDefendingPlayer | NumCards$ Y
+SVar:Y:TriggeredDefendingPlayer$CardsInLibrary/HalfDown
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When Lord Xander dies, target opponent sacrifices half the nonland permanents they control of their choice, rounded down.
+SVar:TrigSac:DB$ Sacrifice | ValidTgts$ Opponent | SacValid$ Permanent.nonLand | Amount$ Z
+SVar:Z:Count$Valid Permanent.nonLand+TargetedPlayerCtrl/HalfDown
+Oracle:When Lord Xander enters, target opponent discards half the cards in their hand, rounded down.\nWhenever Lord Xander attacks, defending player mills half their library, rounded down.\nWhen Lord Xander dies, target opponent sacrifices half the nonland permanents they control of their choice, rounded down.

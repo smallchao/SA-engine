@@ -1,0 +1,9 @@
+Name:Eye of Doom
+ManaCost:4
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this artifact enters, each player chooses a nonland permanent and puts a doom counter on it.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ Player.IsRemembered | Choices$ Permanent.nonLand | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ ChosenCard | CounterType$ DOOM | CounterNum$ 1
+A:AB$ DestroyAll | Cost$ 2 T Sac<1/CARDNAME> | ValidCards$ Permanent.counters_GE1_DOOM | SpellDescription$ Destroy each permanent with a doom counter on it.
+Oracle:When this artifact enters, each player chooses a nonland permanent and puts a doom counter on it.\n{2}, {T}, Sacrifice this artifact: Destroy each permanent with a doom counter on it.

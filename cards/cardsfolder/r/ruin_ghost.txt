@@ -1,0 +1,8 @@
+Name:Ruin Ghost
+ManaCost:1 W
+Types:Creature Spirit
+PT:1/1
+A:AB$ ChangeZone | Cost$ W T | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile target land you control, then return it to the battlefield under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{W}, {T}: Exile target land you control, then return it to the battlefield under your control.

@@ -1,0 +1,13 @@
+Name:Cavalier of Gales
+ManaCost:2 U U U
+Types:Creature Elemental Knight
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.
+SVar:TrigDraw:DB$ Draw | NumCards$ 3 | SubAbility$ DBPut1
+SVar:DBPut1:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 1 | Chooser$ You | Mandatory$ True | SubAbility$ DBPut2
+SVar:DBPut2:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 1 | Chooser$ You | Mandatory$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigShuffle | TriggerDescription$ When this creature dies, shuffle it into its owner's library, then scry 2.
+SVar:TrigShuffle:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | ScryNum$ 2
+Oracle:Flying\nWhen this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.\nWhen this creature dies, shuffle it into its owner's library, then scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)

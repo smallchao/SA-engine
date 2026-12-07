@@ -1,0 +1,9 @@
+Name:With Great Power . . .
+ManaCost:3 W
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ X | AddToughness$ X | Description$ Enchanted creature gets +2/+2 for each Aura and Equipment attached to it.
+SVar:X:Count$Valid Aura.AttachedTo Creature.EnchantedBy,Equipment.AttachedTo Creature.EnchantedBy/Twice
+R:Event$ DamageDone | ValidTarget$ You | ReplaceWith$ DBRedirect | ActiveZones$ Battlefield | Description$ All damage that would be dealt to you is dealt to enchanted creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Enchanted
+Oracle:Enchant creature you control\nEnchanted creature gets +2/+2 for each Aura and Equipment attached to it.\nAll damage that would be dealt to you is dealt to enchanted creature instead.

@@ -1,0 +1,18 @@
+Name:Sasaya, Orochi Ascendant
+ManaCost:1 G G
+Types:Legendary Creature Snake Monk
+PT:2/3
+A:AB$ SetState | Cost$ Reveal<1/Hand> | Defined$ Self | Mode$ Flip | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7 | SpellDescription$ If you have seven or more land cards in your hand, flip Sasaya.
+SVar:X:Count$ValidHand Land.YouOwn
+AlternateMode:Flip
+Oracle:Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya.
+ALTERNATE
+Name:Sasaya's Essence
+ManaCost:no cost
+Types:Legendary Enchantment
+Colors:green
+T:Mode$ TapsForMana | ValidCard$ Land.YouCtrl | Static$ True | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it.
+SVar:TrigMana:DB$ Repeat | RepeatCount$ Y | RepeatSubAbility$ DBMana1
+SVar:DBMana1:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced
+SVar:Y:Count$Valid Land.YouCtrl+Other+sharesNameWith TriggeredCard
+Oracle:Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it.

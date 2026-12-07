@@ -1,0 +1,8 @@
+Name:Systems Override
+ManaCost:2 R
+Types:Sorcery
+A:SP$ GainControl | ValidTgts$ Artifact,Creature | TgtPrompt$ Select target artifact or creature | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SubAbility$ DBCharge | SpellDescription$ Gain control of target artifact or creature until end of turn. Untap that permanent. It gains haste until end of turn. If it's a Spacecraft, put ten charge counters on it. If you do, remove ten charge counters from it at the beginning of the next end step.
+SVar:DBCharge:DB$ PutCounter | Defined$ Targeted | CounterType$ CHARGE | CounterNum$ 10 | ConditionDefined$ Targeted | ConditionPresent$ Card.Spacecraft | ConditionCompare$ GE1 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | ConditionDefined$ Targeted | ConditionPresent$ Card.Spacecraft | ConditionCompare$ GE1 | Execute$ TrigRemove | TriggerDescription$ Remove ten charge counters from it at the beginning of the next end step.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ DelayTriggerRemembered | CounterType$ CHARGE | CounterNum$ 10
+Oracle:Gain control of target artifact or creature until end of turn. Untap that permanent. It gains haste until end of turn. If it's a Spacecraft, put ten charge counters on it. If you do, remove ten charge counters from it at the beginning of the next end step.

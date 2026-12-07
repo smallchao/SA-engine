@@ -1,0 +1,10 @@
+Name:Smuggler's Share
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigEach | TriggerDescription$ At the beginning of each end step, draw a card for each opponent who drew two or more cards this turn, then create a Treasure token for each opponent who had two or more lands enter the battlefield under their control this turn.
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ D | ConditionSVarCompare$ GE2 | SubAbility$ DBTreas
+SVar:D:PlayerCountRemembered$CardsDrawnThisTurn
+SVar:DBTreas:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ L | ConditionSVarCompare$ GE2
+SVar:L:Count$Valid Land.ControlledBy Remembered+ThisTurnEntered
+Oracle:At the beginning of each end step, draw a card for each opponent who drew two or more cards this turn, then create a Treasure token for each opponent who had two or more lands enter the battlefield under their control this turn.

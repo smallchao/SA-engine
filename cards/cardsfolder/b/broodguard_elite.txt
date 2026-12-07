@@ -1,0 +1,11 @@
+Name:Broodguard Elite
+ManaCost:X G G
+Types:Creature Insect Knight
+PT:0/0
+K:etbCounter:P1P1:X:no Condition:This creature enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigMove | TriggerDescription$ When this creature leaves the battlefield, put its counters on target creature you control.
+SVar:TrigMove:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:TriggeredCardLKICopy$CardCounters.P1P1
+K:Warp:X G
+Oracle:This creature enters with X +1/+1 counters on it.\nWhen this creature leaves the battlefield, put its counters on target creature you control.\nWarp {X}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)

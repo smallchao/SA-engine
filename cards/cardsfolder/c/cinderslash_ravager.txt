@@ -1,0 +1,10 @@
+Name:Cinderslash Ravager
+ManaCost:4 R G
+Types:Creature Phyrexian Warrior
+PT:5/5
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each permanent you control with oil counters on it.
+SVar:X:Count$Valid Permanent.YouCtrl+counters_GE1_OIL
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals 1 damage to each creature your opponents control.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature.OppCtrl | NumDmg$ 1
+Oracle:This spell costs {1} less to cast for each permanent you control with oil counters on it.\nVigilance\nWhen this creature enters, it deals 1 damage to each creature your opponents control.

@@ -1,0 +1,12 @@
+Name:The Tale of Tamiyo
+ManaCost:2 U
+Types:Legendary Enchantment Saga
+K:Chapter:4:DBMillLoop,DBMillLoop,DBMillLoop,DBChap4
+SVar:DBMillLoop:DB$ Repeat | RepeatSubAbility$ DBMill | RepeatCheckSVar$ Shared | RepeatSVarCompare$ GE1 | SubAbility$ DBCleanup | SpellDescription$ Mill two cards. If two cards that share a card type were milled this way, draw a card and repeat this process.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 2 | RememberMilled$ True | ForgetOtherRemembered$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Shared | ConditionSVarCompare$ GE1
+SVar:Shared:Remembered$SharesCardTypes
+SVar:DBChap4:DB$ ChangeZone | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn,Planeswalker.Tamiyo+YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 99 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Exile any number of target instant, sorcery, and/or Tamiyo planeswalker cards from your graveyard. Copy them. You may cast any number of the copies.
+SVar:DBPlay:DB$ Play | Defined$ Remembered | CopyCard$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II, III — Mill two cards. If two cards that share a card type were milled this way, draw a card and repeat this process.\nIV — Exile any number of target instant, sorcery, and/or Tamiyo planeswalker cards from your graveyard. Copy them. You may cast any number of the copies.

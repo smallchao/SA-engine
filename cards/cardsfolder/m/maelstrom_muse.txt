@@ -1,0 +1,12 @@
+Name:Maelstrom Muse
+ManaCost:1 U UR R
+Types:Creature Djinn Wizard
+PT:2/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ Whenever this creature attacks, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is this creature's power as this ability resolves.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STReduce | Triggers$ TrigCast | SVars$ X | Duration$ UntilEndOfTurn
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ X | EffectZone$ Command | Description$ The next instant or sorcery spell you cast this turn costs {X} less to cast.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBExile | Static$ True
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:X:Count$CardPower
+Oracle:Flying\nWhenever this creature attacks, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is this creature's power as this ability resolves.

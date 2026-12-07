@@ -1,0 +1,13 @@
+Name:The End
+ManaCost:2 B B
+Types:Instant
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 2 | EffectZone$ All | CheckSVar$ L | SVarCompare$ LE5 | Description$ This spell costs {2} less to cast if your life total is 5 or less.
+SVar:L:Count$YourLifeTotal
+A:SP$ ChangeZone | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBHand | SpellDescription$ Exile target creature or planeswalker. Search its controller's graveyard, hand, and library for any number of cards with the same name as that permanent and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+SVar:DBHand:DB$ ChangeZone | DefinedPlayer$ TargetedController | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBRest
+SVar:DBRest:DB$ ChangeZone | DefinedPlayer$ TargetedController | Chooser$ You | Hidden$ True | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ All | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedController | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ TargetedController | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This spell costs {2} less to cast if your life total is 5 or less.\nExile target creature or planeswalker. Search its controller's graveyard, hand, and library for any number of cards with the same name as that permanent and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.

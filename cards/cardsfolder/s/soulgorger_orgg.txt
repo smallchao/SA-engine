@@ -1,0 +1,11 @@
+Name:Soulgorger Orgg
+ManaCost:3 R R
+Types:Creature Nightmare Orgg
+PT:6/6
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigStore | TriggerDescription$ When this creature enters, you lose all but 1 life.
+SVar:TrigStore:DB$ StoreSVar | SVar$ Y | Type$ Count | Expression$ YourLifeTotal/Minus.1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ Y
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature leaves the battlefield, you gain life equal to the life you lost when it entered.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+Oracle:Trample\nWhen this creature enters, you lose all but 1 life.\nWhen this creature leaves the battlefield, you gain life equal to the life you lost when it entered.

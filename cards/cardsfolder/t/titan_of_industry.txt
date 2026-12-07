@@ -1,0 +1,13 @@
+Name:Titan of Industry
+ManaCost:4 G G G
+Types:Creature Elemental
+PT:7/7
+K:Reach
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose two —
+SVar:TrigCharm:DB$ Charm | CharmNum$ 2 | Choices$ DBDestroy,DBGain,DBToken,DBShield
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | TgtPrompt$ Select target artifact or enchantment | SpellDescription$ Destroy target artifact or enchantment.
+SVar:DBGain:DB$ GainLife | ValidTgts$ Player | TgtPrompt$ Select target player | LifeAmount$ 5 | SpellDescription$ Target player gains 5 life.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_rhino_warrior | TokenOwner$ You | SpellDescription$ Create a 4/4 green Rhino Warrior creature token.
+SVar:DBShield:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ SHIELD | CounterNum$ 1 | SpellDescription$ Put a shield counter on a creature you control.
+Oracle:Reach, trample\nWhen this creature enters, choose two —\n• Destroy target artifact or enchantment.\n• Target player gains 5 life.\n• Create a 4/4 green Rhino Warrior creature token.\n• Put a shield counter on a creature you control.

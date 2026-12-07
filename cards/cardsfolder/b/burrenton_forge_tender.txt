@@ -1,0 +1,10 @@
+Name:Burrenton Forge-Tender
+ManaCost:W
+Types:Creature Kithkin Wizard
+PT:1/1
+K:Protection:Card.Red:Protection from red
+A:AB$ ChooseSource | Cost$ Sac<1/CARDNAME> | Choices$ Card.Red | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Prevent all damage a red source of your choice would deal this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage a red source of your choice would deal this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Protection from red\nSacrifice this creature: Prevent all damage a red source of your choice would deal this turn.

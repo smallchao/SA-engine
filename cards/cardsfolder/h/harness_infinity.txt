@@ -1,0 +1,9 @@
+Name:Harness Infinity
+ManaCost:1 B B B G G G
+Types:Instant
+A:SP$ ChangeZoneAll | Origin$ Hand | Destination$ Hand | ChangeType$ Card.YouOwn | RememberChanged$ True | SubAbility$ DBGraveToHand | SpellDescription$ Exchange your hand and graveyard. Exile Harness Infinity.
+SVar:DBGraveToHand:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | SubAbility$ DBHandToGrave
+SVar:DBHandToGrave:DB$ ChangeZoneAll | Origin$ Hand | Destination$ Graveyard | ChangeType$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Exchange your hand and graveyard.\nExile Harness Infinity.

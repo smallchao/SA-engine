@@ -1,0 +1,10 @@
+Name:Final Showdown
+ManaCost:W
+Types:Instant
+K:Spree
+A:SP$ Charm | Choices$ DBLose,DBIndestructible,DBDestroy | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBLose:DB$ AnimateAll | ModeCost$ 1 | ValidCards$ Creature | RemoveAllAbilities$ True | Duration$ UntilEndOfTurn | SpellDescription$ All creatures lose all abilities until end of turn.
+SVar:DBIndestructible:DB$ ChooseCard | ModeCost$ 1 | Defined$ You | Choices$ Creature.YouCtrl | Mandatory$ True | SubAbility$ DBPumpChosen | SpellDescription$ Choose a creature you control. It gains indestructible until end of turn.
+SVar:DBPumpChosen:DB$ Pump | Defined$ ChosenCard | KW$ Indestructible
+SVar:DBDestroy:DB$ DestroyAll | ModeCost$ 3 W W | ValidCards$ Creature | SpellDescription$ Destroy all creatures.
+Oracle:Spree (Choose one or more additional costs.)\n+ {1} — All creatures lose all abilities until end of turn.\n+ {1} — Choose a creature you control. It gains indestructible until end of turn.\n+ {3}{W}{W} — Destroy all creatures.

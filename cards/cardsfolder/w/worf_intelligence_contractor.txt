@@ -1,0 +1,9 @@
+Name:Worf, Intelligence Contractor
+ManaCost:2 R
+Types:Legendary Creature Klingon Warrior Spy
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When Worf enters, for each opponent, gain control of up to one target creature that player controls with mana value 3 or less until end of turn. Untap those creatures. Until end of turn, they become Warriors in addition to their other types and gain haste.
+SVar:TrigControl:DB$ GainControl | ValidTgts$ Creature.OppCtrl+cmcLE3 | ValidTgtsDesc$ creature with mana value 3 or less each opponent controls | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Types$ Warrior
+SVar:X:PlayerCountOpponents$Amount
+Oracle:When Worf enters, for each opponent, gain control of up to one target creature that player controls with mana value 3 or less until end of turn. Untap those creatures. Until end of turn, they become Warriors in addition to their other types and gain haste.

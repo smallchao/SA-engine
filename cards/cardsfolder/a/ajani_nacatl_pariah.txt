@@ -1,0 +1,31 @@
+Name:Ajani, Nacatl Pariah
+ManaCost:1 W
+Types:Legendary Creature Cat Warrior
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Ajani enters, create a 2/1 white Cat Warrior creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_1_cat_warrior | TokenOwner$ You
+T:Mode$ ChangesZoneAll | ValidCards$ Cat.Other+YouCtrl | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever one or more other Cats you control die, you may exile Ajani, then return him to the battlefield transformed under his owner's control.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:When Ajani enters, create a 2/1 white Cat Warrior creature token.\nWhenever one or more other Cats you control die, you may exile Ajani, then return him to the battlefield transformed under his owner's control.
+ALTERNATE
+Name:Ajani, Nacatl Avenger
+ManaCost:no cost
+Types:Legendary Planeswalker Ajani
+Colors:white,red
+Loyalty:3
+A:AB$ PutCounterAll | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | ValidCards$ Cat.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on each Cat you control.
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ w_2_1_cat_warrior | TokenOwner$ You | SubAbility$ DBImm | SpellDescription$ Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.
+SVar:DBImm:DB$ ImmediateTrigger | ConditionPresent$ Permanent.Red+YouCtrl+Other | Execute$ DBDmg | TriggerDescription$ When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ Y
+SVar:Y:Count$Valid Creature.YouCtrl
+A:AB$ RepeatEach | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChooseArt | SpellDescription$ Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
+SVar:DBChooseArt:DB$ ChooseCard | Defined$ Remembered | Choices$ Artifact.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseCre
+SVar:DBChooseCre:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseEnc
+SVar:DBChooseEnc:DB$ ChooseCard | Defined$ Remembered | Choices$ Enchantment.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChoosePW
+SVar:DBChoosePW:DB$ ChooseCard | Defined$ Remembered | Choices$ Planeswalker.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.nonLand+ControlledBy Player.IsRemembered+!IsImprinted | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
+Oracle:[+2]: Put a +1/+1 counter on each Cat you control.\n[0]: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.\n[−4]: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.

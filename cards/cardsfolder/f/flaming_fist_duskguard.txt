@@ -1,0 +1,9 @@
+Name:Flaming Fist Duskguard
+ManaCost:1 W
+Types:Creature Dwarf Soldier
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBoon | TriggerDescription$ When Flaming Fist Duskguard enters the battlefield, you get a boon with "When you cast your next creature spell, it perpetually gets +1/+0."
+SVar:TrigBoon:DB$ Effect | Boon$ True | Triggers$ TrigCast | Duration$ Permanent
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBPerp | TriggerDescription$ When you cast your next creature spell, it perpetually gets +1/+0.
+SVar:DBPerp:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +1 | Duration$ Perpetual | PumpZone$ Stack
+Oracle:When Flaming Fist Duskguard enters the battlefield, you get a boon with "When you cast your next creature spell, it perpetually gets +1/+0."

@@ -1,0 +1,9 @@
+Name:Judge Unworthy
+ManaCost:1 W
+Types:Instant
+A:SP$ Scry | ScryNum$ 3 | SubAbility$ DBReveal | SpellDescription$ Choose target attacking or blocking creature. Scry 3, then reveal the top card of your library. CARDNAME deals damage equal to that card's mana value to that creature.
+SVar:DBReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose target attacking or blocking creature. Scry 3, then reveal the top card of your library. Judge Unworthy deals damage equal to that card's mana value to that creature.

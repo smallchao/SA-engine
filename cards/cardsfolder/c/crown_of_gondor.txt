@@ -1,0 +1,10 @@
+Name:Crown of Gondor
+ManaCost:3
+Types:Legendary Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ X | AddToughness$ X | Description$ Equipped creature gets +1/+1 for each creature you control.
+SVar:X:Count$Valid Creature.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Legendary+YouCtrl | IsPresent$ Player.isMonarch | PresentCompare$ EQ0 | TriggerZones$ Battlefield | Execute$ TrigMonarch | TriggerDescription$ When a legendary creature you control enters, if there is no monarch, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+K:Equip:4
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated.Equip | Activator$ You | Amount$ 3 | IsPresent$ Player.You+isMonarch | Description$ This ability costs {3} less to activate if you're the monarch.
+Oracle:Equipped creature gets +1/+1 for each creature you control.\nWhen a legendary creature you control enters, if there is no monarch, you become the monarch.\nEquip {4}. This ability costs {3} less to activate if you're the monarch.

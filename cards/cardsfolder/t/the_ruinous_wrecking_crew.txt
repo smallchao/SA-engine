@@ -1,0 +1,14 @@
+Name:The Ruinous Wrecking Crew
+ManaCost:X B R
+Types:Legendary Creature Human Villain
+PT:2/2
+K:etbCounter:P1P1:X
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When The Ruinous Wrecking Crew enters, choose up to X —
+SVar:TrigCharm:DB$ Charm | Choices$ DBLoot,DBLose,DBToken,DBSac | MinCharmNum$ 0 | CharmNum$ X
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBDraw | SpellDescription$ Discard a card, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 2 | SpellDescription$ Target opponent loses 2 life.
+SVar:DBToken:DB$ Destroy | ValidTgts$ Permanent.token | SpellDescription$ Destroy target token.
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | SpellDescription$ Each player sacrifices a creature of their choice.
+Oracle:The Ruinous Wrecking Crew enters with X +1/+1 counters on it.\nWhen The Ruinous Wrecking Crew enters, choose up to X —\n• Discard a card, then draw a card.\n• Target opponent loses 2 life.\n• Destroy target token.\n• Each player sacrifices a creature of their choice.

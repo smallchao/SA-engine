@@ -1,0 +1,10 @@
+Name:Arahbo, Roar of the World
+ManaCost:3 G W
+Types:Legendary Creature Cat Avatar
+PT:5/5
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Command,Battlefield | Execute$ TrigPump | TriggerDescription$ Eminence — At the beginning of combat on your turn, if Arahbo is in the command zone or on the battlefield, another target Cat you control gets +3/+3 until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Cat.YouCtrl+Other | NumAtt$ +3 | NumDef$ +3
+T:Mode$ Attacks | ValidCard$ Cat.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever another Cat you control attacks, you may pay {1}{G}{W}. If you do, it gains trample and gets +X/+X until end of turn, where X is its power.
+SVar:TrigPay:AB$ Pump | Cost$ 1 G W | Defined$ TriggeredAttacker | KW$ Trample | NumAtt$ X | NumDef$ X
+SVar:X:TriggeredAttacker$CardPower
+Oracle:Eminence — At the beginning of combat on your turn, if Arahbo is in the command zone or on the battlefield, another target Cat you control gets +3/+3 until end of turn.\nWhenever another Cat you control attacks, you may pay {1}{G}{W}. If you do, it gains trample and gets +X/+X until end of turn, where X is its power.

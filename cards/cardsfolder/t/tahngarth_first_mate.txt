@@ -1,0 +1,9 @@
+Name:Tahngarth, First Mate
+ManaCost:2 R G
+Types:Legendary Creature Minotaur Warrior
+PT:5/5
+S:Mode$ MinMaxBlocker | ValidCard$ Card.Self | Max$ 1 | Description$ Tahngarth can't be blocked by more than one creature.
+T:Mode$ AttackersDeclared | AttackingPlayer$ Opponent | ValidAttackers$ Creature | TriggerZones$ Battlefield | IsPresent$ Card.Self+tapped | OptionalDecider$ You | Execute$ TrigGain | TriggerDescription$ Whenever an opponent attacks with one or more creatures, if Tahngarth is tapped, you may have that opponent gain control of Tahngarth until end of combat. If you do, choose a player or planeswalker that opponent is attacking. Tahngarth is attacking that player or planeswalker.
+SVar:TrigGain:DB$ GainControl | Defined$ Self | NewController$ TriggeredAttackingPlayer | LoseControl$ EndOfCombat | SubAbility$ DBAttack
+SVar:DBAttack:DB$ ChangeCombatants | Defined$ Self | Attacking$ .Defending & Valid Planeswalker.Defending
+Oracle:Tahngarth can't be blocked by more than one creature.\nWhenever an opponent attacks with one or more creatures, if Tahngarth is tapped, you may have that opponent gain control of Tahngarth until end of combat. If you do, choose a player or planeswalker that opponent is attacking. Tahngarth is attacking that player or planeswalker.

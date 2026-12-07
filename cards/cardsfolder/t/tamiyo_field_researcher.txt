@@ -1,0 +1,13 @@
+Name:Tamiyo, Field Researcher
+ManaCost:1 G W U
+Types:Legendary Planeswalker Tamiyo
+Loyalty:4
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | RememberObjects$ Targeted | Duration$ UntilYourNextTurn | Triggers$ TrigDmg | SpellDescription$ Choose up to two target creatures. Until your next turn, whenever either of those creatures deals combat damage, you draw a card.
+SVar:TrigDmg:Mode$ DamageDealtOnce | ValidSource$ Card.IsRemembered | CombatDamage$ True | TriggerZones$ Command | Execute$ DBDraw | TriggerDescription$ Whenever either of those creatures deals combat damage, you draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ Tap | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target nonland permanents | SubAbility$ DBNoUntap | SpellDescription$ Tap up to two target nonland permanents. They don't untap during their controller's next untap step.
+SVar:DBNoUntap:DB$ Pump | Defined$ Targeted | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+A:AB$ Draw | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | NumCards$ 3 | SubAbility$ DBEmblem | SpellDescription$ Draw three cards. You get an emblem with "You may cast spells from your hand without paying their mana costs."
+SVar:DBEmblem:DB$ Effect | Name$ Emblem — Tamiyo, Field Researcher | StaticAbilities$ STFree | Duration$ Permanent
+SVar:STFree:Mode$ Continuous | Affected$ Card.YouOwn | MayPlay$ True | AffectedZone$ Hand | MayPlayWithoutManaCost$ True | EffectZone$ Command | Description$ You may cast spells from your hand without paying their mana costs.
+Oracle:[+1]: Choose up to two target creatures. Until your next turn, whenever either of those creatures deals combat damage, you draw a card.\n[−2]: Tap up to two target nonland permanents. They don't untap during their controller's next untap step.\n[−7]: Draw three cards. You get an emblem with "You may cast spells from your hand without paying their mana costs."

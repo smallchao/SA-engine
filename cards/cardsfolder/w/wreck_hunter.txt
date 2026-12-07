@@ -1,0 +1,9 @@
+Name:Wreck Hunter
+ManaCost:B B
+Types:Creature Human Artificer
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTokens | TriggerDescription$ When this creature enters, choose target player. You create a tapped Powerstone token for each nonland card in that player's graveyard that was put there from the battlefield this turn.
+SVar:TrigTokens:DB$ Token | ValidTgts$ Player | TgtPrompt$ Select target player | TokenAmount$ X | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True
+SVar:X:Count$ValidGraveyard Card.nonLand+TargetedPlayerOwn+ThisTurnEnteredFrom_Battlefield
+Oracle:Flash\nWhen this creature enters, choose target player. You create a tapped Powerstone token for each nonland card in that player's graveyard that was put there from the battlefield this turn. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")

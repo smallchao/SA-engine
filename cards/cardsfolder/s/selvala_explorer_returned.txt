@@ -1,0 +1,11 @@
+Name:Selvala, Explorer Returned
+ManaCost:1 G W
+Types:Legendary Creature Elf Scout
+PT:2/4
+A:AB$ PeekAndReveal | Cost$ T | Defined$ Player | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBMana | SpellDescription$ Parley — Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card.
+SVar:DBMana:DB$ Mana | Produced$ G | Amount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Valid Card.nonLand$Amount
+Oracle:Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card.

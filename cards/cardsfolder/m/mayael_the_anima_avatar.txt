@@ -1,0 +1,8 @@
+Name:Mayael the Anima Avatar
+ManaCost:no cost
+Types:Vanguard
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigDig | TriggerDescription$ At the beginning of your upkeep, reveal the top card of your library. If it's a creature card with power 5 or greater, put it into your hand. Otherwise, you may put it on the bottom of your library.
+SVar:TrigDig:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | ChangeValid$ Creature.powerGE5 | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ 0 | Reveal$ True | Optional$ False | RememberChanged$ True | SubAbility$ DBOptBottom
+SVar:DBOptBottom:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Library | LibraryPosition$ -1 | DestinationZone2$ Library | LibraryPosition2$ 0 | Optional$ True | ConditionPresent$ Card.IsRemembered | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, reveal the top card of your library. If it's a creature card with power 5 or greater, put it into your hand. Otherwise, you may put it on the bottom of your library.

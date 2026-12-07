@@ -1,0 +1,12 @@
+Name:Chancellor of the Dross
+ManaCost:4 B B B
+Types:Creature Phyrexian Vampire
+PT:6/6
+K:MayEffectFromOpeningHand:DBFirst
+SVar:DBFirst:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDrain | TriggerDescription$ At the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$LifeOppsLostThisTurn
+K:Flying
+K:Lifelink
+Oracle:You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.\nFlying, lifelink

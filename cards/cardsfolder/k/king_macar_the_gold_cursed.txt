@@ -1,0 +1,9 @@
+Name:King Macar, the Gold-Cursed
+ManaCost:2 B B
+Types:Legendary Creature Human Noble
+PT:2/3
+T:Mode$ Untaps | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBGold
+SVar:DBGold:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_gold_sac | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with "Sacrifice this token: Add one mana of any color.")

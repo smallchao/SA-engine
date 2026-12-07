@@ -1,0 +1,10 @@
+Name:Consuming Blob
+ManaCost:3 G G
+Types:Creature Ooze
+PT:*/*+1
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | SetToughness$ Y | Description$ Consuming Blob's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.
+SVar:X:Count$ValidGraveyard Card.YouOwn$CardTypes
+SVar:Y:Count$ValidGraveyard Card.YouOwn$CardTypes/Plus.1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, create a green Ooze creature token with "This token's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1."
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_0_0_ooze_cda_graveyard_types | TokenOwner$ You
+Oracle:Consuming Blob's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.\nAt the beginning of your end step, create a green Ooze creature token with "This token's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1."

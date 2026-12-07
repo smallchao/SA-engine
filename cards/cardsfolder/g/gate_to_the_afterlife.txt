@@ -1,0 +1,11 @@
+Name:Gate to the Afterlife
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever a nontoken creature you control dies, you gain 1 life. Then you may draw a card. If you do, discard a card.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | Optional$ True | RememberDrawn$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ 2 T Sac<1/CARDNAME> | Origin$ Graveyard,Hand,Library | Destination$ Battlefield | ChangeType$ Card.namedGod-Pharaoh's Gift | ChangeNum$ 1 | Hidden$ True | CheckSVar$ X | SVarCompare$ GE6 | SpellDescription$ Search your graveyard, hand, and/or library for a card named God-Pharaoh's Gift and put it onto the battlefield. If you search your library this way, shuffle. Activate only if there are six or more creature cards in your graveyard.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+Oracle:Whenever a nontoken creature you control dies, you gain 1 life. Then you may draw a card. If you do, discard a card.\n{2}, {T}, Sacrifice this artifact: Search your graveyard, hand, and/or library for a card named God-Pharaoh's Gift and put it onto the battlefield. If you search your library this way, shuffle. Activate only if there are six or more creature cards in your graveyard.

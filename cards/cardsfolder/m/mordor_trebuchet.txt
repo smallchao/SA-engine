@@ -1,0 +1,11 @@
+Name:Mordor Trebuchet
+ManaCost:2 B
+Types:Artifact Creature Wall
+PT:1/4
+K:Defender
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Goblin.YouCtrl,Orc.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you attack with one or more Goblins and/or Orcs, create a 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at end of combat.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_2_1_a_construct_flying_ballistic_boulder | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ True | RememberTokens$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Remembered | Execute$ DBSac | TriggerDescription$ Sacrifice that token at end of combat. | SubAbility$ DBCleanup
+SVar:DBSac:DB$ Sacrifice | Defined$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Defender\nWhenever you attack with one or more Goblins and/or Orcs, create a 2/1 colorless Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. Sacrifice that token at end of combat.

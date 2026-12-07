@@ -1,0 +1,10 @@
+Name:Pure Intentions
+ManaCost:W
+Types:Instant Arcane
+A:SP$ Effect | Triggers$ TrigRet | Duration$ EndOfTurn | SpellDescription$ Whenever a spell or ability an opponent controls causes you to discard cards this turn, return those cards from your graveyard to your hand.
+SVar:TrigRet:Mode$ Discarded | ValidPlayer$ You | ValidCause$ SpellAbility.OppCtrl | TriggerZones$ Command | Execute$ DBRet | TriggerDescription$ Whenever a spell or ability an opponent controls causes you to discard cards this turn, return those cards from your graveyard to your hand.
+SVar:DBRet:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Hand
+T:Mode$ Discarded | ValidCard$ Card.Self | ValidCause$ SpellAbility.OppCtrl | TriggerZones$ Graveyard | Execute$ TrigDelay | TriggerDescription$ When a spell or ability an opponent controls causes you to discard this card, return this card from your graveyard to your hand at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBRetSelf | TriggerDescription$ Return this card from your graveyard to your hand at the beginning of the next end step.
+SVar:DBRetSelf:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Whenever a spell or ability an opponent controls causes you to discard cards this turn, return those cards from your graveyard to your hand.\nWhen a spell or ability an opponent controls causes you to discard this card, return this card from your graveyard to your hand at the beginning of the next end step.

@@ -1,0 +1,11 @@
+Name:Nazgûl
+ManaCost:2 B
+Types:Creature Wraith Knight
+PT:1/2
+K:Deathtouch
+K:DeckLimit:9
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRing | TriggerDescription$ When this creature enters, the Ring tempts you.
+SVar:TrigRing:DB$ RingTemptsYou
+T:Mode$ RingTemptsYou | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever the Ring tempts you, put a +1/+1 counter on each Wraith you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Wraith.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Deathtouch\nWhen this creature enters, the Ring tempts you.\nWhenever the Ring tempts you, put a +1/+1 counter on each Wraith you control.\nA deck can have up to nine cards named Nazgûl.

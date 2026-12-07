@@ -1,0 +1,11 @@
+Name:Overlord of the Floodpits
+ManaCost:3 U U
+Types:Enchantment Creature Avatar Horror
+PT:5/3
+K:Impending:4:1 U U
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ Whenever this permanent enters or attacks, draw two cards, then discard a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoot | Secondary$ True | TriggerDescription$ Whenever this permanent enters or attacks, draw two cards, then discard a card.
+SVar:TrigLoot:DB$ Draw | NumCards$ 2 | Defined$ You | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Impending 4—{1}{U}{U} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nFlying\nWhenever this permanent enters or attacks, draw two cards, then discard a card.

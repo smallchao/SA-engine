@@ -1,0 +1,11 @@
+Name:Essence Channeler
+ManaCost:1 W
+Types:Creature Bat Cleric
+PT:2/1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying & Vigilance | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as you've lost life this turn, this creature has flying and vigilance.
+SVar:X:Count$LifeYouLostThisTurn
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you gain life, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigMove | TriggerDescription$ When this creature dies, put its counters on target creature you control.
+SVar:TrigMove:DB$ MoveCounter | Source$ TriggeredCardLKICopy | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ All | CounterNum$ All
+Oracle:As long as you've lost life this turn, this creature has flying and vigilance.\nWhenever you gain life, put a +1/+1 counter on this creature.\nWhen this creature dies, put its counters on target creature you control.

@@ -1,0 +1,11 @@
+Name:Ichormoon Gauntlet
+ManaCost:2 U
+Types:Artifact
+S:Mode$ Continuous | Affected$ Planeswalker.YouCtrl | AddAbility$ ABProlif & ABTurn | Description$ Planeswalkers you control have "[0]: Proliferate" and "[−12]: Take an extra turn after this one."
+SVar:ABProlif:AB$ Proliferate | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | SpellDescription$ Proliferate.
+SVar:ABTurn:AB$ AddTurn | Cost$ SubCounter<12/LOYALTY> | Planeswalker$ True | NumTurns$ 1 | SpellDescription$ Take an extra turn after this one.
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a noncreature spell, choose a counter on target permanent. Put an additional counter of that kind on that permanent.
+SVar:TrigCounter:DB$ Pump | ValidTgts$ Permanent | RememberTargets$ True | SubAbility$ DBPutCounter
+SVar:DBPutCounter:DB$ PutCounter | CounterType$ ExistingCounter | Choices$ Permanent.IsRemembered | PutOnDefined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Planeswalkers you control have "[0]: Proliferate" and "[−12]: Take an extra turn after this one."\nWhenever you cast a noncreature spell, choose a counter on target permanent. Put an additional counter of that kind on that permanent.

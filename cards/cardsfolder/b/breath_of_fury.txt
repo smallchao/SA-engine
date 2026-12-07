@@ -1,0 +1,11 @@
+Name:Breath of Fury
+ManaCost:2 R R
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+T:Mode$ DamageDone | ValidSource$ Creature.EnchantedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When enchanted creature deals combat damage to a player, sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase, there is an additional combat phase.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Enchanted | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Defined$ ChosenCard | SubAbility$ DBUntap
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.YouCtrl | ConditionDefined$ Self | ConditionPresent$ Card.Self+AttachedTo Creature.YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat | ConditionDefined$ Self | ConditionPresent$ Card.Self+AttachedTo Creature.YouCtrl | ConditionCompare$ GE1
+Oracle:Enchant creature you control\nWhen enchanted creature deals combat damage to a player, sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase, there is an additional combat phase.

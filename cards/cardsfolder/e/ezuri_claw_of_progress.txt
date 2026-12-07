@@ -1,0 +1,10 @@
+Name:Ezuri, Claw of Progress
+ManaCost:2 G U
+Types:Legendary Creature Phyrexian Elf Warrior
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl+powerLE2 | TriggerZones$ Battlefield | Execute$ TrigExp | TriggerDescription$ Whenever a creature you control with power 2 or less enters, you get an experience counter.
+SVar:TrigExp:DB$ PutCounter | Defined$ You | CounterType$ Experience | CounterNum$ 1
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is the number of experience counters you have.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+Other | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$YourCountersExperience
+Oracle:Whenever a creature you control with power 2 or less enters, you get an experience counter.\nAt the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is the number of experience counters you have.

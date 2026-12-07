@@ -1,0 +1,11 @@
+Name:Ebon Praetor
+ManaCost:4 B B
+Types:Creature Avatar Praetor
+PT:5/5
+K:First Strike
+K:Trample
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a -2/-2 counter on CARDNAME.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ M2M2 | CounterNum$ 1
+A:AB$ RemoveCounter | Cost$ Sac<1/Creature> | Defined$ Self | CounterType$ M2M2 | CounterNum$ 1 | PlayerTurn$ True | ActivationPhases$ Upkeep | ActivationLimit$ 1 | SubAbility$ DBThrull | SpellDescription$ Remove a -2/-2 counter from this creature. If the sacrificed creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and only once each turn.
+SVar:DBThrull:DB$ PutCounter | Defined$ Self | CounterType$ P1P0 | CounterNum$ 1 | ConditionDefined$ Sacrificed | ConditionPresent$ Card.Thrull | ConditionCompare$ GE1
+Oracle:First strike, trample\nAt the beginning of your upkeep, put a -2/-2 counter on this creature.\nSacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and only once each turn.

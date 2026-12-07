@@ -1,0 +1,9 @@
+Name:Spiteful Sliver
+ManaCost:2 R
+Types:Creature Sliver
+PT:2/2
+S:Mode$ Continuous | Affected$ Sliver.YouCtrl | AddTrigger$ TrigDmg | Description$ Sliver creatures you control have "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."
+SVar:TrigDmg:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | Execute$ DBDmg | TriggerDescription$ Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Sliver creatures you control have "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."

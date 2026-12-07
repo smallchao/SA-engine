@@ -1,0 +1,9 @@
+Name:Reign of Terror
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ ChooseColor | Defined$ You | Choices$ Green,White | SubAbility$ DBDestroy | SpellDescription$ Destroy all green creatures or all white creatures. They can't be regenerated. You lose 2 life for each creature that died this way.
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.ChosenColor | NoRegen$ True | RememberDestroyed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy all green creatures or all white creatures. They can't be regenerated. You lose 2 life for each creature that died this way.

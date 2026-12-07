@@ -1,0 +1,11 @@
+Name:Decoy Gambit
+ManaCost:2 U
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ Y | TargetsWithDifferentControllers$ True | TgtPrompt$ Select up to one target creature each opponent controls | RememberTargets$ True | SubAbility$ DBRepeat | SpellDescription$ For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.
+SVar:Y:PlayerCountOpponents$Amount
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBChoice | SubAbility$ DBCleanup
+SVar:DBChoice:DB$ GenericChoice | Defined$ RememberedController | Choices$ DBBounce,DBDraw
+SVar:DBBounce:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return that creature to its owner's hand.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Have opponent draw a card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.

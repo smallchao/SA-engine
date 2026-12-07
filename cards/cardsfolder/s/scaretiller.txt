@@ -1,0 +1,9 @@
+Name:Scaretiller
+ManaCost:4
+Types:Artifact Creature Scarecrow
+PT:1/4
+T:Mode$ Taps | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever this creature becomes tapped, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBPut,DBReturn
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Tapped$ True | SpellDescription$ You may put a land card from your hand onto the battlefield tapped.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Land.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target land card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | SpellDescription$ Return target land card from your graveyard to the battlefield tapped.
+Oracle:Whenever this creature becomes tapped, choose one —\n• You may put a land card from your hand onto the battlefield tapped.\n• Return target land card from your graveyard to the battlefield tapped.

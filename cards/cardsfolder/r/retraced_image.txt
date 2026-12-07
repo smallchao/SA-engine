@@ -1,0 +1,7 @@
+Name:Retraced Image
+ManaCost:U
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Card.YouOwn+inZoneHand | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPut | SpellDescription$ Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | Defined$ Remembered | ConditionPresent$ Permanent.sharesNameWith Remembered | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.

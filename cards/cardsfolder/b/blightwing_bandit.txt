@@ -1,0 +1,13 @@
+Name:Blightwing Bandit
+ManaCost:3 B
+Types:Creature Faerie Rogue
+PT:2/2
+K:Flying
+K:Deathtouch
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | ValidCard$ Card | ActivatorThisTurnCast$ EQ1 | NotPlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever you cast your first spell during each opponent's turn, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.
+SVar:TrigExile:DB$ Dig | Defined$ ActivePlayer | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | WithMayLook$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay,STMana | SubAbility$ DBCleanup | ForgetOnMoved$ Exile | Duration$ Permanent
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play that card for as long as it remains exiled.
+SVar:STMana:Mode$ ManaConvert | ValidPlayer$ You | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ManaConversion$ AnyType->AnyType | AffectedZone$ Exile | Description$ Mana of any type can be spent to cast it.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, deathtouch\nWhenever you cast your first spell during each opponent's turn, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.

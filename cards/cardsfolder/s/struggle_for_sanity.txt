@@ -1,0 +1,14 @@
+Name:Struggle for Sanity
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ RevealHand | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBRep | SpellDescription$ Target opponent reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard.
+SVar:DBRep:DB$ Repeat | RepeatSubAbility$ DBOppChoose | RepeatCheckSVar$ HandCount | RepeatSVarCompare$ GE1 | SubAbility$ DBReturn
+SVar:HandCount:Count$ValidHand Card.OwnedBy Targeted
+SVar:DBOppChoose:DB$ ChooseCard | Defined$ Targeted | ChoiceZone$ Hand | Choices$ Card.OwnedBy Targeted | Amount$ 1 | SubAbility$ DBOppExile
+SVar:DBOppExile:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Exile | RememberChanged$ True | SubAbility$ DBYouChoose
+SVar:DBYouChoose:DB$ ChooseCard | Defined$ You | ChoiceZone$ Hand | Choices$ Card.OwnedBy Targeted | Amount$ 1 | SubAbility$ DBYouExile
+SVar:DBYouExile:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Exile | Imprint$ True
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Target opponent reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard.

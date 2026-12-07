@@ -1,0 +1,9 @@
+Name:Scout's Warning
+ManaCost:W
+Types:Instant
+A:SP$ Effect | StaticAbilities$ STFlash | Triggers$ TrigCast | Duration$ UntilEndOfTurn | SubAbility$ DBDraw | SpellDescription$ The next creature card you play this turn can be played as though it had flash. Draw a card.
+SVar:STFlash:Mode$ CastWithFlash | ValidCard$ Creature | ValidSA$ Spell | Caster$ You | EffectZone$ Command | Description$ The next creature card you play this turn can be played as though it had flash.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:The next creature card you play this turn can be played as though it had flash.\nDraw a card.

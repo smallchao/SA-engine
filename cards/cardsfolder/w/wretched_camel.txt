@@ -1,0 +1,9 @@
+Name:Wretched Camel
+ManaCost:1 B
+Types:Creature Zombie Camel
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | IsPresent$ Desert.YouCtrl | Execute$ TrigDiscard | TriggerDescription$ When this creature dies, if you control a Desert or there is a Desert card in your graveyard, target player discards a card.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Secondary$ True | Execute$ TrigDiscard | TriggerDescription$ When this creature dies, if you control a Desert or there is a Desert card in your graveyard, target player discards a card.
+SVar:X:Count$ValidGraveyard Desert.YouOwn
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ TgtChoose
+Oracle:When this creature dies, if you control a Desert or there is a Desert card in your graveyard, target player discards a card.

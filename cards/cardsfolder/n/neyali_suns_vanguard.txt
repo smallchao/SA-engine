@@ -1,0 +1,12 @@
+Name:Neyali, Suns' Vanguard
+ManaCost:2 R W
+Types:Legendary Creature Human Rebel
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.token+attacking+YouCtrl | AddKeyword$ Double Strike | Description$ Attacking tokens you control have double strike.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature.token+YouCtrl | AttackedTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever one or more tokens you control attack a player, exile the top card of your library. During any turn you attacked with a token, you may play that card.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Remembered | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | CheckSVar$ Y | SVarCompare$ GE1 | Description$ During any turn you attacked with a token, you may play that card.
+SVar:Y:Count$CreaturesAttackedThisTurn Creature.token+YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Attacking tokens you control have double strike.\nWhenever one or more tokens you control attack a player, exile the top card of your library. During any turn you attacked with a token, you may play that card.

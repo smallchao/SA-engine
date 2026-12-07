@@ -1,0 +1,11 @@
+Name:Spectrox Mines
+ManaCost:no cost
+Types:Plane Androzani Minor
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigMine | TriggerDescription$ When you planeswalk to Spectrox Mines and at the beginning of your upkeep, you lose 3 life and create a Treasure token.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigMine | Secondary$ True | TriggerDescription$ When you planeswalk to Spectrox Mines and at the beginning of your upkeep, you lose 3 life and create a Treasure token.
+SVar:TrigMine:DB$ LoseLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, create a Food token and a 2/2 black Human Rogue creature token.
+SVar:TrigChaos:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SubAbility$ DBRogue
+SVar:DBRogue:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_human_rogue | TokenOwner$ You
+Oracle:When you planeswalk to Spectrox Mines and at the beginning of your upkeep, you lose 3 life and create a Treasure token.\nWhenever chaos ensues, create a Food token and a 2/2 black Human Rogue creature token.

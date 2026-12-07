@@ -1,0 +1,9 @@
+Name:Plundering Barbarian
+ManaCost:2 R
+Types:Creature Dwarf Barbarian
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one — • Smash the Chest — Destroy target artifact. • Pry It Open — Create a Treasure token.
+SVar:TrigCharm:DB$ Charm | Choices$ DBDestroy,DBToken
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Smash the Chest — Destroy target artifact.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Pry It Open — Create a Treasure token.
+Oracle:When this creature enters, choose one —\n• Smash the Chest — Destroy target artifact.\n• Pry It Open — Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")

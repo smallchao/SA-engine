@@ -1,0 +1,9 @@
+Name:Lonely End
+ManaCost:1 B
+Types:Instant
+A:SP$ Charm | Choices$ DBPump,DBRemove | SpellDescription$ Choose one —
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -3 | NumDef$ -3 | SubAbility$ DBGain | SpellDescription$ Target creature gets -3/-3 until end of turn.
+SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Planeswalker | TgtPrompt$ Select target planeswalker | CounterType$ LOYALTY | CounterNum$ 3 | SubAbility$ DBGain | SpellDescription$ Remove three loyalty counters from target planeswalker.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1
+SVar:X:Count$StartingPlayer.0.1
+Oracle:Choose one —\n• Target creature get -3/-3 until end of turn.\n• Remove three loyalty counters from target planeswalker.\nIf you weren't the starting player, you gain 3 life.

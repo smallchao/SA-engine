@@ -1,0 +1,10 @@
+Name:Woeleecher
+ManaCost:5 W
+Types:Creature Elemental
+PT:3/5
+A:AB$ Branch | Cost$ W T | ValidTgts$ Creature | TgtPrompt$ Select target creature | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBRemoveGain | FalseSubAbility$ DBRemove | SpellDescription$ Remove a -1/-1 counter from target creature. If you do, you gain 2 life.
+SVar:X:Targeted$CardCounters.M1M1
+SVar:DBRemoveGain:DB$ RemoveCounter | Defined$ Targeted | CounterType$ M1M1 | CounterNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Targeted | CounterType$ M1M1 | CounterNum$ 1
+Oracle:{W}, {T}: Remove a -1/-1 counter from target creature. If you do, you gain 2 life.

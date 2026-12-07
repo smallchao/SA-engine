@@ -1,0 +1,9 @@
+Name:Clambassadors
+ManaCost:3 U
+Types:Creature Clamfolk
+PT:4/4
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ TrigChoose | TriggerDescription$ Whenever this creature deals damage to a player, choose an artifact, creature, or land you control. That player gains control of that permanent.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Artifact.YouCtrl,Creature.YouCtrl,Land.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ ChosenCard | NewController$ TriggeredTarget | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Whenever this creature deals damage to a player, choose an artifact, creature, or land you control. That player gains control of that permanent.

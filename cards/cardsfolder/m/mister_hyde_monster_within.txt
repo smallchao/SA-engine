@@ -1,0 +1,12 @@
+Name:Mister Hyde, Monster Within
+ManaCost:2 G
+Types:Legendary Creature Human Villain
+PT:2/2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounter,DBRemove
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on CARDNAME.
+SVar:DBRemove:DB$ RemoveCounter | Choices$ Creature.YouCtrl | CounterType$ Any | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBDraw | SpellDescription$ Remove a counter from a creature you control. If you do, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Z | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Z:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, choose one —\n• Put a +1/+1 counter on Mister Hyde.\n• Remove a counter from a creature you control. If you do, draw a card.

@@ -1,0 +1,10 @@
+Name:Vision of Love
+ManaCost:1 R
+Types:Instant
+A:SP$ Charm | Choices$ DBSac,DBDisc | MinCharmNum$ 0 | CharmNum$ 1 | SpellDescription$ You may sacrifice an artifact or discard a card. If you do, draw two cards.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Artifact | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ Sacrifice an artifact. If you do, draw two cards.
+SVar:DBDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard a card. If you do, draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+Oracle:You may sacrifice an artifact or discard a card. If you do, draw two cards.

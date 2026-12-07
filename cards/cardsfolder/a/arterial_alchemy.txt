@@ -1,0 +1,9 @@
+Name:Arterial Alchemy
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, create a Blood token for each opponent you have.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ c_a_blood_draw | TokenOwner$ You
+SVar:X:PlayerCountOpponents$Amount
+S:Mode$ Continuous | Affected$ Blood.YouCtrl | AddType$ Equipment | AddStaticAbility$ STBloodPump | AddKeyword$ Equip:2 | Description$ Blood tokens you control are Equipment in addition to their other types and have "Equipped creature gets +2/+0" and equip {2}.
+SVar:STBloodPump:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | Description$ Equipped creature gets +2/+0.
+Oracle:When this enchantment enters, create a Blood token for each opponent you have. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")\nBlood tokens you control are Equipment in addition to their other types and have "Equipped creature gets +2/+0" and equip {2}.

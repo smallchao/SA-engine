@@ -1,0 +1,8 @@
+Name:Foreboding Fruit
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Draw | ValidTgts$ Player | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ Target player draws two cards and loses 2 life. Adamant — If at least three black mana was spent to cast this spell, create a Food token.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | SubAbility$ DBFood
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | ConditionCheckSVar$ A | ConditionSVarCompare$ GE1
+SVar:A:Count$Adamant.Black.1.0
+Oracle:Target player draws two cards and loses 2 life.\nAdamant — If at least three black mana was spent to cast this spell, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")

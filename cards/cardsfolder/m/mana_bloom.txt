@@ -1,0 +1,10 @@
+Name:Mana Bloom
+ManaCost:X G
+Types:Enchantment
+K:etbCounter:CHARGE:X:no Condition:This enchantment enters with X charge counters on it.
+SVar:X:Count$xPaid
+A:AB$ Mana | Cost$ SubCounter<1/CHARGE> | Produced$ Any | ActivationLimit$ 1 | SpellDescription$ Add one mana of any color. Activate only once each turn.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ EQ0 | Execute$ TrigBounce | TriggerDescription$ At the beginning of your upkeep, if this enchantment has no charge counters on it, return it to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+SVar:Y:Count$CardCounters.CHARGE
+Oracle:This enchantment enters with X charge counters on it.\nRemove a charge counter from this enchantment: Add one mana of any color. Activate only once each turn.\nAt the beginning of your upkeep, if this enchantment has no charge counters on it, return it to its owner's hand.

@@ -1,0 +1,8 @@
+Name:Big Boa Constrictor
+ManaCost:3 B
+Types:Host Creature Snake
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ When this creature enters, roll a six-sided die. Target opponent loses life equal to the result.
+SVar:TrigRoll:DB$ RollDice | ValidTgts$ Opponent | Sides$ 6 | ResultSVar$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ X
+Oracle:When this creature enters, roll a six-sided die. Target opponent loses life equal to the result.

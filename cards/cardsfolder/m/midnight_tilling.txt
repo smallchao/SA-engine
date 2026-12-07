@@ -1,0 +1,7 @@
+Name:Midnight Tilling
+ManaCost:1 G
+Types:Instant
+A:SP$ Mill | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill four cards, then you may return a permanent card from among them to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Permanent.IsRemembered | ChangeNum$ 1 | Hidden$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill four cards, then you may return a permanent card from among them to your hand. (To mill four cards, put the top four cards of your library into your graveyard.)

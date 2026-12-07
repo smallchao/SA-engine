@@ -1,0 +1,12 @@
+Name:Uthros Research Craft
+ManaCost:2 U
+Types:Artifact Spacecraft
+PT:0/8
+K:Station:12
+T:Mode$ SpellCast | ValidCard$ Artifact | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE3_CHARGE | Execute$ TrigDraw | TriggerDescription$ 3+: Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBCharge
+SVar:DBCharge:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE12_CHARGE | AddType$ Creature | AddKeyword$ Flying | Description$ 12+: Flying
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE12_CHARGE | AddPower$ X | Description$ This Spacecraft gets +1/+0 for each artifact you control.
+SVar:X:Count$Valid Artifact.YouCtrl
+Oracle:Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)\n3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.\n12+ | Flying\nThis Spacecraft gets +1/+0 for each artifact you control.

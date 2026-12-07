@@ -1,0 +1,9 @@
+Name:The Spirit Oasis
+ManaCost:2 U
+Types:Legendary Enchantment Shrine
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When The Spirit Oasis enters, draw a card for each Shrine you control.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Shrine.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Shrine.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw1 | TriggerDescription$ Whenever another Shrine you control enters, draw a card.
+SVar:TrigDraw1:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:When The Spirit Oasis enters, draw a card for each Shrine you control.\nWhenever another Shrine you control enters, draw a card.

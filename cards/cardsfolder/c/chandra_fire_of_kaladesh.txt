@@ -1,0 +1,27 @@
+Name:Chandra, Fire of Kaladesh
+ManaCost:1 R R
+Types:Legendary Creature Human Shaman
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Card.Red | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever you cast a red spell, untap CARDNAME.
+SVar:TrigUntap:DB$ Untap | Defined$ Self
+A:AB$ DealDamage | Cost$ T | ValidTgts$ Player,Planeswalker | NumDmg$ 1 | SubAbility$ DBExile | SpellDescription$ CARDNAME deals 1 damage to target player or planeswalker. If CARDNAME has dealt 3 or more damage this turn, exile her, then return her to the battlefield transformed under her owner's control.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ X | ConditionSVarCompare$ GE3 | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$TotalDamageDoneByThisTurn
+AlternateMode:DoubleFaced
+Oracle:Whenever you cast a red spell, untap Chandra.\n{T}: Chandra deals 1 damage to target player or planeswalker. If Chandra has dealt 3 or more damage this turn, exile her, then return her to the battlefield transformed under her owner's control.
+ALTERNATE
+Name:Chandra, Roaring Flame
+ManaCost:no cost
+Types:Legendary Planeswalker Chandra
+Colors:red
+Loyalty:4
+A:AB$ DealDamage | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Player,Planeswalker | NumDmg$ 2 | SpellDescription$ CARDNAME deals 2 damage to target player or planeswalker.
+A:AB$ DealDamage | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | NumDmg$ 2 | SpellDescription$ CARDNAME deals 2 damage to target creature.
+A:AB$ DealDamage | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Defined$ Player.Opponent | NumDmg$ 6 | RememberDamaged$ True | SubAbility$ DBEmblem | SpellDescription$ CARDNAME deals 6 damage to each opponent. Each player dealt damage this way gets an emblem with "At the beginning of your upkeep, this emblem deals 3 damage to you."
+SVar:DBEmblem:DB$ Effect | Name$ Emblem — Chandra, Roaring Flame | EffectOwner$ Remembered | Triggers$ TrigEmblem | Duration$ Permanent | SubAbility$ DBCleanup2
+SVar:TrigEmblem:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigEmblemDmg | TriggerDescription$ At the beginning of your upkeep, this emblem deals 3 damage to you.
+SVar:TrigEmblemDmg:DB$ DealDamage | Defined$ You | NumDmg$ 3
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+Oracle:[+1]: Chandra deals 2 damage to target player or planeswalker.\n[−2]: Chandra deals 2 damage to target creature.\n[−7]: Chandra deals 6 damage to each opponent. Each player dealt damage this way gets an emblem with "At the beginning of your upkeep, this emblem deals 3 damage to you."

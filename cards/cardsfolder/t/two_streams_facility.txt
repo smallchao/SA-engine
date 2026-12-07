@@ -1,0 +1,21 @@
+Name:Two Streams Facility
+ManaCost:no cost
+Types:Plane Apalapucia
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ Whenever you planeswalk to Two Streams Facility and at the beginning of the first upkeep of the game, each player chooses green anchor or red waterfall.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Command | CheckSVar$ FirstTurn | SVarCompare$ EQ1 | Execute$ TrigChoose | Secondary$ True | TriggerDescription$ Whenever you planeswalk to Two Streams Facility and at the beginning of the first upkeep of the game, each player chooses green anchor or red waterfall.
+SVar:FirstTurn:Count$TotalTurns
+SVar:TrigChoose:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ GenericChoice | Defined$ Remembered | Choices$ DBAnchor,DBWaterfall
+SVar:DBAnchor:DB$ Pump | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ GreenAnchor | SubAbility$ DBClearW | SpellDescription$ Green anchor
+SVar:DBClearW:DB$ Pump | Defined$ Remembered | ClearNotedCardsFor$ RedWaterfall
+SVar:DBWaterfall:DB$ Pump | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ RedWaterfall | SubAbility$ DBClearA | SpellDescription$ Red waterfall
+SVar:DBClearA:DB$ Pump | Defined$ Remembered | ClearNotedCardsFor$ GreenAnchor
+S:Mode$ Continuous | Affected$ Player.NotedForGreenAnchor | AdjustLandPlays$ 1 | EffectZone$ Command | Description$ Each player who last chose green anchor may play an additional land during each of their turns.
+S:Mode$ Continuous | Affected$ Creature.ControlledBy Player.NotedForRedWaterfall | AddPower$ 2 | AddKeyword$ Haste | EffectZone$ Command | Description$ Creatures controlled by players who last chose red waterfall get +2/+0 and have haste.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, each player who last chose green anchor chooses red waterfall, and vice versa.
+SVar:TrigChaos:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSwap
+SVar:DBSwap:DB$ Branch | BranchConditionSVar$ IsAnchor | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBWaterfall | FalseSubAbility$ DBCheckWater
+SVar:DBCheckWater:DB$ Branch | BranchConditionSVar$ IsWater | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBAnchor
+SVar:IsAnchor:PlayerCountPlayers$HasPropertyIsRemembered+NotedForGreenAnchor
+SVar:IsWater:PlayerCountPlayers$HasPropertyIsRemembered+NotedForRedWaterfall
+Oracle:Whenever you planeswalk to Two Streams Facility and at the beginning of the first upkeep of the game, each player chooses green anchor or red waterfall.\nEach player who last chose green anchor may play an additional land during each of their turns.\nCreatures controlled by players who last chose red waterfall get +2/+0 and have haste.\nWhenever chaos ensues, each player who last chose green anchor chooses red waterfall, and vice versa.

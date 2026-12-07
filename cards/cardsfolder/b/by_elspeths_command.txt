@@ -1,0 +1,10 @@
+Name:By Elspeth's Command
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of combat on your turn, choose one that wasn't chosen during your last combat —
+SVar:TrigCharm:DB$ Charm | Choices$ DBPump,DBChoose,DBToken | ChoiceRestriction$ YourLastCombat
+SVar:DBPump:DB$ Pump | ValidTgts$ Soldier | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Soldier | NumAtt$ +1 | NumDef$ +1 | KW$ Flying | Duration$ Perpetual | PumpZone$ Battlefield | SpellDescription$ Up to one target Soldier perpetually gets +1/+1 and gains flying.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Soldier.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBPump2 | SpellDescription$ Choose a Soldier card in your hand. It perpetually gets +1/+1 and gains vigilance.
+SVar:DBPump2:DB$ Pump | Defined$ ChosenCard | NumAtt$ +1 | NumDef$ +1 | KW$ Vigilance | Duration$ Perpetual | PumpZone$ Hand
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_a_soldier | TokenOwner$ You | SpellDescription$ Create a 1/1 colorless Soldier artifact creature token.
+Oracle:At the beginning of combat on your turn, choose one that wasn't chosen during your last combat —\n• Up to one target Soldier perpetually gets +1/+1 and gains flying.\n• Choose a Soldier card in your hand. It perpetually gets +1/+1 and gains vigilance.\n• Create a 1/1 colorless Soldier artifact creature token.

@@ -1,0 +1,12 @@
+Name:Duskmantle Seer
+ManaCost:2 U B
+Types:Creature Vampire Wizard
+PT:4/4
+K:Flying
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEach | TriggerDescription$ At the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand.
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDig
+SVar:DBDig:DB$ Dig | Defined$ Remembered | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Hand | Reveal$ True | ImprintRevealed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
+SVar:X:Imprinted$CardManaCost
+Oracle:Flying\nAt the beginning of your upkeep, each player reveals the top card of their library, loses life equal to that card's mana value, then puts it into their hand.

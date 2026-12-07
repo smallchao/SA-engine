@@ -1,0 +1,10 @@
+Name:Valley Rotcaller
+ManaCost:1 B
+Types:Creature Squirrel Warlock
+PT:1/3
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ Whenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of other Squirrels, Bats, Lizards, and Rats you control.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Valid Squirrel.Other+YouCtrl,Bat.Other+YouCtrl,Lizard.Other+YouCtrl,Rat.Other+YouCtrl
+Oracle:Menace\nWhenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of other Squirrels, Bats, Lizards, and Rats you control.

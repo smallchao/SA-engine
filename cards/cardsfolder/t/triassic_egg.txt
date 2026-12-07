@@ -1,0 +1,9 @@
+Name:Triassic Egg
+ManaCost:4
+Types:Artifact
+A:AB$ PutCounter | Cost$ 3 T | Defined$ Self | CounterType$ HATCHLING | CounterNum$ 1 | SpellDescription$ Put a hatchling counter on this artifact.
+A:AB$ Charm | Cost$ Sac<1/CARDNAME> | Choices$ DBPut,DBReturn | CheckSVar$ X | SVarCompare$ GE2 | SpellDescription$ Choose one. Activate only if there are two or more hatchling counters on this artifact.
+SVar:X:Count$CardCounters.HATCHLING
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | SpellDescription$ You may put a creature card from your hand onto the battlefield.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card from your graveyard to the battlefield.
+Oracle:{3}, {T}: Put a hatchling counter on this artifact.\nSacrifice this artifact: Choose one. Activate only if there are two or more hatchling counters on this artifact.\n• You may put a creature card from your hand onto the battlefield.\n• Return target creature card from your graveyard to the battlefield.

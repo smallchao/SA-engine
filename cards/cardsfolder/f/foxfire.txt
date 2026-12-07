@@ -1,0 +1,10 @@
+Name:Foxfire
+ManaCost:2 G
+Types:Instant
+A:SP$ Untap | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | SubAbility$ DBEffect | SpellDescription$ Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn. Draw a card at the beginning of the next turn's upkeep.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ PrevBy,PrevTo | SubAbility$ DBDelay
+SVar:PrevBy:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt by that creature this turn.
+SVar:PrevTo:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt to that creature this turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ DBDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.\nDraw a card at the beginning of the next turn's upkeep.

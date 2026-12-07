@@ -1,0 +1,10 @@
+Name:Kotose, the Silent Spider
+ManaCost:3 U B
+Types:Legendary Creature Human Ninja
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Kotose enters, exile target card other than a basic land card from an opponent's graveyard. Search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles. For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.!Basic+OppOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Chooser$ You | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sameName+OppOwn | AnyNumber$ True | RememberChanged$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedOwner
+S:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | Description$ For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it.
+Oracle:When Kotose enters, exile target card other than a basic land card from an opponent's graveyard. Search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles. For as long as you control Kotose, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it.

@@ -1,0 +1,12 @@
+Name:Tomakul Phoenix
+ManaCost:1 R R
+Types:Creature Phoenix
+PT:2/2
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When Tomakul Phoenix dies, it perpetually gets +2/+2.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredNewCardLKICopy | NumAtt$ +2 | NumDef$ +2 | Duration$ Perpetual | PumpZone$ Graveyard
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ At the beginning of combat on your turn, you may pay {X}{R}, where X is Tomakul Phoenix's power. If you do, return it from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | UnlessCost$ X R | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$CardPower
+Oracle:Flying, haste\nWhen Tomakul Phoenix dies, it perpetually gets +2/+2.\nAt the beginning of combat on your turn, you may pay {X}{R}, where X is Tomakul Phoenix's power. If you do, return it from your graveyard to the battlefield.

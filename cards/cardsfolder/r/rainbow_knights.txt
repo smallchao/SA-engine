@@ -1,0 +1,13 @@
+Name:Rainbow Knights
+ManaCost:W W
+Types:Summon Knights
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRand | TriggerDescription$ When Rainbow Knights comes into play, it gains protection from a random color permanently.
+SVar:TrigRand:DB$ ChooseColor | Defined$ You | Random$ True | SubAbility$ DBProt
+SVar:DBProt:DB$ Protection | Defined$ Self | Gains$ ChosenColor | Duration$ Permanent
+A:AB$ Pump | Cost$ 1 | Defined$ Self | KW$ First Strike | SpellDescription$ First strike until end of turn.
+A:AB$ GenericChoice | Cost$ W W | Defined$ You | AtRandom$ True | Choices$ DBZero,DBOne,DBTwo | SpellDescription$ +0/+0, +1/+0 or +2/+0 until end of turn chosen at random.
+SVar:DBZero:DB$ Pump | Defined$ Self | NumAtt$ +0
+SVar:DBOne:DB$ Pump | Defined$ Self | NumAtt$ +1
+SVar:DBTwo:DB$ Pump | Defined$ Self | NumAtt$ +2
+Oracle:When Rainbow Knights comes into play, it gains protection from a random color permanently.\n{1}: First strike until end of turn.\n{W}{W}: +0/+0, +1/+0 or +2/+0 until end of turn chosen at random.

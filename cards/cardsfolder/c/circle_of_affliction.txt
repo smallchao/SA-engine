@@ -1,0 +1,9 @@
+Name:Circle of Affliction
+ManaCost:1 B
+Types:Enchantment
+K:ETBReplacement:Other:ChooseColor
+SVar:ChooseColor:DB$ ChooseColor | Defined$ You | SpellDescription$ As this enchantment enters, choose a color.
+T:Mode$ DamageDone | ValidSource$ Card.ChosenColor | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever a source of the chosen color deals damage to you, you may pay {1}. If you do, target player loses 1 life and you gain 1 life.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Player | LifeAmount$ 1 | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:As this enchantment enters, choose a color.\nWhenever a source of the chosen color deals damage to you, you may pay {1}. If you do, target player loses 1 life and you gain 1 life.

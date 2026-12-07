@@ -1,0 +1,8 @@
+Name:Travel Through Caradhras
+ManaCost:5 G
+Types:Sorcery
+A:SP$ Vote | Defined$ Player | Choices$ DBRedhorn,DBMines | EachVote$ True | SubAbility$ DBExile | SpellDescription$ Council's dilemma — Starting with you, each player votes for Redhorn Pass or Mines of Moria. For each Redhorn Pass vote, search your library for a basic land card and put it onto the battlefield tapped. If you search your library this way, shuffle. For each Mines of Moria vote, return a card from your graveyard to your hand.
+SVar:DBRedhorn:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ 1 | Shuffle$ True | SpellDescription$ Redhorn Pass
+SVar:DBMines:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You | SpellDescription$ Mines of Moria
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile CARDNAME.
+Oracle:Council's dilemma — Starting with you, each player votes for Redhorn Pass or Mines of Moria. For each Redhorn Pass vote, search your library for a basic land card and put it onto the battlefield tapped. If you search your library this way, shuffle. For each Mines of Moria vote, return a card from your graveyard to your hand.\nExile Travel Through Caradhras.

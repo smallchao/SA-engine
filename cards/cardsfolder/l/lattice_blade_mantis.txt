@@ -1,0 +1,11 @@
+Name:Lattice-Blade Mantis
+ManaCost:3 G
+Types:Creature Phyrexian Insect
+PT:4/3
+K:etbCounter:OIL:2:no Condition:This creature enters with two oil counters on it.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigRemove | TriggerDescription$ Whenever this creature attacks, you may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This creature enters with two oil counters on it.\nWhenever this creature attacks, you may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn.

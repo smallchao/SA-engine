@@ -1,0 +1,8 @@
+Name:Banishing Slash
+ManaCost:W W
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Artifact,Enchantment,Creature.tapped | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact, enchantment, or tapped creature | SubAbility$ DBToken | SpellDescription$ Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance.
+SVar:DBToken:DB$ Token | TokenScript$ w_2_2_samurai_vigilance | TokenOwner$ You | ConditionCheckSVar$ Both | ConditionSVarCompare$ GE1
+SVar:Both:Count$Valid Artifact.YouCtrl/LimitMax.1/Times.EnchCount
+SVar:EnchCount:Count$Valid Enchantment.YouCtrl/LimitMax.1
+Oracle:Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance.

@@ -1,0 +1,13 @@
+Name:The Aesir Escape Valhalla
+ManaCost:2 G
+Types:Enchantment Saga
+K:Chapter:3:DBExile,DBCounter,DBReturn
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Permanent.YouOwn | ChangeNum$ 1 | Mandatory$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBGain | SpellDescription$ Exile a permanent card from your graveyard. You gain life equal to its mana value.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ Y | SpellDescription$ Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled card.
+SVar:Y:Count$ValidExile Card.ExiledWithSource$CardManaCost
+SVar:DBReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand | SubAbility$ DBSelf | SpellDescription$ Return this Saga and the exiled card to their owner's hand.
+SVar:DBSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Exile a permanent card from your graveyard. You gain life equal to its mana value.\nII — Put a number of +1/+1 counters on target creature you control equal to the mana value of the exiled card.\nIII — Return this Saga and the exiled card to their owner's hand.

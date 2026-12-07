@@ -1,0 +1,9 @@
+Name:Towashi
+ManaCost:no cost
+Types:Plane Kamigawa
+S:Mode$ Continuous | Affected$ Creature.modified+YouCtrl | AddKeyword$ Trample | AddTrigger$ TrigDrawModified | Description$ Modified creatures you control have trample and "Whenever this creature deals combat damage to a player or planeswalker, draw a card."
+SVar:TrigDrawModified:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Planeswalker | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player or planeswalker, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCounters | TriggerDescription$ Whenever chaos ensues, distribute three +1/+1 counters among one, two, or three target creatures you control.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TargetMin$ 1 | TargetMax$ 3 | CounterType$ P1P1 | CounterNum$ 3 | DividedAsYouChoose$ 3
+Oracle:Modified creatures you control have trample and "Whenever this creature deals combat damage to a player or planeswalker, draw a card." (Equipment, Auras you control, and counters are modifications.)\nWhenever chaos ensues, distribute three +1/+1 counters among one, two, or three target creatures you control.

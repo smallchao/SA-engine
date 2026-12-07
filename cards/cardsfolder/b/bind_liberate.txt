@@ -1,0 +1,16 @@
+Name:Bind
+ManaCost:1 G
+Types:Instant
+A:SP$ Counter | TargetType$ Activated | TgtPrompt$ Select target activated ability | ValidTgts$ Card | SubAbility$ DBDraw | SpellDescription$ Counter target activated ability. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+AlternateMode:Split
+Oracle:Counter target activated ability. (Mana abilities can't be targeted.)\nDraw a card.
+ALTERNATE
+Name:Liberate
+ManaCost:1 W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Creature.YouCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Exile target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBReturn | TriggerDescription$ Return that card to the battlefield under its owner's control at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.

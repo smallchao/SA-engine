@@ -1,0 +1,9 @@
+Name:Gauntlet of Power
+ManaCost:5
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ChooseCol | Description$ As this artifact enters, choose a color.
+SVar:ChooseCol:DB$ ChooseColor | Defined$ You
+S:Mode$ Continuous | Affected$ Creature.ChosenColor | AddPower$ 1 | AddToughness$ 1 | Description$ Creatures of the chosen color get +1/+1.
+T:Mode$ TapsForMana | ValidCard$ Land.Basic | Produced$ ChosenColor | Execute$ TrigMana | TriggerZones$ Battlefield | Static$ True | TriggerDescription$ Whenever a basic land is tapped for mana of the chosen color, its controller adds an additional one mana of that color.
+SVar:TrigMana:DB$ Mana | Produced$ Chosen | Defined$ TriggeredCardController
+Oracle:As this artifact enters, choose a color.\nCreatures of the chosen color get +1/+1.\nWhenever a basic land is tapped for mana of the chosen color, its controller adds an additional one mana of that color.

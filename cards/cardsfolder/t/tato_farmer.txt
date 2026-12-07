@@ -1,0 +1,8 @@
+Name:Tato Farmer
+ManaCost:2 G
+Types:Creature Zombie Mutant Peasant
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigRad | TriggerDescription$ Landfall — Whenever a land you control enters, you may get two rad counters.
+SVar:TrigRad:DB$ PutCounter | Defined$ You | CounterType$ RAD | CounterNum$ 2
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Land.ThisTurnEntered_Graveyard+ThisTurnEnteredFrom_Library | TgtZone$ Graveyard | TgtPrompt$ Select target land card in a graveyard that was milled this turn | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | GainControl$ You | SpellDescription$ Put target land card in a graveyard that was milled this turn onto the battlefield under your control tapped.
+Oracle:Landfall — Whenever a land you control enters, you may get two rad counters.\n{T}: Put target land card in a graveyard that was milled this turn onto the battlefield under your control tapped.

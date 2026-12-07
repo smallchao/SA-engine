@@ -1,0 +1,12 @@
+Name:Wagon Wrecker
+ManaCost:1 R
+Types:Creature Ogre Mercenary
+PT:2/1
+K:Menace
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever Wagon Wrecker deals combat damage to a player, a random nonland card in that player's hand perpetually gains "When you cast this spell, you lose 2 life."
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | ChoiceZone$ Hand | Choices$ Card.nonLand+OwnedBy TriggeredTarget | AtRandom$ True | RememberChosen$ True | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | Triggers$ TrigLose | Duration$ Perpetual | SubAbility$ DBClean
+SVar:TrigLose:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBLose | TriggerDescription$ When you cast this spell, you lose 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\nWhenever Wagon Wrecker deals combat damage to a player, a random nonland card in that player's hand perpetually gains "When you cast this spell, you lose 2 life."

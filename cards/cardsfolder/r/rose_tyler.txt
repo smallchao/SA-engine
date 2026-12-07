@@ -1,0 +1,13 @@
+Name:Rose Tyler
+ManaCost:1 W
+Types:Legendary Creature Human
+PT:2/2
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ Rose Tyler gets +1/+1 for each time counter on it.
+SVar:X:Count$CardCounters.TIME
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ Bad Wolf — Whenever Rose Tyler attacks, put a time counter on it for each suspended card you own and each other permanent you control with a time counter on it.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ Z
+SVar:Z:SVar$A/Plus.B
+SVar:A:Count$ValidExile Card.YouOwn+suspended
+SVar:B:Count$Valid Permanent.Other+YouCtrl+counters_GE1_TIME
+K:Doctor's companion
+Oracle:Rose Tyler gets +1/+1 for each time counter on it.\nBad Wolf — Whenever Rose Tyler attacks, put a time counter on it for each suspended card you own and each other permanent you control with a time counter on it.\nDoctor's companion (You can have two commanders if the other is the Doctor.)

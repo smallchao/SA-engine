@@ -1,0 +1,9 @@
+Name:Greater Harvester
+ManaCost:2 B B B
+Types:Creature Horror
+PT:5/6
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice a permanent.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigSac2 | TriggerDescription$ Whenever this creature deals combat damage to a player, that player sacrifices two permanents of their choice.
+SVar:TrigSac2:DB$ Sacrifice | Defined$ TriggeredTarget | SacValid$ Permanent | Amount$ 2
+Oracle:At the beginning of your upkeep, sacrifice a permanent.\nWhenever this creature deals combat damage to a player, that player sacrifices two permanents of their choice.

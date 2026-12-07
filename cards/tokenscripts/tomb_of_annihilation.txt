@@ -1,0 +1,15 @@
+Name:Tomb of Annihilation
+ManaCost:no cost
+Types:Dungeon
+K:Dungeon:TrappedEntry,VeilsOfFear,Oubliette,SandfallCell,CradleOfTheDeathGod
+SVar:TrappedEntry:DB$ LoseLife | RoomName$ Trapped Entry | Defined$ Player | LifeAmount$ 1 | NextRoom$ VeilsOfFear,Oubliette
+SVar:VeilsOfFear:DB$ RepeatEach | RoomName$ Veils of Fear | RepeatPlayers$ Player | RepeatSubAbility$ DBVeilsEach | NextRoom$ SandfallCell
+SVar:DBVeilsEach:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 2 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Remembered
+SVar:Oubliette:DB$ Discard | RoomName$ Oubliette | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBOublietteSac1 | NextRoom$ CradleOfTheDeathGod
+SVar:DBOublietteSac1:DB$ Sacrifice | SacValid$ Creature | SubAbility$ DBOublietteSac2
+SVar:DBOublietteSac2:DB$ Sacrifice | SacValid$ Artifact | SubAbility$ DBOublietteSac3
+SVar:DBOublietteSac3:DB$ Sacrifice | SacValid$ Land
+SVar:SandfallCell:DB$ RepeatEach | RoomName$ Sandfall Cell | RepeatPlayers$ Player | RepeatSubAbility$ DBSandfallEach | NextRoom$ CradleOfTheDeathGod
+SVar:DBSandfallEach:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 2 | UnlessCost$ Sac<1/Creature,Artifact,Land> | UnlessPayer$ Remembered
+SVar:CradleOfTheDeathGod:DB$ Token | RoomName$ Cradle of the Death God | TokenScript$ b_4_4_god_horror_deathtouch_the_atropal
+Oracle:

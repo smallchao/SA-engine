@@ -1,0 +1,11 @@
+Name:Targ Nar, Demon-Fang Gnoll
+ManaCost:R G
+Types:Legendary Creature Gnoll
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE6 | Execute$ TrigPump | TriggerDescription$ Pack tactics — Whenever Targ Nar attacks, if you attacked with creatures with total power 6 or greater this combat, attacking creatures get +1/+0 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.attacking | NumAtt$ +1
+SVar:X:Count$Valid Creature.attacking+YouCtrl$CardPower
+A:AB$ Pump | Cost$ 2 R G | Defined$ Self | NumAtt$ Y | NumDef$ Z | SpellDescription$ Double Targ Nar's power and toughness until end of turn.
+SVar:Y:Count$CardPower
+SVar:Z:Count$CardToughness
+Oracle:Pack tactics — Whenever Targ Nar attacks, if you attacked with creatures with total power 6 or greater this combat, attacking creatures get +1/+0 until end of turn.\n{2}{R}{G}: Double Targ Nar's power and toughness until end of turn.

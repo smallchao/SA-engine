@@ -1,0 +1,8 @@
+Name:Drafna's Restoration
+ManaCost:U
+Types:Sorcery
+A:SP$ Effect | ValidTgts$ Player | TgtPrompt$ Select target player | RememberObjects$ Targeted | SubAbility$ DBTop | SpellDescription$ Put any number of target artifact cards from target player's graveyard on top of their library in any order.
+SVar:DBTop:DB$ ChangeZone | ValidTgts$ Artifact.TargetedPlayerOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target artifact cards in that player's graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | SubAbility$ DBCleanup
+SVar:X:Count$ValidGraveyard Artifact
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put any number of target artifact cards from target player's graveyard on top of their library in any order.

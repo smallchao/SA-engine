@@ -1,0 +1,13 @@
+Name:Contaminant Grafter
+ManaCost:4 G
+Types:Creature Phyrexian Druid
+PT:5/5
+K:Trample
+K:Toxic:1
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigProlif | TriggerDescription$ Whenever one or more creatures you control deal combat damage to one or more players, proliferate.
+SVar:TrigProlif:DB$ Proliferate
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ Corrupted — At the beginning of your end step, if an opponent has three or more poison counters, draw a card, then you may put a land card from your hand onto the battlefield.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Hidden$ True | Optional$ True
+SVar:X:PlayerCountOpponents$HasPropertyIsCorrupted
+Oracle:Trample, toxic 1\nWhenever one or more creatures you control deal combat damage to one or more players, proliferate.\nCorrupted — At the beginning of your end step, if an opponent has three or more poison counters, draw a card, then you may put a land card from your hand onto the battlefield.

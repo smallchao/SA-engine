@@ -1,0 +1,32 @@
+Name:Cosima, God of the Voyage
+ManaCost:2 U
+Types:Legendary Creature God
+PT:2/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, you may exile Cosima. If you do, it gains "Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it."
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | Triggers$ TrigLand | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigLand:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Command | CheckSVar$ IsExiled | SVarCompare$ GE1 | Execute$ DBChoose | TriggerDescription$ Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it.
+SVar:IsExiled:Count$ValidExile Card.IsRemembered
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBPutVoyage,DBReturn
+SVar:DBPutVoyage:DB$ PutCounter | Defined$ Remembered | CounterType$ VOYAGE | CounterNum$ 1 | SpellDescription$ Put a voyage counter on Cosima.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBPutP1P1 | SpellDescription$ Return Cosima to the battlefield with X +1/+1 counters on it and draw X cards.
+SVar:DBPutP1P1:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBExileEff
+SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:X:Remembered$CardCounters.VOYAGE
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:Modal
+Oracle:At the beginning of your upkeep, you may exile Cosima. If you do, it gains "Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it."
+ALTERNATE
+Name:The Omenkeel
+ManaCost:1 U
+Types:Legendary Artifact Vehicle
+PT:3/3
+T:Mode$ DamageDone | ValidSource$ Vehicle.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever a Vehicle you control deals combat damage to a player, that player exiles that many cards from the top of their library. You may play lands from among those cards for as long as they remain exiled.
+SVar:TrigExile:DB$ Dig | Defined$ TriggeredTarget | DigNum$ X | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBPlay
+SVar:X:TriggerCount$DamageAmount
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Land.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command | Description$ You may play lands from among those cards for as long as they remain exiled.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Crew:1
+Oracle:Whenever a Vehicle you control deals combat damage to a player, that player exiles that many cards from the top of their library. You may play lands from among those cards for as long as they remain exiled.\nCrew 1

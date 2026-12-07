@@ -1,0 +1,8 @@
+Name:Curious Inquiry
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigInvestigate | Description$ Enchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, investigate."
+SVar:TrigInvestigate:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBInvestigate | TriggerDescription$ Whenever this creature deals combat damage to a player, investigate.
+SVar:DBInvestigate:DB$ Investigate
+Oracle:Enchant creature\nEnchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, investigate." (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")

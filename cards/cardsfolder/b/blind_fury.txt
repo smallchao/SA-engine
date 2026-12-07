@@ -1,0 +1,9 @@
+Name:Blind Fury
+ManaCost:2 R R
+Types:Instant
+A:SP$ AnimateAll | ValidCards$ Creature | RemoveKeywords$ Trample | Duration$ UntilEndOfTurn | SubAbility$ DBEffect | SpellDescription$ All creatures lose trample until end of turn. If a creature would deal combat damage to a creature this turn, it deals double that damage to that creature instead.
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ RDouble | Duration$ UntilEndOfTurn
+SVar:RDouble:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Creature | ValidTarget$ Creature | IsCombat$ True | ReplaceWith$ DBDouble | Description$ If a creature would deal combat damage to a creature this turn, it deals double that damage to that creature instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+Oracle:All creatures lose trample until end of turn. If a creature would deal combat damage to a creature this turn, it deals double that damage to that creature instead.

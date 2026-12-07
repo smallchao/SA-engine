@@ -1,0 +1,8 @@
+Name:Murasa
+ManaCost:no cost
+Types:Plane Zendikar
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.nonToken | TriggerZones$ Command | OptionalDecider$ TriggeredCardController | Execute$ TrigSearch | TriggerDescription$ Whenever a nontoken creature enters, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | ChangeNum$ 1 | Tapped$ True | DefinedPlayer$ TriggeredCardController | Chooser$ TriggeredCardController | Shuffle$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigAnimate | TriggerDescription$ Whenever chaos ensues, target land becomes a 4/4 creature that's still a land.
+SVar:TrigAnimate:DB$ Animate | ValidTgts$ Land | TgtPrompt$ Select target land | Power$ 4 | Toughness$ 4 | Types$ Creature | Duration$ Permanent
+Oracle:Whenever a nontoken creature enters, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.\nWhenever chaos ensues, target land becomes a 4/4 creature that's still a land.

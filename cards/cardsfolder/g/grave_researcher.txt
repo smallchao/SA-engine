@@ -1,0 +1,19 @@
+Name:Grave Researcher
+ManaCost:2 B
+Types:Creature Troll Warlock
+PT:3/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1 | SubAbility$ DBPrepare
+SVar:DBPrepare:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared | ConditionCheckSVar$ X | ConditionSVarCompare$ GE3
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+AlternateMode:Prepare
+Oracle:At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Reanimate
+ManaCost:B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBLose | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.

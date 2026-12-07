@@ -1,0 +1,14 @@
+Name:Valgavoth, the Lifeline
+ManaCost:2 W
+Types:Legendary Creature Insect Angel
+PT:2/4
+K:Flying
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPumpAll | TriggerDescription$ Whenever you gain life, creature cards in your hand and graveyard perpetually get +1/+1.
+SVar:TrigPumpAll:DB$ PumpAll | ValidCards$ Creature.YouOwn | PumpZone$ Hand,Graveyard | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+S:Mode$ Continuous | Affected$ Creature.YouOwn | MayPlay$ True | EffectZone$ Battlefield | AffectedZone$ Graveyard | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as you've gained life this turn, you may cast creature spells from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it.
+SVar:X:Count$LifeYouGainedThisTurn
+T:Mode$ SpellCast | ValidCard$ Card | ValidSA$ Spell.MayPlaySource | Static$ True | Execute$ ReplEffAddCounter | TriggerZones$ Battlefield
+SVar:ReplEffAddCounter:DB$ Effect | ReplacementEffects$ EntersWithCounter | RememberObjects$ TriggeredCard | ExileOnMoved$ Stack
+SVar:EntersWithCounter:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ ETBAddCounter | ReplacementResult$ Updated | Description$ That creature enters with a finality counter on it.
+SVar:ETBAddCounter:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1 | ETB$ True
+Oracle:Flying\nWhenever you gain life, creature cards in your hand and graveyard perpetually get +1/+1.\nAs long as you've gained life this turn, you may cast creature spells from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it.

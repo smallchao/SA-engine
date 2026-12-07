@@ -1,0 +1,9 @@
+Name:Combine Guildmage
+ManaCost:G U
+Types:Creature Merfolk Wizard
+PT:2/2
+A:AB$ Effect | Cost$ 1 G T | ReplacementEffects$ ETBCounter | Duration$ UntilEndOfTurn | SpellDescription$ This turn, each creature you control enters with an additional +1/+1 counter on it.
+SVar:ETBCounter:Event$ Moved | ValidCard$ Creature.YouCtrl | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBCounterPut | EffectZone$ Command | Description$ Each creature you control enters with an additional +1/+1 counter on it.
+SVar:ETBCounterPut:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ MoveCounter | Cost$ 1 U T | ValidTgts$ Creature.YouCtrl | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target creatures you control | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Move a +1/+1 counter from target creature you control onto another target creature you control.
+Oracle:{1}{G}, {T}: This turn, each creature you control enters with an additional +1/+1 counter on it.\n{1}{U}, {T}: Move a +1/+1 counter from target creature you control onto another target creature you control.

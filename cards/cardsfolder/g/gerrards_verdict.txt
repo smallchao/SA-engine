@@ -1,0 +1,8 @@
+Name:Gerrard's Verdict
+ManaCost:W B
+Types:Sorcery
+A:SP$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 2 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBGain | SpellDescription$ Target player discards two cards. You gain 3 life for each land card discarded this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Count$ValidAll Land.IsRemembered/Times.3
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player discards two cards. You gain 3 life for each land card discarded this way.

@@ -1,0 +1,9 @@
+Name:Trusty Retriever
+ManaCost:3 W
+Types:Creature Dog
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounter,DBReturn
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on this creature.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Artifact.YouOwn,Enchantment.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact or enchantment card in your graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target artifact or enchantment card from your graveyard to your hand.
+Oracle:When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• Return target artifact or enchantment card from your graveyard to your hand.

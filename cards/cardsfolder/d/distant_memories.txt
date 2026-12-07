@@ -1,0 +1,9 @@
+Name:Distant Memories
+ManaCost:2 U U
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBChoice | SpellDescription$ Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.
+SVar:DBChoice:DB$ GenericChoice | Defined$ Opponent | Choices$ DBHand,DBDraw | SubAbility$ DBCleanup
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SpellDescription$ Opponent puts the exiled card into their hand.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SpellDescription$ Opponent draws three cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.

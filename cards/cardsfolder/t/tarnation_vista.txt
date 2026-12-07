@@ -1,0 +1,9 @@
+Name:Tarnation Vista
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ This land enters tapped. As it enters, choose a color.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseColor | Defined$ You
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of the chosen color.
+A:AB$ Mana | Cost$ 1 T | Produced$ Special EachColorAmong_Valid Permanent.MonoColor+YouCtrl | SpellDescription$ For each color among monocolored permanents you control, add one mana of that color.
+Oracle:This land enters tapped. As it enters, choose a color.\n{T}: Add one mana of the chosen color.\n{1}, {T}: For each color among monocolored permanents you control, add one mana of that color.

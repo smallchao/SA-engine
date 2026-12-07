@@ -1,0 +1,12 @@
+Name:Peema Trailblazer
+ManaCost:2 G
+Types:Creature Elephant Warrior
+PT:3/3
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigEnergy | TriggerDescription$ Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+A:AB$ PutCounter | Cost$ PayEnergy<6> | Exhaust$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBDraw | SpellDescription$ Exhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y
+SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardPower
+Oracle:Trample\nWhenever this creature deals combat damage to a player, you get that many {E} (energy counters).\nExhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control. (Activate each exhaust ability only once.)

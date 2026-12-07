@@ -1,0 +1,10 @@
+Name:Temur Charm
+ManaCost:G U R
+Types:Instant
+A:SP$ Charm | Choices$ DBFight,DBCounter,DBNoBlock | CharmNum$ 1
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBFightIt | SpellDescription$ Target creature you control gets +1/+1 until end of turn. It fights target creature you don't control.
+SVar:DBFightIt:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ 3 | UnlessPayer$ TargetedController | SpellDescription$ Counter target spell unless its controller pays {3}.
+SVar:DBNoBlock:DB$ Effect | StaticAbilities$ STNoBlock | SpellDescription$ Creatures with power 3 or less can't block this turn.
+SVar:STNoBlock:Mode$ CantBlock | ValidCard$ Creature.powerLE3 | EffectZone$ Command | Description$ Creatures with power 3 or less can't block this turn.
+Oracle:Choose one —\n• Target creature you control gets +1/+1 until end of turn. It fights target creature you don't control.\n• Counter target spell unless its controller pays {3}.\n• Creatures with power 3 or less can't block this turn.

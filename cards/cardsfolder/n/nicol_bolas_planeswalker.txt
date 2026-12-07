@@ -1,0 +1,10 @@
+Name:Nicol Bolas, Planeswalker
+ManaCost:4 U B B R
+Types:Legendary Planeswalker Bolas
+Loyalty:5
+A:AB$ Destroy | Cost$ AddCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonCreature | TgtPrompt$ Select target noncreature permanent | SpellDescription$ Destroy target noncreature permanent.
+A:AB$ GainControl | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Gain control of target creature.
+A:AB$ DealDamage | Cost$ SubCounter<9/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | NumDmg$ 7 | SubAbility$ DBDiscard | SpellDescription$ Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice.
+SVar:DBDiscard:DB$ Discard | Defined$ TargetedOrController | NumCards$ 7 | Mode$ TgtChoose | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ TargetedOrController | Amount$ 7 | SacValid$ Permanent
+Oracle:[+3]: Destroy target noncreature permanent.\n[−2]: Gain control of target creature.\n[−9]: Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice.

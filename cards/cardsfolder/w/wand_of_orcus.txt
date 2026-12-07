@@ -1,0 +1,11 @@
+Name:Wand of Orcus
+ManaCost:2 B
+Types:Legendary Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDeath | TriggerDescription$ Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.
+T:Mode$ Blocks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDeath | TriggerDescription$ Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.
+SVar:TrigDeath:DB$ PumpAll | ValidCards$ Creature.EquippedBy,Zombie.YouCtrl | KW$ Deathtouch
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigZombies | TriggerDescription$ Whenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.
+SVar:TrigZombies:DB$ Token | TokenAmount$ X | TokenScript$ b_2_2_zombie | TokenOwner$ You
+SVar:X:TriggerCount$DamageAmount
+K:Equip:3
+Oracle:Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.\nWhenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.\nEquip {3}

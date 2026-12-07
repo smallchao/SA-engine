@@ -1,0 +1,10 @@
+Name:Lost in the Maze
+ManaCost:X U U
+Types:Enchantment
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature | TargetMin$ X | TargetMax$ X | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted.YouDontCtrl | CounterType$ STUN | CounterNum$ 1
+SVar:X:Count$xPaid
+S:Mode$ Continuous | Affected$ Creature.tapped+YouCtrl | AddKeyword$ Hexproof | Description$ Tapped creatures you control have hexproof.
+Oracle:Flash\nWhen this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nTapped creatures you control have hexproof.

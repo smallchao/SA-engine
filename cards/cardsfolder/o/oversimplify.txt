@@ -1,0 +1,9 @@
+Name:Oversimplify
+ManaCost:3 G U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBRepeat | SpellDescription$ Exile all creatures. Each player creates a 0/0 green and blue Fractal creature token and puts a number of +1/+1 counters on it equal to the total power of creatures they controlled that were exiled this way.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBToken | SubAbility$ DBCleanup
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gu_0_0_fractal | TokenOwner$ RememberedPlayer | WithCountersType$ P1P1 | WithCountersAmount$ X
+SVar:X:RememberedLKI$Valid Card.ControlledBy RememberedPlayer$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all creatures. Each player creates a 0/0 green and blue Fractal creature token and puts a number of +1/+1 counters on it equal to the total power of creatures they controlled that were exiled this way.

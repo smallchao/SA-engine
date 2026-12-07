@@ -1,0 +1,9 @@
+Name:Blood Hustler
+ManaCost:1 B
+Types:Creature Vampire Rogue
+PT:1/1
+T:Mode$ CommitCrime | ValidPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigCounter | TriggerDescription$ Whenever you commit a crime, put a +1/+1 counter on this creature. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ LoseLife | Cost$ 3 B | ValidTgts$ Opponent | LifeAmount$ 1 | SubAbility$ DBGain | SpellDescription$ Target opponent loses 1 life and you gain 1 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:Whenever you commit a crime, put a +1/+1 counter on this creature. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\n{3}{B}: Target opponent loses 1 life and you gain 1 life.

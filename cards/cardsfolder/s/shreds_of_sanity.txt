@@ -1,0 +1,8 @@
+Name:Shreds of Sanity
+ManaCost:2 R
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Instant.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBSorcery | SpellDescription$ Return up to one target instant card and up to one target sorcery card from your graveyard to your hand, then discard a card. Exile Shreds of Sanity.
+SVar:DBSorcery:DB$ ChangeZone | ValidTgts$ Sorcery.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Return up to one target instant card and up to one target sorcery card from your graveyard to your hand, then discard a card. Exile Shreds of Sanity.

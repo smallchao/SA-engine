@@ -1,0 +1,7 @@
+Name:Mask of the Mimic
+ManaCost:U
+Types:Instant
+S:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Spell | Cost$ Sac<1/Creature> | EffectZone$ All | Description$ As an additional cost to cast this spell, sacrifice a creature.
+A:SP$ Pump | ValidTgts$ Creature.nonToken | TgtPrompt$ Select target nontoken creature | SubAbility$ DBSearch | SpellDescription$ Search your library for a card with the same name as target nontoken creature, put that card onto the battlefield, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ 1 | Shuffle$ True
+Oracle:As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card with the same name as target nontoken creature, put that card onto the battlefield, then shuffle.

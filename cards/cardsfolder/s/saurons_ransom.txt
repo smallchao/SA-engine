@@ -1,0 +1,9 @@
+Name:Sauron's Ransom
+ManaCost:1 U B
+Types:Instant
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBPiles | SpellDescription$ Choose an opponent. They look at the top four cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you.
+SVar:DBPiles:DB$ TwoPiles | Separator$ ChosenPlayer | Chooser$ You | Defined$ You | DefinedCards$ Top_4_OfLibrary | FaceDown$ One | ChosenPile$ DBHand | UnchosenPile$ DBGrave | SubAbility$ DBRing
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard
+SVar:DBRing:DB$ RingTemptsYou
+Oracle:Choose an opponent. They look at the top four cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you.

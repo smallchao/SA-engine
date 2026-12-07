@@ -1,0 +1,26 @@
+Name:Optimus Prime, Hero
+ManaCost:3 U R W
+Types:Legendary Artifact Creature Robot
+PT:4/8
+K:More Than Meets the Eye:2 U R W
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigBolster | TriggerDescription$ At the beginning of each end step, bolster 1.
+SVar:TrigBolster:DB$ PutCounter | Bolster$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Optimus Prime dies, return it to the battlefield converted under its owner's control.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {2}{U}{R}{W} (You may cast this card converted for {2}{U}{R}{W}.)\nAt the beginning of each end step, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)\nWhen Optimus Prime dies, return it to the battlefield converted under its owner's control.
+ALTERNATE
+Name:Optimus Prime, Autobot Leader
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:white,blue,red
+PT:6/8
+K:Living metal
+K:Trample
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBolster2 | TriggerDescription$ Whenever you attack, bolster 2. The chosen creature gains trample until end of turn. When that creature deals combat damage to a player this turn, convert Optimus Prime.
+SVar:TrigBolster2:DB$ PutCounter | Bolster$ 2 | RememberCountered$ True | SubAbility$ DBTrample
+SVar:DBTrample:DB$ Pump | Defined$ Remembered | KW$ Trample | Duration$ UntilEndOfTurn | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Player | CombatDamage$ True | ThisTurn$ True | Execute$ DBConvert | SubAbility$ DBCleanup
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nTrample\nWhenever you attack, bolster 2. The chosen creature gains trample until end of turn. When that creature deals combat damage to a player this turn, convert Optimus Prime.

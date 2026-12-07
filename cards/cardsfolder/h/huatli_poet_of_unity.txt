@@ -1,0 +1,24 @@
+Name:Huatli, Poet of Unity
+ManaCost:2 G
+Types:Legendary Creature Human Warrior Bard
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ 1 | Reveal$ True
+A:AB$ ChangeZone | Cost$ 3 RW RW | SorcerySpeed$ True | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:When Huatli enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n{3}{R/W}{R/W}: Exile Huatli, then return her to the battlefield transformed under her owner's control. Activate only as a sorcery.
+ALTERNATE
+Name:Roar of the Fifth People
+ManaCost:no cost
+Types:Enchantment Saga
+Colors:white,red,green
+K:Chapter:4:DBToken,DBGain,DBSearch,DBPump
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ g_3_3_dinosaur | TokenOwner$ You | SpellDescription$ Create two 3/3 green Dinosaur creature tokens.
+SVar:DBGain:DB$ Animate | Defined$ Self | staticAbilities$ STMana | Duration$ Permanent | SpellDescription$ This Saga gains "Creatures you control have '{T}: Add {R}, {G}, or {W}.'"
+SVar:STMana:Mode$ Continuous | Affected$ Creature.YouCtrl | AddAbility$ ManaAb | Description$ Creatures you control have "{T}: Add {R}, {G}, or {W}."
+SVar:ManaAb:AB$ Mana | Cost$ T | Produced$ Combo R G W | SpellDescription$ Add {R}, {G}, or {W}.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Dinosaur | ChangeNum$ 1 | Reveal$ True | SpellDescription$ Search your library for a Dinosaur card, reveal it, put it into your hand, then shuffle.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Dinosaur.YouCtrl | KW$ Double Strike & Trample | SpellDescription$ Dinosaurs you control gain double strike and trample until end of turn.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Create two 3/3 green Dinosaur creature tokens.\nII — This Saga gains "Creatures you control have '{T}: Add {R}, {G}, or {W}.'"\nIII — Search your library for a Dinosaur card, reveal it, put it into your hand, then shuffle.\nIV — Dinosaurs you control gain double strike and trample until end of turn.

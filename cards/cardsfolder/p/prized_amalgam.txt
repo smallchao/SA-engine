@@ -1,0 +1,9 @@
+Name:Prized Amalgam
+ManaCost:1 U B
+Types:Creature Zombie
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Graveyard | Destination$ Battlefield | ValidCard$ Creature.YouOwn | TriggerZones$ Graveyard | Execute$ TrigDelay | TriggerDescription$ Whenever a creature enters, if it entered from your graveyard or you cast it from your graveyard, return this card from your graveyard to the battlefield tapped at the beginning of the next end step.
+T:Mode$ ChangesZone | Origin$ Stack | Destination$ Battlefield | ValidCard$ Creature.wasCastFromYourGraveyardByYou | TriggerZones$ Graveyard | Execute$ TrigDelay | Secondary$ True
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ Self | TriggerDescription$ Return this card from your graveyard to the battlefield tapped at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Whenever a creature enters, if it entered from your graveyard or you cast it from your graveyard, return this card from your graveyard to the battlefield tapped at the beginning of the next end step.

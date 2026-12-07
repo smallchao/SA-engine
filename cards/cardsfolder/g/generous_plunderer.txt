@@ -1,0 +1,14 @@
+Name:Generous Plunderer
+ManaCost:1 R
+Types:Creature Human Rogue
+PT:2/2
+K:Menace
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ At the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | Optional$ True | RememberTokens$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ TrigOpp | SubAbility$ DBClean | TriggerDescription$ When you do, target opponent creates a tapped Treasure token.
+SVar:TrigOpp:DB$ Token | ValidTgts$ Opponent | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ Targeted | TokenTapped$ True
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredDefendingPlayer | NumDmg$ X
+SVar:X:Count$Valid Artifact.ControlledBy TriggeredDefendingPlayer
+Oracle:Menace\nAt the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.\nWhenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.

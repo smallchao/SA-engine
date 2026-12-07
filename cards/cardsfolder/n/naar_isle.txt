@@ -1,0 +1,10 @@
+Name:Naar Isle
+ManaCost:no cost
+Types:Plane Wildfire
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigFlame | TriggerDescription$ At the beginning of your upkeep, put a flame counter on Naar Isle, then Naar Isle deals damage to you equal to the number of flame counters on it.
+SVar:TrigFlame:DB$ PutCounter | Defined$ Self | CounterType$ FLAME | CounterNum$ 1 | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ X
+SVar:X:Count$CardCounters.FLAME
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, Naar Isle deals 3 damage to target player or planeswalker.
+SVar:TrigChaos:DB$ DealDamage | ValidTgts$ Player,Planeswalker | NumDmg$ 3
+Oracle:At the beginning of your upkeep, put a flame counter on Naar Isle, then Naar Isle deals damage to you equal to the number of flame counters on it.\nWhenever chaos ensues, Naar Isle deals 3 damage to target player or planeswalker.

@@ -1,0 +1,13 @@
+Name:Oko, the Ringleader
+ManaCost:2 G U
+Types:Legendary Planeswalker Oko
+Loyalty:3
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigClone | TriggerDescription$ At the beginning of combat on your turn, Oko becomes a copy of up to one target creature you control until end of turn, except he has hexproof.
+SVar:TrigClone:DB$ Clone | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | Duration$ UntilEndOfTurn | AddKeywords$ Hexproof
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards. If you've committed a crime this turn, discard a card. Otherwise, discard two cards.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ Crime | Mode$ TgtChoose
+SVar:Crime:Count$CommittedCrimeThisTurn.1.2
+A:AB$ Token | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ g_3_3_elk | TokenOwner$ You | SpellDescription$ Create a 3/3 green Elk creature token.
+A:AB$ RepeatEach | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | RepeatCards$ Permanent.nonLand+YouCtrl+Other | Zone$ Battlefield | RepeatSubAbility$ DBCopy | SpellDescription$ For each other nonland permanent you control, create a token that's a copy of that permanent.
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered
+Oracle:At the beginning of combat on your turn, Oko becomes a copy of up to one target creature you control until end of turn, except he has hexproof.\n[+1]: Draw two cards. If you've committed a crime this turn, discard a card. Otherwise, discard two cards.\n[−1]: Create a 3/3 green Elk creature token.\n[−5]: For each other nonland permanent you control, create a token that's a copy of that permanent.

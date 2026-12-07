@@ -1,0 +1,12 @@
+Name:Liesa, Forgotten Archangel
+ManaCost:2 W W B
+Types:Legendary Creature Angel
+PT:4/5
+K:Flying
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ Whenever another nontoken creature you control dies, return that card to its owner's hand at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredNewCardLKICopy | Execute$ DBReturn | TriggerDescription$ Return that card to its owner's hand at the beginning of the next end step.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Hand
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a creature an opponent controls would die, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Flying, lifelink\nWhenever another nontoken creature you control dies, return that card to its owner's hand at the beginning of the next end step.\nIf a creature an opponent controls would die, exile it instead.

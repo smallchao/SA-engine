@@ -1,0 +1,12 @@
+Name:Koth of the Hammer
+ManaCost:2 R R
+Types:Legendary Planeswalker Koth
+Loyalty:3
+A:AB$ Untap | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Mountain | TgtPrompt$ Select target Mountain | SubAbility$ DBAnimate | SpellDescription$ Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ 4 | Toughness$ 4 | Types$ Creature,Elemental | Colors$ Red | OverwriteColors$ True | Duration$ UntilEndOfTurn
+A:AB$ Mana | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | Produced$ R | Amount$ X | SpellDescription$ Add {R} for each Mountain you control.
+SVar:X:Count$Valid Mountain.YouCtrl
+A:AB$ Effect | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Koth of the Hammer | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Mountains you control have '{T}: This land deals 1 damage to any target.'"
+SVar:STEmblem:Mode$ Continuous | Affected$ Mountain.YouCtrl | AddAbility$ ABPing | EffectZone$ Command | Description$ Mountains you control have "{T}: This land deals 1 damage to any target."
+SVar:ABPing:AB$ DealDamage | Cost$ T | ValidTgts$ Any | NumDmg$ 1 | SpellDescription$ This land deals 1 damage to any target.
+Oracle:[+1]: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.\n[−2]: Add {R} for each Mountain you control.\n[−5]: You get an emblem with "Mountains you control have '{T}: This land deals 1 damage to any target.'"

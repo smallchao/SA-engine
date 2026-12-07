@@ -1,0 +1,8 @@
+Name:Aggressive Biomancy
+ManaCost:X X G U
+Types:Sorcery
+A:SP$ CopyPermanent | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumCopies$ X | AddTriggers$ TrigFight | SpellDescription$ Create X tokens that are copies of target creature you control, except they have "When this token enters, it fights up to one target creature you don't control."
+SVar:TrigFight:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBFight | TriggerDescription$ When this token enters, it fights up to one target creature you don't control.
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select up to one target creature you don't control | TargetMin$ 0 | TargetMax$ 1
+SVar:X:Count$xPaid
+Oracle:Create X tokens that are copies of target creature you control, except they have "When this token enters, it fights up to one target creature you don't control."

@@ -1,0 +1,10 @@
+Name:Shaper Parasite
+ManaCost:1 U U
+Types:Creature Illusion
+PT:2/3
+K:Morph:2 U
+T:Mode$ TurnFaceUp | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When this creature is turned face up, target creature gets +2/-2 or -2/+2 until end of turn.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Creature | Defined$ You | Choices$ DBPlusMinus,DBMinusPlus
+SVar:DBPlusMinus:DB$ Pump | Defined$ ParentTarget | NumAtt$ +2 | NumDef$ -2 | SpellDescription$ +2/-2
+SVar:DBMinusPlus:DB$ Pump | Defined$ ParentTarget | NumAtt$ -2 | NumDef$ +2 | SpellDescription$ -2/+2
+Oracle:Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature gets +2/-2 or -2/+2 until end of turn.

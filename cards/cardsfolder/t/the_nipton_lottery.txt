@@ -1,0 +1,8 @@
+Name:The Nipton Lottery
+ManaCost:2 B R
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Creature | AtRandom$ True | RememberChosen$ True | SubAbility$ DBControl | SpellDescription$ Choose a creature at random. You gain control of that creature until end of turn. Untap it. It gains haste until end of turn. Then destroy all other creatures.
+SVar:DBControl:DB$ GainControl | Defined$ Remembered | NewController$ You | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.!IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a creature at random. You gain control of that creature until end of turn. Untap it. It gains haste until end of turn. Then destroy all other creatures.

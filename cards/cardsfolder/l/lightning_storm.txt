@@ -1,0 +1,8 @@
+Name:Lightning Storm
+ManaCost:1 R R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | SpellDescription$ CARDNAME deals X damage to any target, where X is 3 plus the number of charge counters on CARDNAME.
+SVar:X:Count$CardCounters.CHARGE/Plus.3
+A:AB$ PutCounter | Cost$ Discard<1/Land> | ActivationZone$ Stack | Activator$ Player | Defined$ Self | CounterType$ CHARGE | CounterNum$ 2 | SubAbility$ DBChange | SpellDescription$ Put two charge counters on CARDNAME. You may choose a new target for it. Any player may activate this ability but only if CARDNAME is on the stack.
+SVar:DBChange:DB$ ChangeTargets | Defined$ Self | Optional$ True
+Oracle:Lightning Storm deals X damage to any target, where X is 3 plus the number of charge counters on Lightning Storm.\nDiscard a land card: Put two charge counters on Lightning Storm. You may choose a new target for it. Any player may activate this ability but only if Lightning Storm is on the stack.

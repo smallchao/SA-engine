@@ -1,0 +1,11 @@
+Name:Malakir Bloodwitch
+ManaCost:3 B B
+Types:Creature Vampire Shaman
+PT:4/4
+K:Flying
+K:Protection from white
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature enters, each opponent loses life equal to the number of Vampires you control. You gain life equal to the life lost this way.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ AFLifeLost
+SVar:X:Count$Valid Vampire.YouCtrl
+Oracle:Flying, protection from white\nWhen this creature enters, each opponent loses life equal to the number of Vampires you control. You gain life equal to the life lost this way.

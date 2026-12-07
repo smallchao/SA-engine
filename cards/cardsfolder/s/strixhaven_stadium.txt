@@ -1,0 +1,13 @@
+Name:Strixhaven Stadium
+ManaCost:3
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ C | SubAbility$ DBPoint | SpellDescription$ Add {C}. Put a point counter on this artifact.
+SVar:DBPoint:DB$ PutCounter | Defined$ Self | CounterType$ POINT | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Creature | ValidTarget$ You | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever a creature deals combat damage to you, remove a point counter from this artifact.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ POINT | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPoint | TriggerDescription$ Whenever a creature you control deals combat damage to an opponent, put a point counter on this artifact. Then if it has ten or more point counters on it, remove them all and that player loses the game.
+SVar:TrigPoint:DB$ PutCounter | Defined$ Self | CounterType$ POINT | CounterNum$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LosesGame | Defined$ TriggeredTarget | ConditionCheckSVar$ Points | ConditionSVarCompare$ GE10 | SubAbility$ DBRemoveAll
+SVar:DBRemoveAll:DB$ RemoveCounter | Defined$ Self | CounterType$ POINT | CounterNum$ All | ConditionCheckSVar$ Points | ConditionSVarCompare$ GE10
+SVar:Points:Count$CardCounters.POINT
+Oracle:{T}: Add {C}. Put a point counter on this artifact.\nWhenever a creature deals combat damage to you, remove a point counter from this artifact.\nWhenever a creature you control deals combat damage to an opponent, put a point counter on this artifact. Then if it has ten or more point counters on it, remove them all and that player loses the game.

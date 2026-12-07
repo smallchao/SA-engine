@@ -1,0 +1,17 @@
+Name:Asmoranomardicadaistinaculdacar's Kitchen
+ManaCost:no cost
+Types:Plane Hell
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigFood | TriggerDescription$ Whenever you planeswalk here and whenever a creature enters under your control, create a Food token.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Command | Execute$ TrigFood | Secondary$ True | TriggerDescription$ Whenever you planeswalk here and whenever a creature enters under your control, create a Food token.
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever you gain life, target opponent loses that much life.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ X
+SVar:X:TriggerCount$LifeAmount
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigSac | TriggerDescription$ Whenever Chaos ensues, you may sacrifice any number of artifacts or creatures. Draw that many cards and lose that much life.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Artifact,Creature | Amount$ Z | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:Z:Count$Valid Artifact.YouCtrl,Creature.YouCtrl
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBLoseLife
+SVar:DBLoseLife:DB$ LoseLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Remembered$Amount
+Oracle:Whenever you planeswalk here and whenever a creature enters under your control, create a Food token.\nWhenever you gain life, target opponent loses that much life.\nWhenever Chaos ensues, you may sacrifice any number of artifacts or creatures. Draw that many cards and lose that much life.

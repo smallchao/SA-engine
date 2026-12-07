@@ -1,0 +1,8 @@
+Name:Crazed Armodon
+ManaCost:2 G G
+Types:Creature Elephant
+PT:3/3
+A:AB$ Pump | Cost$ G | Defined$ Self | NumAtt$ +3 | KW$ Trample | ActivationLimit$ 1 | SubAbility$ DBDelay | SpellDescription$ This creature gets +3/+0 and gains trample until end of turn. Destroy this creature at the beginning of the next end step. Activate only once each turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Self | Execute$ DBDestroy | TriggerDescription$ Destroy this creature at the beginning of the next end step.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+Oracle:{G}: This creature gets +3/+0 and gains trample until end of turn. Destroy this creature at the beginning of the next end step. Activate only once each turn.

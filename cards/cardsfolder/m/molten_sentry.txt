@@ -1,0 +1,9 @@
+Name:Molten Sentry
+ManaCost:3 R
+Types:Creature Elemental
+PT:*/*
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ FlipSentry | Description$ As this creature enters, flip a coin. If the coin comes up heads, this creature enters as a 5/2 creature with haste. If it comes up tails, this creature enters as a 2/5 creature with defender.
+SVar:FlipSentry:DB$ FlipCoin | NoCall$ True | HeadsSubAbility$ DBHeads | TailsSubAbility$ DBTails
+SVar:DBHeads:DB$ Animate | Defined$ ReplacedCard | Power$ 5 | Toughness$ 2 | Keywords$ Haste | Duration$ Permanent
+SVar:DBTails:DB$ Animate | Defined$ ReplacedCard | Power$ 2 | Toughness$ 5 | Keywords$ Defender | Duration$ Permanent
+Oracle:As this creature enters, flip a coin. If the coin comes up heads, this creature enters as a 5/2 creature with haste. If it comes up tails, this creature enters as a 2/5 creature with defender.

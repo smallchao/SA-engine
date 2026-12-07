@@ -1,0 +1,14 @@
+Name:Intervention Pact
+ManaCost:0
+Types:Instant
+Colors:white
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn | SubAbility$ DBDelay
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBGain | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBExpire
+SVar:Y:ReplaceCount$DamageAmount
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigPay | TriggerDescription$ At the beginning of your next upkeep, pay {1}{W}{W}. If you don't, you lose the game. | SubAbility$ DBCleanup
+SVar:TrigPay:DB$ LosesGame | Defined$ You | UnlessCost$ 1 W W | UnlessPayer$ You
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.\nAt the beginning of your next upkeep, pay {1}{W}{W}. If you don't, you lose the game.

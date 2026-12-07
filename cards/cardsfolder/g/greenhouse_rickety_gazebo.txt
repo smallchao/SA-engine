@@ -1,0 +1,16 @@
+Name:Greenhouse
+ManaCost:2 G
+Types:Enchantment Room
+S:Mode$ Continuous | Affected$ Land.YouCtrl | AddAbility$ ABMana | Description$ Lands you control have "{T}: Add one mana of any color."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+AlternateMode:Split
+Oracle:Lands you control have "{T}: Add one mana of any color."\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+ALTERNATE
+Name:Rickety Gazebo
+ManaCost:3 G
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigMill | TriggerDescription$ When you unlock this door, mill four cards, then return up to two permanent cards from among them to your hand.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Permanent.IsRemembered | ChangeNum$ 2 | Hidden$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you unlock this door, mill four cards, then return up to two permanent cards from among them to your hand.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

@@ -1,0 +1,11 @@
+Name:Sergeant John Benton
+ManaCost:1 G W
+Types:Legendary Creature Human Soldier
+PT:2/4
+K:Trample
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDraw | TriggerDescription$ Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBDraw2
+SVar:DBDraw2:DB$ Draw | Defined$ TriggeredTarget | NumCards$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Trample, haste\nShare Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards.

@@ -1,0 +1,11 @@
+Name:Thayan Evokers
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:1/1
+K:Double team
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Thayan Evokers enters the battlefield, conjure a card named Lightning Bolt into your hand, then discard a card.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Lightning Bolt | Zone$ Hand | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ ConjureAll | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you conjure one or more cards, put a +1/+1 counter on Thayan Evokers.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Double team\nWhen Thayan Evokers enters the battlefield, conjure a card named Lightning Bolt into your hand, then discard a card.\nWhenever you conjure one or more cards, put a +1/+1 counter on Thayan Evokers.

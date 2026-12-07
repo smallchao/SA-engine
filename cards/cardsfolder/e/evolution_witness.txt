@@ -1,0 +1,8 @@
+Name:Evolution Witness
+ManaCost:2 G
+Types:Creature Elf Shaman Mutant
+PT:2/1
+A:AB$ PutCounter | Cost$ 1 G | Defined$ Self | Adapt$ 2 | SpellDescription$ Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ P1P1 | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever one or more +1/+1 counters are put on this creature, return target permanent card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:{1}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nWhenever one or more +1/+1 counters are put on this creature, return target permanent card from your graveyard to your hand.

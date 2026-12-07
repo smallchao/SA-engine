@@ -1,0 +1,11 @@
+Name:Angelic Sell-Sword
+ManaCost:4 W
+Types:Creature Angel Mercenary
+PT:4/4
+K:Flying
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Creature.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature or another nontoken creature you control enters, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+SVar:TrigToken:DB$ Token | TokenScript$ r_1_1_mercenary_pump | TokenOwner$ You | TokenAmount$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+powerGE6 | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever this creature attacks, if its power is 6 or greater, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying, vigilance\nWhenever this creature or another nontoken creature you control enters, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."\nWhenever this creature attacks, if its power is 6 or greater, draw a card.

@@ -1,0 +1,10 @@
+Name:Goldwardens' Gambit
+ManaCost:6 R R
+Types:Sorcery
+K:Affinity:Equipment
+A:SP$ Token | TokenAmount$ 5 | TokenScript$ r_2_2_rebel | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste | SpellDescription$ Create five 2/2 red Rebel creature tokens. They gain haste until end of turn. For each of those tokens, you may attach an Equipment you control to it.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered | RepeatSubAbility$ DBAttach | SubAbility$ DBCleanup
+SVar:DBAttach:DB$ Attach | Choices$ Equipment.YouCtrl | Defined$ Remembered | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nCreate five 2/2 red Rebel creature tokens. They gain haste until end of turn. For each of those tokens, you may attach an Equipment you control to it.

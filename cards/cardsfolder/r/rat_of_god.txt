@@ -1,0 +1,8 @@
+Name:Rat of God
+ManaCost:3 B B
+Types:Kindred Sorcery Rat
+A:SP$ DestroyAll | ValidCards$ Creature.nonRat | NoRegen$ True | SubAbility$ DBEach | SpellDescription$ Destroy all non-Rat creatures. They can't be regenerated, of course. Then each player amasses Rats X, where X is the number of Rats they control.
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBAmass
+SVar:DBAmass:DB$ Amass | Defined$ Remembered | Type$ Rat | Num$ X
+SVar:X:Count$Valid Rat.ControlledBy Remembered
+Oracle:Destroy all non-Rat creatures. They can't be regenerated, of course. Then each player amasses Rats X, where X is the number of Rats they control.

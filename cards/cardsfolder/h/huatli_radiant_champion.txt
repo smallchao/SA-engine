@@ -1,0 +1,11 @@
+Name:Huatli, Radiant Champion
+ManaCost:2 G W
+Types:Legendary Planeswalker Huatli
+Loyalty:3
+A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Self | CounterType$ LOYALTY | CounterNum$ X | SpellDescription$ Put a loyalty counter on Huatli for each creature you control.
+A:AB$ Pump | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | NumAtt$ +X | NumDef$ +X | SpellDescription$ Target creature gets +X/+X until end of turn, where X is the number of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Huatli, Radiant Champion | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever a creature you control enters, you may draw a card."
+SVar:TrigEmblem:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Command | Execute$ TrigDraw | OptionalDecider$ You | TriggerDescription$ Whenever a creature you control enters, you may draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:[+1]: Put a loyalty counter on Huatli for each creature you control.\n[−1]: Target creature gets +X/+X until end of turn, where X is the number of creatures you control.\n[−8]: You get an emblem with "Whenever a creature you control enters, you may draw a card."

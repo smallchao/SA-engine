@@ -1,0 +1,19 @@
+Name:Oracle of the Alpha
+ManaCost:2 U
+Types:Creature Bird Wizard
+PT:2/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigP1 | TriggerDescription$ When Oracle of the Alpha enters the battlefield, conjure the Power Nine into your library, then shuffle.
+SVar:TrigP1:DB$ MakeCard | Name$ Black Lotus | Zone$ Library | Conjure$ True | SubAbility$ TrigP2
+SVar:TrigP2:DB$ MakeCard | Name$ Ancestral Recall | Zone$ Library | Conjure$ True | SubAbility$ TrigP3
+SVar:TrigP3:DB$ MakeCard | Name$ Time Walk | Zone$ Library | Conjure$ True | SubAbility$ TrigP4
+SVar:TrigP4:DB$ MakeCard | Name$ Timetwister | Zone$ Library | Conjure$ True | SubAbility$ TrigP5
+SVar:TrigP5:DB$ MakeCard | Name$ Mox Pearl | Zone$ Library | Conjure$ True | SubAbility$ TrigP6
+SVar:TrigP6:DB$ MakeCard | Name$ Mox Sapphire | Zone$ Library | Conjure$ True | SubAbility$ TrigP7
+SVar:TrigP7:DB$ MakeCard | Name$ Mox Jet | Zone$ Library | Conjure$ True | SubAbility$ TrigP8
+SVar:TrigP8:DB$ MakeCard | Name$ Mox Ruby | Zone$ Library | Conjure$ True | SubAbility$ TrigP9
+SVar:TrigP9:DB$ MakeCard | Name$ Mox Emerald | Zone$ Library | Conjure$ True | SubAbility$ TrigShuf
+SVar:TrigShuf:DB$ Shuffle | Defined$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ Whenever Oracle of the Alpha attacks, scry 1.
+SVar:TrigScry:DB$ Scry | ScryNum$ 1
+Oracle:Flying\nWhen Oracle of the Alpha enters the battlefield, conjure the Power Nine into your library, then shuffle.\nWhenever Oracle of the Alpha attacks, scry 1.

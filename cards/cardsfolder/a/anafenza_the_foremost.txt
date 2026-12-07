@@ -1,0 +1,10 @@
+Name:Anafenza, the Foremost
+ManaCost:W B G
+Types:Legendary Creature Human Soldier
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever Anafenza attacks, put a +1/+1 counter on another target tapped creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.tapped+YouCtrl+Other | TgtPrompt$ Select another target tapped creature you control | CounterType$ P1P1 | CounterNum$ 1
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.nonToken+OppOwn | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a nontoken creature an opponent owns would die, exile that card instead.
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.OppOwn | Origin$ Hand,Library,Stack,Exile,Command | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Whenever Anafenza attacks, put a +1/+1 counter on another target tapped creature you control.\nIf a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead.

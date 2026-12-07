@@ -1,0 +1,9 @@
+Name:Blight Herder
+ManaCost:5
+Types:Creature Eldrazi Processor
+PT:4/5
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | OptionalDecider$ You | Execute$ TrigMove | TriggerDescription$ When you cast this spell, you may put two cards your opponents own from exile into their owners' graveyards. If you do, create three 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
+SVar:TrigMove:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 2 | Hidden$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 3 | TokenScript$ c_1_1_eldrazi_scion | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you cast this spell, you may put two cards your opponents own from exile into their owners' graveyards. If you do, create three 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."

@@ -1,0 +1,11 @@
+Name:Gurgling Anointer
+ManaCost:2 B
+Types:Creature Phyrexian Horror
+PT:1/3
+K:Flying
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you draw your second card each turn, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return another target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEX | TgtPrompt$ Select another target creature card in your graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:X:Count$CardPower
+Oracle:Flying\nWhenever you draw your second card each turn, put a +1/+1 counter on this creature.\nWhen this creature dies, return another target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.

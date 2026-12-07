@@ -1,0 +1,8 @@
+Name:Blood Oath
+ManaCost:3 R
+Types:Instant
+A:SP$ ChooseType | Type$ Card | SubAbility$ DBReveal | SpellDescription$ Choose a card type. Target opponent reveals their hand. CARDNAME deals 3 damage to that player for each card of the chosen type revealed this way. (Artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery are card types.)
+SVar:DBReveal:DB$ RevealHand | ValidTgts$ Opponent | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X
+SVar:X:Count$ValidHand Card.ChosenType+TargetedPlayerOwn/Times.3
+Oracle:Choose a card type. Target opponent reveals their hand. Blood Oath deals 3 damage to that player for each card of the chosen type revealed this way. (Artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery are card types.)

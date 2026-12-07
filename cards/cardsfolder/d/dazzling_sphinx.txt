@@ -1,0 +1,11 @@
+Name:Dazzling Sphinx
+ManaCost:3 U U
+Types:Creature Sphinx
+PT:4/5
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ Whenever this creature deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.
+SVar:TrigDig:DB$ DigUntil | Defined$ TriggeredTarget | Valid$ Instant,Sorcery | RevealedDestination$ Exile | RememberRevealed$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Valid$ Instant.IsRemembered,Sorcery.IsRemembered | ValidZone$ Exile | WithoutManaCost$ True | Optional$ True | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever this creature deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.

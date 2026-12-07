@@ -1,0 +1,7 @@
+Name:Break the Spell
+ManaCost:W
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Enchantment | TgtPrompt$ Select target enchantment | RememberLKI$ True | SubAbility$ DBDraw | SpellDescription$ Destroy target enchantment. If a permanent you controlled or a token was destroyed this way, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.YouCtrl,Card.token | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy target enchantment. If a permanent you controlled or a token was destroyed this way, draw a card.

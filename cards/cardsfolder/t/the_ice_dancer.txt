@@ -1,0 +1,12 @@
+Name:The Ice Dancer
+ManaCost:R W U
+Types:Legendary Creature Human Athlete
+PT:2/2
+A:AB$ Pump | Cost$ 2 Q | Defined$ Self | KW$ Flying | SpellDescription$ The Ice Dancer gains flying until end of turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigGold | TriggerDescription$ Whenever The Ice Dancer deals combat damage to a player, create a Gold token. Then you draw X cards and gain X life, where X is the number of artifact tokens you control. The Ice Dancer deals X damage to each opponent.
+SVar:TrigGold:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_gold_sac | TokenOwner$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:Count$Valid Artifact.token+YouCtrl
+Oracle:{2}, {Q}: The Ice Dancer gains flying until end of turn. ({Q} is the untap symbol.)\nWhenever The Ice Dancer deals combat damage to a player, create a Gold token. Then you draw X cards and gain X life, where X is the number of artifact tokens you control. The Ice Dancer deals X damage to each opponent. (A Gold token is an artifact with "Sacrifice this token: Add one mana of any color.")

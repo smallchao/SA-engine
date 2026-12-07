@@ -1,0 +1,13 @@
+Name:Wistfulness
+ManaCost:3 GU GU
+Types:Creature Elemental Incarnation
+PT:6/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ G | SVarCompare$ GE2 | Execute$ TrigExile | TriggerDescription$ When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Artifact.OppCtrl,Enchantment.OppCtrl | TgtPrompt$ Select target artifact or enchantment an opponent controls | Origin$ Battlefield | Destination$ Exile
+SVar:G:Count$EachSpentToCast.G
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ U | SVarCompare$ GE2 | Execute$ TrigDraw | TriggerDescription$ When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+SVar:U:Count$EachSpentToCast.U
+K:Evoke:GU GU
+Oracle:When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.\nWhen this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.\nEvoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)

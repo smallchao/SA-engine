@@ -1,0 +1,14 @@
+Name:Lightstall Inquisitor
+ManaCost:W
+Types:Creature Angel Wizard
+PT:2/1
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Player.Opponent | Chooser$ Player.Opponent | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay,STTax | ReplacementEffects$ RTapped | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlayPlayer$ CardOwner | Description$ For as long as that card remains exiled, its owner may play it.
+SVar:STTax:Mode$ RaiseCost | ValidCard$ Card.IsRemembered | Type$ Spell | Amount$ 1 | AffectedZone$ Exile | EffectZone$ Command | Description$ Each spell cast this way costs {1} more to cast.
+SVar:RTapped:Event$ Moved | ValidCard$ Land.IsRemembered | Origin$ Exile | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | ActiveZones$ Command | Description$ Each land played this way enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Vigilance\nWhen this creature enters, each opponent exiles a card from their hand and may play that card for as long as it remains exiled. Each spell cast this way costs {1} more to cast. Each land played this way enters tapped.

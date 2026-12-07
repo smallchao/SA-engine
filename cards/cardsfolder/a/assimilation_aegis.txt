@@ -1,0 +1,13 @@
+Name:Assimilation Aegis
+ManaCost:1 W U
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this Equipment enters, exile up to one target creature until this Equipment leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBReturn | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Attached | ValidSource$ Card.Self | ValidTarget$ Creature | TriggerZones$ Battlefield | Execute$ TrigPick | TriggerDescription$ Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment.
+SVar:TrigPick:DB$ ChooseCard | Defined$ You | ChoiceZone$ Exile | Choices$ Creature.ExiledWithSource | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Equipped | Duration$ UntilUnattached | SubAbility$ DBCleanup
+K:Equip:2
+Oracle:When this Equipment enters, exile up to one target creature until this Equipment leaves the battlefield.\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment.\nEquip {2}

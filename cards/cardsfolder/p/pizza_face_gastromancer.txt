@@ -1,0 +1,12 @@
+Name:Pizza Face, Gastromancer
+ManaCost:3 B G
+Types:Legendary Artifact Creature Food Mutant
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When CARDNAME enters, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Revolt | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ Disappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put three +1/+1 counters on up to one other target artifact or creature. If it isn't a creature, it becomes a 0/0 Mutant creature in addition to its other types.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Artifact.Other,Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target artifact or creature | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Types$ Creature,Mutant | Power$ 0 | Toughness$ 0 | Duration$ Permanent | ConditionDefined$ Targeted | ConditionPresent$ Card.nonCreature | ConditionCompare$ GE1
+SVar:Revolt:Count$Revolt.1.0
+A:AB$ GainLife | Cost$ 10 T Sac<1/CARDNAME> | LifeAmount$ 15 | SpellDescription$ You gain 15 life.
+Oracle:When Pizza Face enters, create a Food token.\nDisappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put three +1/+1 counters on up to one other target artifact or creature. If it isn't a creature, it becomes a 0/0 Mutant creature in addition to its other types.\n{10}, {T}, Sacrifice Pizza Face: You gain 15 life.

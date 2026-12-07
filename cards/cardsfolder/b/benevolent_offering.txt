@@ -1,0 +1,12 @@
+Name:Benevolent Offering
+ManaCost:3 W
+Types:Instant
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBToken1 | SpellDescription$ Choose an opponent. You and that player each create three 1/1 white Spirit creature tokens with flying.
+SVar:DBToken1:DB$ Token | TokenAmount$ 3 | TokenScript$ w_1_1_spirit_flying | TokenOwner$ You | SubAbility$ DBToken2
+SVar:DBToken2:DB$ Token | TokenAmount$ 3 | TokenScript$ w_1_1_spirit_flying | TokenOwner$ ChosenPlayer | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBGain1
+SVar:DBGain1:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBGain2
+SVar:DBGain2:DB$ GainLife | Defined$ ChosenPlayer | LifeAmount$ Y
+SVar:X:Count$Valid Creature.YouCtrl/Times.2
+SVar:Y:Count$Valid Creature.ChosenCtrl/Times.2
+Oracle:Choose an opponent. You and that player each create three 1/1 white Spirit creature tokens with flying.\nChoose an opponent. You gain 2 life for each creature you control and that player gains 2 life for each creature they control.

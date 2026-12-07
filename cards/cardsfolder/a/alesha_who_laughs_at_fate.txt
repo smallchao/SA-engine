@@ -1,0 +1,12 @@
+Name:Alesha, Who Laughs at Fate
+ManaCost:1 B R
+Types:Legendary Creature Human Warrior
+PT:2/2
+K:First Strike
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ Whenever Alesha attacks, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Raid | SVarCompare$ GE1 | Execute$ TrigReturn | TriggerDescription$ Raid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEX | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:Raid:Count$AttackersDeclared
+SVar:X:Count$CardPower
+Oracle:First strike\nWhenever Alesha attacks, put a +1/+1 counter on it.\nRaid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.

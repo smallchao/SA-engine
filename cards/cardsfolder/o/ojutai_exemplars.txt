@@ -1,0 +1,12 @@
+Name:Ojutai Exemplars
+ManaCost:2 W W
+Types:Creature Human Monk
+PT:4/4
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever you cast a noncreature spell, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBTap,DBKeywords,DBBlink
+SVar:DBTap:DB$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Tap target creature.
+SVar:DBKeywords:DB$ Pump | Defined$ Self | KW$ First Strike & Lifelink | SpellDescription$ This creature gains first strike and lifelink until end of turn.
+SVar:DBBlink:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this creature, then return it to the battlefield tapped under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast a noncreature spell, choose one —\n• Tap target creature.\n• This creature gains first strike and lifelink until end of turn.\n• Exile this creature, then return it to the battlefield tapped under its owner's control.

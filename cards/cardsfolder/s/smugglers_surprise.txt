@@ -1,0 +1,11 @@
+Name:Smuggler's Surprise
+ManaCost:G
+Types:Instant
+K:Spree
+A:SP$ Charm | Choices$ DBMill,DBPut,DBPump | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBMill:DB$ Mill | ModeCost$ 2 | NumCards$ 4 | Defined$ You | RememberMilled$ True | SubAbility$ DBHand | SpellDescription$ Mill four cards. You may put up to two creature and/or land cards from among the milled cards into your hand.
+SVar:DBHand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.IsRemembered,Land.IsRemembered | ChangeNum$ 2 | Hidden$ True | Chooser$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPut:DB$ ChangeZone | ModeCost$ 4 G | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 2 | Hidden$ True | SpellDescription$ You may put up to two creature cards from your hand onto the battlefield.
+SVar:DBPump:DB$ PumpAll | ModeCost$ 1 | ValidCards$ Creature.YouCtrl+powerGE4 | KW$ Hexproof & Indestructible | SpellDescription$ Creatures you control with power 4 or greater gain hexproof and indestructible until end of turn.
+Oracle:Spree (Choose one or more additional costs.)\n+ {2} — Mill four cards. You may put up to two creature and/or land cards from among the milled cards into your hand.\n+ {4}{G} — You may put up to two creature cards from your hand onto the battlefield.\n+ {1} — Creatures you control with power 4 or greater gain hexproof and indestructible until end of turn.

@@ -1,0 +1,12 @@
+Name:Anthropede
+ManaCost:3 G
+Types:Creature Insect
+PT:3/4
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When this creature enters, you may discard a card or pay {2}. When you do, destroy target Room.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ You | Choices$ DBDiscard,DBPay,DBDecline
+SVar:DBDiscard:AB$ ImmediateTrigger | Cost$ Discard<1/Card> | Execute$ TrigDestroy | SpellDescription$ Discard a card.
+SVar:DBPay:AB$ ImmediateTrigger | Cost$ 2 | Execute$ TrigDestroy | SpellDescription$ Pay {2}.
+SVar:DBDecline:DB$ Cleanup | SpellDescription$ Do neither.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Room | TriggerDescription$ When you do, destroy target Room.
+Oracle:Reach\nWhen this creature enters, you may discard a card or pay {2}. When you do, destroy target Room.

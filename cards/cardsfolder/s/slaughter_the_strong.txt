@@ -1,0 +1,8 @@
+Name:Slaughter the Strong
+ManaCost:1 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ControlledByPlayer$ Chooser | ChoiceZone$ Battlefield | MinAmount$ 0 | Amount$ 99 | WithTotalPower$ 4 | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Creature.!IsRemembered+ControlledBy Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.

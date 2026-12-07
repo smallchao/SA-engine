@@ -1,0 +1,9 @@
+Name:Credit Voucher
+ManaCost:2
+Types:Artifact
+A:AB$ ChangeZone | Cost$ 2 T Sac<1/CARDNAME> | Origin$ Hand | Destination$ Library | ChangeType$ Card | ChangeNum$ Y | AnyNumber$ True | Hidden$ True | Chooser$ You | Shuffle$ True | RememberChanged$ True | SubAbility$ DBDraw | SpellDescription$ Shuffle any number of cards from your hand into your library, then draw that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:Y:Count$CardsInYourHand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}, Sacrifice this artifact: Shuffle any number of cards from your hand into your library, then draw that many cards.

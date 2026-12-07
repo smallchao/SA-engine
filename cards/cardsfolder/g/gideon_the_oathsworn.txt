@@ -1,0 +1,12 @@
+Name:Gideon, the Oathsworn
+ManaCost:4 W W
+Types:Legendary Planeswalker Gideon
+Loyalty:4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ N | SVarCompare$ GE2 | Execute$ TrigCounters | TriggerDescription$ Whenever you attack with two or more non-Gideon creatures, put a +1/+1 counter on each of those creatures.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.attacking+YouCtrl+!Gideon | CounterType$ P1P1 | CounterNum$ 1
+SVar:N:Count$Valid Creature.attacking+YouCtrl+!Gideon
+A:AB$ Animate | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ Self | Power$ 5 | Toughness$ 5 | Types$ Creature,Soldier | Colors$ White | Duration$ UntilEndOfTurn | SubAbility$ DBPrevent | SpellDescription$ Until end of turn, Gideon becomes a 5/5 white Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn.
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Self | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to him this turn.
+A:AB$ ChangeZoneAll | Cost$ SubCounter<9/LOYALTY> | Planeswalker$ True | ChangeType$ Card.Self,Creature.OppCtrl | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile Gideon and each creature your opponents control.
+Oracle:Whenever you attack with two or more non-Gideon creatures, put a +1/+1 counter on each of those creatures.\n[+2]: Until end of turn, Gideon becomes a 5/5 white Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn. (He can't attack if he was cast this turn.)\n[−9]: Exile Gideon and each creature your opponents control.

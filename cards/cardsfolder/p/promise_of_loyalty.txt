@@ -1,0 +1,11 @@
+Name:Promise of Loyalty
+ManaCost:4 W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBEffect | SpellDescription$ Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ControlledByPlayer$ Remembered | Amount$ 1 | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ ChosenCard | CounterType$ VOW | CounterNum$ 1 | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Creature.nonChosenCard+ControlledBy Player.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STNoAttack | Duration$ Permanent
+SVar:STNoAttack:Mode$ CantAttack | ValidCard$ Creature.counters_GE1_VOW | Target$ You,Planeswalker.YouCtrl | EffectZone$ Command | Description$ Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.
+Oracle:Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.

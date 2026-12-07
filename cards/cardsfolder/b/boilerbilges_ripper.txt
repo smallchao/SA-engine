@@ -1,0 +1,10 @@
+Name:Boilerbilges Ripper
+ManaCost:4 R
+Types:Creature Human Assassin
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another creature or enchantment. When you do, this creature deals 2 damage to any target.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other+YouCtrl,Enchantment.YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDamage | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may sacrifice another creature or enchantment. When you do, this creature deals 2 damage to any target.

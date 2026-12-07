@@ -1,0 +1,9 @@
+Name:Biotransference
+ManaCost:2 B B
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddType$ Artifact | Description$ Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+S:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Stack,Hand,Library,Graveyard,Exile | AddType$ Artifact | Secondary$ True | Description$ The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+T:Mode$ SpellCast | ValidCard$ Artifact | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever you cast an artifact spell, you lose 1 life and create a 2/2 black Necron Warrior artifact creature token.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ b_2_2_a_necron_warrior
+Oracle:Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.\nWhenever you cast an artifact spell, you lose 1 life and create a 2/2 black Necron Warrior artifact creature token.

@@ -1,0 +1,10 @@
+Name:Archangel of Tithes
+ManaCost:1 W W W
+Types:Creature Angel
+PT:3/5
+K:Flying
+S:Mode$ CantAttackUnless | ValidCard$ Creature | Target$ You,Planeswalker.YouCtrl | Cost$ 1 | CheckSVar$ Untapped | SVarCompare$ GE1 | Description$ As long as this creature is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.
+SVar:Untapped:Count$Valid Card.Self+untapped
+S:Mode$ CantBlockUnless | ValidCard$ Creature | Cost$ 1 | CheckSVar$ Attacking | SVarCompare$ GE1 | Description$ As long as this creature is attacking, creatures can't block unless their controller pays {1} for each of those creatures.
+SVar:Attacking:Count$Valid Card.Self+attacking
+Oracle:Flying\nAs long as this creature is untapped, creatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.\nAs long as this creature is attacking, creatures can't block unless their controller pays {1} for each of those creatures.

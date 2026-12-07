@@ -1,0 +1,11 @@
+Name:Angel's Grace
+ManaCost:W
+Types:Instant
+K:Split second
+A:SP$ Effect | ReplacementEffects$ RNoLose,RNoWin,RReduce1 | Duration$ EndOfTurn | SpellDescription$ You can't lose the game this turn and your opponents can't win the game this turn. Until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.
+SVar:RNoLose:Event$ GameLoss | ValidPlayer$ You | Layer$ CantHappen | ActiveZones$ Command | Description$ You can't lose the game this turn.
+SVar:RNoWin:Event$ GameWin | ValidPlayer$ Opponent | Layer$ CantHappen | ActiveZones$ Command | Description$ Your opponents can't win the game this turn.
+SVar:RReduce1:Event$ LifeReduced | ActiveZones$ Command | ValidPlayer$ You | IsDamage$ True | Result$ LT1 | ReplaceWith$ ReduceTo1 | Description$ Until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.
+SVar:ReduceTo1:DB$ ReplaceEffect | VarName$ Amount | VarValue$ LifeLeft
+SVar:LifeLeft:Count$YourLifeTotal/Minus.1
+Oracle:Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nYou can't lose the game this turn and your opponents can't win the game this turn. Until end of turn, damage that would reduce your life total to less than 1 reduces it to 1 instead.

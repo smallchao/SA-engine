@@ -1,0 +1,11 @@
+Name:Farrel's Mantle
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ AttackerUnblocked | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever enchanted creature attacks and isn't blocked, its controller may have it deal damage equal to its power plus 2 to another target creature. If that player does, the attacking creature assigns no combat damage this turn.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.!EnchantedBy | DamageSource$ Enchanted | NumDmg$ X | OptionalDecider$ EnchantedController | RememberDamaged$ True | SubAbility$ DBNoDmg
+SVar:X:Enchanted$CardPower/Plus.2
+SVar:DBNoDmg:DB$ Effect | RememberObjects$ Enchanted | StaticAbilities$ NoCombatDmg | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:NoCombatDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ This creature assigns no combat damage this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature\nWhenever enchanted creature attacks and isn't blocked, its controller may have it deal damage equal to its power plus 2 to another target creature. If that player does, the attacking creature assigns no combat damage this turn.

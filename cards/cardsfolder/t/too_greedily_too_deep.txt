@@ -1,0 +1,8 @@
+Name:Too Greedily, Too Deep
+ManaCost:5 B R
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBDmg | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control. That creature deals damage equal to its power to each other creature.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.!IsRemembered | NumDmg$ X | DamageSource$ Remembered | SubAbility$ DBCleanup
+SVar:X:Remembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put target creature card from a graveyard onto the battlefield under your control. That creature deals damage equal to its power to each other creature.

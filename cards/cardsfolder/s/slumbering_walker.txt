@@ -1,0 +1,12 @@
+Name:Slumbering Walker
+ManaCost:3 W W
+Types:Creature Giant Warrior
+PT:4/7
+K:etbCounter:M1M1:2
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigRemove | TriggerDescription$ At the beginning of your end step, you may remove a counter from this creature. When you do, return target creature card with power 2 or less from your graveyard to the battlefield.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ Any | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | Execute$ TrigReturn | TriggerDescription$ When you do, return target creature card with power 2 or less from your graveyard to the battlefield. | SubAbility$ DBCleanup
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn+powerLE2 | TgtPrompt$ Select target creature card with power 2 or less in your graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$RememberedSize
+Oracle:This creature enters with two -1/-1 counters on it.\nAt the beginning of your end step, you may remove a counter from this creature. When you do, return target creature card with power 2 or less from your graveyard to the battlefield.

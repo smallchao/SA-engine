@@ -1,0 +1,13 @@
+Name:Volatile Rig
+ManaCost:4
+Types:Artifact Creature Construct
+PT:4/4
+K:Trample
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ This creature attacks each combat if able.
+T:Mode$ DamageDone | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigFlip1 | TriggerDescription$ Whenever this creature is dealt damage, flip a coin. If you lose the flip, sacrifice this creature.
+SVar:TrigFlip1:DB$ FlipCoin | Defined$ You | LoseSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigFlip2 | TriggerDescription$ When this creature dies, flip a coin. If you lose the flip, it deals 4 damage to each creature and each player.
+SVar:TrigFlip2:DB$ FlipCoin | Defined$ You | LoseSubAbility$ DBDmg
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ 4
+Oracle:Trample\nThis creature attacks each combat if able.\nWhenever this creature is dealt damage, flip a coin. If you lose the flip, sacrifice this creature.\nWhen this creature dies, flip a coin. If you lose the flip, it deals 4 damage to each creature and each player.

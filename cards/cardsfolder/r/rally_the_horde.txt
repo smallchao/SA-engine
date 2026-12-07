@@ -1,0 +1,13 @@
+Name:Rally the Horde
+ManaCost:5 R
+Types:Sorcery
+A:SP$ Repeat | RepeatSubAbility$ DBA | RepeatCheckSVar$ N | RepeatSVarCompare$ GE1 | SubAbility$ DBToken | SpellDescription$ Exile the top card of your library. Exile the top card of your library. Exile the top card of your library. If the last card exiled isn't a land card, repeat this process. Create a 1/1 red Warrior creature token for each nonland card exiled this way.
+SVar:DBA:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBB
+SVar:DBB:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBC
+SVar:DBC:DB$ Cleanup | ClearImprinted$ True | SubAbility$ DBD
+SVar:DBD:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | Imprint$ True
+SVar:N:Count$ValidExile Card.nonLand+IsImprinted
+SVar:DBToken:DB$ Token | TokenAmount$ Z | TokenScript$ r_1_1_warrior | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:Z:Count$ValidExile Card.nonLand+IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Exile the top card of your library. Exile the top card of your library. Exile the top card of your library. If the last card exiled isn't a land card, repeat this process. Create a 1/1 red Warrior creature token for each nonland card exiled this way.

@@ -1,0 +1,12 @@
+Name:Lae'zel, Githyanki Warrior
+ManaCost:3 W
+Types:Legendary Creature Gith Warrior
+PT:2/4
+K:Double Strike
+K:Specialize:1
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigGrant | TriggerDescription$ When you cast this spell, it gains "When this creature becomes the target of a spell or ability an opponent controls, you may exile this creature, then return it to the battlefield under its owner's control."
+SVar:TrigGrant:DB$ Animate | Defined$ Self | Triggers$ TrigBlink | Duration$ Permanent
+SVar:TrigBlink:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Card.OppCtrl | OptionalDecider$ You | Execute$ DBBlink | TriggerDescription$ When this creature becomes the target of a spell or ability an opponent controls, you may exile this creature, then return it to the battlefield under its owner's control.
+SVar:DBBlink:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:Double strike\nSpecialize {1}\nWhen you cast this spell, it gains "When this creature becomes the target of a spell or ability an opponent controls, you may exile this creature, then return it to the battlefield under its owner's control."

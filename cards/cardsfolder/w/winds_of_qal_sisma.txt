@@ -1,0 +1,9 @@
+Name:Winds of Qal Sisma
+ManaCost:1 G
+Types:Instant
+A:SP$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBFogOpp | FalseSubAbility$ DBFogAll | SpellDescription$ Prevent all combat damage that would be dealt this turn. Ferocious — If you control a creature with power 4 or greater, instead prevent all combat damage that would be dealt this turn by creatures your opponents control.
+SVar:DBFogOpp:DB$ Effect | ReplacementEffects$ RPrevent
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Creature.OppCtrl | IsCombat$ True | Prevent$ True | EffectZone$ Command | Description$ Prevent all combat damage that would be dealt this turn by creatures your opponents control.
+SVar:DBFogAll:DB$ Fog
+SVar:X:Count$Valid Creature.YouCtrl+powerGE4
+Oracle:Prevent all combat damage that would be dealt this turn.\nFerocious — If you control a creature with power 4 or greater, instead prevent all combat damage that would be dealt this turn by creatures your opponents control.

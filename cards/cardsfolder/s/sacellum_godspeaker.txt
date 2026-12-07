@@ -1,0 +1,9 @@
+Name:Sacellum Godspeaker
+ManaCost:2 G
+Types:Creature Elf Druid
+PT:2/2
+A:AB$ Reveal | Cost$ T | Defined$ You | RevealValid$ Creature.powerGE5+YouOwn | AnyNumber$ True | RememberRevealed$ True | SubAbility$ DBMana | SpellDescription$ Reveal any number of creature cards with power 5 or greater from your hand. Add {G} for each card revealed this way.
+SVar:DBMana:DB$ Mana | Produced$ G | Amount$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:{T}: Reveal any number of creature cards with power 5 or greater from your hand. Add {G} for each card revealed this way.

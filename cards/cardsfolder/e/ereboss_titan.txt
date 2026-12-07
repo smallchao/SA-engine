@@ -1,0 +1,8 @@
+Name:Erebos's Titan
+ManaCost:1 B B B
+Types:Creature Giant
+PT:5/5
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Creature.OppCtrl | PresentCompare$ EQ0 | Description$ As long as your opponents control no creatures, this creature has indestructible.
+T:Mode$ ChangesZone | Origin$ Graveyard | Destination$ Any | ValidCard$ Creature.OppOwn | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ Whenever a creature card leaves an opponent's graveyard, you may discard a card. If you do, return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ Self | UnlessCost$ Discard<1/Card> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:As long as your opponents control no creatures, this creature has indestructible. (Damage and effects that say "destroy" don't destroy it.)\nWhenever a creature card leaves an opponent's graveyard, you may discard a card. If you do, return this card from your graveyard to your hand.

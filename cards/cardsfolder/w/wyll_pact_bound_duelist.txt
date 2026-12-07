@@ -1,0 +1,9 @@
+Name:Wyll, Pact-Bound Duelist
+ManaCost:3 R R
+Types:Legendary Creature Human Warlock
+PT:4/4
+K:Specialize:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When Wyll, Pact-Bound Duelist enters, gain control of target artifact or creature an opponent controls with mana value 4 or less until the end of your next turn.
+SVar:TrigControl:DB$ Effect | ValidTgts$ Artifact.OppCtrl+cmcLE4,Creature.OppCtrl+cmcLE4 | TgtPrompt$ Select target artifact or creature an opponent controls with mana value 4 or less | RememberObjects$ Targeted | StaticAbilities$ STControl | Duration$ UntilTheEndOfYourNextTurn
+SVar:STControl:Mode$ Continuous | Affected$ Card.IsRemembered | GainControl$ You | EffectZone$ Command | Description$ Gain control of that permanent until the end of your next turn.
+Oracle:Specialize {2}\nWhen Wyll, Pact-Bound Duelist enters, gain control of target artifact or creature an opponent controls with mana value 4 or less until the end of your next turn.

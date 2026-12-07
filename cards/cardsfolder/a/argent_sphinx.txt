@@ -1,0 +1,9 @@
+Name:Argent Sphinx
+ManaCost:2 U U
+Types:Creature Sphinx
+PT:4/3
+K:Flying
+A:AB$ ChangeZone | Cost$ U | Defined$ Self | Origin$ Battlefield | Destination$ Exile | Metalcraft$ True | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Metalcraft — Exile this creature. Return it to the battlefield under your control at the beginning of the next end step. Activate only if you control three or more artifacts.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBReturn | RememberObjects$ Remembered
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Exile | Destination$ Battlefield | GainControl$ True
+Oracle:Flying\nMetalcraft — {U}: Exile this creature. Return it to the battlefield under your control at the beginning of the next end step. Activate only if you control three or more artifacts.

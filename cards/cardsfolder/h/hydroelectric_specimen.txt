@@ -1,0 +1,17 @@
+Name:Hydroelectric Specimen
+ManaCost:2 U
+Types:Creature Weird
+PT:1/4
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChange | TriggerDescription$ When this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature.
+SVar:TrigChange:DB$ ChangeTargets | TargetType$ Spell | ValidTgts$ Instant,Sorcery | TgtPrompt$ Select target instant or sorcery spell with a single target | DefinedMagnet$ Self | ChangeSingleTarget$ True | ConditionTargetValidTargeting$ Card,Player | ConditionTargetsSingleTarget$ True
+AlternateMode:Modal
+Oracle:Flash\nWhen this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature.
+ALTERNATE
+Name:Hydroelectric Laboratory
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.

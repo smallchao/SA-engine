@@ -1,0 +1,10 @@
+Name:Arsenal Thresher
+ManaCost:2 WB U
+Types:Artifact Creature Construct
+PT:2/2
+K:ETBReplacement:Other:DBReveal
+SVar:DBReveal:DB$ Reveal | Defined$ You | RevealValid$ Artifact.Other+YouOwn | AnyNumber$ True | RememberRevealed$ True | SubAbility$ DBCounters | SpellDescription$ As this creature enters, you may reveal any number of other artifact cards from your hand. This creature enters with a +1/+1 counter on it for each card revealed this way.
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ETB$ True | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As this creature enters, you may reveal any number of other artifact cards from your hand. This creature enters with a +1/+1 counter on it for each card revealed this way.

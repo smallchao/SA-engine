@@ -1,0 +1,8 @@
+Name:Overwhelming Forces
+ManaCost:6 B B
+Types:Sorcery
+A:SP$ DestroyAll | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | ValidCards$ Creature.TargetedPlayerCtrl | RememberDestroyed$ True | SubAbility$ DBDraw | SpellDescription$ Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way.

@@ -1,0 +1,8 @@
+Name:Hellfire
+ManaCost:2 B B B
+Types:Sorcery
+A:SP$ DestroyAll | ValidCards$ Creature.nonBlack | RememberDestroyed$ True | SubAbility$ DBDmg | SpellDescription$ Destroy all nonblack creatures. Hellfire deals X plus 3 damage to you, where X is the number of creatures that died this way.
+SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ Y | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Remembered$Amount/Plus.3
+Oracle:Destroy all nonblack creatures. Hellfire deals X plus 3 damage to you, where X is the number of creatures that died this way.

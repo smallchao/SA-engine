@@ -1,0 +1,9 @@
+Name:Demon of Wailing Agonies
+ManaCost:3 B B
+Types:Creature Demon
+PT:4/4
+K:Flying
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddToughness$ 2 | AddTrigger$ TrigSac | IsPresent$ Card.IsCommander+YouCtrl+YouOwn | Description$ Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice."
+SVar:TrigSac:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBSac | TriggerDescription$ Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.
+SVar:DBSac:DB$ Sacrifice | Defined$ TriggeredTarget | SacValid$ Creature
+Oracle:Flying\nLieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice."

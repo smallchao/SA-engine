@@ -1,0 +1,14 @@
+Name:Grand Ossuary
+ManaCost:no cost
+Types:Plane Ravnica
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigDist | TriggerDescription$ Whenever a creature dies, its controller distributes a number of +1/+1 counters equal to its power among any number of target creatures they control.
+SVar:TrigDist:DB$ PutCounter | TargetingPlayer$ TriggeredCardController | ValidTgts$ Creature.ControlledBy TriggeredCardController | TargetMin$ 0 | TargetMax$ X | CounterType$ P1P1 | DividedAsYouChoose$ X
+SVar:X:TriggeredCard$CardPower
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, each player exiles all creatures they control and creates X 1/1 green Saproling creature tokens, where X is the total power of the creatures they exiled this way. Then planeswalk.
+SVar:TrigChaos:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExile | SubAbility$ DBPlaneswalk
+SVar:DBExile:DB$ ChangeZoneAll | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.ControlledBy RememberedPlayer | RememberChanged$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenOwner$ RememberedPlayer | TokenAmount$ Y | TokenScript$ g_1_1_saproling | SubAbility$ DBCleanup
+SVar:Y:Remembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPlaneswalk:DB$ Planeswalk
+Oracle:Whenever a creature dies, its controller distributes a number of +1/+1 counters equal to its power among any number of target creatures they control.\nWhenever chaos ensues, each player exiles all creatures they control and creates X 1/1 green Saproling creature tokens, where X is the total power of the creatures they exiled this way. Then planeswalk.

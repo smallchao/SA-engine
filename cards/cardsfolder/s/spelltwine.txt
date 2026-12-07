@@ -1,0 +1,9 @@
+Name:Spelltwine
+ManaCost:5 U
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtPrompt$ Select target instant or sorcery card in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBOpp | SpellDescription$ Exile target instant or sorcery card from your graveyard and target instant or sorcery card from an opponent's graveyard. Copy those cards. Cast the copies if able without paying their mana costs. Exile Spelltwine.
+SVar:DBOpp:DB$ ChangeZone | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtPrompt$ Select target instant or sorcery card in an opponent's graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Amount$ All | SubAbility$ DBSelf
+SVar:DBSelf:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target instant or sorcery card from your graveyard and target instant or sorcery card from an opponent's graveyard. Copy those cards. Cast the copies if able without paying their mana costs. Exile Spelltwine.

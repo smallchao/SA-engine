@@ -1,0 +1,10 @@
+Name:Ambrosia Whiteheart
+ManaCost:1 W
+Types:Legendary Creature Bird
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | OptionalDecider$ You | TriggerDescription$ When Ambrosia Whiteheart enters, you may return another permanent you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | ChangeType$ Permanent.YouCtrl+Other | ChangeNum$ 1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Landfall — Whenever a land you control enters, Ambrosia Whiteheart gets +1/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1
+Oracle:Flash\nWhen Ambrosia Whiteheart enters, you may return another permanent you control to its owner's hand.\nLandfall — Whenever a land you control enters, Ambrosia Whiteheart gets +1/+0 until end of turn.

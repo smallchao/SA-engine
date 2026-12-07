@@ -1,0 +1,10 @@
+Name:Ammit Eternal
+ManaCost:2 B
+Types:Creature Zombie Crocodile Demon
+PT:5/5
+K:Afflict:3
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent casts a spell, put a -1/-1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever this creature deals combat damage to a player, remove all -1/-1 counters from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ All
+Oracle:Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)\nWhenever an opponent casts a spell, put a -1/-1 counter on this creature.\nWhenever this creature deals combat damage to a player, remove all -1/-1 counters from it.

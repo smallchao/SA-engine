@@ -1,0 +1,8 @@
+Name:Shimian Night Stalker
+ManaCost:3 B B
+Types:Creature Nightstalker
+PT:4/4
+A:AB$ Effect | Cost$ B T | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ All damage that would be dealt to you this turn by target attacking creature is dealt to this creature instead.
+SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt to you this turn by target attacking creature is dealt to this creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ EffectSource
+Oracle:{B}, {T}: All damage that would be dealt to you this turn by target attacking creature is dealt to this creature instead.

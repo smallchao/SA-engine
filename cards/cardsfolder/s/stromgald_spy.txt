@@ -1,0 +1,11 @@
+Name:Stromgald Spy
+ManaCost:3 B
+Types:Creature Human Rogue
+PT:2/4
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSpy | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may have defending player play with their hand revealed for as long as this creature remains on the battlefield. If you do, this creature assigns no combat damage this turn.
+SVar:TrigSpy:DB$ Effect | RememberObjects$ DefendingPlayer | StaticAbilities$ STLook | Duration$ UntilHostLeavesPlay | SubAbility$ DBNoDmg
+SVar:STLook:Mode$ Continuous | Affected$ Card.OwnedBy Player.IsRemembered | AffectedZone$ Hand | MayLookAt$ Player
+SVar:DBNoDmg:DB$ Effect | ReplacementEffects$ RNoDmg
+SVar:RNoDmg:Event$ DamageDone | ValidSource$ Card.OriginalHost | IsCombat$ True | PreventionEffect$ True | ReplaceWith$ DBZero
+SVar:DBZero:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0
+Oracle:Whenever this creature attacks and isn't blocked, you may have defending player play with their hand revealed for as long as this creature remains on the battlefield. If you do, this creature assigns no combat damage this turn.

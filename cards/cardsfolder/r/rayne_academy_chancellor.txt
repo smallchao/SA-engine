@@ -1,0 +1,8 @@
+Name:Rayne, Academy Chancellor
+ManaCost:2 U
+Types:Legendary Creature Human Wizard
+PT:1/1
+T:Mode$ BecomesTarget | ValidTarget$ You,Permanent.YouCtrl | ValidSource$ Spell.OppCtrl,Ability.OppCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBExtra
+SVar:DBExtra:DB$ Draw | Defined$ You | NumCards$ 1 | Optional$ True | ConditionDefined$ Self | ConditionPresent$ Card.enchanted | ConditionCompare$ GE1
+Oracle:Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.

@@ -1,0 +1,12 @@
+Name:Melira, the Living Cure
+ManaCost:G W
+Types:Legendary Creature Human Scout
+PT:3/3
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidPlayer$ You | ValidCounterType$ POISON | ReplaceWith$ DBOne | Description$ If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn.
+SVar:DBOne:DB$ ReplaceCounter | Amount$ 1 | SubAbility$ DBNoMore
+SVar:DBNoMore:DB$ ImmediateTrigger | Static$ True | AfterReplacement$ True | Execute$ TrigEffect
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STNoPoison | Duration$ EndOfTurn
+SVar:STNoPoison:Mode$ CantPutCounter | ValidPlayer$ You | CounterType$ POISON | EffectZone$ Command
+A:AB$ DelayedTrigger | Cost$ Exile<1/CARDNAME> | ValidTgts$ Creature.Other,Artifact.Other | TgtPrompt$ Select another target creature or artifact | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigReturn | TriggerDescription$ When it's put into a graveyard this turn, return that card to the battlefield under its owner's control. | SpellDescription$ Choose another target creature or artifact. When it's put into a graveyard this turn, return that card to the battlefield under its owner's control.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield
+Oracle:If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn.\nExile Melira: Choose another target creature or artifact. When it's put into a graveyard this turn, return that card to the battlefield under its owner's control.

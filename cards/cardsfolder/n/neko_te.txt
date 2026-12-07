@@ -1,0 +1,11 @@
+Name:Neko-Te
+ManaCost:3
+Types:Artifact Equipment
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Creature | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever equipped creature deals damage to a creature, tap that creature. That creature doesn't untap during its controller's untap step for as long as this Equipment remains on the battlefield.
+SVar:TrigTap:DB$ Tap | Defined$ TriggeredTarget | SubAbility$ DBLock
+SVar:DBLock:DB$ Effect | RememberObjects$ TriggeredTarget | ReplacementEffects$ RNoUntap | Duration$ UntilHostLeavesPlay | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ That creature doesn't untap during its controller's untap step for as long as this Equipment remains on the battlefield.
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever equipped creature deals damage to a player, that player loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredTarget | LifeAmount$ 1
+K:Equip:2
+Oracle:Whenever equipped creature deals damage to a creature, tap that creature. That creature doesn't untap during its controller's untap step for as long as this Equipment remains on the battlefield.\nWhenever equipped creature deals damage to a player, that player loses 1 life.\nEquip {2}

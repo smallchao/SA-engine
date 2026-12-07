@@ -1,0 +1,10 @@
+Name:Choose Your Champion
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, target opponent chooses a player. Until your next turn, only you and the chosen player can cast spells and attack with creatures.
+SVar:TrigChoose:DB$ ChoosePlayer | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ Player | RememberChosen$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCast,STAttack | Duration$ UntilYourNextTurn | SubAbility$ DBCleanup
+SVar:STCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player.Other+!IsRemembered | Description$ Only you and the chosen player can cast spells.
+SVar:STAttack:Mode$ CantAttack | ValidCard$ Creature.OppCtrl+!ControlledBy Remembered | Description$ Only you and the chosen player can attack with creatures.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, target opponent chooses a player. Until your next turn, only you and the chosen player can cast spells and attack with creatures.

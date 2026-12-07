@@ -1,0 +1,11 @@
+Name:Koh, the Face Stealer
+ManaCost:4 B B
+Types:Legendary Creature Shapeshifter Spirit
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Koh enters, exile up to one other target creature.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | Origin$ Battlefield | Destination$ Exile
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+nonToken | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExileDead | TriggerDescription$ Whenever another nontoken creature dies, you may exile it.
+SVar:TrigExileDead:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile
+A:AB$ ChooseCard | Cost$ PayLife<1> | Defined$ You | Choices$ Creature.ExiledWithSource | ChoiceZone$ Exile | Mandatory$ True | SpellDescription$ Choose a creature card exiled with Koh.
+S:Mode$ Continuous | Affected$ Card.Self | GainsAbilitiesOf$ Creature.ExiledWithSource+ChosenCardStrict | GainsTriggerAbsOf$ Creature.ExiledWithSource+ChosenCardStrict | GainsAbilitiesOfZones$ Exile | Description$ Koh has all activated and triggered abilities of the last chosen card.
+Oracle:When Koh enters, exile up to one other target creature.\nWhenever another nontoken creature dies, you may exile it.\nPay 1 life: Choose a creature card exiled with Koh.\nKoh has all activated and triggered abilities of the last chosen card.

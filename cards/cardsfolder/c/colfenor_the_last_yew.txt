@@ -1,0 +1,10 @@
+Name:Colfenor, the Last Yew
+ManaCost:3 W B G
+Types:Legendary Creature Treefolk Shaman
+PT:3/7
+K:Vigilance
+K:Reach
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self,Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever Colfenor or another creature you control dies, return up to one other target creature card with lesser toughness from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+Other+toughnessLTX | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature card with lesser toughness in your graveyard | Origin$ Graveyard | Destination$ Hand
+SVar:X:TriggeredCard$CardToughness
+Oracle:Vigilance, reach\nWhenever Colfenor or another creature you control dies, return up to one other target creature card with lesser toughness from your graveyard to your hand.

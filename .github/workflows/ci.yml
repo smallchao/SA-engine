@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # Forge 牌脚本放到仓库旁边（../forge），测试与例子都按这个位置找
+      - name: Fetch Forge card scripts
+        run: sh scripts/fetch-forge-cards.sh
+      - name: Build
+        run: cargo build --all-targets
+      - name: Test
+        run: cargo test
+      - name: Quickstart
+        run: cargo run --example quickstart

@@ -1,0 +1,8 @@
+Name:Bilbo, Thief in the Night
+ManaCost:1 U
+Types:Legendary Creature Halfling Rogue
+PT:2/2
+S:Mode$ ReduceCost | ValidCard$ Card.!wasCastFromHand | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Spells you cast from anywhere other than your hand cost {1} less to cast.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPlay | OptionalDecider$ You | TriggerDescription$ Whenever Bilbo attacks, you may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.
+SVar:TrigPlay:DB$ Play | Valid$ Artifact,Instant,Sorcery | ValidZone$ Graveyard | ValidSA$ Spell | Controller$ You | Amount$ 1 | Optional$ True | RememberPlayed$ True | ReplaceGraveyard$ Exile
+Oracle:Spells you cast from anywhere other than your hand cost {1} less to cast.\nWhenever Bilbo attacks, you may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.

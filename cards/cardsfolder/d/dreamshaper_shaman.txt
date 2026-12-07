@@ -1,0 +1,8 @@
+Name:Dreamshaper Shaman
+ManaCost:5 R
+Types:Enchantment Creature Minotaur Shaman
+PT:5/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of your end step, you may pay {2}{R} and sacrifice a nonland permanent. If you do, reveal cards from the top of your library until you reveal a nonland permanent card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 2 R Sac<1/Permanent.nonLand/nonland permanent> | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigDig | TriggerDescription$ You may pay {2}{R} and sacrifice a nonland permanent. If you do, reveal cards from the top of your library until you reveal a nonland permanent card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ DigUntil | Valid$ Permanent.nonLand | FoundDestination$ Battlefield | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True
+Oracle:At the beginning of your end step, you may pay {2}{R} and sacrifice a nonland permanent. If you do, reveal cards from the top of your library until you reveal a nonland permanent card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.

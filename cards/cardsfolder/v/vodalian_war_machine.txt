@@ -1,0 +1,12 @@
+Name:Vodalian War Machine
+ManaCost:1 U U
+Types:Creature Wall
+PT:0/4
+K:Defender
+A:AB$ Effect | Cost$ tapXType<1/Merfolk> | RememberObjects$ Self | ImprintCards$ Tapped | StaticAbilities$ STAtk | Triggers$ TrigDie | Duration$ EndOfTurn | SpellDescription$ This creature can attack this turn as though it didn't have defender.
+SVar:STAtk:Mode$ CanAttackDefender | ValidCard$ Card.IsRemembered
+A:AB$ Pump | Cost$ tapXType<1/Merfolk> | Defined$ Self | NumAtt$ +2 | NumDef$ +1 | SubAbility$ DBTrack | SpellDescription$ This creature gets +2/+1 until end of turn.
+SVar:DBTrack:DB$ Effect | RememberObjects$ Self | ImprintCards$ Tapped | Triggers$ TrigDie | Duration$ EndOfTurn
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBDestroy | TriggerDescription$ When this creature dies, destroy all Merfolk tapped this turn to pay for its abilities.
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Merfolk.IsImprinted
+Oracle:Defender (This creature can't attack.)\nTap an untapped Merfolk you control: This creature can attack this turn as though it didn't have defender.\nTap an untapped Merfolk you control: This creature gets +2/+1 until end of turn.\nWhen this creature dies, destroy all Merfolk tapped this turn to pay for its abilities.

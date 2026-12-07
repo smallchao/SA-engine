@@ -1,0 +1,9 @@
+Name:Penance
+ManaCost:2 W
+Types:Enchantment
+A:AB$ ChooseSource | Cost$ PutCardToLibFromHand<1/0/Card> | Choices$ Card.Black,Card.Red | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a black or red source of your choice would deal damage this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | PreventionEffect$ True | ReplaceWith$ DBExpire | Description$ The next time a black or red source of your choice would deal damage this turn, prevent that damage.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.

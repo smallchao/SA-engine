@@ -1,0 +1,8 @@
+Name:Chance Encounter
+ManaCost:2 R R
+Types:Enchantment
+T:Mode$ FlippedCoin | ValidPlayer$ You | ValidResult$ Win | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you win a coin flip, put a luck counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ LUCK | CounterNum$ 1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | IsPresent$ Card.Self+counters_GE10_LUCK | TriggerZones$ Battlefield | Execute$ TrigWin | TriggerDescription$ At the beginning of your upkeep, if this enchantment has ten or more luck counters on it, you win the game.
+SVar:TrigWin:DB$ WinsGame | Defined$ You
+Oracle:Whenever you win a coin flip, put a luck counter on this enchantment.\nAt the beginning of your upkeep, if this enchantment has ten or more luck counters on it, you win the game.

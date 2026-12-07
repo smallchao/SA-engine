@@ -1,0 +1,17 @@
+Name:Plunge into Darkness
+ManaCost:1 B
+Types:Instant
+K:Entwine:B
+A:SP$ Charm | Choices$ DBSac,DBLife
+SVar:DBSac:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ C | SubAbility$ DBSac2 | SpellDescription$ Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.
+SVar:C:Count$Valid Creature.YouCtrl
+SVar:DBSac2:DB$ Sacrifice | Defined$ You | SacValid$ Creature | Amount$ N | RememberSacrificed$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Z | SubAbility$ DBCleanup
+SVar:Z:Remembered$Amount/Times.3
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBLife:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ L | SubAbility$ DBLose | SpellDescription$ Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.
+SVar:L:Count$YourLifeTotal
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ N | SubAbility$ DBDig
+SVar:N:Count$ChosenNumber
+SVar:DBDig:DB$ Dig | DigNum$ N | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Exile
+Oracle:Choose one —\n• Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.\n• Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.\nEntwine {B} (Choose both if you pay the entwine cost.)

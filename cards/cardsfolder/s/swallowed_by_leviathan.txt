@@ -1,0 +1,8 @@
+Name:Swallowed by Leviathan
+ManaCost:2 U
+Types:Instant
+A:SP$ Pump | TargetType$ Spell | ValidTgts$ Card | TgtZone$ Stack | TgtPrompt$ Select target spell | SubAbility$ DBSurveil | SpellDescription$ Choose target spell. Surveil 2, then counter the chosen spell unless its controller pays {1} for each card in your graveyard.
+SVar:DBSurveil:DB$ Surveil | Amount$ 2 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ Counter | Defined$ Targeted | UnlessCost$ X | UnlessPayer$ TargetedController
+SVar:X:Count$ValidGraveyard Card.YouOwn
+Oracle:Choose target spell. Surveil 2, then counter the chosen spell unless its controller pays {1} for each card in your graveyard. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)

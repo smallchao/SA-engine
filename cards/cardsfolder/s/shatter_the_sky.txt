@@ -1,0 +1,8 @@
+Name:Shatter the Sky
+ManaCost:2 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDraw | SubAbility$ DBDestroy | SpellDescription$ Each player who controls a creature with power 4 or greater draws a card. Then destroy all creatures.
+SVar:DBDraw:DB$ Draw | Defined$ Player.IsRemembered | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Valid Creature.RememberedPlayerCtrl+powerGE4
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature
+Oracle:Each player who controls a creature with power 4 or greater draws a card. Then destroy all creatures.

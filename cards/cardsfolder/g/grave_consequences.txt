@@ -1,0 +1,9 @@
+Name:Grave Consequences
+ManaCost:1 B
+Types:Instant
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Exile | DefinedPlayer$ Player | Chooser$ Player | ChangeType$ Card | ChangeNum$ 99 | AnyNumber$ True | Hidden$ True | SubAbility$ DBRepeat | SpellDescription$ Each player may exile any number of cards from their graveyard. Then each player loses 1 life for each card in their graveyard.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose | SubAbility$ DBDraw
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X
+SVar:X:Count$ValidGraveyard Card.RememberedPlayerOwn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Each player may exile any number of cards from their graveyard. Then each player loses 1 life for each card in their graveyard.\nDraw a card.

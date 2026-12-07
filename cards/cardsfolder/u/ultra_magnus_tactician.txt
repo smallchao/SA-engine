@@ -1,0 +1,26 @@
+Name:Ultra Magnus, Tactician
+ManaCost:4 R G W
+Types:Legendary Artifact Creature Robot
+PT:7/7
+K:More Than Meets the Eye:2 R G W
+K:Ward:2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever Ultra Magnus attacks, you may put an artifact creature card from your hand onto the battlefield tapped and attacking. If you do, convert Ultra Magnus at end of combat.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.Artifact | ChangeNum$ 1 | Optional$ True | Tapped$ True | Attacking$ True | RememberChanged$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBConvert | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup | TriggerDescription$ Convert Ultra Magnus at end of combat.
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {2}{R}{G}{W} (You may cast this card converted for {2}{R}{G}{W}.)\nWard {2}\nWhenever Ultra Magnus attacks, you may put an artifact creature card from your hand onto the battlefield tapped and attacking. If you do, convert Ultra Magnus at end of combat.
+ALTERNATE
+Name:Ultra Magnus, Armored Carrier
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:white,red,green
+PT:4/7
+K:Living metal
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigIndest | TriggerDescription$ Formidable — Whenever Ultra Magnus attacks, attacking creatures you control gain indestructible until end of turn. If those creatures have total power 8 or greater, convert Ultra Magnus.
+SVar:TrigIndest:DB$ PumpAll | ValidCards$ Creature.attacking+YouCtrl | KW$ Indestructible | SubAbility$ DBConvert
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ X | ConditionSVarCompare$ GE8
+SVar:X:Count$Valid Creature.attacking+YouCtrl$CardPower
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nHaste\nFormidable — Whenever Ultra Magnus attacks, attacking creatures you control gain indestructible until end of turn. If those creatures have total power 8 or greater, convert Ultra Magnus.

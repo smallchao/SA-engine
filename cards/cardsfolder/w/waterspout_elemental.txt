@@ -1,0 +1,10 @@
+Name:Waterspout Elemental
+ManaCost:3 U U
+Types:Creature Elemental
+PT:3/4
+K:Kicker:U
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Condition$ Kicked 1 | Execute$ TrigBounce | TriggerDescription$ When this creature enters, if it was kicked, return all other creatures to their owners' hands and you skip your next turn.
+SVar:TrigBounce:DB$ ChangeZoneAll | ChangeType$ Creature.Other | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBSkip
+SVar:DBSkip:DB$ SkipTurn | Defined$ You
+Oracle:Kicker {U} (You may pay an additional {U} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, return all other creatures to their owners' hands and you skip your next turn.

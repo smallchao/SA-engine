@@ -1,0 +1,9 @@
+Name:Angelheart Vial
+ManaCost:5
+Types:Artifact
+T:Mode$ DamageDone | ValidTarget$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ Whenever you're dealt damage, you may put that many charge counters on this artifact.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+A:AB$ GainLife | Cost$ 2 T SubCounter<4/CHARGE> | LifeAmount$ 2 | SubAbility$ DBDraw | SpellDescription$ You gain 2 life and draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Whenever you're dealt damage, you may put that many charge counters on this artifact.\n{2}, {T}, Remove four charge counters from this artifact: You gain 2 life and draw a card.

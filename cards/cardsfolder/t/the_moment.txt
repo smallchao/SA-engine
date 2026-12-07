@@ -1,0 +1,14 @@
+Name:The Moment
+ManaCost:2
+Types:Legendary Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTime | TriggerDescription$ At the beginning of your upkeep, put a time counter on The Moment.
+SVar:TrigTime:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+A:AB$ Untap | Cost$ 2 T | ValidTgts$ Creature.YouCtrl | SubAbility$ DBPhase | SpellDescription$ Untap target creature you control. It phases out until The Moment leaves the battlefield.
+SVar:DBPhase:DB$ Phases | Defined$ Targeted | WontPhaseInNormal$ True | RememberAffected$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigIn | TriggerDescription$ When The Moment leaves the battlefield, the creatures phase in.
+SVar:TrigIn:DB$ Phases | Defined$ Remembered | PhaseInOrOut$ True | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DestroyAll | Cost$ 3 T | SorcerySpeed$ True | ValidCards$ Permanent.nonLand+cmcLEX | SubAbility$ DBSac | SpellDescription$ Destroy each nonland permanent with mana value less than or equal to the number of time counters on The Moment. Then sacrifice The Moment. Activate only as a sorcery.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+SVar:X:Count$CardCounters.TIME
+Oracle:At the beginning of your upkeep, put a time counter on The Moment.\n{2}, {T}: Untap target creature you control. It phases out until The Moment leaves the battlefield.\n{3}, {T}: Destroy each nonland permanent with mana value less than or equal to the number of time counters on The Moment. Then sacrifice The Moment. Activate only as a sorcery.

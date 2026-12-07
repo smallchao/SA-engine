@@ -1,0 +1,25 @@
+Name:Emet-Selch, Unsundered
+ManaCost:1 U B
+Types:Legendary Creature Elder Wizard
+PT:2/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ Whenever Emet-Selch enters or attacks, draw a card, then discard a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoot | Secondary$ True | TriggerDescription$ Whenever Emet-Selch enters or attacks, draw a card, then discard a card.
+SVar:TrigLoot:DB$ Draw | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE14 | OptionalDecider$ You | Execute$ TrigTransform | TriggerDescription$ At the beginning of your upkeep, if there are fourteen or more cards in your graveyard, you may transform Emet-Selch.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:X:Count$ValidGraveyard Card.YouOwn
+AlternateMode:DoubleFaced
+Oracle:Vigilance\nWhenever Emet-Selch enters or attacks, draw a card, then discard a card.\nAt the beginning of your upkeep, if there are fourteen or more cards in your graveyard, you may transform Emet-Selch.
+ALTERNATE
+Name:Hades, Sorcerer of Eld
+ManaCost:no cost
+Types:Legendary Creature Avatar
+Colors:blue,black
+PT:6/6
+K:Vigilance
+S:Mode$ Continuous | Affected$ Card.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Condition$ PlayerTurn | Description$ Echo of the Lost — During your turn, you may play cards from your graveyard.
+R:Event$ Moved | Destination$ Graveyard | ValidCard$ Card.YouOwn | ReplaceWith$ DBExile | Description$ If a card or token would be put into your graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Vigilance\nEcho of the Lost — During your turn, you may play cards from your graveyard.\nIf a card or token would be put into your graveyard from anywhere, exile it instead.

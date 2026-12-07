@@ -1,0 +1,10 @@
+Name:Unlucky Witness
+ManaCost:R
+Types:Creature Human Citizen
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile the top two cards of your library. Until your next end step, you may play one of those cards.
+SVar:TrigExile:DB$ Dig | DigNum$ 2 | DestinationZone$ Exile | ChangeNum$ 2 | Optional$ False | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilYourNextEndStep | ForgetOnCast$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ Until your next end step, you may play one of those cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature dies, exile the top two cards of your library. Until your next end step, you may play one of those cards.

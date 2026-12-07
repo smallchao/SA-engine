@@ -1,0 +1,10 @@
+Name:Sunset Revelry
+ManaCost:1 W
+Types:Sorcery
+A:SP$ GainLife | Defined$ You | LifeAmount$ 4 | ConditionCheckSVar$ L | ConditionSVarCompare$ GE1 | SubAbility$ DBToken | SpellDescription$ If an opponent has more life than you, you gain 4 life.
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_human | TokenOwner$ You | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBDraw | SpellDescription$ If an opponent controls more creatures than you, create two 1/1 white Human creature tokens.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE1 | SpellDescription$ If an opponent has more cards in hand than you, draw a card.
+SVar:L:PlayerCountOpponents$HasPropertyhasMoreLife
+SVar:C:PlayerCountOpponents$HasPropertywithMoreCreaturesThanYou
+SVar:H:PlayerCountOpponents$HasPropertyhasMoreCardsInHandThanActive
+Oracle:If an opponent has more life than you, you gain 4 life.\nIf an opponent controls more creatures than you, create two 1/1 white Human creature tokens.\nIf an opponent has more cards in hand than you, draw a card.

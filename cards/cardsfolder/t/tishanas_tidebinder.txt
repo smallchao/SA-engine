@@ -1,0 +1,11 @@
+Name:Tishana's Tidebinder
+ManaCost:2 U
+Types:Creature Merfolk Wizard
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield.
+SVar:TrigCounter:DB$ Counter | ValidTgts$ Activated,Triggered | TargetType$ Activated,Triggered | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target activated or triggered ability | RememberCountered$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ Effect | RememberObjects$ TargetedCard | StaticAbilities$ STLose | Duration$ UntilHostLeavesPlay | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:STLose:Mode$ Continuous | Affected$ Artifact.IsRemembered,Creature.IsRemembered,Planeswalker.IsRemembered | RemoveAllAbilities$ True | EffectZone$ Command | Description$ That permanent loses all abilities for as long as this creature remains on the battlefield.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nWhen this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield. (Mana abilities can't be targeted.)

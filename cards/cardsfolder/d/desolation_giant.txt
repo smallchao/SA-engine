@@ -1,0 +1,10 @@
+Name:Desolation Giant
+ManaCost:2 R R
+Types:Creature Giant
+PT:3/3
+K:Kicker:W W
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, destroy all other creatures you control. If it was kicked, destroy all other creatures instead.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Creature.YouCtrl+Other | ConditionCheckSVar$ K | ConditionSVarCompare$ EQ0 | SubAbility$ DBAll
+SVar:DBAll:DB$ DestroyAll | ValidCards$ Creature.Other | ConditionCheckSVar$ K | ConditionSVarCompare$ GE1
+SVar:K:Count$Kicked.1.0
+Oracle:Kicker {W}{W} (You may pay an additional {W}{W} as you cast this spell.)\nWhen this creature enters, destroy all other creatures you control. If it was kicked, destroy all other creatures instead.

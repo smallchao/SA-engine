@@ -1,0 +1,11 @@
+Name:Phantasmal Mount
+ManaCost:1 U
+Types:Creature Illusion Horse
+PT:1/1
+K:Flying
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature.YouCtrl+toughnessLE2 | TgtPrompt$ Select target creature you control with toughness 2 or less | NumAtt$ +1 | NumDef$ +1 | KW$ Flying | SubAbility$ DBDelayThat | SpellDescription$ Target creature you control with toughness 2 or less gets +1/+1 and gains flying until end of turn. When this creature leaves the battlefield this turn, sacrifice that creature. When the creature leaves the battlefield this turn, sacrifice this creature.
+SVar:DBDelayThat:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | ThisTurn$ True | RememberObjects$ Targeted | Execute$ TrigSacThat | SubAbility$ DBDelaySelf | TriggerDescription$ When this creature leaves the battlefield this turn, sacrifice that creature.
+SVar:TrigSacThat:DB$ Sacrifice | Defined$ DelayTriggerRemembered
+SVar:DBDelaySelf:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsTriggerRemembered | ThisTurn$ True | RememberObjects$ Targeted | Execute$ TrigSacSelf | TriggerDescription$ When the creature leaves the battlefield this turn, sacrifice this creature.
+SVar:TrigSacSelf:DB$ Sacrifice | Defined$ Self
+Oracle:Flying\n{T}: Target creature you control with toughness 2 or less gets +1/+1 and gains flying until end of turn. When this creature leaves the battlefield this turn, sacrifice that creature. When the creature leaves the battlefield this turn, sacrifice this creature.

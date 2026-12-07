@@ -1,0 +1,9 @@
+Name:Elite Arcanist
+ManaCost:3 U
+Types:Creature Human Wizard
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, you may exile an instant card from your hand.
+SVar:TrigExile:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Instant | ChangeNum$ 1 | Imprint$ True
+A:AB$ Play | Cost$ X T | Defined$ Imprinted | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SpellDescription$ Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card.
+SVar:X:Imprinted$CardManaCost
+Oracle:When this creature enters, you may exile an instant card from your hand.\n{X}, {T}: Copy the exiled card. You may cast the copy without paying its mana cost. X is the mana value of the exiled card.

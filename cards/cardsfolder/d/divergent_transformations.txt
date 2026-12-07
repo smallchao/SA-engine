@@ -1,0 +1,9 @@
+Name:Divergent Transformations
+ManaCost:6 R
+Types:Instant
+K:Undaunted
+A:SP$ ChangeZone | ValidTgts$ Creature | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target creatures | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEach | SpellDescription$ Exile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library.
+SVar:DBEach:DB$ RepeatEach | RepeatCards$ Card.IsRemembered | RepeatSubAbility$ DBDig | SubAbility$ DBCleanup
+SVar:DBDig:DB$ DigUntil | Defined$ RememberedController | Valid$ Creature | Reveal$ True | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Undaunted (This spell costs {1} less to cast for each opponent.)\nExile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library.

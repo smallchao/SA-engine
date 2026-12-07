@@ -1,0 +1,12 @@
+Name:Imskir Iron-Eater
+ManaCost:6 B R
+Types:Legendary Creature Demon
+PT:5/5
+K:Affinity:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Imskir enters, you draw X cards and you lose X life, where X is half the number of artifacts you control, rounded down.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Valid Artifact.YouCtrl/HalfDown
+A:AB$ DealDamage | Cost$ 3 R Sac<1/Artifact> | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ Y | SpellDescription$ Imskir deals damage equal to the sacrificed artifact's mana value to any target.
+SVar:Y:Sacrificed$CardManaCost
+Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen Imskir enters, you draw X cards and you lose X life, where X is half the number of artifacts you control, rounded down.\n{3}{R}, Sacrifice an artifact: Imskir deals damage equal to the sacrificed artifact's mana value to any target.

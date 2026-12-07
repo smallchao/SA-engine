@@ -1,0 +1,9 @@
+Name:Baleful Mastery
+ManaCost:3 B
+Types:Instant
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 1 B | Description$ You may pay {1}{B} rather than pay this spell's mana cost.
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | ConditionCheckSVar$ PaidAlt | ConditionSVarCompare$ GE1 | SubAbility$ DBDrawOpp | SpellDescription$ If the {1}{B} cost was paid, an opponent draws a card. Exile target creature or planeswalker.
+SVar:DBDrawOpp:DB$ Draw | Defined$ ChosenPlayer | NumCards$ 1 | ConditionCheckSVar$ PaidAlt | ConditionSVarCompare$ GE1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | Origin$ Battlefield | Destination$ Exile
+SVar:PaidAlt:Count$AltCost.1.0
+Oracle:You may pay {1}{B} rather than pay this spell's mana cost.\nIf the {1}{B} cost was paid, an opponent draws a card.\nExile target creature or planeswalker.

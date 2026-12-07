@@ -1,0 +1,8 @@
+Name:Curse of the Swine
+ManaCost:X U U
+Types:Sorcery
+A:SP$ RepeatEach | Cost$ X U U | ValidTgts$ Creature | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select X target creatures | RepeatTargeted$ True | RepeatSubAbility$ DBBoar | SpellDescription$ Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 Boar creature token.
+SVar:DBBoar:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_boar | TokenOwner$ RememberedController | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile
+SVar:X:Count$xPaid
+Oracle:Exile X target creatures. For each creature exiled this way, its controller creates a 2/2 green Boar creature token.

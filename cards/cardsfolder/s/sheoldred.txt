@@ -1,0 +1,27 @@
+Name:Sheoldred
+ManaCost:3 B B
+Types:Legendary Creature Phyrexian Praetor
+PT:4/5
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When Sheoldred enters, each opponent sacrifices a nontoken creature or planeswalker of their choice.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature.nonToken,Planeswalker.nonToken
+A:AB$ ChangeZone | Cost$ 4 B | Origin$ Battlefield | Destination$ Exile | Defined$ Self | RememberChanged$ True | SorcerySpeed$ True | IsPresent$ Player.Opponent+HasCardsInGraveyard_Card_GE8 | PresentCompare$ GE1 | SubAbility$ DBReturn | SpellDescription$ Exile Sheoldred, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if an opponent has eight or more cards in their graveyard.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:Menace\nWhen Sheoldred enters, each opponent sacrifices a nontoken creature or planeswalker of their choice.\n{4}{B}: Exile Sheoldred, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if an opponent has eight or more cards in their graveyard.
+ALTERNATE
+Name:The True Scriptures
+ManaCost:no cost
+Types:Enchantment Saga
+Colors:black
+K:Chapter:3:DBDestroy,DBDiscard,DBReanimate
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.OppCtrl,Planeswalker.OppCtrl | TgtPrompt$ Select up to one target creature or planeswalker | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | SpellDescription$ For each opponent, destroy up to one target creature or planeswalker that player controls.
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 3 | Mode$ TgtChoose | SubAbility$ DBMill | SpellDescription$ Each opponent discards three cards, then mills three cards.
+SVar:DBMill:DB$ Mill | Defined$ Player.Opponent | NumCards$ 3
+SVar:DBReanimate:DB$ ChangeZoneAll | ChangeType$ Creature | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SubAbility$ DBExile | SpellDescription$ Put all creature cards from all graveyards onto the battlefield under your control. Exile this Saga, then return it to the battlefield (front face up).
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — For each opponent, destroy up to one target creature or planeswalker that player controls.\nII — Each opponent discards three cards, then mills three cards.\nIII — Put all creature cards from all graveyards onto the battlefield under your control. Exile this Saga, then return it to the battlefield (front face up).

@@ -1,0 +1,11 @@
+Name:Tempt with Vengeance
+ManaCost:X R
+Types:Sorcery
+A:SP$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOpp | SubAbility$ DBRepeatYou
+SVar:DBOpp:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ Remembered | ImprintCards$ Remembered
+SVar:DBRepeatYou:DB$ RepeatEach | RepeatPlayers$ Imprinted | RepeatSubAbility$ DBYou | SubAbility$ DBCleanup
+SVar:DBYou:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ You
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:X:Count$xPaid
+Oracle:Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.

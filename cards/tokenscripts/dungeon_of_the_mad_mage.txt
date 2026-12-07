@@ -1,0 +1,19 @@
+Name:Dungeon of the Mad Mage
+ManaCost:no cost
+Types:Dungeon
+K:Dungeon:YawningPortal,DungeonLevel,GoblinBazaar,TwistedCaverns,LostLevel,RunestoneCaverns,MuiralsGraveyard,DeepMines,MadWizardsLair
+SVar:YawningPortal:DB$ GainLife | RoomName$ Yawning Portal | LifeAmount$ 1 | NextRoom$ DungeonLevel
+SVar:DungeonLevel:DB$ Scry | RoomName$ Dungeon Level | ScryNum$ 1 | NextRoom$ GoblinBazaar,TwistedCaverns
+SVar:GoblinBazaar:DB$ Token | RoomName$ Goblin Bazaar | TokenScript$ c_a_treasure_sac | NextRoom$ LostLevel
+SVar:TwistedCaverns:DB$ Pump | RoomName$ Twisted Caverns | ValidTgts$ Creature | KW$ HIDDEN CARDNAME can't attack. | IsCurse$ True | Duration$ UntilYourNextTurn | NextRoom$ LostLevel
+SVar:LostLevel:DB$ Scry | RoomName$ Lost Level | ScryNum$ 2 | NextRoom$ RunestoneCaverns,MuiralsGraveyard
+SVar:RunestoneCaverns:DB$ Dig | RoomName$ Runestone Caverns | DigNum$ 2 | ChangeNum$ 2 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBRunestonePlay | NextRoom$ DeepMines
+SVar:DBRunestonePlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ SPlayOne | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:SPlayOne:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayLimit$ 1 | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:MuiralsGraveyard:DB$ Token | RoomName$ Muiral's Graveyard | TokenAmount$ 2 | TokenScript$ b_1_1_skeleton | NextRoom$ DeepMines
+SVar:DeepMines:DB$ Scry | RoomName$ Deep Mines | ScryNum$ 3 | NextRoom$ MadWizardsLair
+SVar:MadWizardsLair:DB$ Draw | RoomName$ Mad Wizard's Lair | NumCards$ 3 | RememberDrawn$ True | SubAbility$ DBRevealLair
+SVar:DBRevealLair:DB$ Reveal | RevealDefined$ Remembered | SubAbility$ DBCastLair
+SVar:DBCastLair:DB$ Play | Defined$ Remembered | ValidSA$ Spell | Amount$ 1 | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+Oracle:

@@ -1,0 +1,9 @@
+Name:Quillmane Baku
+ManaCost:4 U
+Types:Creature Spirit
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Spirit,Arcane | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ KI | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ 1 T SubCounter<X/KI> | ValidTgts$ Creature.cmcLEX | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return target creature with mana value X or less to its owner's hand.
+SVar:X:Count$xPaid
+Oracle:Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\n{1}, {T}, Remove X ki counters from this creature: Return target creature with mana value X or less to its owner's hand.

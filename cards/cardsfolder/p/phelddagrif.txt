@@ -1,0 +1,11 @@
+Name:Phelddagrif
+ManaCost:1 G W U
+Types:Legendary Creature Phelddagrif
+PT:4/4
+A:AB$ Pump | Cost$ G | Defined$ Self | KW$ Trample | SubAbility$ DBHippo | SpellDescription$ Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.
+SVar:DBHippo:DB$ Token | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TokenAmount$ 1 | TokenScript$ g_1_1_hippo | TokenOwner$ Targeted
+A:AB$ Pump | Cost$ W | Defined$ Self | KW$ Flying | SubAbility$ DBGain | SpellDescription$ Phelddagrif gains flying until end of turn. Target opponent gains 2 life.
+SVar:DBGain:DB$ GainLife | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | LifeAmount$ 2
+A:AB$ ChangeZone | Cost$ U | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBDraw | SpellDescription$ Return Phelddagrif to its owner's hand. Target opponent may draw a card.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 1 | OptionalDecider$ Targeted
+Oracle:{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: Phelddagrif gains flying until end of turn. Target opponent gains 2 life.\n{U}: Return Phelddagrif to its owner's hand. Target opponent may draw a card.

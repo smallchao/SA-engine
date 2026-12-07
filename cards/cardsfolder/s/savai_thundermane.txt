@@ -1,0 +1,9 @@
+Name:Savai Thundermane
+ManaCost:R W
+Types:Creature Elemental Cat
+PT:3/2
+T:Mode$ Cycled | ValidCard$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you cycle a card, you may pay {2}. When you do, this creature deals 2 damage to target creature and you gain 2 life.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 2 | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals 2 damage to target creature and you gain 2 life.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 2 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:Whenever you cycle a card, you may pay {2}. When you do, this creature deals 2 damage to target creature and you gain 2 life.

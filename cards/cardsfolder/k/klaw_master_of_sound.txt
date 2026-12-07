@@ -1,0 +1,14 @@
+Name:Klaw, Master of Sound
+ManaCost:2 B
+Types:Legendary Creature Elemental Rogue Villain
+PT:3/3
+K:Deathtouch
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigIndestr | TriggerDescription$ Whenever you play a card from exile, Klaw gains indestructible until end of turn.
+T:Mode$ LandPlayed | ValidCard$ Land | Origin$ Exile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigIndestr | Secondary$ True | TriggerDescription$ Whenever you play a card from exile, Klaw gains indestructible until end of turn.
+SVar:TrigIndestr:DB$ Pump | Defined$ Self | KW$ Indestructible
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Klaw deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play it for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.
+SVar:TrigExile:DB$ Dig | Defined$ TriggeredTarget | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | WithMayLook$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | SubAbility$ DBCleanup | ForgetOnMoved$ Exile | Duration$ Permanent
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayIgnoreColor$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play it for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch\nWhenever you play a card from exile, Klaw gains indestructible until end of turn.\nWhenever Klaw deals combat damage to a player, look at the top card of that player's library, then exile it face down. You may play it for as long as it remains exiled. Mana of any type can be spent to cast a spell this way.

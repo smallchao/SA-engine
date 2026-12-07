@@ -1,0 +1,9 @@
+Name:Myojin of Life's Web
+ManaCost:6 G G G
+Types:Legendary Creature Spirit
+PT:8/8
+R:Event$ Moved | ValidCard$ Card.Self+wasCastFromYourHand | Destination$ Battlefield | ReplaceWith$ ETBCounter | ReplacementResult$ Updated | Description$ Myojin of Life's Web enters with a divinity counter on it if you cast it from your hand.
+SVar:ETBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ DIVINITY | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Card.Self+counters_GE1_DIVINITY | Description$ Myojin of Life's Web has indestructible as long as it has a divinity counter on it.
+A:AB$ ChangeZone | Cost$ SubCounter<1/DIVINITY> | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 99 | SpellDescription$ Put any number of creature cards from your hand onto the battlefield.
+Oracle:Myojin of Life's Web enters with a divinity counter on it if you cast it from your hand.\nMyojin of Life's Web has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Life's Web: Put any number of creature cards from your hand onto the battlefield.

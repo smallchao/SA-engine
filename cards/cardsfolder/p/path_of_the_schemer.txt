@@ -1,0 +1,11 @@
+Name:Path of the Schemer
+ManaCost:4 B
+Types:Sorcery
+A:SP$ Mill | Defined$ Player | NumCards$ 2 | SubAbility$ DBReanimate | SpellDescription$ Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control. It's an artifact in addition to its other types.
+SVar:DBReanimate:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True | Chooser$ You | GainControl$ True | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Types$ Artifact | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBVote
+SVar:DBVote:DB$ Vote | Defined$ Player | Choices$ DBWalk,DBChaos | VoteTiedAbility$ DBChaos | SpellDescription$ Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+SVar:DBWalk:DB$ Planeswalk | SpellDescription$ Planeswalk
+SVar:DBChaos:DB$ ChaosEnsues | SpellDescription$ Chaos
+Oracle:Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control. It's an artifact in addition to its other types.\nWill of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.

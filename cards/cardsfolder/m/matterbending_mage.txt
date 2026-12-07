@@ -1,0 +1,10 @@
+Name:Matterbending Mage
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return up to one other target creature to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Hand | TgtPrompt$ Select up to one other target creature
+T:Mode$ SpellCast | ValidCard$ Card | HasXManaCost$ True | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUnblock | TriggerDescription$ Whenever you cast a spell with {X} in its mana cost, this creature can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ EOT
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered
+Oracle:When this creature enters, return up to one other target creature to its owner's hand.\nWhenever you cast a spell with {X} in its mana cost, this creature can't be blocked this turn.

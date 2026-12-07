@@ -1,0 +1,13 @@
+Name:Titan of Littjara
+ManaCost:4 U U
+Types:Creature Illusion
+PT:6/6
+K:ETBReplacement:Other:ChooseType
+SVar:ChooseType:DB$ ChooseType | Defined$ You | Type$ Creature | SpellDescription$ As this creature enters, choose a creature type.
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ ChosenType | Description$ This creature is the chosen type in addition to its other types.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever this creature enters or attacks, you may draw a card for each other creature you control that shares a creature type with it. If you do, discard a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever this creature enters or attacks, you may draw a card for each other creature you control that shares a creature type with it. If you do, discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+SVar:X:Count$Valid Creature.YouCtrl+Other+sharesCreatureTypeWith
+Oracle:As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nWhenever this creature enters or attacks, you may draw a card for each other creature you control that shares a creature type with it. If you do, discard a card.

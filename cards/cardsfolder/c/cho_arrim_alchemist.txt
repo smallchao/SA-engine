@@ -1,0 +1,12 @@
+Name:Cho-Arrim Alchemist
+ManaCost:W
+Types:Creature Human Spellshaper
+PT:1/1
+A:AB$ ChooseSource | Cost$ 1 W W T Discard<1/Card> | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBGain | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:DBGain:DB$ GainLife | LifeAmount$ Y | SubAbility$ DBExpire
+SVar:Y:ReplaceCount$DamageAmount
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.

@@ -1,0 +1,11 @@
+Name:Chandra, Flame's Catalyst
+ManaCost:4 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:5
+A:AB$ DealDamage | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | NumDmg$ 3 | SpellDescription$ CARDNAME deals 3 damage to each opponent.
+A:AB$ Play | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Instant.Red+YouOwn,Sorcery.Red+YouOwn | TgtZone$ Graveyard | ReplaceGraveyard$ Exile | Optional$ True | SpellDescription$ You may cast target red instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead.
+A:AB$ Discard | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Defined$ You | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Discard your hand, then draw seven cards. Until end of turn, you may cast spells from your hand without paying their mana costs.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STFree | SpellDescription$ Until end of turn, you may cast spells from your hand without paying their mana costs.
+SVar:STFree:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | Affected$ Card.nonLand+YouOwn | AffectedZone$ Hand | EffectZone$ Command | Description$ Until end of turn, you may cast spells from your hand without paying their mana costs.
+Oracle:[+1]: Chandra deals 3 damage to each opponent.\n[−2]: You may cast target red instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead.\n[−8]: Discard your hand, then draw seven cards. Until end of turn, you may cast spells from your hand without paying their mana costs.

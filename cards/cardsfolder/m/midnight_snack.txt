@@ -1,0 +1,9 @@
+Name:Midnight Snack
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Raided | SVarCompare$ GE1 | Execute$ TrigFood | TriggerDescription$ Raid — At the beginning of your end step, if you attacked this turn, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+SVar:Raided:Count$AttackersDeclared
+A:AB$ LoseLife | Cost$ 2 B Sac<1/CARDNAME> | ValidTgts$ Opponent | LifeAmount$ Z | TgtPrompt$ Select target opponent | SpellDescription$ Target opponent loses X life, where X is the amount of life you gained this turn.
+SVar:Z:Count$LifeYouGainedThisTurn
+Oracle:Raid — At the beginning of your end step, if you attacked this turn, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\n{2}{B}, Sacrifice this enchantment: Target opponent loses X life, where X is the amount of life you gained this turn.

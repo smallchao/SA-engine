@@ -1,0 +1,12 @@
+Name:Territorial Aetherkite
+ManaCost:4 R R
+Types:Creature Cat Dragon
+PT:6/5
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get {E}{E}. Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2 | SubAbility$ DBPay
+SVar:DBPay:DB$ ImmediateTrigger | UnlessCost$ PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | Execute$ DBDmg | TriggerDescription$ When you do, this creature deals that much damage to each other creature.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.Other | NumDmg$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$xPaid
+Oracle:Flying, haste\nWhen this creature enters, you get {E}{E} (two energy counters). Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.

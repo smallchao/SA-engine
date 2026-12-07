@@ -1,0 +1,12 @@
+Name:Lobelia Sackville-Baggins
+ManaCost:2 B
+Types:Legendary Creature Halfling Citizen
+PT:2/3
+K:Flash
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Lobelia enters, exile target creature card from an opponent's graveyard that was put there from the battlefield this turn, then create X Treasure tokens, where X is the exiled card's power.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.OppOwn+ThisTurnEnteredFrom_Battlefield | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in an opponent's graveyard that was put there from the battlefield this turn | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardPower
+Oracle:Flash\nMenace\nWhen Lobelia enters, exile target creature card from an opponent's graveyard that was put there from the battlefield this turn, then create X Treasure tokens, where X is the exiled card's power.

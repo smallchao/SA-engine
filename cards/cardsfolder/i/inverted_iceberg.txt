@@ -1,0 +1,18 @@
+Name:Inverted Iceberg
+ManaCost:1 U
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this artifact enters, mill a card, then draw a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+K:Craft:4 U U ExileCtrlOrGrave<1/Artifact.Other/artifact>
+AlternateMode:DoubleFaced
+Oracle:When this artifact enters, mill a card, then draw a card. (To mill a card, put the top card of your library into your graveyard.)\nCraft with artifact {4}{U}{U} ({4}{U}{U}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Iceberg Titan
+ManaCost:no cost
+Types:Artifact Creature Golem
+Colors:blue
+PT:6/6
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, you may tap or untap target artifact or creature.
+SVar:TrigTap:DB$ TapOrUntap | ValidTgts$ Artifact,Creature
+Oracle:Whenever this creature attacks, you may tap or untap target artifact or creature.

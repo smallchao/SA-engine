@@ -1,0 +1,16 @@
+Name:Bleeding Effect
+ManaCost:2 W B
+Types:Enchantment
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlying | TriggerDescription$ At the beginning of combat on your turn, creatures you control gain flying until end of turn if a creature card in your graveyard has flying. The same is true for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.
+SVar:TrigFlying:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Flying | ConditionPresent$ Creature.YouOwn+withFlying | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBFirstStrike
+SVar:DBFirstStrike:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ First Strike | ConditionPresent$ Creature.YouOwn+withFirst Strike | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBDoubleStrike
+SVar:DBDoubleStrike:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Double Strike | ConditionPresent$ Creature.YouOwn+withDouble Strike | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBDeathtouch
+SVar:DBDeathtouch:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Deathtouch | ConditionPresent$ Creature.YouOwn+withDeathtouch | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBHexproof
+SVar:DBHexproof:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Hexproof | ConditionPresent$ Creature.YouOwn+withHexproof | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBIndestructible
+SVar:DBIndestructible:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Indestructible | ConditionPresent$ Creature.YouOwn+withIndestructible | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBLifelink
+SVar:DBLifelink:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Lifelink | ConditionPresent$ Creature.YouOwn+withLifelink | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBMenace
+SVar:DBMenace:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Menace | ConditionPresent$ Creature.YouOwn+withMenace | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBReach
+SVar:DBReach:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Reach | ConditionPresent$ Creature.YouOwn+withReach | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBTrample
+SVar:DBTrample:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Trample | ConditionPresent$ Creature.YouOwn+withTrample | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ DBVigilance
+SVar:DBVigilance:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Vigilance | ConditionPresent$ Creature.YouOwn+withVigilance | ConditionZone$ Graveyard | ConditionCompare$ GE1
+Oracle:At the beginning of combat on your turn, creatures you control gain flying until end of turn if a creature card in your graveyard has flying. The same is true for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.

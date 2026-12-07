@@ -1,0 +1,10 @@
+Name:Nettlevine Blight
+ManaCost:4 B B
+Types:Enchantment Aura
+K:Enchant:Creature,Land:creature or land
+S:Mode$ Continuous | Affected$ Permanent.EnchantedBy | AddTrigger$ TrigMove | Description$ Enchanted permanent has "At the beginning of your end step, sacrifice this permanent and attach Nettlevine Blight to a creature or land you control."
+SVar:TrigMove:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, sacrifice this permanent and attach Nettlevine Blight to a creature or land you control.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl,Land.YouCtrl | Mandatory$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Valid Aura.namedNettlevine Blight+Attached | Defined$ ChosenCard
+Oracle:Enchant creature or land\nEnchanted permanent has "At the beginning of your end step, sacrifice this permanent and attach Nettlevine Blight to a creature or land you control."

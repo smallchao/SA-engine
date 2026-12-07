@@ -1,0 +1,10 @@
+Name:Soltari Guerrillas
+ManaCost:2 R W
+Types:Creature Soltari Soldier
+PT:3/2
+K:Shadow
+A:AB$ Effect | Cost$ 0 | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | Duration$ UntilEndOfTurn | SpellDescription$ The next time this creature would deal combat damage to an opponent this turn, it deals that damage to target creature instead.
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Card.EffectSource | ValidTarget$ Opponent | IsCombat$ True | ReplaceWith$ DBRedirect | Description$ The next time this creature would deal combat damage to an opponent this turn, it deals that damage to target creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered | VarType$ Card | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Shadow (This creature can block or be blocked by only creatures with shadow.)\n{0}: The next time this creature would deal combat damage to an opponent this turn, it deals that damage to target creature instead.

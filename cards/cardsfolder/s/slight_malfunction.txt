@@ -1,0 +1,9 @@
+Name:Slight Malfunction
+ManaCost:1 R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDestroy,DBRoll
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Destroy target artifact.
+SVar:DBRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ Result | SubAbility$ DBWhen | SpellDescription$ Roll a six-sided die. When you do, Slight Malfunction deals 1 damage to each of up to X target creatures, where X is the result.
+SVar:DBWhen:DB$ ImmediateTrigger | Execute$ TrigDmg | RememberSVarAmount$ Result | TriggerDescription$ When you do, Slight Malfunction deals 1 damage to each of up to X target creatures, where X is the result.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ Result | TgtPrompt$ Select up to X target creatures | NumDmg$ 1
+Oracle:Choose one —\n• Destroy target artifact.\n• Roll a six-sided die. When you do, Slight Malfunction deals 1 damage to each of up to X target creatures, where X is the result.

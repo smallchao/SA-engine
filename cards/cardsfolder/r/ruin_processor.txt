@@ -1,0 +1,9 @@
+Name:Ruin Processor
+ManaCost:7
+Types:Creature Eldrazi Processor
+PT:7/8
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 1 | Hidden$ True | RememberChanged$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 5 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life.

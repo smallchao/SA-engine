@@ -1,0 +1,10 @@
+Name:Decree of Annihilation
+ManaCost:8 R R
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Artifact,Creature,Land | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGrave | SpellDescription$ Exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and all cards from all hands.
+SVar:DBGrave:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand | Destination$ Exile
+K:Cycling:5 R R
+T:Mode$ Cycled | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When you cycle this card, destroy all lands.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Land
+Oracle:Exile all artifacts, creatures, and lands from the battlefield, all cards from all graveyards, and all cards from all hands.\nCycling {5}{R}{R} ({5}{R}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, destroy all lands.

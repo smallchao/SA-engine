@@ -1,0 +1,8 @@
+Name:Ink-Eyes, Servant of Oni Avatar
+ManaCost:no cost
+Types:Vanguard
+T:Mode$ NewGame | TriggerZones$ Command | Execute$ TrigDiscard | TriggerDescription$ At the beginning of the game, look at target opponent's hand and choose a nonland card from it. That player discards that card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | Mode$ RevealYouChoose | DiscardValid$ Card.nonLand | NumCards$ 1
+A:AB$ ChangeZone | Cost$ X PayLife<X> | ValidTgts$ Creature.OppOwn+cmcEQX | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | ActivationZone$ Command | SpellDescription$ Put target creature card with mana value X from an opponent's graveyard onto the battlefield under your control.
+SVar:X:Count$xPaid
+Oracle:At the beginning of the game, look at target opponent's hand and choose a nonland card from it. That player discards that card.\n{X}, Pay X life: Put target creature card with mana value X from an opponent's graveyard onto the battlefield under your control.

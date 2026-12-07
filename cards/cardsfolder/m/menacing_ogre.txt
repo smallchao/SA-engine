@@ -1,0 +1,13 @@
+Name:Menacing Ogre
+ManaCost:3 R R
+Types:Creature Ogre
+PT:3/3
+K:Trample
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigNum | TriggerDescription$ When this creature enters, each player secretly chooses a number. Then those numbers are revealed. Each player with the highest number loses that much life. If you are one of those players, put two +1/+1 counters on this creature.
+SVar:TrigNum:DB$ ChooseNumber | Defined$ Player | Min$ 0 | Secretly$ True | Highest$ DBLose | RememberHighest$ True | SubAbility$ DBCounters
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X
+SVar:X:Count$ChosenNumber
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Player.You | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample, haste\nWhen this creature enters, each player secretly chooses a number. Then those numbers are revealed. Each player with the highest number loses that much life. If you are one of those players, put two +1/+1 counters on this creature.

@@ -1,0 +1,10 @@
+Name:The Cruelty of Gix
+ManaCost:3 B B
+Types:Enchantment Saga
+K:Read ahead
+K:Chapter:3:DBDiscard,DBSearch,DBReanimate
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Mode$ RevealYouChoose | DiscardValid$ Creature,Planeswalker | NumCards$ 1 | SpellDescription$ Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Shuffle$ True | SubAbility$ DBLose | SpellDescription$ Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+SVar:DBReanimate:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card from a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control.
+Oracle:Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI — Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.\nII — Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.\nIII — Put target creature card from a graveyard onto the battlefield under your control.

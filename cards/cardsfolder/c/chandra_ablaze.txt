@@ -1,0 +1,11 @@
+Name:Chandra Ablaze
+ManaCost:4 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:5
+A:AB$ Discard | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDmg | SpellDescription$ Discard a card. If a red card is discarded this way, CARDNAME deals 4 damage to any target.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 4 | ConditionDefined$ Remembered | ConditionPresent$ Card.Red | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Discard | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | Defined$ Player | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Each player discards their hand, then draws three cards.
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 3
+A:AB$ Play | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidZone$ Graveyard | Valid$ Instant.Red+YouOwn,Sorcery.Red+YouOwn | Amount$ All | WithoutManaCost$ True | Optional$ True | SpellDescription$ Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs.
+Oracle:[+1]: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target.\n[−2]: Each player discards their hand, then draws three cards.\n[−7]: Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs.

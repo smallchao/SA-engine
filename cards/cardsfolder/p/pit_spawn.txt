@@ -1,0 +1,10 @@
+Name:Pit Spawn
+ManaCost:4 B B B
+Types:Creature Demon
+PT:6/4
+K:First Strike
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you pay {B}{B}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ B B | UnlessPayer$ You
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | Execute$ TrigExile | TriggerDescription$ Whenever this creature deals damage to a creature, exile that creature.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredTarget | Origin$ Battlefield | Destination$ Exile
+Oracle:First strike\nAt the beginning of your upkeep, sacrifice this creature unless you pay {B}{B}.\nWhenever this creature deals damage to a creature, exile that creature.

@@ -1,0 +1,10 @@
+Name:Honest Work
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature.OppCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, tap enchanted creature and remove all counters from it.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounterAll | ValidCards$ Creature.EnchantedBy | AllCounterTypes$ True
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | RemoveAllAbilities$ True | RemoveCreatureTypes$ True | AddType$ Citizen | SetPower$ 1 | SetToughness$ 1 | AddAbility$ ABMana | SetName$ Humble Merchant | Description$ Enchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and "{T}: Add {C}" named Humble Merchant. (It loses all other creature types and names.)
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+Oracle:Enchant creature an opponent controls\nWhen this Aura enters, tap enchanted creature and remove all counters from it.\nEnchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and "{T}: Add {C}" named Humble Merchant. (It loses all other creature types and names.)

@@ -1,0 +1,10 @@
+Name:Teferi's Talent
+ManaCost:3 U U
+Types:Enchantment Aura
+K:Enchant:Planeswalker
+S:Mode$ Continuous | Affected$ Planeswalker.EnchantedBy | AddAbility$ ABEmblem | Description$ Enchanted planeswalker has "[−12]: You get an emblem with 'You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.'"
+SVar:ABEmblem:AB$ Effect | Cost$ SubCounter<12/LOYALTY> | Planeswalker$ True | Name$ Emblem — Teferi's Talent | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant."
+SVar:STEmblem:Mode$ CastWithFlash | ValidSA$ Activated.Loyalty | ValidCard$ Planeswalker.YouCtrl | Caster$ You | Description$ You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.
+T:Mode$ Drawn | ValidCard$ Card.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLoyalty | TriggerDescription$ Whenever you draw a card, put a loyalty counter on enchanted planeswalker.
+SVar:TrigLoyalty:DB$ PutCounter | Defined$ Enchanted | CounterType$ LOYALTY | CounterNum$ 1
+Oracle:Enchant planeswalker\nEnchanted planeswalker has "[−12]: You get an emblem with 'You may activate loyalty abilities of planeswalkers you control on any player's turn any time you could cast an instant.'"\nWhenever you draw a card, put a loyalty counter on enchanted planeswalker.

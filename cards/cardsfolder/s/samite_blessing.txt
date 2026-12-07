@@ -1,0 +1,11 @@
+Name:Samite Blessing
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddAbility$ ABPrevent | Description$ Enchanted creature has "{T}: The next time a source of your choice would deal damage to target creature this turn, prevent that damage."
+SVar:ABPrevent:AB$ ChooseSource | Cost$ T | ValidTgts$ Creature | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to target creature this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Card.IsImprinted | ReplaceWith$ DBExpire | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to target creature this turn, prevent that damage.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature\nEnchanted creature has "{T}: The next time a source of your choice would deal damage to target creature this turn, prevent that damage."

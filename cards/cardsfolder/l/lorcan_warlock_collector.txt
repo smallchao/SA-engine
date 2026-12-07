@@ -1,0 +1,13 @@
+Name:Lorcan, Warlock Collector
+ManaCost:5 B B
+Types:Legendary Creature Devil
+PT:6/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Creature.OppOwn | TriggerZones$ Battlefield | Execute$ TrigReanimate | TriggerDescription$ Whenever a creature card is put into an opponent's graveyard from anywhere, you may pay life equal to its mana value. If you do, put it onto the battlefield under your control. It's a Warlock in addition to its other types.
+SVar:TrigReanimate:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | GainControl$ You | RememberChanged$ True | UnlessCost$ PayLife<X> | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBWarlock
+SVar:X:TriggeredCard$CardManaCost
+SVar:DBWarlock:DB$ Animate | Defined$ Remembered | Types$ Warlock | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Moved | ValidCard$ Warlock.YouCtrl | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileInstead | ActiveZones$ Battlefield | Description$ If a Warlock you control would die, exile it instead.
+SVar:ExileInstead:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+Oracle:Flying\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may pay life equal to its mana value. If you do, put it onto the battlefield under your control. It's a Warlock in addition to its other types.\nIf a Warlock you control would die, exile it instead.

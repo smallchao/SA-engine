@@ -1,0 +1,10 @@
+Name:Song of Blood
+ManaCost:1 R
+Types:Sorcery
+A:SP$ Mill | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBEffect | SpellDescription$ Mill four cards. Whenever a creature attacks this turn, it gets +1/+0 until end of turn for each creature card put into your graveyard this way.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | Triggers$ TrigAttack | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Creature | Execute$ TrigPump | TriggerDescription$ Whenever a creature attacks this turn, it gets +1/+0 until end of turn for each creature card put into your graveyard this way.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +X
+SVar:X:Remembered$Valid Creature
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill four cards. Whenever a creature attacks this turn, it gets +1/+0 until end of turn for each creature card put into your graveyard this way.

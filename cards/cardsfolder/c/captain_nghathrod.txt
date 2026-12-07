@@ -1,0 +1,11 @@
+Name:Captain N'ghathrod
+ManaCost:3 U B
+Types:Legendary Creature Horror Pirate
+PT:3/6
+S:Mode$ Continuous | Affected$ Horror.YouCtrl | AddKeyword$ Menace | Description$ Horrors you control have menace.
+T:Mode$ DamageDone | ValidSource$ Horror.YouCtrl | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigMill | TriggerDescription$ Whenever a Horror you control deals combat damage to a player, that player mills that many cards.
+SVar:TrigMill:DB$ Mill | Defined$ TriggeredTarget | NumCards$ X
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | Execute$ TrigReanimate | TriggerDescription$ At the beginning of your end step, choose target artifact or creature card in an opponent's graveyard that was put there from their library this turn. Put it onto the battlefield under your control.
+SVar:TrigReanimate:DB$ ChangeZone | ValidTgts$ Artifact.OppOwn+ThisTurnEnteredFrom_Library,Creature.OppOwn+ThisTurnEnteredFrom_Library | TgtZone$ Graveyard | TgtPrompt$ Select target artifact or creature card in an opponent's graveyard that was put there from their library this turn | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+Oracle:Horrors you control have menace.\nWhenever a Horror you control deals combat damage to a player, that player mills that many cards.\nAt the beginning of your end step, choose target artifact or creature card in an opponent's graveyard that was put there from their library this turn. Put it onto the battlefield under your control.

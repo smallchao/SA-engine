@@ -1,0 +1,11 @@
+Name:Splinter Token
+ManaCost:no cost
+Colors:green
+Types:Creature Splinter
+PT:1/1
+K:Flying
+K:Cumulative upkeep:G
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this token leaves the battlefield, it deals 1 damage to you and each creature you control.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 1 | SubAbility$ DBDmgAll
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.YouCtrl | NumDmg$ 1
+Oracle:Flying\nCumulative upkeep {G}\nWhen this token leaves the battlefield, it deals 1 damage to you and each creature you control.

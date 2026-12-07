@@ -1,0 +1,13 @@
+Name:Thief of Existence
+ManaCost:1 C G
+Types:Creature Eldrazi
+Colors:colorless
+PT:3/4
+K:Devoid
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigExile | TriggerDescription$ When you cast this spell, exile up to one target noncreature, nonland permanent an opponent controls with mana value 4 or less. If you do, Thief of Existence gains "When this creature leaves the battlefield, target opponent draws a card."
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonCreature+nonLand+OppCtrl+cmcLE4 | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Animate | Defined$ Self | Triggers$ TrigLeave | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigLeave:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature leaves the battlefield, target opponent draws a card.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | NumCards$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\nWhen you cast this spell, exile up to one target noncreature, nonland permanent an opponent controls with mana value 4 or less. If you do, Thief of Existence gains "When this creature leaves the battlefield, target opponent draws a card."

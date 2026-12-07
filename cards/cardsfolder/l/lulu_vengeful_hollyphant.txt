@@ -1,0 +1,10 @@
+Name:Lulu, Vengeful Hollyphant
+ManaCost:2 W B
+Types:Legendary Creature Elephant Angel
+PT:2/4
+K:Flying
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature.Other+withFlying | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever you attack with one or more other creatures with flying, each opponent loses that much life and you gain that much life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerObjectsAttackers$Amount
+Oracle:Flying\nWhenever you attack with one or more other creatures with flying, each opponent loses that much life and you gain that much life.

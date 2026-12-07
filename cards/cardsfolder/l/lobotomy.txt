@@ -1,0 +1,9 @@
+Name:Lobotomy
+ManaCost:2 U B
+Types:Sorcery
+A:SP$ RevealHand | ValidTgts$ Player | TgtPrompt$ Select target player | SubAbility$ DBChoose | SpellDescription$ Target player reveals their hand, then you choose a card other than a basic land card from it. Search that player's graveyard, hand, and library for all cards with the same name as the chosen card and exile them. Then that player shuffles.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.nonBasic+TargetedPlayerOwn | ChoiceZone$ Hand | RememberChosen$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Card.sharesNameWith Remembered+TargetedPlayerOwn | Origin$ Graveyard,Hand,Library | Destination$ Exile | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player reveals their hand, then you choose a card other than a basic land card from it. Search that player's graveyard, hand, and library for all cards with the same name as the chosen card and exile them. Then that player shuffles.

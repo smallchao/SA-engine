@@ -1,0 +1,8 @@
+Name:Pact of the Serpent
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ ChooseType | Defined$ You | Type$ Creature | SubAbility$ DBDraw | SpellDescription$ Choose a creature type. Target player draws X cards and loses X life, where X is the number of creatures they control of the chosen type.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ X
+SVar:X:Count$Valid Creature.ChosenType+TargetedPlayerCtrl
+Oracle:Choose a creature type. Target player draws X cards and loses X life, where X is the number of creatures they control of the chosen type.

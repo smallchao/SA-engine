@@ -1,0 +1,11 @@
+Name:Geometric Nexus
+ManaCost:2
+Types:Artifact
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a player casts an instant or sorcery spell, put a number of charge counters on this artifact equal to that spell's mana value.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ X
+SVar:X:TriggeredCard$CardManaCost
+A:AB$ Token | Cost$ 6 T SubCounter<All/CHARGE> | TokenScript$ gu_0_0_fractal | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBCounters | SpellDescription$ Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of charge counters removed this way.
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ Y | SubAbility$ DBCleanup
+SVar:Y:SVar$CostCountersRemoved
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a player casts an instant or sorcery spell, put a number of charge counters on this artifact equal to that spell's mana value.\n{6}, {T}, Remove all charge counters from this artifact: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of charge counters removed this way.

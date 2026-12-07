@@ -1,0 +1,8 @@
+Name:Panoptic Mirror
+ManaCost:5
+Types:Artifact
+A:AB$ ChangeZone | Cost$ X T | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Instant.cmcEQX,Sorcery.cmcEQX | ChangeNum$ 1 | Chooser$ You | Imprint$ True | SpellDescription$ Imprint — You may exile an instant or sorcery card with mana value X from your hand.
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPlay | TriggerDescription$ At the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost.
+SVar:TrigPlay:DB$ Play | Defined$ Imprinted | CopyCard$ True | WithoutManaCost$ True | Optional$ True
+Oracle:Imprint — {X}, {T}: You may exile an instant or sorcery card with mana value X from your hand.\nAt the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost.

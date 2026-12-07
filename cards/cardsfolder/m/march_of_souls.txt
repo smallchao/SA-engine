@@ -1,0 +1,9 @@
+Name:March of Souls
+ManaCost:4 W
+Types:Sorcery
+A:SP$ DestroyAll | ValidCards$ Creature | NoRegen$ True | RememberDestroyed$ True | SubAbility$ DBRepeat | SpellDescription$ Destroy all creatures. They can't be regenerated. For each creature destroyed this way, its controller creates a 1/1 white Spirit creature token with flying.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBToken | SubAbility$ DBCleanup
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ w_1_1_spirit_flying | TokenOwner$ Remembered
+SVar:X:RememberedLKI$Valid Card.RememberedPlayerCtrl$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy all creatures. They can't be regenerated. For each creature destroyed this way, its controller creates a 1/1 white Spirit creature token with flying.

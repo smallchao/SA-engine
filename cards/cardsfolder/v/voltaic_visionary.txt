@@ -1,0 +1,22 @@
+Name:Voltaic Visionary
+ManaCost:1 R
+Types:Creature Human Wizard
+PT:3/1
+A:AB$ DealDamage | Cost$ T | Defined$ You | NumDmg$ 2 | SorcerySpeed$ True | SubAbility$ DBExile | SpellDescription$ This creature deals 2 damage to you. Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.
+SVar:DBExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Remembered | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Card.ExiledWithSource | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTrans | Secondary$ True | TriggerDescription$ When you play a card exiled with this creature, transform this creature.
+T:Mode$ LandPlayed | ValidCard$ Card.ExiledWithSource+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigTrans | Secondary$ True | TriggerDescription$ When you play a card exiled with this creature, transform this creature.
+SVar:TrigTrans:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:{T}: This creature deals 2 damage to you. Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\nWhen you play a card exiled with this creature, transform this creature.
+ALTERNATE
+Name:Volt-Charged Berserker
+ManaCost:no cost
+Types:Creature Human Berserker
+Colors:red
+PT:4/3
+K:CARDNAME can't block.
+Oracle:This creature can't block.

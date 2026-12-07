@@ -1,0 +1,7 @@
+Name:Time to Feed
+ManaCost:2 G
+Types:Sorcery
+A:SP$ DelayedTrigger | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigGain | SubAbility$ DBFight | SpellDescription$ Choose target creature an opponent controls. When that creature dies this turn, you gain 3 life. Target creature you control fights that creature.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+SVar:DBFight:DB$ Fight | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Defined$ ParentTarget
+Oracle:Choose target creature an opponent controls. When that creature dies this turn, you gain 3 life. Target creature you control fights that creature. (Each deals damage equal to its power to the other.)

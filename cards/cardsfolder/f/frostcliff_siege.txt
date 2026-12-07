@@ -1,0 +1,11 @@
+Name:Frostcliff Siege
+ManaCost:1 U R
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Jeskai,Temur | SpellDescription$ As this enchantment enters, choose Jeskai or Temur.
+SVar:Jeskai:DB$ Pump | Defined$ Self | SpellDescription$ Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.
+SVar:Temur:DB$ Pump | Defined$ Self | SpellDescription$ Temur — Creatures you control get +1/+0 and have trample and haste.
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeJeskai | Execute$ TrigDraw | TriggerDescription$ Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | AddKeyword$ Trample & Haste | IsPresent$ Card.Self+ChosenModeTemur | Description$ Temur — Creatures you control get +1/+0 and have trample and haste.
+Oracle:As this enchantment enters, choose Jeskai or Temur.\n• Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.\n• Temur — Creatures you control get +1/+0 and have trample and haste.

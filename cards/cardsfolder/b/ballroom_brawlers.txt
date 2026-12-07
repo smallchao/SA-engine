@@ -1,0 +1,11 @@
+Name:Ballroom Brawlers
+ManaCost:3 W W
+Types:Creature Human Warrior
+PT:3/5
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ Whenever this creature attacks, this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn.
+SVar:TrigChoice:DB$ Charm | Choices$ DBFirst,DBLife
+SVar:DBFirst:DB$ Pump | Defined$ Self | KW$ First Strike | SubAbility$ DBFirstOther | SpellDescription$ First strike
+SVar:DBFirstOther:DB$ Pump | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature you control | KW$ First Strike
+SVar:DBLife:DB$ Pump | Defined$ Self | KW$ Lifelink | SubAbility$ DBLifeOther | SpellDescription$ Lifelink
+SVar:DBLifeOther:DB$ Pump | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature you control | KW$ Lifelink
+Oracle:Whenever this creature attacks, this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn.

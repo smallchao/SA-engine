@@ -1,0 +1,11 @@
+Name:Guardian Archon
+ManaCost:4 W W
+Types:Creature Archon
+PT:5/5
+K:Flying
+K:ETBReplacement:Other:ChooseOpp
+SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | Secretly$ True | SpellDescription$ As this creature enters, secretly choose an opponent.
+A:AB$ Effect | Cost$ 0 | ValidTgts$ Permanent.YouCtrl | RememberObjects$ Targeted | StaticAbilities$ SProt | Duration$ EndOfTurn | GameActivationLimit$ 1 | SubAbility$ DBCleanup | SpellDescription$ Reveal the player you chose: You and target permanent you control each gain protection from the chosen player until end of turn. Activate only once.
+SVar:SProt:Mode$ Continuous | Affected$ You,Permanent.IsRemembered | AddKeyword$ Protection:Card.ControlledBy ChosenPlayer:the chosen player
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nAs this creature enters, secretly choose an opponent.\nReveal the player you chose: You and target permanent you control each gain protection from the chosen player until end of turn. Activate only once.

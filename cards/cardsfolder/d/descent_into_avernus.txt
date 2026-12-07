@@ -1,0 +1,9 @@
+Name:Descent into Avernus
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.
+SVar:TrigCounters:DB$ PutCounter | Defined$ Self | CounterType$ DESCENT | CounterNum$ 2 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenOwner$ Player | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ Player | NumDmg$ X
+SVar:X:Count$CardCounters.DESCENT
+Oracle:At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and this enchantment deals X damage to each player, where X is the number of descent counters on this enchantment.

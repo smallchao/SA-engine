@@ -1,0 +1,10 @@
+Name:Inquisitor's Flail
+ManaCost:2
+Types:Artifact Equipment
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Creature.EquippedBy | IsCombat$ True | ReplaceWith$ DBDoubleDealt | Description$ If equipped creature would deal combat damage, it deals double that damage instead.
+SVar:DBDoubleDealt:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Creature.Other | ValidTarget$ Creature.EquippedBy | IsCombat$ True | ReplaceWith$ DBDoubleTaken | Description$ If another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead.
+SVar:DBDoubleTaken:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+K:Equip:2
+Oracle:If equipped creature would deal combat damage, it deals double that damage instead.\nIf another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead.\nEquip {2}

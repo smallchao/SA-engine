@@ -1,0 +1,11 @@
+Name:Lulu, Forgetful Hollyphant
+ManaCost:2 W
+Types:Legendary Creature Elephant Angel
+PT:1/3
+K:Flying
+K:Specialize:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBBoon | TriggerDescription$ When Lulu, Forgetful Hollyphant enters, you get a one-time boon with "When you cast a creature spell without flying, it perpetually gains flying."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature.withoutFlying | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBPerp | TriggerDescription$ When you cast a creature spell without flying, it perpetually gains flying.
+SVar:DBPerp:DB$ Pump | Defined$ TriggeredCard | KW$ Flying | Duration$ Perpetual | PumpZone$ Stack
+Oracle:Flying\nSpecialize {2}\nWhen Lulu, Forgetful Hollyphant enters, you get a one-time boon with "When you cast a creature spell without flying, it perpetually gains flying."

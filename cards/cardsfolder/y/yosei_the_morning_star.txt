@@ -1,0 +1,9 @@
+Name:Yosei, the Morning Star
+ManaCost:4 W W
+Types:Legendary Creature Dragon Spirit
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSkip | TriggerDescription$ When Yosei dies, target player skips their next untap step. Tap up to five target permanents that player controls.
+SVar:TrigSkip:DB$ SkipPhase | ValidTgts$ Player | TgtPrompt$ Select target player | Step$ Untap | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | ValidTgts$ Permanent.ControlledBy ParentTarget | TgtPrompt$ Select up to five target permanents that player controls | TargetMin$ 0 | TargetMax$ 5
+Oracle:Flying\nWhen Yosei dies, target player skips their next untap step. Tap up to five target permanents that player controls.

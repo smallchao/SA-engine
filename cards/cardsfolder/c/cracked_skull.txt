@@ -1,0 +1,9 @@
+Name:Cracked Skull
+ManaCost:2 B
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this Aura enters, look at target player's hand. You may choose a nonland card from it. That player discards that card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ RevealYouChoose | DiscardValid$ Card.nonLand | Optional$ True
+T:Mode$ DamageDoneOnce | ValidTarget$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ When enchanted creature is dealt damage, destroy it.
+SVar:TrigDestroy:DB$ Destroy | Defined$ Enchanted
+Oracle:Enchant creature\nWhen this Aura enters, look at target player's hand. You may choose a nonland card from it. That player discards that card.\nWhen enchanted creature is dealt damage, destroy it.

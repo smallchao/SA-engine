@@ -1,0 +1,12 @@
+Name:Assaultron Dominator
+ManaCost:1 R
+Types:Artifact Creature Robot
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get {E}{E} (two energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2
+T:Mode$ Attacks | ValidCard$ Artifact.Creature+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCharm | OptionalDecider$ You | TriggerDescription$ Whenever an artifact creature you control attacks, you may pay {E}. If you do, put your choice of a +1/+1, first strike, or trample counter on that creature.
+SVar:TrigCharm:AB$ Charm | Cost$ PayEnergy<1> | Choices$ DBP1,DBFS,DBTr | CharmNum$ 1
+SVar:DBP1:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on that creature.
+SVar:DBFS:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ First Strike | CounterNum$ 1 | SpellDescription$ Put a first strike counter on that creature.
+SVar:DBTr:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ Trample | CounterNum$ 1 | SpellDescription$ Put a trample counter on that creature.
+Oracle:When this creature enters, you get {E}{E} (two energy counters).\nWhenever an artifact creature you control attacks, you may pay {E}. If you do, put your choice of a +1/+1, first strike, or trample counter on that creature.

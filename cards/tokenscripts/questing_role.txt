@@ -1,0 +1,12 @@
+Name:Questing Role Token
+ManaCost:no cost
+Colors:green
+Types:Enchantment Aura Role
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Vigilance & Deathtouch & Haste | AddStaticAbility$ STBlock & STPrevent | AddTrigger$ TrigDmg | Description$ Enchanted creature has all the abilities of Questing Beast.
+SVar:STBlock:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.powerLE2 | Description$ This creature can't be blocked by creatures with power 2 or less.
+SVar:STPrevent:Mode$ CantPreventDamage | ValidSource$ Creature.YouCtrl | IsCombat$ True | Description$ Combat damage that would be dealt by creatures you control can't be prevented.
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | CombatDamage$ True | Execute$ TrigPW | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
+SVar:TrigPW:DB$ DealDamage | ValidTgts$ Planeswalker.ControlledBy TriggeredTarget | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Enchant creature\nEnchanted creature has all the abilities of Questing Beast.

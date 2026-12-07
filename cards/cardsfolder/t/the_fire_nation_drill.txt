@@ -1,0 +1,14 @@
+Name:The Fire Nation Drill
+ManaCost:2 B B
+Types:Legendary Artifact Vehicle
+PT:6/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When The Fire Nation Drill enters, you may tap it. When you do, destroy target creature with power 4 or less.
+SVar:TrigTap:DB$ Tap | Defined$ Self | Optional$ True | RememberTapped$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBDestroy | TriggerDescription$ When you do, destroy target creature with power 4 or less. | SubAbility$ DBCleanup
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.powerLE4 | TgtPrompt$ Select target creature with power 4 or less
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ 1 | StaticAbilities$ STLose | Duration$ EndOfTurn | SpellDescription$ Permanents your opponents control lose hexproof and indestructible until end of turn.
+SVar:STLose:Mode$ Continuous | Affected$ Permanent.OppCtrl | RemoveKeyword$ Hexproof & Indestructible | EffectZone$ Command | Description$ Permanents your opponents control lose hexproof and indestructible until end of turn.
+K:Crew:2
+Oracle:Trample\nWhen The Fire Nation Drill enters, you may tap it. When you do, destroy target creature with power 4 or less.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nCrew 2

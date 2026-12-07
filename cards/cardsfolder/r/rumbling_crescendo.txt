@@ -1,0 +1,8 @@
+Name:Rumbling Crescendo
+ManaCost:3 R R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, you may put a verse counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ VERSE | CounterNum$ 1
+A:AB$ Destroy | Cost$ R Sac<1/CARDNAME> | ValidTgts$ Land | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target lands | SpellDescription$ Destroy up to X target lands, where X is the number of verse counters on this enchantment.
+SVar:X:Count$CardCounters.VERSE
+Oracle:At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{R}, Sacrifice this enchantment: Destroy up to X target lands, where X is the number of verse counters on this enchantment.

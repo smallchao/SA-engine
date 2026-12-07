@@ -1,0 +1,19 @@
+Name:Kellan, Inquisitive Prodigy
+ManaCost:2 G U
+Types:Legendary Creature Human Faerie Detective
+PT:3/4
+K:Flying
+K:Vigilance
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ Whenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ TargetedLKICopy | ConditionPresent$ Card.YouCtrl
+AlternateMode:Adventure
+Oracle:Flying, vigilance\nWhenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.
+ALTERNATE
+Name:Tail the Suspect
+ManaCost:G U
+Types:Sorcery Adventure
+A:SP$ Investigate | SubAbility$ DBLand | SpellDescription$ Investigate. You may play an additional land this turn.
+SVar:DBLand:DB$ Effect | StaticAbilities$ ExtraLand | Duration$ EndOfTurn
+SVar:ExtraLand:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | EffectZone$ Command | Description$ You may play an additional land this turn.
+Oracle:Investigate. You may play an additional land this turn. (Then exile this card. You may cast the creature later from exile.)

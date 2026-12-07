@@ -1,0 +1,12 @@
+Name:Skullpiercer Gnat
+ManaCost:G U
+Types:Creature Phyrexian Insect
+PT:1/1
+K:Flying
+K:Toxic:1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, a random nonland card in that player's hand perpetually gains "When you cast this spell, you get a poison counter."
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+OwnedBy TriggeredTarget | ChoiceZone$ Hand | AtRandom$ True | Amount$ 1 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Duration$ Perpetual | Triggers$ TrigCast
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBPoison | TriggerDescription$ When you cast this spell, you get a poison counter.
+SVar:DBPoison:DB$ PutCounter | Defined$ You | CounterType$ POISON | CounterNum$ 1
+Oracle:Flying\nToxic 1\nWhenever Skullpiercer Gnat deals combat damage to a player, a random nonland card in that player's hand perpetually gains "When you cast this spell, you get a poison counter."

@@ -1,0 +1,21 @@
+Name:Priest of Possibility
+ManaCost:1 W
+Types:Creature Kor Cleric
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPeek | TriggerDescription$ When Priest of Possibility enters, look at the top seven cards of your library. If a card among them has flying, Priest of Possibility perpetually gains flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance. Then shuffle.
+SVar:TrigPeek:DB$ PeekAndReveal | PeekAmount$ 7 | NoReveal$ True | RememberPeeked$ True | SubAbility$ DBFlying
+SVar:DBFlying:DB$ Pump | Defined$ Self | KW$ Flying | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withFlying | ConditionCompare$ GE1 | SubAbility$ DBFirstStrike
+SVar:DBFirstStrike:DB$ Pump | Defined$ Self | KW$ First Strike | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withFirst Strike | ConditionCompare$ GE1 | SubAbility$ DBDoubleStrike
+SVar:DBDoubleStrike:DB$ Pump | Defined$ Self | KW$ Double Strike | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withDouble Strike | ConditionCompare$ GE1 | SubAbility$ DBDeathtouch
+SVar:DBDeathtouch:DB$ Pump | Defined$ Self | KW$ Deathtouch | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withDeathtouch | ConditionCompare$ GE1 | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Self | KW$ Haste | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withHaste | ConditionCompare$ GE1 | SubAbility$ DBHexproof
+SVar:DBHexproof:DB$ Pump | Defined$ Self | KW$ Hexproof | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withHexproof | ConditionCompare$ GE1 | SubAbility$ DBIndestructible
+SVar:DBIndestructible:DB$ Pump | Defined$ Self | KW$ Indestructible | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withIndestructible | ConditionCompare$ GE1 | SubAbility$ DBLifelink
+SVar:DBLifelink:DB$ Pump | Defined$ Self | KW$ Lifelink | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withLifelink | ConditionCompare$ GE1 | SubAbility$ DBMenace
+SVar:DBMenace:DB$ Pump | Defined$ Self | KW$ Menace | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withMenace | ConditionCompare$ GE1 | SubAbility$ DBReach
+SVar:DBReach:DB$ Pump | Defined$ Self | KW$ Reach | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withReach | ConditionCompare$ GE1 | SubAbility$ DBTrample
+SVar:DBTrample:DB$ Pump | Defined$ Self | KW$ Trample | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withTrample | ConditionCompare$ GE1 | SubAbility$ DBVigilance
+SVar:DBVigilance:DB$ Pump | Defined$ Self | KW$ Vigilance | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card.withVigilance | ConditionCompare$ GE1 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Priest of Possibility enters, look at the top seven cards of your library. If a card among them has flying, Priest of Possibility perpetually gains flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance. Then shuffle.

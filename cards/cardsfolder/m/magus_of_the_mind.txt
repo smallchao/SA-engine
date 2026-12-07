@@ -1,0 +1,11 @@
+Name:Magus of the Mind
+ManaCost:4 U U
+Types:Creature Human Wizard
+PT:4/5
+A:AB$ Shuffle | Cost$ U T Sac<1/CARDNAME> | Defined$ You | SubAbility$ DBExile | SpellDescription$ Shuffle your library, then exile the top X cards, where X is one plus the number of spells cast this turn. Until end of turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs.
+SVar:DBExile:DB$ Dig | DigNum$ X | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBPlay
+SVar:X:PlayerCountPlayers$SpellsCastThisTurn/Plus.1
+SVar:DBPlay:DB$ Effect | Duration$ EndOfTurn | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayWithoutManaCost$ True | Description$ Until end of turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{U}, {T}, Sacrifice this creature: Shuffle your library, then exile the top X cards, where X is one plus the number of spells cast this turn. Until end of turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs.

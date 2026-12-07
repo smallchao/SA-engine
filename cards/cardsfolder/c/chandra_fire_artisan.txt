@@ -1,0 +1,15 @@
+Name:Chandra, Fire Artisan
+ManaCost:2 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:4
+T:Mode$ CounterRemovedOnce | ValidCard$ Card.Self | CounterType$ LOYALTY | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever one or more loyalty counters are removed from CARDNAME, she deals that much damage to target opponent or planeswalker.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Opponent,Planeswalker | NumDmg$ X
+SVar:X:TriggerCount$Amount
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. You may play it this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play it this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Dig | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | DigNum$ 7 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect7 | SpellDescription$ Exile the top seven cards of your library. You may play them this turn.
+SVar:DBEffect7:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay7 | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay7:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play them this turn.
+Oracle:Whenever one or more loyalty counters are removed from Chandra, she deals that much damage to target opponent or planeswalker.\n[+1]: Exile the top card of your library. You may play it this turn.\n[−7]: Exile the top seven cards of your library. You may play them this turn.

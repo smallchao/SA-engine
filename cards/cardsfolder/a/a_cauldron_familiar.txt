@@ -1,0 +1,10 @@
+Name:A-Cauldron Familiar
+ManaCost:B
+Types:Creature Cat
+PT:1/1
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ A-Cauldron Familiar can't block.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDrain | TriggerDescription$ When Cauldron Familiar enters, each opponent loses 1 life and you gain 1 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ ChangeZone | Cost$ Sac<1/Food> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | SpellDescription$ Return Cauldron Familiar from your graveyard to the battlefield.
+Oracle:A-Cauldron Familiar can't block.\nWhen Cauldron Familiar enters, each opponent loses 1 life and you gain 1 life.\nSacrifice a Food: Return Cauldron Familiar from your graveyard to the battlefield.

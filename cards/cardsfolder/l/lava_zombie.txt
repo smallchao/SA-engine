@@ -1,0 +1,8 @@
+Name:Lava Zombie
+ManaCost:1 B R
+Types:Creature Zombie
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return a black or red creature you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.Black+YouCtrl,Creature.Red+YouCtrl | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
+A:AB$ Pump | Cost$ 2 | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+Oracle:When this creature enters, return a black or red creature you control to its owner's hand.\n{2}: This creature gets +1/+0 until end of turn.

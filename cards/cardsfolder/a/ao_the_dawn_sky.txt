@@ -1,0 +1,11 @@
+Name:Ao, the Dawn Sky
+ManaCost:3 W W
+Types:Legendary Creature Dragon Spirit
+PT:5/4
+K:Flying
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Ao dies, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDig,DBCounters
+SVar:DBDig:DB$ Dig | DigNum$ 7 | ChangeNum$ Any | ChangeValid$ Permanent.nonLand | WithTotalCMC$ 4 | DestinationZone$ Battlefield | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SpellDescription$ Look at the top seven cards of your library. Put any number of nonland permanent cards with total mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+SVar:DBCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl,Vehicle.YouCtrl | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on each permanent you control that's a creature or Vehicle.
+Oracle:Flying, vigilance\nWhen Ao dies, choose one —\n• Look at the top seven cards of your library. Put any number of nonland permanent cards with total mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.\n• Put two +1/+1 counters on each permanent you control that's a creature or Vehicle.

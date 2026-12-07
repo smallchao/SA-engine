@@ -1,0 +1,14 @@
+Name:Sanctuary Warden
+ManaCost:4 W W
+Types:Creature Angel Soldier
+PT:5/5
+K:Flying
+K:etbCounter:SHIELD:2:no Condition:This creature enters with two shield counters on it.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever this creature enters or attacks, you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white Citizen creature token.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigRemove | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white Citizen creature token.
+SVar:TrigRemove:DB$ RemoveCounter | Choices$ Creature.YouCtrl+HasCounters,Planeswalker.YouCtrl+HasCounters | ChoiceOptional$ True | CounterType$ Any | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ R | ConditionSVarCompare$ GE1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gw_1_1_citizen | TokenOwner$ You | ConditionCheckSVar$ R | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:R:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nThis creature enters with two shield counters on it.\nWhenever this creature enters or attacks, you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white Citizen creature token.

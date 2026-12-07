@@ -1,0 +1,18 @@
+Name:Chandra, Dressed to Kill
+ManaCost:1 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:3
+A:AB$ Mana | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Produced$ R | SubAbility$ DBDmg | SpellDescription$ Add {R}. CARDNAME deals 1 damage to up to one target player or planeswalker.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Player,Planeswalker | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ 1
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. If it's red, you may cast it this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup2
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered+Red | AffectedZone$ Exile | EffectZone$ Command | Description$ If it's red, you may cast it this turn.
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Dig | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | DigNum$ 5 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect7 | SpellDescription$ Exile the top five cards of your library. You may cast red spells from among them this turn. You get an emblem with "Whenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that spell."
+SVar:DBEffect7:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay7 | ForgetOnMoved$ Exile | SubAbility$ DBEmblem
+SVar:STPlay7:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered+Red | AffectedZone$ Exile | EffectZone$ Command | Description$ You may cast red spells from among them this turn.
+SVar:DBEmblem:DB$ Effect | Name$ Emblem — Chandra, Dressed to Kill | Triggers$ TrigEmblem | Duration$ Permanent | SubAbility$ DBCleanup2
+SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Card.Red | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigEmblemDmg | TriggerDescription$ Whenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that spell.
+SVar:TrigEmblemDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:TriggeredCard$CastTotalManaSpent
+Oracle:[+1]: Add {R}. Chandra deals 1 damage to up to one target player or planeswalker.\n[+1]: Exile the top card of your library. If it's red, you may cast it this turn.\n[−7]: Exile the top five cards of your library. You may cast red spells from among them this turn. You get an emblem with "Whenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that spell."

@@ -1,0 +1,10 @@
+Name:Green Dragon
+ManaCost:4 G G
+Types:Creature Dragon
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ Poison Breath — When this creature enters, until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.
+SVar:TrigEffect:DB$ Effect | Triggers$ TrigDmg | Duration$ EndOfTurn
+SVar:TrigDmg:Mode$ DamageDone | ValidTarget$ Creature.OppCtrl | Execute$ DBDestroy | TriggerDescription$ Whenever a creature an opponent controls is dealt damage, destroy it.
+SVar:DBDestroy:DB$ Destroy | Defined$ TriggeredTarget
+Oracle:Flying\nPoison Breath — When this creature enters, until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.

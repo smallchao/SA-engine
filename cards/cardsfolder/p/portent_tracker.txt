@@ -1,0 +1,8 @@
+Name:Portent Tracker
+ManaCost:1 G
+Types:Creature Satyr Scout
+PT:1/1
+A:AB$ Untap | Cost$ T | ValidTgts$ Land | TgtPrompt$ Select target land | SpellDescription$ Untap target land.
+A:AB$ RemoveCounter | Cost$ T | ValidTgts$ Battle | TgtPrompt$ Select target battle | CounterType$ DEFENSE | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.ProtectedBy Opponent | SorcerySpeed$ True | SubAbility$ DBAdd | SpellDescription$ Choose target battle. If an opponent protects it, remove a defense counter from it. Otherwise, put a defense counter on it. Activate only as a sorcery.
+SVar:DBAdd:DB$ PutCounter | Defined$ Targeted | CounterType$ DEFENSE | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.ProtectedBy Opponent | ConditionCompare$ EQ0
+Oracle:{T}: Untap target land.\n{T}: Choose target battle. If an opponent protects it, remove a defense counter from it. Otherwise, put a defense counter on it. Activate only as a sorcery.

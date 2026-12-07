@@ -1,0 +1,8 @@
+Name:Synthesis Pod
+ManaCost:3 UP
+Types:Artifact
+A:AB$ DigUntil | Cost$ 1 UP T ExileFromStack<1/Spell.YouCtrl> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Valid$ Card.cmcEQX | FoundDestination$ Exile | NoMoveRevealed$ True | Shuffle$ True | RememberFound$ True | SubAbility$ DBPlay | SpellDescription$ Target opponent reveals cards from the top of their library until they reveal a card with mana value equal to 1 plus the exiled spell's mana value. Exile that card, then that player shuffles. You may cast that exiled card without paying its mana cost.
+SVar:X:Exiled$CardManaCost/Plus.1
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Controller$ You | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:({U/P} can be paid with either {U} or 2 life.)\n{1}{U/P}, {T}, Exile a spell you control: Target opponent reveals cards from the top of their library until they reveal a card with mana value equal to 1 plus the exiled spell's mana value. Exile that card, then that player shuffles. You may cast that exiled card without paying its mana cost.

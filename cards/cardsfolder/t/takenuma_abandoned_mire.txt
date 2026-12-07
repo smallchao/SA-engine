@@ -1,0 +1,9 @@
+Name:Takenuma, Abandoned Mire
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+A:AB$ Mill | Cost$ 3 B Discard<1/CARDNAME> | ActivationZone$ Hand | Defined$ You | NumCards$ 3 | SubAbility$ DBReturn | PrecostDesc$ Channel — | SpellDescription$ Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.YouOwn,Planeswalker.YouOwn | ChangeNum$ 1 | Hidden$ True
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated | Amount$ X | EffectZone$ All | Description$ This ability costs {1} less to activate for each legendary creature you control.
+SVar:X:Count$Valid Creature.Legendary+YouCtrl
+Oracle:{T}: Add {B}.\nChannel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.

@@ -1,0 +1,7 @@
+Name:Recommission
+ManaCost:1 W
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Artifact.YouOwn+cmcLE3,Creature.YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target artifact or creature card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield. If a creature enters this way, it enters with an additional +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield. If a creature enters this way, it enters with an additional +1/+1 counter on it.

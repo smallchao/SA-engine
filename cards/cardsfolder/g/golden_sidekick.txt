@@ -1,0 +1,11 @@
+Name:Golden Sidekick
+ManaCost:W B
+Types:Enchantment Creature Bat Glimmer
+PT:1/3
+K:Flying
+K:Lifelink
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you gain life, a random creature card in your hand perpetually gets +X/+X, where X is the amount of life you gained.
+SVar:TrigPump:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | AtRandom$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | NumAtt$ X | NumDef$ X | Duration$ Perpetual | PumpZone$ Hand
+SVar:X:TriggerCount$LifeAmount
+Oracle:Flying, lifelink\nWhenever you gain life, a random creature card in your hand perpetually gets +X/+X, where X is the amount of life you gained.

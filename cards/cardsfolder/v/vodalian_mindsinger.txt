@@ -1,0 +1,13 @@
+Name:Vodalian Mindsinger
+ManaCost:1 U U
+Types:Creature Merfolk Wizard
+PT:2/2
+K:Kicker:1 R:1 G
+R:Event$ Moved | ValidCard$ Card.Self+kicked 1 | Destination$ Battlefield | ReplaceWith$ DBK1 | ReplacementResult$ Updated | Description$ This creature enters with two +1/+1 counters on it for each time it was kicked.
+SVar:DBK1:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ 2
+R:Event$ Moved | ValidCard$ Card.Self+kicked 2 | Destination$ Battlefield | ReplaceWith$ DBK2 | ReplacementResult$ Updated | Description$ This creature enters with two +1/+1 counters on it for each time it was kicked.
+SVar:DBK2:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ 2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, gain control of target creature with power less than this creature's power for as long as you control this creature.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Creature.powerLTX | TgtPrompt$ Select target creature with power less than this creature's power | LoseControl$ LoseControl
+SVar:X:Count$CardPower
+Oracle:Kicker {1}{R} and/or {1}{G}\nThis creature enters with two +1/+1 counters on it for each time it was kicked.\nWhen this creature enters, gain control of target creature with power less than this creature's power for as long as you control this creature.

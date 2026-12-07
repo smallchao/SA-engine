@@ -1,0 +1,18 @@
+Name:Snazzy Aether Homunculus
+ManaCost:no cost
+Types:Stickers
+K:StickerSheet:STK1,STK2,STK3,STK4,STK5,STK6,STK7,STK8,STK9,STK10
+SVar:STK1:Kind$ Name | Word$ Snazzy
+SVar:STK2:Kind$ Name | Word$ Aether
+SVar:STK3:Kind$ Name | Word$ Homunculus
+SVar:STK4:Kind$ Art | Text$ Art 1
+SVar:STK5:Kind$ Art | Text$ Art 2
+SVar:STK6:Kind$ Art | Text$ Art 3
+SVar:STK7:Kind$ Ability | Tickets$ 2 | Ability$ StkAb1 | Text$ {1}: Target creature gains all creature types until end of turn.
+SVar:StkAb1:AB$ Animate | Cost$ 1 | ValidTgts$ Creature | TgtPrompt$ Select target creature | AddAllCreatureTypes$ True | SpellDescription$ Target creature gains all creature types until end of turn.
+SVar:STK8:Kind$ Ability | Tickets$ 3 | Triggers$ StkTr1 | Text$ Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.
+SVar:StkTr1:Mode$ SpellCastOrCopy | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ StkDB1 | TriggerDescription$ Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.
+SVar:StkDB1:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:STK9:Kind$ PT | Tickets$ 2 | Power$ 2 | Toughness$ 4
+SVar:STK10:Kind$ PT | Tickets$ 5 | Power$ 8 | Toughness$ 7
+Oracle:{TK}{TK} — {1}: Target creature gains all creature types until end of turn.\n{TK}{TK}{TK} — Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.\n{TK}{TK} — 2/4\n{TK}{TK}{TK}{TK}{TK} — 8/7

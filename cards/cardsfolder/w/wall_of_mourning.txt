@@ -1,0 +1,12 @@
+Name:Wall of Mourning
+ManaCost:1 W
+Types:Creature Wall
+PT:0/4
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile a card from the top of your library face down for each opponent you have.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeNum$ X | ExileFaceDown$ True | RememberChanged$ True
+SVar:X:Count$Valid Player.Opponent
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ C | SVarCompare$ GE3 | Execute$ TrigHand | TriggerDescription$ Coven — At the beginning of your end step, if you control three or more creatures with different powers, put a card exiled with this creature into its owner's hand.
+SVar:TrigHand:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Chooser$ You
+SVar:C:Count$Valid Creature.YouCtrl$DifferentCardPower
+Oracle:Defender\nWhen this creature enters, exile a card from the top of your library face down for each opponent you have.\nCoven — At the beginning of your end step, if you control three or more creatures with different powers, put a card exiled with this creature into its owner's hand.

@@ -1,0 +1,14 @@
+Name:Linvala, the Preserver
+ManaCost:4 W W
+Types:Legendary Creature Angel
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ OppLife | SVarCompare$ GTMyLife | Execute$ TrigGain | TriggerDescription$ When Linvala enters, if an opponent has more life than you, you gain 5 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ OppCreatures | SVarCompare$ GTMyCreatures | Execute$ TrigToken | TriggerDescription$ When Linvala enters, if an opponent controls more creatures than you, create a 3/3 white Angel creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_3_3_angel_flying | TokenOwner$ You
+SVar:OppLife:PlayerCountOpponents$HighestLifeTotal
+SVar:MyLife:Count$YourLifeTotal
+SVar:OppCreatures:PlayerCountOpponents$HighestValid Creature.YouCtrl
+SVar:MyCreatures:Count$Valid Creature.YouCtrl
+Oracle:Flying\nWhen Linvala enters, if an opponent has more life than you, you gain 5 life.\nWhen Linvala enters, if an opponent controls more creatures than you, create a 3/3 white Angel creature token with flying.

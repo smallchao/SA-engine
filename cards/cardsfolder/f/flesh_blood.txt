@@ -1,0 +1,19 @@
+Name:Flesh
+ManaCost:3 B G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCounters | SpellDescription$ Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled.
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardPower
+K:Fuse
+AlternateMode:Split
+Oracle:Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of the card you exiled.\nFuse (You may cast one or both halves of this card from your hand.)
+ALTERNATE
+Name:Blood
+ManaCost:R G
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDamage | SpellDescription$ Target creature you control deals damage equal to its power to any target.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ Y | DamageSource$ ParentTarget
+SVar:Y:ParentTargeted$CardPower
+K:Fuse
+Oracle:Target creature you control deals damage equal to its power to any target.\nFuse (You may cast one or both halves of this card from your hand.)

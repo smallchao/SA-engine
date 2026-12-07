@@ -1,0 +1,10 @@
+Name:Winter Soldier, Reborn Avenger
+ManaCost:4 W
+Types:Legendary Creature Human Soldier Hero
+PT:3/5
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever Winter Soldier attacks, return target creature card with mana value less than or equal to Winter Soldier's power from your graveyard to the battlefield. If a Hero enters this way, it enters with an additional +1/+1 counter on it.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEX | TgtPrompt$ Select target creature card with mana value less than or equal to Winter Soldier's power in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBCounter
+SVar:X:Count$CardPower
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered.Hero | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever Winter Soldier attacks, return target creature card with mana value less than or equal to Winter Soldier's power from your graveyard to the battlefield. If a Hero enters this way, it enters with an additional +1/+1 counter on it.

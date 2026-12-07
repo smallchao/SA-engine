@@ -1,0 +1,10 @@
+Name:Descendant of Kiyomaro
+ManaCost:1 W W
+Types:Creature Human Soldier
+PT:2/3
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 1 | AddToughness$ 2 | AddTrigger$ TrigGain | CheckSVar$ HandSize | SVarCompare$ GTOppHand | Description$ As long as you have more cards in hand than each opponent, this creature gets +1/+2 and has "Whenever this creature deals combat damage, you gain 3 life."
+SVar:HandSize:Count$CardsInYourHand
+SVar:OppHand:PlayerCountOpponents$HighestCardsInHand
+SVar:TrigGain:Mode$ DamageDone | ValidSource$ Card.Self | CombatDamage$ True | Execute$ DBGain | TriggerDescription$ Whenever this creature deals combat damage, you gain 3 life.
+SVar:DBGain:DB$ GainLife | LifeAmount$ 3
+Oracle:As long as you have more cards in hand than each opponent, this creature gets +1/+2 and has "Whenever this creature deals combat damage, you gain 3 life."

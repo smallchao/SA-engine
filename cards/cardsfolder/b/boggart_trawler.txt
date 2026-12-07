@@ -1,0 +1,16 @@
+Name:Boggart Trawler
+ManaCost:2 B
+Types:Creature Goblin
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target player's graveyard.
+SVar:TrigExile:DB$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile
+AlternateMode:Modal
+Oracle:When this creature enters, exile target player's graveyard.
+ALTERNATE
+Name:Boggart Bog
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBPay | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBPay:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {B}.

@@ -1,0 +1,11 @@
+Name:Oloro, Ageless Ascetic
+ManaCost:3 W U B
+Types:Legendary Creature Giant Soldier
+PT:4/5
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, you gain 2 life.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.
+SVar:TrigDraw:AB$ Draw | Cost$ 1 | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+Oracle:At the beginning of your upkeep, you gain 2 life.\nWhenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.\nAt the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.

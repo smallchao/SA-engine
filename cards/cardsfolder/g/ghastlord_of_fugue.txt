@@ -1,0 +1,8 @@
+Name:Ghastlord of Fugue
+ManaCost:UB UB UB UB UB
+Types:Creature Spirit Avatar
+PT:4/4
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ This creature can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigExile | TriggerDescription$ Whenever this creature deals combat damage to a player, that player reveals their hand. You choose a card from it. That player exiles that card.
+SVar:TrigExile:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | DefinedPlayer$ TriggeredTarget | Chooser$ You | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True
+Oracle:This creature can't be blocked.\nWhenever this creature deals combat damage to a player, that player reveals their hand. You choose a card from it. That player exiles that card.

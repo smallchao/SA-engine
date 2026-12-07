@@ -1,0 +1,11 @@
+Name:Molten Firebird
+ManaCost:4 R
+Types:Creature Phoenix
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this creature dies, return it to the battlefield under its owner's control at the beginning of the next end step and you skip your next draw step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredNewCardLKICopy | Execute$ DBReturn | SubAbility$ DBSkip | TriggerDescription$ Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield
+SVar:DBSkip:DB$ SkipPhase | Defined$ You | Step$ Draw
+A:AB$ ChangeZone | Cost$ 4 R | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile this creature.
+Oracle:Flying\nWhen this creature dies, return it to the battlefield under its owner's control at the beginning of the next end step and you skip your next draw step.\n{4}{R}: Exile this creature.

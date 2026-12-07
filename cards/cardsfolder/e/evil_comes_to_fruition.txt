@@ -1,0 +1,9 @@
+Name:Evil Comes to Fruition
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigToken | TriggerDescription$ When you set this scheme in motion, create seven 0/1 green Plant creature tokens. If you control ten or more lands, create seven 3/3 green Elemental creature tokens instead.
+SVar:TrigToken:DB$ Branch | BranchConditionSVar$ Lands | BranchConditionSVarCompare$ GE10 | TrueSubAbility$ DBElementals | FalseSubAbility$ DBPlants
+SVar:Lands:Count$Valid Land.YouCtrl
+SVar:DBElementals:DB$ Token | TokenAmount$ 7 | TokenScript$ g_3_3_elemental | TokenOwner$ You
+SVar:DBPlants:DB$ Token | TokenAmount$ 7 | TokenScript$ g_0_1_plant | TokenOwner$ You
+Oracle:When you set this scheme in motion, create seven 0/1 green Plant creature tokens. If you control ten or more lands, create seven 3/3 green Elemental creature tokens instead.

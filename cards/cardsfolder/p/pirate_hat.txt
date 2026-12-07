@@ -1,0 +1,10 @@
+Name:Pirate Hat
+ManaCost:1 U
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigLoot | Description$ Equipped creature gets +1/+1 and has "Whenever this creature attacks, draw a card, then discard a card."
+SVar:TrigLoot:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBDraw | TriggerDescription$ Whenever this creature attacks, draw a card, then discard a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+K:Equip:1:Creature.Pirate+YouCtrl:Pirate
+K:Equip:2
+Oracle:Equipped creature gets +1/+1 and has "Whenever this creature attacks, draw a card, then discard a card."\nEquip Pirate {1}\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

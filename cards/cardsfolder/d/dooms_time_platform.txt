@@ -1,0 +1,8 @@
+Name:Doom's Time Platform
+ManaCost:4
+Types:Artifact
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever you attack, exile target nonland card from your graveyard with two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.nonLand+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target nonland card in your graveyard | Origin$ Graveyard | Destination$ Exile | WithCountersType$ TIME | WithCountersAmount$ 2 | RememberChanged$ True | SubAbility$ DBSuspend
+SVar:DBSuspend:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you attack, exile target nonland card from your graveyard with two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)

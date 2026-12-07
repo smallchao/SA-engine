@@ -1,0 +1,12 @@
+Name:Choice of Damnations
+ManaCost:5 B
+Types:Sorcery Arcane
+A:SP$ ChooseNumber | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Min$ 0 | SubAbility$ DBChoice | SpellDescription$ Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many permanents of their choice.
+SVar:DBChoice:DB$ GenericChoice | Defined$ You | Choices$ DBLose,DBSac
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ N | SpellDescription$ Have that player lose that much life
+SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent | Amount$ M | SpellDescription$ That player sacrifices all but that many permanents
+SVar:N:Count$ChosenNumber
+SVar:P:Count$Valid Permanent.TargetedPlayerCtrl
+SVar:M0:SVar$P/Minus.N
+SVar:M:Count$Compare P GTN.M0.0
+Oracle:Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many permanents of their choice.

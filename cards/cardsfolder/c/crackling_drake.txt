@@ -1,0 +1,12 @@
+Name:Crackling Drake
+ManaCost:U U R R
+Types:Creature Drake
+PT:*/4
+K:Flying
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ Z | Description$ Crackling Drake's power is equal to the total number of instant and sorcery cards you own in exile and in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+SVar:Y:Count$ValidExile Instant.YouOwn,Sorcery.YouOwn
+SVar:Z:SVar$X/Plus.Y
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying\nCrackling Drake's power is equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\nWhen this creature enters, draw a card.

@@ -1,0 +1,11 @@
+Name:Decree of Silence
+ManaCost:6 U U
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent casts a spell, counter that spell and put a depletion counter on this enchantment. If there are three or more depletion counters on this enchantment, sacrifice it.
+SVar:TrigCounter:DB$ Counter | Defined$ TriggeredSpellAbility | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ 1 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_DEPLETION | ConditionCompare$ GE1
+K:Cycling:4 U U
+T:Mode$ Cycled | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigCycleCounter | TriggerDescription$ When you cycle this card, you may counter target spell.
+SVar:TrigCycleCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell
+Oracle:Whenever an opponent casts a spell, counter that spell and put a depletion counter on this enchantment. If there are three or more depletion counters on this enchantment, sacrifice it.\nCycling {4}{U}{U} ({4}{U}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, you may counter target spell.

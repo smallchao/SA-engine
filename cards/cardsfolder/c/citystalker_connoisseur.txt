@@ -1,0 +1,10 @@
+Name:Citystalker Connoisseur
+ManaCost:3 B
+Types:Creature Vampire
+PT:3/3
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, target opponent discards a nonland card with the greatest mana value among cards in their hand. Create a Blood token.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.nonLand+cmcEQX | SubAbility$ DBToken
+SVar:X:Count$ValidHand Card.nonLand+TargetedPlayerOwn$GreatestCardManaCost
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+Oracle:Deathtouch\nWhen this creature enters, target opponent discards a nonland card with the greatest mana value among cards in their hand. Create a Blood token.

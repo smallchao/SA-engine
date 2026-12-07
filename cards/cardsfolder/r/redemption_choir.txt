@@ -1,0 +1,10 @@
+Name:Redemption Choir
+ManaCost:2 W W
+Types:Creature Vampire Cleric
+PT:3/3
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ D | SVarCompare$ GE3 | Execute$ TrigReturn | TriggerDescription$ Coven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE3 | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Coven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:D:Count$Valid Creature.YouCtrl$DifferentCardPower
+Oracle:Lifelink\nCoven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.

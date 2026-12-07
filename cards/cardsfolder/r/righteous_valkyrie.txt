@@ -1,0 +1,12 @@
+Name:Righteous Valkyrie
+ManaCost:2 W
+Types:Creature Angel Cleric
+PT:2/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Angel.Other+YouCtrl,Cleric.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever another Angel or Cleric you control enters, you gain life equal to that creature's toughness.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Tou
+SVar:Tou:TriggeredCard$CardToughness
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 2 | AddToughness$ 2 | CheckSVar$ X | SVarCompare$ GE7 | Description$ As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.
+SVar:X:Count$YourLifeTotal/Minus.Y
+SVar:Y:Count$YourStartingLife
+Oracle:Flying\nWhenever another Angel or Cleric you control enters, you gain life equal to that creature's toughness.\nAs long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.

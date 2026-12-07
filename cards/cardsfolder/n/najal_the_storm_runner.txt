@@ -1,0 +1,9 @@
+Name:Najal, the Storm Runner
+ManaCost:2 U U R
+Types:Legendary Creature Efreet Wizard
+PT:5/4
+S:Mode$ CastWithFlash | ValidCard$ Sorcery | ValidSA$ Spell | Caster$ You | Description$ You may cast sorcery spells as though they had flash.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever Najal attacks, you may pay {2}. If you do, when you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.
+SVar:TrigPay:DB$ DelayedTrigger | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | ThisTurn$ True | Execute$ DBCopy | TriggerDescription$ When you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:You may cast sorcery spells as though they had flash.\nWhenever Najal attacks, you may pay {2}. If you do, when you next cast an instant or sorcery spell this turn, copy it. You may choose new targets for the copy.

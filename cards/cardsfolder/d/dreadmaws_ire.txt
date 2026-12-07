@@ -1,0 +1,8 @@
+Name:Dreadmaw's Ire
+ManaCost:R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumAtt$ +2 | NumDef$ +2 | KW$ Trample | SubAbility$ DBAnimate | SpellDescription$ Until end of turn, target attacking creature gets +2/+2 and gains trample and "Whenever this creature deals combat damage to a player, destroy target artifact that player controls."
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ TrigDmg | Duration$ EOT
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDestroy | TriggerDescription$ Whenever this creature deals combat damage to a player, destroy target artifact that player controls.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact.ControlledBy TriggeredTarget | TgtPrompt$ Select target artifact that player controls
+Oracle:Until end of turn, target attacking creature gets +2/+2 and gains trample and "Whenever this creature deals combat damage to a player, destroy target artifact that player controls."

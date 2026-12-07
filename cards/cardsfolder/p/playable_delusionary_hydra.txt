@@ -1,0 +1,20 @@
+Name:Playable Delusionary Hydra
+ManaCost:no cost
+Types:Stickers
+K:StickerSheet:STK1,STK2,STK3,STK4,STK5,STK6,STK7,STK8,STK9,STK10
+SVar:STK1:Kind$ Name | Word$ Playable
+SVar:STK2:Kind$ Name | Word$ Delusionary
+SVar:STK3:Kind$ Name | Word$ Hydra
+SVar:STK4:Kind$ Art | Text$ Art 1
+SVar:STK5:Kind$ Art | Text$ Art 2
+SVar:STK6:Kind$ Art | Text$ Art 3
+SVar:STK7:Kind$ Ability | Tickets$ 2 | Ability$ StkAb1 | Text$ {T}: Draw a card, then discard a card.
+SVar:StkAb1:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ StkDB1 | SpellDescription$ Draw a card, then discard a card.
+SVar:StkDB1:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+SVar:STK8:Kind$ Ability | Tickets$ 4 | Triggers$ StkTr1 | Text$ Whenever this creature attacks, you gain 3 life and draw a card.
+SVar:StkTr1:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ StkDB2 | TriggerDescription$ Whenever this creature attacks, you gain 3 life and draw a card.
+SVar:StkDB2:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ StkDB3
+SVar:StkDB3:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:STK9:Kind$ PT | Tickets$ 2 | Power$ 1 | Toughness$ 5
+SVar:STK10:Kind$ PT | Tickets$ 3 | Power$ 4 | Toughness$ 4
+Oracle:{TK}{TK} — {T}: Draw a card, then discard a card.\n{TK}{TK}{TK}{TK} — Whenever this creature attacks, you gain 3 life and draw a card.\n{TK}{TK} — 1/5\n{TK}{TK}{TK} — 4/4

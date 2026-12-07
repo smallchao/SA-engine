@@ -1,0 +1,22 @@
+[package]
+name = "sa-engine-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "SA-engine 的网页演示后端：把引擎包成 WebAssembly，JSON 进、JSON 出，不依赖 wasm-bindgen"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mtg-engine = { path = "../crates/mtg-engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

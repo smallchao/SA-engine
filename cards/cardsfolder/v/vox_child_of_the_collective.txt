@@ -1,0 +1,11 @@
+Name:Võx, Child of the Collective
+ManaCost:4 U
+Types:Legendary Artifact Creature Borg
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted.
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEffect | Secondary$ True | TriggerDescription$ When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ VoxCreature | ForgetOnCast$ Creature.Artifact+YouCtrl | SubAbility$ DBEffect2
+SVar:DBEffect2:DB$ Effect | StaticAbilities$ VoxShip | ForgetOnCast$ Spacecraft.YouCtrl
+SVar:VoxCreature:Mode$ Continuous | Affected$ Creature.Artifact+YouOwn | AffectedZone$ Hand,Graveyard,Exile,Library,Command | AddKeyword$ Undaunted | Description$ The next artifact creature spell you cast this turn has undaunted.
+SVar:VoxShip:Mode$ Continuous | Affected$ Spacecraft.YouOwn | AffectedZone$ Hand,Graveyard,Exile,Library,Command | AddKeyword$ Undaunted | Description$ The next Spacecraft spell you cast this turn has undaunted.
+Oracle:When Võx enters and at the beginning of your first main phase, the next artifact creature spell and the next Spacecraft spell you cast this turn have undaunted. (They cost {1} less to cast for each opponent.)

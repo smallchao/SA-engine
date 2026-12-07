@@ -1,0 +1,14 @@
+Name:Master of Ceremonies
+ManaCost:3 W
+Types:Creature Rhino Druid
+PT:3/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ At the beginning of your upkeep, each opponent chooses money, friends, or secrets. For each player who chose money, you and that player each create a Treasure token. For each player who chose friends, you and that player each create a 1/1 green and white Citizen creature token. For each player who chose secrets, you and that player each draw a card.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBMoney,DBFriends,DBSecrets
+SVar:DBMoney:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBMoney2 | SpellDescription$ Money
+SVar:DBMoney2:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Remembered
+SVar:DBFriends:DB$ Token | TokenScript$ gw_1_1_citizen | TokenOwner$ You | SubAbility$ DBFriends2 | SpellDescription$ Friends
+SVar:DBFriends2:DB$ Token | TokenScript$ gw_1_1_citizen | TokenOwner$ Remembered
+SVar:DBSecrets:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBSecrets2 | SpellDescription$ Secrets
+SVar:DBSecrets2:DB$ Draw | Defined$ Remembered | NumCards$ 1
+Oracle:At the beginning of your upkeep, each opponent chooses money, friends, or secrets. For each player who chose money, you and that player each create a Treasure token. For each player who chose friends, you and that player each create a 1/1 green and white Citizen creature token. For each player who chose secrets, you and that player each draw a card.

@@ -1,0 +1,7 @@
+Name:Reap
+ManaCost:1 G
+Types:Instant
+A:SP$ Pump | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBReturn | SpellDescription$ Return up to X target cards from your graveyard to your hand, where X is the number of black permanents target opponent controls as you cast this spell.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | TargetMin$ 0 | TargetMax$ X
+SVar:X:Count$Valid Permanent.Black+TargetedPlayerCtrl
+Oracle:Return up to X target cards from your graveyard to your hand, where X is the number of black permanents target opponent controls as you cast this spell.

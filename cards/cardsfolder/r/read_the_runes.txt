@@ -1,0 +1,10 @@
+Name:Read the Runes
+ManaCost:X U
+Types:Instant
+A:SP$ Draw | NumCards$ X | RememberDrawn$ True | SubAbility$ DBRepeat | SpellDescription$ Draw X cards. For each card drawn this way, discard a card unless you sacrifice a permanent.
+SVar:DBRepeat:DB$ Repeat | RepeatSubAbility$ DBDiscard | MaxRepeat$ Y | SubAbility$ DBCleanup
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | UnlessCost$ Sac<1/Permanent> | UnlessPayer$ You
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:Count$RememberedSize
+Oracle:Draw X cards. For each card drawn this way, discard a card unless you sacrifice a permanent.

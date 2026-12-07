@@ -1,0 +1,13 @@
+Name:Minas Tirith Garrison
+ManaCost:3 U
+Types:Creature Human Soldier
+PT:*/5
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | Description$ Minas Tirith Garrison's power is equal to the number of cards in your hand.
+SVar:X:Count$ValidHand Card.YouOwn
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, you may tap any number of untapped Humans you control. Draw a card for each Human tapped this way.
+SVar:TrigTap:DB$ Tap | CardChoices$ Human.untapped+YouCtrl | AnyNumber$ True | ChoiceAmount$ H | RememberTapped$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedSize
+SVar:H:Count$Valid Human.untapped+YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Minas Tirith Garrison's power is equal to the number of cards in your hand.\nWhenever this creature attacks, you may tap any number of untapped Humans you control. Draw a card for each Human tapped this way.

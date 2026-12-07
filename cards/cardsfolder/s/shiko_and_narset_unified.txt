@@ -1,0 +1,13 @@
+Name:Shiko and Narset, Unified
+ManaCost:1 U R W
+Types:Legendary Creature Human Spirit Dragon
+PT:4/4
+K:Flying
+K:Vigilance
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ2 | Execute$ TrigBranch | TriggerDescription$ Flurry — Whenever you cast your second spell each turn, copy that spell if it targets a permanent or player, and you may choose new targets for the copy. If you don't copy a spell this way, draw a card.
+SVar:X:Count$ThisTurnCast_Card.YouCtrl
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ IsTgt | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBCopy | FalseSubAbility$ DBDraw
+SVar:IsTgt:Count$ValidStack Card.TriggeredCard+IsTargeting Valid Permanent,Card.TriggeredCard+IsTargeting Player
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+Oracle:Flying, vigilance\nFlurry — Whenever you cast your second spell each turn, copy that spell if it targets a permanent or player, and you may choose new targets for the copy. If you don't copy a spell this way, draw a card.

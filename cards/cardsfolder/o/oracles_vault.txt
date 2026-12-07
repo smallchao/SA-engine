@@ -1,0 +1,12 @@
+Name:Oracle's Vault
+ManaCost:4
+Types:Artifact
+A:AB$ Dig | Cost$ 2 T | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. Until end of turn, you may play that card. Put a brick counter on this artifact.
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | Duration$ EndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCounter
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until end of turn, you may play that card.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ BRICK | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Dig | Cost$ T | IsPresent$ Card.Self+counters_GE3_BRICK | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect2 | SpellDescription$ Exile the top card of your library. Until end of turn, you may play that card without paying its mana cost. Activate only if there are three or more brick counters on this artifact.
+SVar:DBEffect2:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STFree | Duration$ EndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STFree:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until end of turn, you may play that card without paying its mana cost.
+Oracle:{2}, {T}: Exile the top card of your library. Until end of turn, you may play that card. Put a brick counter on this artifact.\n{T}: Exile the top card of your library. Until end of turn, you may play that card without paying its mana cost. Activate only if there are three or more brick counters on this artifact.

@@ -1,0 +1,13 @@
+Name:Otharri, Suns' Glory
+ManaCost:3 R W
+Types:Legendary Creature Phoenix
+PT:3/3
+K:Flying
+K:Lifelink
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExp | TriggerDescription$ Whenever Otharri attacks, you get an experience counter. Then create a 2/2 red Rebel creature token that's tapped and attacking for each experience counter you have.
+SVar:TrigExp:DB$ PutCounter | Defined$ You | CounterType$ Experience | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ r_2_2_rebel | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ True
+SVar:X:Count$YourCountersExperience
+A:AB$ ChangeZone | Cost$ 2 R W tapXType<1/Rebel.untapped+YouCtrl/untapped Rebel you control> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | Tapped$ True | SpellDescription$ Return this card from your graveyard to the battlefield tapped.
+Oracle:Flying, lifelink, haste\nWhenever Otharri attacks, you get an experience counter. Then create a 2/2 red Rebel creature token that's tapped and attacking for each experience counter you have.\n{2}{R}{W}, Tap an untapped Rebel you control: Return this card from your graveyard to the battlefield tapped.

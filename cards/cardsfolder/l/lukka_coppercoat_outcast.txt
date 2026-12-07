@@ -1,0 +1,14 @@
+Name:Lukka, Coppercoat Outcast
+ManaCost:3 R R
+Types:Legendary Planeswalker Lukka
+Loyalty:5
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top three cards of your library. Creature cards exiled this way gain "You may cast this card from exile as long as you control a Lukka planeswalker."
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | SubAbility$ DBCleanup | ForgetOnMoved$ Exile | Duration$ Permanent
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | ValidSA$ Spell | IsPresent$ Planeswalker.Lukka+YouCtrl | Affected$ Creature.IsRemembered | AffectedZone$ Exile | Description$ You may cast this card from exile as long as you control a Lukka planeswalker.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDig | SpellDescription$ Exile target creature you control, then reveal cards from the top of your library until you reveal a creature card with greater mana value. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+SVar:DBDig:DB$ DigUntil | Valid$ Creature.cmcGTX | FoundDestination$ Battlefield | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+A:AB$ EachDamage | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | DefinedDamagers$ Valid Creature.YouCtrl | Defined$ Player.Opponent | NumDmg$ Z | SpellDescription$ Each creature you control deals damage equal to its power to each opponent.
+SVar:Z:Count$CardPower
+Oracle:[+1]: Exile the top three cards of your library. Creature cards exiled this way gain "You may cast this card from exile as long as you control a Lukka planeswalker."\n[−2]: Exile target creature you control, then reveal cards from the top of your library until you reveal a creature card with greater mana value. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\n[−7]: Each creature you control deals damage equal to its power to each opponent.

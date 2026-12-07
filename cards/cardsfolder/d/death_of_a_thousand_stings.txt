@@ -1,0 +1,10 @@
+Name:Death of a Thousand Stings
+ManaCost:4 B
+Types:Instant Arcane
+A:SP$ LoseLife | ValidTgts$ Player | LifeAmount$ 1 | SubAbility$ DBGain | SpellDescription$ Target player loses 1 life and you gain 1 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | CheckSVar$ X | SVarCompare$ GTY | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ Self
+SVar:X:Count$CardsInYourHand
+SVar:Y:PlayerCountOpponents$HighestCardsInHand
+Oracle:Target player loses 1 life and you gain 1 life.\nAt the beginning of your upkeep, if you have more cards in hand than each opponent, you may return this card from your graveyard to your hand.

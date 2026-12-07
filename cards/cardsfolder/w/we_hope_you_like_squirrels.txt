@@ -1,0 +1,10 @@
+Name:We Hope You Like Squirrels
+ManaCost:no cost
+Types:Plane Secret Lair
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Command | Execute$ TrigToken | TriggerDescription$ At the beginning of each player's upkeep and whenever a player casts a spell, that player creates a 1/1 green Squirrel creature token.
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Player | TriggerZones$ Command | Execute$ TrigTokenSpell | TriggerDescription$ At the beginning of each player's upkeep and whenever a player casts a spell, that player creates a 1/1 green Squirrel creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_squirrel | TokenOwner$ TriggeredPlayer
+SVar:TrigTokenSpell:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_squirrel | TokenOwner$ TriggeredActivator
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, put a +1/+1 counter on each Squirrel you control.
+SVar:TrigChaos:DB$ PutCounterAll | ValidCards$ Squirrel.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:At the beginning of each player's upkeep and whenever a player casts a spell, that player creates a 1/1 green Squirrel creature token.\nWhenever chaos ensues, put a +1/+1 counter on each Squirrel you control.

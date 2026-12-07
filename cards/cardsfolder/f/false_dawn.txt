@@ -1,0 +1,9 @@
+Name:False Dawn
+ManaCost:1 W
+Types:Sorcery
+A:SP$ Effect | ReplacementEffects$ ReplW | StaticAbilities$ SpendW | SubAbility$ DBDraw | SpellDescription$ Until end of turn, spells and abilities you control that would add colored mana instead add that much white mana. Until end of turn, you may spend white mana as though it were mana of any color. Draw a card.
+SVar:ReplW:Event$ ProduceMana | ValidSA$ SpellAbility.YouCtrl | ReplaceWith$ ReplWDB | Description$ Spells and abilities you control that would add colored mana instead add that much white mana.
+SVar:ReplWDB:DB$ ReplaceMana | ReplaceColor$ W
+SVar:SpendW:Mode$ ManaConvert | ValidPlayer$ You | ManaConversion$ White->AnyColor | EffectZone$ Command | Description$ You may spend white mana as though it were mana of any color.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Until end of turn, spells and abilities you control that would add colored mana instead add that much white mana. Until end of turn, you may spend white mana as though it were mana of any color.\nDraw a card.

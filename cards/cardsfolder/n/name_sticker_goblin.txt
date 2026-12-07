@@ -1,0 +1,10 @@
+Name:"Name Sticker" Goblin
+ManaCost:2 R
+Types:Creature Goblin Guest
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Hand,Library,Stack,Command | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Creature.YouCtrl+named"Name Sticker" Goblin | PresentCompare$ LE9 | Execute$ TrigRoll | TriggerDescription$ When this creature enters from anywhere other than a graveyard or exile, if it's on the battlefield and you control 9 or fewer creatures named "Name Sticker" Goblin, roll a 20-sided die.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-6:DBMana4,7-14:DBMana5,15-20:DBMana6
+SVar:DBMana4:DB$ Mana | Produced$ R R R R | SpellDescription$ 1-6 | Add {R}{R}{R}{R}.
+SVar:DBMana5:DB$ Mana | Produced$ R R R R R | SpellDescription$ 7-14 | Add {R}{R}{R}{R}{R}.
+SVar:DBMana6:DB$ Mana | Produced$ R R R R R R | SpellDescription$ 15-20 | Add {R}{R}{R}{R}{R}{R}.
+Oracle:When this creature enters from anywhere other than a graveyard or exile, if it's on the battlefield and you control 9 or fewer creatures named "Name Sticker" Goblin, roll a 20-sided die.\n1-6 | Add {R}{R}{R}{R}.\n7-14 | Add {R}{R}{R}{R}{R}.\n15-20 | Add {R}{R}{R}{R}{R}{R}.

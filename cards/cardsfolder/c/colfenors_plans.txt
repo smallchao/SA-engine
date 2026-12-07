@@ -1,0 +1,9 @@
+Name:Colfenor's Plans
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, exile the top seven cards of your library face down.
+SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 7 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | WithMayLook$ True
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource | MayPlay$ True | AffectedZone$ Exile | Description$ You may look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards.
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+S:Mode$ CantBeCast | ValidCard$ Card | Caster$ You | NumLimitEachTurn$ 1 | Description$ You can't cast more than one spell each turn.
+Oracle:When this enchantment enters, exile the top seven cards of your library face down.\nYou may look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards.\nSkip your draw step.\nYou can't cast more than one spell each turn.

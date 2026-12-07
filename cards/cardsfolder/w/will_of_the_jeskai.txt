@@ -1,0 +1,11 @@
+Name:Will of the Jeskai
+ManaCost:3 R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBWheel,DBFlashback | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:DBWheel:DB$ RepeatEach | RepeatPlayers$ Player | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBDisc | SpellDescription$ Each player may discard their hand and draw five cards.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | Mode$ Hand | SubAbility$ DBDraw5
+SVar:DBDraw5:DB$ Draw | Defined$ Remembered | NumCards$ 5
+SVar:DBFlashback:DB$ PumpAll | ValidCards$ Instant.YouOwn,Sorcery.YouOwn | PumpZone$ Graveyard | KW$ Flashback | SpellDescription$ Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.
+SVar:X:Count$Compare Y GE1.2.1
+SVar:Y:Count$Valid Card.IsCommander+YouCtrl
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Each player may discard their hand and draw five cards.\n• Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.

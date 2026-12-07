@@ -1,0 +1,23 @@
+Name:Katilda, Dawnhart Martyr
+ManaCost:1 W W
+Types:Legendary Creature Spirit Warlock
+PT:*/*
+K:Flying
+K:Lifelink
+K:Protection:Card.Vampire:Protection from Vampires
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Katilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.
+SVar:X:Count$Valid Permanent.YouCtrl+Spirit,Permanent.YouCtrl+Enchantment
+K:Disturb:3 W W
+AlternateMode:DoubleFaced
+Oracle:Flying, lifelink, protection from Vampires\nKatilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.\nDisturb {3}{W}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:Katilda's Rising Dawn
+ManaCost:no cost
+Types:Legendary Enchantment Aura
+Colors:white
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Flying & Lifelink & Protection:Card.Vampire:Protection from Vampires | AddPower$ X | AddToughness$ X | Description$ Enchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.
+SVar:X:Count$Valid Permanent.YouCtrl+Spirit,Permanent.YouCtrl+Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If Katilda's Rising Dawn would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Origin$ All | Destination$ Exile | Defined$ ReplacedCard
+Oracle:Enchant creature\nEnchanted creature has flying, lifelink, and protection from Vampires, and it gets +X/+X, where X is the number of permanents you control that are Spirits and/or enchantments.\nIf Katilda's Rising Dawn would be put into a graveyard from anywhere, exile it instead.

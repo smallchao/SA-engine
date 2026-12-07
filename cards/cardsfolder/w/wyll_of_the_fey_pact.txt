@@ -1,0 +1,9 @@
+Name:Wyll of the Fey Pact
+ManaCost:3 R R G
+Types:Legendary Creature Human Warlock
+PT:5/5
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature specializes, you may sacrifice another creature or an artifact. If you do, Wyll of the Fey Pact perpetually gets +3/+3 and gains trample.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other,Artifact | Optional$ True | RememberSacrificed$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +3 | NumDef$ +3 | KW$ Trample | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature specializes, you may sacrifice another creature or an artifact. If you do, Wyll of the Fey Pact perpetually gets +3/+3 and gains trample.

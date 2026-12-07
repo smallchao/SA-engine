@@ -1,0 +1,9 @@
+Name:Incinerating Blast
+ManaCost:4 R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 6 | SubAbility$ DBLoot | SpellDescription$ Incinerating Blast deals 6 damage to target creature.
+SVar:DBLoot:DB$ Discard | Defined$ You | Mode$ TgtChoose | NumCards$ 1 | Optional$ True | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ You may discard a card. If you do, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Remembered$Amount
+Oracle:Incinerating Blast deals 6 damage to target creature.\nYou may discard a card. If you do, draw a card.

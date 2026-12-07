@@ -1,0 +1,8 @@
+Name:Termination Facilitator
+ManaCost:1 B
+Types:Creature Human Assassin
+PT:1/3
+A:AB$ PutCounter | Cost$ T | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | CounterType$ Bounty | CounterNum$ 1 | SorcerySpeed$ True | SpellDescription$ Put a bounty counter on target creature or planeswalker. Activate only as a sorcery.
+T:Mode$ DamageDone | ValidSource$ Card | ValidTarget$ Creature.OppCtrl+counters_GE1_BOUNTY,Planeswalker.OppCtrl+counters_GE1_BOUNTY | Execute$ TrigDestroy | TriggerDescription$ Whenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it.
+SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredTarget
+Oracle:{T}: Put a bounty counter on target creature or planeswalker. Activate only as a sorcery.\nWhenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it.

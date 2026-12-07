@@ -1,0 +1,11 @@
+Name:Animal Friend
+ManaCost:1 G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ FriendTrig | Description$ Enchanted creature has "Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal Friend."
+SVar:FriendTrig:Mode$ Attacks | ValidCard$ Card.Self | Execute$ FriendToken | TriggerDescription$ Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal Friend.
+SVar:FriendToken:DB$ Token | TokenScript$ g_1_1_squirrel | TokenOwner$ You | RememberTokens$ True | SubAbility$ FriendCounter
+SVar:FriendCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ Y | SubAbility$ FriendClean
+SVar:FriendClean:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$Valid Aura.Attached+!namedAnimal_Friend,Equipment.Attached
+Oracle:Enchant creature\nEnchanted creature has "Whenever this creature attacks, create a 1/1 green Squirrel creature token. Put a +1/+1 counter on that token for each Aura and Equipment attached to this creature other than Animal Friend."

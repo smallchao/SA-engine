@@ -1,0 +1,10 @@
+Name:Epiphany at the Drownyard
+ManaCost:X U
+Types:Instant
+A:SP$ Dig | DigNum$ X | Reveal$ True | RememberRevealed$ True | SubAbility$ DBPiles | SpellDescription$ Reveal the top X plus one cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.
+SVar:X:Count$xPaid/Plus.1
+SVar:DBPiles:DB$ TwoPiles | DefinedCards$ Remembered | Separator$ You | Chooser$ Opponent | ChosenPile$ DBHand | UnchosenPile$ DBGrave | SubAbility$ DBCleanup
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal the top X plus one cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.

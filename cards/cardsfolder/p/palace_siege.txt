@@ -1,0 +1,13 @@
+Name:Palace Siege
+ManaCost:3 B B
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Khans,Dragons | SpellDescription$ As this enchantment enters, choose Khans or Dragons.
+SVar:Khans:DB$ Pump | Defined$ Self | SpellDescription$ Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.
+SVar:Dragons:DB$ Pump | Defined$ Self | SpellDescription$ Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeKhans | Execute$ TrigReturn | TriggerDescription$ Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeDragons | Execute$ TrigDrain | TriggerDescription$ Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.\n• Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.

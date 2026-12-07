@@ -1,0 +1,9 @@
+Name:Varchild's Crusader
+ManaCost:3 R
+Types:Creature Human Knight
+PT:3/2
+A:AB$ Effect | Cost$ 0 | StaticAbilities$ STCantBlock | SubAbility$ DBDelay | SpellDescription$ This creature can't be blocked this turn except by Walls. Sacrifice this creature at the beginning of the next end step.
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Card.EffectSource | ValidBlocker$ Creature.nonWall | EffectZone$ Command | Description$ This creature can't be blocked this turn except by Walls.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBSac | TriggerDescription$ Sacrifice this creature at the beginning of the next end step.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:{0}: This creature can't be blocked this turn except by Walls. Sacrifice this creature at the beginning of the next end step.

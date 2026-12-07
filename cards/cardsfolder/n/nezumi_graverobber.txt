@@ -1,0 +1,17 @@
+Name:Nezumi Graverobber
+ManaCost:1 B
+Types:Creature Rat Rogue
+PT:2/1
+A:AB$ ChangeZone | Cost$ 1 B | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card from an opponent's graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBFlip | SpellDescription$ Exile target card from an opponent's graveyard. If no cards are in that graveyard, flip this creature.
+SVar:DBFlip:DB$ SetState | Defined$ Self | Mode$ Flip | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
+SVar:X:TargetedController$CardsInGraveyard
+AlternateMode:Flip
+Oracle:{1}{B}: Exile target card from an opponent's graveyard. If no cards are in that graveyard, flip this creature.
+ALTERNATE
+Name:Nighteyes the Desecrator
+ManaCost:no cost
+Types:Legendary Creature Rat Wizard
+Colors:black
+PT:4/2
+A:AB$ ChangeZone | Cost$ 4 B | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card from a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control.
+Oracle:{4}{B}: Put target creature card from a graveyard onto the battlefield under your control.

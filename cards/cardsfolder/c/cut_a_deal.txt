@@ -1,0 +1,8 @@
+Name:Cut a Deal
+ManaCost:2 W
+Types:Sorcery
+A:SP$ Draw | Defined$ Player.Opponent | NumCards$ 1 | RememberDrawn$ True | SubAbility$ DBDraw | SpellDescription$ Each opponent draws a card, then you draw a card for each opponent who drew a card this way.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Each opponent draws a card, then you draw a card for each opponent who drew a card this way.

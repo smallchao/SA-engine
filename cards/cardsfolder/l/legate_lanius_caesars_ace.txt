@@ -1,0 +1,11 @@
+Name:Legate Lanius, Caesar's Ace
+ManaCost:2 B R
+Types:Legendary Creature Human Soldier
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they control of their choice, rounded up.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ X
+SVar:X:Count$Valid Creature.RememberedPlayerCtrl/DivideEvenlyUp.10
+T:Mode$ Sacrificed | ValidPlayer$ Opponent | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of the creatures they control of their choice, rounded up.\nWhenever an opponent sacrifices a creature, put a +1/+1 counter on Legate Lanius.

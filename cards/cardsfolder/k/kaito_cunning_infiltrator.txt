@@ -1,0 +1,15 @@
+Name:Kaito, Cunning Infiltrator
+ManaCost:1 U U
+Types:Legendary Planeswalker Kaito
+Loyalty:3
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ LOYALTY | CounterNum$ 1
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | RememberObjects$ Targeted | StaticAbilities$ STUnblockable | SubAbility$ DBDraw | SpellDescription$ Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Up to one target creature you control can't be blocked this turn.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+A:AB$ Token | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ u_2_1_ninja | TokenOwner$ You | SpellDescription$ Create a 2/1 blue Ninja creature token.
+A:AB$ Effect | Cost$ SubCounter<9/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Kaito, Cunning Infiltrator | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token."
+SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Card | TriggerZones$ Command | Execute$ TrigNinja | TriggerDescription$ Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.
+SVar:TrigNinja:DB$ Token | TokenAmount$ 1 | TokenScript$ u_2_1_ninja | TokenOwner$ You
+Oracle:Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.\n[+1]: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.\n[−2]: Create a 2/1 blue Ninja creature token.\n[−9]: You get an emblem with "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token."

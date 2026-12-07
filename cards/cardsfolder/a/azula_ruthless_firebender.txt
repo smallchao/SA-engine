@@ -1,0 +1,13 @@
+Name:Azula, Ruthless Firebender
+ManaCost:2 B
+Types:Legendary Creature Human Noble
+PT:3/3
+K:Firebending:1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDisc | TriggerDescription$ Whenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn.
+SVar:TrigDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | Optional$ True | SubAbility$ DBCountPlayers
+SVar:DBCountPlayers:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBAddExp
+SVar:DBAddExp:DB$ PutCounter | Defined$ You | CounterType$ EXPERIENCE | CounterNum$ 1 | ConditionCheckSVar$ DiscCount | ConditionSVarCompare$ GE1
+SVar:DiscCount:RememberedPlayer$CardsDiscardedThisTurn
+A:AB$ Pump | Cost$ 2 B | Defined$ Self | NumAtt$ +Exp | NumDef$ +Exp | KW$ Menace | SpellDescription$ Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.
+SVar:Exp:Count$YourCounters.EXPERIENCE
+Oracle:Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nWhenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn.\n{2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.

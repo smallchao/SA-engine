@@ -1,0 +1,12 @@
+Name:Case of the Pilfered Proof
+ManaCost:1 W
+Types:Enchantment Case
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Detective.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a Detective you control enters or is turned face up, put a +1/+1 counter on it.
+T:Mode$ TurnFaceUp | ValidCard$ Detective.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Whenever a Detective you control enters or is turned face up, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ TriggeredCard | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsSolved | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigSolve | TriggerDescription$ To solve — You control three or more Detectives. (If unsolved, solve at the beginning of your end step.)
+SVar:TrigSolve:DB$ AlterAttribute | Defined$ Self | Attributes$ Solved
+SVar:X:Count$Valid Detective.YouCtrl
+R:Event$ CreateToken | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ AddClue | IsPresent$ Card.Self+IsSolved | Description$ Solved — If one or more tokens would be created under your control, those tokens plus a Clue token are created instead. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+SVar:AddClue:DB$ ReplaceToken | Type$ AddToken | TokenScript$ c_a_clue_draw
+Oracle:Whenever a Detective you control enters or is turned face up, put a +1/+1 counter on it.\nTo solve — You control three or more Detectives. (If unsolved, solve at the beginning of your end step.)\nSolved — If one or more tokens would be created under your control, those tokens plus a Clue token are created instead. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")

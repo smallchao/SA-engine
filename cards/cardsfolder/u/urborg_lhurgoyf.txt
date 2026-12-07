@@ -1,0 +1,13 @@
+Name:Urborg Lhurgoyf
+ManaCost:1 G
+Types:Creature Lhurgoyf
+PT:*/1+*
+K:Kicker:U
+K:Kicker:B
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBMill | Description$ As this creature enters, mill three cards for each time it was kicked.
+SVar:ETBMill:DB$ Mill | Defined$ You | NumCards$ K
+SVar:K:Count$TimesKicked/Times.3
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ Y | Description$ CARDNAME's power is equal to the number of creature cards in your graveyard and its toughness is equal to that number plus 1.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+SVar:Y:Count$ValidGraveyard Creature.YouOwn/Plus.1
+Oracle:Kicker {U} and/or {B} (You may pay an additional {U} and/or {B} as you cast this spell.)\nAs this creature enters, mill three cards for each time it was kicked.\nUrborg Lhurgoyf's power is equal to the number of creature cards in your graveyard and its toughness is equal to that number plus 1.

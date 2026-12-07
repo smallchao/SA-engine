@@ -1,0 +1,10 @@
+Name:Teferi's Realm
+ManaCost:1 U U
+Types:World Enchantment
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of each player's upkeep, that player chooses artifact, creature, land, or non-Aura enchantment. All nontoken permanents of that type phase out.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ TriggeredPlayer | Choices$ DBArt,DBCre,DBLand,DBEnc
+SVar:DBArt:DB$ Phases | Defined$ Valid Artifact.nonToken | SpellDescription$ Artifact
+SVar:DBCre:DB$ Phases | Defined$ Valid Creature.nonToken | SpellDescription$ Creature
+SVar:DBLand:DB$ Phases | Defined$ Valid Land.nonToken | SpellDescription$ Land
+SVar:DBEnc:DB$ Phases | Defined$ Valid Enchantment.nonAura+nonToken | SpellDescription$ Non-Aura enchantment
+Oracle:At the beginning of each player's upkeep, that player chooses artifact, creature, land, or non-Aura enchantment. All nontoken permanents of that type phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)

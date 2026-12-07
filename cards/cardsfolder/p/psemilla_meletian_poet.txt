@@ -1,0 +1,9 @@
+Name:Psemilla, Meletian Poet
+ManaCost:2 W
+Types:Legendary Creature Human Bard
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Enchantment | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast your first enchantment spell each turn, create a 2/2 white Nymph enchantment creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_nymph_enchantment | TokenOwner$ You
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | IsPresent$ Enchantment.YouCtrl | PresentCompare$ GE5 | Execute$ TrigPump | TriggerDescription$ At the beginning of each combat, if you control five or more enchantments, Psemilla gets +4/+4 and gains lifelink until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +4 | NumDef$ +4 | KW$ Lifelink
+Oracle:Whenever you cast your first enchantment spell each turn, create a 2/2 white Nymph enchantment creature token.\nAt the beginning of each combat, if you control five or more enchantments, Psemilla gets +4/+4 and gains lifelink until end of turn. (Damage dealt by this creature also causes you to gain that much life.)

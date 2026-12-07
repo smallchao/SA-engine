@@ -1,0 +1,8 @@
+Name:Digsite Conservator
+ManaCost:2
+Types:Artifact Creature Gnome
+PT:2/1
+A:AB$ ChangeZone | Cost$ Sac<1/CARDNAME> | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TargetsWithSameController$ True | Origin$ Graveyard | Destination$ Exile | SorcerySpeed$ True | SpellDescription$ Exile up to four target cards from a single graveyard. Activate only as a sorcery.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDiscover | TriggerDescription$ When this creature dies, you may pay {4}. If you do, discover 4.
+SVar:TrigDiscover:DB$ Discover | Num$ 4 | UnlessCost$ 4 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Sacrifice this creature: Exile up to four target cards from a single graveyard. Activate only as a sorcery.\nWhen this creature dies, you may pay {4}. If you do, discover 4. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)

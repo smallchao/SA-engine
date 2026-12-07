@@ -1,0 +1,13 @@
+Name:Darigaaz's Whelp
+ManaCost:1 B
+Types:Creature Dragon
+PT:2/1
+K:Kicker:1 R
+K:Flying
+T:Mode$ Drawn | ValidCard$ Dragon.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever you draw a Dragon card, it perpetually gets +1/+1.
+SVar:TrigPerp:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Card.Self+Kicked | Execute$ TrigSeek | TriggerDescription$ When Darigaaz's Whelp enters, if it was kicked, seek a Dragon card. Darigaaz's Whelp and that Dragon card each perpetually get +1/+1.
+SVar:TrigSeek:DB$ Seek | Type$ Card.Dragon | Num$ 1 | RememberFound$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Card.Self,Card.IsRemembered | PumpZone$ Hand,Battlefield | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Kicker {1}{R}\nFlying\nWhenever you draw a Dragon card, it perpetually gets +1/+1.\nWhen Darigaaz's Whelp enters, if it was kicked, seek a Dragon card. Darigaaz's Whelp and that Dragon card each perpetually get +1/+1.

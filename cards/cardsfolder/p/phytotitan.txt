@@ -1,0 +1,8 @@
+Name:Phytotitan
+ManaCost:4 G G
+Types:Creature Plant Elemental
+PT:7/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.IsRemembered | RememberObjects$ TriggeredNewCardLKICopy & TriggeredCardOwner | Execute$ DBReturn | TriggerDescription$ Return it to the battlefield tapped under its owner's control.
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep.

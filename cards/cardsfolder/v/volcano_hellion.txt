@@ -1,0 +1,12 @@
+Name:Volcano Hellion
+ManaCost:2 R R
+Types:Creature Hellion
+PT:6/5
+K:Echo:X
+SVar:X:Count$YourLifeTotal
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals an amount of damage of your choice to you and target creature. The damage can't be prevented.
+SVar:TrigDmg:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ 99 | SubAbility$ DBDmgSelf
+SVar:DBDmgSelf:DB$ DealDamage | Defined$ You | NumDmg$ Y | NoPrevention$ True | SubAbility$ DBDmgTgt
+SVar:DBDmgTgt:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ Y | NoPrevention$ True
+SVar:Y:Count$ChosenNumber
+Oracle:This creature has echo {X}, where X is your life total. (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, it deals an amount of damage of your choice to you and target creature. The damage can't be prevented.

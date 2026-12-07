@@ -1,0 +1,13 @@
+Name:Nissa, Who Shakes the World
+ManaCost:3 G G
+Types:Legendary Planeswalker Nissa
+Loyalty:5
+T:Mode$ TapsForMana | ValidCard$ Forest.YouCtrl | Execute$ TrigMana | Static$ True | TriggerZones$ Battlefield | TriggerDescription$ Whenever you tap a Forest for mana, add an additional {G}.
+SVar:TrigMana:DB$ Mana | Produced$ G | Amount$ 1
+A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Land.nonCreature+YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target noncreature land you control | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBUntap | SpellDescription$ Put three +1/+1 counters on up to one target noncreature land you control. Untap it. It becomes a 0/0 Elemental creature with vigilance and haste that's still a land.
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ 0 | Toughness$ 0 | Types$ Creature,Elemental | Keywords$ Vigilance & Haste | Duration$ Permanent
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Nissa, Who Shakes the World | StaticAbilities$ STIndestructible | Duration$ Permanent | SubAbility$ DBSearch | SpellDescription$ You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.
+SVar:STIndestructible:Mode$ Continuous | EffectZone$ Command | Affected$ Land.YouCtrl | AddKeyword$ Indestructible | Description$ Lands you control have indestructible.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Forest | ChangeNum$ 99 | AnyNumber$ True | Tapped$ True | Shuffle$ True
+Oracle:Whenever you tap a Forest for mana, add an additional {G}.\n[+1]: Put three +1/+1 counters on up to one target noncreature land you control. Untap it. It becomes a 0/0 Elemental creature with vigilance and haste that's still a land.\n[−8]: You get an emblem with "Lands you control have indestructible." Search your library for any number of Forest cards, put them onto the battlefield tapped, then shuffle.

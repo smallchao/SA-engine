@@ -1,0 +1,10 @@
+Name:The Foretold Soldier
+ManaCost:2 G G
+Types:Creature Alien Zombie Soldier
+PT:6/6
+K:CARDNAME must be blocked if able.
+S:Mode$ MinMaxBlocker | ValidCard$ Card.Self | Max$ 1 | Description$ This creature can't be blocked by more than one creature.
+T:Mode$ DamageDone | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigForetell | TriggerDescription$ Whenever this creature deals damage, exile it face down. It becomes foretold.
+SVar:TrigForetell:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | ExileFaceDown$ True | Foretold$ True
+K:Foretell:1 G
+Oracle:This creature must be blocked if able.\nThis creature can't be blocked by more than one creature.\nWhenever this creature deals damage, exile it face down. It becomes foretold.\nForetell {1}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

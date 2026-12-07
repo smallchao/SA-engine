@@ -1,0 +1,10 @@
+Name:Ajani, Valiant Protector
+ManaCost:4 G W
+Types:Legendary Planeswalker Ajani
+Loyalty:4
+A:AB$ PutCounter | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on up to one target creature.
+A:AB$ DigUntil | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Valid$ Creature | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SpellDescription$ Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.
+A:AB$ PutCounter | Cost$ SubCounter<11/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBPump | SpellDescription$ Put X +1/+1 counters on target creature, where X is your life total. That creature gains trample until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Trample
+SVar:X:Count$YourLifeTotal
+Oracle:[+2]: Put two +1/+1 counters on up to one target creature.\n[+1]: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.\n[−11]: Put X +1/+1 counters on target creature, where X is your life total. That creature gains trample until end of turn.

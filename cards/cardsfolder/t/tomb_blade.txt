@@ -1,0 +1,10 @@
+Name:Tomb Blade
+ManaCost:4 B B
+Types:Artifact Creature Necron
+PT:5/4
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigLose | TriggerDescription$ Whenever this creature deals combat damage to a player, that player loses life equal to the number of creatures they control unless they sacrifice a creature of their choice.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredTarget | LifeAmount$ X | UnlessCost$ Sac<1/Creature> | UnlessPayer$ TriggeredTarget
+SVar:X:Count$Valid Creature.ControlledBy TriggeredTarget
+K:Unearth:6 B B
+Oracle:Flying\nWhenever this creature deals combat damage to a player, that player loses life equal to the number of creatures they control unless they sacrifice a creature of their choice.\nUnearth {6}{B}{B}

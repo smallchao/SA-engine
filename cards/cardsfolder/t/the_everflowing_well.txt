@@ -1,0 +1,19 @@
+Name:The Everflowing Well
+ManaCost:2 U
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When The Everflowing Well enters, mill two cards, then draw two cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE8 | Execute$ TrigTransform | TriggerDescription$ Descend 8 — At the beginning of your upkeep, if there are eight or more permanent cards in your graveyard, transform The Everflowing Well.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:D:Count$ValidGraveyard Permanent.YouOwn
+AlternateMode:DoubleFaced
+Oracle:When The Everflowing Well enters, mill two cards, then draw two cards.\nDescend 8 — At the beginning of your upkeep, if there are eight or more permanent cards in your graveyard, transform The Everflowing Well.
+ALTERNATE
+Name:The Myriad Pools
+ManaCost:no cost
+Types:Legendary Artifact Land
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+T:Mode$ SpellCast | ValidCard$ Permanent | ValidSA$ Spell.Permanent+ManaFromCard.StrictlySelf | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a permanent spell using mana produced by The Myriad Pools, up to one other target permanent you control becomes a copy of that spell until end of turn.
+SVar:TrigCopy:DB$ Clone | ValidTgts$ Permanent.Other+YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target permanent you control | Defined$ TriggeredCard | Duration$ EndOfTurn
+Oracle:(Transforms from The Everflowing Well.)\n{T}: Add {U}.\nWhenever you cast a permanent spell using mana produced by The Myriad Pools, up to one other target permanent you control becomes a copy of that spell until end of turn.

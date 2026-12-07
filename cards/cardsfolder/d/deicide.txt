@@ -1,0 +1,7 @@
+Name:Deicide
+ManaCost:1 W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Enchantment | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Exile target enchantment. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 99 | DefinedPlayer$ TargetedController | Chooser$ You | ConditionDefined$ Remembered | ConditionPresent$ Card.God | ConditionCompare$ GE1 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedController | ConditionDefined$ Remembered | ConditionPresent$ Card.God | ConditionCompare$ GE1
+Oracle:Exile target enchantment. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.

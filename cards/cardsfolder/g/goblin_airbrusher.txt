@@ -1,0 +1,9 @@
+Name:Goblin Airbrusher
+ManaCost:1 R
+Types:Creature Goblin Employee
+PT:2/1
+T:Mode$ StickerPlaced | ValidPlayer$ You | StickerKind$ Name,Ability,PT | TriggerZones$ Battlefield | Execute$ TrigTreasure1 | TriggerDescription$ Whenever you place a sticker, create a Treasure token. If it's an art sticker, instead create two Treasure tokens.
+SVar:TrigTreasure1:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ StickerPlaced | ValidPlayer$ You | StickerKind$ Art | TriggerZones$ Battlefield | Execute$ TrigTreasure2 | Secondary$ True | TriggerDescription$ Whenever you place a sticker, create a Treasure token. If it's an art sticker, instead create two Treasure tokens.
+SVar:TrigTreasure2:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Whenever you place a sticker, create a Treasure token. If it's an art sticker, instead create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")

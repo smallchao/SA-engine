@@ -1,0 +1,14 @@
+Name:Insatiable Frugivore
+ManaCost:3 B
+Types:Creature Rat Berserker
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, create a Food token, then you may exile three cards from your graveyard. If you do, repeat this process.
+SVar:TrigRepeat:DB$ Repeat | RepeatSubAbility$ DBClear | RepeatCheckSVar$ XRem | RepeatSVarCompare$ GE3 | SubAbility$ DBCleanup
+SVar:XRem:Count$RememberedSize
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBFood
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn | ChangeNum$ 3 | Hidden$ True | Optional$ True | RememberChanged$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ PumpAll | Cost$ 3 B Sac<X/Food/Foods> | ValidCards$ Creature.YouCtrl | NumAtt$ +X | KW$ Menace | SpellDescription$ Creatures you control get +X/+0 and gain menace until end of turn.
+SVar:X:Count$xPaid
+Oracle:When this creature enters, create a Food token, then you may exile three cards from your graveyard. If you do, repeat this process.\n{3}{B}, Sacrifice X Foods: Creatures you control get +X/+0 and gain menace until end of turn.

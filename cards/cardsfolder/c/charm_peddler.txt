@@ -1,0 +1,9 @@
+Name:Charm Peddler
+ManaCost:W
+Types:Creature Human Spellshaper
+PT:1/1
+A:AB$ ChooseSource | Cost$ W T Discard<1/Card> | ValidTgts$ Creature | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to target creature this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Card.IsImprinted | Prevent$ True | Description$ The next time a source of your choice would deal damage to target creature this turn, prevent that damage.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{W}, {T}, Discard a card: The next time a source of your choice would deal damage to target creature this turn, prevent that damage.

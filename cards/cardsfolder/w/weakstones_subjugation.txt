@@ -1,0 +1,8 @@
+Name:Weakstone's Subjugation
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Artifact,Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, you may pay {3}. If you do, tap enchanted permanent.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | UnlessCost$ 3 | UnlessPayer$ You | UnlessSwitched$ True
+R:Event$ Untap | ValidCard$ Permanent.EnchantedBy | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Enchanted permanent doesn't untap during its controller's untap step.
+Oracle:Enchant artifact or creature\nWhen this Aura enters, you may pay {3}. If you do, tap enchanted permanent.\nEnchanted permanent doesn't untap during its controller's untap step.

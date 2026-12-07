@@ -1,0 +1,9 @@
+Name:Burn Down the House
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDamage,DBToken
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature,Planeswalker | NumDmg$ 5 | SpellDescription$ CARDNAME deals 5 damage to each creature and each planeswalker.
+SVar:DBToken:DB$ Token | TokenAmount$ 3 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste | SpellDescription$ Create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target." They gain haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one —\n• Burn Down the House deals 5 damage to each creature and each planeswalker.\n• Create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target." They gain haste until end of turn.

@@ -1,0 +1,9 @@
+Name:Fall from Favor
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When this Aura enters, tap enchanted creature and you become the monarch.
+SVar:TrigETB:DB$ Tap | Defined$ Enchanted | SubAbility$ DBMonarch
+SVar:DBMonarch:DB$ BecomeMonarch | Defined$ You
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy | ValidStepTurnToController$ You | IsPresent$ Player.EnchantedController+isMonarch | PresentCompare$ EQ0 | Layer$ CantHappen | Description$ Enchanted creature doesn't untap during its controller's untap step unless that player is the monarch.
+Oracle:Enchant creature\nWhen this Aura enters, tap enchanted creature and you become the monarch.\nEnchanted creature doesn't untap during its controller's untap step unless that player is the monarch.

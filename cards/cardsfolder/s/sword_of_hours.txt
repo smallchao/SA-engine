@@ -1,0 +1,13 @@
+Name:Sword of Hours
+ManaCost:2
+Types:Artifact Equipment
+K:Equip:2
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever equipped creature attacks, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Equipped | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigStore | TriggerDescription$ Whenever equipped creature deals combat damage, roll a d12. If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature.
+SVar:TrigStore:DB$ StoreSVar | SVar$ Dmg | Type$ Number | Expression$ TriggerCount$DamageAmount | SubAbility$ TrigRoll
+SVar:TrigRoll:DB$ RollDice | Sides$ 12 | ResultSVar$ Result | SubAbility$ DBDouble
+SVar:DBDouble:DB$ MultiplyCounter | Defined$ Equipped | CounterType$ P1P1 | Multiplier$ 2 | ConditionCheckSVar$ Cond | ConditionSVarCompare$ GE1
+SVar:Cond:Count$Compare Result GTDmg.1.Alt
+SVar:Alt:Count$Compare Result EQ12.1.0
+Oracle:Whenever equipped creature attacks, put a +1/+1 counter on it.\nWhenever equipped creature deals combat damage, roll a d12. If the result is greater than the damage dealt or the result is 12, double the number of +1/+1 counters on that creature.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

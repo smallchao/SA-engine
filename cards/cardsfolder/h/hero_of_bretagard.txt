@@ -1,0 +1,12 @@
+Name:Hero of Bretagard
+ManaCost:2 W
+Types:Creature Human Warrior
+PT:1/1
+T:Mode$ ChangesZoneAll | ValidCards$ Card.YouOwn | Origin$ Hand | Destination$ Exile | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature.
+T:Mode$ ChangesZoneAll | ValidCards$ Permanent | Origin$ Battlefield | Destination$ Exile | ValidCause$ SpellAbility.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$Amount
+SVar:Cn:Count$CardCounters.ALL
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying | AddType$ Angel | CheckSVar$ Cn | SVarCompare$ GE5 | Description$ As long as this creature has five or more counters on it, it has flying and is an Angel in addition to its other types.
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | AddType$ God | CheckSVar$ Cn | SVarCompare$ GE10 | Description$ As long as this creature has ten or more counters on it, it has indestructible and is a God in addition to its other types.
+Oracle:Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature.\nAs long as this creature has five or more counters on it, it has flying and is an Angel in addition to its other types.\nAs long as this creature has ten or more counters on it, it has indestructible and is a God in addition to its other types.

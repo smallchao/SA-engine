@@ -1,0 +1,10 @@
+Name:Oona's Blackguard
+ManaCost:1 B
+Types:Creature Faerie Rogue
+PT:1/1
+K:Flying
+R:Event$ Moved | ValidCard$ Creature.Rogue+Other+YouCtrl | Destination$ Battlefield | ReplaceWith$ DBCounter | ReplacementResult$ Updated | Description$ Each other Rogue creature you control enters with an additional +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl+counters_GE1_P1P1 | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player, that player discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Flying\nEach other Rogue creature you control enters with an additional +1/+1 counter on it.\nWhenever a creature you control with a +1/+1 counter on it deals combat damage to a player, that player discards a card.

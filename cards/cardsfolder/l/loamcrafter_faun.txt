@@ -1,0 +1,11 @@
+Name:Loamcrafter Faun
+ManaCost:2 G
+Types:Creature Satyr Druid
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, you may discard one or more land cards. When you do, return up to that many target nonland permanent cards from your graveyard to your hand.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | AnyNumber$ True | DiscardValid$ Land | RememberDiscarded$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | RememberObjects$ Remembered | Execute$ DBReturn | TriggerDescription$ When you do, return up to that many target nonland permanent cards from your graveyard to your hand. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select up to that many target nonland permanent cards from your graveyard | Origin$ Graveyard | Destination$ Hand
+SVar:Y:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may discard one or more land cards. When you do, return up to that many target nonland permanent cards from your graveyard to your hand.

@@ -1,0 +1,9 @@
+Name:Altar of Shadows
+ManaCost:7
+Types:Artifact
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ At the beginning of your first main phase, add {B} for each charge counter on this artifact.
+SVar:TrigMana:DB$ Mana | Produced$ B | Amount$ X
+SVar:X:Count$CardCounters.CHARGE
+A:AB$ Destroy | Cost$ 7 T | ValidTgts$ Creature | SubAbility$ DBCounter | SpellDescription$ Destroy target creature. Then put a charge counter on this artifact.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+Oracle:At the beginning of your first main phase, add {B} for each charge counter on this artifact.\n{7}, {T}: Destroy target creature. Then put a charge counter on this artifact.

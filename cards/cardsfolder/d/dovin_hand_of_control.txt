@@ -1,0 +1,9 @@
+Name:Dovin, Hand of Control
+ManaCost:2 WU
+Types:Legendary Planeswalker Dovin
+Loyalty:5
+S:Mode$ RaiseCost | ValidCard$ Artifact,Instant,Sorcery | Type$ Spell | Activator$ Opponent | Amount$ 1 | Description$ Artifact, instant, and sorcery spells your opponents cast cost {1} more to cast.
+A:AB$ Effect | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.OppCtrl | TgtPrompt$ Select target permanent an opponent controls | RememberObjects$ Targeted | ReplacementEffects$ RPrevTo,RPrevBy | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, prevent all damage that would be dealt to and dealt by target permanent an opponent controls.
+SVar:RPrevTo:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to target permanent.
+SVar:RPrevBy:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt by target permanent.
+Oracle:Artifact, instant, and sorcery spells your opponents cast cost {1} more to cast.\n[−1]: Until your next turn, prevent all damage that would be dealt to and dealt by target permanent an opponent controls.

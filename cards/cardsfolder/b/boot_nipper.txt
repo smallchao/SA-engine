@@ -1,0 +1,9 @@
+Name:Boot Nipper
+ManaCost:1 B
+Types:Creature Beast
+PT:2/1
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ChooseCounter | Description$ This creature enters with your choice of a deathtouch counter or a lifelink counter on it.
+SVar:ChooseCounter:DB$ GenericChoice | Defined$ You | Choices$ DBDeath,DBLife
+SVar:DBDeath:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ Deathtouch | CounterNum$ 1 | SpellDescription$ Deathtouch counter
+SVar:DBLife:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ Lifelink | CounterNum$ 1 | SpellDescription$ Lifelink counter
+Oracle:This creature enters with your choice of a deathtouch counter or a lifelink counter on it.

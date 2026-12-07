@@ -1,0 +1,11 @@
+Name:Scroll of Isildur
+ManaCost:2 U
+Types:Enchantment Saga
+K:Chapter:3:DBControl,DBTap,DBDraw
+SVar:DBControl:DB$ GainControl | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact | LoseControl$ LeavesPlay,LoseControl | SubAbility$ DBRing | SpellDescription$ Gain control of up to one target artifact for as long as you control this Saga. The Ring tempts you.
+SVar:DBRing:DB$ RingTemptsYou
+SVar:DBTap:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | SubAbility$ DBStun | SpellDescription$ Tap up to two target creatures. Put a stun counter on each of them.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ 1
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | NumCards$ X | SpellDescription$ Draw a card for each tapped creature target opponent controls.
+SVar:X:Count$Valid Creature.tapped+TargetedPlayerCtrl
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Gain control of up to one target artifact for as long as you control this Saga. The Ring tempts you.\nII — Tap up to two target creatures. Put a stun counter on each of them.\nIII — Draw a card for each tapped creature target opponent controls.

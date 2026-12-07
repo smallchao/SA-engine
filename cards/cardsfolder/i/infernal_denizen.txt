@@ -1,0 +1,11 @@
+Name:Infernal Denizen
+ManaCost:7 B
+Types:Creature Demon
+PT:5/7
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.
+SVar:TrigUpkeep:DB$ Tap | Defined$ Self | UnlessCost$ Sac<2/Swamp> | UnlessPayer$ You | SubAbility$ DBChooseOpp
+SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | RememberChosen$ True | SubAbility$ DBSteal
+SVar:DBSteal:DB$ GainControl | NewController$ Remembered | Choices$ Creature.YouCtrl | Optional$ True | LoseControl$ LeavesPlay | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ GainControl | Cost$ T | ValidTgts$ Creature | LoseControl$ LeavesPlay | SpellDescription$ Gain control of target creature for as long as this creature remains on the battlefield.
+Oracle:At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent may gain control of a creature you control of their choice for as long as this creature remains on the battlefield.\n{T}: Gain control of target creature for as long as this creature remains on the battlefield.

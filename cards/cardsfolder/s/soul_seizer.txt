@@ -1,0 +1,19 @@
+Name:Soul Seizer
+ManaCost:3 U U
+Types:Creature Spirit
+PT:1/3
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ When this creature deals combat damage to a player, you may transform it. If you do, attach it to target creature that player controls.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform | OptionalDecider$ You | RememberChanged$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature.ControlledBy TriggeredTarget | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:Flying\nWhen this creature deals combat damage to a player, you may transform it. If you do, attach it to target creature that player controls.
+ALTERNATE
+Name:Ghastly Haunting
+ManaCost:no cost
+Types:Enchantment Aura
+Colors:blue
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | GainControl$ You | Description$ You control enchanted creature.
+Oracle:Enchant creature\nYou control enchanted creature.

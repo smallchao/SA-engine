@@ -1,0 +1,9 @@
+Name:Forum Filibuster
+ManaCost:3 W W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of your upkeep, create a 2/1 white and black Inkling creature token with flying. When you do, return up to one target Aura or Equipment card from your graveyard to the battlefield attached to that token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ wb_2_1_inkling_flying | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | RememberObjects$ Remembered | Execute$ DBReturn | TriggerDescription$ When you do, return up to one target Aura or Equipment card from your graveyard to the battlefield attached to that token. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Aura.YouOwn,Equipment.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Aura or Equipment card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ Remembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, create a 2/1 white and black Inkling creature token with flying. When you do, return up to one target Aura or Equipment card from your graveyard to the battlefield attached to that token.

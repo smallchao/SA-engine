@@ -1,0 +1,10 @@
+Name:Forgehammer Centurion
+ManaCost:2 R
+Types:Creature Phyrexian Warrior
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl+Other,Artifact.YouCtrl+Other | TriggerZones$ Battlefield | Execute$ TrigOil | TriggerDescription$ Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.
+SVar:TrigOil:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever this creature attacks, you may remove two oil counters from it. When you do, target creature can't block this turn.
+SVar:TrigRemove:AB$ ImmediateTrigger | Cost$ SubCounter<2/OIL> | Execute$ TrigCant | TriggerDescription$ When you do, target creature can't block this turn.
+SVar:TrigCant:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ HIDDEN CARDNAME can't block.
+Oracle:Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.\nWhenever this creature attacks, you may remove two oil counters from it. When you do, target creature can't block this turn.

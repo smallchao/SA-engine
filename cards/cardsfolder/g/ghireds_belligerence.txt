@@ -1,0 +1,10 @@
+Name:Ghired's Belligerence
+ManaCost:X R R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select any number of target creatures | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBEffect | SpellDescription$ Ghired's Belligerence deals X damage divided as you choose among any number of target creatures. Whenever a creature dealt damage this way dies this turn, populate.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | Triggers$ TrigDies | SubAbility$ DBCleanup
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | Execute$ DBPopulate | TriggerDescription$ Whenever a creature dealt damage this way dies this turn, populate.
+SVar:DBPopulate:DB$ CopyPermanent | Populate$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Ghired's Belligerence deals X damage divided as you choose among any number of target creatures. Whenever a creature dealt damage this way dies this turn, populate. (Create a token that's a copy of a creature token you control.)

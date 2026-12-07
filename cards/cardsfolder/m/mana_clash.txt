@@ -1,0 +1,10 @@
+Name:Mana Clash
+ManaCost:R
+Types:Sorcery
+A:SP$ Repeat | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RepeatSubAbility$ DBFlip | RepeatPresent$ Player.IsRemembered | RepeatCompare$ GE1 | SpellDescription$ You and target opponent each flip a coin. Mana Clash deals 1 damage to each player whose coin comes up tails. Repeat this process until both players' coins come up heads on the same flip.
+SVar:DBFlip:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBFlipYou
+SVar:DBFlipYou:DB$ FlipCoin | NoCall$ True | RememberLoser$ True | TailsSubAbility$ DBDmgYou | SubAbility$ DBFlipOpp
+SVar:DBDmgYou:DB$ DealDamage | Defined$ You | NumDmg$ 1
+SVar:DBFlipOpp:DB$ FlipCoin | NoCall$ True | Flipper$ Targeted | RememberLoser$ True | TailsSubAbility$ DBDmgOpp
+SVar:DBDmgOpp:DB$ DealDamage | Defined$ Targeted | NumDmg$ 1
+Oracle:You and target opponent each flip a coin. Mana Clash deals 1 damage to each player whose coin comes up tails. Repeat this process until both players' coins come up heads on the same flip.

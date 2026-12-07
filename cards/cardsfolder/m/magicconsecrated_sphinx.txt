@@ -1,0 +1,13 @@
+Name:MagicConsecrated Sphinx
+ManaCost:4 U U
+Types:Creature Sphinx
+PT:4/6
+K:Flying
+T:Mode$ Drawn | ValidCard$ Card.OppOwn | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever an opponent draws a card, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | ChoiceRestriction$ ThisGame | Choices$ DBFriends,DBFind,DBWin,DBSleep
+SVar:DBFriends:DB$ Token | TokenScript$ c_1_1_gamer | SpellDescription$ Make Friends — Create a 1/1 colorless Gamer creature token.
+SVar:DBFind:DB$ Investigate | SpellDescription$ Find Cards — Investigate.
+SVar:DBWin:DB$ Token | TokenScript$ c_a_treasure_sac | SpellDescription$ Win Prize Tickets — Create a Treasure token.
+SVar:DBSleep:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturn | SpellDescription$ Go to Sleep — Exile this creature, then return it to the battlefield under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:Flying\nWhenever an opponent draws a card, choose one that hasn't been chosen —\n• Make Friends — Create a 1/1 colorless Gamer creature token.\n• Find Cards — Investigate.\n• Win Prize Tickets — Create a Treasure token.\n• Go to Sleep — Exile this creature, then return it to the battlefield under its owner's control.

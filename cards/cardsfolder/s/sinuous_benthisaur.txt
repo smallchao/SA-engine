@@ -1,0 +1,9 @@
+Name:Sinuous Benthisaur
+ManaCost:5 U
+Types:Creature Dinosaur
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When this creature enters, look at the top X cards of your library, where X is the number of Caves you control plus the number of Cave cards in your graveyard. Put two of those cards into your hand and the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ Dig | DigNum$ X | ChangeNum$ 2 | DestinationZone$ Hand | RestRandomOrder$ True | LibraryPosition2$ -1
+SVar:X:Count$Valid Cave.YouCtrl/Plus.Y
+SVar:Y:Count$ValidGraveyard Cave.YouOwn
+Oracle:When this creature enters, look at the top X cards of your library, where X is the number of Caves you control plus the number of Cave cards in your graveyard. Put two of those cards into your hand and the rest on the bottom of your library in a random order.

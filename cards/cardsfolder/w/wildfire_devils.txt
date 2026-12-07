@@ -1,0 +1,11 @@
+Name:Wildfire Devils
+ManaCost:3 R
+Types:Creature Devil
+PT:4/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters and at the beginning of your upkeep, choose a player at random. That player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy without paying its mana cost.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | Secondary$ True | TriggerDescription$ When this creature enters and at the beginning of your upkeep, choose a player at random. That player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy without paying its mana cost.
+SVar:TrigChoose:DB$ ChoosePlayer | Choices$ Player | Random$ True | RememberChosen$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ RememberedPlayer | Origin$ Graveyard | Destination$ Exile | ChangeType$ Instant,Sorcery | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters and at the beginning of your upkeep, choose a player at random. That player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy without paying its mana cost.

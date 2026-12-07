@@ -1,0 +1,18 @@
+Name:Budoka Gardener
+ManaCost:1 G
+Types:Creature Human Monk
+PT:2/1
+A:AB$ ChangeZone | Cost$ T | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | SubAbility$ DBFlip | SpellDescription$ You may put a land card from your hand onto the battlefield. If you control ten or more lands, flip this creature.
+SVar:DBFlip:DB$ SetState | Defined$ Self | Mode$ Flip | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10
+SVar:X:Count$Valid Land.YouCtrl
+AlternateMode:Flip
+Oracle:{T}: You may put a land card from your hand onto the battlefield. If you control ten or more lands, flip this creature.
+ALTERNATE
+Name:Dokai, Weaver of Life
+ManaCost:no cost
+Types:Legendary Creature Human Monk
+Colors:green
+PT:3/3
+A:AB$ Token | Cost$ 4 G G T | TokenScript$ g_x_x_elemental | TokenPower$ X | TokenToughness$ X | TokenOwner$ You | SpellDescription$ Create an X/X green Elemental creature token, where X is the number of lands you control.
+SVar:X:Count$Valid Land.YouCtrl
+Oracle:{4}{G}{G}, {T}: Create an X/X green Elemental creature token, where X is the number of lands you control.

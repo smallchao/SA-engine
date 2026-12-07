@@ -1,0 +1,10 @@
+Name:Storyweave
+ManaCost:2 G
+Types:Instant
+A:SP$ Charm | Choices$ DBCounters,DBLore | CharmNum$ 1
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target creature you control.
+SVar:DBLore:DB$ PutCounter | ValidTgts$ Saga.YouCtrl | TgtPrompt$ Select target Saga you control | CounterType$ LORE | CounterNum$ 2 | SubAbility$ DBEffect | SpellDescription$ Put two lore counters on target Saga you control. The next time one or more enchantment creatures you control enter this turn, each enters with two additional +1/+1 counters on it.
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ RAddCounters | Duration$ EndOfTurn
+SVar:RAddCounters:Event$ Moved | ValidCard$ Creature.Enchantment+YouCtrl | Destination$ Battlefield | ReplaceWith$ DBAddP1P1 | Description$ The next time one or more enchantment creatures you control enter this turn, each enters with two additional +1/+1 counters on it.
+SVar:DBAddP1P1:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 2
+Oracle:Choose one —\n• Put two +1/+1 counters on target creature you control.\n• Put two lore counters on target Saga you control. The next time one or more enchantment creatures you control enter this turn, each enters with two additional +1/+1 counters on it.

@@ -1,0 +1,11 @@
+Name:Ecological Appreciation
+ManaCost:X 2 G
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library,Graveyard | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Creature.cmcLEX | DifferentNames$ True | ChangeNum$ 4 | RememberChanged$ True | Reveal$ True | SubAbility$ DBChoose | SpellDescription$ Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.
+SVar:X:Count$xPaid
+SVar:DBChoose:DB$ ChooseCard | Defined$ Opponent | DefinedCards$ Remembered | Amount$ 2 | Mandatory$ True | SubAbility$ DBToBF
+SVar:DBToBF:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+nonChosenCard | Origin$ Library | Destination$ Battlefield | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.

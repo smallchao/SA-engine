@@ -1,0 +1,8 @@
+Name:Anurid Brushhopper
+ManaCost:1 G W
+Types:Creature Frog Beast
+PT:3/4
+A:AB$ ChangeZone | Cost$ Discard<2/Card> | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelayReturn | SpellDescription$ Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DBDelayReturn:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ Remembered | TriggerDescription$ Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Exile | Destination$ Battlefield
+Oracle:Discard two cards: Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step.

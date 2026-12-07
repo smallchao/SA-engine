@@ -1,0 +1,10 @@
+Name:Mycosynthwave
+ManaCost:no cost
+Types:Plane Secret Lair
+S:Mode$ Continuous | Affected$ Permanent | AddType$ Artifact | EffectZone$ Command | Description$ All permanents are artifacts in addition to their other types.
+S:Mode$ Continuous | Affected$ Card | AffectedZone$ Battlefield,Hand,Library,Graveyard,Exile,Stack,Command | SetColor$ Colorless | EffectZone$ Command | Description$ All cards that aren't on the battlefield, spells, and permanents are colorless.
+S:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidPlayer$ Player | EffectZone$ Command | Description$ Players may spend mana as though it were mana of any color.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigAffinity | TriggerDescription$ Whenever chaos ensues, the next spell you cast this turn has affinity for artifacts.
+SVar:TrigAffinity:DB$ Effect | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STAffinity | ForgetOnCast$ Spell.YouCtrl
+SVar:STAffinity:Mode$ Continuous | Affected$ Spell.YouCtrl | AffectedZone$ Stack,Hand | AddKeyword$ Affinity:Artifact | EffectZone$ Command | Description$ The next spell you cast this turn has affinity for artifacts.
+Oracle:All permanents are artifacts in addition to their other types.\nAll cards that aren't on the battlefield, spells, and permanents are colorless.\nPlayers may spend mana as though it were mana of any color.\nWhenever chaos ensues, the next spell you cast this turn has affinity for artifacts.

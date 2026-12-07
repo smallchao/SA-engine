@@ -1,0 +1,28 @@
+Name:Teachings of the Kirin
+ManaCost:1 G
+Types:Enchantment Saga
+K:Chapter:3:DBMill,DBCounter,DBExile
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 3 | SubAbility$ DBToken | SpellDescription$ Mill three cards. Create a 1/1 colorless Spirit creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_spirit | TokenOwner$ You
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature you control.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Mill three cards. Create a 1/1 colorless Spirit creature token.\nII — Put a +1/+1 counter on target creature you control.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Kirin-Touched Orochi
+ManaCost:no cost
+Types:Enchantment Creature Snake Monk
+Colors:green
+PT:1/1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever this creature attacks, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBExileCreature,DBExileOther
+SVar:DBExileCreature:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBImm1 | SpellDescription$ Exile target creature card from a graveyard. When you do, create a 1/1 colorless Spirit creature token.
+SVar:DBImm1:DB$ ImmediateTrigger | Execute$ DBSpirit | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBSpirit:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_spirit | TokenOwner$ You
+SVar:DBExileOther:DB$ ChangeZone | ValidTgts$ Card.nonCreature | TgtZone$ Graveyard | TgtPrompt$ Select target noncreature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBImm2 | SpellDescription$ Exile target noncreature card from a graveyard. When you do, put a +1/+1 counter on target creature you control.
+SVar:DBImm2:DB$ ImmediateTrigger | Execute$ DBPut | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks, choose one —\n• Exile target creature card from a graveyard. When you do, create a 1/1 colorless Spirit creature token.\n• Exile target noncreature card from a graveyard. When you do, put a +1/+1 counter on target creature you control.

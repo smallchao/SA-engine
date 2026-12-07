@@ -1,0 +1,9 @@
+Name:Ixidron
+ManaCost:3 U U
+Types:Creature Illusion
+PT:*/*
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTurn | Description$ As this creature enters, turn all other nontoken creatures face down.
+SVar:DBTurn:DB$ SetState | Defined$ ValidAll Creature.nonToken+Other | Mode$ TurnFaceDown
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield.
+SVar:X:Count$Valid Creature.faceDown
+Oracle:As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)\nIxidron's power and toughness are each equal to the number of face-down creatures on the battlefield.

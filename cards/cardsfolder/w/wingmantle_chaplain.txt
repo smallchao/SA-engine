@@ -1,0 +1,11 @@
+Name:Wingmantle Chaplain
+ManaCost:3 W
+Types:Creature Human Cleric
+PT:0/3
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create a 1/1 white Bird creature token with flying for each creature with defender you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ w_1_1_bird_flying | TokenOwner$ You
+SVar:X:Count$Valid Creature.YouCtrl+withDefender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl+withDefender | TriggerZones$ Battlefield | Execute$ TrigTokenOne | TriggerDescription$ Whenever another creature you control with defender enters, create a 1/1 white Bird creature token with flying.
+SVar:TrigTokenOne:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_bird_flying | TokenOwner$ You
+Oracle:Defender\nWhen this creature enters, create a 1/1 white Bird creature token with flying for each creature with defender you control.\nWhenever another creature you control with defender enters, create a 1/1 white Bird creature token with flying.

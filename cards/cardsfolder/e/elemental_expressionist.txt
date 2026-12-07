@@ -1,0 +1,11 @@
+Name:Elemental Expressionist
+ManaCost:UR UR UR UR
+Types:Creature Orc Wizard
+PT:4/4
+T:Mode$ SpellCastOrCopy | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigAnimate | TriggerDescription$ Magecraft — Whenever you cast or copy an instant or sorcery spell, choose target creature you control. Until end of turn, it gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else" and "When this creature is put into exile, create a 4/4 blue and red Elemental creature token."
+SVar:TrigAnimate:DB$ Animate | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Replacements$ REExile | Triggers$ TrigExiled | Duration$ EndOfTurn
+SVar:REExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExile | Description$ If this creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:TrigExiled:Mode$ ChangesZone | Origin$ Any | Destination$ Exile | ValidCard$ Card.Self | Execute$ DBToken | TriggerDescription$ When this creature is put into exile, create a 4/4 blue and red Elemental creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ ur_4_4_elemental | TokenOwner$ You
+Oracle:Magecraft — Whenever you cast or copy an instant or sorcery spell, choose target creature you control. Until end of turn, it gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else" and "When this creature is put into exile, create a 4/4 blue and red Elemental creature token." (Each instance of that ability triggers separately.)

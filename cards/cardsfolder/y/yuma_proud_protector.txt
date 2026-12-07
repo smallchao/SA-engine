@@ -1,0 +1,15 @@
+Name:Yuma, Proud Protector
+ManaCost:5 R G W
+Types:Legendary Creature Human Ranger
+PT:6/6
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each land card in your graveyard.
+SVar:X:Count$ValidGraveyard Land.YouOwn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Yuma enters or attacks, you may sacrifice a land. If you do, draw a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | Secondary$ True | TriggerDescription$ Whenever Yuma enters or attacks, you may sacrifice a land. If you do, draw a card.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Land | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Desert.YouOwn | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever a Desert card is put into your graveyard from anywhere, create a 4/2 green Plant Warrior creature token with reach.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_2_plant_warrior_reach | TokenOwner$ You
+Oracle:This spell costs {1} less to cast for each land card in your graveyard.\nWhenever Yuma enters or attacks, you may sacrifice a land. If you do, draw a card.\nWhenever a Desert card is put into your graveyard from anywhere, create a 4/2 green Plant Warrior creature token with reach.

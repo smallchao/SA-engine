@@ -1,0 +1,8 @@
+Name:I Bask in Your Silent Awe
+ManaCost:no cost
+Types:Ongoing Scheme
+S:Mode$ CantBeCast | ValidCard$ Card | Caster$ Opponent | NumLimitEachTurn$ 1 | EffectZone$ Command | Description$ Each opponent can't cast more than one spell each turn.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | CheckSVar$ OppSpells | SVarCompare$ EQ0 | Execute$ DBAbandon | TriggerDescription$ At the beginning of your upkeep, if no opponent cast a spell since your last turn ended, abandon this scheme.
+SVar:OppSpells:Count$CastSinceBeginningOfYourLastTurn_Card.OppCtrl
+SVar:DBAbandon:DB$ Abandon
+Oracle:(An ongoing scheme remains face up until it's abandoned.)\nEach opponent can't cast more than one spell each turn.\nAt the beginning of your upkeep, if no opponent cast a spell since your last turn ended, abandon this scheme.

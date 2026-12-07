@@ -1,0 +1,12 @@
+Name:Vuzzle Spaceship
+ManaCost:4 R R
+Types:Artifact Creature Construct
+PT:0/0
+K:etbCounter:P1P1:6
+R:Event$ DamageDone | ValidTarget$ Card.Self | ReplaceWith$ DBRemove | Description$ If it would be dealt damage, remove that many +1/+1 counters instead.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:ReplaceCount$DamageAmount
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying | IsPresent$ Card.Self+counters_GE6_P1P1 | Description$ Thrusters [6] → Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+counters_GE3_P1P1 | Execute$ TrigDmg | TriggerDescription$ Lasers [3] → Whenever Vuzzle Spaceship attacks, it deals 1 damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1
+Oracle:Spaceship 6 (This creature enters with six +1/+1 counters. If it would be dealt damage, remove that many +1/+1 counters instead. Its abilities are active as long as it has at least that many +1/+1 counters.)\nThrusters [6] → Flying\nLasers [3] → Whenever Vuzzle Spaceship attacks, it deals 1 damage to any target.

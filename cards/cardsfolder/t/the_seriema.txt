@@ -1,0 +1,10 @@
+Name:The Seriema
+ManaCost:1 W W
+Types:Legendary Artifact Spacecraft
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Creature.Legendary | ChangeNum$ 1 | Reveal$ True
+K:Station:7
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ Creature | AddKeyword$ Flying | IsPresent$ Card.Self+counters_GE7_CHARGE | Description$ 7+ — Flying
+S:Mode$ Continuous | Affected$ Creature.Legendary+tapped+Other+YouCtrl | AddKeyword$ Indestructible | Description$ Other tapped legendary creatures you control have indestructible.
+Oracle:When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nOther tapped legendary creatures you control have indestructible.

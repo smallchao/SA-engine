@@ -1,0 +1,14 @@
+Name:Will Kenrith
+ManaCost:4 U U
+Types:Legendary Planeswalker Will
+Loyalty:4
+A:AB$ Animate | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | Power$ 0 | Toughness$ 3 | RemoveAllAbilities$ True | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, up to two target creatures each have base power and toughness 0/3 and lose all abilities.
+A:AB$ Draw | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 2 | SubAbility$ DBReduce | SpellDescription$ Target player draws two cards. Until your next turn, instant, sorcery, and planeswalker spells that player casts cost {2} less to cast.
+SVar:DBReduce:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STReduce | Duration$ UntilYourNextTurn
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery,Planeswalker | Type$ Spell | Activator$ RememberedPlayer | Amount$ 2 | EffectZone$ Command | Description$ Until your next turn, instant, sorcery, and planeswalker spells that player casts cost {2} less to cast.
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | Name$ Emblem — Will Kenrith | EffectOwner$ Targeted | Triggers$ TrigCopy | Duration$ Permanent | SpellDescription$ Target player gets an emblem with "Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy."
+SVar:TrigCopy:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBCopy | TriggerDescription$ Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+K:Partner with:Rowan Kenrith
+K:CARDNAME can be your commander.
+Oracle:[+2]: Until your next turn, up to two target creatures each have base power and toughness 0/3 and lose all abilities.\n[−2]: Target player draws two cards. Until your next turn, instant, sorcery, and planeswalker spells that player casts cost {2} less to cast.\n[−8]: Target player gets an emblem with "Whenever you cast an instant or sorcery spell, copy it. You may choose new targets for the copy."\nPartner with Rowan Kenrith\nWill Kenrith can be your commander.

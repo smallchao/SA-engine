@@ -1,0 +1,8 @@
+Name:Barreling Attack
+ManaCost:2 R R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ Trample | SubAbility$ DBDelay | SpellDescription$ Target creature gains trample until end of turn. When that creature becomes blocked this turn, it gets +1/+1 until end of turn for each creature blocking it.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ AttackerBlocked | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigPump | TriggerDescription$ When that creature becomes blocked this turn, it gets +1/+1 until end of turn for each creature blocking it.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Creature.blockingTriggeredAttacker
+Oracle:Target creature gains trample until end of turn. When that creature becomes blocked this turn, it gets +1/+1 until end of turn for each creature blocking it.

@@ -1,0 +1,18 @@
+Name:Insult
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Effect | StaticAbilities$ STNoPrevent | ReplacementEffects$ RDouble | Duration$ UntilEndOfTurn | SpellDescription$ Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead.
+SVar:STNoPrevent:Mode$ CantPreventDamage | EffectZone$ Command | Description$ Damage can't be prevented this turn.
+SVar:RDouble:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.YouCtrl,Spell.YouCtrl | ReplaceWith$ DBDouble | Description$ If a source you control would deal damage this turn, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+AlternateMode:Split
+Oracle:Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead.
+ALTERNATE
+Name:Injury
+ManaCost:2 R
+Types:Sorcery
+K:Aftermath
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 2 | SubAbility$ DBDmg | SpellDescription$ CARDNAME deals 2 damage to target creature and 2 damage to target player or planeswalker.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | NumDmg$ 2
+Oracle:Aftermath (Cast this spell only from your graveyard. Then exile it.)\nInjury deals 2 damage to target creature and 2 damage to target player or planeswalker.

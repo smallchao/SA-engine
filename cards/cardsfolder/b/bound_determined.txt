@@ -1,0 +1,18 @@
+Name:Bound
+ManaCost:3 B G
+Types:Instant
+A:SP$ Sacrifice | SacValid$ Creature | SacMessage$ creature | Defined$ You | RememberSacrificed$ True | SubAbility$ DBReturn | SpellDescription$ Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | ChangeNum$ X | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:SacrificedLKI$CardNumColors
+AlternateMode:Split
+Oracle:Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card.
+ALTERNATE
+Name:Determined
+ManaCost:G U
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RUncounterable | Duration$ UntilEndOfTurn | SubAbility$ DBDraw | SpellDescription$ Other spells you control can't be countered this turn. Draw a card.
+SVar:RUncounterable:Event$ Counter | ValidCard$ Card.YouCtrl | Layer$ CantHappen | Description$ Other spells you control can't be countered this turn.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+Oracle:Other spells you control can't be countered this turn.\nDraw a card.

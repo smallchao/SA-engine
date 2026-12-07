@@ -1,0 +1,13 @@
+Name:Huatli, Warrior Poet
+ManaCost:3 R W
+Types:Legendary Planeswalker Huatli
+Loyalty:3
+A:AB$ GainLife | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | LifeAmount$ G | SpellDescription$ You gain life equal to the greatest power among creatures you control.
+SVar:G:Count$Valid Creature.YouCtrl$GreatestCardPower
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenScript$ g_3_3_dinosaur_trample | TokenOwner$ You | SpellDescription$ Create a 3/3 green Dinosaur creature token with trample.
+A:AB$ DealDamage | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBNoBlock | SpellDescription$ Huatli deals X damage divided as you choose among any number of target creatures. Creatures dealt damage this way can't block this turn.
+SVar:X:Count$xPaid
+SVar:DBNoBlock:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STNoBlock | SubAbility$ DBCleanup
+SVar:STNoBlock:Mode$ CantBlockBy | ValidBlocker$ Card.IsRemembered | Description$ Creatures dealt damage this way can't block this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:[+2]: You gain life equal to the greatest power among creatures you control.\n[0]: Create a 3/3 green Dinosaur creature token with trample.\n[−X]: Huatli deals X damage divided as you choose among any number of target creatures. Creatures dealt damage this way can't block this turn.

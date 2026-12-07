@@ -1,0 +1,11 @@
+Name:Paradox Zone
+ManaCost:4 G
+Types:Enchantment
+K:etbCounter:GROWTH:1:no Condition:This enchantment enters with a growth counter on it.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ At the beginning of your end step, double the number of growth counters on this enchantment. Then create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of growth counters on this enchantment.
+SVar:TrigDouble:DB$ MultiplyCounter | Defined$ Self | CounterType$ GROWTH | Multiplier$ 2 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gu_0_0_fractal | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:Count$CardCounters.GROWTH
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This enchantment enters with a growth counter on it.\nAt the beginning of your end step, double the number of growth counters on this enchantment. Then create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of growth counters on this enchantment.

@@ -1,0 +1,11 @@
+Name:Cult of Skaro
+ManaCost:1 U B R
+Types:Legendary Artifact Creature Dalek
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRandom | TriggerDescription$ Whenever CARDNAME attacks, choose one at random — • Thay — Put a +1/+1 counter on each artifact creature you control. • Caan — Draw two cards. • Sec — Create a 3/3 black Dalek artifact creature token with menace. • Jast — Each opponent loses 4 life.
+SVar:TrigRandom:DB$ GenericChoice | AtRandom$ True | Defined$ You | Choices$ DBThay,DBCaan,DBSec,DBJast
+SVar:DBThay:DB$ PutCounterAll | ValidCards$ Creature.Artifact+YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Thay — Put a +1/+1 counter on each artifact creature you control.
+SVar:DBCaan:DB$ Draw | Defined$ You | NumCards$ 2 | SpellDescription$ Caan — Draw two cards.
+SVar:DBSec:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_a_dalek_menace | TokenOwner$ You | SpellDescription$ Sec — Create a 3/3 black Dalek artifact creature token with menace.
+SVar:DBJast:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 4 | SpellDescription$ Jast — Each opponent loses 4 life.
+Oracle:Whenever Cult of Skaro attacks, choose one at random —\n• Thay — Put a +1/+1 counter on each artifact creature you control.\n• Caan — Draw two cards.\n• Sec — Create a 3/3 black Dalek artifact creature token with menace.\n• Jast — Each opponent loses 4 life.

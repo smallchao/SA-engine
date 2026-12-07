@@ -1,0 +1,10 @@
+Name:Chocobo Kick
+ManaCost:1 G
+Types:Sorcery
+K:Kicker:Return<1/Land/land you control>
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDamage | SpellDescription$ Target creature you control deals damage equal to its power to target creature an opponent controls. If this spell was kicked, the creature you control deals twice that much damage instead.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ Y | DamageSource$ ParentTarget
+SVar:X:ParentTargeted$CardPower
+SVar:Y:SVar$X/Times.K
+SVar:K:Count$Kicked.2.1
+Oracle:Kicker—Return a land you control to its owner's hand. (You may return a land you control to its owner's hand in addition to any other costs as you cast this spell.)\nTarget creature you control deals damage equal to its power to target creature an opponent controls. If this spell was kicked, the creature you control deals twice that much damage instead.

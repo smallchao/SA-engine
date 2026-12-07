@@ -1,0 +1,9 @@
+Name:Dust of Moments
+ManaCost:2 W
+Types:Instant
+A:SP$ Charm | Choices$ DBRemove,DBPut
+SVar:DBRemove:DB$ RemoveCounterAll | ValidCards$ Permanent | CounterType$ TIME | CounterNum$ 2 | SubAbility$ DBRemoveSusp | SpellDescription$ Remove two time counters from each permanent and each suspended card.
+SVar:DBRemoveSusp:DB$ RemoveCounterAll | ValidZone$ Exile | ValidCards$ Card.suspended | CounterType$ TIME | CounterNum$ 2
+SVar:DBPut:DB$ PutCounterAll | ValidCards$ Permanent.counters_GE1_TIME | CounterType$ TIME | CounterNum$ 2 | SubAbility$ DBPutSusp | SpellDescription$ Put two time counters on each permanent with a time counter on it and each suspended card.
+SVar:DBPutSusp:DB$ PutCounterAll | ValidZone$ Exile | ValidCards$ Card.suspended | CounterType$ TIME | CounterNum$ 2
+Oracle:Choose one —\n• Remove two time counters from each permanent and each suspended card.\n• Put two time counters on each permanent with a time counter on it and each suspended card.

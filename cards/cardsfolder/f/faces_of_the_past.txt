@@ -1,0 +1,8 @@
+Name:Faces of the Past
+ManaCost:2 U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever a creature dies, tap all untapped creatures that share a creature type with it or untap all tapped creatures that share a creature type with it.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ You | Choices$ DBTap,DBUntap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.untapped+sharesCreatureTypeWith TriggeredNewCardLKICopy | SpellDescription$ Tap all untapped creatures that share a creature type with it
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.tapped+sharesCreatureTypeWith TriggeredNewCardLKICopy | SpellDescription$ Untap all tapped creatures that share a creature type with it
+Oracle:Whenever a creature dies, tap all untapped creatures that share a creature type with it or untap all tapped creatures that share a creature type with it.

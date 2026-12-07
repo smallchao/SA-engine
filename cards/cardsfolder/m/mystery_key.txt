@@ -1,0 +1,9 @@
+Name:Mystery Key
+ManaCost:1 U
+Types:Artifact Equipment
+K:Equip:1
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When equipped creature deals combat damage to a player, sacrifice this Equipment. If you do, draw three cards.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When equipped creature deals combat damage to a player, sacrifice this Equipment. If you do, draw three cards.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

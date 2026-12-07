@@ -1,0 +1,9 @@
+Name:Lux Artillery
+ManaCost:4
+Types:Artifact
+T:Mode$ SpellCast | ValidCard$ Artifact.Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSun | TriggerDescription$ Whenever you cast an artifact creature spell, it gains sunburst.
+SVar:TrigSun:DB$ Animate | Keywords$ Sunburst | Defined$ TriggeredCardLKICopy | Duration$ Permanent
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ C | SVarCompare$ GE30 | Execute$ TrigDmg | TriggerDescription$ At the beginning of your end step, if there are thirty or more counters among artifacts and creatures you control, this artifact deals 10 damage to each opponent.
+SVar:C:Count$Valid Artifact.YouCtrl,Creature.YouCtrl$CardCounters.ALL
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 10
+Oracle:Whenever you cast an artifact creature spell, it gains sunburst. (It enters with a +1/+1 counter on it for each color of mana spent to cast it.)\nAt the beginning of your end step, if there are thirty or more counters among artifacts and creatures you control, this artifact deals 10 damage to each opponent.

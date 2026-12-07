@@ -1,0 +1,11 @@
+Name:Sekki, Seasons' Guide
+ManaCost:5 G G G
+Types:Legendary Creature Spirit
+PT:0/0
+K:etbCounter:P1P1:8
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | ReplaceWith$ DBRemove | PreventionEffect$ True | Description$ If damage would be dealt to Sekki, prevent that damage, remove that many +1/+1 counters from Sekki, and create that many 1/1 colorless Spirit creature tokens.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y | SubAbility$ DBSpirits
+SVar:DBSpirits:DB$ Token | TokenAmount$ Y | TokenScript$ c_1_1_spirit | TokenOwner$ You
+SVar:Y:ReplaceCount$DamageAmount
+A:AB$ ChangeZone | Cost$ Sac<8/Spirit> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | SpellDescription$ Return this card from your graveyard to the battlefield.
+Oracle:Sekki enters with eight +1/+1 counters on it.\nIf damage would be dealt to Sekki, prevent that damage, remove that many +1/+1 counters from Sekki, and create that many 1/1 colorless Spirit creature tokens.\nSacrifice eight Spirits: Return this card from your graveyard to the battlefield.

@@ -1,0 +1,11 @@
+Name:Thunder of Unity
+ManaCost:R W B
+Types:Enchantment Saga
+K:Chapter:3:DBDraw,DBEffect,DBEffect
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ You draw two cards and you lose 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:DBEffect:DB$ Effect | Triggers$ TrigEnter | Duration$ EndOfTurn | SpellDescription$ Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life.
+SVar:TrigEnter:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | Execute$ DBDrain | TriggerDescription$ Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You draw two cards and you lose 2 life.\nII, III — Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life.

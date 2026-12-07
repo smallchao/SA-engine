@@ -1,0 +1,9 @@
+Name:Shrine of Limitless Power
+ManaCost:3
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.
+T:Mode$ SpellCast | ValidCard$ Card.Black | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+A:AB$ Discard | Cost$ 4 T Sac<1/CARDNAME> | ValidTgts$ Player | NumCards$ X | Mode$ TgtChoose | SpellDescription$ Target player discards a card for each charge counter on this artifact.
+SVar:X:Count$CardCounters.CHARGE
+Oracle:At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.\n{4}, {T}, Sacrifice this artifact: Target player discards a card for each charge counter on this artifact.

@@ -1,0 +1,10 @@
+Name:Roving Actuator
+ManaCost:3 R
+Types:Artifact Creature Robot
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ V | SVarCompare$ GE1 | Execute$ TrigEx | TriggerDescription$ Void — When this creature enters, if a nonland permanent left the battlefield this turn or a spell was warped this turn, exile up to one target instant or sorcery card with mana value 2 or less from your graveyard. Copy it. You may cast the copy without paying its mana cost.
+SVar:V:Count$Void.1.0
+SVar:TrigEx:DB$ ChangeZone | ValidTgts$ Instant.YouOwn+cmcLE2,Sorcery.YouOwn+cmcLE2 | TgtZone$ Graveyard | TgtPrompt$ Select up to one target instant or sorcery card with mana value 2 or less in your graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Void — When this creature enters, if a nonland permanent left the battlefield this turn or a spell was warped this turn, exile up to one target instant or sorcery card with mana value 2 or less from your graveyard. Copy it. You may cast the copy without paying its mana cost.

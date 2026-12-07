@@ -1,0 +1,18 @@
+Name:Pestilent Cauldron
+ManaCost:2 B
+Types:Artifact
+A:AB$ Token | Cost$ T Discard<1/Card> | TokenAmount$ 1 | TokenScript$ bg_1_1_pest_dies_gain_life | TokenOwner$ You | SpellDescription$ Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+A:AB$ Mill | Cost$ 1 T | Defined$ Player.Opponent | NumCards$ X | SpellDescription$ Each opponent mills cards equal to the amount of life you gained this turn.
+SVar:X:Count$LifeYouGainedThisTurn
+A:AB$ ChangeZone | Cost$ 4 T | ValidTgts$ Card | TgtZone$ Graveyard | TargetsWithSameController$ True | TargetMin$ 4 | TargetMax$ 4 | TgtPrompt$ Select four target cards from a single graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBDraw | SpellDescription$ Exile four target cards from a single graveyard. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+AlternateMode:Modal
+Oracle:{T}, Discard a card: Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."\n{1}, {T}: Each opponent mills cards equal to the amount of life you gained this turn.\n{4}, {T}: Exile four target cards from a single graveyard. Draw a card.
+ALTERNATE
+Name:Restorative Burst
+ManaCost:3 G G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn,Land.YouOwn,Planeswalker.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creature, land, and/or planeswalker cards in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBGain | SpellDescription$ Return up to two target creature, land, and/or planeswalker cards from your graveyard to your hand. Each player gains 4 life. Exile Restorative Burst.
+SVar:DBGain:DB$ GainLife | Defined$ Player | LifeAmount$ 4 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Return up to two target creature, land, and/or planeswalker cards from your graveyard to your hand. Each player gains 4 life. Exile Restorative Burst.

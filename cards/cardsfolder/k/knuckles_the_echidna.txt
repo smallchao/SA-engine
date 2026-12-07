@@ -1,0 +1,12 @@
+Name:Knuckles the Echidna
+ManaCost:2 R R
+Types:Legendary Creature Echidna Warrior
+PT:2/4
+K:Double Strike
+K:Trample
+K:Haste
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Artifact.YouCtrl | PresentCompare$ GE30 | Execute$ TrigWin | TriggerDescription$ Treasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.
+SVar:TrigWin:DB$ WinsGame | Defined$ You
+Oracle:Double strike, trample, haste\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nTreasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.

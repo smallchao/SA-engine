@@ -1,0 +1,9 @@
+Name:Mole Worms
+ManaCost:2 B
+Types:Creature Worm
+PT:1/1
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Tap | Cost$ T | ValidTgts$ Land | TgtPrompt$ Select target land | SubAbility$ DBLock | SpellDescription$ Tap target land. It doesn't untap during its controller's untap step for as long as this creature remains tapped.
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ UntilUntaps | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ That land doesn't untap during its controller's untap step for as long as this creature remains tapped.
+Oracle:You may choose not to untap this creature during your untap step.\n{T}: Tap target land. It doesn't untap during its controller's untap step for as long as this creature remains tapped.

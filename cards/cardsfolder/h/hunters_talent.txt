@@ -1,0 +1,15 @@
+Name:Hunter's Talent
+ManaCost:1 G
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBite | TriggerDescription$ When this Class enters, target creature you control deals damage equal to its power to target creature you don't control.
+SVar:TrigBite:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBBite
+SVar:DBBite:DB$ DealDamage | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | NumDmg$ X | DamageSource$ ParentTarget
+SVar:X:ParentTargeted$CardPower
+K:Class:2:1 G:AddTrigger$ TrigAtk
+SVar:TrigAtk:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ DBPump | TriggerDescription$ Whenever you attack, target attacking creature gets +1/+0 and gains trample until end of turn.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumAtt$ +1 | KW$ Trample
+K:Class:3:3 G:AddTrigger$ TrigEnd
+SVar:TrigEnd:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ DBDraw | TriggerDescription$ At the beginning of your end step, if you control a creature with power 4 or greater, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:Y:Count$Valid Creature.YouCtrl+powerGE4
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, target creature you control deals damage equal to its power to target creature you don't control.\n{1}{G}: Level 2\nWhenever you attack, target attacking creature gets +1/+0 and gains trample until end of turn.\n{3}{G}: Level 3\nAt the beginning of your end step, if you control a creature with power 4 or greater, draw a card.

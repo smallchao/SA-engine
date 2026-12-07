@@ -1,0 +1,8 @@
+Name:Timely Hordemate
+ManaCost:3 W
+Types:Creature Human Warrior
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigReturn | TriggerDescription$ Raid — When this creature enters, if you attacked this turn, return target creature card with mana value 2 or less from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE2 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:X:Count$AttackersDeclared
+Oracle:Raid — When this creature enters, if you attacked this turn, return target creature card with mana value 2 or less from your graveyard to the battlefield.

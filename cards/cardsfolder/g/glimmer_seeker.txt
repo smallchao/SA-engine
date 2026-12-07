@@ -1,0 +1,8 @@
+Name:Glimmer Seeker
+ManaCost:2 W
+Types:Creature Human Survivor
+PT:3/3
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+tapped | Execute$ TrigDraw | TriggerDescription$ Survival — At the beginning of your second main phase, if this creature is tapped, draw a card if you control a Glimmer creature. If you don't control a Glimmer creature, create a 1/1 white Glimmer enchantment creature token.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | ConditionPresent$ Creature.Glimmer+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_glimmer_enchantment | TokenOwner$ You | ConditionPresent$ Creature.Glimmer+YouCtrl | ConditionCompare$ EQ0
+Oracle:Survival — At the beginning of your second main phase, if this creature is tapped, draw a card if you control a Glimmer creature. If you don't control a Glimmer creature, create a 1/1 white Glimmer enchantment creature token.

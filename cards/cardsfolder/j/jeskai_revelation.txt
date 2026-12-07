@@ -1,0 +1,9 @@
+Name:Jeskai Revelation
+ManaCost:4 U R W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Card | TgtZone$ Stack,Battlefield | TgtPrompt$ Select target spell or permanent | Origin$ Stack,Battlefield | Destination$ Hand | SubAbility$ DBDamage | SpellDescription$ Return target spell or permanent to its owner's hand. Jeskai Revelation deals 4 damage to any target. Create two 1/1 white Monk creature tokens with prowess. Draw two cards. You gain 4 life.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 4 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_monk_prowess | TokenOwner$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4
+Oracle:Return target spell or permanent to its owner's hand. Jeskai Revelation deals 4 damage to any target. Create two 1/1 white Monk creature tokens with prowess. Draw two cards. You gain 4 life.

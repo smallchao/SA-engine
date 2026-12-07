@@ -1,0 +1,12 @@
+Name:Phlage, Titan of Fire's Fury
+ManaCost:1 R W
+Types:Legendary Creature Elder Giant
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+!escaped | Execute$ TrigSac | TriggerDescription$ When Phlage enters, sacrifice it unless it escaped.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ Whenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDmg | Secondary$ True | TriggerDescription$ Whenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+K:Escape:R R W W ExileFromGrave<5/Card.Other/other card>
+Oracle:When Phlage enters, sacrifice it unless it escaped.\nWhenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.\nEscape—{R}{R}{W}{W}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)

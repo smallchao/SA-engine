@@ -1,0 +1,12 @@
+Name:Furnace Layer
+ManaCost:no cost
+Types:Plane New Phyrexia
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When you planeswalk to CARDNAME and at the beginning of your upkeep, select target player at random. That player discards a card. If that player discards a land card this way, they lose 3 life.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigDiscard | Secondary$ True | TriggerDescription$ When you planeswalk to CARDNAME and at the beginning of your upkeep, select target player at random. That player discards a card. If that player discards a land card this way, they lose 3 life.
+SVar:TrigDiscard:DB$ ChoosePlayer | Defined$ You | Choices$ Player | Random$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ ChosenPlayer | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ ChosenPlayer | LifeAmount$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenPlayer$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, you may destroy target nonland permanent.
+SVar:TrigChaos:DB$ Destroy | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent
+Oracle:When you planeswalk to Furnace Layer and at the beginning of your upkeep, select target player at random. That player discards a card. If that player discards a land card this way, they lose 3 life.\nWhenever chaos ensues, you may destroy target nonland permanent.

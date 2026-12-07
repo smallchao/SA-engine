@@ -1,0 +1,12 @@
+Name:Goblin Psychopath
+ManaCost:3 R
+Types:Creature Goblin Mutant
+PT:5/5
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFlip | TriggerDescription$ Whenever this creature attacks or blocks, flip a coin. If you lose the flip, the next time it would deal combat damage this turn, it deals that damage to you instead.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigFlip | TriggerDescription$ Whenever this creature attacks or blocks, flip a coin. If you lose the flip, the next time it would deal combat damage this turn, it deals that damage to you instead.
+SVar:TrigFlip:DB$ FlipCoin | LoseSubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | ReplacementEffects$ RDamage
+SVar:RDamage:Event$ DamageDone | ValidSource$ Card.Self | IsCombat$ True | ReplaceWith$ DBRedirect | Description$ The next time it would deal combat damage this turn, it deals that damage to you instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Whenever this creature attacks or blocks, flip a coin. If you lose the flip, the next time it would deal combat damage this turn, it deals that damage to you instead.

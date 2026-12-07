@@ -1,0 +1,10 @@
+Name:Aeon Chronicler
+ManaCost:3 U U
+Types:Creature Avatar
+PT:*/*
+S:Mode$ Continuous | EffectZone$ All | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Aeon Chronicler's power and toughness are each equal to the number of cards in your hand.
+SVar:X:Count$ValidHand Card.YouOwn
+K:Suspend:X:X 3 U
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Exile | Execute$ TrigDraw | TriggerDescription$ Whenever a time counter is removed from this card while it's exiled, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Aeon Chronicler's power and toughness are each equal to the number of cards in your hand.\nSuspend X—{X}{3}{U}. X can't be 0.\nWhenever a time counter is removed from this card while it's exiled, draw a card.

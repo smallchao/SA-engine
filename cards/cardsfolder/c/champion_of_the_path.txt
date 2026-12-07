@@ -1,0 +1,11 @@
+Name:Champion of the Path
+ManaCost:3 R
+Types:Creature Elemental Sorcerer
+PT:7/3
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ BeholdExile<1/Elemental/Elemental> | Description$ As an additional cost to cast this spell, behold an Elemental and exile it.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Elemental.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever another Elemental you control enters, it deals damage equal to its power to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X | DamageSource$ TriggeredCard
+SVar:X:TriggeredCard$CardPower
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature leaves the battlefield, return the exiled card to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand
+Oracle:As an additional cost to cast this spell, behold an Elemental and exile it. (Exile an Elemental you control or an Elemental card from your hand.)\nWhenever another Elemental you control enters, it deals damage equal to its power to each opponent.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.

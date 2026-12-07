@@ -1,0 +1,30 @@
+Name:Uvilda, Dean of Perfection
+ManaCost:2 U
+Types:Legendary Creature Djinn Wizard
+PT:2/2
+A:AB$ ChangeZone | Cost$ T | Origin$ Hand | Destination$ Exile | ChangeType$ Instant,Sorcery | ChangeNum$ 1 | Optional$ True | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ You may exile an instant or sorcery card from your hand and put three hone counters on it. It gains "At the beginning of your upkeep, if this card is exiled, remove a hone counter from it" and "When the last hone counter is removed from this card, if it's exiled, you may cast it. It costs {4} less to cast this way."
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ HONE | CounterNum$ 3 | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Effect | RememberObjects$ Remembered | Triggers$ TrigUpk,TrigLast | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigUpk:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Card.IsRemembered | PresentZone$ Exile | Execute$ DBRem | TriggerDescription$ At the beginning of your upkeep, if this card is exiled, remove a hone counter from it.
+SVar:DBRem:DB$ RemoveCounter | Defined$ Remembered | CounterType$ HONE | CounterNum$ 1
+SVar:TrigLast:Mode$ CounterRemoved | ValidCard$ Card.IsRemembered | CounterType$ HONE | NewCounterAmount$ 0 | TriggerZones$ Command | Execute$ DBCast | TriggerDescription$ When the last hone counter is removed from this card, if it's exiled, you may cast it. It costs {4} less to cast this way.
+SVar:DBCast:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STReduce | SubAbility$ DBPlayNow
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.IsRemembered | Type$ Spell | Activator$ You | Amount$ 4 | EffectZone$ Command
+SVar:DBPlayNow:DB$ Play | Defined$ Remembered | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:Modal
+Oracle:{T}: You may exile an instant or sorcery card from your hand and put three hone counters on it. It gains "At the beginning of your upkeep, if this card is exiled, remove a hone counter from it" and "When the last hone counter is removed from this card, if it's exiled, you may cast it. It costs {4} less to cast this way."
+ALTERNATE
+Name:Nassari, Dean of Expression
+ManaCost:3 R R
+Types:Legendary Creature Efreet Shaman
+PT:4/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.
+SVar:TrigExile:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDig | SubAbility$ DBPlay
+SVar:DBDig:DB$ Dig | Defined$ RememberedPlayer | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered+nonLand | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell from exile, put a +1/+1 counter on CARDNAME.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.\nWhenever you cast a spell from exile, put a +1/+1 counter on Nassari.

@@ -1,0 +1,11 @@
+Name:Corpseweaver Prodigy
+ManaCost:2 B
+Types:Creature Treefolk Warlock
+PT:2/4
+K:Deathtouch
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a creature an opponent controls would die, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigConjure | TriggerDescription$ Infusion — At the beginning of your second main phase, if you gained life this turn, conjure a card named Bridge from Below into your graveyard.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Bridge from Below | Zone$ Graveyard
+SVar:X:Count$LifeYouGainedThisTurn
+Oracle:Deathtouch\nIf a creature an opponent controls would die, exile it instead.\nInfusion — At the beginning of your second main phase, if you gained life this turn, conjure a card named Bridge from Below into your graveyard.

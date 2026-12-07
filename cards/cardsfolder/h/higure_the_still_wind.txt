@@ -1,0 +1,10 @@
+Name:Higure, the Still Wind
+ManaCost:3 U U
+Types:Legendary Creature Human Ninja
+PT:3/4
+K:Ninjutsu:2 U U
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ Whenever Higure deals combat damage to a player, you may search your library for a Ninja card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.Ninja | ChangeNum$ 1
+A:AB$ Effect | Cost$ 2 | ValidTgts$ Creature.Ninja | TgtPrompt$ Select target Ninja creature | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ Target Ninja creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target Ninja creature can't be blocked this turn.
+Oracle:Ninjutsu {2}{U}{U} ({2}{U}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Higure deals combat damage to a player, you may search your library for a Ninja card, reveal it, put it into your hand, then shuffle.\n{2}: Target Ninja creature can't be blocked this turn.

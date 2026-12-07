@@ -1,0 +1,12 @@
+Name:Resourceful Collector
+ManaCost:1 R G
+Types:Creature Raccoon Druid
+PT:3/3
+K:Haste
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of your end step, a random non-Food permanent card in your graveyard perpetually becomes a Food artifact in addition to its other types and gains "{2}, Exile this artifact: You gain 3 life." You may play that card for as long as it's in your graveyard.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.nonFood+YouOwn | ChoiceZone$ Graveyard | AtRandom$ True | Mandatory$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Duration$ Perpetual | Types$ Artifact,Food | Abilities$ ABGain | staticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:ABGain:AB$ GainLife | Cost$ 2 Exile<1/CARDNAME> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.Self | AffectedZone$ Graveyard | Description$ You may play that card for as long as it's in your graveyard.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Haste\nAt the beginning of your end step, a random non-Food permanent card in your graveyard perpetually becomes a Food artifact in addition to its other types and gains "{2}, Exile this artifact: You gain 3 life." You may play that card for as long as it's in your graveyard.

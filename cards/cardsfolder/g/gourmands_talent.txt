@@ -1,0 +1,12 @@
+Name:Gourmand's Talent
+ManaCost:G
+Types:Enchantment Class
+S:Mode$ Continuous | Affected$ Artifact.YouCtrl | AddType$ Food | AddAbility$ ABFood | Condition$ PlayerTurn | Description$ During your turn, artifacts you control are Foods in addition to their other types and have "{2}, {T}, Sacrifice this artifact: You gain 3 life."
+SVar:ABFood:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+K:Class:2:2 G:AddTrigger$ TrigRaccoon
+SVar:TrigRaccoon:Mode$ LifeGained | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield | Execute$ DBRaccoon | TriggerDescription$ Whenever you gain life for the first time each turn, create a 3/3 green Raccoon creature token.
+SVar:DBRaccoon:DB$ Token | TokenAmount$ 1 | TokenScript$ g_3_3_raccoon | TokenOwner$ You
+K:Class:3:3 G:AddTrigger$ TrigCounters
+SVar:TrigCounters:Mode$ LifeGained | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield | Execute$ DBCounters | TriggerDescription$ Whenever you gain life for the first time each turn, put a +1/+1 counter on each creature you control.
+SVar:DBCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:(Gain the next level as a sorcery to add its ability.)\nDuring your turn, artifacts you control are Foods in addition to their other types and have "{2}, {T}, Sacrifice this artifact: You gain 3 life."\n{2}{G}: Level 2\nWhenever you gain life for the first time each turn, create a 3/3 green Raccoon creature token.\n{3}{G}: Level 3\nWhenever you gain life for the first time each turn, put a +1/+1 counter on each creature you control.

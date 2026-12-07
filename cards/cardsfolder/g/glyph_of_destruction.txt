@@ -1,0 +1,9 @@
+Name:Glyph of Destruction
+ManaCost:R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Wall.blocking+YouCtrl | TgtPrompt$ Select target blocking Wall you control | NumAtt$ +10 | Duration$ UntilEndOfCombat | SubAbility$ DBPrevent | SpellDescription$ Target blocking Wall you control gets +10/+0 until end of combat. Prevent all damage that would be dealt to it this turn. Destroy it at the beginning of the next end step.
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBDelay
+SVar:RPrevent:Event$ DamageDone | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to it this turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | Execute$ DBDestroy | TriggerDescription$ Destroy it at the beginning of the next end step.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+Oracle:Target blocking Wall you control gets +10/+0 until end of combat. Prevent all damage that would be dealt to it this turn. Destroy it at the beginning of the next end step.

@@ -1,0 +1,10 @@
+Name:Olivia's Attendants
+ManaCost:4 R R
+Types:Creature Vampire
+PT:6/6
+K:Menace
+T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ Whenever this creature deals damage, create that many Blood tokens.
+SVar:TrigBlood:DB$ Token | TokenScript$ c_a_blood_draw | TokenAmount$ X | TokenOwner$ You
+SVar:X:TriggerCount$DamageAmount
+A:AB$ DealDamage | Cost$ 2 R | ValidTgts$ Any | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to any target.
+Oracle:Menace\nWhenever this creature deals damage, create that many Blood tokens. (They're artifacts with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")\n{2}{R}: This creature deals 1 damage to any target.

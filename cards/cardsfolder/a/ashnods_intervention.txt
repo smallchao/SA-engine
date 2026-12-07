@@ -1,0 +1,8 @@
+Name:Ashnod's Intervention
+ManaCost:B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +2 | SubAbility$ DBGrant | SpellDescription$ Until end of turn, target creature gets +2/+0 and gains "When this creature dies or is put into exile from the battlefield, return it to its owner's hand."
+SVar:DBGrant:DB$ Animate | Defined$ Targeted | Triggers$ TrigReturnHand
+SVar:TrigReturnHand:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard,Exile | ValidCard$ Card.Self | Execute$ DBReturnHand | TriggerDescription$ When this creature dies or is put into exile from the battlefield, return it to its owner's hand.
+SVar:DBReturnHand:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard,Exile | Destination$ Hand
+Oracle:Until end of turn, target creature gets +2/+0 and gains "When this creature dies or is put into exile from the battlefield, return it to its owner's hand."

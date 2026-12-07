@@ -1,0 +1,9 @@
+Name:Overcooked
+ManaCost:2 R
+Types:Enchantment
+S:Mode$ CantGainLife | ValidPlayer$ Player | Description$ Players can't gain life.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFood | TriggerDescription$ Celebration — At the beginning of your end step, create a Food token. If two or more nonland permanents entered under your control this turn, instead conjure a card named Food Fight onto the battlefield.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ LT2 | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Name$ Food Fight | Zone$ Battlefield | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2
+SVar:X:Count$Valid Permanent.nonLand+YouCtrl+ThisTurnEntered
+Oracle:Players can't gain life.\nCelebration — At the beginning of your end step, create a Food token. If two or more nonland permanents entered under your control this turn, instead conjure a card named Food Fight onto the battlefield.

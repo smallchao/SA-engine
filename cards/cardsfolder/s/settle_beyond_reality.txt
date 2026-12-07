@@ -1,0 +1,9 @@
+Name:Settle Beyond Reality
+ManaCost:4 W
+Types:Sorcery
+A:SP$ Charm | Choices$ DBExileOpp,DBBlink | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBExileOpp:DB$ ChangeZone | ValidTgts$ Creature.YouDontCtrl | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target creature you don't control.
+SVar:DBBlink:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile target creature you control, then return it to the battlefield under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one or both —\n• Exile target creature you don't control.\n• Exile target creature you control, then return it to the battlefield under its owner's control.

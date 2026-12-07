@@ -1,0 +1,12 @@
+Name:Sauron, Lord of the Rings
+ManaCost:5 U B R
+Types:Legendary Creature Avatar Horror
+PT:9/9
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigAmass | TriggerDescription$ When you cast this spell, amass Orcs 5, mill five cards, then return a creature card from your graveyard to the battlefield.
+SVar:TrigAmass:DB$ Amass | Type$ Orc | Num$ 5 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 5 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You
+K:Trample
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsCommander+OppCtrl | TriggerZones$ Battlefield | Execute$ TrigRing | TriggerDescription$ Whenever a commander an opponent controls dies, the Ring tempts you.
+SVar:TrigRing:DB$ RingTemptsYou
+Oracle:When you cast this spell, amass Orcs 5, mill five cards, then return a creature card from your graveyard to the battlefield.\nTrample\nWhenever a commander an opponent controls dies, the Ring tempts you.

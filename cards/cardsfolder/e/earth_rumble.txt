@@ -1,0 +1,8 @@
+Name:Earth Rumble
+ManaCost:3 G
+Types:Sorcery
+A:SP$ Earthbend | Num$ 2 | SubAbility$ DBImm | SpellDescription$ Earthbend 2. When you do, up to one target creature you control fights target creature an opponent controls.
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigFight | TriggerDescription$ When you do, up to one target creature you control fights target creature an opponent controls.
+SVar:TrigFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select up to one target creature you control | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBFight2
+SVar:DBFight2:DB$ Fight | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+Oracle:Earthbend 2. When you do, up to one target creature you control fights target creature an opponent controls. (To earthbend 2, target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Creatures that fight each deal damage equal to their power to the other.)

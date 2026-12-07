@@ -1,0 +1,9 @@
+Name:Nimbus Champion
+ManaCost:5 U
+Types:Creature Avatar Warrior
+PT:4/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigBounce | TriggerDescription$ Whenever this creature attacks, you may return target creature to its owner's hand if that creature's power is less than or equal to the number of Warriors your team controls.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Hand | ConditionDefined$ Targeted | ConditionPresent$ Card.powerLEX | ConditionCompare$ GE1
+SVar:X:Count$Valid Warrior.YouCtrl
+Oracle:Flying\nWhenever this creature attacks, you may return target creature to its owner's hand if that creature's power is less than or equal to the number of Warriors your team controls.

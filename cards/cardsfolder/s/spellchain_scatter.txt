@@ -1,0 +1,12 @@
+Name:Spellchain Scatter
+ManaCost:R
+Types:Instant
+K:Kicker:U
+A:SP$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | ThisTurn$ True | Condition$ Kicked | Execute$ TrigConjureKept | SubAbility$ DBUnkicked | SpellDescription$ When you next cast an instant or sorcery spell this turn, conjure a duplicate of that spell into your hand. If this spell wasn't kicked, discard the duplicate at the beginning of your next end step.
+SVar:TrigConjureKept:DB$ MakeCard | Conjure$ True | DefinedName$ TriggeredCard | Zone$ Hand
+SVar:DBUnkicked:DB$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | ThisTurn$ True | Condition$ NotKicked | Execute$ TrigConjureTemp
+SVar:TrigConjureTemp:DB$ MakeCard | Conjure$ True | DefinedName$ TriggeredCard | Zone$ Hand | RememberMade$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | RememberObjects$ Remembered | Execute$ DBDiscard | SubAbility$ DBCleanup
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.IsTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Kicker {U}\nWhen you next cast an instant or sorcery spell this turn, conjure a duplicate of that spell into your hand. If this spell wasn't kicked, discard the duplicate at the beginning of your next end step.

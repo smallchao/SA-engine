@@ -1,0 +1,10 @@
+Name:Stunning Strike
+ManaCost:2 U
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, tap enchanted creature and remove it from combat.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ Enchanted
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy+nonLegendary | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ As long as enchanted creature isn't legendary, it doesn't untap during its controller's untap step.
+Oracle:Flash\nEnchant creature\nWhen this Aura enters, tap enchanted creature and remove it from combat.\nAs long as enchanted creature isn't legendary, it doesn't untap during its controller's untap step.

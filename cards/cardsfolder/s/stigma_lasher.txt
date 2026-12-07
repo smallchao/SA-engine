@@ -1,0 +1,9 @@
+Name:Stigma Lasher
+ManaCost:R R
+Types:Creature Elemental Shaman
+PT:2/2
+K:Wither
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | Execute$ TrigEffect | TriggerDescription$ Whenever this creature deals damage to a player, that player can't gain life for the rest of the game.
+SVar:TrigEffect:DB$ Effect | RememberObjects$ TriggeredTarget | StaticAbilities$ STNoGain | Duration$ Permanent
+SVar:STNoGain:Mode$ CantGainLife | ValidPlayer$ Player.IsRemembered | EffectZone$ Command | Description$ That player can't gain life for the rest of the game.
+Oracle:Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals damage to a player, that player can't gain life for the rest of the game.

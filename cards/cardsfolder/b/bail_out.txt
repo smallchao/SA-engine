@@ -1,0 +1,10 @@
+Name:Bail Out
+ManaCost:B
+Types:Instant
+K:Overload:2 B B
+A:SP$ Animate | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Triggers$ TrigDies | SpellDescription$ Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control. It deals 1 damage to each opponent."
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control. It deals 1 damage to each opponent.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | RememberChanged$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | DamageSource$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control. It deals 1 damage to each opponent."\nOverload {2}{B}{B}

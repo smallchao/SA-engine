@@ -1,0 +1,13 @@
+Name:Desert Warfare
+ManaCost:3 G
+Types:Enchantment
+T:Mode$ Sacrificed | ValidCard$ Desert.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ Whenever you sacrifice a Desert and whenever a Desert card is put into your graveyard from your hand or library, put that card onto the battlefield under your control at the beginning of your next end step.
+T:Mode$ ChangesZone | Origin$ Hand,Library | Destination$ Graveyard | ValidCard$ Desert.YouOwn | TriggerZones$ Battlefield | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ Whenever you sacrifice a Desert and whenever a Desert card is put into your graveyard from your hand or library, put that card onto the battlefield under your control at the beginning of your next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | RememberObjects$ TriggeredNewCardLKICopy | Execute$ TrigPut | TriggerDescription$ Put that card onto the battlefield under your control at the beginning of your next end step.
+SVar:TrigPut:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Desert.YouCtrl | PresentCompare$ GE5 | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, if you control five or more Deserts, create that many 1/1 red, green, and white Sand Warrior creature tokens. They gain haste.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ rgw_1_1_sand_warrior | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Animate | Defined$ Remembered | Keywords$ Haste | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Desert.YouCtrl
+Oracle:Whenever you sacrifice a Desert and whenever a Desert card is put into your graveyard from your hand or library, put that card onto the battlefield under your control at the beginning of your next end step.\nAt the beginning of combat on your turn, if you control five or more Deserts, create that many 1/1 red, green, and white Sand Warrior creature tokens. They gain haste.

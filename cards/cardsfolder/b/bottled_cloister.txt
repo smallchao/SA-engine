@@ -1,0 +1,9 @@
+Name:Bottled Cloister
+ManaCost:4
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of each opponent's upkeep, exile all cards from your hand face down.
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand | Destination$ Exile | ExileFaceDown$ True | RememberChanged$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn+ExiledWithSource | Origin$ Exile | Destination$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+Oracle:At the beginning of each opponent's upkeep, exile all cards from your hand face down.\nAt the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card.

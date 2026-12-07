@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="The decision loop: read pending(), pick from legal_actions(), submit(), receive events; repeat until GameOver">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#c99a3e"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif; fill: #dfe5ef; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 12.5px; fill: #9aa6bb; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #d9c38b; }
+    .n { font-size: 13px; font-weight: 800; fill: #0f1522; }
+  </style>
+  <rect width="1000" height="330" rx="20" fill="#0f1522"/>
+
+  <g>
+    <rect x="30" y="60" width="210" height="130" rx="14" fill="#1d2532" stroke="#46536a" stroke-width="1.5"/>
+    <circle cx="56" cy="86" r="13" fill="#e0b85c"/><text class="t n" x="51.5" y="91">1</text>
+    <text class="t m" x="78" y="91">pending()</text>
+    <text class="t s" x="50" y="122">Who must answer what:</text>
+    <text class="t s" x="50" y="142">Priority, DeclareAttackers,</text>
+    <text class="t s" x="50" y="162">PickTargets, Mulligan…</text>
+    <text class="t s" x="50" y="180">(12 kinds of decision)</text>
+
+    <rect x="270" y="60" width="210" height="130" rx="14" fill="#1d2532" stroke="#46536a" stroke-width="1.5"/>
+    <circle cx="296" cy="86" r="13" fill="#e0b85c"/><text class="t n" x="291.5" y="91">2</text>
+    <text class="t m" x="318" y="91">legal_actions()</text>
+    <text class="t s" x="290" y="122">The complete list of what</text>
+    <text class="t s" x="290" y="142">this player may do now.</text>
+    <text class="t s" x="290" y="162">UI and AI never guess rules.</text>
+
+    <rect x="510" y="60" width="210" height="130" rx="14" fill="#1f2734" stroke="#c99a3e" stroke-width="2"/>
+    <circle cx="536" cy="86" r="13" fill="#e0b85c"/><text class="t n" x="531.5" y="91">3</text>
+    <text class="t m" x="558" y="91">submit(p, a)</text>
+    <text class="t s" x="530" y="122">Engine runs until the next</text>
+    <text class="t s" x="530" y="142">decision: stack, triggers,</text>
+    <text class="t s" x="530" y="162">state-based actions, layers.</text>
+
+    <rect x="750" y="60" width="220" height="130" rx="14" fill="#1d2532" stroke="#46536a" stroke-width="1.5"/>
+    <circle cx="776" cy="86" r="13" fill="#e0b85c"/><text class="t n" x="771.5" y="91">4</text>
+    <text class="t m" x="798" y="91">Vec&lt;Event&gt;</text>
+    <text class="t s" x="770" y="122">What happened, in order.</text>
+    <text class="t s" x="770" y="142">Animate it, log it, send it.</text>
+    <text class="t m" x="770" y="170" font-size="12">view_for(seat)</text>
+  </g>
+
+  <path d="M240 125H264" stroke="#c99a3e" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M480 125H504" stroke="#c99a3e" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M720 125H744" stroke="#c99a3e" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M860 190V250H135V196" fill="none" stroke="#c99a3e" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+  <text class="t s" x="380" y="274">repeat until Decision::GameOver</text>
+  <text class="t s" x="30" y="36" font-size="13" fill="#8e9ab0" font-weight="700" letter-spacing="1.5">THE WHOLE API IN ONE LOOP</text>
+  <text class="t s" x="560" y="310">Same seed + same actions → identical game, byte for byte.</text>
+</svg>

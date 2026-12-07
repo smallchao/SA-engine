@@ -1,0 +1,13 @@
+Name:Mythos of Snapdax
+ManaCost:2 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChooseBranch | SubAbility$ DBCleanup | SpellDescription$ Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the permanents for each player instead.
+SVar:DBChooseBranch:DB$ Branch | BranchConditionSVar$ SpentBR | BranchConditionSVarCompare$ GE2 | TrueSubAbility$ DBYouChoose | FalseSubAbility$ DBTheyChoose
+SVar:SpentB:Count$EachSpentToCast.B/LimitMax.1
+SVar:SpentR:Count$EachSpentToCast.R/LimitMax.1
+SVar:SpentBR:Number$0/Plus.SpentB/Plus.SpentR
+SVar:DBYouChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.nonLand+ControlledBy RememberedPlayer | ChooseEach$ Artifact & Creature & Enchantment & Planeswalker | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBTheyChoose:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Permanent.nonLand+ControlledBy RememberedPlayer | ChooseEach$ Artifact & Creature & Enchantment & Planeswalker | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.nonLand+ControlledBy RememberedPlayer+!IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the permanents for each player instead.

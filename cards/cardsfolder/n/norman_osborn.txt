@@ -1,0 +1,20 @@
+Name:Norman Osborn
+ManaCost:1 U
+Types:Legendary Creature Human Scientist Villain
+PT:1/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ Norman Osborn can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigConnive | TriggerDescription$ Whenever Norman Osborn deals combat damage to a player, he connives.
+SVar:TrigConnive:DB$ Connive | Defined$ Self
+A:AB$ SetState | Cost$ 1 U B R | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform Norman Osborn. Activate only as a sorcery.
+AlternateMode:Modal
+Oracle:Norman Osborn can't be blocked.\nWhenever Norman Osborn deals combat damage to a player, he connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\n{1}{U}{B}{R}: Transform Norman Osborn. Activate only as a sorcery.
+ALTERNATE
+Name:Green Goblin
+ManaCost:1 U B R
+Types:Legendary Creature Goblin Human Villain
+PT:3/3
+K:Flying
+K:Menace
+S:Mode$ ReduceCost | ValidCard$ Card.YouCtrl+inZoneGraveyard | Type$ Spell | Activator$ You | EffectZone$ Battlefield | Amount$ 2 | Description$ Spells you cast from your graveyard cost {2} less to cast.
+S:Mode$ Continuous | Affected$ Card.nonLand+YouOwn | AffectedZone$ Graveyard | AddKeyword$ Mayhem:CardManaCost | Description$ Goblin Formula — Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost.
+Oracle:Flying, menace\nSpells you cast from your graveyard cost {2} less to cast.\nGoblin Formula — Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost. (You may cast a card from your graveyard for its mayhem cost if you discarded it this turn. Timing rules still apply.)

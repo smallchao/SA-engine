@@ -1,0 +1,8 @@
+Name:Seed of Hope
+ManaCost:G
+Types:Instant
+A:SP$ Mill | NumCards$ 2 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill two cards. You may put a permanent card from among the milled cards into your hand. You gain 2 life.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Permanent.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ 2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill two cards. You may put a permanent card from among the milled cards into your hand. You gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)

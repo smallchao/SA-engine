@@ -1,0 +1,10 @@
+Name:Wicked Guardian
+ManaCost:3 B
+Types:Creature Human Noble
+PT:4/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChoose | TriggerDescription$ When this creature enters, you may have it deal 2 damage to another creature you control. If you do, draw a card.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Creature.Other+YouCtrl | ChoiceTitle$ Choose another creature you control | RememberChosen$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ 2 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may have it deal 2 damage to another creature you control. If you do, draw a card.

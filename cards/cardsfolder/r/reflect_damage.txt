@@ -1,0 +1,10 @@
+Name:Reflect Damage
+ManaCost:3 R W
+Types:Instant
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage this turn, that damage is dealt to that source's controller instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RRedirect | SubAbility$ DBCleanup
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Card.IsRemembered | ReplaceWith$ DBRedirect | Description$ The next time a source of your choice would deal damage this turn, that damage is dealt to that source's controller instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ ReplacedSourceController | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The next time a source of your choice would deal damage this turn, that damage is dealt to that source's controller instead.

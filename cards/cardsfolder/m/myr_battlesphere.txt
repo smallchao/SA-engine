@@ -1,0 +1,15 @@
+Name:Myr Battlesphere
+ManaCost:7
+Types:Artifact Creature Myr Construct
+PT:4/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create four 1/1 colorless Myr artifact creature tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ 4 | TokenScript$ c_1_1_a_myr | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.
+SVar:TrigTap:DB$ ChooseCard | Defined$ You | Choices$ Myr.untapped+YouCtrl | Amount$ MaxMyr | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBTapMyr
+SVar:DBTapMyr:DB$ Tap | Defined$ Remembered | SubAbility$ DBPumpMyr
+SVar:DBPumpMyr:DB$ Pump | Defined$ Self | NumAtt$ +X | Duration$ UntilEndOfTurn | SubAbility$ DBDmgMyr
+SVar:DBDmgMyr:DB$ DealDamage | Defined$ TriggeredDefender | NumDmg$ X | SubAbility$ DBCleanMyr
+SVar:DBCleanMyr:DB$ Cleanup | ClearRemembered$ True
+SVar:MaxMyr:Count$Valid Myr.untapped+YouCtrl
+SVar:X:Count$RememberedSize
+Oracle:When this creature enters, create four 1/1 colorless Myr artifact creature tokens.\nWhenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.

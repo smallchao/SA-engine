@@ -1,0 +1,12 @@
+Name:Nashi, Searcher in the Dark
+ManaCost:U B
+Types:Legendary Creature Rat Ninja Wizard
+PT:2/2
+K:Menace
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigMill | TriggerDescription$ Whenever Nashi deals combat damage to a player, you mill that many cards. You may put any number of legendary and/or enchantment cards from among them into your hand. If you put no cards into your hand this way, put a +1/+1 counter on Nashi.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ X | RememberMilled$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.IsRemembered+Legendary,Card.IsRemembered+Enchantment | AnyNumber$ True | ForgetOtherRemembered$ True | RememberChanged$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggerCount$DamageAmount
+Oracle:Menace\nWhenever Nashi deals combat damage to a player, you mill that many cards. You may put any number of legendary and/or enchantment cards from among them into your hand. If you put no cards into your hand this way, put a +1/+1 counter on Nashi.

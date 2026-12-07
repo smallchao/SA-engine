@@ -1,0 +1,12 @@
+Name:Ertai Resurrected
+ManaCost:2 U B
+Types:Legendary Creature Phyrexian Human Wizard
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Ertai Resurrected enters, choose up to one — • Counter target spell, activated ability, or triggered ability. Its controller draws a card. • Destroy another target creature or planeswalker. Its controller draws a card.
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounter,DBDestroy | CharmNum$ 1 | MinCharmNum$ 0
+SVar:DBCounter:DB$ Counter | TargetType$ Spell,Activated,Triggered | ValidTgts$ Card,Activated,Triggered | TgtPrompt$ Select target spell, activated ability, or triggered ability | SubAbility$ DBDraw | SpellDescription$ Counter target spell, activated ability, or triggered ability. Its controller draws a card.
+SVar:DBDraw:DB$ Draw | Defined$ TargetedController | NumCards$ 1
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.Other,Planeswalker.Other | TgtPrompt$ Select another target creature or planeswalker | SubAbility$ DBDraw2 | SpellDescription$ Destroy another target creature or planeswalker. Its controller draws a card.
+SVar:DBDraw2:DB$ Draw | Defined$ TargetedController | NumCards$ 1
+Oracle:Flash\nWhen Ertai Resurrected enters, choose up to one —\n• Counter target spell, activated ability, or triggered ability. Its controller draws a card.\n• Destroy another target creature or planeswalker. Its controller draws a card.

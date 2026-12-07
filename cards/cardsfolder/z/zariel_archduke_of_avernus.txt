@@ -1,0 +1,11 @@
+Name:Zariel, Archduke of Avernus
+ManaCost:2 R R
+Types:Legendary Planeswalker Zariel
+Loyalty:4
+A:AB$ PumpAll | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | KW$ Haste | SpellDescription$ [+1]: Creatures you control get +1/+0 and gain haste until end of turn.
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You | SpellDescription$ [0]: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Zariel, Archduke of Avernus | Triggers$ TrigCombat | Duration$ Permanent | SpellDescription$ [-6]: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."
+SVar:TrigCombat:Mode$ Phase | Phase$ EndCombat | ValidPlayer$ You | TriggerZones$ Command | FirstCombat$ True | Execute$ DBPhase | TriggerDescription$ At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase.
+SVar:DBPhase:DB$ Untap | ValidTgts$ Creature.YouCtrl | SubAbility$ DBAddPhase
+SVar:DBAddPhase:DB$ AddPhase | ExtraPhase$ Combat
+Oracle:[+1]: Creatures you control get +1/+0 and gain haste until end of turn.\n[0]: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."\n[−6]: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."

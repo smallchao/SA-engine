@@ -1,0 +1,12 @@
+Name:Longtusk Stalker
+ManaCost:G
+Types:Creature Cat
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ Whenever this creature enters or attacks, you get {E}.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigEnergy | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, you get {E}.
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 1
+A:AB$ Pump | Cost$ PayEnergy<2> | Defined$ Self | NumAtt$ +1 | Duration$ Perpetual | PumpZone$ Battlefield,Exile | SubAbility$ DBHand | SpellDescription$ This creature perpetually gets +1/+0. You may choose a creature card in your hand. If you do, that card perpetually gets +1/+0.
+SVar:DBHand:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Amount$ 1 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | NumAtt$ +1 | Duration$ Perpetual | PumpZone$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature enters or attacks, you get {E}.\nPay {E}{E}: this creature perpetually gets +1/+0. You may choose a creature card in your hand. If you do, that card perpetually gets +1/+0.

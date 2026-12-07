@@ -1,0 +1,13 @@
+Name:Alania, Divergent Storm
+ManaCost:3 U R
+Types:Legendary Creature Otter Wizard
+PT:3/5
+T:Mode$ SpellCast | ValidCard$ Instant | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ InstCount | SVarCompare$ EQ1 | OptionalDecider$ You | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.
+T:Mode$ SpellCast | ValidCard$ Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ SorcCount | SVarCompare$ EQ1 | OptionalDecider$ You | Execute$ TrigCopy | Secondary$ True | TriggerDescription$ Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.
+T:Mode$ SpellCast | ValidCard$ Otter.Other | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ OtterCount | SVarCompare$ EQ1 | OptionalDecider$ You | Execute$ TrigCopy | Secondary$ True | TriggerDescription$ Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.
+SVar:InstCount:Count$ThisTurnCast_Instant.YouCtrl
+SVar:SorcCount:Count$ThisTurnCast_Sorcery.YouCtrl
+SVar:OtterCount:Count$ThisTurnCast_Otter.YouCtrl+Other
+SVar:TrigCopy:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 1 | SubAbility$ DBCopySpell
+SVar:DBCopySpell:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.

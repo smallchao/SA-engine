@@ -1,0 +1,9 @@
+Name:Geothermal Kami
+ManaCost:3 G
+Types:Creature Spirit
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters, you may return an enchantment you control to its owner's hand. If you do, you gain 3 life.
+SVar:TrigReturn:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | ChangeType$ Enchantment.YouCtrl | ChangeNum$ 1 | Optional$ True | RememberChanged$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may return an enchantment you control to its owner's hand. If you do, you gain 3 life.

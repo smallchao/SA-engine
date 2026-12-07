@@ -1,0 +1,8 @@
+Name:Nine-Ringed Bo
+ManaCost:3
+Types:Artifact
+A:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.Spirit | TgtPrompt$ Select target Spirit creature | NumDmg$ 1 | SubAbility$ DBEffect | SpellDescription$ This artifact deals 1 damage to target Spirit creature. If that creature would die this turn, exile it instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RExile | Duration$ UntilEndOfTurn | ExileOnMoved$ Battlefield
+SVar:RExile:Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If that creature would die this turn, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:{T}: This artifact deals 1 damage to target Spirit creature. If that creature would die this turn, exile it instead.

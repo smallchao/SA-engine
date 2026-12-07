@@ -1,0 +1,13 @@
+Name:Noxious Vapors
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ RevealHand | Defined$ Player | SubAbility$ DBRepeat | SpellDescription$ Each player reveals their hand, chooses one card of each color from it, then discards all other nonland cards.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBWhite | SubAbility$ DBCleanup
+SVar:DBWhite:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.White+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBBlue
+SVar:DBBlue:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Blue+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBBlack
+SVar:DBBlack:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Black+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBRed
+SVar:DBRed:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Red+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBGreen
+SVar:DBGreen:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Green+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ ChangeZoneAll | ChangeType$ Card.nonLand+!IsImprinted+OwnedBy RememberedPlayer | Origin$ Hand | Destination$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Each player reveals their hand, chooses one card of each color from it, then discards all other nonland cards.

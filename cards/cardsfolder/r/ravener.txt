@@ -1,0 +1,11 @@
+Name:Ravener
+ManaCost:X G U
+Types:Creature Tyranid
+PT:0/0
+K:Flash
+K:Ravenous
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttack | TriggerDescription$ When this creature enters, target creature attacks target opponent this turn if able.
+SVar:TrigAttack:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RememberObjects$ ParentTarget & Targeted | StaticAbilities$ STAttack
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Remembered | Description$ Target creature attacks target opponent this turn if able.
+Oracle:Flash\nRavenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nWhen this creature enters, target creature attacks target opponent this turn if able.

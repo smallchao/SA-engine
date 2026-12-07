@@ -1,0 +1,9 @@
+Name:Boseiju, Who Endures
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+A:AB$ Destroy | Cost$ 1 G Discard<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Artifact.OppCtrl,Enchantment.OppCtrl,Land.nonBasic+OppCtrl | TgtPrompt$ Select target artifact, enchantment, or nonbasic land an opponent controls | PrecostDesc$ Channel — | SubAbility$ DBSearch | SpellDescription$ Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.hasABasicLandType | DefinedPlayer$ TargetedController | Chooser$ TargetedController | Optional$ True
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated.!ManaAbility | Amount$ X | EffectZone$ All | Description$ This ability costs {1} less to activate for each legendary creature you control.
+SVar:X:Count$Valid Creature.Legendary+YouCtrl
+Oracle:{T}: Add {G}.\nChannel — {1}{G}, Discard this card: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.

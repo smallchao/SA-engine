@@ -1,0 +1,10 @@
+Name:Perception Bobblehead
+ManaCost:3
+Types:Artifact Bobblehead
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ Dig | Cost$ 3 T | DigNum$ X | ChangeNum$ 1 | Optional$ True | ChangeValid$ Card.nonLand+cmcLE3 | DestinationZone$ Exile | RememberChanged$ True | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SubAbility$ DBPlay | SpellDescription$ Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.
+SVar:DBPlay:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Bobblehead.YouCtrl
+Oracle:{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.

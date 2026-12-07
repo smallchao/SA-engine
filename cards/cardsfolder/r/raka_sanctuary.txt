@@ -1,0 +1,12 @@
+Name:Raka Sanctuary
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ S | SVarCompare$ GE1 | Execute$ TrigDmg | TriggerDescription$ At the beginning of your upkeep, if you control a white or blue permanent, this enchantment deals 1 damage to target creature. If you control a white permanent and a blue permanent, this enchantment deals 3 damage instead.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X
+SVar:W:Count$Valid Permanent.White+YouCtrl
+SVar:U:Count$Valid Permanent.Blue+YouCtrl
+SVar:Wb:Count$Compare W GE1.1.0
+SVar:Ub:Count$Compare U GE1.1.0
+SVar:S:SVar$Wb/Plus.Ub
+SVar:X:Count$Compare S GE2.3.1
+Oracle:At the beginning of your upkeep, if you control a white or blue permanent, this enchantment deals 1 damage to target creature. If you control a white permanent and a blue permanent, this enchantment deals 3 damage instead.

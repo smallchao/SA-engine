@@ -1,0 +1,9 @@
+Name:Merfolk Trickster
+ManaCost:U U
+Types:Creature Merfolk Wizard
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBLose
+SVar:DBLose:DB$ Animate | Defined$ Targeted | RemoveAllAbilities$ True
+Oracle:Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.

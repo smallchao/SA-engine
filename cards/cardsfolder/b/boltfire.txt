@@ -1,0 +1,8 @@
+Name:Boltfire
+ManaCost:R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ Boltfire deals 2 damage to any target.
+S:Mode$ Continuous | EffectZone$ Exile | Affected$ Card.Self | AffectedZone$ Exile | MayPlay$ True | MayPlayAltManaCost$ 4 R | Description$ Flashforward {4}{R} (You may cast this card from exile for its flashforward cost. Then put it on the bottom of your library.)
+R:Event$ Moved | ValidCard$ Card.Self+wasCastFromExile | Origin$ Stack | Destination$ Graveyard | ActiveZones$ Stack | ReplaceWith$ DBBottom | Description$ Then put it on the bottom of your library.
+SVar:DBBottom:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Library | LibraryPosition$ -1
+Oracle:Boltfire deals 2 damage to any target.\nFlashforward {4}{R} (You may cast this card from exile for its flashforward cost. Then put it on the bottom of your library.)

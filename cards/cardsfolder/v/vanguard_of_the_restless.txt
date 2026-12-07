@@ -1,0 +1,10 @@
+Name:Vanguard of the Restless
+ManaCost:2 W
+Types:Creature Spirit Knight
+PT:2/2
+K:Flying
+S:Mode$ Continuous | Affected$ Creature.Spirit+YouCtrl | AddPower$ X | AddToughness$ X | Description$ Spirits you control get +1/+1 for each time you've cast your commander from the command zone this game.
+SVar:X:Count$TotalCommanderCastFromCommandZone
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Spirit.YouCtrl | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ Whenever a Spirit you control enters, you may pay {2}{W}. If you do, return this card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | UnlessCost$ 2 W | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Flying\nSpirits you control get +1/+1 for each time you've cast your commander from the command zone this game.\nWhenever a Spirit you control enters, you may pay {2}{W}. If you do, return this card from your graveyard to the battlefield.

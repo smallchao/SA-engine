@@ -1,0 +1,8 @@
+Name:Zygon Infiltrator
+ManaCost:2 U
+Types:Creature Alien Shapeshifter Soldier
+PT:3/2
+A:AB$ Tap | Cost$ 2 U | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | SorcerySpeed$ True | SubAbility$ DBStun | SpellDescription$ Body-print — Tap another target creature and put a stun counter on it. This creature becomes a copy of that creature for as long as that creature remains tapped. Activate only as a sorcery. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Targeted | CloneTarget$ Self | Duration$ UntilTargetedUntaps
+Oracle:Body-print — {2}{U}: Tap another target creature and put a stun counter on it. This creature becomes a copy of that creature for as long as that creature remains tapped. Activate only as a sorcery. (If a permanent with a stun counter would become untapped, remove one from it instead.)

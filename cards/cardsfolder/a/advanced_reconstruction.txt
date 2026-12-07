@@ -1,0 +1,15 @@
+Name:Advanced Reconstruction
+ManaCost:3 R
+Types:Enchantment Class
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your first main phase, mill a card, then exile a card from your graveyard at random. You may play the exiled card this turn.
+SVar:TrigMill:DB$ Mill | NumCards$ 1 | Defined$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn | AtRandom$ True | Hidden$ True | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play the exiled card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Class:2:1 R:AddTrigger$ TrigLeave
+SVar:TrigLeave:Mode$ ChangesZoneAll | Origin$ Graveyard | ValidCards$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ DBDmg | TriggerDescription$ Whenever one or more cards leave your graveyard, this Class deals 2 damage to each opponent.
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2
+K:Class:3:1 R:AddStaticAbility$ STCheap
+SVar:STCheap:Mode$ ReduceCost | ValidCard$ Card.!inZoneHand | Type$ Spell | Activator$ You | Amount$ 2 | Description$ Spells you cast from anywhere other than your hand cost {2} less to cast.
+Oracle:(Gain the next level as a sorcery to add its ability.)\nAt the beginning of your first main phase, mill a card, then exile a card from your graveyard at random. You may play the exiled card this turn.\n{1}{R}: Level 2\nWhenever one or more cards leave your graveyard, this Class deals 2 damage to each opponent.\n{1}{R}: Level 3\nSpells you cast from anywhere other than your hand cost {2} less to cast.

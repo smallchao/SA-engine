@@ -1,0 +1,9 @@
+Name:Vigorspore Wurm
+ManaCost:5 G
+Types:Creature Wurm
+PT:6/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Undergrowth — When this creature enters, target creature gains vigilance and gets +X/+X until end of turn, where X is the number of creature cards in your graveyard.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ +X | NumDef$ +X | KW$ Vigilance
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+S:Mode$ MinMaxBlocker | ValidCard$ Card.Self | Max$ 1 | Description$ This creature can't be blocked by more than one creature.
+Oracle:Undergrowth — When this creature enters, target creature gains vigilance and gets +X/+X until end of turn, where X is the number of creature cards in your graveyard.\nThis creature can't be blocked by more than one creature.

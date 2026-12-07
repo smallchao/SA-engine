@@ -1,0 +1,11 @@
+Name:Filigree Vector
+ManaCost:3 W
+Types:Artifact Creature Phyrexian Construct
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ When this creature enters, put a +1/+1 counter on each of any number of target creatures and a charge counter on each of any number of target artifacts.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target creatures | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBCharge
+SVar:DBCharge:DB$ PutCounter | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target artifacts | CounterType$ CHARGE | CounterNum$ 1
+SVar:X:Count$Valid Creature
+SVar:Y:Count$Valid Artifact
+A:AB$ Proliferate | Cost$ 1 T Sac<1/Artifact.Other/another artifact> | SpellDescription$ Proliferate.
+Oracle:When this creature enters, put a +1/+1 counter on each of any number of target creatures and a charge counter on each of any number of target artifacts.\n{1}, {T}, Sacrifice another artifact: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)

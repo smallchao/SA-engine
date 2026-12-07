@@ -1,0 +1,9 @@
+Name:Thieves' Guild Enforcer
+ManaCost:B
+Types:Creature Human Rogue
+PT:1/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Rogue.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever this creature or another Rogue you control enters, each opponent mills two cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player.Opponent | NumCards$ 2
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddToughness$ 1 | AddKeyword$ Deathtouch | IsPresent$ Player.Opponent+HasCardsInGraveyard_Card_GE8 | PresentCompare$ GE1 | Description$ As long as an opponent has eight or more cards in their graveyard, this creature gets +2/+1 and has deathtouch.
+Oracle:Flash\nWhenever this creature or another Rogue you control enters, each opponent mills two cards.\nAs long as an opponent has eight or more cards in their graveyard, this creature gets +2/+1 and has deathtouch.

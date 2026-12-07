@@ -1,0 +1,10 @@
+Name:Morphic Tide
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ When you encounter Morphic Tide, each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, land, and planeswalker cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library in any order.
+SVar:TrigChaos:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZoneAll | ChangeType$ Permanent.RememberedPlayerOwn | Origin$ Battlefield | Destination$ Library | Shuffle$ True | RememberChanged$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ Dig | Defined$ Remembered | DigNum$ X | DestinationZone$ Battlefield | ChangeType$ Artifact,Creature,Land,Planeswalker,Enchantment | ChangeNum$ All | DestinationZone2$ Library | LibraryPosition2$ -1 | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize/Minus.1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you encounter Morphic Tide, each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, land, and planeswalker cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library in any order. (Then planeswalk away from this phenomenon.)

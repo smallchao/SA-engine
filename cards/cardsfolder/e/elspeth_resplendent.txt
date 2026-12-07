@@ -1,0 +1,13 @@
+Name:Elspeth Resplendent
+ManaCost:3 W W
+Types:Legendary Planeswalker Elspeth
+Loyalty:5
+A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBChoice | SpellDescription$ Choose up to one target creature. Put a +1/+1 counter and a counter from among flying, first strike, lifelink, or vigilance on it.
+SVar:DBChoice:DB$ GenericChoice | Defined$ You | Choices$ DBFly,DBFirst,DBLife,DBVig | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1
+SVar:DBFly:DB$ PutCounter | Defined$ Targeted | CounterType$ Flying | CounterNum$ 1 | SpellDescription$ Flying
+SVar:DBFirst:DB$ PutCounter | Defined$ Targeted | CounterType$ First Strike | CounterNum$ 1 | SpellDescription$ First strike
+SVar:DBLife:DB$ PutCounter | Defined$ Targeted | CounterType$ Lifelink | CounterNum$ 1 | SpellDescription$ Lifelink
+SVar:DBVig:DB$ PutCounter | Defined$ Targeted | CounterType$ Vigilance | CounterNum$ 1 | SpellDescription$ Vigilance
+A:AB$ Dig | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | DigNum$ 7 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Permanent.cmcLE3 | DestinationZone$ Battlefield | WithCounters$ SHIELD | RestRandomOrder$ True | SpellDescription$ Look at the top seven cards of your library. You may put a permanent card with mana value 3 or less from among them onto the battlefield with a shield counter on it. Put the rest on the bottom of your library in a random order.
+A:AB$ Token | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | TokenAmount$ 5 | TokenScript$ w_3_3_angel_flying | TokenOwner$ You | SpellDescription$ Create five 3/3 white Angel creature tokens with flying.
+Oracle:[+1]: Choose up to one target creature. Put a +1/+1 counter and a counter from among flying, first strike, lifelink, or vigilance on it.\n[−3]: Look at the top seven cards of your library. You may put a permanent card with mana value 3 or less from among them onto the battlefield with a shield counter on it. Put the rest on the bottom of your library in a random order.\n[−7]: Create five 3/3 white Angel creature tokens with flying.

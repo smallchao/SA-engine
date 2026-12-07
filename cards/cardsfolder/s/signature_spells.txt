@@ -1,0 +1,10 @@
+Name:Signature Spells
+ManaCost:4 U U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When Signature Spells enters the battlefield, seek two instant and/or sorcery cards with mana value 3, then exile them.
+SVar:TrigSeek:DB$ Seek | Defined$ You | Num$ 2 | Type$ Instant.cmcEQ3,Sorcery.cmcEQ3 | RememberFound$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPlay | TriggerDescription$ At the beginning of your upkeep, you may copy a card exiled with Signature Spells. You may cast the copy without paying its mana cost.
+SVar:TrigPlay:DB$ Play | Defined$ ExiledWith | Amount$ 1 | CopyCard$ True | WithoutManaCost$ True | Optional$ True
+Oracle:When Signature Spells enters the battlefield, seek two instant and/or sorcery cards with mana value 3, then exile them.\nAt the beginning of your upkeep, you may copy a card exiled with Signature Spells. You may cast the copy without paying its mana cost.

@@ -1,0 +1,9 @@
+Name:Seismic Tutelage
+ManaCost:3 G
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this Aura enters, put a +1/+1 counter on enchanted creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Enchanted | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ Whenever enchanted creature attacks, double the number of +1/+1 counters on it.
+SVar:TrigDouble:DB$ MultiplyCounter | Defined$ TriggeredAttacker | CounterType$ P1P1
+Oracle:Enchant creature\nWhen this Aura enters, put a +1/+1 counter on enchanted creature.\nWhenever enchanted creature attacks, double the number of +1/+1 counters on it.

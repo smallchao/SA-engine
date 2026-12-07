@@ -1,0 +1,9 @@
+Name:Shisato, Whispering Hunter
+ManaCost:3 G
+Types:Legendary Creature Snake Warrior
+PT:2/2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice a Snake.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Snake
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSkip | TriggerDescription$ Whenever Shisato deals combat damage to a player, that player skips their next untap step.
+SVar:TrigSkip:DB$ SkipPhase | Defined$ TriggeredTarget | Step$ Untap
+Oracle:At the beginning of your upkeep, sacrifice a Snake.\nWhenever Shisato deals combat damage to a player, that player skips their next untap step.

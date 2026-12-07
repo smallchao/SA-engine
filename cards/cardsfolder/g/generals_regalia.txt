@@ -1,0 +1,10 @@
+Name:General's Regalia
+ManaCost:3
+Types:Artifact
+A:AB$ ChooseSource | Cost$ 3 | Choices$ Card | RememberChosen$ True | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature you control instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RRedirect | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBRedirect | Description$ The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature you control instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Imprinted | VarType$ Card | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{3}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature you control instead.

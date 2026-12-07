@@ -1,0 +1,10 @@
+Name:Lotuslight Dancers
+ManaCost:2 B G U
+Types:Creature Zombie Bard
+PT:3/6
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlack | TriggerDescription$ When this creature enters, search your library for a black card, a green card, and a blue card. Put those cards into your graveyard, then shuffle.
+SVar:TrigBlack:DB$ ChangeZone | Origin$ Library | Destination$ Graveyard | ChangeType$ Card.Black | ChangeNum$ 1 | Shuffle$ False | SubAbility$ DBGreen
+SVar:DBGreen:DB$ ChangeZone | Origin$ Library | Destination$ Graveyard | ChangeType$ Card.Green | ChangeNum$ 1 | Shuffle$ False | SubAbility$ DBBlue
+SVar:DBBlue:DB$ ChangeZone | Origin$ Library | Destination$ Graveyard | ChangeType$ Card.Blue | ChangeNum$ 1
+Oracle:Lifelink\nWhen this creature enters, search your library for a black card, a green card, and a blue card. Put those cards into your graveyard, then shuffle.

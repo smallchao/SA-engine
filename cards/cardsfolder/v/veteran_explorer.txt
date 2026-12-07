@@ -1,0 +1,8 @@
+Name:Veteran Explorer
+ManaCost:G
+Types:Creature Human Soldier Scout
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.
+SVar:TrigSearch:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | DefinedPlayer$ RememberedPlayer | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | ChangeNum$ 2 | Optional$ True
+Oracle:When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.

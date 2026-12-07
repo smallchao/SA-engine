@@ -1,0 +1,21 @@
+Name:Azusa's Many Journeys
+ManaCost:1 G
+Types:Enchantment Saga
+K:Chapter:3:DBLand,DBGain,DBExile
+SVar:DBLand:DB$ Effect | StaticAbilities$ ExtraLand | Duration$ EndOfTurn | SpellDescription$ You may play an additional land this turn.
+SVar:ExtraLand:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | EffectZone$ Command | Description$ You may play an additional land this turn.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — You may play an additional land this turn.\nII — You gain 3 life.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Likeness of the Seeker
+ManaCost:no cost
+Types:Enchantment Creature Human Monk
+Colors:green
+PT:3/3
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ TrigUntap | TriggerDescription$ Whenever this creature becomes blocked, untap up to three lands you control.
+SVar:TrigUntap:DB$ Untap | UntapUpTo$ True | UntapType$ Land.YouCtrl | Amount$ 3 | Defined$ You
+Oracle:Whenever this creature becomes blocked, untap up to three lands you control.

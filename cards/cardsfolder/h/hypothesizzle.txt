@@ -1,0 +1,9 @@
+Name:Hypothesizzle
+ManaCost:3 U R
+Types:Instant
+A:SP$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards. Then you may discard a nonland card. When you do, Hypothesizzle deals 4 damage to target creature.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.nonLand | Optional$ True | RememberDiscarded$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBDmg | TriggerDescription$ When you do, Hypothesizzle deals 4 damage to target creature. | SubAbility$ DBCleanup
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 4
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Draw two cards. Then you may discard a nonland card. When you do, Hypothesizzle deals 4 damage to target creature.

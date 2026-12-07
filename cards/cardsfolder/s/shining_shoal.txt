@@ -1,0 +1,11 @@
+Name:Shining Shoal
+ManaCost:X W W
+Types:Instant Arcane
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ ExileFromHand<1/Card.White+cmcEQX> | Description$ You may exile a white card with mana value X from your hand rather than pay this spell's mana cost.
+A:SP$ ChooseSource | Defined$ You | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.
+SVar:DBEffect:DB$ Effect | ValidTgts$ Any | RememberObjects$ Remembered | ReplacementEffects$ RSplit | SubAbility$ DBCleanup
+SVar:RSplit:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You,Creature.YouCtrl | ReplaceWith$ DBSplit
+SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Targeted | VarName$ X
+SVar:X:Count$xPaid
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may exile a white card with mana value X from your hand rather than pay this spell's mana cost.\nThe next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.

@@ -1,0 +1,11 @@
+Name:Dawnbreak Reclaimer
+ManaCost:4 W W
+Types:Creature Angel
+PT:5/5
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.OppOwn | ChoiceZone$ Graveyard | Amount$ 1 | RememberChosen$ True | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChooseCard | Defined$ RememberedOwner | Choices$ Creature.YouOwn | ChoiceZone$ Graveyard | Amount$ 1 | RememberChosen$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Battlefield | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nAt the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.

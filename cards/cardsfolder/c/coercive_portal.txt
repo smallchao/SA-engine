@@ -1,0 +1,9 @@
+Name:Coercive Portal
+ManaCost:4
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigVote | TriggerDescription$ Will of the council — At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.
+SVar:TrigVote:DB$ Vote | Defined$ Player | Choices$ DBCarnage,DBHomage | VoteTiedAbility$ DBHomage
+SVar:DBCarnage:DB$ Sacrifice | Defined$ Self | SubAbility$ DBDestroy | SpellDescription$ Carnage
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Permanent.nonLand
+SVar:DBHomage:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Homage
+Oracle:Will of the council — At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the vote is tied, draw a card.

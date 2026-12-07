@@ -1,0 +1,12 @@
+Name:The Curse of Fenric
+ManaCost:2 G W
+Types:Enchantment Saga
+K:Chapter:3:Chap1,Chap2,Chap3
+SVar:Chap1:DB$ Destroy | ValidTgts$ Creature | TargetMin$ 0 | TargetsForEachPlayer$ True | TgtPrompt$ For each player, select up to one target creature that player controls | RememberDestroyed$ True | SubAbility$ DBTokEach | SpellDescription$ For each player, destroy up to one target creature that player controls. For each creature destroyed this way, its controller creates a 3/3 green Mutant creature token with deathtouch.
+SVar:DBTokEach:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBTok | SubAbility$ DBCleanup
+SVar:DBTok:DB$ Token | TokenAmount$ 1 | TokenScript$ g_3_3_mutant_deathtouch | TokenOwner$ RememberedController
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Chap2:DB$ Animate | ValidTgts$ Creature.nonToken | TgtPrompt$ Select target nontoken creature | Power$ 6 | Toughness$ 6 | Types$ Legendary,Horror,Creature | Name$ Fenric | RemoveAllAbilities$ True | Duration$ Permanent | SpellDescription$ Target nontoken creature becomes a 6/6 legendary Horror creature named Fenric and loses all abilities.
+SVar:Chap3:DB$ Fight | ValidTgts$ Mutant | TgtPrompt$ Select target Mutant | SubAbility$ Chap3Fight | SpellDescription$ Target Mutant fights another target creature named Fenric.
+SVar:Chap3Fight:DB$ Fight | Defined$ Targeted | ValidTgts$ Creature.namedFenric | TargetUnique$ True | TgtPrompt$ Select another target creature named Fenric
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — For each player, destroy up to one target creature that player controls. For each creature destroyed this way, its controller creates a 3/3 green Mutant creature token with deathtouch.\nII — Target nontoken creature becomes a 6/6 legendary Horror creature named Fenric and loses all abilities.\nIII — Target Mutant fights another target creature named Fenric.

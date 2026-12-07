@@ -1,0 +1,13 @@
+Name:Urza, Lord High Artificer
+ManaCost:2 U U
+Types:Legendary Creature Human Artificer
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+SVar:TrigToken:DB$ Token | TokenScript$ c_0_0_a_construct_artifact_count | TokenOwner$ You
+A:AB$ Mana | Cost$ tapXType<1/Artifact/artifact> | Produced$ U | SpellDescription$ Add {U}.
+A:AB$ Shuffle | Cost$ 5 | Defined$ You | SubAbility$ DBExile | SpellDescription$ Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.
+SVar:DBExile:DB$ Dig | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayAltManaCost$ 0 | EffectZone$ Command | Description$ Until end of turn, you may play that card without paying its mana cost.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Urza enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."\nTap an untapped artifact you control: Add {U}.\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.

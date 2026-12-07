@@ -1,0 +1,7 @@
+Name:Feywild Visitor
+ManaCost:2 U
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigToken | Description$ Commander creatures you own have "Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying."
+SVar:TrigToken:Mode$ DamageDoneOnce | ValidSource$ Creature.nonToken+YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBToken | TriggerDescription$ Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_faerie_dragon_flying | TokenOwner$ You
+Oracle:Commander creatures you own have "Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying."

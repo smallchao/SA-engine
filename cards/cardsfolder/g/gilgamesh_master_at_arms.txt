@@ -1,0 +1,12 @@
+Name:Gilgamesh, Master-at-Arms
+ManaCost:4 R R
+Types:Legendary Creature Human Samurai
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.
+SVar:TrigDig:DB$ Dig | DigNum$ 6 | ChangeValid$ Equipment | ChangeNum$ 6 | Optional$ True | DestinationZone$ Battlefield | RestRandomOrder$ True | RememberChanged$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionPresent$ Card.IsRemembered | RememberObjects$ Remembered | Execute$ DBPickEq | SubAbility$ DBCleanup | TriggerDescription$ When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.
+SVar:DBPickEq:DB$ ChooseCard | Choices$ Card.IsRemembered | Optional$ True | RememberChosen$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Remembered | Choices$ Samurai.YouCtrl | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.

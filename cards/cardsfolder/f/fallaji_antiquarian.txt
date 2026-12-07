@@ -1,0 +1,10 @@
+Name:Fallaji Antiquarian
+ManaCost:3 R
+Types:Creature Human Artificer
+PT:3/3
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Fallaji Antiquarian enters, conjure a duplicate of another target nontoken creature or artifact you control into your graveyard. The duplicate perpetually gains unearth {1}{R}.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | ValidTgts$ Creature.Other+YouCtrl+nonToken,Artifact.Other+YouCtrl+nonToken | TgtPrompt$ Select another target nontoken creature or artifact you control | DefinedName$ Targeted | Zone$ Graveyard | RememberMade$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Unearth:1 R | Duration$ Perpetual | PumpZone$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nWhen Fallaji Antiquarian enters, conjure a duplicate of another target nontoken creature or artifact you control into your graveyard. The duplicate perpetually gains unearth {1}{R}.

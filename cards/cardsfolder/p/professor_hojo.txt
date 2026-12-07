@@ -1,0 +1,9 @@
+Name:Professor Hojo
+ManaCost:1 G
+Types:Legendary Creature Human Scientist
+PT:2/2
+S:Mode$ ReduceCost | ValidCard$ Card | Type$ Ability | ValidSpell$ Activated | Activator$ You | PlayerTurn$ True | ValidTarget$ Creature.YouCtrl | CheckSVar$ ActCount | SVarCompare$ LE1 | Amount$ 2 | Description$ The first activated ability you activate during your turn that targets a creature you control costs {2} less to activate.
+SVar:ActCount:Count$ThisTurnActivated_Activated.YouCtrl
+T:Mode$ BecomesTarget | ValidTarget$ Creature.YouCtrl | ValidSource$ Activated | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever one or more creatures you control become the target of an activated ability, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:The first activated ability you activate during your turn that targets a creature you control costs {2} less to activate.\nWhenever one or more creatures you control become the target of an activated ability, draw a card. This ability triggers only once each turn.

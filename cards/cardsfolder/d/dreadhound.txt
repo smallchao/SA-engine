@@ -1,0 +1,9 @@
+Name:Dreadhound
+ManaCost:4 B B
+Types:Creature Demon Dog
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, mill three cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 3
+T:Mode$ ChangesZone | Origin$ Battlefield,Library | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+Oracle:When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\nWhenever a creature dies or a creature card is put into a graveyard from a library, each opponent loses 1 life.

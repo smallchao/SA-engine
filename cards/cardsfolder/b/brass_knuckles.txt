@@ -1,0 +1,9 @@
+Name:Brass Knuckles
+ManaCost:4
+Types:Artifact Equipment
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigCopy | TriggerDescription$ When you cast this spell, copy it.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Double Strike | CheckSVar$ X | SVarCompare$ GE2 | Description$ Equipped creature has double strike as long as two or more Equipment are attached to it.
+SVar:X:Count$Valid Equipment.AttachedTo Equipped
+K:Equip:1
+Oracle:When you cast this spell, copy it. (The copy becomes a token.)\nEquipped creature has double strike as long as two or more Equipment are attached to it.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

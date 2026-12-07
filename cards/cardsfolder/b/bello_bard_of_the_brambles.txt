@@ -1,0 +1,8 @@
+Name:Bello, Bard of the Brambles
+ManaCost:1 R G
+Types:Legendary Creature Raccoon Bard
+PT:3/3
+S:Mode$ Continuous | Affected$ Artifact.nonEquipment+YouCtrl+cmcGE4,Enchantment.nonAura+YouCtrl+cmcGE4 | Condition$ PlayerTurn | AddType$ Creature & Elemental | SetPower$ 4 | SetToughness$ 4 | AddKeyword$ Indestructible & Haste | AddTrigger$ TrigDraw | Description$ During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and "Whenever this creature deals combat damage to a player, draw a card."
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:During your turn, each non-Equipment artifact and non-Aura enchantment you control with mana value 4 or greater is a 4/4 Elemental creature in addition to its other types and has indestructible, haste, and "Whenever this creature deals combat damage to a player, draw a card."

@@ -1,0 +1,9 @@
+Name:Sabertooth Cobra
+ManaCost:2 G
+Types:Creature Snake
+PT:2/2
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigPoison | TriggerDescription$ Whenever this creature deals damage to a player, that player gets a poison counter. The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step.
+SVar:TrigPoison:DB$ Poison | Defined$ TriggeredTarget | Num$ 1 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.IsRemembered | RememberObjects$ TriggeredTarget | Execute$ TrigPoison2 | TriggerDescription$ The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step.
+SVar:TrigPoison2:DB$ Poison | Defined$ DelayTriggerRemembered | Num$ 1 | UnlessCost$ 2 | UnlessPayer$ DelayTriggerRemembered
+Oracle:Whenever this creature deals damage to a player, that player gets a poison counter. The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step. (A player with ten or more poison counters loses the game.)

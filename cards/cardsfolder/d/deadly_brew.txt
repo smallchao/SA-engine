@@ -1,0 +1,7 @@
+Name:Deadly Brew
+ManaCost:B G
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ Player | SacValid$ Creature,Planeswalker | RememberSacrificed$ True | SubAbility$ DBReturn | SpellDescription$ Each player sacrifices a creature or planeswalker of their choice. If you sacrificed a permanent this way, you may return another permanent card from your graveyard to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Permanent.YouOwn+!IsRemembered | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.YouOwn | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player sacrifices a creature or planeswalker of their choice. If you sacrificed a permanent this way, you may return another permanent card from your graveyard to your hand.

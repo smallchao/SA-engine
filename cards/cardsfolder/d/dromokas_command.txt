@@ -1,0 +1,11 @@
+Name:Dromoka's Command
+ManaCost:G W
+Types:Instant
+A:SP$ Charm | Choices$ DBPrevent,DBSac,DBCounter,DBFight | CharmNum$ 2
+SVar:DBPrevent:DB$ Effect | ValidTgts$ Instant,Sorcery | TargetType$ Spell | TgtZone$ Stack | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | SpellDescription$ Prevent all damage target instant or sorcery spell would deal this turn.
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage target instant or sorcery spell would deal this turn.
+SVar:DBSac:DB$ Sacrifice | ValidTgts$ Player | SacValid$ Enchantment | Defined$ Targeted | SpellDescription$ Target player sacrifices an enchantment of their choice.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature.
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights target creature you don't control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl
+Oracle:Choose two —\n• Prevent all damage target instant or sorcery spell would deal this turn.\n• Target player sacrifices an enchantment of their choice.\n• Put a +1/+1 counter on target creature.\n• Target creature you control fights target creature you don't control.

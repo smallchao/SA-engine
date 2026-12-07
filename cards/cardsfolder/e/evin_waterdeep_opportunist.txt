@@ -1,0 +1,11 @@
+Name:Evin, Waterdeep Opportunist
+ManaCost:3 B
+Types:Legendary Creature Human Rogue
+PT:2/4
+K:Menace
+K:Ward:Sac<1/Creature/a creature>
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | Description$ Evin gets +2/+0 for each Treasure you control.
+SVar:X:Count$Valid Treasure.YouCtrl/Times.2
+T:Mode$ SacrificedOnce | ValidCard$ Creature | ValidPlayer$ Player | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigToken | TriggerDescription$ Whenever one or more players sacrifice one or more creatures, you create a tapped Treasure token. This ability triggers only once each turn.
+SVar:TrigToken:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+Oracle:Menace\nWard—Sacrifice a creature.\nEvin gets +2/+0 for each Treasure you control.\nWhenever one or more players sacrifice one or more creatures, you create a tapped Treasure token. This ability triggers only once each turn.

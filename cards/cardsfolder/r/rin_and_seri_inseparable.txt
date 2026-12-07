@@ -1,0 +1,13 @@
+Name:Rin and Seri, Inseparable
+ManaCost:1 R G W
+Types:Legendary Creature Dog Cat
+PT:4/4
+T:Mode$ SpellCast | ValidCard$ Dog | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCat | TriggerDescription$ Whenever you cast a Dog spell, create a 1/1 green Cat creature token.
+SVar:TrigCat:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_cat | TokenOwner$ You
+T:Mode$ SpellCast | ValidCard$ Cat | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDog | TriggerDescription$ Whenever you cast a Cat spell, create a 1/1 white Dog creature token.
+SVar:TrigDog:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_dog | TokenOwner$ You
+A:AB$ DealDamage | Cost$ R G W T | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | SubAbility$ DBGain | SpellDescription$ CARDNAME deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:X:Count$Valid Dog.YouCtrl
+SVar:Y:Count$Valid Cat.YouCtrl
+Oracle:Whenever you cast a Dog spell, create a 1/1 green Cat creature token.\nWhenever you cast a Cat spell, create a 1/1 white Dog creature token.\n{R}{G}{W}, {T}: Rin and Seri deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control.

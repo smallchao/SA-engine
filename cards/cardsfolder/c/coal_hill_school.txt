@@ -1,0 +1,8 @@
+Name:Coal Hill School
+ManaCost:no cost
+Types:Plane Earth
+T:Mode$ SpellCast | ValidCard$ Card.Historic | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever a player casts a historic spell, that player draws a card. (Artifacts, legendaries, and Sagas are historic.)
+SVar:TrigDraw:DB$ Draw | Defined$ TriggeredActivator | NumCards$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ Whenever chaos ensues, return target historic card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Card.Historic+YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:Whenever a player casts a historic spell, that player draws a card. (Artifacts, legendaries, and Sagas are historic.)\nWhenever chaos ensues, return target historic card from your graveyard to your hand.

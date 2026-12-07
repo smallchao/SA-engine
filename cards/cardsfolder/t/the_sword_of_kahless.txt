@@ -1,0 +1,8 @@
+Name:The Sword of Kahless
+ManaCost:4
+Types:Legendary Artifact Equipment
+K:Equip:2
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ 2 | AddToughness$ 2 | AddTrigger$ SwordTrig | Description$ Equipped creature gets +2/+2 and has "Whenever this creature attacks, look at the top five cards of your library. You may put a Klingon or Warrior creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+SVar:SwordTrig:Mode$ Attacks | ValidCard$ Card.Self | Execute$ SwordDig | TriggerDescription$ Whenever this creature attacks, look at the top five cards of your library. You may put a Klingon or Warrior creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+SVar:SwordDig:DB$ Dig | DigNum$ 5 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature.Klingon,Creature.Warrior | ChangeValidDesc$ Klingon or Warrior creature | DestinationZone$ Battlefield | RestRandomOrder$ True
+Oracle:Equipped creature gets +2/+2 and has "Whenever this creature attacks, look at the top five cards of your library. You may put a Klingon or Warrior creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order."\nEquip {2}

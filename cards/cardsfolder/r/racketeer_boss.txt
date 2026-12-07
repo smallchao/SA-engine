@@ -1,0 +1,11 @@
+Name:Racketeer Boss
+ManaCost:R G
+Types:Creature Cat Warrior
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When Racketeer Boss enters, choose up to two creature and/or planeswalker cards in your hand. They perpetually gain "When you cast this spell, create a Treasure token and this spell perpetually loses this ability."
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn,Planeswalker.YouOwn | ChoiceZone$ Hand | Amount$ 2 | MinAmount$ 0 | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Animate | Defined$ ChosenCard | Triggers$ TrigCast | Duration$ Perpetual
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBTreasure | TriggerDescription$ When you cast this spell, create a Treasure token and this spell perpetually loses this ability.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBLose
+SVar:DBLose:DB$ LosePerpetual
+Oracle:When Racketeer Boss enters, choose up to two creature and/or planeswalker cards in your hand. They perpetually gain "When you cast this spell, create a Treasure token and this spell perpetually loses this ability."

@@ -1,0 +1,8 @@
+Name:Daring Thief
+ManaCost:2 U
+Types:Creature Human Rogue
+PT:2/3
+T:Mode$ Untaps | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigPick | TriggerDescription$ Inspired — Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it.
+SVar:TrigPick:DB$ Pump | ValidTgts$ Permanent.nonLand+YouCtrl | TgtPrompt$ Select target nonland permanent you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBExch
+SVar:DBExch:DB$ ExchangeControl | ValidTgts$ Permanent.OppCtrl | TgtPrompt$ Select target permanent an opponent controls that shares a card type with it | TargetsWithSharedCardType$ ParentTarget | TargetsWithSharedTypes$ Artifact,Creature,Enchantment,Planeswalker,Battle | Defined$ ParentTarget
+Oracle:Inspired — Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it.

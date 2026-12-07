@@ -1,0 +1,8 @@
+Name:Righteous Aura
+ManaCost:1 W
+Types:Enchantment
+A:AB$ ChooseSource | Cost$ W PayLife<2> | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | Prevent$ True | Description$ The next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{W}, Pay 2 life: The next time a source of your choice would deal damage to you this turn, prevent that damage.

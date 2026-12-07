@@ -1,0 +1,10 @@
+Name:Bounty of the Luxa
+ManaCost:2 G U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_EQ0_FLOOD | Execute$ TrigFlood | TriggerDescription$ At the beginning of your first main phase, remove all flood counters from this enchantment. If no counters were removed this way, put a flood counter on this enchantment and draw a card.
+SVar:TrigFlood:DB$ PutCounter | Defined$ Self | CounterType$ FLOOD | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_FLOOD | Execute$ TrigMana | TriggerDescription$ At the beginning of your first main phase, remove all flood counters from this enchantment. If no counters were removed this way, put a flood counter on this enchantment and draw a card. Otherwise, add {C}{G}{U}.
+SVar:TrigMana:DB$ RemoveCounter | Defined$ Self | CounterType$ FLOOD | CounterNum$ All | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ C G U
+Oracle:At the beginning of your first main phase, remove all flood counters from this enchantment. If no counters were removed this way, put a flood counter on this enchantment and draw a card. Otherwise, add {C}{G}{U}.

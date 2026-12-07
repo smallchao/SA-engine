@@ -1,0 +1,9 @@
+Name:Drownyard Amalgam
+ManaCost:4 U
+Types:Creature Zombie Horror
+PT:3/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, target player mills three cards.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | NumCards$ 3
+A:AB$ Effect | Cost$ 2 U | RememberObjects$ Self | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SpellDescription$ This creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+Oracle:When this creature enters, target player mills three cards. (They put the top three cards of their library into their graveyard.)\n{2}{U}: This creature can't be blocked this turn.

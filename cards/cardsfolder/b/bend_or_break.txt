@@ -1,0 +1,9 @@
+Name:Bend or Break
+ManaCost:3 R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChooseOpp | SpellDescription$ Each player separates all nontoken lands they control into two piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles.
+SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ Remembered | Choices$ Player.OpponentOf Remembered | SubAbility$ DBPiles
+SVar:DBPiles:DB$ TwoPiles | Defined$ Remembered | Zone$ Battlefield | ValidCards$ Land.nonToken+ControlledBy Remembered | Separator$ Remembered | Chooser$ ChosenPlayer | ChosenPile$ DBDestroy | UnchosenPile$ DBTap
+SVar:DBDestroy:DB$ Destroy | Defined$ Remembered
+SVar:DBTap:DB$ Tap | Defined$ Remembered
+Oracle:Each player separates all nontoken lands they control into two piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles.

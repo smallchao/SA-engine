@@ -1,0 +1,10 @@
+Name:Woolly Razorback
+ManaCost:2 W W
+Types:Creature Boar Beast
+PT:7/7
+K:etbCounter:ICE:3
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Defender | IsPresent$ Card.Self+counters_GE1_ICE | Description$ As long as this creature has an ice counter on it, prevent all combat damage it would deal and it has defender.
+R:Event$ DamageDone | ValidSource$ Card.Self | IsCombat$ True | Prevent$ True | IsPresent$ Card.Self+counters_GE1_ICE | ActiveZones$ Battlefield | Description$ As long as this creature has an ice counter on it, prevent all combat damage it would deal and it has defender.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever this creature blocks, remove an ice counter from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ ICE | CounterNum$ 1
+Oracle:This creature enters with three ice counters on it.\nAs long as this creature has an ice counter on it, prevent all combat damage it would deal and it has defender.\nWhenever this creature blocks, remove an ice counter from it.

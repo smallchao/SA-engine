@@ -1,0 +1,11 @@
+Name:Windcrag Siege
+ManaCost:1 R W
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Mardu,Jeskai | SpellDescription$ As this enchantment enters, choose Mardu or Jeskai.
+SVar:Mardu:DB$ Pump | Defined$ Self | SpellDescription$ Mardu — If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+SVar:Jeskai:DB$ Pump | Defined$ Self | SpellDescription$ Jeskai — At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.
+S:Mode$ Panharmonicon | ValidCard$ Permanent.YouCtrl | ValidMode$ Attacks,AttackersDeclared,AttackersDeclaredOneTarget | IsPresent$ Card.Self+ChosenModeMardu | Description$ Mardu — If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeJeskai | Execute$ TrigToken | TriggerDescription$ Jeskai — At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_goblin | TokenOwner$ You | PumpKeywords$ Lifelink & Haste
+Oracle:As this enchantment enters, choose Mardu or Jeskai.\n• Mardu — If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\n• Jeskai — At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.

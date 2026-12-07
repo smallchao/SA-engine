@@ -1,0 +1,8 @@
+Name:Custody Battle
+ManaCost:1 R
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigUpkeep | Description$ Enchanted creature has "At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land."
+SVar:TrigUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBGain | TriggerDescription$ At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land.
+SVar:DBGain:DB$ GainControl | Defined$ Self | ValidTgts$ Opponent | NewController$ Targeted | UnlessCost$ Sac<1/Land> | UnlessPayer$ You
+Oracle:Enchant creature\nEnchanted creature has "At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land."

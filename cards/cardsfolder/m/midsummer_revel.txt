@@ -1,0 +1,8 @@
+Name:Midsummer Revel
+ManaCost:3 G G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigVerse | OptionalDecider$ You | TriggerDescription$ At the beginning of your upkeep, you may put a verse counter on this enchantment.
+SVar:TrigVerse:DB$ PutCounter | Defined$ Self | CounterType$ VERSE | CounterNum$ 1
+A:AB$ Token | Cost$ G Sac<1/CARDNAME> | TokenAmount$ X | TokenScript$ g_3_3_beast | TokenOwner$ You | SpellDescription$ Create X 3/3 green Beast creature tokens, where X is the number of verse counters on this enchantment.
+SVar:X:Count$CardCounters.VERSE
+Oracle:At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{G}, Sacrifice this enchantment: Create X 3/3 green Beast creature tokens, where X is the number of verse counters on this enchantment.

@@ -1,0 +1,9 @@
+Name:Grell Philosopher
+ManaCost:2 U
+Types:Creature Horror Wizard
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ Aberrant Tinkering — When this creature enters and at the beginning of your upkeep, each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Aberrant Tinkering — When this creature enters and at the beginning of your upkeep, each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities.
+SVar:TrigGain:DB$ Effect | ValidTgts$ Artifact.OppCtrl | TgtPrompt$ Select target artifact an opponent controls | RememberObjects$ Targeted | StaticAbilities$ STGain | Duration$ UntilEndOfTurn
+SVar:STGain:Mode$ Continuous | Affected$ Horror.YouCtrl | GainsAbilitiesOf$ Card.IsRemembered | ManaConversion$ Blue->AnyColor | Description$ Each Horror you control gains all activated abilities of that artifact until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities.
+Oracle:Aberrant Tinkering — When this creature enters and at the beginning of your upkeep, each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities.

@@ -1,0 +1,10 @@
+Name:Plaguecrafter
+ManaCost:2 B
+Types:Creature Human Shaman
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, each player sacrifices a creature or planeswalker of their choice. Each player who can't discards a card.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature,Planeswalker
+SVar:X:Count$Valid Creature.RememberedPlayerCtrl,Planeswalker.RememberedPlayerCtrl
+Oracle:When this creature enters, each player sacrifices a creature or planeswalker of their choice. Each player who can't discards a card.

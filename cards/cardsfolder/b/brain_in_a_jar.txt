@@ -1,0 +1,9 @@
+Name:Brain in a Jar
+ManaCost:2
+Types:Artifact
+A:AB$ PutCounter | Cost$ 1 T | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | SubAbility$ DBPlay | SpellDescription$ Put a charge counter on this artifact, then you may cast an instant or sorcery spell with mana value equal to the number of charge counters on this artifact from your hand without paying its mana cost.
+SVar:DBPlay:DB$ Play | ValidZone$ Hand | Valid$ Instant.cmcEQY,Sorcery.cmcEQY | Amount$ 1 | WithoutManaCost$ True | Optional$ True
+SVar:Y:Count$CardCounters.CHARGE
+A:AB$ Scry | Cost$ 3 T SubCounter<X/CHARGE> | ScryNum$ X | SpellDescription$ Scry X.
+SVar:X:Count$xPaid
+Oracle:{1}, {T}: Put a charge counter on this artifact, then you may cast an instant or sorcery spell with mana value equal to the number of charge counters on this artifact from your hand without paying its mana cost.\n{3}, {T}, Remove X charge counters from this artifact: Scry X.

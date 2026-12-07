@@ -1,0 +1,10 @@
+Name:Magmatic Sprinter
+ManaCost:2 R
+Types:Creature Phyrexian Warrior
+PT:3/2
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOil | TriggerDescription$ When this creature enters, put two oil counters on target artifact or creature you control.
+SVar:TrigOil:DB$ PutCounter | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | CounterType$ OIL | CounterNum$ 2
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBounce | TriggerDescription$ At the beginning of your end step, return this creature to its owner's hand unless you remove two oil counters from it.
+SVar:TrigBounce:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand | UnlessCost$ SubCounter<2/OIL> | UnlessPayer$ You
+Oracle:Haste\nWhen this creature enters, put two oil counters on target artifact or creature you control.\nAt the beginning of your end step, return this creature to its owner's hand unless you remove two oil counters from it.

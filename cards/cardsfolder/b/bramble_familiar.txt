@@ -1,0 +1,16 @@
+Name:Bramble Familiar
+ManaCost:1 G
+Types:Creature Elemental Raccoon
+PT:2/2
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+A:AB$ ChangeZone | Cost$ 1 G T Discard<1/Card> | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return this creature to its owner's hand.
+AlternateMode:Adventure
+Oracle:{T}: Add {G}.\n{1}{G}, {T}, Discard a card: Return this creature to its owner's hand.
+ALTERNATE
+Name:Fetch Quest
+ManaCost:5 G G
+Types:Sorcery Adventure
+A:SP$ Mill | Defined$ You | NumCards$ 7 | RememberMilled$ True | SubAbility$ DBPut | SpellDescription$ Mill seven cards. Then put a creature, enchantment, or land card from among the milled cards onto the battlefield.
+SVar:DBPut:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered,Enchantment.IsRemembered,Land.IsRemembered | ChangeNum$ 1 | Mandatory$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill seven cards. Then put a creature, enchantment, or land card from among the milled cards onto the battlefield.

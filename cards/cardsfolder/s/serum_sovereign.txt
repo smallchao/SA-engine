@@ -1,0 +1,10 @@
+Name:Serum Sovereign
+ManaCost:4 U
+Types:Creature Phyrexian Sphinx
+PT:4/4
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOil | TriggerDescription$ Whenever you cast a noncreature spell, put an oil counter on this creature.
+SVar:TrigOil:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+A:AB$ Draw | Cost$ U SubCounter<1/OIL> | NumCards$ 1 | SubAbility$ DBScry | SpellDescription$ Draw a card, then scry 2.
+SVar:DBScry:DB$ Scry | ScryNum$ 2
+Oracle:Flying\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{U}, Remove an oil counter from this creature: Draw a card, then scry 2.

@@ -1,0 +1,10 @@
+Name:Vona's Hunger
+ManaCost:2 B
+Types:Instant
+K:Ascend
+A:SP$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | Amount$ 1 | ConditionCheckSVar$ B | ConditionSVarCompare$ EQ0 | SubAbility$ DBBless | SpellDescription$ Each opponent sacrifices a creature of their choice. If you have the city's blessing, instead each opponent sacrifices half the creatures they control of their choice, rounded up.
+SVar:DBBless:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSacHalf | ConditionCheckSVar$ B | ConditionSVarCompare$ GE1
+SVar:DBSacHalf:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ H
+SVar:H:Count$Valid Creature.RememberedPlayerCtrl/HalfUp
+SVar:B:Count$Blessing.1.0
+Oracle:Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nEach opponent sacrifices a creature of their choice. If you have the city's blessing, instead each opponent sacrifices half the creatures they control of their choice, rounded up.

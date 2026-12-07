@@ -1,0 +1,9 @@
+Name:Blighted Nightmare
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this enchantment enters, creature cards in your graveyard perpetually get +1/+1.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouOwn | PumpZone$ Graveyard | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+A:AB$ ChangeZone | Cost$ Blight<X> Return<1/CARDNAME> | Announce$ X | XMax$ Y | SorcerySpeed$ True | ValidTgts$ Creature.YouOwn+cmcLEX | TgtPrompt$ Select target creature card with mana value X or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card with mana value X or less from your graveyard to the battlefield. X can't be greater than the greatest toughness among creatures you control. Activate only as a sorcery.
+SVar:X:Count$xPaid
+SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardToughness
+Oracle:When this enchantment enters, creature cards in your graveyard perpetually get +1/+1.\nBlight X, Return this enchantment to its owner's hand: Return target creature card with mana value X or less from your graveyard to the battlefield. X can't be greater than the greatest toughness among creatures you control. Activate only as a sorcery.

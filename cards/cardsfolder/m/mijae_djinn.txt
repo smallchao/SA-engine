@@ -1,0 +1,9 @@
+Name:Mijae Djinn
+ManaCost:R R R
+Types:Creature Djinn
+PT:6/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFlip | TriggerDescription$ Whenever this creature attacks, flip a coin. If you lose the flip, remove this creature from combat and tap it.
+SVar:TrigFlip:DB$ FlipCoin | LoseSubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ Self | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Self
+Oracle:Whenever this creature attacks, flip a coin. If you lose the flip, remove this creature from combat and tap it.

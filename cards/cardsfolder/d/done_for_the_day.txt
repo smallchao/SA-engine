@@ -1,0 +1,14 @@
+Name:Done for the Day
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Permanent.Employee+YouCtrl,Permanent.Performer+YouCtrl,Permanent.Robot+YouCtrl | Execute$ TrigCharm | TriggerDescription$ At the beginning of your end step, if you control an Employee, a Performer, or a Robot, you may get {TK} or create a Treasure token. If you control all three, you may put a sticker on a nonland permanent you own.
+SVar:TrigCharm:DB$ Charm | MinCharmNum$ 0 | CharmNum$ 1 | Choices$ DBTicket,DBTreasure | SubAbility$ DBSticker
+SVar:DBTicket:DB$ PutCounter | Defined$ You | CounterType$ TICKET | CounterNum$ 1 | SpellDescription$ You get {TK}.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBSticker:DB$ PutSticker | Choices$ Permanent.nonLand+YouOwn | Optional$ True | ConditionCheckSVar$ AllThree | ConditionSVarCompare$ EQ3
+SVar:HasEmp:Count$Valid Permanent.Employee+YouCtrl/LimitMax.1
+SVar:HasPerf:Count$Valid Permanent.Performer+YouCtrl/LimitMax.1
+SVar:HasRob:Count$Valid Permanent.Robot+YouCtrl/LimitMax.1
+SVar:EmpPerf:SVar$HasEmp/Plus.HasPerf
+SVar:AllThree:SVar$EmpPerf/Plus.HasRob
+Oracle:At the beginning of your end step, if you control an Employee, a Performer, or a Robot, you may get {TK} or create a Treasure token. If you control all three, you may put a sticker on a nonland permanent you own.

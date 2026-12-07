@@ -1,0 +1,9 @@
+Name:Spectacle of Destruction
+ManaCost:1 B
+Types:Enchantment
+T:Mode$ ChangesZoneAll | ValidCards$ Creature | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more creatures die, put a wreck counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ WRECK | CounterNum$ 1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_WRECK | Execute$ TrigSeek | TriggerDescription$ At the beginning of your upkeep, if this enchantment has one or more wreck counters on it, remove a wreck counter from it and seek a nonland card.
+SVar:TrigSeek:DB$ RemoveCounter | Defined$ Self | CounterType$ WRECK | CounterNum$ 1 | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Type$ Card.nonLand | Num$ 1
+Oracle:Whenever one or more creatures die, put a wreck counter on this enchantment.\nAt the beginning of your upkeep, if this enchantment has one or more wreck counters on it, remove a wreck counter from it and seek a nonland card.

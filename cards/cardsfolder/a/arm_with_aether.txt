@@ -1,0 +1,7 @@
+Name:Arm with Aether
+ManaCost:2 U
+Types:Sorcery
+A:SP$ AnimateAll | ValidCards$ Creature.YouCtrl | Triggers$ AetherTrig | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, creatures you control gain "Whenever this creature deals damage to an opponent, you may return target creature that player controls to its owner's hand."
+SVar:AetherTrig:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | OptionalDecider$ You | Execute$ AetherBounce | TriggerDescription$ Whenever this creature deals damage to an opponent, you may return target creature that player controls to its owner's hand.
+SVar:AetherBounce:DB$ ChangeZone | ValidTgts$ Creature.ControlledBy TriggeredTarget | Origin$ Battlefield | Destination$ Hand
+Oracle:Until end of turn, creatures you control gain "Whenever this creature deals damage to an opponent, you may return target creature that player controls to its owner's hand."

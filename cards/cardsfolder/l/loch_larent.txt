@@ -1,0 +1,14 @@
+Name:Loch Larent
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Loch Larent enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+A:AB$ Scry | Cost$ 1 U T | ValidTgts$ Opponent | ScryNum$ 3 | PlayerTurn$ True | GameActivationLimit$ 1 | SubAbility$ DBBoon | SpellDescription$ Scry 3. Target opponent gets a one-time boon with "When you cast a creature spell, that creature enters tapped and with a stun counter on it." Activate only during your turn and only once.
+SVar:DBBoon:DB$ Effect | Boon$ True | Defined$ Targeted | Duration$ Permanent | Triggers$ TrigBoon
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBTapStun | TriggerDescription$ When you cast a creature spell, that creature enters tapped and with a stun counter on it.
+SVar:DBTapStun:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RETapped
+SVar:RETapped:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ ReplacedCard | ETB$ True | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ ReplacedCard | ETB$ True | CounterType$ STUN | CounterNum$ 1
+Oracle:Loch Larent enters tapped.\n{T}: Add {U}.\n{1}{U}, {T}: Scry 3. Target opponent gets a one-time boon with "When you cast a creature spell, that creature enters tapped and with a stun counter on it." Activate only during your turn and only once.

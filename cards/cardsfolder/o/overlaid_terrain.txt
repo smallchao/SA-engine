@@ -1,0 +1,8 @@
+Name:Overlaid Terrain
+ManaCost:2 G G
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBSacLands | ReplacementResult$ Updated | Description$ As this enchantment enters, sacrifice all lands you control.
+SVar:DBSacLands:DB$ SacrificeAll | ValidCards$ Land.YouCtrl
+S:Mode$ Continuous | Affected$ Land.YouCtrl | AddAbility$ ABMana | Description$ Lands you control have "{T}: Add two mana of any one color."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 2 | SpellDescription$ Add two mana of any one color.
+Oracle:As this enchantment enters, sacrifice all lands you control.\nLands you control have "{T}: Add two mana of any one color."

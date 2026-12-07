@@ -1,0 +1,14 @@
+Name:Anax and Cymede & Kynaios and Tiro
+ManaCost:1 R G W U
+Types:Legendary Creature Human Soldier
+PT:3/8
+K:First Strike
+K:Vigilance
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigHeroic | TriggerDescription$ Heroic — Whenever you cast a spell that targets Anax and Cymede & Kynaios and Tiro, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.
+SVar:TrigHeroic:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPutLand
+SVar:DBPutLand:DB$ ChangeZone | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.OwnedBy Remembered | ChangeNum$ 1 | Optional$ True | Imprint$ True | SubAbility$ DBDrawIfNot
+SVar:DBDrawIfNot:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Player.Opponent | ConditionCheckSVar$ PutCnt | ConditionSVarCompare$ EQ0 | SubAbility$ DBUnimprint
+SVar:PutCnt:Count$Valid Card.IsImprinted
+SVar:DBUnimprint:DB$ Cleanup | ClearImprinted$ True
+Oracle:First strike, vigilance\nHeroic — Whenever you cast a spell that targets Anax and Cymede & Kynaios and Tiro, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.

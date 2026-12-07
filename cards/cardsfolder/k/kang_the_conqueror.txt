@@ -1,0 +1,11 @@
+Name:Kang the Conqueror
+ManaCost:2 U U
+Types:Legendary Creature Human Villain
+PT:4/5
+K:Flying
+A:AB$ PutCounter | Cost$ 5 U U U | PowerUp$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBTurn | PrecostDesc$ Power-up — | SpellDescription$ Put a +1/+1 counter on Kang. Take an extra turn after this one. During that turn, power-up abilities can't be activated.
+SVar:DBTurn:DB$ AddTurn | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DelayedStart | ExtraTurnDelayedTriggerExecute$ TrigStart
+SVar:DelayedStart:Mode$ Phase | Phase$ Upkeep | ThisTurn$ True | TriggerDescription$ During that turn, power-up abilities can't be activated.
+SVar:TrigStart:DB$ Effect | StaticAbilities$ STNoPowerUp | Duration$ EndOfTurn
+SVar:STNoPowerUp:Mode$ CantBeActivated | ValidSA$ Activated.PowerUp | EffectZone$ Command | Description$ Power-up abilities can't be activated.
+Oracle:Flying\nPower-up — {5}{U}{U}{U}: Put a +1/+1 counter on Kang. Take an extra turn after this one. During that turn, power-up abilities can't be activated. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)

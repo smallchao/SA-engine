@@ -1,0 +1,9 @@
+Name:Headless Specter
+ManaCost:1 B B
+Types:Creature Specter
+PT:2/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | CheckSVar$ X | SVarCompare$ EQ0 | Execute$ TrigDiscard | TriggerDescription$ Hellbent — Whenever this creature deals combat damage to a player, if you have no cards in hand, that player discards a card at random.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 1 | Mode$ Random
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:Flying\nHellbent — Whenever this creature deals combat damage to a player, if you have no cards in hand, that player discards a card at random.

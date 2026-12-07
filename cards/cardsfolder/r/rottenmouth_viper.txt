@@ -1,0 +1,18 @@
+Name:Rottenmouth Viper
+ManaCost:5 B
+Types:Creature Elemental Snake
+PT:6/6
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Sac<X/Permanent.nonLand> | Description$ As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less to cast for each permanent sacrificed this way.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Relative$ True
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlight | TriggerDescription$ Whenever this creature enters or attacks, put a blight counter on it. Then for each blight counter on it, each opponent loses 4 life unless that player sacrifices a nonland permanent of their choice or discards a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigBlight | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, put a blight counter on it. Then for each blight counter on it, each opponent loses 4 life unless that player sacrifices a nonland permanent of their choice or discards a card.
+SVar:TrigBlight:DB$ PutCounter | Defined$ Self | CounterType$ BLIGHT | CounterNum$ 1 | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ Repeat | RepeatCount$ Y | RepeatSubAbility$ DBEachOpp
+SVar:Y:Count$CardCounters.BLIGHT
+SVar:DBEachOpp:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBLose,DBSac,DBDisc
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 4 | SpellDescription$ Lose 4 life.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent.nonLand | Amount$ 1 | ConditionPresent$ Permanent.nonLand+ControlledBy Remembered | SpellDescription$ Sacrifice a nonland permanent.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | ConditionPresent$ Card.OwnedBy Remembered+inZoneHand | SpellDescription$ Discard a card.
+Oracle:As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less to cast for each permanent sacrificed this way.\nWhenever this creature enters or attacks, put a blight counter on it. Then for each blight counter on it, each opponent loses 4 life unless that player sacrifices a nonland permanent of their choice or discards a card.

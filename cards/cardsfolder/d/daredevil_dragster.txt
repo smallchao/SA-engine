@@ -1,0 +1,11 @@
+Name:Daredevil Dragster
+ManaCost:3
+Types:Artifact Vehicle
+PT:4/4
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | IsPresent$ Card.Self+attackedThisCombat,Card.Self+blockedThisCombat | Execute$ TrigVelocity | TriggerDescription$ At end of combat, if this Vehicle attacked or blocked this combat, put a velocity counter on it. Then if it has two or more velocity counters on it, sacrifice it and draw two cards.
+SVar:TrigVelocity:DB$ PutCounter | Defined$ Self | CounterType$ VELOCITY | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionCheckSVar$ V | ConditionSVarCompare$ GE2 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ V | ConditionSVarCompare$ GE2
+SVar:V:Count$CardCounters.VELOCITY
+K:Crew:2
+Oracle:At end of combat, if this Vehicle attacked or blocked this combat, put a velocity counter on it. Then if it has two or more velocity counters on it, sacrifice it and draw two cards.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)

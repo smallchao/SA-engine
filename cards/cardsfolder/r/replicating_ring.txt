@@ -1,0 +1,9 @@
+Name:Replicating Ring
+ManaCost:3
+Types:Snow Artifact
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a night counter on this artifact. Then if it has eight or more night counters on it, remove all of them and create eight colorless snow artifact tokens named Replicated Ring with "{T}: Add one mana of any color."
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ NIGHT | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 8 | TokenScript$ c_a_replicated_ring_snow | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.Self+counters_GE8_NIGHT | ConditionCompare$ GE1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ NIGHT | CounterNum$ All | ConditionDefined$ Self | ConditionPresent$ Card.Self+counters_GE8_NIGHT | ConditionCompare$ GE1
+Oracle:{T}: Add one mana of any color.\nAt the beginning of your upkeep, put a night counter on this artifact. Then if it has eight or more night counters on it, remove all of them and create eight colorless snow artifact tokens named Replicated Ring with "{T}: Add one mana of any color."

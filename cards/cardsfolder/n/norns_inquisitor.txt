@@ -1,0 +1,9 @@
+Name:Norn's Inquisitor
+ManaCost:1 W
+Types:Creature Phyrexian Knight
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigIncubate | TriggerDescription$ When this creature enters, incubate 2.
+SVar:TrigIncubate:DB$ Incubate | Amount$ 2 | Defined$ You
+T:Mode$ Transformed | ValidCard$ Permanent.YouCtrl+Phyrexian | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a permanent you control transforms into a Phyrexian, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ TriggeredCard | CounterType$ P1P1 | CounterNum$ 1
+Oracle:When this creature enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)\nWhenever a permanent you control transforms into a Phyrexian, put a +1/+1 counter on it.

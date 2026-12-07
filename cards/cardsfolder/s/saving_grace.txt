@@ -1,0 +1,11 @@
+Name:Saving Grace
+ManaCost:1 W
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEff | TriggerDescription$ When this Aura enters, all damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.
+SVar:TrigEff:DB$ Effect | RememberObjects$ Enchanted | ReplacementEffects$ RRedirect | Duration$ EndOfTurn
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ You,Permanent.YouCtrl | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddToughness$ 3 | Description$ Enchanted creature gets +0/+3.
+Oracle:Flash\nEnchant creature you control\nWhen this Aura enters, all damage that would be dealt this turn to you and permanents you control is dealt to enchanted creature instead.\nEnchanted creature gets +0/+3.

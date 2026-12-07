@@ -1,0 +1,8 @@
+Name:Into the Earthen Maw
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigFly | TriggerDescription$ When you set this scheme in motion, exile up to one target creature with flying, up to one target creature without flying, and all cards from up to one target opponent's graveyard.
+SVar:TrigFly:DB$ ChangeZone | ValidTgts$ Creature.withFlying | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature with flying | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBNoFly
+SVar:DBNoFly:DB$ ChangeZone | ValidTgts$ Creature.withoutFlying | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature without flying | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGY
+SVar:DBGY:DB$ ChangeZoneAll | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target opponent | ChangeType$ Card.TargetedPlayerOwn | Origin$ Graveyard | Destination$ Exile
+Oracle:When you set this scheme in motion, exile up to one target creature with flying, up to one target creature without flying, and all cards from up to one target opponent's graveyard.

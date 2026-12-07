@@ -1,0 +1,22 @@
+Name:The Long Reach of Night
+ManaCost:3 B
+Types:Enchantment Saga
+K:Chapter:3:DBRepeat,DBRepeat,DBTransform
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSac | SpellDescription$ Each opponent sacrifices a creature of their choice unless they discard a card.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | UnlessCost$ Discard<1/Card> | UnlessPayer$ Remembered
+SVar:DBTransform:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Each opponent sacrifices a creature of their choice unless they discard a card.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Animus of Night's Reach
+ManaCost:no cost
+Types:Enchantment Creature Spirit
+Colors:black
+PT:0/4
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of creature cards in defending player's graveyard.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ X
+SVar:X:Count$ValidGraveyard Creature.OwnedBy TriggeredDefendingPlayer
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of creature cards in defending player's graveyard.

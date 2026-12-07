@@ -1,0 +1,11 @@
+Name:Retriever Phoenix
+ManaCost:3 R
+Types:Creature Phoenix
+PT:2/2
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigLearn | TriggerDescription$ When this creature enters, if you cast it, learn.
+SVar:TrigLearn:DB$ Learn | Defined$ You
+R:Event$ Learn | ActiveZones$ Graveyard | ValidPlayer$ You | Optional$ True | ReplaceWith$ DBReturn | Description$ As long as this card is in your graveyard, if you would learn, you may instead return this card to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield
+Oracle:Flying, haste\nWhen this creature enters, if you cast it, learn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)\nAs long as this card is in your graveyard, if you would learn, you may instead return this card to the battlefield.

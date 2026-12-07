@@ -1,0 +1,9 @@
+Name:Kharasha Foothills
+ManaCost:no cost
+Types:Plane Mongseng
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | TriggerZones$ Command | Execute$ TrigMyriad | OptionalDecider$ You | TriggerDescription$ Whenever a creature you control attacks a player, for each other opponent, you may create a token that's a copy of that creature, tapped and attacking that opponent. Exile those tokens at the beginning of the next end step.
+SVar:TrigMyriad:DB$ CopyPermanent | Defined$ TriggeredCard | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Exile
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, you may sacrifice any number of creatures. If you do, Kharasha Foothills deals that much damage to target creature.
+SVar:TrigChaos:AB$ DealDamage | Cost$ Sac<X/Creature> | ValidTgts$ Creature | NumDmg$ X
+SVar:X:Count$xPaid
+Oracle:Whenever a creature you control attacks a player, for each other opponent, you may create a token that's a copy of that creature, tapped and attacking that opponent. Exile those tokens at the beginning of the next end step.\nWhenever chaos ensues, you may sacrifice any number of creatures. If you do, Kharasha Foothills deals that much damage to target creature.

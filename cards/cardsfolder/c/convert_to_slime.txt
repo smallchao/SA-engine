@@ -1,0 +1,10 @@
+Name:Convert to Slime
+ManaCost:3 B G
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact | RememberDestroyed$ True | SubAbility$ DBCreature | SpellDescription$ Destroy up to one target artifact, up to one target creature, and up to one target enchantment.
+SVar:DBCreature:DB$ Destroy | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | RememberDestroyed$ True | SubAbility$ DBEnchantment
+SVar:DBEnchantment:DB$ Destroy | ValidTgts$ Enchantment | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target enchantment | RememberDestroyed$ True | SubAbility$ DBOoze
+SVar:DBOoze:DB$ Token | TokenAmount$ 1 | TokenScript$ g_x_x_ooze | TokenOwner$ You | TokenPower$ Y | TokenToughness$ Y | Condition$ Delirium | SubAbility$ DBCleanup | SpellDescription$ Delirium — Then if there are four or more card types among cards in your graveyard, create an X/X green Ooze creature token, where X is the total mana value of permanents destroyed this way.
+SVar:Y:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy up to one target artifact, up to one target creature, and up to one target enchantment.\nDelirium — Then if there are four or more card types among cards in your graveyard, create an X/X green Ooze creature token, where X is the total mana value of permanents destroyed this way.

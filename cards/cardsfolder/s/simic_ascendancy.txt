@@ -1,0 +1,10 @@
+Name:Simic Ascendancy
+ManaCost:G U
+Types:Enchantment
+A:AB$ PutCounter | Cost$ 1 G U | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature you control.
+T:Mode$ CounterAddedOnce | ValidCard$ Creature.YouCtrl | CounterType$ P1P1 | TriggerZones$ Battlefield | Execute$ TrigGrowth | TriggerDescription$ Whenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on this enchantment.
+SVar:TrigGrowth:DB$ PutCounter | Defined$ Self | CounterType$ GROWTH | CounterNum$ X
+SVar:X:TriggerCount$Amount
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE20_GROWTH | Execute$ TrigWin | TriggerDescription$ At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.
+SVar:TrigWin:DB$ WinsGame | Defined$ You
+Oracle:{1}{G}{U}: Put a +1/+1 counter on target creature you control.\nWhenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on this enchantment.\nAt the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.

@@ -1,0 +1,8 @@
+Name:Hook Horror
+ManaCost:4 B
+Types:Creature Horror
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigPerp | TriggerDescription$ Molting Exoskeleton — When Hook Horror dies, it perpetually gets -1/-1. Then if that card's toughness is 1 or greater, return it to the battlefield under its owner's control.
+SVar:TrigPerp:DB$ Pump | Defined$ Self | NumAtt$ -1 | NumDef$ -1 | Duration$ Perpetual | PumpZone$ Graveyard | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | ConditionDefined$ Self | ConditionPresent$ Card.toughnessGE1 | ConditionCompare$ GE1
+Oracle:Molting Exoskeleton — When Hook Horror dies, it perpetually gets -1/-1. Then if that card's toughness is 1 or greater, return it to the battlefield under its owner's control.

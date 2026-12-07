@@ -1,0 +1,8 @@
+Name:Colorless Ultimatum
+ManaCost:2 C C C 2
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SubAbility$ DBPump | SpellDescription$ Each opponent exiles half the cards in their library, rounded up. Until end of turn, creatures you control gain annihilator 1.
+SVar:DBExile:DB$ Dig | Defined$ Remembered | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile
+SVar:X:PlayerCountRemembered$CardsInLibrary/HalfUp
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Annihilator:1
+Oracle:Each opponent exiles half the cards in their library, rounded up. Until end of turn, creatures you control gain annihilator 1.

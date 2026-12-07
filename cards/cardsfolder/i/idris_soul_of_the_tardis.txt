@@ -1,0 +1,10 @@
+Name:Idris, Soul of the TARDIS
+ManaCost:1 U R
+Types:Legendary Creature Human Incarnation
+PT:3/3
+K:Vanishing:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigImprint | TriggerDescription$ Imprint — When Idris enters, exile another artifact you control until Idris leaves the battlefield.
+SVar:TrigImprint:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Exile | ChangeType$ Artifact.YouCtrl+Other | ChangeNum$ 1 | Mandatory$ True | Imprint$ True | Duration$ UntilHostLeavesPlay
+S:Mode$ Continuous | Affected$ Card.Self | GainsAbilitiesOfDefined$ Imprinted | GainsAbilitiesOfZones$ Exile | GainsTriggerAbsOf$ Card | AddPower$ X | AddToughness$ X | Description$ Idris has all activated and triggered abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value.
+SVar:X:Count$ImprintedCardManaCost
+Oracle:Vanishing 3\nImprint — When Idris enters, exile another artifact you control until Idris leaves the battlefield.\nIdris has all activated and triggered abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value.

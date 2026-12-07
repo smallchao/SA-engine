@@ -1,0 +1,9 @@
+Name:Diamond Pick-Axe
+ManaCost:R
+Types:Artifact Equipment
+K:Indestructible
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigTreasure | Description$ Equipped creature gets +1/+1 and has "Whenever this creature attacks, create a Treasure token."
+SVar:TrigTreasure:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBTreasure | TriggerDescription$ Whenever this creature attacks, create a Treasure token.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+K:Equip:2
+Oracle:Indestructible (Effects that say "destroy" don't destroy this Equipment.)\nEquipped creature gets +1/+1 and has "Whenever this creature attacks, create a Treasure token." (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nEquip {2}

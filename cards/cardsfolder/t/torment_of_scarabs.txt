@@ -1,0 +1,8 @@
+Name:Torment of Scarabs
+ManaCost:3 B
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Enchanted | TriggerZones$ Battlefield | Execute$ TrigSacCheck | TriggerDescription$ At the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+SVar:TrigSacCheck:DB$ LoseLife | Defined$ Enchanted | LifeAmount$ 0 | UnlessCost$ Sac<1/Permanent.nonLand> | UnlessPayer$ Enchanted | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBDiscardOrLose
+SVar:DBDiscardOrLose:DB$ LoseLife | Defined$ Enchanted | LifeAmount$ 3 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Enchanted
+Oracle:Enchant player\nAt the beginning of enchanted player's upkeep, that player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.

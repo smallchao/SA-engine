@@ -1,0 +1,11 @@
+Name:Hercules, Olympian Hero
+ManaCost:3 W W
+Types:Legendary Creature Demigod Warrior Hero
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ Whenever Hercules attacks, put a +1/+1 counter on him. He gains indestructible until end of turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | KW$ Indestructible
+T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | FirstTime$ True | Execute$ TrigDmg | TriggerDescription$ Whenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him.
+SVar:TrigDmg:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Whenever Hercules attacks, put a +1/+1 counter on him. He gains indestructible until end of turn.\nWhenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him. (He must survive the damage to get the counters.)

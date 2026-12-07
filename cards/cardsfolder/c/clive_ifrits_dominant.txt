@@ -1,0 +1,25 @@
+Name:Clive, Ifrit's Dominant
+ManaCost:4 R R
+Types:Legendary Creature Human Noble Warrior
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDiscard | TriggerDescription$ When Clive enters, you may discard your hand, then draw cards equal to your devotion to red.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Devotion.Red
+A:AB$ ChangeZone | Cost$ 4 R R T | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:When Clive enters, you may discard your hand, then draw cards equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)\n{4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+ALTERNATE
+Name:Ifrit, Warden of Inferno
+ManaCost:no cost
+Types:Legendary Enchantment Creature Saga Demon
+Colors:red
+PT:9/9
+K:Chapter:3:DBFight,DBMana,DBMana
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | SpellDescription$ Lunge — Ifrit fights up to one other target creature.
+SVar:DBMana:DB$ Mana | Produced$ R | Amount$ 4 | SubAbility$ DBExile | SpellDescription$ Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | ConditionDefined$ Self | ConditionPresent$ Card.Self+counters_GE3_LORE | SubAbility$ DBReturn2
+SVar:DBReturn2:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Lunge — Ifrit fights up to one other target creature.\nII, III — Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).

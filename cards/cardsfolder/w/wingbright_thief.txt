@@ -1,0 +1,14 @@
+Name:Wingbright Thief
+ManaCost:W U
+Types:Enchantment Creature Bird Glimmer
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When Wingbright Thief enters, target opponent reveals each nonland card in their hand. You choose one of them. That card perpetually gains "When you cast this spell, each opponent draws a card and gains 3 life."
+SVar:TrigReveal:DB$ RevealHand | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+TargetedPlayerOwn | ChoiceZone$ Hand | Mandatory$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Duration$ Perpetual | Triggers$ TrigCast | SubAbility$ DBCleanup
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When you cast this spell, each opponent draws a card and gains 3 life.
+SVar:DBDraw:DB$ Draw | Defined$ Player.Opponent | NumCards$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ Player.Opponent | LifeAmount$ 3
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Flying\nWhen Wingbright Thief enters, target opponent reveals each nonland card in their hand. You choose one of them. That card perpetually gains "When you cast this spell, each opponent draws a card and gains 3 life."

@@ -1,0 +1,9 @@
+Name:Dragon Tempest
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.withFlying+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigHaste | TriggerDescription$ Whenever a creature you control with flying enters, it gains haste until end of turn.
+SVar:TrigHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Dragon.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | DamageSource$ TriggeredCard
+SVar:X:Count$Valid Dragon.YouCtrl
+Oracle:Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.

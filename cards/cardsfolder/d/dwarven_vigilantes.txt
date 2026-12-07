@@ -1,0 +1,10 @@
+Name:Dwarven Vigilantes
+ManaCost:2 R
+Types:Creature Dwarf
+PT:2/2
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | SubAbility$ DBEffect
+SVar:X:Count$CardPower
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STNoDmg | RememberObjects$ Self
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ This creature assigns no combat damage this turn.
+Oracle:Whenever this creature attacks and isn't blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.

@@ -1,0 +1,9 @@
+Name:Forethought Amulet
+ManaCost:5
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this artifact unless you pay {3}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ 3 | UnlessPayer$ You
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Instant,Sorcery | ValidTarget$ You | CheckSVar$ X | SVarCompare$ GE3 | ReplaceWith$ DmgTwo | Description$ If an instant or sorcery source would deal 3 or more damage to you, it deals 2 damage to you instead.
+SVar:DmgTwo:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 2
+SVar:X:ReplaceCount$DamageAmount
+Oracle:At the beginning of your upkeep, sacrifice this artifact unless you pay {3}.\nIf an instant or sorcery source would deal 3 or more damage to you, it deals 2 damage to you instead.

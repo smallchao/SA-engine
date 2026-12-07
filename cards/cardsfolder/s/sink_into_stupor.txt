@@ -1,0 +1,14 @@
+Name:Sink into Stupor
+ManaCost:1 U U
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Spell.OppCtrl,Permanent.nonLand+OppCtrl | TgtZone$ Stack,Battlefield | TgtPrompt$ Select target spell or nonland permanent an opponent controls | Origin$ Stack,Battlefield | Destination$ Hand | SpellDescription$ Return target spell or nonland permanent an opponent controls to its owner's hand.
+AlternateMode:Modal
+Oracle:Return target spell or nonland permanent an opponent controls to its owner's hand.
+ALTERNATE
+Name:Soporific Springs
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.

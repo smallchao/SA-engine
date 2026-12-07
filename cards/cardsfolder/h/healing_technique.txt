@@ -1,0 +1,9 @@
+Name:Healing Technique
+ManaCost:3 G
+Types:Sorcery
+K:Demonstrate
+A:SP$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBGain | SpellDescription$ Return target card from your graveyard to your hand.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBExile | SpellDescription$ You gain life equal to that card's mana value.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile CARDNAME.
+SVar:X:Targeted$CardManaCost
+Oracle:Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it. Players may choose new targets for their copies.)\nReturn target card from your graveyard to your hand. You gain life equal to that card's mana value. Exile Healing Technique.

@@ -1,0 +1,9 @@
+Name:Contract
+ManaCost:no cost
+Colors:white
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever enchanted creature attacks, it gets +2/+0 until end of turn if it's attacking one of your opponents. Otherwise, its controller loses 2 life.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttackerLKICopy | NumAtt$ +2 | ConditionDefined$ TriggeredDefender | ConditionPresent$ Player.Opponent | ConditionCompare$ GE1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ TriggeredAttackerController | LifeAmount$ 2 | ConditionDefined$ TriggeredDefender | ConditionPresent$ Player.Opponent | ConditionCompare$ EQ0
+Oracle:Enchant creature\nWhenever enchanted creature attacks, it gets +2/+0 until end of turn if it's attacking one of your opponents. Otherwise, its controller loses 2 life.

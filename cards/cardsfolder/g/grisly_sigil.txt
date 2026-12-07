@@ -1,0 +1,8 @@
+Name:Grisly Sigil
+ManaCost:B
+Types:Sorcery
+K:Casualty:1
+A:SP$ StoreSVar | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | SVar$ Y | Type$ Targeted | Expression$ Valid Card.wasDealtNonCombatDamageThisTurn/Times.2/Plus.1 | SubAbility$ DBDmg | SpellDescription$ Choose target creature or planeswalker. If it was dealt noncombat damage this turn, Grisly Sigil deals 3 damage to it and you gain 3 life. Otherwise, Grisly Sigil deals 1 damage to it and you gain 1 life.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ Y | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+Oracle:Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)\nChoose target creature or planeswalker. If it was dealt noncombat damage this turn, Grisly Sigil deals 3 damage to it and you gain 3 life. Otherwise, Grisly Sigil deals 1 damage to it and you gain 1 life.

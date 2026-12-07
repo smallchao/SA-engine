@@ -1,0 +1,9 @@
+Name:Bison Whistle
+ManaCost:1 G
+Types:Artifact
+A:AB$ PeekAndReveal | Cost$ 1 T | PeekAmount$ 1 | NoReveal$ True | RememberPeeked$ True | SubAbility$ DBBison | SpellDescription$ Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard.
+SVar:DBBison:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Battlefield | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.Bison | ConditionCompare$ GE1 | SubAbility$ DBCreature
+SVar:DBCreature:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Creature.inZoneLibrary | ConditionCompare$ GE1 | SubAbility$ DBOther
+SVar:DBOther:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.nonCreature+inZoneLibrary | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}, {T}: Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard.

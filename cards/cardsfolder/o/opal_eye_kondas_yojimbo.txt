@@ -1,0 +1,14 @@
+Name:Opal-Eye, Konda's Yojimbo
+ManaCost:1 W W
+Types:Legendary Creature Fox Samurai
+PT:1/4
+K:Defender
+K:Bushido:1
+A:AB$ ChooseSource | Cost$ T | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage this turn, that damage is dealt to Opal-Eye instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RRedirect | SubAbility$ DBCleanup
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Permanent.Other,Player | ReplaceWith$ DBRedirect | Description$ The next time a source of your choice would deal damage this turn, that damage is dealt to Opal-Eye instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ EffectSource | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ PreventDamage | Cost$ 1 W | Defined$ Self | Amount$ 1 | SpellDescription$ Prevent the next 1 damage that would be dealt to Opal-Eye this turn.
+Oracle:Defender (This creature can't attack.)\nBushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\n{T}: The next time a source of your choice would deal damage this turn, that damage is dealt to Opal-Eye instead.\n{1}{W}: Prevent the next 1 damage that would be dealt to Opal-Eye this turn.

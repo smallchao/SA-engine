@@ -1,0 +1,10 @@
+Name:Kami of Mourning
+ManaCost:2 B
+Types:Creature Spirit
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPerp | TriggerDescription$ Whenever this creature enters, target creature you control or creature card in your graveyard perpetually gains "Whenever a creature you control with greater mana value than this card dies, return this card from your graveyard to the battlefield tapped."
+SVar:TrigPerp:DB$ Animate | ValidTgts$ Creature.YouCtrl,Creature.YouOwn+inZoneGraveyard | TgtZone$ Battlefield,Graveyard | Triggers$ TrigReturn | Duration$ Perpetual
+SVar:TrigReturn:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl+cmcGTY | TriggerZones$ Graveyard | Execute$ DBReturn | TriggerDescription$ Whenever a creature you control with greater mana value than this card dies, return this card from your graveyard to the battlefield tapped.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+SVar:Y:Count$CardManaCost
+Oracle:Whenever this creature enters, target creature you control or creature card in your graveyard perpetually gains "Whenever a creature you control with greater mana value than this card dies, return this card from your graveyard to the battlefield tapped."

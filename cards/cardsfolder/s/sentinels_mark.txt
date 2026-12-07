@@ -1,0 +1,10 @@
+Name:Sentinel's Mark
+ManaCost:1 W
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddToughness$ 2 | AddKeyword$ Vigilance | Description$ Enchanted creature gets +1/+2 and has vigilance.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigLife | TriggerDescription$ Addendum — When this Aura enters, if you cast it during your main phase, enchanted creature gains lifelink until end of turn.
+SVar:TrigLife:DB$ Pump | Defined$ Enchanted | KW$ Lifelink
+SVar:X:Count$IfCastInOwnMainPhase.1.0
+Oracle:Flash\nEnchant creature\nEnchanted creature gets +1/+2 and has vigilance.\nAddendum — When this Aura enters, if you cast it during your main phase, enchanted creature gains lifelink until end of turn.

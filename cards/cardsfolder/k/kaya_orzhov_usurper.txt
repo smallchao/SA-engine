@@ -1,0 +1,12 @@
+Name:Kaya, Orzhov Usurper
+ManaCost:1 W B
+Types:Legendary Planeswalker Kaya
+Loyalty:3
+A:AB$ ChangeZone | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TargetsWithSameController$ True | TgtPrompt$ Select up to two target cards from a single graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBGain | SpellDescription$ Exile up to two target cards from a single graveyard. You gain 2 life if at least one creature card was exiled this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonLand+cmcLE1 | TgtPrompt$ Select target nonland permanent with mana value 1 or less | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target nonland permanent with mana value 1 or less.
+A:AB$ DealDamage | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | NumDmg$ X | SubAbility$ DBGain2 | SpellDescription$ Kaya deals damage to target player equal to the number of cards that player owns in exile and you gain that much life.
+SVar:DBGain2:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$ValidExile Card.TargetedPlayerOwn
+Oracle:[+1]: Exile up to two target cards from a single graveyard. You gain 2 life if at least one creature card was exiled this way.\n[−1]: Exile target nonland permanent with mana value 1 or less.\n[−5]: Kaya deals damage to target player equal to the number of cards that player owns in exile and you gain that much life.

@@ -1,0 +1,10 @@
+Name:Simic Basilisk
+ManaCost:4 G G
+Types:Creature Basilisk Mutant
+PT:0/0
+K:Graft:3
+A:AB$ Animate | Cost$ 1 G | ValidTgts$ Creature.counters_GE1_P1P1 | TgtPrompt$ Select target creature with a +1/+1 counter on it | Triggers$ TrigDestroy | SpellDescription$ Until end of turn, target creature with a +1/+1 counter on it gains "Whenever this creature deals combat damage to a creature, destroy that creature at end of combat."
+SVar:TrigDestroy:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | Execute$ TrigDelay | TriggerDescription$ Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredTargetLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
+Oracle:Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains "Whenever this creature deals combat damage to a creature, destroy that creature at end of combat."

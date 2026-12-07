@@ -1,0 +1,10 @@
+Name:Magus of the Unseen
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:1/1
+A:AB$ Untap | Cost$ 1 U T | ValidTgts$ Artifact.OppCtrl | SubAbility$ DBGain | SpellDescription$ Untap target artifact an opponent controls and gain control of it until end of turn. It gains haste until end of turn. When you lose control of the artifact, tap it.
+SVar:DBGain:DB$ GainControl | Defined$ Targeted | LoseControl$ EOT | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Targeted | KW$ Haste | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesController | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | Execute$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ TriggeredCard
+Oracle:{1}{U}, {T}: Untap target artifact an opponent controls and gain control of it until end of turn. It gains haste until end of turn. When you lose control of the artifact, tap it.

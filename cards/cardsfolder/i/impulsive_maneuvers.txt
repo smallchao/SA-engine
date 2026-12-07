@@ -1,0 +1,14 @@
+Name:Impulsive Maneuvers
+ManaCost:2 R R
+Types:Enchantment
+T:Mode$ Attacks | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever a creature attacks, flip a coin. If you win the flip, the next time that creature would deal combat damage this turn, it deals double that damage instead. If you lose the flip, the next time that creature would deal combat damage this turn, prevent that damage.
+SVar:TrigFlip:DB$ FlipCoin | WinSubAbility$ DBWin | LoseSubAbility$ DBLose
+SVar:DBWin:DB$ Effect | RememberObjects$ TriggeredAttacker | ReplacementEffects$ RDouble | Duration$ EndOfTurn
+SVar:RDouble:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | IsCombat$ True | ReplaceWith$ DBDouble | Description$ The next time that creature would deal combat damage this turn, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ XTwice | SubAbility$ DBExile
+SVar:XTwice:ReplaceCount$DamageAmount/Twice
+SVar:DBLose:DB$ Effect | RememberObjects$ TriggeredAttacker | ReplacementEffects$ RPrevent | Duration$ EndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | IsCombat$ True | ReplaceWith$ DBPrevent | Description$ The next time that creature would deal combat damage this turn, prevent that damage.
+SVar:DBPrevent:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Whenever a creature attacks, flip a coin. If you win the flip, the next time that creature would deal combat damage this turn, it deals double that damage instead. If you lose the flip, the next time that creature would deal combat damage this turn, prevent that damage.

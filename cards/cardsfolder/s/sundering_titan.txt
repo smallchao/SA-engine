@@ -1,0 +1,14 @@
+Name:Sundering Titan
+ManaCost:8
+Types:Artifact Creature Golem
+PT:7/10
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy those lands.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigChoose | Secondary$ True | TriggerDescription$ When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy those lands.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Land.Plains | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBIsland
+SVar:DBIsland:DB$ ChooseCard | Defined$ You | Choices$ Land.Island | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBSwamp
+SVar:DBSwamp:DB$ ChooseCard | Defined$ You | Choices$ Land.Swamp | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBMountain
+SVar:DBMountain:DB$ ChooseCard | Defined$ You | Choices$ Land.Mountain | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBForest
+SVar:DBForest:DB$ ChooseCard | Defined$ You | Choices$ Land.Forest | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Imprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:When this creature enters or leaves the battlefield, choose a land of each basic land type, then destroy those lands.

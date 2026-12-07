@@ -1,0 +1,14 @@
+Name:Spiritmonger
+ManaCost:3 B G
+Types:Creature Beast
+PT:6/6
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever this creature deals damage to a creature, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Regenerate | Cost$ B | Defined$ Self | SpellDescription$ Regenerate this creature.
+A:AB$ Charm | Cost$ G | Choices$ DBWhite,DBBlue,DBBlack,DBRed,DBGreen | CharmNum$ 1 | SpellDescription$ This creature becomes the color of your choice until end of turn.
+SVar:DBWhite:DB$ Animate | Defined$ Self | Colors$ White | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ White
+SVar:DBBlue:DB$ Animate | Defined$ Self | Colors$ Blue | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Blue
+SVar:DBBlack:DB$ Animate | Defined$ Self | Colors$ Black | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Black
+SVar:DBRed:DB$ Animate | Defined$ Self | Colors$ Red | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Red
+SVar:DBGreen:DB$ Animate | Defined$ Self | Colors$ Green | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Green
+Oracle:Whenever this creature deals damage to a creature, put a +1/+1 counter on this creature.\n{B}: Regenerate this creature.\n{G}: This creature becomes the color of your choice until end of turn.

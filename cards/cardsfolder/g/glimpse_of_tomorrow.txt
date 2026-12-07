@@ -1,0 +1,12 @@
+Name:Glimpse of Tomorrow
+ManaCost:no cost
+Types:Sorcery
+Colors:red
+K:Suspend:3:R R
+A:SP$ ChangeZoneAll | ChangeType$ Permanent.YouOwn | Origin$ Battlefield | Destination$ Library | Shuffle$ True | RememberChanged$ True | SubAbility$ DBReveal | SpellDescription$ Shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards, then put the rest on the bottom of your library in a random order.
+SVar:DBReveal:DB$ Dig | DigNum$ X | DestinationZone$ Battlefield | ChangeValid$ Permanent.!Aura | ChangeNum$ All | DestinationZone2$ Library | LibraryPosition2$ 0 | ImprintRevealed$ True | Reveal$ True | SubAbility$ DBAuras
+SVar:X:Count$RememberedSize
+SVar:DBAuras:DB$ ChangeZoneAll | ChangeType$ Aura.IsImprinted | Origin$ Library | Destination$ Battlefield | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZoneAll | ChangeType$ Card.IsImprinted | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Suspend 3—{R}{R}\nShuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards, then put the rest on the bottom of your library in a random order.

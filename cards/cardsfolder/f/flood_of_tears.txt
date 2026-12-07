@@ -1,0 +1,8 @@
+Name:Flood of Tears
+ManaCost:4 U U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Permanent.nonLand | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBPut | SpellDescription$ Return all nonland permanents to their owners' hands. If you return four or more nontoken permanents you control this way, you may put a permanent card from your hand onto the battlefield.
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Permanent.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Permanent.YouCtrl+nonToken
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return all nonland permanents to their owners' hands. If you return four or more nontoken permanents you control this way, you may put a permanent card from your hand onto the battlefield.

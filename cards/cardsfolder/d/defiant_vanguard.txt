@@ -1,0 +1,9 @@
+Name:Defiant Vanguard
+ManaCost:2 W
+Types:Creature Human Rebel
+PT:2/2
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelayed | TriggerDescription$ When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.
+SVar:TrigDelayed:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttacker | Execute$ TrigDestroy | TriggerDescription$ At end of combat, destroy it and all creatures it blocked this turn.
+SVar:TrigDestroy:DB$ Destroy | Defined$ Self & DelayTriggerRemembered
+A:AB$ ChangeZone | Cost$ 5 T | Origin$ Library | Destination$ Battlefield | ChangeType$ Permanent.Rebel+cmcLE4 | Shuffle$ True | SpellDescription$ Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.
+Oracle:When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.\n{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.

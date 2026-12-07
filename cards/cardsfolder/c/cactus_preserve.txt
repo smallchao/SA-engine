@@ -1,0 +1,9 @@
+Name:Cactus Preserve
+ManaCost:no cost
+Types:Land Desert
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ ManaReflected | Cost$ T | Valid$ Land.YouCtrl | ColorOrType$ Type | ReflectProperty$ Produce | SpellDescription$ Add one mana of any type that a land you control could produce.
+A:AB$ Animate | Cost$ 3 | Defined$ Self | Power$ X | Toughness$ X | Types$ Creature,Plant | Colors$ Green | OverwriteColors$ True | Keywords$ Reach | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.
+SVar:X:Count$ValidAll Card.IsCommander+YouOwn$GreatestCardManaCost
+Oracle:This land enters tapped.\n{T}: Add one mana of any type that a land you control could produce.\n{3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.

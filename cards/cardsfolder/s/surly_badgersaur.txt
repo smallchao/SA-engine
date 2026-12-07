@@ -1,0 +1,11 @@
+Name:Surly Badgersaur
+ManaCost:3 R
+Types:Creature Badger Dinosaur
+PT:3/3
+T:Mode$ Discarded | ValidCard$ Creature | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you discard a creature card, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Discarded | ValidCard$ Land | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you discard a land card, create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Discarded | ValidCard$ Card.nonCreature+nonLand | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFight | TriggerDescription$ Whenever you discard a noncreature, nonland card, this creature fights up to one target creature you don't control.
+SVar:TrigFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
+Oracle:Whenever you discard a creature card, put a +1/+1 counter on this creature.\nWhenever you discard a land card, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nWhenever you discard a noncreature, nonland card, this creature fights up to one target creature you don't control.

@@ -1,0 +1,11 @@
+Name:Arek, False Goldwarden
+ManaCost:W B
+Types:Legendary Creature Human Cleric
+PT:2/2
+K:Starting intensity:0
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigIntensify | TriggerDescription$ Whenever another creature enters under your control, cards you own named Arek, False Goldwarden intensify by 1.
+SVar:TrigIntensify:DB$ Intensify | AllDefined$ Card.YouOwn+namedArek, False Goldwarden | Amount$ 1
+A:AB$ LoseLife | Cost$ 3 W B T Sac<1/CARDNAME> | ValidTgts$ Opponent | LifeAmount$ X | SubAbility$ DBGain | SpellDescription$ Target opponent loses X life and you gain X life, where X is Arek's intensity.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Intensity
+Oracle:Starting intensity 0\nWhenever another creature enters under your control, cards you own named Arek, False Goldwarden intensify by 1.\n{3}{W}{B}, {T}, Sacrifice Arek, False Goldwarden: Target opponent loses X life and you gain X life, where X is Arek's intensity.

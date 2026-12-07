@@ -1,0 +1,12 @@
+Name:Eris, Roar of the Storm
+ManaCost:8 U R
+Types:Legendary Creature Elemental Warlock
+PT:4/4
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ Y | EffectZone$ All | Description$ This spell costs {2} less to cast for each different mana value among instant and sorcery cards in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn$DifferentCardManaCost
+SVar:Y:SVar$X/Twice
+K:Flying
+K:Prowess
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast your second spell each turn, create a 4/4 red Dragon Elemental creature token with flying and prowess.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_elemental_flying_prowess | TokenOwner$ You
+Oracle:This spell costs {2} less to cast for each different mana value among instant and sorcery cards in your graveyard.\nFlying, prowess\nWhenever you cast your second spell each turn, create a 4/4 red Dragon Elemental creature token with flying and prowess.

@@ -1,0 +1,11 @@
+Name:The Mimeoplasm
+ManaCost:2 B G U
+Types:Legendary Creature Ooze
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ActiveZones$ All | Optional$ True | ReplaceWith$ DBExile | ReplacementResult$ Updated | Description$ As The Mimeoplasm enters, you may exile two creature cards from graveyards. If you do, it enters as a copy of one of those cards with a number of additional +1/+1 counters on it equal to the power of the other card.
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Creature | ChangeNum$ 2 | Imprint$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Choices$ Card.IsImprinted | ChoiceZone$ Exile | RememberCloneOrigin$ True | SubAbility$ DBCount
+SVar:DBCount:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ETB$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:X:Count$ValidExile Card.IsImprinted+!IsRemembered$CardPower
+Oracle:As The Mimeoplasm enters, you may exile two creature cards from graveyards. If you do, it enters as a copy of one of those cards with a number of additional +1/+1 counters on it equal to the power of the other card.

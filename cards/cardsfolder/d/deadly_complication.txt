@@ -1,0 +1,8 @@
+Name:Deadly Complication
+ManaCost:1 B R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDestroy,DBCounter | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Destroy target creature.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+IsSuspected | TgtPrompt$ Select target suspected creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUnsuspect | SpellDescription$ Put a +1/+1 counter on target suspected creature you control. You may have it become no longer suspected.
+SVar:DBUnsuspect:DB$ AlterAttribute | Attributes$ Suspected | Activate$ False | Defined$ Targeted | Optional$ True
+Oracle:Choose one or both —\n• Destroy target creature.\n• Put a +1/+1 counter on target suspected creature you control. You may have it become no longer suspected.

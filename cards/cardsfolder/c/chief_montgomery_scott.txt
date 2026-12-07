@@ -1,0 +1,10 @@
+Name:Chief Montgomery Scott
+ManaCost:2 G U
+Types:Legendary Creature Human Artificer
+PT:3/3
+A:AB$ ChooseCard | Cost$ 6 T | Defined$ You | Choices$ Creature.YouOwn,Spacecraft.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBCreature | PrecostDesc$ Strange new worlds — | SpellDescription$ You may put a creature or Spacecraft card from your hand onto the battlefield. It enters with X additional +1/+1 counters on it if it's a creature and X additional charge counters on it if it's a Spacecraft, where X is the number of differently named lands you control.
+SVar:DBCreature:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Battlefield | WithCountersType$ P1P1 | WithCountersAmount$ X | ConditionDefined$ ChosenCard | ConditionPresent$ Creature.inZoneHand | SubAbility$ DBSpacecraft
+SVar:DBSpacecraft:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Battlefield | WithCountersType$ CHARGE | WithCountersAmount$ X | ConditionDefined$ ChosenCard | ConditionPresent$ Spacecraft.inZoneHand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+SVar:X:Count$Valid Land.YouCtrl$DifferentCardNames
+Oracle:Strange new worlds — {6}, {T}: You may put a creature or Spacecraft card from your hand onto the battlefield. It enters with X additional +1/+1 counters on it if it's a creature and X additional charge counters on it if it's a Spacecraft, where X is the number of differently named lands you control.

@@ -1,0 +1,7 @@
+Name:Grasp of Fate
+ManaCost:1 W W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select up to one target nonland permanent for each opponent | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:X:PlayerCountOpponents$Amount
+Oracle:When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)

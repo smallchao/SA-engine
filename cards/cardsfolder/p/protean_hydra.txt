@@ -1,0 +1,13 @@
+Name:Protean Hydra
+ManaCost:X G
+Types:Creature Hydra
+PT:0/0
+K:etbCounter:P1P1:X:no Condition:This creature enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | ReplaceWith$ DBRemove | PreventionEffect$ True | Description$ If damage would be dealt to this creature, prevent that damage and remove that many +1/+1 counters from it.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ D
+SVar:D:ReplaceCount$DamageAmount
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ P1P1 | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ Whenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigPut | TriggerDescription$ Put two +1/+1 counters on this creature at the beginning of the next end step.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2
+Oracle:This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature, prevent that damage and remove that many +1/+1 counters from it.\nWhenever a +1/+1 counter is removed from this creature, put two +1/+1 counters on it at the beginning of the next end step.

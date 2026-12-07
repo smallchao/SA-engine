@@ -1,0 +1,9 @@
+Name:Marsh Crocodile
+ManaCost:2 U B
+Types:Creature Crocodile
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return a blue or black creature you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.Blue+YouCtrl,Creature.Black+YouCtrl | ChangeNum$ 1 | Chooser$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, each player discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player | NumCards$ 1 | Mode$ TgtChoose
+Oracle:When this creature enters, return a blue or black creature you control to its owner's hand.\nWhen this creature enters, each player discards a card.

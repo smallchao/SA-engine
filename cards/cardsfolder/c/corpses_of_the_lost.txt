@@ -1,0 +1,10 @@
+Name:Corpses of the Lost
+ManaCost:2 B
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Skeleton.YouCtrl | AddPower$ 1 | AddKeyword$ Haste | Description$ Skeletons you control get +1/+0 and have haste.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, create a 2/2 black Skeleton Pirate creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_skeleton_pirate | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE1 | Execute$ TrigBounce | TriggerDescription$ At the beginning of your end step, if you descended this turn, you may pay 1 life. If you do, return this enchantment to its owner's hand. (You descended if a permanent card was put into your graveyard from anywhere.)
+SVar:TrigBounce:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand | UnlessCost$ PayLife<1> | UnlessPayer$ You | UnlessSwitched$ True
+SVar:D:Count$YouDescendedThisTurn
+Oracle:Skeletons you control get +1/+0 and have haste.\nWhen this enchantment enters, create a 2/2 black Skeleton Pirate creature token.\nAt the beginning of your end step, if you descended this turn, you may pay 1 life. If you do, return this enchantment to its owner's hand. (You descended if a permanent card was put into your graveyard from anywhere.)

@@ -1,0 +1,9 @@
+Name:Nethergoyf
+ManaCost:B
+Types:Creature Lhurgoyf
+PT:*/1+*
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | SetToughness$ Y | Description$ Nethergoyf's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.
+SVar:X:Count$ValidGraveyard Card.YouOwn$CardTypes
+SVar:Y:SVar$X/Plus.1
+K:Escape:2 B ExileFromGrave<X/Card.Other+withTypesGE4/other cards from your graveyard>
+Oracle:Nethergoyf's power is equal to the number of card types among cards in your graveyard and its toughness is equal to that number plus 1.\nEscape—{2}{B}, Exile any number of other cards from your graveyard with four or more card types among them. (You may cast this card from your graveyard for its escape cost.)

@@ -1,0 +1,10 @@
+Name:Ashling the Pilgrim
+ManaCost:1 R
+Types:Legendary Creature Elemental Shaman
+PT:1/1
+A:AB$ PutCounter | Cost$ 1 R | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDamage | SpellDescription$ Put a +1/+1 counter on Ashling. If this is the third time this ability has resolved this turn, remove all +1/+1 counters from Ashling, and it deals that much damage to each creature and each player.
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ Y | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ3 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ All | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ3
+SVar:X:Count$ResolvedThisTurn
+SVar:Y:Count$CardCounters.P1P1
+Oracle:{1}{R}: Put a +1/+1 counter on Ashling. If this is the third time this ability has resolved this turn, remove all +1/+1 counters from Ashling, and it deals that much damage to each creature and each player.

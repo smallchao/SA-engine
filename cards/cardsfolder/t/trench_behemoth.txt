@@ -1,0 +1,11 @@
+Name:Trench Behemoth
+ManaCost:5 U U
+Types:Creature Kraken
+PT:7/7
+A:AB$ Untap | Cost$ Return<1/Land> | Defined$ Self | SubAbility$ DBHexproof | SpellDescription$ Untap this creature. It gains hexproof until end of turn.
+SVar:DBHexproof:DB$ Pump | Defined$ Self | KW$ Hexproof
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMustAttack | TriggerDescription$ Landfall — Whenever a land you control enters, target creature an opponent controls attacks during its controller's next combat phase if able.
+SVar:TrigMustAttack:DB$ DelayedTrigger | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ TargetedController | RememberObjects$ Targeted | Execute$ DBMustAttack
+SVar:DBMustAttack:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STMustAttack | Duration$ UntilEndOfCombat
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ Target creature attacks during its controller's next combat phase if able.
+Oracle:Return a land you control to its owner's hand: Untap this creature. It gains hexproof until end of turn.\nLandfall — Whenever a land you control enters, target creature an opponent controls attacks during its controller's next combat phase if able.

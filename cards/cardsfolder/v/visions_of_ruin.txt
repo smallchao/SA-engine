@@ -1,0 +1,11 @@
+Name:Visions of Ruin
+ManaCost:3 R
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ Player.Opponent | SacValid$ Artifact | RememberSacrificed$ True | SubAbility$ DBToken | SpellDescription$ Each opponent sacrifices an artifact. For each artifact sacrificed this way, you create a Treasure token.
+SVar:DBToken:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Remembered$Amount
+K:Flashback:8 R R
+S:Mode$ ReduceCost | ValidCard$ Card.Self | ValidSpell$ Spell.Flashback | EffectZone$ All | Amount$ X | Description$ This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone.
+SVar:X:Count$Valid Card.IsCommander+YouOwn$GreatestCardManaCost
+Oracle:Each opponent sacrifices an artifact. For each artifact sacrificed this way, you create a Treasure token.\nFlashback {8}{R}{R}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)

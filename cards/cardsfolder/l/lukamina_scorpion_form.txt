@@ -1,0 +1,11 @@
+Name:Lukamina, Scorpion Form
+ManaCost:2 B G
+Types:Legendary Creature Scorpion Druid
+PT:4/4
+K:Deathtouch
+K:CARDNAME must be blocked if able.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigUnspec | TriggerDescription$ When Lukamina, Scorpion Form dies, it unspecializes. If it unspecializes this way, return it to the battlefield tapped.
+SVar:TrigUnspec:DB$ SetState | Defined$ TriggeredNewCard | Mode$ Unspecialize | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredNewCard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch\nLukamina, Scorpion Form must be blocked if able.\nWhen Lukamina, Scorpion Form dies, it unspecializes. If it unspecializes this way, return it to the battlefield tapped.

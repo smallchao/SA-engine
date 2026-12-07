@@ -1,0 +1,8 @@
+Name:Sworn to the Legion
+ManaCost:4 W W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTeam | TriggerDescription$ When Sworn to the Legion enters the battlefield, nontoken creatures you control perpetually gain double team.
+SVar:TrigTeam:DB$ PumpAll | ValidCards$ Creature.nonToken+YouCtrl | KW$ Double team | Duration$ Perpetual
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCast | TriggerDescription$ Whenever you cast a creature spell, it perpetually gains double team.
+SVar:TrigCast:DB$ Pump | Defined$ TriggeredCard | KW$ Double team | Duration$ Perpetual | PumpZone$ Stack
+Oracle:When Sworn to the Legion enters the battlefield, nontoken creatures you control perpetually gain double team. (When a creature with double team attacks, conjure a duplicate into your hand, then both of them perpetually lose double team.)\nWhenever you cast a creature spell, it perpetually gains double team.

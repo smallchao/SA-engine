@@ -1,0 +1,9 @@
+Name:Soul Servitude
+ManaCost:2 B
+Types:Instant
+A:SP$ Sacrifice | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Creature.nonToken | RememberSacrificed$ True | SubAbility$ DBTrig | SpellDescription$ Target player sacrifices a nontoken creature. When they do, you may discard a card. If you do, conjure a duplicate of the sacrificed creature into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:DBTrig:DB$ ImmediateTrigger | ConditionPresent$ Card.IsRemembered | Execute$ TrigDisc | SubAbility$ DBCleanup
+SVar:TrigDisc:AB$ MakeCard | Cost$ Discard<1/Card> | Conjure$ True | DefinedName$ Remembered | Zone$ Hand | RememberMade$ True | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Pump | Defined$ Remembered | KW$ Prismatic | Duration$ Perpetual | PumpZone$ Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player sacrifices a nontoken creature. When they do, you may discard a card. If you do, conjure a duplicate of the sacrificed creature into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

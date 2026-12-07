@@ -1,0 +1,11 @@
+Name:Canal Courier
+ManaCost:5 U
+Types:Creature Human Rogue
+PT:3/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this creature enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE2 | Execute$ TrigUnblockable | TriggerDescription$ Whenever this creature and another creature attack different players, this creature can't be blocked this combat.
+SVar:TrigUnblockable:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ UntilEndOfCombat | ExileOnMoved$ Battlefield
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this combat.
+SVar:D:TriggeredPlayersDefenders$Amount
+Oracle:When this creature enters, you become the monarch.\nWhenever this creature and another creature attack different players, this creature can't be blocked this combat.

@@ -1,0 +1,10 @@
+Name:Pit of Offerings
+ManaCost:no cost
+Types:Land Cave
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this land enters, exile up to three target cards from graveyards.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 3 | TgtPrompt$ Select up to three target cards from graveyards | Origin$ Graveyard | Destination$ Exile
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ ManaReflected | Cost$ T | Valid$ Defined.ExiledWith | ColorOrType$ Color | ReflectProperty$ Is | SpellDescription$ Add one mana of any of the exiled cards' colors.
+Oracle:This land enters tapped.\nWhen this land enters, exile up to three target cards from graveyards.\n{T}: Add {C}.\n{T}: Add one mana of any of the exiled cards' colors.

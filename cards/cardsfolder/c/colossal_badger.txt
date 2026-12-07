@@ -1,0 +1,18 @@
+Name:Colossal Badger
+ManaCost:5 G
+Types:Creature Badger
+PT:6/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+AlternateMode:Adventure
+Oracle:When this creature enters, you gain 3 life.
+ALTERNATE
+Name:Dig Deep
+ManaCost:1 G
+Types:Sorcery Adventure
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBMill | SpellDescription$ Choose target creature. Mill four cards, then put a +1/+1 counter on that creature for each creature card milled this way.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Valid Creature
+Oracle:Choose target creature. Mill four cards, then put a +1/+1 counter on that creature for each creature card milled this way.

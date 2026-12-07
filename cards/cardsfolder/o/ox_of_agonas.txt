@@ -1,0 +1,10 @@
+Name:Ox of Agonas
+ManaCost:3 R R
+Types:Creature Ox
+PT:4/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, discard your hand, then draw three cards.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 3 | Defined$ You
+K:Escape:R R ExileFromGrave<8/Card.Other/other card>
+K:etbCounter:P1P1:1:ValidCard$ Card.Self+escaped:This creature escapes with a +1/+1 counter on it.
+Oracle:When this creature enters, discard your hand, then draw three cards.\nEscape—{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with a +1/+1 counter on it.

@@ -1,0 +1,11 @@
+Name:Speed, Young Avenger
+ManaCost:1 R
+Types:Legendary Creature Mutant Hero
+PT:2/2
+K:Haste
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you cast a noncreature spell, you may pay {1}. When you do, target creature with haste can't be blocked this turn except by creatures with haste.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigPick | TriggerDescription$ When you do, target creature with haste can't be blocked this turn except by creatures with haste.
+SVar:TrigPick:DB$ Pump | ValidTgts$ Creature.withHaste | TgtPrompt$ Select target creature with haste | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCantBlock | Duration$ EOT
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.withoutHaste | Description$ This creature can't be blocked this turn except by creatures with haste.
+Oracle:Haste\nWhenever you cast a noncreature spell, you may pay {1}. When you do, target creature with haste can't be blocked this turn except by creatures with haste.

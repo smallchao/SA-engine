@@ -1,0 +1,12 @@
+Name:Davvol's Birthdaymobile
+ManaCost:2 B
+Types:Artifact Vehicle
+PT:4/4
+K:Crew:2
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 2 | EffectZone$ All | CheckSVar$ X | SVarCompare$ GE1 | Description$ This spell costs {2} less to cast if an Elf died this turn or a Soldier entered this turn.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Elf/Plus.Y
+SVar:Y:Count$ThisTurnEntered_Battlefield_Soldier
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCarnival | TriggerDescription$ Whenever this Vehicle enters or attacks, target opponent creates a Carnival of Souls token.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCarnival | Secondary$ True | TriggerDescription$ Whenever this Vehicle enters or attacks, target opponent creates a Carnival of Souls token.
+SVar:TrigCarnival:DB$ MakeCard | Conjure$ True | Defined$ Targeted | ValidTgts$ Opponent | Name$ Carnival of Souls | Zone$ Battlefield
+Oracle:This spell costs {2} less to cast if an Elf died this turn or a Soldier entered this turn.\nWhenever this Vehicle enters or attacks, target opponent creates a Carnival of Souls token.\nCrew 2

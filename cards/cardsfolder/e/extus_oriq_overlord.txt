@@ -1,0 +1,19 @@
+Name:Extus, Oriq Overlord
+ManaCost:1 W B B
+Types:Legendary Creature Human Warlock
+PT:2/4
+K:Double Strike
+T:Mode$ SpellCastOrCopy | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Magecraft — Whenever you cast or copy an instant or sorcery spell, return target nonlegendary creature card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Creature.nonLegendary+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target nonlegendary creature card in your graveyard
+AlternateMode:Modal
+Oracle:Double strike\nMagecraft — Whenever you cast or copy an instant or sorcery spell, return target nonlegendary creature card from your graveyard to your hand.
+ALTERNATE
+Name:Awaken the Blood Avatar
+ManaCost:6 B R
+Types:Sorcery
+A:SP$ Sacrifice | Cost$ 6 B R Sac<X/Creature> | Defined$ Player.Opponent | SacValid$ Creature | Amount$ 1 | SubAbility$ DBToken | SpellDescription$ As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way. Each opponent sacrifices a creature of their choice. Create a 3/6 black and red Avatar creature token with haste and "Whenever this token attacks, it deals 3 damage to each opponent."
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ Y | EffectZone$ All | Relative$ True | Description$ This spell costs {2} less to cast for each creature sacrificed this way.
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Times.2
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ br_3_6_avatar_haste_attack_damage | TokenOwner$ You
+Oracle:As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\nEach opponent sacrifices a creature of their choice. Create a 3/6 black and red Avatar creature token with haste and "Whenever this token attacks, it deals 3 damage to each opponent."

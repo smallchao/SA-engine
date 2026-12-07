@@ -1,0 +1,12 @@
+Name:Orzhov Advokist
+ManaCost:2 W
+Types:Creature Human Advisor
+PT:1/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ At the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. If a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.RememberedPlayerCtrl | ChoiceZone$ Battlefield | Amount$ 1 | MinAmount$ 0 | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STNoAttack | RememberObjects$ Remembered | Duration$ UntilYourNextTurn | ConditionDefined$ ChosenCard | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:STNoAttack:Mode$ CantAttack | ValidCard$ Creature.ControlledBy Player.IsRemembered | Target$ You,Planeswalker.YouCtrl | EffectZone$ Command | Description$ Creatures that player controls can't attack you or planeswalkers you control until your next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:At the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. If a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn.

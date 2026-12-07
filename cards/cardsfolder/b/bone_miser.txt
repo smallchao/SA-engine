@@ -1,0 +1,11 @@
+Name:Bone Miser
+ManaCost:4 B
+Types:Creature Zombie Wizard
+PT:4/4
+T:Mode$ Discarded | ValidCard$ Creature.YouOwn | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you discard a creature card, create a 2/2 black Zombie creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie | TokenOwner$ You
+T:Mode$ Discarded | ValidCard$ Land.YouOwn | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever you discard a land card, add {B}{B}.
+SVar:TrigMana:DB$ Mana | Produced$ B | Amount$ 2
+T:Mode$ Discarded | ValidCard$ Card.nonCreature+nonLand+YouOwn | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you discard a noncreature, nonland card, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Whenever you discard a creature card, create a 2/2 black Zombie creature token.\nWhenever you discard a land card, add {B}{B}.\nWhenever you discard a noncreature, nonland card, draw a card.

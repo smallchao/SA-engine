@@ -1,0 +1,8 @@
+Name:Revivify
+ManaCost:2 W
+Types:Instant
+A:SP$ RollDice | Sides$ 20 | Modifier$ Y | ResultSubAbilities$ 1-14:DBHand,Else:DBBattlefield | SpellDescription$ Roll a d20 and add the number of creature cards in your graveyard that were put there from the battlefield this turn.
+SVar:Y:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.YouOwn
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Creature.YouOwn+ThisTurnEntered_Graveyard+ThisTurnEnteredFrom_Battlefield | Origin$ Graveyard | Destination$ Hand | SpellDescription$ 1-14 | Return all creature cards in your graveyard that were put there from the battlefield this turn to your hand.
+SVar:DBBattlefield:DB$ ChangeZoneAll | ChangeType$ Creature.YouOwn+ThisTurnEntered_Graveyard+ThisTurnEnteredFrom_Battlefield | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ 15+ | Return those cards from your graveyard to the battlefield.
+Oracle:Roll a d20 and add the number of creature cards in your graveyard that were put there from the battlefield this turn.\n1—14 | Return all creature cards in your graveyard that were put there from the battlefield this turn to your hand.\n15+ | Return those cards from your graveyard to the battlefield.

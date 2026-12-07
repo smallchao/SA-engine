@@ -1,0 +1,10 @@
+Name:Lotus Vale
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ SacTwo | Description$ If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+SVar:SacTwo:DB$ Sacrifice | Defined$ You | SacValid$ Land.untapped | Amount$ 2 | RememberSacrificed$ True | SubAbility$ DBEnter
+SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ2 | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Graveyard | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ LT2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 3 | SpellDescription$ Add three mana of any one color.
+Oracle:If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add three mana of any one color.

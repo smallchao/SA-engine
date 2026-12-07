@@ -1,0 +1,18 @@
+Name:Joined Researchers
+ManaCost:1 W
+Types:Creature Human Cleric Wizard
+PT:2/2
+K:First Strike
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GTY | Execute$ TrigPrep | TriggerDescription$ At the beginning of each end step, if an opponent has more cards in hand than you, this creature becomes prepared.
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+SVar:X:PlayerCountOpponents$HighestCardsInHand
+SVar:Y:Count$ValidHand Card.YouOwn
+AlternateMode:Prepare
+Oracle:First strike\nAt the beginning of each end step, if an opponent has more cards in hand than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Secret Rendezvous
+ManaCost:1 W W
+Types:Sorcery
+A:SP$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | NumCards$ 3 | SubAbility$ DBDraw | SpellDescription$ You and target opponent each draw three cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3
+Oracle:You and target opponent each draw three cards.

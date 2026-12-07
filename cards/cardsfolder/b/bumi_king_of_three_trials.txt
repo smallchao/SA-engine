@@ -1,0 +1,11 @@
+Name:Bumi, King of Three Trials
+ManaCost:5 G
+Types:Legendary Creature Human Noble Ally
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Bumi enters, choose up to X, where X is the number of Lesson cards in your graveyard —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounters,DBScry,DBEarthbend | CharmNum$ X | MinCharmNum$ 0
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 3 | SpellDescription$ Put three +1/+1 counters on Bumi.
+SVar:DBScry:DB$ Scry | ValidTgts$ Player | TgtPrompt$ Select target player | ScryNum$ 3 | SpellDescription$ Target player scries 3.
+SVar:DBEarthbend:DB$ Earthbend | Num$ 3 | SpellDescription$ Earthbend 3.
+SVar:X:Count$ValidGraveyard Lesson.YouOwn
+Oracle:When Bumi enters, choose up to X, where X is the number of Lesson cards in your graveyard —\n• Put three +1/+1 counters on Bumi.\n• Target player scries 3.\n• Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)

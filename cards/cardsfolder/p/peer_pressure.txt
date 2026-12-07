@@ -1,0 +1,8 @@
+Name:Peer Pressure
+ManaCost:3 U
+Types:Sorcery
+A:SP$ ChooseType | Defined$ You | Type$ Creature | SubAbility$ DBControl | SpellDescription$ Choose a creature type. If you control more creatures of that type than each other player, you gain control of all creatures of that type.
+SVar:DBControl:DB$ GainControl | AllValid$ Creature.ChosenType | NewController$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GTY
+SVar:X:Count$Valid Creature.ChosenType+YouCtrl
+SVar:Y:PlayerCountOpponents$HighestValid Creature.ChosenType+YouCtrl
+Oracle:Choose a creature type. If you control more creatures of that type than each other player, you gain control of all creatures of that type. (This effect lasts indefinitely.)

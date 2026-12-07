@@ -1,0 +1,8 @@
+Name:Descendants' Fury
+ManaCost:3 R
+Types:Enchantment
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSac | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, you may sacrifice one of them. If you do, reveal cards from the top of your library until you reveal a creature card that shares a creature type with the sacrificed creature. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.TriggeredSource | RememberSacrificed$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ You | Valid$ Creature.sharesCreatureTypeWith Remembered | Reveal$ True | FoundDestination$ Battlefield | RevealedDestination$ Library | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever one or more creatures you control deal combat damage to a player, you may sacrifice one of them. If you do, reveal cards from the top of your library until you reveal a creature card that shares a creature type with the sacrificed creature. Put that card onto the battlefield and the rest on the bottom of your library in a random order.

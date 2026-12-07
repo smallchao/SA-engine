@@ -1,0 +1,8 @@
+Name:Hotshot Investigators
+ManaCost:5 U
+Types:Creature Vedalken Detective
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return up to one other target creature to its owner's hand. If you controlled it, investigate.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBInvestigate
+SVar:DBInvestigate:DB$ Investigate | ConditionDefined$ Targeted | ConditionPresent$ Card.YouCtrl | ConditionCompare$ GE1
+Oracle:When this creature enters, return up to one other target creature to its owner's hand. If you controlled it, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")

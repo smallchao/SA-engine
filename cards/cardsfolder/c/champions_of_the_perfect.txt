@@ -1,0 +1,10 @@
+Name:Champions of the Perfect
+ManaCost:3 G
+Types:Creature Elf Warrior
+PT:6/6
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ BeholdExile<1/Elf/Elf> | Description$ As an additional cost to cast this spell, behold an Elf and exile it.
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a creature spell, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature leaves the battlefield, return the exiled card to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand
+Oracle:As an additional cost to cast this spell, behold an Elf and exile it. (Exile an Elf you control or an Elf card from your hand.)\nWhenever you cast a creature spell, draw a card.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.

@@ -1,0 +1,10 @@
+Name:Go Nuts!
+ManaCost:G
+Types:Sorcery
+K:Teamwork:3
+A:SP$ Charm | Choices$ DBPut,DBFight | CharmNum$ X | MinCharmNum$ X | SpellDescription$ Choose one. If this spell was cast using teamwork, choose both instead.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature.
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | StackDescription$ None | SpellDescription$ Target creature you control fights target creature an opponent controls.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+SVar:X:Count$Teamwork.2.1
+Oracle:Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.)\nChoose one. If this spell was cast using teamwork, choose both instead.\n• Put a +1/+1 counter on target creature.\n• Target creature you control fights target creature an opponent controls.

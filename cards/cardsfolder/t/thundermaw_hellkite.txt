@@ -1,0 +1,10 @@
+Name:Thundermaw Hellkite
+ManaCost:3 R R
+Types:Creature Dragon
+PT:5/5
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When this creature enters, it deals 1 damage to each creature with flying your opponents control. Tap those creatures.
+SVar:TrigDamage:DB$ DamageAll | ValidCards$ Creature.withFlying+OppCtrl | NumDmg$ 1 | SubAbility$ DBTap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.withFlying+OppCtrl
+Oracle:Flying\nHaste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, it deals 1 damage to each creature with flying your opponents control. Tap those creatures.

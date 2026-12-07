@@ -1,0 +1,9 @@
+Name:Jade Monolith
+ManaCost:4
+Types:Artifact
+A:AB$ ChooseSource | Cost$ 1 | ValidTgts$ Creature | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.
+SVar:DBEffect:DB$ Effect | Duration$ EndOfTurn | RememberObjects$ Targeted | ReplacementEffects$ REDMG
+SVar:REDMG:Event$ DamageDone | ValidSource$ Card.ChosenCard | ValidTarget$ Card.IsRemembered | ReplaceWith$ DBRedir | Description$ The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.
+SVar:DBRedir:DB$ ReplaceEffect | VarName$ Affected | VarValue$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{1}: The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.

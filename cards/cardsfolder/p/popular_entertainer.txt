@@ -1,0 +1,7 @@
+Name:Popular Entertainer
+ManaCost:1 R
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigGoad | Description$ Commander creatures you own have "Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls."
+SVar:TrigGoad:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBGoad | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls.
+SVar:DBGoad:DB$ Goad | ValidTgts$ Creature.ControlledBy TriggeredTarget | TgtPrompt$ Select target creature that player controls
+Oracle:Commander creatures you own have "Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls." (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)

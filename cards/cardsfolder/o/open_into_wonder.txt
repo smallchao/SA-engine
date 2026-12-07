@@ -1,0 +1,10 @@
+Name:Open into Wonder
+ManaCost:X U U
+Types:Sorcery
+A:SP$ Effect | ValidTgts$ Creature | TargetMin$ X | TargetMax$ X | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SubAbility$ DBAnimate | SpellDescription$ X target creatures can't be blocked this turn. Until end of turn, those creatures gain "Whenever this creature deals combat damage to a player, draw a card."
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ X target creatures can't be blocked this turn.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ TrigDraw | Duration$ UntilEndOfTurn
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+SVar:X:Count$xPaid
+Oracle:X target creatures can't be blocked this turn. Until end of turn, those creatures gain "Whenever this creature deals combat damage to a player, draw a card."

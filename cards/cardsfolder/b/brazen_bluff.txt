@@ -1,0 +1,8 @@
+Name:Brazen Bluff
+ManaCost:R R
+Types:Instant
+A:SP$ Pump | TargetType$ Spell | ValidTgts$ Card.nonCreature+OppCtrl | TgtPrompt$ Choose target noncreature spell an opponent controls | IsCurse$ True | SubAbility$ DBChoice | SpellDescription$ Choose target noncreature spell an opponent controls. That player may exile it. If they don't, you may cast a noncreature spell from your hand without paying its mana cost.
+SVar:DBChoice:DB$ GenericChoice | Defined$ TargetedController | Choices$ DBExile,DBLetCast
+SVar:DBExile:DB$ ChangeZone | Defined$ ParentTarget | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile that spell.
+SVar:DBLetCast:DB$ Play | Controller$ You | Valid$ Card.nonCreature+YouOwn | ValidZone$ Hand | ValidSA$ Spell | WithoutManaCost$ True | Optional$ True | SpellDescription$ Don't exile it. Its opponent may cast a noncreature spell from their hand without paying its mana cost.
+Oracle:Choose target noncreature spell an opponent controls. That player may exile it. If they don't, you may cast a noncreature spell from your hand without paying its mana cost.

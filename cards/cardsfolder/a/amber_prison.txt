@@ -1,0 +1,8 @@
+Name:Amber Prison
+ManaCost:4
+Types:Artifact
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Tap | Cost$ 4 T | ValidTgts$ Artifact,Creature,Land | SubAbility$ DBLock | SpellDescription$ Tap target artifact, creature, or land. That permanent doesn't untap during its controller's untap step for as long as this artifact remains tapped.
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ UntilUntaps | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ That permanent doesn't untap during its controller's untap step for as long as this artifact remains tapped.
+Oracle:You may choose not to untap this artifact during your untap step.\n{4}, {T}: Tap target artifact, creature, or land. That permanent doesn't untap during its controller's untap step for as long as this artifact remains tapped.

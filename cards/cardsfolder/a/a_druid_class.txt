@@ -1,0 +1,13 @@
+Name:A-Druid Class
+ManaCost:1 G
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Landfall — Whenever a land enters under your control, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+K:Class:2:2 G:AddStaticAbility$ STExtraLand
+SVar:STExtraLand:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | Description$ You may play an additional land on each of your turns.
+K:Class:3:2 G:AddTrigger$ TrigLevel3
+SVar:TrigLevel3:Mode$ ClassLevelGained | ClassLevel$ 3 | ValidCard$ Card.Self | Execute$ TrigAnimate | TriggerDescription$ When this Class becomes level 3, target land you control becomes a creature with haste and "This creature's power and toughness are each equal to the number of lands you control." It's still a land.
+SVar:TrigAnimate:DB$ Animate | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | Types$ Creature | Keywords$ Haste | staticAbilities$ STPT | Duration$ Permanent
+SVar:STPT:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ Y | SetToughness$ Y | Description$ This creature's power and toughness are each equal to the number of lands you control.
+SVar:Y:Count$Valid Land.YouCtrl
+Oracle:(Gain the next level as a sorcery to add its ability.)\nLandfall — Whenever a land enters under your control, you gain 1 life.\n{2}{G}: Level 2\nYou may play an additional land on each of your turns.\n{2}{G}: Level 3\nWhen this Class becomes level 3, target land you control becomes a creature with haste and "This creature's power and toughness are each equal to the number of lands you control." It's still a land.

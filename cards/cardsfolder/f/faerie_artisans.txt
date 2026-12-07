@@ -1,0 +1,10 @@
+Name:Faerie Artisans
+ManaCost:3 U
+Types:Creature Faerie Artificer
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.nonToken+OppCtrl | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever a nontoken creature an opponent controls enters, create a token that's a copy of that creature except it's an artifact in addition to its other types. Then exile all other tokens created with this creature.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ TriggeredCard | AddTypes$ Artifact | RememberTokens$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Card.token+CreatedBySource+!IsRemembered | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever a nontoken creature an opponent controls enters, create a token that's a copy of that creature except it's an artifact in addition to its other types. Then exile all other tokens created with this creature.

@@ -1,0 +1,10 @@
+Name:Wizard's Spellbook
+ManaCost:5 U U
+Types:Artifact Book
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Instant,Sorcery | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBRoll | SpellDescription$ Exile target instant or sorcery card from a graveyard. Roll a d20. Activate only as a sorcery.
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBCopy1,10-19:DBCopy2,20:DBCopy3
+SVar:DBCopy1:DB$ Play | Defined$ Remembered | CopyCard$ True | Optional$ True | SubAbility$ DBCleanup | SpellDescription$ 1-9 | Copy that card. You may cast the copy.
+SVar:DBCopy2:DB$ Play | Defined$ Remembered | CopyCard$ True | Optional$ True | PlayCost$ 1 | SubAbility$ DBCleanup | SpellDescription$ 10-19 | Copy that card. You may cast the copy by paying {1} rather than paying its mana cost.
+SVar:DBCopy3:DB$ Play | Defined$ ExiledWithSource | CopyCard$ True | WithoutManaCost$ True | Optional$ True | Amount$ All | SubAbility$ DBCleanup | SpellDescription$ 20 | Copy each card exiled with this artifact. You may cast any number of the copies without paying their mana costs.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Exile target instant or sorcery card from a graveyard. Roll a d20. Activate only as a sorcery.\n1—9 | Copy that card. You may cast the copy.\n10—19 | Copy that card. You may cast the copy by paying {1} rather than paying its mana cost.\n20 | Copy each card exiled with this artifact. You may cast any number of the copies without paying their mana costs.

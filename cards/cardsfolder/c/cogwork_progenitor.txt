@@ -1,0 +1,10 @@
+Name:Cogwork Progenitor
+ManaCost:1 W
+Types:Artifact Creature Gnome
+PT:2/2
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your end step, you may exile another artifact you control or an artifact card in your graveyard. If you do, seek an artifact card. That card perpetually has base power and toughness 1/1 and becomes a Gnome creature in addition to its other types.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Battlefield,Graveyard | Destination$ Exile | ChangeType$ Artifact.Other+YouCtrl | ChangeNum$ 1 | Optional$ True | RememberChanged$ True | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Type$ Artifact | Num$ 1 | RememberFound$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Artifact.IsRemembered+YouOwn | Zone$ Hand | Power$ 1 | Toughness$ 1 | Types$ Creature,Gnome | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your end step, you may exile another artifact you control or an artifact card in your graveyard. If you do, seek an artifact card. That card perpetually has base power and toughness 1/1 and becomes a Gnome creature in addition to its other types.

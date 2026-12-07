@@ -1,0 +1,9 @@
+Name:Clay Golem
+ManaCost:4
+Types:Artifact Creature Golem
+PT:4/4
+A:AB$ PutCounter | Cost$ 6 RollDice<1/8/X> | Monstrosity$ X | SpellDescription$ Roll a d8: Monstrosity X, where X is the result. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+SVar:X:Count$xPaid
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ Berserk — When this creature becomes monstrous, destroy target permanent.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent | TgtPrompt$ Select target permanent
+Oracle:{6}, Roll a d8: Monstrosity X, where X is the result. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nBerserk — When this creature becomes monstrous, destroy target permanent.

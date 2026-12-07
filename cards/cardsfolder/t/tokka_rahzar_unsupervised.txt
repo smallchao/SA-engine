@@ -1,0 +1,9 @@
+Name:Tokka & Rahzar, Unsupervised
+ManaCost:2 R
+Types:Legendary Creature Turtle Wolf Mutant
+PT:3/3
+K:First Strike
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.nonToken+YouCtrl+Other | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigCounter | TriggerDescription$ Whenever another nontoken creature you control leaves the battlefield, put a +1/+1 counter on Tokka & Rahzar and create a Treasure token. This ability triggers only once each turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:First strike\nWhenever another nontoken creature you control leaves the battlefield, put a +1/+1 counter on Tokka & Rahzar and create a Treasure token. This ability triggers only once each turn.

@@ -1,0 +1,9 @@
+Name:Sunfire Torch
+ManaCost:R
+Types:Artifact Equipment
+K:Equip:1
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddTrigger$ TrigAttack | Description$ Equipped creature gets +1/+0 and has "Whenever this creature attacks, you may sacrifice Sunfire Torch. When you do, this creature deals 2 damage to any target."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice Sunfire Torch. When you do, this creature deals 2 damage to any target.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Equipment.namedSunfire Torch+AttachedTo Card.Self/Sunfire Torch> | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals 2 damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 2
+Oracle:Equipped creature gets +1/+0 and has "Whenever this creature attacks, you may sacrifice Sunfire Torch. When you do, this creature deals 2 damage to any target."\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

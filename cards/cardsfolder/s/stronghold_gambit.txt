@@ -1,0 +1,8 @@
+Name:Stronghold Gambit
+ManaCost:1 R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBPut | SpellDescription$ Each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Card.OwnedBy Remembered | ChoiceZone$ Hand | Amount$ 1 | RememberChosen$ True
+SVar:DBPut:DB$ ChangeZoneAll | ChangeType$ Creature.IsRemembered+lowestRememberedCMC | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield.

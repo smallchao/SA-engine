@@ -1,0 +1,10 @@
+Name:Alela, Cunning Conqueror
+ManaCost:2 U B
+Types:Legendary Creature Faerie Warlock
+PT:2/4
+K:Flying
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | ValidCard$ Card | ActivatorThisTurnCast$ EQ1 | NotPlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast your first spell during each opponent's turn, create a 1/1 black Faerie Rogue creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_faerie_rogue_flying | TokenOwner$ You
+T:Mode$ DamageDoneOnce | ValidSource$ Faerie.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever one or more Faeries you control deal combat damage to a player, goad target creature that player controls.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.ControlledBy TriggeredTarget
+Oracle:Flying\nWhenever you cast your first spell during each opponent's turn, create a 1/1 black Faerie Rogue creature token with flying.\nWhenever one or more Faeries you control deal combat damage to a player, goad target creature that player controls.

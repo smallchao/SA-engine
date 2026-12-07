@@ -1,0 +1,12 @@
+Name:Iron Mastiff
+ManaCost:4
+Types:Artifact Creature Dog
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever this creature attacks, roll a d20 for each player being attacked and ignore all but the highest roll.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | Amount$ NumAttacked | UseHighestRoll$ True | ResultSubAbilities$ 1-9:DBYou,10-19:DBDef,20:DBOpp
+SVar:NumAttacked:PlayerCountPlayers$HasPropertyBeenAttackedThisCombat
+SVar:DBYou:DB$ DealDamage | Defined$ You | NumDmg$ Pow | SpellDescription$ 1—9 | This creature deals damage equal to its power to you.
+SVar:DBDef:DB$ DealDamage | Defined$ TriggeredDefendingPlayer | NumDmg$ Pow | SpellDescription$ 10—19 | This creature deals damage equal to its power to defending player.
+SVar:DBOpp:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ Pow | SpellDescription$ 20 | This creature deals damage equal to its power to each opponent.
+SVar:Pow:Count$CardPower
+Oracle:Whenever this creature attacks, roll a d20 for each player being attacked and ignore all but the highest roll.\n1—9 | This creature deals damage equal to its power to you.\n10—19 | This creature deals damage equal to its power to defending player.\n20 | This creature deals damage equal to its power to each opponent.

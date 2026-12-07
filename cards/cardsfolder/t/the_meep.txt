@@ -1,0 +1,11 @@
+Name:The Meep
+ManaCost:2 B
+Types:Legendary Creature Alien
+PT:0/4
+K:Ward:PayLife<3>
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever The Meep attacks, you may sacrifice another creature. If you do, creatures you control have base power and toughness X/X until end of turn, where X is the sacrificed creature's mana value.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other | Defined$ You | Amount$ 1 | Optional$ True | RememberSacrificed$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Power$ X | Toughness$ X | Duration$ UntilEndOfTurn | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+Oracle:Ward—Pay 3 life.\nWhenever The Meep attacks, you may sacrifice another creature. If you do, creatures you control have base power and toughness X/X until end of turn, where X is the sacrificed creature's mana value.

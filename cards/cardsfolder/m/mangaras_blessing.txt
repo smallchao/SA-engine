@@ -1,0 +1,9 @@
+Name:Mangara's Blessing
+ManaCost:2 W
+Types:Instant
+A:SP$ GainLife | LifeAmount$ 5 | SpellDescription$ You gain 5 life.
+T:Mode$ Discarded | ValidCard$ Card.Self | ValidCause$ SpellAbility.OppCtrl | TriggerZones$ Graveyard | Execute$ TrigGain | TriggerDescription$ When a spell or ability an opponent controls causes you to discard this card, you gain 2 life, and you return this card from your graveyard to your hand at the beginning of the next end step.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 2 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Self | Execute$ DBReturn | TriggerDescription$ Return this card from your graveyard to your hand at the beginning of the next end step.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ DelayTriggerRemembered
+Oracle:You gain 5 life.\nWhen a spell or ability an opponent controls causes you to discard this card, you gain 2 life, and you return this card from your graveyard to your hand at the beginning of the next end step.

@@ -1,0 +1,13 @@
+Name:Professor Dellian Fel
+ManaCost:2 B G
+Types:Legendary Planeswalker Dellian
+Loyalty:5
+A:AB$ GainLife | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ You | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+A:AB$ Draw | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+A:AB$ Destroy | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Destroy target creature.
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Professor Dellian Fel | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever you gain life, target opponent loses that much life."
+SVar:TrigEmblem:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigDrain | TriggerDescription$ Whenever you gain life, target opponent loses that much life.
+SVar:TrigDrain:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ X
+SVar:X:TriggerCount$LifeAmount
+Oracle:[+2]: You gain 3 life.\n[0]: You draw a card and lose 1 life.\n[−3]: Destroy target creature.\n[−6]: You get an emblem with "Whenever you gain life, target opponent loses that much life."

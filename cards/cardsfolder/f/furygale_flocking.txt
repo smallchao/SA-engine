@@ -1,0 +1,11 @@
+Name:Furygale Flocking
+ManaCost:8 R R
+Types:Sorcery
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBToken | SpellDescription$ For each opponent, create two 3/3 blue and red Elemental creature tokens with flying that attack that opponent this turn if able. They gain haste until end of turn.
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ ur_3_3_elemental_flying | TokenOwner$ You | PumpKeywords$ Haste | PumpDuration$ EOT | RememberTokens$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard & RememberedPlayer | StaticAbilities$ STAttack | SubAbility$ DBCleanup
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Player.IsRemembered | Description$ These tokens attack that opponent this turn if able.
+SVar:DBCleanup:DB$ Cleanup | ForgetDefined$ RememberedCard
+Oracle:This spell costs {1} less to cast for each instant and sorcery card in your graveyard.\nFor each opponent, create two 3/3 blue and red Elemental creature tokens with flying that attack that opponent this turn if able. They gain haste until end of turn.

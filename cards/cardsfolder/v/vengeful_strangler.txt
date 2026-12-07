@@ -1,0 +1,21 @@
+Name:Vengeful Strangler
+ManaCost:1 B
+Types:Creature Human Rogue
+PT:2/1
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls.
+SVar:TrigReturn:DB$ Pump | ValidTgts$ Creature.OppCtrl,Planeswalker.OppCtrl | TgtPrompt$ Select target creature or planeswalker an opponent controls | SubAbility$ DBRet
+SVar:DBRet:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Self | Defined$ ParentTarget
+AlternateMode:DoubleFaced
+Oracle:This creature can't block.\nWhen this creature dies, return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls.
+ALTERNATE
+Name:Strangling Grasp
+ManaCost:no cost
+Types:Enchantment Aura
+Colors:black
+K:Enchant:Creature.OppCtrl,Planeswalker.OppCtrl
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, enchanted permanent's controller sacrifices a nonland permanent of their choice, then that player loses 1 life.
+SVar:TrigSac:DB$ Sacrifice | Defined$ EnchantedController | SacValid$ Permanent.nonLand | Amount$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ EnchantedController | LifeAmount$ 1
+Oracle:Enchant creature or planeswalker an opponent controls\nAt the beginning of your upkeep, enchanted permanent's controller sacrifices a nonland permanent of their choice, then that player loses 1 life.

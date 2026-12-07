@@ -1,0 +1,14 @@
+Name:Sorin, Grim Nemesis
+ManaCost:4 W B
+Types:Legendary Planeswalker Sorin
+Loyalty:6
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | DigNum$ 1 | ChangeNum$ All | Reveal$ True | DestinationZone$ Hand | RememberChanged$ True | SubAbility$ DBLose | SpellDescription$ Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DealDamage | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | NumDmg$ X | SubAbility$ DBGainX | SpellDescription$ CARDNAME deals X damage to target creature or planeswalker and you gain X life.
+SVar:DBGainX:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$xPaid
+A:AB$ Token | Cost$ SubCounter<9/LOYALTY> | Planeswalker$ True | Ultimate$ True | TokenAmount$ Z | TokenScript$ b_1_1_vampire_knight_lifelink | TokenOwner$ You | SpellDescription$ Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players.
+SVar:Z:PlayerCountPlayers$HighestLifeTotal
+Oracle:[+1]: Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.\n[−X]: Sorin deals X damage to target creature or planeswalker and you gain X life.\n[−9]: Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players.

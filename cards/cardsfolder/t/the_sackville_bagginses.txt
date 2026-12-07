@@ -1,0 +1,12 @@
+Name:The Sackville-Bagginses
+ManaCost:1 B
+Types:Legendary Creature Halfling Citizen
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When The Sackville-Bagginses enter, you may sacrifice another creature or artifact. If you do, draw a card and create a Treasure token.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other,Artifact.Other | Defined$ You | Amount$ 1 | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Sacrificed | ValidCard$ Card.token | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever you sacrifice a token, target opponent loses 1 life.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 1
+Oracle:When The Sackville-Bagginses enter, you may sacrifice another creature or artifact. If you do, draw a card and create a Treasure token.\nWhenever you sacrifice a token, target opponent loses 1 life.

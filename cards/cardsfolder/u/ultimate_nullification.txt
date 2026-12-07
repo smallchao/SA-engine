@@ -1,0 +1,8 @@
+Name:Ultimate Nullification
+ManaCost:4 W
+Types:Sorcery
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ Sac<1/Creature.Legendary/legendary creature> | Description$ As an additional cost to cast this spell, sacrifice a legendary creature.
+A:SP$ ChangeZoneAll | ChangeType$ Creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGraves | SpellDescription$ Exile all creatures and graveyards. Put Ultimate Nullification on the bottom of its owner's library.
+SVar:DBGraves:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Library | LibraryPosition$ -1
+Oracle:As an additional cost to cast this spell, sacrifice a legendary creature.\nExile all creatures and graveyards. Put Ultimate Nullification on the bottom of its owner's library.

@@ -1,0 +1,10 @@
+Name:Ace, Fearless Rebel
+ManaCost:3 G
+Types:Legendary Creature Human Rebel
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Nitro-9 — Whenever Ace attacks, you may sacrifice an artifact. When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact> | Execute$ TrigPump | TriggerDescription$ When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.
+SVar:TrigPump:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.DefenderCtrl | TargetMin$ 0 | TargetMax$ 1
+K:Doctor's companion
+Oracle:Nitro-9 — Whenever Ace attacks, you may sacrifice an artifact. When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.\nDoctor's companion (You can have two commanders if the other is the Doctor.)

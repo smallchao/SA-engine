@@ -1,0 +1,8 @@
+Name:The Mana Rig
+ManaCost:3
+Types:Legendary Artifact
+T:Mode$ SpellCast | ValidCard$ Card.MultiColor | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast a multicolored spell, create a tapped Powerstone token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_powerstone_mana | TokenTapped$ True | TokenOwner$ You
+A:AB$ Dig | Cost$ X X X T | DigNum$ X | ChangeNum$ 2 | Optional$ True | DestinationZone$ Hand | RestRandomOrder$ True | SpellDescription$ Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.
+SVar:X:Count$xPaid
+Oracle:Whenever you cast a multicolored spell, create a tapped Powerstone token. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")\n{X}{X}{X}, {T}: Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.

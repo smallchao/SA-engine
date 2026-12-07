@@ -1,0 +1,10 @@
+Name:Agent of Raffine
+ManaCost:U
+Types:Creature Human Rogue
+PT:1/2
+A:AB$ Dig | Cost$ 2 T | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | Optional$ False | SubAbility$ DBConjure | SpellDescription$ Choose target opponent. Conjure a duplicate of the top card of their library into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell." Then they exile the top card of their library face down.
+SVar:DBConjure:DB$ MakeCard | DefinedName$ Remembered | Zone$ Hand | Conjure$ True | RememberMade$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STSpend | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STSpend:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command | Description$ You may spend mana as though it were mana of any color to cast this spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}: Choose target opponent. Conjure a duplicate of the top card of their library into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell." Then they exile the top card of their library face down.

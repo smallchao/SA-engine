@@ -1,0 +1,10 @@
+Name:Feasting Troll King
+ManaCost:2 G G G G
+Types:Creature Troll Noble
+PT:7/6
+K:Vigilance
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCastFromHand | Execute$ TrigToken | TriggerDescription$ When this creature enters, if you cast it from your hand, create three Food tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_food_sac | TokenOwner$ You
+A:AB$ ChangeZone | Cost$ Sac<3/Food> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | PlayerTurn$ True | SpellDescription$ Return this card from your graveyard to the battlefield. Activate only during your turn.
+Oracle:Vigilance, trample\nWhen this creature enters, if you cast it from your hand, create three Food tokens. (They're artifacts with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nSacrifice three Foods: Return this card from your graveyard to the battlefield. Activate only during your turn.

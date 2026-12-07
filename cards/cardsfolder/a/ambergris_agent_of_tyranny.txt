@@ -1,0 +1,12 @@
+Name:Ambergris, Agent of Tyranny
+ManaCost:2 B R
+Types:Legendary Creature Dwarf Cleric
+PT:4/3
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLoot | TriggerDescription$ Whenever Ambergris, Agent of Tyranny attacks, you may discard your hand and draw two cards. When you do, target creature an opponent controls gets -X/-X until end of turn, where X is the number of cards you've discarded this turn.
+SVar:TrigLoot:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | Execute$ DBPump | TriggerDescription$ When you do, target creature an opponent controls gets -X/-X until end of turn, where X is the number of cards you've discarded this turn.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.OppCtrl | NumAtt$ -X | NumDef$ -X
+SVar:X:PlayerCountPropertyYou$CardsDiscardedThisTurn
+Oracle:Haste\nWhenever Ambergris, Agent of Tyranny attacks, you may discard your hand and draw two cards. When you do, target creature an opponent controls gets -X/-X until end of turn, where X is the number of cards you've discarded this turn.

@@ -1,0 +1,10 @@
+Name:Benalish Commander
+ManaCost:3 W
+Types:Creature Human Soldier
+PT:*/*
+S:Mode$ Continuous | EffectZone$ All | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Benalish Commander's power and toughness are each equal to the number of Soldiers you control.
+SVar:X:Count$Valid Soldier.YouCtrl
+K:Suspend:X:X W W
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Exile | Execute$ TrigToken | TriggerDescription$ Whenever a time counter is removed from this card while it's exiled, create a 1/1 white Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_soldier | TokenOwner$ You
+Oracle:Benalish Commander's power and toughness are each equal to the number of Soldiers you control.\nSuspend X—{X}{W}{W}. X can't be 0.\nWhenever a time counter is removed from this card while it's exiled, create a 1/1 white Soldier creature token.

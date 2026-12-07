@@ -1,0 +1,10 @@
+Name:Triskaidekaphobia
+ManaCost:3 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBGain,DBLose
+SVar:DBGain:DB$ LosesGame | Defined$ Player.lifeEQ13 | SubAbility$ DBGain2 | SpellDescription$ Each player with exactly 13 life loses the game, then each player gains 1 life.
+SVar:DBGain2:DB$ GainLife | Defined$ Player | LifeAmount$ 1
+SVar:DBLose:DB$ LosesGame | Defined$ Player.lifeEQ13 | SubAbility$ DBLose2 | SpellDescription$ Each player with exactly 13 life loses the game, then each player loses 1 life.
+SVar:DBLose2:DB$ LoseLife | Defined$ Player | LifeAmount$ 1
+Oracle:At the beginning of your upkeep, choose one —\n• Each player with exactly 13 life loses the game, then each player gains 1 life.\n• Each player with exactly 13 life loses the game, then each player loses 1 life.

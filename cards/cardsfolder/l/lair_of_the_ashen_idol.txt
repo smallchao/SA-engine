@@ -1,0 +1,11 @@
+Name:Lair of the Ashen Idol
+ManaCost:no cost
+Types:Plane Azgol
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice a creature. If you can't, planeswalk.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBWalk
+SVar:DBWalk:DB$ Planeswalk | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, any number of target players each create a 2/2 black Zombie creature token.
+SVar:TrigChaos:DB$ Token | TokenScript$ b_2_2_zombie | TokenOwner$ Targeted | TokenAmount$ 1 | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target players
+SVar:X:PlayerCountPlayers$Amount
+Oracle:At the beginning of your upkeep, sacrifice a creature. If you can't, planeswalk.\nWhenever chaos ensues, any number of target players each create a 2/2 black Zombie creature token.

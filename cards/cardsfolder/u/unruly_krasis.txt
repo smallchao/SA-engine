@@ -1,0 +1,10 @@
+Name:Unruly Krasis
+ManaCost:1 G U
+Types:Creature Shark Octopus Lizard
+PT:4/4
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAnim | TriggerDescription$ Whenever this creature attacks, you may have the base power and toughness of another target creature you control become X/X until end of turn, where X is this creature's power.
+SVar:TrigAnim:DB$ Animate | ValidTgts$ Creature.Other+YouCtrl | Power$ X | Toughness$ X
+SVar:X:Count$CardPower
+A:AB$ PutCounter | Cost$ 3 G U | Defined$ Self | CounterType$ P1P1 | CounterNum$ 3 | ConditionPresent$ Card.Self+counters_EQ0_P1P1 | SpellDescription$ Adapt 3.
+Oracle:Trample\nWhenever this creature attacks, you may have the base power and toughness of another target creature you control become X/X until end of turn, where X is this creature's power.\n{3}{G}{U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)

@@ -1,0 +1,11 @@
+Name:Dance with Calamity
+ManaCost:7 R
+Types:Sorcery
+A:SP$ Shuffle | Defined$ You | SubAbility$ DBRep | SpellDescription$ Shuffle your library. As many times as you choose, you may exile the top card of your library. If the total mana value of the cards exiled this way is 13 or less, you may cast any number of spells from among those cards without paying their mana costs.
+SVar:DBRep:DB$ Repeat | RepeatOptional$ True | RepeatSubAbility$ DBExileTop | SubAbility$ DBPlay
+SVar:DBExileTop:DB$ Dig | Defined$ You | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ConditionCheckSVar$ TotalCMC | ConditionSVarCompare$ LE13 | SubAbility$ DBCleanup
+SVar:TotalCMC:Remembered$CardManaCost
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered+nonLand | AffectedZone$ Exile | MayPlay$ True | MayPlayWithoutManaCost$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Shuffle your library. As many times as you choose, you may exile the top card of your library. If the total mana value of the cards exiled this way is 13 or less, you may cast any number of spells from among those cards without paying their mana costs.

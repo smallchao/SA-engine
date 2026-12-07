@@ -1,0 +1,9 @@
+Name:Diluvian Primordial
+ManaCost:5 U U
+Types:Creature Avatar
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPlay | TriggerDescription$ When this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.
+SVar:TrigPlay:DB$ Play | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | WithoutManaCost$ True | Optional$ True | ReplaceGraveyard$ Exile
+SVar:X:PlayerCountOpponents$Amount
+Oracle:Flying\nWhen this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.

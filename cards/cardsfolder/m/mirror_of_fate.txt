@@ -1,0 +1,8 @@
+Name:Mirror of Fate
+ManaCost:5
+Types:Artifact
+A:AB$ ChooseCard | Cost$ T Sac<1/CARDNAME> | Defined$ You | Choices$ Card.YouOwn+faceUp | ChoiceZone$ Exile | Amount$ 7 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBExileLib | SpellDescription$ Choose up to seven face-up exiled cards you own. Exile all the cards from your library, then put the chosen cards on top of your library.
+SVar:DBExileLib:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Library | Destination$ Exile | SubAbility$ DBPutTop
+SVar:DBPutTop:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Library | LibraryPosition$ 0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}, Sacrifice this artifact: Choose up to seven face-up exiled cards you own. Exile all the cards from your library, then put the chosen cards on top of your library.

@@ -1,0 +1,8 @@
+Name:Scapeshift
+ManaCost:2 G G
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Land | Optional$ True | Amount$ 100 | RememberSacrificed$ True | SubAbility$ DBSearch | SpellDescription$ Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ X | Tapped$ True | Shuffle$ True | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.

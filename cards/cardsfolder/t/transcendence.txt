@@ -1,0 +1,12 @@
+Name:Transcendence
+ManaCost:3 W W W
+Types:Enchantment
+R:Event$ GameLoss | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Description$ You don't lose the game for having 0 or less life.
+T:Mode$ Always | TriggerZones$ Battlefield | CheckSVar$ L | SVarCompare$ GE20 | Execute$ TrigLose | TriggerDescription$ When you have 20 or more life, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+SVar:L:Count$YourLifeTotal
+T:Mode$ LifeLost | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you lose life, you gain 2 life for each 1 life you lost.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:Y:SVar$X/Twice
+SVar:X:TriggerCount$LifeAmount
+Oracle:You don't lose the game for having 0 or less life.\nWhen you have 20 or more life, you lose the game.\nWhenever you lose life, you gain 2 life for each 1 life you lost. (Damage dealt to you causes you to lose life.)

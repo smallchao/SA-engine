@@ -1,0 +1,10 @@
+Name:Circadian Struggle
+ManaCost:4 GU GU
+Types:Instant
+A:SP$ Seek | Type$ Card.SharesColorWith Valid Permanent.YouCtrl | Num$ X | RememberFound$ True | SubAbility$ DBRepeat | SpellDescription$ Vivid — Seek X cards that each share a color with one or more permanents you control, where X is the number of colors among permanents you control. For each color among permanents you control, those cards perpetually gain "This spell costs {1} less to cast."
+SVar:DBRepeat:DB$ Repeat | RepeatCount$ X | RepeatSubAbility$ DBReduce | SubAbility$ DBCleanup
+SVar:DBReduce:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STReduce
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Permanent.YouCtrl$Colors
+Oracle:Vivid — Seek X cards that each share a color with one or more permanents you control, where X is the number of colors among permanents you control. For each color among permanents you control, those cards perpetually gain "This spell costs {1} less to cast."

@@ -1,0 +1,9 @@
+Name:Mogg Toady
+ManaCost:1 R
+Types:Creature Goblin
+PT:2/2
+S:Mode$ CantAttack | ValidCard$ Card.Self | UnlessDefender$ hasFewerCreaturesInPlayThanYou | Description$ This creature can't attack unless you control more creatures than defending player.
+S:Mode$ CantBlock | ValidCard$ Card.Self | CheckSVar$ Diff | SVarCompare$ LE0 | Description$ This creature can't block unless you control more creatures than attacking player.
+SVar:Diff:Count$Valid Creature.YouCtrl/Minus.ActiveCreatures
+SVar:ActiveCreatures:PlayerCountActivePlayer$CreaturesInPlay
+Oracle:This creature can't attack unless you control more creatures than defending player.\nThis creature can't block unless you control more creatures than attacking player.

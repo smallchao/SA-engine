@@ -1,0 +1,11 @@
+Name:You Exist Only to Amuse
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | CheckSVar$ Lands | SVarCompare$ LT6 | Execute$ TrigOne | TriggerDescription$ When you set this scheme in motion, choose one. If you control six or more lands, choose both instead.
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | CheckSVar$ Lands | SVarCompare$ GE6 | Execute$ DBBoth | Secondary$ True
+SVar:TrigOne:DB$ Charm | Choices$ DBDevils,DBShrink
+SVar:DBBoth:DB$ Token | TokenAmount$ 3 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You | SubAbility$ DBShrink
+SVar:Lands:Count$Valid Land.YouCtrl
+SVar:DBDevils:DB$ Token | TokenAmount$ 3 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You | SpellDescription$ Create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target."
+SVar:DBShrink:DB$ AnimateAll | ValidCards$ Creature.OppCtrl | Power$ 1 | Toughness$ 1 | RemoveAllAbilities$ True | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, creatures your opponents control have base power and toughness 1/1 and lose all abilities.
+Oracle:When you set this scheme in motion, choose one. If you control six or more lands, choose both instead.\n• Create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target."\n• Until your next turn, creatures your opponents control have base power and toughness 1/1 and lose all abilities.

@@ -1,0 +1,20 @@
+Name:Nezumi Freewheeler
+ManaCost:3 B
+Types:Creature Rat Samurai
+PT:3/3
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, each player mills three cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 3
+A:AB$ SetState | Cost$ 5 WP | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform this creature. Activate only as a sorcery.
+AlternateMode:DoubleFaced
+Oracle:Menace\nWhen this creature enters, each player mills three cards. (To mill three cards, a player puts the top three cards of their library into their graveyard.)\n{5}{W/P}: Transform this creature. Activate only as a sorcery. ({W/P} can be paid with either {W} or 2 life.)
+ALTERNATE
+Name:Hideous Fleshwheeler
+ManaCost:no cost
+Types:Creature Phyrexian Rat
+Colors:white,black
+PT:4/5
+K:Menace
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigReanimate | TriggerDescription$ When this creature transforms into Hideous Fleshwheeler, put target permanent card with mana value 2 or less from a graveyard onto the battlefield under your control.
+SVar:TrigReanimate:DB$ ChangeZone | ValidTgts$ Permanent.cmcLE2 | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card with mana value 2 or less from a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature transforms into Hideous Fleshwheeler, put target permanent card with mana value 2 or less from a graveyard onto the battlefield under your control.

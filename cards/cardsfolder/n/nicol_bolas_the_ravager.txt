@@ -1,0 +1,24 @@
+Name:Nicol Bolas, the Ravager
+ManaCost:1 U B R
+Types:Legendary Creature Elder Dragon
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When Nicol Bolas enters, each opponent discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose
+A:AB$ ChangeZone | Cost$ 4 U B R | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Nicol Bolas, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:Flying\nWhen Nicol Bolas enters, each opponent discards a card.\n{4}{U}{B}{R}: Exile Nicol Bolas, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.
+ALTERNATE
+Name:Nicol Bolas, the Arisen
+ManaCost:no cost
+Types:Legendary Planeswalker Bolas
+Colors:blue,black,red
+Loyalty:7
+A:AB$ Draw | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 2 | SpellDescription$ Draw two cards.
+A:AB$ DealDamage | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | NumDmg$ 10 | SpellDescription$ Nicol Bolas deals 10 damage to target creature or planeswalker.
+A:AB$ ChangeZone | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | TgtZone$ Graveyard | TgtPrompt$ Select target creature or planeswalker card from a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SpellDescription$ Put target creature or planeswalker card from a graveyard onto the battlefield under your control.
+A:AB$ Dig | Cost$ SubCounter<12/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | SpellDescription$ Exile all but the bottom card of target player's library.
+SVar:X:TargetedPlayer$CardsInLibrary/Minus.1/LimitMin.0
+Oracle:[+2]: Draw two cards.\n[−3]: Nicol Bolas deals 10 damage to target creature or planeswalker.\n[−4]: Put target creature or planeswalker card from a graveyard onto the battlefield under your control.\n[−12]: Exile all but the bottom card of target player's library.

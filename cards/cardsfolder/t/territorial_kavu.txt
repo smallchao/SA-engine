@@ -1,0 +1,13 @@
+Name:Territorial Kavu
+ManaCost:R G
+Types:Creature Kavu
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | SetToughness$ X | CharacteristicDefining$ True | Description$ Domain — Territorial Kavu's power and toughness are each equal to the number of basic land types among lands you control.
+SVar:X:Count$Domain
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever this creature attacks, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBLoot,DBExile
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard a card. If you do, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target card in a graveyard | Origin$ Graveyard | Destination$ Exile | SpellDescription$ Exile up to one target card from a graveyard.
+Oracle:Domain — Territorial Kavu's power and toughness are each equal to the number of basic land types among lands you control.\nWhenever this creature attacks, choose one —\n• Discard a card. If you do, draw a card.\n• Exile up to one target card from a graveyard.

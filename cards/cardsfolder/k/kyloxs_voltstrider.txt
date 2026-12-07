@@ -1,0 +1,14 @@
+Name:Kylox's Voltstrider
+ManaCost:1 U R
+Types:Artifact Vehicle
+PT:4/4
+K:Crew:2
+A:AB$ Animate | Cost$ CollectEvidence<6> | Defined$ Self | Types$ Artifact,Creature | SpellDescription$ Collect evidence 6: This Vehicle becomes an artifact creature until end of turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPlay | TriggerDescription$ Whenever this Vehicle attacks, you may cast an instant or sorcery spell from among cards exiled with it. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead.
+SVar:TrigPlay:DB$ ChooseCard | Defined$ You | Choices$ Instant.ExiledWithSource,Sorcery.ExiledWithSource | ChoiceZone$ Exile | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Optional$ True | SubAbility$ DBBottomEff
+SVar:DBBottomEff:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RBottom | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:RBottom:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Graveyard | ReplaceWith$ DBBottom | Description$ If that spell would be put into a graveyard, put it on the bottom of its owner's library instead.
+SVar:DBBottom:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Library | LibraryPosition$ -1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Collect evidence 6: This Vehicle becomes an artifact creature until end of turn.\nWhenever this Vehicle attacks, you may cast an instant or sorcery spell from among cards exiled with it. If that spell would be put into a graveyard, put it on the bottom of its owner's library instead.\nCrew 2

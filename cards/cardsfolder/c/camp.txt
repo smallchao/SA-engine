@@ -1,0 +1,8 @@
+Name:C.A.M.P.
+ManaCost:3
+Types:Artifact Fortification
+T:Mode$ TapsForMana | ValidCard$ Land.FortifiedBy | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever fortified land is tapped for mana, put a +1/+1 counter on target creature you control. If that creature shares a color with the mana that land produced, create a Junk token.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBJunk
+SVar:DBJunk:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_junk | TokenOwner$ You | ConditionDefined$ Targeted | ConditionPresent$ Card.SharesColorWith TriggeredProduced | ConditionCompare$ GE1
+K:Fortify:3
+Oracle:Whenever fortified land is tapped for mana, put a +1/+1 counter on target creature you control. If that creature shares a color with the mana that land produced, create a Junk token. (It's an artifact with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")\nFortify {3} ({3}: Attach to target land you control. Fortify only as a sorcery.)

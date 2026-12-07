@@ -1,0 +1,11 @@
+Name:Hollowborn Barghest
+ManaCost:5 B B
+Types:Creature Demon Dog
+PT:7/6
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ XYou | SVarCompare$ EQ0 | Execute$ TrigLose | TriggerDescription$ At the beginning of your upkeep, if you have no cards in hand, each opponent loses 2 life.
+SVar:XYou:Count$CardsInYourHand
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | CheckSVar$ XHand | SVarCompare$ EQ0 | Execute$ TrigLose2 | TriggerDescription$ At the beginning of each opponent's upkeep, if that player has no cards in hand, they lose 2 life.
+SVar:XHand:TriggeredPlayer$CardsInHand
+SVar:TrigLose2:DB$ LoseLife | Defined$ TriggeredPlayer | LifeAmount$ 2
+Oracle:At the beginning of your upkeep, if you have no cards in hand, each opponent loses 2 life.\nAt the beginning of each opponent's upkeep, if that player has no cards in hand, they lose 2 life.

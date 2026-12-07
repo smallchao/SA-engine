@@ -1,0 +1,9 @@
+Name:Daughter of the Deep
+ManaCost:1 U
+Types:Creature Merfolk Noble
+PT:2/1
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you draw your second card each turn, create a 1/1 blue Merfolk creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_merfolk | TokenOwner$ You
+A:AB$ Effect | Cost$ U T | ValidTgts$ Merfolk | TgtPrompt$ Select target Merfolk | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ Target Merfolk can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target Merfolk can't be blocked this turn.
+Oracle:Whenever you draw your second card each turn, create a 1/1 blue Merfolk creature token.\n{U}, {T}: Target Merfolk can't be blocked this turn.

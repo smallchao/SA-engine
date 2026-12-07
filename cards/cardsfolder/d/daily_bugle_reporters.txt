@@ -1,0 +1,9 @@
+Name:Daily Bugle Reporters
+ManaCost:3 W
+Types:Creature Human Citizen
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBPuff,DBJournalism
+SVar:DBPuff:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Puff Piece — Put a +1/+1 counter on each of up to two target creatures.
+SVar:DBJournalism:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE2 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | TgtPrompt$ Select target creature card with mana value 2 or less in your graveyard | SpellDescription$ Investigative Journalism — Return target creature card with mana value 2 or less from your graveyard to your hand.
+Oracle:When this creature enters, choose one —\n• Puff Piece — Put a +1/+1 counter on each of up to two target creatures.\n• Investigative Journalism — Return target creature card with mana value 2 or less from your graveyard to your hand.

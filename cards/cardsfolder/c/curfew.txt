@@ -1,0 +1,8 @@
+Name:Curfew
+ManaCost:U
+Types:Instant
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBBounce | SpellDescription$ Each player returns a creature they control to its owner's hand.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ControlledByPlayer$ Remembered | Amount$ 1 | ImprintChosen$ True
+SVar:DBBounce:DB$ ChangeZone | Defined$ Imprinted | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Each player returns a creature they control to its owner's hand.

@@ -1,0 +1,8 @@
+Name:Serra's Hymn
+ManaCost:W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigVerse | TriggerDescription$ At the beginning of your upkeep, you may put a verse counter on this enchantment.
+SVar:TrigVerse:DB$ PutCounter | Defined$ Self | CounterType$ VERSE | CounterNum$ 1
+A:AB$ PreventDamage | Cost$ Sac<1/CARDNAME> | ValidTgts$ Any | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | Amount$ X | SpellDescription$ Prevent the next X damage that would be dealt this turn to any number of targets, divided as you choose, where X is the number of verse counters on this enchantment.
+SVar:X:Count$CardCounters.VERSE
+Oracle:At the beginning of your upkeep, you may put a verse counter on this enchantment.\nSacrifice this enchantment: Prevent the next X damage that would be dealt this turn to any number of targets, divided as you choose, where X is the number of verse counters on this enchantment.

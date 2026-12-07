@@ -1,0 +1,13 @@
+Name:Ajani, Sleeper Agent
+ManaCost:1 G GWP W
+Types:Legendary Planeswalker Ajani
+Loyalty:4
+K:Compleated
+A:AB$ Dig | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | DigNum$ 1 | ChangeNum$ 1 | ChangeValid$ Creature,Planeswalker | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ 0 | Reveal$ True | Optional$ False | SubAbility$ DBOptBottom | SpellDescription$ Reveal the top card of your library. If it's a creature or planeswalker card, put it into your hand. Otherwise, you may put it on the bottom of your library.
+SVar:DBOptBottom:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Library | LibraryPosition$ -1 | DestinationZone2$ Library | LibraryPosition2$ 0 | Optional$ True | ConditionPresent$ Card.IsRemembered | ConditionCompare$ EQ0
+A:AB$ PutCounter | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 3 | DividedAsYouChoose$ 3 | CounterType$ P1P1 | SubAbility$ DBVig | SpellDescription$ Distribute three +1/+1 counters among up to three target creatures. They gain vigilance until end of turn.
+SVar:DBVig:DB$ Pump | Defined$ Targeted | KW$ Vigilance
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Triggers$ TrigPoison | Duration$ Permanent | Name$ Ajani, Sleeper Agent Emblem | SpellDescription$ You get an emblem with "Whenever you cast a creature or planeswalker spell, target opponent gets two poison counters."
+SVar:TrigPoison:Mode$ SpellCast | ValidCard$ Creature,Planeswalker | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBPoison | TriggerDescription$ Whenever you cast a creature or planeswalker spell, target opponent gets two poison counters.
+SVar:DBPoison:DB$ Poison | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Num$ 2
+Oracle:Compleated ({G/W/P} can be paid with {G}, {W}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n[+1]: Reveal the top card of your library. If it's a creature or planeswalker card, put it into your hand. Otherwise, you may put it on the bottom of your library.\n[−3]: Distribute three +1/+1 counters among up to three target creatures. They gain vigilance until end of turn.\n[−6]: You get an emblem with "Whenever you cast a creature or planeswalker spell, target opponent gets two poison counters."

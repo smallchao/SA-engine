@@ -1,0 +1,11 @@
+Name:Jaya Ballard, Task Mage
+ManaCost:1 R R
+Types:Legendary Creature Human Spellshaper
+PT:2/2
+A:AB$ Destroy | Cost$ R T Discard<1/Card> | ValidTgts$ Permanent.Blue | TgtPrompt$ Select target blue permanent | SpellDescription$ Destroy target blue permanent.
+A:AB$ DealDamage | Cost$ 1 R T Discard<1/Card> | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBNoRegen | SpellDescription$ Jaya Ballard deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.
+SVar:DBNoRegen:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STNoRegen | ConditionDefined$ Targeted | ConditionPresent$ Creature | SubAbility$ DBCleanup
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Creature.IsRemembered | Description$ It can't be regenerated this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DamageAll | Cost$ 5 R R T Discard<1/Card> | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ 6 | SpellDescription$ Jaya Ballard deals 6 damage to each creature and each player.
+Oracle:{R}, {T}, Discard a card: Destroy target blue permanent.\n{1}{R}, {T}, Discard a card: Jaya Ballard deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.\n{5}{R}{R}, {T}, Discard a card: Jaya Ballard deals 6 damage to each creature and each player.

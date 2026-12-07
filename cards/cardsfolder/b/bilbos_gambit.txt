@@ -1,0 +1,9 @@
+Name:Bilbo's Gambit
+ManaCost:1 W
+Types:Instant
+K:Gift
+SVar:GiftAbility:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Promised | GiftDescription$ Treasure
+A:SP$ ChangeZone | ValidTgts$ Card | TargetType$ Spell | Origin$ Stack | Destination$ Hand | SubAbility$ DBNoCast | SpellDescription$ Return target spell to its owner's hand. If the gift was promised, players can't cast spells this turn.
+SVar:DBNoCast:DB$ Effect | Condition$ GiftPromised | StaticAbilities$ STNoCast | Duration$ EndOfTurn
+SVar:STNoCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player | Description$ Players can't cast spells this turn.
+Oracle:Gift a Treasure (You may promise an opponent a gift as you cast this spell. If you do, they create a Treasure token before its other effects. It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nReturn target spell to its owner's hand. If the gift was promised, players can't cast spells this turn.

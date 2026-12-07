@@ -1,0 +1,7 @@
+Name:Turn the Tables
+ManaCost:3 W W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ You | IsCombat$ True | ReplaceWith$ DBRedirect | Description$ All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered
+Oracle:All combat damage that would be dealt to you this turn is dealt to target attacking creature instead.

@@ -1,0 +1,9 @@
+Name:Waterbender's Restoration
+ManaCost:U U
+Types:Instant Lesson
+A:SP$ ChangeZone | Cost$ U U Waterbend<X> | ValidTgts$ Creature.YouCtrl | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select X target creatures you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ As an additional cost to cast this spell, waterbend {X}. Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+SVar:X:Count$xPaid
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBReturn | RememberObjects$ Remembered | TriggerDescription$ Return those cards to the battlefield under their owner's control at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)\nExile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.

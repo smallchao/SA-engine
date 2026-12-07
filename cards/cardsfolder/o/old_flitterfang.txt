@@ -1,0 +1,10 @@
+Name:Old Flitterfang
+ManaCost:4 B
+Types:Legendary Creature Rat Faerie
+PT:3/4
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ Died | SVarCompare$ GE1 | Execute$ TrigFood | TriggerDescription$ At the beginning of each end step, if a creature died this turn, create a Food token.
+SVar:Died:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+SVar:TrigFood:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You
+A:AB$ Pump | Cost$ 2 B Sac<1/Creature.Other;Artifact.Other/another creature or artifact> | Defined$ Self | NumAtt$ +2 | NumDef$ +2 | SpellDescription$ Old Flitterfang gets +2/+2 until end of turn.
+Oracle:Flying\nAt the beginning of each end step, if a creature died this turn, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\n{2}{B}, Sacrifice another creature or artifact: Old Flitterfang gets +2/+2 until end of turn.

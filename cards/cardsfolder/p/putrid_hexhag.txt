@@ -1,0 +1,9 @@
+Name:Putrid Hexhag
+ManaCost:1 B
+Types:Creature Goblin Warlock
+PT:0/5
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever one or more counters are put on this creature, target creature an opponent controls perpetually gains "When this creature dies, you lose 2 life."
+SVar:TrigPerp:DB$ Animate | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Triggers$ TrigDie | Duration$ Perpetual
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBLose | TriggerDescription$ When this creature dies, you lose 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+Oracle:Whenever one or more counters are put on this creature, target creature an opponent controls perpetually gains "When this creature dies, you lose 2 life."

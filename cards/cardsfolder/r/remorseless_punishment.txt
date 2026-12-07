@@ -1,0 +1,9 @@
+Name:Remorseless Punishment
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ Repeat | ValidTgts$ Opponent | RepeatSubAbility$ DBChoice | MaxRepeat$ 2 | SpellDescription$ Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or planeswalker of their choice. Repeat this process once.
+SVar:DBChoice:DB$ GenericChoice | Defined$ Targeted | Choices$ DBLose5,DBDisc2,DBSacCP
+SVar:DBLose5:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 5 | SpellDescription$ Lose 5 life.
+SVar:DBDisc2:DB$ Discard | Defined$ Targeted | NumCards$ 2 | Mode$ TgtChoose | SpellDescription$ Discard two cards.
+SVar:DBSacCP:DB$ Sacrifice | Defined$ Targeted | SacValid$ Creature,Planeswalker | Amount$ 1 | SpellDescription$ Sacrifice a creature or planeswalker.
+Oracle:Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or planeswalker of their choice. Repeat this process once.

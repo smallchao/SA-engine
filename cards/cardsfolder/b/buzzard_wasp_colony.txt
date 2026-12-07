@@ -1,0 +1,13 @@
+Name:Buzzard-Wasp Colony
+ManaCost:3 B
+Types:Creature Bird Insect
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice an artifact or creature. If you do, draw a card.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Artifact,Creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+YouCtrl | CheckSVar$ C | SVarCompare$ GE1 | TriggerZones$ Battlefield | Execute$ TrigMove | TriggerDescription$ Whenever another creature you control dies, if it had counters on it, put its counters on this creature.
+SVar:TrigMove:DB$ MoveCounter | Source$ TriggeredCardLKICopy | Defined$ Self | CounterType$ All
+SVar:C:TriggeredCard$CardCounters.ALL
+Oracle:Flying\nWhen this creature enters, you may sacrifice an artifact or creature. If you do, draw a card.\nWhenever another creature you control dies, if it had counters on it, put its counters on this creature.

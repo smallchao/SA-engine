@@ -1,0 +1,11 @@
+Name:Ob Nixilis Reignited
+ManaCost:3 B B
+Types:Legendary Planeswalker Nixilis
+Loyalty:5
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+A:AB$ Destroy | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Destroy target creature.
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | EffectOwner$ Targeted | Name$ Emblem — Ob Nixilis Reignited | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ Target opponent gets an emblem with "Whenever a player draws a card, you lose 2 life."
+SVar:TrigEmblem:Mode$ Drawn | ValidCard$ Card | TriggerZones$ Command | Execute$ TrigLose2 | TriggerDescription$ Whenever a player draws a card, you lose 2 life.
+SVar:TrigLose2:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+Oracle:[+1]: You draw a card and you lose 1 life.\n[−3]: Destroy target creature.\n[−8]: Target opponent gets an emblem with "Whenever a player draws a card, you lose 2 life."

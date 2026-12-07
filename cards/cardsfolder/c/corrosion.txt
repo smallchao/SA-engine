@@ -1,0 +1,13 @@
+Name:Corrosion
+ManaCost:1 B R
+Types:Enchantment
+K:Cumulative upkeep:1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRust | TriggerDescription$ At the beginning of your upkeep, put a rust counter on each artifact target opponent controls. Then destroy each artifact with mana value less than or equal to the number of rust counters on it. Artifacts destroyed this way can't be regenerated.
+SVar:TrigRust:DB$ PutCounterAll | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | ValidCards$ Artifact.TargetedPlayerCtrl | CounterType$ RUST | CounterNum$ 1 | SubAbility$ DBCheckEach
+SVar:DBCheckEach:DB$ RepeatEach | RepeatCards$ Artifact | RepeatSubAbility$ DBDestroyOne
+SVar:DBDestroyOne:DB$ Destroy | Defined$ Remembered | NoRegen$ True | ConditionCheckSVar$ Diff | ConditionSVarCompare$ LE0
+SVar:Diff:Remembered$CardManaCost/Minus.Rust
+SVar:Rust:Remembered$CardCounters.RUST
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigClean | TriggerDescription$ When this enchantment leaves the battlefield, remove all rust counters from all permanents.
+SVar:TrigClean:DB$ RemoveCounterAll | ValidCards$ Permanent | CounterType$ RUST | AllCounters$ True
+Oracle:Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nAt the beginning of your upkeep, put a rust counter on each artifact target opponent controls. Then destroy each artifact with mana value less than or equal to the number of rust counters on it. Artifacts destroyed this way can't be regenerated.\nWhen this enchantment leaves the battlefield, remove all rust counters from all permanents.

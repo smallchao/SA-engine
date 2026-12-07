@@ -1,0 +1,9 @@
+Name:Spirit of the Aldergard
+ManaCost:3 G
+Types:Snow Creature Bear Spirit
+PT:0/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature enters, search your library for a snow land card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Snow | ChangeNum$ 1 | Reveal$ True | Shuffle$ True
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | Description$ This creature gets +1/+0 for each other snow permanent you control.
+SVar:X:Count$Valid Permanent.Snow+YouCtrl+Other
+Oracle:When this creature enters, search your library for a snow land card, reveal it, put it into your hand, then shuffle.\nThis creature gets +1/+0 for each other snow permanent you control.

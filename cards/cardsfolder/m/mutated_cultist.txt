@@ -1,0 +1,15 @@
+Name:Mutated Cultist
+ManaCost:2 B
+Types:Creature Eldrazi Horror
+Colors:colorless
+PT:1/3
+K:Devoid
+T:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ When you cast this spell, remove all counters from up to one target permanent or opponent. The next spell you cast this turn costs {1} less to cast for each counter removed this way.
+SVar:TrigRemove:DB$ RemoveCounter | ValidTgts$ Permanent,Opponent | TargetMin$ 0 | TargetMax$ 1 | CounterType$ All | CounterNum$ All | RememberAmount$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | SetChosenNumber$ X | StaticAbilities$ STCost | EffectOwner$ You | ForgetOnCast$ Spell.YouCtrl | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STCost:Mode$ ReduceCost | ValidCard$ Card | Type$ Spell | Activator$ You | Amount$ Y | EffectZone$ Command | Description$ The next spell you cast this turn costs {1} less to cast for each counter removed this way.
+SVar:X:Remembered$Amount
+SVar:Y:Count$ChosenNumber
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Deathtouch
+Oracle:Devoid (This card has no color.)\nWhen you cast this spell, remove all counters from up to one target permanent or opponent. The next spell you cast this turn costs {1} less to cast for each counter removed this way.\nDeathtouch

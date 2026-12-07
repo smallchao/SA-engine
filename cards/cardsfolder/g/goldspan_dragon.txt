@@ -1,0 +1,12 @@
+Name:Goldspan Dragon
+ManaCost:3 R R
+Types:Creature Dragon
+PT:4/4
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever this creature attacks or becomes the target of a spell, create a Treasure token.
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Spell | TriggerZones$ Battlefield | Execute$ TrigTreasure | Secondary$ True | TriggerDescription$ Whenever this creature attacks or becomes the target of a spell, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Treasure.YouCtrl | AddAbility$ ABTreasure | Description$ Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
+SVar:ABTreasure:AB$ Mana | Cost$ T Sac<1/CARDNAME> | Produced$ Any | Amount$ 2 | SpellDescription$ Add two mana of any one color.
+Oracle:Flying, haste\nWhenever this creature attacks or becomes the target of a spell, create a Treasure token.\nTreasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."

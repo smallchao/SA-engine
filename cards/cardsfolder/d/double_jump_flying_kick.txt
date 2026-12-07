@@ -1,0 +1,16 @@
+Name:Double Jump
+ManaCost:1 U
+Types:Instant
+A:SP$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ Flying | CounterNum$ 1 | SubAbility$ DBAnimate | SpellDescription$ Put a flying counter on target creature you control. Until end of turn, it has base power and toughness 5/5.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ 5 | Toughness$ 5 | Duration$ EOT
+K:Fuse
+AlternateMode:Split
+Oracle:Put a flying counter on target creature you control. Until end of turn, it has base power and toughness 5/5.\nFuse (You may cast one or both halves of this card from your hand.)
+ALTERNATE
+Name:Flying Kick
+ManaCost:1 R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBDmg | SpellDescription$ Target creature you control deals damage equal to its power to target creature an opponent controls.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ X | DamageSource$ ParentTarget
+SVar:X:ParentTargeted$CardPower
+Oracle:Target creature you control deals damage equal to its power to target creature an opponent controls.\nFuse (You may cast one or both halves of this card from your hand.)

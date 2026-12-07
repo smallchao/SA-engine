@@ -1,0 +1,9 @@
+Name:Awe Strike
+ManaCost:W
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RPrev | RememberObjects$ Targeted | ValidTgts$ Creature | TgtPrompt$ Select target creature | Duration$ EndOfTurn | SpellDescription$ The next time target creature would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:RPrev:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | Prevent$ True | ReplaceWith$ DBGain | Description$ The next time target creature would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBExileEff
+SVar:X:ReplaceCount$DamageAmount
+SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:The next time target creature would deal damage this turn, prevent that damage. You gain life equal to the damage prevented this way.

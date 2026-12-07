@@ -1,0 +1,10 @@
+Name:Atris, Oracle of Half-Truths
+ManaCost:2 U B
+Types:Legendary Creature Human Advisor
+PT:3/2
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPiles | TriggerDescription$ When CARDNAME enters, target opponent looks at the top three cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard.
+SVar:TrigPiles:DB$ TwoPiles | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Separator$ Targeted | Chooser$ You | Defined$ You | DefinedCards$ Top_3_OfLibrary | FaceDown$ One | ChosenPile$ DBHand | UnchosenPile$ DBGrave
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard
+Oracle:Menace\nWhen Atris enters, target opponent looks at the top three cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard.

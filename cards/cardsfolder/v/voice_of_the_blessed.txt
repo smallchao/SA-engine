@@ -1,0 +1,10 @@
+Name:Voice of the Blessed
+ManaCost:W W
+Types:Creature Spirit Cleric
+PT:2/2
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you gain life, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying & Vigilance | CheckSVar$ X | SVarCompare$ GE4 | Description$ As long as this creature has four or more +1/+1 counters on it, it has flying and vigilance.
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | CheckSVar$ X | SVarCompare$ GE10 | Description$ As long as this creature has ten or more +1/+1 counters on it, it has indestructible.
+SVar:X:Count$CardCounters.P1P1
+Oracle:Whenever you gain life, put a +1/+1 counter on this creature.\nAs long as this creature has four or more +1/+1 counters on it, it has flying and vigilance.\nAs long as this creature has ten or more +1/+1 counters on it, it has indestructible.

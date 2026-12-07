@@ -1,0 +1,9 @@
+Name:A-Circle of the Land Druid
+ManaCost:1 G
+Types:Creature Gnome Druid
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigMill | TriggerDescription$ When this creature enters, you may mill four cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Natural Recovery — When this creature dies, return target land card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Land.YouOwn | TgtPrompt$ Select target land card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:When Circle of the Land Druid enters, you may mill four cards. (You may put the top four cards of your library into your graveyard.)\nNatural Recovery — When Circle of the Land Druid dies, return target land card from your graveyard to your hand.

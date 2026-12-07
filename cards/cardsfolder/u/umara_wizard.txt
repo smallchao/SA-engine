@@ -1,0 +1,16 @@
+Name:Umara Wizard
+ManaCost:4 U
+Types:Creature Merfolk Wizard
+PT:4/3
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery,Wizard | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast an instant, sorcery, or Wizard spell, this creature gains flying until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | KW$ Flying
+AlternateMode:Modal
+Oracle:Whenever you cast an instant, sorcery, or Wizard spell, this creature gains flying until end of turn.
+ALTERNATE
+Name:Umara Skyfalls
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+Oracle:This land enters tapped.\n{T}: Add {U}.

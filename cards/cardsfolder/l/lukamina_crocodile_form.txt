@@ -1,0 +1,13 @@
+Name:Lukamina, Crocodile Form
+ManaCost:2 G U
+Types:Legendary Creature Crocodile Druid
+PT:4/4
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature specializes, tap target nonland permanent an opponent controls. That permanent doesn't untap during its controller's untap step for as long as you control Lukamina, Crocodile Form.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select target nonland permanent an opponent controls | SubAbility$ DBLock
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ UntilLoseControlOfHost
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ That permanent doesn't untap during its controller's untap step for as long as you control Lukamina, Crocodile Form.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigUnspec | TriggerDescription$ When Lukamina, Crocodile Form dies, it unspecializes. If it unspecializes this way, return it to the battlefield tapped.
+SVar:TrigUnspec:DB$ SetState | Defined$ TriggeredNewCard | Mode$ Unspecialize | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredNewCard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature specializes, tap target nonland permanent an opponent controls. That permanent doesn't untap during its controller's untap step for as long as you control Lukamina, Crocodile Form.\nWhen Lukamina, Crocodile Form dies, it unspecializes. If it unspecializes this way, return it to the battlefield tapped.

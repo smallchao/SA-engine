@@ -1,0 +1,11 @@
+Name:Witherscale Wurm
+ManaCost:4 G G
+Types:Creature Wurm
+PT:9/9
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigWither | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gains wither until end of turn.
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ TrigWitherB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gains wither until end of turn.
+SVar:TrigWither:DB$ Pump | Defined$ TriggeredAttacker | KW$ Wither
+SVar:TrigWitherB:DB$ Pump | Defined$ TriggeredBlocker | KW$ Wither
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | Execute$ TrigRemove | TriggerDescription$ Whenever this creature deals damage to an opponent, remove all -1/-1 counters from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ All
+Oracle:Whenever this creature blocks or becomes blocked by a creature, that creature gains wither until end of turn. (It deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals damage to an opponent, remove all -1/-1 counters from it.

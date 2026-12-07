@@ -1,0 +1,12 @@
+Name:Boareskyr Tollkeeper
+ManaCost:1 W
+Types:Creature Orc Knight
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRev | TriggerDescription$ When this creature enters, target opponent reveals all creature and land cards in their hand. Choose one of them. That card perpetually gains "This permanent enters tapped."
+SVar:TrigRev:DB$ Reveal | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | RevealAllValid$ Creature,Land | RememberRevealed$ True | SubAbility$ DBPick
+SVar:DBPick:DB$ ChooseCard | Defined$ You | ChoiceZone$ Hand | Choices$ Card.IsRemembered | Amount$ 1 | Mandatory$ True | RememberChosen$ True | ForgetOtherRemembered$ True | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | Replacements$ RETB | SubAbility$ DBCleanup
+SVar:RETB:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This permanent enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, target opponent reveals all creature and land cards in their hand. Choose one of them. That card perpetually gains "This permanent enters tapped."

@@ -1,0 +1,10 @@
+Name:Lucius the Eternal
+ManaCost:3 B R
+Types:Legendary Creature Astartes Warrior
+PT:5/3
+K:Haste
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Armour of Shrieking Souls — When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | ValidTgts$ Creature.OppCtrl | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | Execute$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:Haste\nArmour of Shrieking Souls — When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.

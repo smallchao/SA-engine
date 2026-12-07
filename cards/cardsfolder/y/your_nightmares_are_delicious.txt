@@ -1,0 +1,11 @@
+Name:Your Nightmares Are Delicious
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigRepeat | TriggerDescription$ When you set this scheme in motion, each opponent who has more than five cards in hand discards cards equal to the difference. Then if fewer than three cards were discarded this way, you draw three cards.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDiscard | SubAbility$ DBDraw
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | Mode$ TgtChoose | NumCards$ X | RememberDiscarded$ True
+SVar:X:Count$ValidHand Card.RememberedPlayerOwn/Minus.5
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | ConditionCheckSVar$ Y | ConditionSVarCompare$ LT3 | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, each opponent who has more than five cards in hand discards cards equal to the difference. Then if fewer than three cards were discarded this way, you draw three cards.

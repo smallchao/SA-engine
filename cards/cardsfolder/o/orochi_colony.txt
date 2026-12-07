@@ -1,0 +1,9 @@
+Name:Orochi Colony
+ManaCost:no cost
+Types:Plane Kamigawa
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ Whenever a creature you control deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | ChangeNum$ 1 | Tapped$ True | Shuffle$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigUnblock | TriggerDescription$ Whenever chaos ensues, target creature can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | StaticAbilities$ STUnblockable | RememberObjects$ Targeted
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature can't be blocked this turn.
+Oracle:Whenever a creature you control deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nWhenever chaos ensues, target creature can't be blocked this turn.

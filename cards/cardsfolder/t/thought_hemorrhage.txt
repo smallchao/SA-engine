@@ -1,0 +1,10 @@
+Name:Thought Hemorrhage
+ManaCost:2 B R
+Types:Sorcery
+A:SP$ NameCard | ValidTgts$ Player | TgtPrompt$ Select target player | ValidCards$ Card.nonLand | SubAbility$ DBReveal | SpellDescription$ Choose a nonland card name. Target player reveals their hand. Thought Hemorrhage deals 3 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.
+SVar:DBReveal:DB$ RevealHand | Defined$ Targeted | RememberRevealed$ True | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ Targeted | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ All | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Card.IsRemembered+NamedCard/Times.3
+Oracle:Choose a nonland card name. Target player reveals their hand. Thought Hemorrhage deals 3 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.

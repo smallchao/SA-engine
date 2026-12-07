@@ -1,0 +1,10 @@
+Name:T'Challa, the Black Panther
+ManaCost:1 G W
+Types:Legendary Creature Human Noble Hero
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever T'Challa enters or attacks, create a tapped Vibranium token.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | Secondary$ True | TriggerDescription$ Whenever T'Challa enters or attacks, create a tapped Vibranium token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_vibranium_mana | TokenTapped$ True | TokenOwner$ You
+T:Mode$ SpellCast | ValidCard$ Artifact.cmcGE4 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever you cast an artifact spell with mana value 4 or greater, put two +1/+1 counters on T'Challa.
+SVar:TrigCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2
+Oracle:Whenever T'Challa enters or attacks, create a tapped Vibranium token. (It's an artifact with indestructible and "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")\nWhenever you cast an artifact spell with mana value 4 or greater, put two +1/+1 counters on T'Challa.

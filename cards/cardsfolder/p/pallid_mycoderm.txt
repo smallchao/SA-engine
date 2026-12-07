@@ -1,0 +1,9 @@
+Name:Pallid Mycoderm
+ManaCost:3 W
+Types:Creature Fungus
+PT:2/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a spore counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SPORE | CounterNum$ 1
+A:AB$ Token | Cost$ SubCounter<3/SPORE> | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You | SpellDescription$ Create a 1/1 green Saproling creature token.
+A:AB$ PumpAll | Cost$ Sac<1/Saproling> | ValidCards$ Creature.YouCtrl+Fungus,Creature.YouCtrl+Saproling | NumAtt$ +1 | NumDef$ +1 | SpellDescription$ Each creature you control that's a Fungus or a Saproling gets +1/+1 until end of turn.
+Oracle:At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\nSacrifice a Saproling: Each creature you control that's a Fungus or a Saproling gets +1/+1 until end of turn.

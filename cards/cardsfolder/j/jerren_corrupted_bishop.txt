@@ -1,0 +1,25 @@
+Name:Jerren, Corrupted Bishop
+ManaCost:2 B
+Types:Legendary Creature Human Cleric
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever Jerren enters or another nontoken Human you control dies, you lose 1 life and create a 1/1 white Human creature token.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Human.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | Secondary$ True | TriggerDescription$ Whenever Jerren enters or another nontoken Human you control dies, you lose 1 life and create a 1/1 white Human creature token.
+SVar:TrigToken:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_human | TokenOwner$ You
+A:AB$ Pump | Cost$ 2 | ValidTgts$ Human.YouCtrl | TgtPrompt$ Select target Human you control | KW$ Lifelink | SpellDescription$ Target Human you control gains lifelink until end of turn.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ L | SVarCompare$ EQ13 | Execute$ TrigTransform | TriggerDescription$ At the beginning of your end step, if you have exactly 13 life, you may pay {4}{B}{B}. If you do, transform Jerren.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform | UnlessCost$ 4 B B | UnlessPayer$ You | UnlessSwitched$ True
+SVar:L:Count$YourLifeTotal
+AlternateMode:DoubleFaced
+Oracle:Whenever Jerren enters or another nontoken Human you control dies, you lose 1 life and create a 1/1 white Human creature token.\n{2}: Target Human you control gains lifelink until end of turn.\nAt the beginning of your end step, if you have exactly 13 life, you may pay {4}{B}{B}. If you do, transform Jerren.
+ALTERNATE
+Name:Ormendahl, the Corrupter
+ManaCost:no cost
+Types:Legendary Creature Demon
+Colors:black
+PT:6/6
+K:Flying
+K:Trample
+K:Lifelink
+A:AB$ Draw | Cost$ Sac<1/Creature.Other/another creature> | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Flying, trample, lifelink\nSacrifice another creature: Draw a card.

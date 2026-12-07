@@ -1,0 +1,14 @@
+Name:Fortune, Loyal Steed
+ManaCost:2 W
+Types:Legendary Creature Beast Mount
+PT:2/4
+K:Saddle:1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When Fortune enters, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+T:Mode$ Attacks | ValidCard$ Card.Self+IsSaddled | Execute$ TrigDelay | TriggerDescription$ Whenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBExile | TriggerDescription$ At end of combat, exile Fortune and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBExile2
+SVar:DBExile2:DB$ ChangeZone | ChangeType$ Creature.SaddledThisTurn | ChangeNum$ 1 | Optional$ True | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Fortune enters, scry 2.\nWhenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.\nSaddle 1

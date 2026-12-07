@@ -1,0 +1,11 @@
+Name:Vincent's Limit Break
+ManaCost:1 B
+Types:Instant
+K:Tiered
+A:SP$ Charm | Choices$ DBGalian,DBDeath,DBHell | CharmNum$ 1
+SVar:DBGalian:DB$ Animate | ValidTgts$ Creature.YouCtrl | Power$ 3 | Toughness$ 2 | Triggers$ TrigDie | ModeCost$ 0 | SpellDescription$ Galian Beast — {0} — Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control" and has base power and toughness 3/2.
+SVar:DBDeath:DB$ Animate | ValidTgts$ Creature.YouCtrl | Power$ 5 | Toughness$ 2 | Triggers$ TrigDie | ModeCost$ 1 | SpellDescription$ Death Gigas — {1} — Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control" and has base power and toughness 5/2.
+SVar:DBHell:DB$ Animate | ValidTgts$ Creature.YouCtrl | Power$ 7 | Toughness$ 2 | Triggers$ TrigDie | ModeCost$ 3 | SpellDescription$ Hellmasker — {3} — Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control" and has base power and toughness 7/2.
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBReturn | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Tiered (Choose one additional cost.)\nUntil end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control" and has the chosen base power and toughness.\n• Galian Beast — {0} — 3/2.\n• Death Gigas — {1} — 5/2.\n• Hellmasker — {3} — 7/2.

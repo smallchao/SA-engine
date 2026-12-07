@@ -1,0 +1,9 @@
+Name:Madame Masque
+ManaCost:4 B
+Types:Legendary Creature Human Villain
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConnive | TriggerDescription$ When Madame Masque enters, she connives.
+SVar:TrigConnive:DB$ Connive | Defined$ Self
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_1_villain_menace | TokenOwner$ You
+Oracle:When Madame Masque enters, she connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nWhenever you draw your second card each turn, create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)

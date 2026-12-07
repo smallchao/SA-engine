@@ -1,0 +1,12 @@
+Name:Korvold, Fae-Cursed King
+ManaCost:2 B R G
+Types:Legendary Creature Dragon Noble
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Korvold enters or attacks, sacrifice another permanent.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Secondary$ True | TriggerDescription$ Whenever Korvold enters or attacks, sacrifice another permanent.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent.Other | SacMessage$ another permanent
+T:Mode$ Sacrificed | ValidCard$ Permanent | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying\nWhenever Korvold enters or attacks, sacrifice another permanent.\nWhenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.

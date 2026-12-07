@@ -1,0 +1,14 @@
+Name:Carnage, Crimson Chaos
+ManaCost:2 B R
+Types:Legendary Creature Symbiote Villain
+PT:4/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "This creature attacks each combat if able" and "When this creature deals combat damage to a player, sacrifice it."
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | staticAbilities$ MustAttack | Triggers$ TrigSac | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:MustAttack:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ This creature attacks each combat if able.
+SVar:TrigSac:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBSac | TriggerDescription$ When this creature deals combat damage to a player, sacrifice it.
+SVar:DBSac:DB$ Sacrifice | SacValid$ Self
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Mayhem:B R
+Oracle:Trample\nWhen Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "This creature attacks each combat if able" and "When this creature deals combat damage to a player, sacrifice it."\nMayhem {B}{R}

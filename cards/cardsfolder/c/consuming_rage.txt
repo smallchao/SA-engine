@@ -1,0 +1,9 @@
+Name:Consuming Rage
+ManaCost:no cost
+Types:Sorcery
+A:SP$ Effect | Triggers$ TrigAttack | Duration$ EndOfTurn | SpellDescription$ Whenever a Minotaur attacks this turn, it gets +2/+0 until end of turn. Destroy that creature at end of combat.
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Minotaur | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ Whenever a Minotaur attacks this turn, it gets +2/+0 until end of turn. Destroy that creature at end of combat.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +2 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
+Oracle:Whenever a Minotaur attacks this turn, it gets +2/+0 until end of turn. Destroy that creature at end of combat.

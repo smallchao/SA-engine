@@ -1,0 +1,12 @@
+Name:From the Catacombs
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | GainControl$ True | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it. You take the initiative. If that creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ CORPSE | CounterNum$ 1 | SubAbility$ DBInit
+SVar:DBInit:DB$ TakeInitiative | Defined$ You | SubAbility$ DBExileEff
+SVar:DBExileEff:DB$ Effect | ReplacementEffects$ RExile | RememberObjects$ Remembered | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RExile:Event$ Moved | Origin$ Battlefield | Destination$ Any | ExcludeDestination$ Exile | ValidCard$ Card.IsRemembered | ReplaceWith$ DBExile | Description$ If that creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Escape:3 B B ExileFromGrave<5/Card.Other>
+Oracle:Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it. You take the initiative. If that creature would leave the battlefield, exile it instead of putting it anywhere else.\nEscape—{3}{B}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)

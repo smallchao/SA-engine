@@ -1,0 +1,17 @@
+Name:Steady Tortoise
+ManaCost:4 G
+Types:Creature Turtle
+PT:3/3
+K:Ward:2
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield,Exile | Execute$ TrigPump | TriggerDescription$ Whenever you attack, Steady Tortoise perpetually gets +1/+1. This ability also triggers if Steady Tortoise is in exile.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Battlefield,Exile
+AlternateMode:Adventure
+Oracle:Ward {2}\nWhenever you attack, Steady Tortoise perpetually gets +1/+1. This ability also triggers if Steady Tortoise is in exile.
+ALTERNATE
+Name:Harried Dash
+ManaCost:R
+Types:Sorcery Adventure
+A:SP$ Token | TokenScript$ w_1_1_rabbit | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste | SpellDescription$ Create a 1/1 white Rabbit creature token. It gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Create a 1/1 white Rabbit creature token. It gains haste until end of turn.

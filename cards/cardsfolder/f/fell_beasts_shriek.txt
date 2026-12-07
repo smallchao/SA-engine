@@ -1,0 +1,9 @@
+Name:Fell Beast's Shriek
+ManaCost:U R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose | SpellDescription$ Each opponent chooses a creature they control. Tap and goad the chosen creatures.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ChoiceZone$ Battlefield | ControlledByPlayer$ Remembered | Amount$ 1 | Mandatory$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ ChosenCard | SubAbility$ DBGoad
+SVar:DBGoad:DB$ Goad | Defined$ ChosenCard
+K:Splice:Instant,Sorcery:2 U R
+Oracle:Each opponent chooses a creature they control. Tap and goad the chosen creatures. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)\nSplice onto instant or sorcery {2}{U}{R} (As you cast an instant or sorcery spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)

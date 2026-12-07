@@ -1,0 +1,12 @@
+Name:Spaghetti Junction
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Token | Cost$ 4 T | TokenScript$ c_3_2_a_vehicle | TokenOwner$ You | SpellDescription$ Create a 3/2 colorless Vehicle artifact token with crew 1.
+T:Mode$ Attacks | ValidCard$ Vehicle.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a Vehicle you control attacks, put a traffic counter on this land.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ TRAFFIC | CounterNum$ 1
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE8_TRAFFIC | Execute$ TrigSac | TriggerDescription$ When this land has eight traffic counters on it, sacrifice it. If you do, create Atlantakul, a legendary 20/20 colorless Eldrazi creature token with annihilator 2.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ c_20_20_eldrazi_atlantakul | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Add {C}.\n{4}, {T}: Create a 3/2 colorless Vehicle artifact token with crew 1.\nWhenever a Vehicle you control attacks, put a traffic counter on this land.\nWhen this land has eight traffic counters on it, sacrifice it. If you do, create Atlantakul, a legendary 20/20 colorless Eldrazi creature token with annihilator 2.

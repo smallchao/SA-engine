@@ -1,0 +1,11 @@
+Name:Absolving Lammasu
+ManaCost:4 W
+Types:Creature Lammasu
+PT:4/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigUnsuspect | TriggerDescription$ When this creature enters, all suspected creatures are no longer suspected.
+SVar:TrigUnsuspect:DB$ AlterAttribute | Attributes$ Suspected | Activate$ False | Defined$ ValidAll Creature.IsSuspected
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature dies, you gain 3 life and suspect up to one target creature an opponent controls. (A suspected creature has menace and can't block.)
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBSuspect
+SVar:DBSuspect:DB$ AlterAttribute | Attributes$ Suspected | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature an opponent controls
+Oracle:Flying\nWhen this creature enters, all suspected creatures are no longer suspected.\nWhen this creature dies, you gain 3 life and suspect up to one target creature an opponent controls. (A suspected creature has menace and can't block.)

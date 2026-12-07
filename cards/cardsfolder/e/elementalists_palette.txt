@@ -1,0 +1,9 @@
+Name:Elementalist's Palette
+ManaCost:3
+Types:Artifact
+T:Mode$ SpellCast | ValidCard$ Card.hasXCost | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 2
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ Mana | Cost$ T | Produced$ C | Amount$ X | RestrictValid$ Spell.hasXCost,Activated.hasXCost | SpellDescription$ Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.
+SVar:X:Count$CardCounters.CHARGE
+Oracle:Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.\n{T}: Add one mana of any color.\n{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.

@@ -1,0 +1,12 @@
+Name:Dragonsoul Prodigy
+ManaCost:2 R
+Types:Creature Human Monk
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Omen | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ CastOmen | SVarCompare$ EQ1 | Execute$ TrigConjure | TriggerDescription$ Whenever you cast your first Omen spell each turn, conjure a duplicate of that card onto the battlefield. It gains haste. At the beginning of the next end step, shuffle it into its owner's library.
+SVar:CastOmen:Count$ThisTurnCast_Omen.YouCtrl
+SVar:TrigConjure:DB$ MakeCard | DefinedName$ TriggeredCard | Zone$ Battlefield | Conjure$ True | RememberMade$ True | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBShuffle | TriggerDescription$ At the beginning of the next end step, shuffle it into its owner's library. | SubAbility$ DBCleanup
+SVar:DBShuffle:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Library | Shuffle$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast your first Omen spell each turn, conjure a duplicate of that card onto the battlefield. It gains haste. At the beginning of the next end step, shuffle it into its owner's library.

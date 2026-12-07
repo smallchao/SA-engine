@@ -1,0 +1,11 @@
+Name:Strength-Testing Hammer
+ManaCost:1
+Types:Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever equipped creature attacks, roll a six-sided die. That creature gets +X/+0 until end of turn, where X is the result. Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ Result | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +Result | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Greater | ConditionSVarCompare$ EQ0
+SVar:Greater:Count$Valid Creature.powerGTP
+SVar:P:Equipped$CardPower
+K:Equip:3
+Oracle:Whenever equipped creature attacks, roll a six-sided die. That creature gets +X/+0 until end of turn, where X is the result. Then if it has the greatest power or is tied for greatest power among creatures on the battlefield, draw a card.\nEquip {3}

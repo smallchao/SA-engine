@@ -1,0 +1,11 @@
+Name:Tragic Arrogance
+ManaCost:3 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBArt | SubAbility$ DBSac | SpellDescription$ For each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker. Then each player sacrifices all other nonland permanents they control.
+SVar:DBArt:DB$ ChooseCard | Defined$ You | Choices$ Artifact | ControlledByPlayer$ Remembered | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBCre
+SVar:DBCre:DB$ ChooseCard | Defined$ You | Choices$ Creature | ControlledByPlayer$ Remembered | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBEnch
+SVar:DBEnch:DB$ ChooseCard | Defined$ You | Choices$ Enchantment | ControlledByPlayer$ Remembered | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBWalker
+SVar:DBWalker:DB$ ChooseCard | Defined$ You | Choices$ Planeswalker | ControlledByPlayer$ Remembered | Amount$ 1 | ImprintChosen$ True
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.nonLand+!IsImprinted | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
+Oracle:For each player, you choose from among the permanents that player controls an artifact, a creature, an enchantment, and a planeswalker. Then each player sacrifices all other nonland permanents they control.

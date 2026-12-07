@@ -1,0 +1,13 @@
+Name:Liliana, Untouched by Death
+ManaCost:2 B B
+Types:Legendary Planeswalker Liliana
+Loyalty:4
+A:AB$ Mill | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 3 | RememberMilled$ True | SubAbility$ DBDrain | SpellDescription$ Mill three cards. If at least one Zombie card is milled this way, each opponent loses 2 life and you gain 2 life.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Zombie | ConditionCompare$ GE1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Zombie | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Pump | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -X | NumDef$ -X | SpellDescription$ Target creature gets -X/-X until end of turn, where X is the number of Zombies you control.
+SVar:X:Count$Valid Zombie.YouCtrl
+A:AB$ Effect | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | SpellDescription$ You may cast Zombie spells from your graveyard this turn.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Zombie.YouOwn | AffectedZone$ Graveyard | ValidSA$ Spell | EffectZone$ Command | Description$ You may cast Zombie spells from your graveyard this turn.
+Oracle:[+1]: Mill three cards. If at least one Zombie card is milled this way, each opponent loses 2 life and you gain 2 life.\n[−2]: Target creature gets -X/-X until end of turn, where X is the number of Zombies you control.\n[−3]: You may cast Zombie spells from your graveyard this turn.

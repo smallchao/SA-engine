@@ -1,0 +1,10 @@
+Name:See Double
+ManaCost:2 U U
+Types:Instant
+S:Mode$ CantBeCopied | ValidCard$ Card.Self | EffectZone$ Stack | Description$ This spell can't be copied.
+A:SP$ Charm | Choices$ DBCopySpell,DBCopyCreature | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If an opponent has eight or more cards in their graveyard, you may choose both instead.
+SVar:X:Count$Compare Y GE8.2.1
+SVar:Y:PlayerCountOpponents$HighestCardsInGraveyard
+SVar:DBCopySpell:DB$ CopySpellAbility | ValidTgts$ Card | TargetType$ Spell | TgtPrompt$ Select target spell | MayChooseTarget$ True | SpellDescription$ Copy target spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)
+SVar:DBCopyCreature:DB$ CopyPermanent | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Create a token that's a copy of target creature.
+Oracle:This spell can't be copied.\nChoose one. If an opponent has eight or more cards in their graveyard, you may choose both instead.\n• Copy target spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)\n• Create a token that's a copy of target creature.

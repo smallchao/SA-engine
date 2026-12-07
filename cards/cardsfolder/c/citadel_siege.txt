@@ -1,0 +1,12 @@
+Name:Citadel Siege
+ManaCost:2 W W
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Khans,Dragons | SpellDescription$ As this enchantment enters, choose Khans or Dragons.
+SVar:Khans:DB$ Pump | Defined$ Self | SpellDescription$ Khans — At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.
+SVar:Dragons:DB$ Pump | Defined$ Self | SpellDescription$ Dragons — At the beginning of combat on each opponent's turn, tap target creature that player controls.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeKhans | Execute$ TrigCounters | TriggerDescription$ Khans — At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Opponent | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeDragons | Execute$ TrigTap | TriggerDescription$ Dragons — At the beginning of combat on each opponent's turn, tap target creature that player controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.ActivePlayerCtrl | TgtPrompt$ Select target creature that player controls
+Oracle:As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of combat on your turn, put two +1/+1 counters on target creature you control.\n• Dragons — At the beginning of combat on each opponent's turn, tap target creature that player controls.

@@ -1,0 +1,15 @@
+Name:Karlach, Tiefling Spellrager
+ManaCost:1 U R
+Types:Legendary Creature Tiefling Barbarian
+PT:4/4
+K:First Strike
+K:Haste
+T:Mode$ Specializes | ValidCard$ Card.Self | IsPresent$ Card.Self | PresentZone$ Graveyard | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ When this card specializes from your graveyard, return it from your graveyard to the battlefield. It perpetually gains "This creature can't block."
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Pump | Defined$ Self | KW$ HIDDEN CARDNAME can't block. | Duration$ Perpetual
+T:Mode$ Specializes | ValidCard$ Card.Self | TriggerZones$ Battlefield,Graveyard | Execute$ TrigSeek | TriggerDescription$ When this card specializes from any zone, seek an instant or sorcery card with mana value 3 or less. Until end of turn, you may cast that card without paying its mana cost.
+SVar:TrigSeek:DB$ Seek | Defined$ You | Type$ Instant.cmcLE3,Sorcery.cmcLE3 | RememberFound$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STFree | SubAbility$ DBCleanup
+SVar:STFree:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | Affected$ Card.IsRemembered | AffectedZone$ Hand | EffectZone$ Command | Description$ Until end of turn, you may cast that card without paying its mana cost.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:First strike, haste\nWhen this card specializes from your graveyard, return it from your graveyard to the battlefield. It perpetually gains "This creature can't block."\nWhen this card specializes from any zone, seek an instant or sorcery card with mana value 3 or less. Until end of turn, you may cast that card without paying its mana cost.

@@ -1,0 +1,13 @@
+Name:Tezzeret's Reckoning
+ManaCost:1 U
+Types:Instant
+A:SP$ ChooseCard | Defined$ You | ChoiceZone$ Library | Choices$ Card.YouOwn | Amount$ 3 | AtRandom$ True | RememberChosen$ True | SubAbility$ DBExile | SpellDescription$ Exile three random cards from your library face down and look at them. For as long as they remain exiled, you may play one of those cards.
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Exile | FaceDown$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay,STLook | Triggers$ TrigCast,TrigLand | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
+SVar:STLook:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayLookAt$ You | EffectZone$ Command
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBClear
+SVar:TrigLand:Mode$ LandPlayed | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile three random cards from your library face down and look at them. For as long as they remain exiled, you may play one of those cards.

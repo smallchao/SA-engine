@@ -1,0 +1,10 @@
+Name:Worldpurge
+ManaCost:4 WU WU WU WU
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Permanent | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBKeep | SpellDescription$ Return all permanents to their owners' hands. Each player chooses up to seven cards in their hand, then shuffles the rest into their library. Each player loses all unspent mana.
+SVar:DBKeep:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBDrain
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | ChoiceZone$ Hand | Choices$ Card.RememberedPlayerOwn | Amount$ 7 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBShuf
+SVar:DBShuf:DB$ ChangeZoneAll | ChangeType$ Card.!IsRemembered+RememberedPlayerOwn | Origin$ Hand | Destination$ Library | Shuffle$ True | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDrain:DB$ DrainMana | Defined$ Player
+Oracle:Return all permanents to their owners' hands. Each player chooses up to seven cards in their hand, then shuffles the rest into their library. Each player loses all unspent mana.

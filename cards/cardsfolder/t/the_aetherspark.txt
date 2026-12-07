@@ -1,0 +1,13 @@
+Name:The Aetherspark
+ManaCost:4
+Types:Legendary Artifact Planeswalker Equipment
+Loyalty:4
+S:Mode$ CantAttack | ValidCard$ Creature | Target$ Card.Self | IsPresent$ Creature.EquippedBy | Description$ As long as The Aetherspark is attached to a creature, The Aetherspark can't be attacked and has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark."
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | CombatDamage$ True | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigLoyalty | TriggerDescription$ Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark.
+SVar:TrigLoyalty:DB$ PutCounter | Defined$ Self | CounterType$ LOYALTY | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+A:AB$ Attach | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | SubAbility$ DBCounter | SpellDescription$ Attach The Aetherspark to up to one target creature you control. Put a +1/+1 counter on that creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Draw | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | NumCards$ 2 | SpellDescription$ Draw two cards.
+A:AB$ Mana | Cost$ SubCounter<10/LOYALTY> | Planeswalker$ True | Produced$ Any | Amount$ 10 | SpellDescription$ Add ten mana of any one color.
+Oracle:As long as The Aetherspark is attached to a creature, The Aetherspark can't be attacked and has "Whenever equipped creature deals combat damage during your turn, put that many loyalty counters on The Aetherspark."\n[+1]: Attach The Aetherspark to up to one target creature you control. Put a +1/+1 counter on that creature.\n[−5]: Draw two cards.\n[−10]: Add ten mana of any one color.

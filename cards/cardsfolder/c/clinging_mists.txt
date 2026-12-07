@@ -1,0 +1,8 @@
+Name:Clinging Mists
+ManaCost:2 G
+Types:Instant
+A:SP$ Fog | SubAbility$ DBTapAll | SpellDescription$ Prevent all combat damage that would be dealt this turn.
+SVar:DBTapAll:DB$ TapAll | ValidCards$ Creature.attacking | ConditionCheckSVar$ Y | ConditionSVarCompare$ LE5 | SubAbility$ DBNoUntap | SpellDescription$ Fateful hour — If you have 5 or less life, tap all attacking creatures. Those creatures don't untap during their controller's next untap step.
+SVar:DBNoUntap:DB$ PumpAll | ValidCards$ Creature.attacking | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent | ConditionCheckSVar$ Y | ConditionSVarCompare$ LE5
+SVar:Y:Count$YourLifeTotal
+Oracle:Prevent all combat damage that would be dealt this turn.\nFateful hour — If you have 5 or less life, tap all attacking creatures. Those creatures don't untap during their controller's next untap step.

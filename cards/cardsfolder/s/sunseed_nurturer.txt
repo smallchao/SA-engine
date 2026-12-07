@@ -1,0 +1,9 @@
+Name:Sunseed Nurturer
+ManaCost:2 W
+Types:Creature Human Druid Wizard
+PT:1/1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | OptionalDecider$ You | Execute$ TrigGain | TriggerDescription$ At the beginning of your end step, if you control a creature with power 5 or greater, you may gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:X:Count$Valid Creature.YouCtrl+powerGE5
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+Oracle:At the beginning of your end step, if you control a creature with power 5 or greater, you may gain 2 life.\n{T}: Add {C}.

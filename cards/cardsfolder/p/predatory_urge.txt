@@ -1,0 +1,10 @@
+Name:Predatory Urge
+ManaCost:3 G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddAbility$ ABFight | Description$ Enchanted creature has "{T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature."
+SVar:ABFight:AB$ DealDamage | Cost$ T | ValidTgts$ Creature | NumDmg$ X | SubAbility$ DBBack | SpellDescription$ This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.
+SVar:DBBack:DB$ DealDamage | Defined$ Self | DamageSource$ Targeted | NumDmg$ Y
+SVar:X:Count$CardPower
+SVar:Y:Targeted$CardPower
+Oracle:Enchant creature\nEnchanted creature has "{T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature."

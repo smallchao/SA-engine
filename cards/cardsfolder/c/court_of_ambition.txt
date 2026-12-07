@@ -1,0 +1,12 @@
+Name:Court of Ambition
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this enchantment enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSmall | TriggerDescription$ At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.
+SVar:TrigSmall:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSmallLose | ConditionCheckSVar$ M | ConditionSVarCompare$ EQ0 | SubAbility$ DBBig
+SVar:DBSmallLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 3 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Remembered
+SVar:DBBig:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBBigLose | ConditionCheckSVar$ M | ConditionSVarCompare$ GE1
+SVar:DBBigLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 6 | UnlessCost$ Discard<2/Card> | UnlessPayer$ Remembered
+SVar:M:Count$Monarch.1.0
+Oracle:When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.

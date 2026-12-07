@@ -1,0 +1,8 @@
+Name:Kjeldoran Elite Guard
+ManaCost:3 W
+Types:Creature Human Soldier
+PT:2/2
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature | NumAtt$ +2 | NumDef$ +2 | ActivationPhases$ BeginCombat->EndCombat | SubAbility$ DBDelay | SpellDescription$ Target creature gets +2/+2 until end of turn. When that creature leaves the battlefield this turn, sacrifice this creature. Activate only during combat.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigSac | TriggerDescription$ When that creature leaves the battlefield this turn, sacrifice this creature.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+Oracle:{T}: Target creature gets +2/+2 until end of turn. When that creature leaves the battlefield this turn, sacrifice this creature. Activate only during combat.

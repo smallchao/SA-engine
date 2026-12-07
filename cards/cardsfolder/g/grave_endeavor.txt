@@ -1,0 +1,8 @@
+Name:Grave Endeavor
+ManaCost:5 B B
+Types:Instant
+A:SP$ RollDice | Sides$ 10 | Amount$ 2 | ChosenSVar$ Chosen | OtherSVar$ Other | SubAbility$ DBReturn | SpellDescription$ Roll two d10 and choose one result. Return a creature card from your graveyard to the battlefield with a number of +1/+1 counters on it equal to that result. Then each opponent loses X life and you gain X life, where X is the other result.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | WithCountersType$ P1P1 | WithCountersAmount$ Chosen | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ Other | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Other
+Oracle:Roll two d10 and choose one result. Return a creature card from your graveyard to the battlefield with a number of +1/+1 counters on it equal to that result. Then each opponent loses X life and you gain X life, where X is the other result.

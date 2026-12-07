@@ -1,0 +1,12 @@
+Name:Unwilling Vessel
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:3/2
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature.
+T:Mode$ FullyUnlock | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ POSSESSION | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature.
+SVar:TrigToken:DB$ Token | TokenScript$ u_x_x_spirit_flying | TokenOwner$ You | TokenPower$ X | TokenToughness$ X
+SVar:X:TriggeredCardLKICopy$CardCounters.All
+Oracle:Vigilance\nEerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature.\nWhen this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature.

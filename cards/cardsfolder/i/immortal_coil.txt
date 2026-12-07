@@ -1,0 +1,10 @@
+Name:Immortal Coil
+ManaCost:2 B B
+Types:Artifact
+A:AB$ Draw | Cost$ T ExileFromGrave<2/Card> | NumCards$ 1 | SpellDescription$ Draw a card.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$ DBExile | PreventionEffect$ True | Description$ If damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn | ChangeNum$ X | Mandatory$ True | Hidden$ True
+SVar:X:ReplaceCount$DamageAmount
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Card.YouOwn | PresentZone$ Graveyard | PresentCompare$ EQ0 | Execute$ TrigLose | TriggerDescription$ When there are no cards in your graveyard, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+Oracle:{T}, Exile two cards from your graveyard: Draw a card.\nIf damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.\nWhen there are no cards in your graveyard, you lose the game.

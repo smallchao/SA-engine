@@ -1,0 +1,9 @@
+Name:Will of the All-Hunter
+ManaCost:1 W
+Types:Instant
+A:SP$ Branch | ValidTgts$ Creature | TgtPrompt$ Select target creature | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBCounter | FalseSubAbility$ DBPump | SpellDescription$ Target creature gets +2/+2 until end of turn. If it's blocking, instead put two +1/+1 counters on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 2
+SVar:DBPump:DB$ Pump | Defined$ Targeted | NumAtt$ +2 | NumDef$ +2
+SVar:X:Targeted$Valid Card.blocking
+K:Cycling:2
+Oracle:Target creature gets +2/+2 until end of turn. If it's blocking, instead put two +1/+1 counters on it.\nCycling {2} ({2}, Discard this card: Draw a card.)

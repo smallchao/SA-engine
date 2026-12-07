@@ -1,0 +1,9 @@
+Name:Justice
+ManaCost:2 W W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ W W | UnlessPayer$ You
+T:Mode$ DamageDone | ValidSource$ Creature.Red,Instant.Red,Sorcery.Red | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a red creature or spell deals damage, this enchantment deals that much damage to that creature's or spell's controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredSourceController | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.\nWhenever a red creature or spell deals damage, this enchantment deals that much damage to that creature's or spell's controller.

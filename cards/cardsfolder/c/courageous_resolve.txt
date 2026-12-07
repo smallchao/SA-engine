@@ -1,0 +1,11 @@
+Name:Courageous Resolve
+ManaCost:2 W
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | KW$ Protection:Player.Opponent:Protection from each of your opponents | SubAbility$ DBDraw | SpellDescription$ Up to one target creature you control gains protection from each of your opponents until end of turn. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBFate
+SVar:DBFate:DB$ Effect | StaticAbilities$ STNoLifeLoss | ReplacementEffects$ RNoLose,RNoWin | Duration$ UntilEndOfTurn | ConditionCheckSVar$ L | ConditionSVarCompare$ LE5 | SpellDescription$ Fateful hour — If you have 5 or less life, you can't lose life this turn, you can't lose the game this turn, and your opponents can't win the game this turn.
+SVar:STNoLifeLoss:Mode$ CantLoseLife | ValidPlayer$ You | EffectZone$ Command | Description$ You can't lose life this turn.
+SVar:RNoLose:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | Layer$ CantHappen | Description$ You can't lose the game this turn.
+SVar:RNoWin:Event$ GameWin | ActiveZones$ Command | ValidPlayer$ Player.Opponent | Layer$ CantHappen | Description$ Your opponents can't win the game this turn.
+SVar:L:Count$YourLifeTotal
+Oracle:Up to one target creature you control gains protection from each of your opponents until end of turn. Draw a card. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything controlled by those players.)\nFateful hour — If you have 5 or less life, you can't lose life this turn, you can't lose the game this turn, and your opponents can't win the game this turn.

@@ -1,0 +1,9 @@
+Name:Silversmote Ghoul
+ManaCost:2 B
+Types:Creature Zombie Vampire
+PT:3/1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Graveyard | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, if you gained 3 or more life this turn, return this card from your graveyard to the battlefield tapped.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | Tapped$ True
+SVar:X:Count$LifeYouGainedThisTurn
+A:AB$ Draw | Cost$ 1 B Sac<1/CARDNAME> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:At the beginning of your end step, if you gained 3 or more life this turn, return this card from your graveyard to the battlefield tapped.\n{1}{B}, Sacrifice this creature: Draw a card.

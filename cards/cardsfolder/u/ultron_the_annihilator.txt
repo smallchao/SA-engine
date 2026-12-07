@@ -1,0 +1,12 @@
+Name:Ultron the Annihilator
+ManaCost:3 B B
+Types:Legendary Artifact Creature Robot Villain
+PT:3/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever Ultron enters or attacks, create a 2/2 colorless Robot Villain artifact creature token.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigToken | Secondary$ True
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_2_2_a_robot_villain | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Artifact.Other+YouOwn | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever another artifact is put into your graveyard from the battlefield or an artifact card is put into your graveyard from anywhere other than the battlefield, each opponent loses 1 life.
+T:Mode$ ChangesZone | Origin$ Hand,Library,Stack,Exile,Command | Destination$ Graveyard | ValidCard$ Artifact.YouOwn | TriggerZones$ Battlefield | Execute$ TrigLose | Secondary$ True
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+Oracle:Flying\nWhenever Ultron enters or attacks, create a 2/2 colorless Robot Villain artifact creature token.\nWhenever another artifact is put into your graveyard from the battlefield or an artifact card is put into your graveyard from anywhere other than the battlefield, each opponent loses 1 life.

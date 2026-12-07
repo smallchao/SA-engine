@@ -1,0 +1,7 @@
+Name:Psychic Miasma
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBReturn | SpellDescription$ Target player discards a card. If a land card is discarded this way, return Psychic Miasma to its owner's hand.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player discards a card. If a land card is discarded this way, return Psychic Miasma to its owner's hand.

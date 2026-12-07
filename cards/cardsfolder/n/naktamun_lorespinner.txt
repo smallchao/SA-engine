@@ -1,0 +1,15 @@
+Name:Naktamun Lorespinner
+ManaCost:2 R
+Types:Creature Jackal Wizard
+PT:3/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Player.HasCardsInHand_Card_LE1 | Execute$ TrigPrep | TriggerDescription$ At the beginning of your upkeep, if a player has one or fewer cards in hand, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:At the beginning of your upkeep, if a player has one or fewer cards in hand, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Wheel of Fortune
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Discard | Defined$ Player | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Each player discards their hand, then draws seven cards.
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7
+Oracle:Each player discards their hand, then draws seven cards.

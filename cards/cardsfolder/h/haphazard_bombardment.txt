@@ -1,0 +1,10 @@
+Name:Haphazard Bombardment
+ManaCost:5 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this enchantment enters, choose four nonenchantment permanents you don't control and put an aim counter on each of them.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Permanent.nonEnchantment+YouDontCtrl | ChoiceZone$ Battlefield | Amount$ 4 | Mandatory$ True | SubAbility$ DBAim
+SVar:DBAim:DB$ PutCounter | Defined$ ChosenCard | CounterType$ AIM | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Permanent.YouDontCtrl+counters_GE1_AIM | PresentCompare$ GE2 | Execute$ TrigDestroy | TriggerDescription$ At the beginning of your end step, if two or more permanents you don't control have an aim counter on them, destroy one of those permanents at random.
+SVar:TrigDestroy:DB$ ChooseCard | Choices$ Permanent.YouDontCtrl+counters_GE1_AIM | ChoiceZone$ Battlefield | Amount$ 1 | AtRandom$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ ChosenCard
+Oracle:When this enchantment enters, choose four nonenchantment permanents you don't control and put an aim counter on each of them.\nAt the beginning of your end step, if two or more permanents you don't control have an aim counter on them, destroy one of those permanents at random.

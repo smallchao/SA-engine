@@ -1,0 +1,13 @@
+Name:Warzone Duplicator
+ManaCost:6
+Types:Artifact Creature Construct
+PT:6/6
+K:Prototype:3 U:3:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return target creature an opponent controls with power less than this creature's power to its owner's hand. If that creature wasn't a token, conjure a duplicate of it into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:Y:Count$CardPower
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl+powerLTY | TgtPrompt$ Select target creature an opponent controls with power less than this creature's power | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Targeted | Zone$ Hand | ConditionDefined$ Targeted | ConditionPresent$ Card.nonToken | ConditionCompare$ GE1 | RememberMade$ True | SubAbility$ DBMana
+SVar:DBMana:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STMana | SubAbility$ DBCleanup
+SVar:STMana:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.Self | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Stack | Description$ You may spend mana as though it were mana of any color to cast this spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prototype {3}{U} — 3/3\nWhen this creature enters, return target creature an opponent controls with power less than this creature's power to its owner's hand. If that creature wasn't a token, conjure a duplicate of it into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

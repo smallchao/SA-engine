@@ -1,0 +1,11 @@
+Name:Shark Typhoon
+ManaCost:5 U
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast a noncreature spell, create an X/X blue Shark creature token with flying, where X is that spell's mana value.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_x_x_shark_flying | TokenPower$ X | TokenToughness$ X | TokenOwner$ You
+SVar:X:TriggeredCard$CardManaCost
+K:Cycling:X 1 U
+T:Mode$ Cycled | ValidCard$ Card.Self | Execute$ TrigCycleToken | TriggerDescription$ When you cycle this card, create an X/X blue Shark creature token with flying.
+SVar:TrigCycleToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_x_x_shark_flying | TokenPower$ Y | TokenToughness$ Y | TokenOwner$ You
+SVar:Y:Count$xPaid
+Oracle:Whenever you cast a noncreature spell, create an X/X blue Shark creature token with flying, where X is that spell's mana value.\nCycling {X}{1}{U} ({X}{1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, create an X/X blue Shark creature token with flying.

@@ -1,0 +1,12 @@
+Name:Motivated Pony
+ManaCost:4 G
+Types:Creature Horse
+PT:3/3
+K:Trample
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, attacking creatures get +1/+1 until end of turn. If a Food entered under your control this turn, untap those creatures and they get an additional +2/+2 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.attacking | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.attacking | ConditionCheckSVar$ F | ConditionSVarCompare$ GE1 | SubAbility$ DBBig
+SVar:DBBig:DB$ PumpAll | ValidCards$ Creature.attacking | NumAtt$ +2 | NumDef$ +2 | ConditionCheckSVar$ F | ConditionSVarCompare$ GE1
+SVar:F:Count$ThisTurnEntered_Battlefield_Food.YouCtrl
+Oracle:Trample, haste\nWhenever this creature attacks, attacking creatures get +1/+1 until end of turn. If a Food entered under your control this turn, untap those creatures and they get an additional +2/+2 until end of turn.

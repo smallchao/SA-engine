@@ -1,0 +1,12 @@
+Name:Twins of Discord
+ManaCost:7
+Types:Creature Eldrazi
+PT:8/6
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever you attack, choose odd or even. Creatures with mana value of that quality can't block this turn.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ You | Choices$ DBOdd,DBEven
+SVar:DBOdd:DB$ Effect | StaticAbilities$ STOdd | Duration$ UntilEndOfTurn | SpellDescription$ Odd
+SVar:STOdd:Mode$ CantBlock | ValidCard$ Creature.cmcOdd | Description$ Creatures with odd mana value can't block this turn.
+SVar:DBEven:DB$ Effect | StaticAbilities$ STEven | Duration$ UntilEndOfTurn | SpellDescription$ Even
+SVar:STEven:Mode$ CantBlock | ValidCard$ Creature.cmcEven | Description$ Creatures with even mana value can't block this turn.
+S:Mode$ Continuous | Affected$ Creature.Colorless+Other+YouCtrl | AddKeyword$ Bloodthirst:2 | Description$ Each other colorless creature you control has bloodthirst 2.
+Oracle:Whenever you attack, choose odd or even. Creatures with mana value of that quality can't block this turn. (Zero is even.)\nEach other colorless creature you control has bloodthirst 2. (If an opponent was dealt damage this turn, that creature enters with two additional +1/+1 counters on it.)

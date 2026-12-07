@@ -1,0 +1,8 @@
+Name:Rohirrim Chargers
+ManaCost:2 R W
+Types:Creature Human Knight
+PT:4/4
+S:Mode$ OptionalAttackCost | ValidCard$ Card.Self | Cost$ Exert<1/CARDNAME> | Description$ You may exert this creature as it attacks.
+T:Mode$ Exerted | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ Whenever you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. Put that card onto the battlefield attached to that creature, then put the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ DigUntil | Valid$ Equipment | FoundDestination$ Battlefield | AttachedTo$ TriggeredCard | RevealedDestination$ Library | RevealedLibraryPosition$ -1
+Oracle:You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. Put that card onto the battlefield attached to that creature, then put the rest on the bottom of your library in a random order.

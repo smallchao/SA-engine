@@ -1,0 +1,15 @@
+Name:Tyvar Kell
+ManaCost:2 G G
+Types:Legendary Planeswalker Tyvar
+Loyalty:3
+S:Mode$ Continuous | Affected$ Elf.YouCtrl | AddAbility$ ABMana | Description$ Elves you control have "{T}: Add {B}."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Elf | TargetMin$ 0 | TargetMax$ 1 | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUntap | SpellDescription$ Put a +1/+1 counter on up to one target Elf. Untap it. It gains deathtouch until end of turn.
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Deathtouch
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ g_1_1_elf_warrior | TokenOwner$ You | SpellDescription$ Create a 1/1 green Elf Warrior creature token.
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Tyvar Kell | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever you cast an Elf spell, it gains haste until end of turn and you draw two cards."
+SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Elf | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigHaste | TriggerDescription$ Whenever you cast an Elf spell, it gains haste until end of turn and you draw two cards.
+SVar:TrigHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste | PumpZone$ Stack | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+Oracle:Elves you control have "{T}: Add {B}."\n[+1]: Put a +1/+1 counter on up to one target Elf. Untap it. It gains deathtouch until end of turn.\n[0]: Create a 1/1 green Elf Warrior creature token.\n[−6]: You get an emblem with "Whenever you cast an Elf spell, it gains haste until end of turn and you draw two cards."

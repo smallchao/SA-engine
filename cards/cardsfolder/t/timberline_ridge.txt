@@ -1,0 +1,9 @@
+Name:Timberline Ridge
+ManaCost:no cost
+Types:Land
+R:Event$ Untap | ValidCard$ Card.Self+counters_GE1_DEPLETION | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This land doesn't untap during your untap step if it has a depletion counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, remove a depletion counter from this land.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo R G | SubAbility$ DBDepletion | SpellDescription$ Add {R} or {G}. Put a depletion counter on this land.
+SVar:DBDepletion:DB$ PutCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ 1
+Oracle:This land doesn't untap during your untap step if it has a depletion counter on it.\nAt the beginning of your upkeep, remove a depletion counter from this land.\n{T}: Add {R} or {G}. Put a depletion counter on this land.

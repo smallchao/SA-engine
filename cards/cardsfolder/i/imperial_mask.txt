@@ -1,0 +1,8 @@
+Name:Imperial Mask
+ManaCost:4 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+nonToken | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ When this enchantment enters, if it's not a token, each of your teammates creates a token that's a copy of this enchantment.
+SVar:TrigCopy:DB$ RepeatEach | RepeatPlayers$ Player.Allies | RepeatSubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Self | Controller$ RememberedPlayer
+S:Mode$ Continuous | Affected$ You | AddKeyword$ Hexproof | Description$ You have hexproof.
+Oracle:When this enchantment enters, if it's not a token, each of your teammates creates a token that's a copy of this enchantment.\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)

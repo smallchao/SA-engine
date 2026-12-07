@@ -1,0 +1,11 @@
+Name:Cleanup Crew
+ManaCost:4 G G
+Types:Creature Human Citizen
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBArtifact,DBEnchantment,DBExile,DBGain | CharmNum$ 1
+SVar:DBArtifact:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Destroy target artifact.
+SVar:DBEnchantment:DB$ Destroy | ValidTgts$ Enchantment | TgtPrompt$ Select target enchantment | SpellDescription$ Destroy target enchantment.
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TgtPrompt$ Select target card in a graveyard | Origin$ Graveyard | Destination$ Exile | SpellDescription$ Exile target card from a graveyard.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | SpellDescription$ You gain 4 life.
+Oracle:When this creature enters, choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Exile target card from a graveyard.\n• You gain 4 life.

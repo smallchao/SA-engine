@@ -1,0 +1,13 @@
+Name:Path of the Pyromancer
+ManaCost:4 R
+Types:Sorcery
+A:SP$ Discard | Defined$ You | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBMana | SpellDescription$ Discard all the cards in your hand. Add {R} for each card discarded this way, then draw that many cards plus one.
+SVar:DBMana:DB$ Mana | Produced$ R | Amount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBVote
+SVar:X:Remembered$Amount
+SVar:Y:Remembered$Amount/Plus.1
+SVar:DBVote:DB$ Vote | Defined$ Player | Choices$ DBWalk,DBChaos | VoteTiedAbility$ DBChaos | SpellDescription$ Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+SVar:DBWalk:DB$ Planeswalk | SpellDescription$ Planeswalk
+SVar:DBChaos:DB$ ChaosEnsues | SpellDescription$ Chaos
+Oracle:Discard all the cards in your hand. Add {R} for each card discarded this way, then draw that many cards plus one.\nWill of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.

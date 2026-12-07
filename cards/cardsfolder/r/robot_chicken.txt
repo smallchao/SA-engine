@@ -1,0 +1,9 @@
+Name:Robot Chicken
+ManaCost:4
+Types:Artifact Creature Chicken Construct
+PT:2/2
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEgg | TriggerDescription$ Whenever you cast a spell, put a 0/1 colorless Egg artifact creature token onto the battlefield.
+SVar:TrigEgg:DB$ Token | TokenAmount$ 1 | TokenScript$ c_0_1_a_egg | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Egg.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ Whenever an Egg you control is put into a graveyard from the battlefield, destroy target artifact or creature.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact,Creature | TgtPrompt$ Select target artifact or creature
+Oracle:Whenever you cast a spell, put a 0/1 colorless Egg artifact creature token onto the battlefield.\nWhenever an Egg you control is put into a graveyard from the battlefield, destroy target artifact or creature.

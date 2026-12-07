@@ -1,0 +1,8 @@
+Name:Serpent's Soul-Jar
+ManaCost:2 B
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Elf.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever an Elf you control dies, exile it.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile
+A:AB$ Effect | Cost$ T PayLife<2> | StaticAbilities$ STPlay | SpellDescription$ Until end of turn, you may cast a creature spell from among cards exiled with this artifact.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Creature.ExiledWithEffectSource | AffectedZone$ Exile | ValidSA$ Spell | EffectZone$ Command | Description$ Until end of turn, you may cast a creature spell from among cards exiled with this artifact.
+Oracle:Whenever an Elf you control dies, exile it.\n{T}, Pay 2 life: Until end of turn, you may cast a creature spell from among cards exiled with this artifact.

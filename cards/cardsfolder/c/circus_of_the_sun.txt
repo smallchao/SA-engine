@@ -1,0 +1,15 @@
+Name:Circus of the Sun
+ManaCost:no cost
+Types:Plane Las Vegas
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigPerf | TriggerDescription$ Whenever you planeswalk here or at the beginning of your upkeep, create two 1/1 red performer creature tokens with flying and haste.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigPerf | Secondary$ True | TriggerDescription$ Whenever you planeswalk here or at the beginning of your upkeep, create two 1/1 red performer creature tokens with flying and haste.
+SVar:TrigPerf:DB$ Token | TokenAmount$ 2 | TokenScript$ r_1_1_performer_flying_haste
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl+withFlying | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigBounce | TriggerDescription$ Whenever one or more creatures you control with flying deal combat damage to a player, you may return it to your hand. If you do, draw cards equal to its power.
+SVar:TrigBounce:DB$ ChangeZone | Defined$ TriggeredSource | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggeredSource$CardPower
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever Chaos ensues, put a flying counter on up to one target creature. It becomes a Performer in addition to its other types.
+SVar:TrigChaos:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | CounterType$ FLYING | CounterNum$ 1 | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Animate | Defined$ Targeted | Types$ Performer | Duration$ Permanent
+Oracle:Whenever you planeswalk here or at the beginning of your upkeep, create two 1/1 red performer creature tokens with flying and haste.\nWhenever one or more creatures you control with flying deal combat damage to a player, you may return it to your hand. If you do, draw cards equal to its power.\nWhenever Chaos ensues, put a flying counter on up to one target creature. It becomes a Performer in addition to its other types.

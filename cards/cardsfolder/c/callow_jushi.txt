@@ -1,0 +1,18 @@
+Name:Callow Jushi
+ManaCost:1 U U
+Types:Creature Human Wizard
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Spirit,Arcane | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigKi | TriggerDescription$ Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.
+SVar:TrigKi:DB$ PutCounter | Defined$ Self | CounterType$ KI | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE2_KI | OptionalDecider$ You | Execute$ TrigFlip | TriggerDescription$ At the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Flip
+AlternateMode:Flip
+Oracle:Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\nAt the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.
+ALTERNATE
+Name:Jaraku the Interloper
+ManaCost:no cost
+Types:Legendary Creature Spirit
+Colors:blue
+PT:3/4
+A:AB$ Counter | Cost$ SubCounter<1/KI> | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ 2 | UnlessPayer$ TargetedController | SpellDescription$ Counter target spell unless its controller pays {2}.
+Oracle:Remove a ki counter from Jaraku: Counter target spell unless its controller pays {2}.

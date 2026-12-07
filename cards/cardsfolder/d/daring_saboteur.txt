@@ -1,0 +1,10 @@
+Name:Daring Saboteur
+ManaCost:1 U
+Types:Creature Human Pirate
+PT:2/1
+A:AB$ Effect | Cost$ 2 U | RememberObjects$ Self | StaticAbilities$ STUnblockable | ExileOnMoved$ Battlefield | SpellDescription$ This creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can't be blocked this turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | OptionalDecider$ You | Execute$ TrigLoot | TriggerDescription$ Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.
+SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:{2}{U}: This creature can't be blocked this turn.\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.

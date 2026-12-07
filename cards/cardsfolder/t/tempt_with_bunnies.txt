@@ -1,0 +1,13 @@
+Name:Tempt with Bunnies
+ManaCost:2 W
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBToken | SpellDescription$ Tempting Offer — Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token.
+SVar:DBToken:DB$ Token | TokenScript$ w_1_1_rabbit | TokenOwner$ You | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOppDraw | SubAbility$ DBRepeatYou
+SVar:DBOppDraw:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ImprintCards$ Remembered | SubAbility$ DBOppToken
+SVar:DBOppToken:DB$ Token | TokenScript$ w_1_1_rabbit | TokenOwner$ Remembered
+SVar:DBRepeatYou:DB$ RepeatEach | RepeatPlayers$ Imprinted | RepeatSubAbility$ DBYouDraw | SubAbility$ DBCleanup
+SVar:DBYouDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBYouToken
+SVar:DBYouToken:DB$ Token | TokenScript$ w_1_1_rabbit | TokenOwner$ You
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Tempting Offer — Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token.

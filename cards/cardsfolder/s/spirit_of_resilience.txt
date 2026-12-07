@@ -1,0 +1,9 @@
+Name:Spirit of Resilience
+ManaCost:2 R
+Types:Creature Spirit Warrior
+PT:2/2
+T:Mode$ ChangesZoneAll | ValidCards$ Card.YouOwn | Origin$ Graveyard | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature, then you may have this creature become a copy of an artifact or creature card from among those cards until end of turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | DefinedCards$ TriggeredCards | Choices$ Artifact,Creature | Amount$ 1 | Mandatory$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ ChosenCard | Duration$ UntilEndOfTurn | Optional$ True
+Oracle:Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature, then you may have this creature become a copy of an artifact or creature card from among those cards until end of turn.

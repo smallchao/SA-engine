@@ -1,0 +1,9 @@
+Name:Clockwork Droid
+ManaCost:2
+Types:Artifact Creature Robot
+PT:3/1
+S:Mode$ OptionalAttackCost | ValidCard$ Card.Self | Cost$ Exert<1/CARDNAME> | Trigger$ TrigExert | Description$ You may exert this creature as it attacks. When you do, it can't be blocked this turn and you scry 1.
+SVar:TrigExert:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn | SubAbility$ DBScry
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+SVar:DBScry:DB$ Scry | ScryNum$ 1
+Oracle:You may exert this creature as it attacks. When you do, it can't be blocked this turn and you scry 1. (An exerted creature won't untap during your next untap step. To scry 1, look at the top card of your library. You may put that card on the bottom.)

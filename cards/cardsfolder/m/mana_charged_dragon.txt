@@ -1,0 +1,12 @@
+Name:Mana-Charged Dragon
+ManaCost:4 R R
+Types:Creature Dragon
+PT:5/5
+K:Flying
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigJoin | TriggerDescription$ Join forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigJoin | Secondary$ True | TriggerDescription$ Join forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.
+SVar:TrigJoin:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay
+SVar:DBPay:AB$ Pump | Cost$ X | Defined$ Self | NumAtt$ +X
+SVar:X:Count$xPaid
+Oracle:Flying, trample\nJoin forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.

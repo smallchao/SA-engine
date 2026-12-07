@@ -1,0 +1,9 @@
+Name:Nissa, Resurgent Animist
+ManaCost:2 G
+Types:Legendary Creature Elf Scout
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.
+SVar:TrigMana:DB$ Mana | Produced$ Any | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ You | Valid$ Elf,Elemental | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | ConditionCheckSVar$ N | ConditionSVarCompare$ EQ2
+SVar:N:Count$ResolvedThisTurn
+Oracle:Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.

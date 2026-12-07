@@ -1,0 +1,9 @@
+Name:Brutalizer Exarch
+ManaCost:5 G
+Types:Creature Phyrexian Cleric
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBSearch,DBBottom
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Creature | ChangeNum$ 1 | Shuffle$ True | SpellDescription$ Search your library for a creature card, reveal it, then shuffle and put that card on top.
+SVar:DBBottom:DB$ ChangeZone | ValidTgts$ Permanent.nonCreature | TgtPrompt$ Select target noncreature permanent | Origin$ Battlefield | Destination$ Library | LibraryPosition$ -1 | SpellDescription$ Put target noncreature permanent on the bottom of its owner's library.
+Oracle:When this creature enters, choose one —\n• Search your library for a creature card, reveal it, then shuffle and put that card on top.\n• Put target noncreature permanent on the bottom of its owner's library.

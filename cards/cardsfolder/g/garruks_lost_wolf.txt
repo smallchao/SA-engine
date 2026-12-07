@@ -1,0 +1,16 @@
+Name:Garruk's Lost Wolf
+ManaCost:3 G
+Types:Creature Wolf
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRole | TriggerDescription$ When Garruk's Lost Wolf enters the battlefield, create a Huntsman Role token attached to another target creature you control.
+SVar:TrigRole:DB$ Token | ValidTgts$ Creature.Other+YouCtrl | TokenAmount$ 1 | TokenScript$ huntsman_role | TokenOwner$ You | AttachedTo$ Targeted
+AlternateMode:Adventure
+Oracle:When Garruk's Lost Wolf enters the battlefield, create a Huntsman Role token attached to another target creature you control. (Enchanted creature gets +1/+1 and has "{T}: Add {G}")
+ALTERNATE
+Name:Hey, Has Anyone Seen Garruk?
+ManaCost:1 G
+Types:Sorcery Adventure
+A:SP$ Mill | NumCards$ 4 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill the top four cards of your library. Return a creature or planeswalker card milled this way to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.IsRemembered,Planeswalker.IsRemembered | ChangeNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill the top four cards of your library. Return a creature or planeswalker card milled this way to your hand.

@@ -1,0 +1,8 @@
+Name:Caught in a Parallel Universe
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you encounter Caught in a Parallel Universe, each player chooses a creature controlled by the player to their left. Each player creates a token that's a copy of the creature they chose, except it has menace. (Then planeswalk away from this phenomenon.)
+SVar:TrigChoose:DB$ ChooseCard | Defined$ Player | Choices$ Creature | ControlledByPlayer$ Left | Amount$ 1 | Mandatory$ True | ChosenMap$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ ChosenMap | AddKeywords$ Menace | SubAbility$ DBWalk
+SVar:DBWalk:DB$ Planeswalk
+Oracle:When you encounter Caught in a Parallel Universe, each player chooses a creature controlled by the player to their left. Each player creates a token that's a copy of the creature they chose, except it has menace. (Then planeswalk away from this phenomenon.)

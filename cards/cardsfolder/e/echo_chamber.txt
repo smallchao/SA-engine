@@ -1,0 +1,7 @@
+Name:Echo Chamber
+ManaCost:4
+Types:Artifact
+A:AB$ ChooseCard | Cost$ 4 T | Defined$ Opponent | Choices$ Creature.OppCtrl | RememberChosen$ True | SorcerySpeed$ True | SubAbility$ DBCopy | SpellDescription$ An opponent chooses target creature they control. Create a token that's a copy of that creature. That token gains haste until end of turn. Exile the token at the beginning of the next end step. Activate only as a sorcery.
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | AddKeywords$ Haste | AtEOTTrig$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{4}, {T}: An opponent chooses target creature they control. Create a token that's a copy of that creature. That token gains haste until end of turn. Exile the token at the beginning of the next end step. Activate only as a sorcery.

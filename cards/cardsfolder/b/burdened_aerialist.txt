@@ -1,0 +1,9 @@
+Name:Burdened Aerialist
+ManaCost:2 U
+Types:Creature Human Pirate
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Sacrificed | ValidCard$ Card.token | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFly | TriggerDescription$ Whenever you sacrifice a token, this creature gains flying until end of turn.
+SVar:TrigFly:DB$ Pump | Defined$ Self | KW$ Flying
+Oracle:When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nWhenever you sacrifice a token, this creature gains flying until end of turn.

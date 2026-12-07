@@ -1,0 +1,10 @@
+Name:Knight of the Holy Nimbus
+ManaCost:W W
+Types:Creature Human Rebel Knight
+PT:2/2
+K:Flanking
+R:Event$ Destroy | ActiveZones$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ Regen | Description$ If this creature would be destroyed, regenerate it.
+SVar:Regen:DB$ Regenerate | Defined$ Self
+A:AB$ Effect | Cost$ 2 | Activator$ Opponent | RememberObjects$ Self | StaticAbilities$ STNoRegen | Duration$ EndOfTurn | SpellDescription$ This creature can't be regenerated this turn. Only your opponents may activate this ability.
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Card.IsRemembered | Description$ This creature can't be regenerated this turn.
+Oracle:Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\nIf this creature would be destroyed, regenerate it. (Tap it, remove it from combat, and heal all damage on it.)\n{2}: This creature can't be regenerated this turn. Only your opponents may activate this ability.

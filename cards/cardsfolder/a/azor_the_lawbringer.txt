@@ -1,0 +1,13 @@
+Name:Azor, the Lawbringer
+ManaCost:2 W W U U
+Types:Legendary Creature Sphinx
+PT:6/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLock | TriggerDescription$ When Azor enters, each opponent can't cast instant or sorcery spells during that player's next turn.
+SVar:TrigLock:DB$ Effect | StaticAbilities$ STCantCast | Duration$ UntilYourNextTurn | SpellDescription$ Each opponent can't cast instant or sorcery spells during that player's next turn.
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Instant,Sorcery | Caster$ Opponent+ActivePlayer | EffectZone$ Command | Description$ Each opponent can't cast instant or sorcery spells during that player's next turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever Azor attacks, you may pay {X}{W}{U}{U}. If you do, you gain X life and draw X cards.
+SVar:TrigPay:AB$ GainLife | Cost$ X W U U | Defined$ You | LifeAmount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$xPaid
+Oracle:Flying\nWhen Azor enters, each opponent can't cast instant or sorcery spells during that player's next turn.\nWhenever Azor attacks, you may pay {X}{W}{U}{U}. If you do, you gain X life and draw X cards.

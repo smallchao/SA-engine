@@ -1,0 +1,11 @@
+Name:Niv-Mizzet, Parun
+ManaCost:U U U R R R
+Types:Legendary Creature Dragon Wizard
+PT:5/5
+R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.
+K:Flying
+T:Mode$ Drawn | ValidCard$ Card.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you draw a card, Niv-Mizzet deals 1 damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 1
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a player casts an instant or sorcery spell, you draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:This spell can't be countered.\nFlying\nWhenever you draw a card, Niv-Mizzet deals 1 damage to any target.\nWhenever a player casts an instant or sorcery spell, you draw a card.

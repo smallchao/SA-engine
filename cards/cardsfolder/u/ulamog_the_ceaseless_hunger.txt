@@ -1,0 +1,10 @@
+Name:Ulamog, the Ceaseless Hunger
+ManaCost:10
+Types:Legendary Creature Eldrazi
+PT:10/10
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigExile | TriggerDescription$ When you cast this spell, exile two target permanents.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target permanents | Origin$ Battlefield | Destination$ Exile
+K:Indestructible
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever Ulamog attacks, defending player exiles the top twenty cards of their library.
+SVar:TrigMill:DB$ Dig | Defined$ DefendingPlayer | DigNum$ 20 | ChangeNum$ All | DestinationZone$ Exile
+Oracle:When you cast this spell, exile two target permanents.\nIndestructible\nWhenever Ulamog attacks, defending player exiles the top twenty cards of their library.

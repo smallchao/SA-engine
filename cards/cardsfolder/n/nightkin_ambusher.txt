@@ -1,0 +1,9 @@
+Name:Nightkin Ambusher
+ManaCost:2 U B
+Types:Creature Mutant Warrior
+PT:4/4
+K:Ward:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRad | TriggerDescription$ When this creature enters, target player gets four rad counters.
+SVar:TrigRad:DB$ PutCounter | ValidTgts$ Player | TgtPrompt$ Select target player | CounterType$ Rad | CounterNum$ 4
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidDefender$ Player.counters_GE1_RAD | Description$ This creature can't be blocked as long as defending player has a rad counter.
+Oracle:Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nWhen this creature enters, target player gets four rad counters.\nThis creature can't be blocked as long as defending player has a rad counter.

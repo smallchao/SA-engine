@@ -1,0 +1,10 @@
+Name:Topiary Stomper
+ManaCost:1 G G
+Types:Creature Plant Dinosaur
+PT:4/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ 1
+S:Mode$ CantAttack | ValidCard$ Card.Self | IsPresent$ Land.YouCtrl | PresentCompare$ LT7 | Description$ This creature can't attack or block unless you control seven or more lands.
+S:Mode$ CantBlockBy | ValidBlocker$ Card.Self | IsPresent$ Land.YouCtrl | PresentCompare$ LT7 | Secondary$ True | Description$ This creature can't attack or block unless you control seven or more lands.
+Oracle:Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nThis creature can't attack or block unless you control seven or more lands.

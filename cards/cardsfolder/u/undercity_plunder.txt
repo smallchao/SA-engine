@@ -1,0 +1,10 @@
+Name:Undercity Plunder
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Discard | ValidTgts$ Opponent | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBConjure | SpellDescription$ Target opponent discards a card. Then they may discard an additional card. If they don't, conjure a duplicate of a random card from their library into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:DBConjure:DB$ ChooseCard | Defined$ You | Choices$ Card.TargetedPlayerOwn | ChoiceZone$ Library | AtRandom$ True | RememberChosen$ True | UnlessCost$ Discard<1/Card> | UnlessPayer$ Targeted | SubAbility$ DBMake
+SVar:DBMake:DB$ MakeCard | Conjure$ True | DefinedName$ Remembered | Zone$ Hand | RememberMade$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STAnyColor | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STAnyColor:Mode$ Continuous | Affected$ Card.IsRemembered+YouOwn | AffectedZone$ All | MayPlay$ True | MayPlayDontGrantZonePermissions$ True | MayPlayIgnoreColor$ True | Description$ You may spend mana as though it were mana of any color to cast this spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent discards a card. Then they may discard an additional card. If they don't, conjure a duplicate of a random card from their library into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

@@ -1,0 +1,11 @@
+Name:Stangg
+ManaCost:4 R G
+Types:Legendary Creature Human Warrior
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Stangg enters, create Stangg Twin, a legendary 3/4 red and green Human Warrior creature token. Exile that token when Stangg leaves the battlefield. Sacrifice Stangg when that token leaves the battlefield.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ rg_3_4_human_warrior_legendary_stangg_twin | TokenOwner$ You | RememberTokens$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Exile that token when Stangg leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Sacrifice Stangg when that token leaves the battlefield.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+Oracle:When Stangg enters, create Stangg Twin, a legendary 3/4 red and green Human Warrior creature token. Exile that token when Stangg leaves the battlefield. Sacrifice Stangg when that token leaves the battlefield.

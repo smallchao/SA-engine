@@ -1,0 +1,12 @@
+Name:Printlifter Ooze
+ManaCost:1 G
+Types:Creature Ooze
+PT:2/2
+K:Deathtouch
+T:Mode$ TurnFaceUp | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature or another creature you control is turned face up, create a 0/0 green Ooze creature token with trample. The token enters with X +1/+1 counters on it, where X is the number of other creatures you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_0_0_ooze_trample | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Creature.YouCtrl+Other
+K:Disguise:3 G
+Oracle:Deathtouch\nWhenever this creature or another creature you control is turned face up, create a 0/0 green Ooze creature token with trample. The token enters with X +1/+1 counters on it, where X is the number of other creatures you control.\nDisguise {3}{G}

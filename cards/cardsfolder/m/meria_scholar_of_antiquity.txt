@@ -1,0 +1,10 @@
+Name:Meria, Scholar of Antiquity
+ManaCost:1 R G
+Types:Legendary Creature Elf Artificer
+PT:3/3
+A:AB$ Mana | Cost$ tapXType<1/Artifact.nonToken+untapped/untapped nontoken artifact you control> | Produced$ G | SpellDescription$ Add {G}.
+A:AB$ Dig | Cost$ tapXType<2/Artifact.nonToken+untapped/untapped nontoken artifacts you control> | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. You may play it this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play it this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Tap an untapped nontoken artifact you control: Add {G}.\nTap two untapped nontoken artifacts you control: Exile the top card of your library. You may play it this turn.

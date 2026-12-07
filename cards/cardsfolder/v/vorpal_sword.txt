@@ -1,0 +1,9 @@
+Name:Vorpal Sword
+ManaCost:B
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddKeyword$ Deathtouch | Description$ Equipped creature gets +2/+0 and has deathtouch.
+A:AB$ Animate | Cost$ 5 B B B | Defined$ Self | Triggers$ TrigKill | Duration$ EndOfTurn | SpellDescription$ Until end of turn, this Equipment gains "Whenever equipped creature deals combat damage to a player, that player loses the game."
+SVar:TrigKill:Mode$ DamageDone | ValidSource$ Card.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBLose | TriggerDescription$ Whenever equipped creature deals combat damage to a player, that player loses the game.
+SVar:DBLose:DB$ LosesGame | Defined$ TriggeredTarget
+K:Equip:B B
+Oracle:Equipped creature gets +2/+0 and has deathtouch.\n{5}{B}{B}{B}: Until end of turn, this Equipment gains "Whenever equipped creature deals combat damage to a player, that player loses the game."\nEquip {B}{B}

@@ -1,0 +1,11 @@
+Name:Feral Ghoul
+ManaCost:2 B
+Types:Creature Zombie Mutant
+PT:2/2
+K:Menace
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another creature you control dies, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigRad | TriggerDescription$ When this creature dies, each opponent gets a number of rad counters equal to its power.
+SVar:TrigRad:DB$ Radiation | Defined$ Player.Opponent | Num$ Y
+SVar:Y:TriggeredCardLKICopy$CardPower
+Oracle:Menace\nWhenever another creature you control dies, put a +1/+1 counter on this creature.\nWhen this creature dies, each opponent gets a number of rad counters equal to its power.

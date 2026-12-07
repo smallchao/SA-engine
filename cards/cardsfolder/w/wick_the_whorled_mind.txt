@@ -1,0 +1,15 @@
+Name:Wick, the Whorled Mind
+ManaCost:3 B
+Types:Legendary Creature Rat Warlock
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Rat.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ Whenever Wick or another Rat you control enters, create a 1/1 black Snail creature token if you don't control a Snail. Otherwise, put a +1/+1 counter on a Snail you control.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ Snails | BranchConditionSVarCompare$ EQ0 | TrueSubAbility$ DBToken | FalseSubAbility$ DBChoose
+SVar:Snails:Count$Valid Snail.YouCtrl
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_snail | TokenOwner$ You
+SVar:DBChoose:DB$ ChooseCard | Choices$ Snail.YouCtrl | ChoiceTitle$ Choose a Snail you control | RememberChosen$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DealDamage | Cost$ U B R Sac<1/Snail> | Defined$ Player.Opponent | NumDmg$ X | SubAbility$ DBDraw | SpellDescription$ Wick deals damage equal to the sacrificed creature's power to each opponent. Then draw cards equal to the sacrificed creature's power.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Sacrificed$CardPower
+Oracle:Whenever Wick or another Rat you control enters, create a 1/1 black Snail creature token if you don't control a Snail. Otherwise, put a +1/+1 counter on a Snail you control.\n{U}{B}{R}, Sacrifice a Snail: Wick deals damage equal to the sacrificed creature's power to each opponent. Then draw cards equal to the sacrificed creature's power.

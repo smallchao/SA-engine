@@ -1,0 +1,10 @@
+Name:Bone Rattler
+ManaCost:3 B B
+Types:Creature Skeleton
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Card.Self+YouOwn | Execute$ TrigExile | TriggerDescription$ When Bone Rattler is put into your graveyard from anywhere, exile it. When you do, create four Reassembling Skeleton token cards and put them into your graveyard.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBRefl
+SVar:DBRefl:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBMake | SubAbility$ DBCleanup | TriggerDescription$ When you do, create four Reassembling Skeleton token cards and put them into your graveyard.
+SVar:DBMake:DB$ MakeCard | Conjure$ True | Name$ Reassembling Skeleton | Amount$ 4 | Zone$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Bone Rattler is put into your graveyard from anywhere, exile it. When you do, create four Reassembling Skeleton token cards and put them into your graveyard.

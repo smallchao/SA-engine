@@ -1,0 +1,9 @@
+Name:Hall of Gemstone
+ManaCost:1 G G
+Types:World Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of each player's upkeep, that player chooses a color. Until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color.
+SVar:TrigChoose:DB$ ChooseColor | Defined$ TriggeredPlayer | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ RMana
+SVar:RMana:Event$ ProduceMana | ActiveZones$ Command | ValidCard$ Land | ReplaceWith$ DBColor | Description$ Until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color.
+SVar:DBColor:DB$ ReplaceMana | ReplaceColor$ Chosen
+Oracle:At the beginning of each player's upkeep, that player chooses a color. Until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color.

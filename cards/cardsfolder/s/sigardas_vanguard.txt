@@ -1,0 +1,13 @@
+Name:Sigarda's Vanguard
+ManaCost:4 W
+Types:Creature Angel
+PT:3/3
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ Whenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ Whenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature | MinAmount$ 0 | Amount$ Y | WithDifferentPowers$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.ChosenCard | KW$ Double Strike | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearChosenCard$ True
+SVar:Y:Count$Valid Creature
+Oracle:Flash\nFlying\nWhenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.

@@ -1,0 +1,9 @@
+Name:Agent of the Shadow Thieves
+ManaCost:1 B
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigAttack | Description$ Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player | TriggerZones$ Battlefield | IsPresent$ Player.Opponent+lifeGTX | PresentCompare$ EQ0 | Execute$ DBCounter | TriggerDescription$ Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | KW$ Deathtouch & Indestructible
+SVar:X:TriggeredDefendingPlayer$LifeTotal
+Oracle:Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn."

@@ -1,0 +1,8 @@
+Name:Magus of the Arena
+ManaCost:4 R R
+Types:Creature Human Wizard
+PT:5/5
+A:AB$ Tap | Cost$ 3 T | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBTapOpp | SpellDescription$ Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other.
+SVar:DBTapOpp:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl
+Oracle:{3}, {T}: Tap target creature you control and target creature of an opponent's choice they control. Those creatures fight each other. (Each deals damage equal to its power to the other.)

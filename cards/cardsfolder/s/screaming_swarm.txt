@@ -1,0 +1,10 @@
+Name:Screaming Swarm
+ManaCost:5 U
+Types:Creature Bird Horror
+PT:4/4
+K:Flying
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever you attack with one or more creatures, target player mills that many cards.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ X
+SVar:X:Count$AttackersDeclared
+A:AB$ ChangeZone | Cost$ 2 U | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 1 | Defined$ Self | SpellDescription$ Put this card from your graveyard into your library second from the top.
+Oracle:Flying\nWhenever you attack with one or more creatures, target player mills that many cards. (To mill a card, a player puts the top card of their library into their graveyard.)\n{2}{U}: Put this card from your graveyard into your library second from the top.

@@ -1,0 +1,11 @@
+Name:Cruel Deceiver
+ManaCost:1 B
+Types:Creature Spirit
+PT:2/1
+A:AB$ PeekAndReveal | Cost$ 1 | PeekAmount$ 1 | NoReveal$ True | SpellDescription$ Look at the top card of your library.
+A:AB$ PeekAndReveal | Cost$ 2 | PeekAmount$ 1 | RememberRevealed$ True | ActivationLimit$ 1 | SubAbility$ DBAnimate | SpellDescription$ Reveal the top card of your library. If it's a land card, this creature gains "Whenever this creature deals damage to a creature, destroy that creature" until end of turn. Activate only once each turn.
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Triggers$ TrigDestroy | Duration$ EndOfTurn | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigDestroy:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | Execute$ DBDestroy | TriggerDescription$ Whenever this creature deals damage to a creature, destroy that creature.
+SVar:DBDestroy:DB$ Destroy | Defined$ TriggeredTarget
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}: Look at the top card of your library.\n{2}: Reveal the top card of your library. If it's a land card, this creature gains "Whenever this creature deals damage to a creature, destroy that creature" until end of turn. Activate only once each turn.

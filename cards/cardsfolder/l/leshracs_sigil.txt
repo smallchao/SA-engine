@@ -1,0 +1,7 @@
+Name:Leshrac's Sigil
+ManaCost:B B
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card.Green | ValidActivatingPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever an opponent casts a green spell, you may pay {B}{B}. If you do, look at that player's hand and choose a card from it. The player discards that card.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredActivator | Mode$ RevealYouChoose | NumCards$ 1 | UnlessCost$ B B | UnlessPayer$ You | UnlessSwitched$ True
+A:AB$ ChangeZone | Cost$ B B | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return this enchantment to its owner's hand.
+Oracle:Whenever an opponent casts a green spell, you may pay {B}{B}. If you do, look at that player's hand and choose a card from it. The player discards that card.\n{B}{B}: Return this enchantment to its owner's hand.

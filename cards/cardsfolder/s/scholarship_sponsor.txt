@@ -1,0 +1,11 @@
+Name:Scholarship Sponsor
+ManaCost:3 W
+Types:Creature Human Advisor
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ X | DefinedPlayer$ RememberedPlayer | Chooser$ RememberedPlayer | Hidden$ True | Shuffle$ True
+SVar:X:SVar$Most/Minus.Mine
+SVar:Most:PlayerCountPlayers$HighestValidBattlefield Land.YouCtrl
+SVar:Mine:Count$Valid Land.RememberedPlayerCtrl
+Oracle:When this creature enters, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles.

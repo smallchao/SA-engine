@@ -1,0 +1,9 @@
+Name:Séance Board
+ManaCost:2
+Types:Artifact
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ Morbid — At the beginning of each end step, if a creature died this turn, put a soul counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SOUL | CounterNum$ 1
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ Y | RestrictValid$ Spell.Instant,Spell.Sorcery,Spell.Demon,Spell.Spirit | SpellDescription$ Add X mana of any one color, where X is the number of soul counters on this artifact. Spend this mana only to cast instant, sorcery, Demon, and Spirit spells.
+SVar:Y:Count$CardCounters.SOUL
+Oracle:Morbid — At the beginning of each end step, if a creature died this turn, put a soul counter on this artifact.\n{T}: Add X mana of any one color, where X is the number of soul counters on this artifact. Spend this mana only to cast instant, sorcery, Demon, and Spirit spells.

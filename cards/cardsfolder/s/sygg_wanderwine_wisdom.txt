@@ -1,0 +1,26 @@
+Name:Sygg, Wanderwine Wisdom
+ManaCost:1 U
+Types:Legendary Creature Merfolk Wizard
+PT:2/2
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ Sygg can't be blocked.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGrant | TriggerDescription$ Whenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains "Whenever this creature deals combat damage to a player or planeswalker, draw a card" until end of turn.
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigGrant | Secondary$ True | TriggerDescription$ Whenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains "Whenever this creature deals combat damage to a player or planeswalker, draw a card" until end of turn.
+SVar:TrigGrant:DB$ Animate | ValidTgts$ Creature | TgtPrompt$ Select target creature | Triggers$ TrigDraw
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Planeswalker | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player or planeswalker, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ At the beginning of your first main phase, you may pay {W}. If you do, transform Sygg.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Transform | UnlessCost$ W | UnlessPayer$ You | UnlessSwitched$ True
+AlternateMode:DoubleFaced
+Oracle:Sygg can't be blocked.\nWhenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains "Whenever this creature deals combat damage to a player or planeswalker, draw a card" until end of turn.\nAt the beginning of your first main phase, you may pay {W}. If you do, transform Sygg.
+ALTERNATE
+Name:Sygg, Wanderbrine Shield
+ManaCost:no cost
+Types:Legendary Creature Merfolk Rogue
+Colors:white
+PT:2/2
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ Sygg can't be blocked.
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigProt | TriggerDescription$ Whenever this creature transforms into Sygg, Wanderbrine Shield, target creature you control gains protection from each color until your next turn.
+SVar:TrigProt:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ Protection from each color | Duration$ UntilYourNextTurn
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ At the beginning of your first main phase, you may pay {U}. If you do, transform Sygg.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Transform | UnlessCost$ U | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Sygg can't be blocked.\nWhenever this creature transforms into Sygg, Wanderbrine Shield, target creature you control gains protection from each color until your next turn.\nAt the beginning of your first main phase, you may pay {U}. If you do, transform Sygg.

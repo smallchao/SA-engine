@@ -1,0 +1,11 @@
+Name:Turncoat Kunoichi
+ManaCost:2 W
+Types:Creature Mutant Ninja Fox
+PT:3/2
+K:Sneak:2 W B
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, choose target creature an opponent controls. Exile that creature until this creature leaves the battlefield. If this creature's sneak cost was paid, instead exile the chosen creature.
+SVar:TrigExile:DB$ Branch | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | BranchConditionSVar$ Sneaked | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ DBExilePerm | FalseSubAbility$ DBExileTemp
+SVar:Sneaked:Count$Valid Card.Self+sneaked
+SVar:DBExilePerm:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile
+SVar:DBExileTemp:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+Oracle:Sneak {2}{W}{B} (You may cast this spell for {2}{W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. It enters tapped and attacking.)\nWhen this creature enters, choose target creature an opponent controls. Exile that creature until this creature leaves the battlefield. If this creature's sneak cost was paid, instead exile the chosen creature.

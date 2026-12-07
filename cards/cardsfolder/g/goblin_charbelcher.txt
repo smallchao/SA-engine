@@ -1,0 +1,11 @@
+Name:Goblin Charbelcher
+ManaCost:4
+Types:Artifact
+A:AB$ DigUntil | Cost$ 3 T | ValidTgts$ Any | Valid$ Land | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RememberRevealed$ True | SubAbility$ DBDmg | SpellDescription$ Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:SVar$N/Times.Z
+SVar:N:Remembered$Valid Card.nonLand
+SVar:Z:SVar$M/Plus.1
+SVar:M:Remembered$Valid Card.Mountain
+Oracle:{3}, {T}: Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order.

@@ -1,0 +1,11 @@
+Name:Dire Fleet Ravager
+ManaCost:3 B B
+Types:Creature Orc Pirate Wizard
+PT:4/4
+K:Menace
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature enters, each player loses a third of their life, rounded up.
+SVar:TrigLose:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X
+SVar:X:PlayerCountRemembered$LifeTotal/DivideEvenlyUp.3
+Oracle:Menace, deathtouch\nWhen this creature enters, each player loses a third of their life, rounded up.

@@ -1,0 +1,15 @@
+Name:Summon: Kujata
+ManaCost:5 R
+Types:Enchantment Creature Saga Ox
+PT:7/5
+K:Chapter:3:DBLightning,DBIce,DBFire
+K:Trample
+K:Haste
+SVar:DBLightning:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select up to two target creatures | TargetMin$ 0 | TargetMax$ 2 | NumDmg$ 3 | SpellDescription$ This creature deals 3 damage to each of up to two target creatures.
+SVar:DBIce:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select up to three target creatures | TargetMin$ 0 | TargetMax$ 3 | KW$ HIDDEN CARDNAME can't block. | IsCurse$ True | SpellDescription$ Up to three target creatures can't block this turn.
+SVar:DBFire:DB$ Discard | Defined$ You | Mode$ TgtChoose | NumCards$ 1 | RememberDiscarded$ True | SubAbility$ DBDraw2 | SpellDescription$ Discard a card, then draw two cards. When you discard a card this way, this creature deals damage equal to that card's mana value to each opponent.
+SVar:DBDraw2:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBBurn
+SVar:DBBurn:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ Z | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Z:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Lightning — This creature deals 3 damage to each of up to two target creatures.\nII — Ice — Up to three target creatures can't block this turn.\nIII — Fire — Discard a card, then draw two cards. When you discard a card this way, this creature deals damage equal to that card's mana value to each opponent.\nTrample, haste

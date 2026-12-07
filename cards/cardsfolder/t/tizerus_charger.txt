@@ -1,0 +1,10 @@
+Name:Tizerus Charger
+ManaCost:2 B
+Types:Creature Pegasus
+PT:3/2
+K:Escape:4 B ExileFromGrave<5/Card.Other/other card>
+R:Event$ Moved | ValidCard$ Card.Self+escaped | Destination$ Battlefield | ReplaceWith$ DBChoice | ReplacementResult$ Updated | Description$ This creature escapes with your choice of a +1/+1 counter or a flying counter on it.
+SVar:DBChoice:DB$ GenericChoice | Choices$ DBP1P1,DBFly
+SVar:DBP1P1:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ +1/+1 counter
+SVar:DBFly:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ FLYING | CounterNum$ 1 | SpellDescription$ Flying counter
+Oracle:Escape—{4}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with your choice of a +1/+1 counter or a flying counter on it.

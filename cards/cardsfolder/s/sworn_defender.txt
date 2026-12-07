@@ -1,0 +1,9 @@
+Name:Sworn Defender
+ManaCost:2 W W
+Types:Creature Human Knight
+PT:1/3
+A:AB$ Pump | Cost$ 1 | ValidTgts$ Creature.blockingSource,Creature.blockedBySource | TgtPrompt$ Select target creature blocking or being blocked by this creature | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBSet | SpellDescription$ This creature's power becomes the toughness of target creature blocking or being blocked by this creature minus 1 until end of turn, and its toughness becomes 1 plus the power of that creature until end of turn.
+SVar:DBSet:DB$ Animate | Defined$ Self | Power$ X | Toughness$ Y
+SVar:X:ParentTargeted$CardToughness/Minus.1
+SVar:Y:ParentTargeted$CardPower/Plus.1
+Oracle:{1}: This creature's power becomes the toughness of target creature blocking or being blocked by this creature minus 1 until end of turn, and its toughness becomes 1 plus the power of that creature until end of turn.

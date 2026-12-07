@@ -1,0 +1,8 @@
+Name:Stumpsquall Hydra
+ManaCost:X G G G
+Types:Creature Hydra
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDistribute | TriggerDescription$ When this creature enters, distribute X +1/+1 counters among it and any number of commanders.
+SVar:TrigDistribute:DB$ PutCounter | Choices$ Card.Self,Creature.IsCommander | ChoiceAmount$ X | MinChoiceAmount$ 0 | DividedAsYouChoose$ X | CounterType$ P1P1
+SVar:X:Count$xPaid
+Oracle:When this creature enters, distribute X +1/+1 counters among it and any number of commanders.

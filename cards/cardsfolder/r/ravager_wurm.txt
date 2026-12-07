@@ -1,0 +1,10 @@
+Name:Ravager Wurm
+ManaCost:3 R G G
+Types:Creature Wurm
+PT:4/5
+K:Riot
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose up to one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBFight,DBLand | MinCharmNum$ 0 | CharmNum$ 1
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | SpellDescription$ This creature fights target creature you don't control.
+SVar:DBLand:DB$ Destroy | ValidTgts$ Land.hasNonManaActivatedAbility | TgtPrompt$ Select target land with an activated ability that isn't a mana ability | SpellDescription$ Destroy target land with an activated ability that isn't a mana ability.
+Oracle:Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nWhen this creature enters, choose up to one —\n• This creature fights target creature you don't control.\n• Destroy target land with an activated ability that isn't a mana ability.

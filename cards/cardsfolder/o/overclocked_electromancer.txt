@@ -1,0 +1,13 @@
+Name:Overclocked Electromancer
+ManaCost:2 R
+Types:Creature Lizard Wizard
+PT:2/2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature.
+SVar:TrigPay:AB$ PutCounter | Cost$ PayEnergy<3> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ Whenever this creature attacks, double its power until end of turn.
+SVar:TrigDouble:DB$ Pump | Defined$ Self | NumAtt$ +X
+SVar:X:Count$CardPower
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigEnergy | TriggerDescription$ Whenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage.
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ Y
+SVar:Y:TriggeredTarget$ExcessDamageReceivedThisTurn
+Oracle:At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature.\nWhenever this creature attacks, double its power until end of turn.\nWhenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage.

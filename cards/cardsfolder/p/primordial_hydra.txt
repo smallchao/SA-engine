@@ -1,0 +1,10 @@
+Name:Primordial Hydra
+ManaCost:X G G
+Types:Creature Hydra
+PT:0/0
+K:etbCounter:P1P1:X:no Condition:This creature enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ At the beginning of your upkeep, double the number of +1/+1 counters on this creature.
+SVar:TrigDouble:DB$ MultiplyCounter | Defined$ Self | CounterType$ P1P1 | Multiplier$ 2
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Trample | IsPresent$ Card.Self+counters_GE10_P1P1 | Description$ This creature has trample as long as it has ten or more +1/+1 counters on it.
+Oracle:This creature enters with X +1/+1 counters on it.\nAt the beginning of your upkeep, double the number of +1/+1 counters on this creature.\nThis creature has trample as long as it has ten or more +1/+1 counters on it.

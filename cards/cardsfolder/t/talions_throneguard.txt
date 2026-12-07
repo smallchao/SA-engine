@@ -1,0 +1,13 @@
+Name:Talion's Throneguard
+ManaCost:2 U U
+Types:Creature Faerie Wizard
+PT:4/2
+K:Flash
+K:Bargain
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When Talion's Throneguard enters, return up to one target spell or nonland permanent to its owner's hand. If Talion's Throneguard was bargained, that card perpetually gains "This spell costs {2} more to cast."
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand,Card | TgtZone$ Battlefield,Stack | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target spell or nonland permanent | Origin$ Battlefield,Stack | Destination$ Hand | RememberChanged$ True | SubAbility$ DBTax
+SVar:DBTax:DB$ AnimateAll | Condition$ Bargain | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STRaise | SubAbility$ DBCleanup
+SVar:STRaise:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 2 | EffectZone$ All | Description$ This spell costs {2} more to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nBargain\nFlying\nWhen Talion's Throneguard enters, return up to one target spell or nonland permanent to its owner's hand. If Talion's Throneguard was bargained, that card perpetually gains "This spell costs {2} more to cast."

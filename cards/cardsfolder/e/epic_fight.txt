@@ -1,0 +1,10 @@
+Name:Epic Fight
+ManaCost:2 G
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDouble,DBFight | MinCharmNum$ 1 | CharmNum$ 2
+SVar:DBDouble:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +X | NumDef$ +Y | SpellDescription$ Double target creature's power and toughness until end of turn.
+SVar:X:Targeted$CardPower
+SVar:Y:Targeted$CardToughness
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ 0 | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights target creature an opponent controls.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+Oracle:Choose one or both —\n• Double target creature's power and toughness until end of turn.\n• Target creature you control fights target creature an opponent controls.

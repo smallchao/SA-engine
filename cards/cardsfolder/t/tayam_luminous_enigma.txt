@@ -1,0 +1,9 @@
+Name:Tayam, Luminous Enigma
+ManaCost:1 W B G
+Types:Legendary Creature Nightmare Beast
+PT:3/3
+R:Event$ Moved | ValidCard$ Creature.Other+YouCtrl | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ TayamCounter | Description$ Each other creature you control enters with an additional vigilance counter on it.
+SVar:TayamCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ VIGILANCE | CounterNum$ 1
+A:AB$ Mill | Cost$ 3 SubCounter<3/Any/Creature.YouCtrl/creatures you control> | Defined$ You | NumCards$ 3 | SubAbility$ DBReturn | SpellDescription$ Mill three cards, then return a permanent card with mana value 3 or less from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.cmcLE3+YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You
+Oracle:Each other creature you control enters with an additional vigilance counter on it.\n{3}, Remove three counters from among creatures you control: Mill three cards, then return a permanent card with mana value 3 or less from your graveyard to the battlefield.

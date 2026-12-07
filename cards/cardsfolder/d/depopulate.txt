@@ -1,0 +1,8 @@
+Name:Depopulate
+ManaCost:2 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDraw | SubAbility$ DBDestroy | SpellDescription$ Each player who controls a multicolored creature draws a card. Then destroy all creatures.
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Valid Creature.MultiColor+RememberedPlayerCtrl
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature
+Oracle:Each player who controls a multicolored creature draws a card. Then destroy all creatures.

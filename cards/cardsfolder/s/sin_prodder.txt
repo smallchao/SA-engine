@@ -1,0 +1,10 @@
+Name:Sin Prodder
+ManaCost:2 R
+Types:Creature Devil
+PT:3/2
+K:Menace
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ At the beginning of your upkeep, reveal the top card of your library. Any opponent may have you put that card into your graveyard. If a player does, this creature deals damage to that player equal to that card's mana value. Otherwise, put that card into your hand.
+SVar:TrigReveal:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Hand | RememberChanged$ True | SubAbility$ DBMillChoice
+SVar:DBMillChoice:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Graveyard | UnlessPayer$ Player.Opponent | UnlessCost$ 0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\nAt the beginning of your upkeep, reveal the top card of your library. Any opponent may have you put that card into your graveyard. If a player does, this creature deals damage to that player equal to that card's mana value. Otherwise, put that card into your hand.

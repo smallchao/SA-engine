@@ -1,0 +1,8 @@
+Name:New Argive
+ManaCost:no cost
+Types:Plane Dominaria
+T:Mode$ Attacks | ValidCard$ Creature.Historic+YouCtrl | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever a historic creature you control attacks, it gets +2/+2 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +2 | NumDef$ +2
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDig | TriggerDescription$ Whenever chaos ensues, reveal cards from the top of your library until you reveal a historic card. Put that card into your hand and the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ DigUntil | Defined$ You | Valid$ Card.Historic | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True
+Oracle:Whenever a historic creature you control attacks, it gets +2/+2 until end of turn. (Artifacts, legendaries, and Sagas are historic.)\nWhenever chaos ensues, reveal cards from the top of your library until you reveal a historic card. Put that card into your hand and the rest on the bottom of your library in a random order.

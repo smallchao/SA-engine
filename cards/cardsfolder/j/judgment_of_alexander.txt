@@ -1,0 +1,9 @@
+Name:Judgment of Alexander
+ManaCost:2 W
+Types:Instant
+A:SP$ Effect | Duration$ EndOfTurn | ReplacementEffects$ REPrev | SpellDescription$ Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.
+SVar:REPrev:Event$ DamageDone | ValidSource$ Card.OppCtrl | ValidTarget$ You | PreventionEffect$ True | ReplaceWith$ DBTrig | Description$ Prevent all damage that would be dealt to you this turn by sources your opponents control.
+SVar:DBTrig:DB$ RepeatEach | RepeatCards$ Creature.IsCommander+YouCtrl | RepeatSubAbility$ DBDmg | ConditionDefined$ ReplacedSource | ConditionPresent$ Creature
+SVar:DBDmg:DB$ DealDamage | DamageSource$ Remembered | Defined$ ReplacedSource | NumDmg$ P
+SVar:P:Remembered$CardPower
+Oracle:Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.

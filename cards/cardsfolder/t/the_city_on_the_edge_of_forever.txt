@@ -1,0 +1,12 @@
+Name:The City on the Edge of Forever
+ManaCost:3 W B
+Types:Enchantment Saga
+K:Chapter:3:DBPhase,DBDraw,DBSac
+SVar:DBPhase:DB$ Phases | AllValid$ Artifact,Creature | SubAbility$ DBToken | SpellDescription$ All artifacts and creatures phase out. Create a 0/1 white Human creature token with "Permanents can't phase in."
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_0_1_human_no_phase_in | TokenOwner$ You
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ You draw two cards and each player loses 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player | LifeAmount$ 2
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.token | RememberSacrificed$ True | SubAbility$ DBGain | SpellDescription$ Sacrifice a creature token. If you do, you gain 5 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 5 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — All artifacts and creatures phase out. Create a 0/1 white Human creature token with "Permanents can't phase in." (Treat phased-out permanents and anything attached to them as though they don't exist.)\nII — You draw two cards and each player loses 2 life.\nIII — Sacrifice a creature token. If you do, you gain 5 life.

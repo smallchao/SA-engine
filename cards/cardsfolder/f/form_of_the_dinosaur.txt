@@ -1,0 +1,10 @@
+Name:Form of the Dinosaur
+ManaCost:4 R R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLife | TriggerDescription$ When this enchantment enters, your life total becomes 15.
+SVar:TrigLife:DB$ SetLife | Defined$ You | LifeAmount$ 15
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your upkeep, this enchantment deals 15 damage to target creature an opponent controls and that creature deals damage equal to its power to you.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ 15 | SubAbility$ DBBack
+SVar:DBBack:DB$ DealDamage | Defined$ You | NumDmg$ X | DamageSource$ Targeted
+SVar:X:TargetedLKICopy$CardPower
+Oracle:When this enchantment enters, your life total becomes 15.\nAt the beginning of your upkeep, this enchantment deals 15 damage to target creature an opponent controls and that creature deals damage equal to its power to you.

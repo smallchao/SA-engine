@@ -1,0 +1,8 @@
+Name:Shadow of the Enemy
+ManaCost:3 B B B
+Types:Sorcery
+A:SP$ ChangeZoneAll | ValidTgts$ Player | ChangeType$ Creature.TargetedPlayerOwn | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBClean
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayIgnoreType$ True | ValidSA$ Spell | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all creature cards from target player's graveyard. You may cast spells from among those cards for as long as they remain exiled, and mana of any type can be spent to cast them.

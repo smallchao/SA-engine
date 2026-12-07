@@ -1,0 +1,24 @@
+Name:Cyclonus, the Saboteur
+ManaCost:2 U B
+Types:Legendary Artifact Creature Robot
+PT:2/5
+K:More Than Meets the Eye:5 U B
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigConnive | TriggerDescription$ Whenever Cyclonus deals combat damage to a player, it connives. Then if Cyclonus's power is 5 or greater, convert it.
+SVar:TrigConnive:DB$ Connive | Defined$ Self | SubAbility$ DBConvert
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ X | ConditionSVarCompare$ GE5
+SVar:X:Count$CardPower
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {5}{U}{B} (You may cast this card converted for {5}{U}{B}.)\nFlying\nWhenever Cyclonus deals combat damage to a player, it connives. Then if Cyclonus's power is 5 or greater, convert it. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+ALTERNATE
+Name:Cyclonus, Cybertronian Fighter
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:blue,black
+PT:5/5
+K:Living metal
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigConvert | TriggerDescription$ Whenever Cyclonus deals combat damage to a player, convert it. If you do, there is an additional beginning phase after this phase.
+SVar:TrigConvert:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Beginning
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nFlying\nWhenever Cyclonus deals combat damage to a player, convert it. If you do, there is an additional beginning phase after this phase. (The beginning phase includes the untap, upkeep, and draw steps.)

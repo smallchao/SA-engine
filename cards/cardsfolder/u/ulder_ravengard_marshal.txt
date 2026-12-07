@@ -1,0 +1,9 @@
+Name:Ulder Ravengard, Marshal
+ManaCost:1 R W
+Types:Legendary Creature Human Noble Soldier
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When Ulder Ravengard, Marshal enters the battlefield, another target nontoken creature you control gains double team until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.Other+nonToken+YouCtrl | TgtPrompt$ Select another target nontoken creature you control | KW$ Double team
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ Whenever Ulder Ravengard attacks, conjure a duplicate of another target nontoken attacking creature into your hand.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | ValidTgts$ Creature.Other+nonToken+attacking | TgtPrompt$ Select another target nontoken attacking creature | DefinedName$ Targeted | Zone$ Hand
+Oracle:When Ulder Ravengard, Marshal enters the battlefield, another target nontoken creature you control gains double team until end of turn.\nWhenever Ulder Ravengard attacks, conjure a duplicate of another target nontoken attacking creature into your hand.

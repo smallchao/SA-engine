@@ -1,0 +1,14 @@
+Name:Spider-Man 2099
+ManaCost:U R
+Types:Legendary Creature Spider Human Hero
+PT:2/3
+S:Mode$ CantBeCast | ValidCard$ Card.Self | Caster$ You | EffectZone$ All | CheckSVar$ Turns | SVarCompare$ LE3 | Description$ From the Future — You can't cast Spider-Man 2099 during your first, second, or third turns of the game.
+SVar:Turns:Count$YourTurns
+K:Double Strike
+K:Vigilance
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ NonHand | SVarCompare$ GE1 | Execute$ TrigDmg | TriggerDescription$ At the beginning of your end step, if you've played a land or cast a spell this turn from anywhere other than your hand, Spider-Man 2099 deals damage equal to his power to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:Count$CardPower
+SVar:NonHand:Count$ThisTurnCast_Card.YouCtrl+!wasCastFromYourHand/Plus.LandsNonHand
+SVar:LandsNonHand:PlayerCountYou$LandsPlayed Card.!inRealZoneHand,Card.YouDontOwn
+Oracle:From the Future — You can't cast Spider-Man 2099 during your first, second, or third turns of the game.\nDouble strike, vigilance\nAt the beginning of your end step, if you've played a land or cast a spell this turn from anywhere other than your hand, Spider-Man 2099 deals damage equal to his power to any target.

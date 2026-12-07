@@ -1,0 +1,12 @@
+Name:Nog, Ambitious Cadet
+ManaCost:B G
+Types:Legendary Creature Ferengi Rogue
+PT:2/2
+K:Menace
+A:AB$ Animate | Cost$ 1 | Defined$ Self | Power$ 3 | Toughness$ 4 | Types$ Ferengi,Scout | RemoveCreatureTypes$ True | Duration$ Permanent | Triggers$ NogTaps | ConditionDefined$ Self | ConditionPresent$ Rogue | SpellDescription$ If Nog is a Rogue, he becomes a Ferengi Scout with base power and toughness 3/4 and gains "Whenever Nog becomes tapped, surveil 2."
+SVar:NogTaps:Mode$ Taps | ValidCard$ Card.Self | Execute$ NogSurveil | TriggerDescription$ Whenever Nog becomes tapped, surveil 2.
+SVar:NogSurveil:DB$ Surveil | Amount$ 2
+A:AB$ Animate | Cost$ 3 | Defined$ Self | Types$ Ferengi,Officer | RemoveCreatureTypes$ True | Duration$ Permanent | staticAbilities$ NogLands,NogExtra | ConditionDefined$ Self | ConditionPresent$ Scout | SpellDescription$ If Nog is a Scout, he becomes a Ferengi Officer and gains "You may play lands from your graveyard" and "You may play an additional land on each of your turns."
+SVar:NogLands:Mode$ Continuous | Affected$ Land.YouOwn | MayPlay$ True | AffectedZone$ Graveyard | Description$ You may play lands from your graveyard.
+SVar:NogExtra:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | Description$ You may play an additional land on each of your turns.
+Oracle:Menace\n{1}: If Nog is a Rogue, he becomes a Ferengi Scout with base power and toughness 3/4 and gains "Whenever Nog becomes tapped, surveil 2."\n{3}: If Nog is a Scout, he becomes a Ferengi Officer and gains "You may play lands from your graveyard" and "You may play an additional land on each of your turns."

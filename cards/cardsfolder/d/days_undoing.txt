@@ -1,0 +1,8 @@
+Name:Day's Undoing
+ManaCost:2 U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | SubAbility$ DBShuffle | SpellDescription$ Each player shuffles their hand and graveyard into their library, then draws seven cards. If it's your turn, end the turn.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | SubAbility$ DBEnd
+SVar:DBEnd:DB$ EndTurn | ConditionPlayerTurn$ True
+Oracle:Each player shuffles their hand and graveyard into their library, then draws seven cards. If it's your turn, end the turn. (Exile all spells and abilities from the stack, including this card. Discard down to your maximum hand size. Damage wears off, and "this turn" and "until end of turn" effects end.)

@@ -1,0 +1,12 @@
+Name:Hydroponics Architect
+ManaCost:U
+Types:Creature Insect
+PT:1/2
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPerp | TriggerDescription$ Whenever this creature attacks, a random land card in your library perpetually becomes a basic Island in addition to its other types and gains "When this land enters, draw a card."
+SVar:TrigPerp:DB$ ChooseCard | Defined$ You | Choices$ Land.YouOwn | ChoiceZone$ Library | AtRandom$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Types$ Island,Basic | Triggers$ TrigDraw | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:TrigDraw:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this land enters, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Flying\nWhenever this creature attacks, a random land card in your library perpetually becomes a basic Island in addition to its other types and gains "When this land enters, draw a card."

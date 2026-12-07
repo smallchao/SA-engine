@@ -1,0 +1,14 @@
+Name:Scavenged Brawler
+ManaCost:6
+Types:Artifact Creature Construct
+PT:4/4
+K:Flying
+K:Vigilance
+K:Trample
+K:Lifelink
+A:AB$ PutCounter | Cost$ 5 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 4 | SorcerySpeed$ True | SubAbility$ DBFly | SpellDescription$ Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.
+SVar:DBFly:DB$ PutCounter | Defined$ Targeted | CounterType$ Flying | CounterNum$ 1 | SubAbility$ DBVig
+SVar:DBVig:DB$ PutCounter | Defined$ Targeted | CounterType$ Vigilance | CounterNum$ 1 | SubAbility$ DBTrample
+SVar:DBTrample:DB$ PutCounter | Defined$ Targeted | CounterType$ Trample | CounterNum$ 1 | SubAbility$ DBLife
+SVar:DBLife:DB$ PutCounter | Defined$ Targeted | CounterType$ Lifelink | CounterNum$ 1
+Oracle:Flying, vigilance, trample, lifelink\n{5}, Exile this card from your graveyard: Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.

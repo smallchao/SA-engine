@@ -1,0 +1,13 @@
+Name:Fateful Tempest
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Vote | Defined$ Player | Choices$ DBPast,DBPresent | StoreVoteNum$ True | SpellDescription$ Council's dilemma — Starting with you, each player votes for past or present. You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total mana value of cards milled this way. Exile the top card of your library for each present vote. Until the end of your next turn, you may play the exiled cards.
+SVar:DBPast:DB$ Mill | Defined$ You | NumCards$ VoteNum | RememberMilled$ True | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X | SubAbility$ DBCleanup1
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup1:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPresent:DB$ Dig | Defined$ You | DigNum$ VoteNum | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup2
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until the end of your next turn, you may play the exiled cards.
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+Oracle:Council's dilemma — Starting with you, each player votes for past or present. You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total mana value of cards milled this way. Exile the top card of your library for each present vote. Until the end of your next turn, you may play the exiled cards.

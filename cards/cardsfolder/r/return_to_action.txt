@@ -1,0 +1,8 @@
+Name:Return to Action
+ManaCost:1 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +1 | KW$ Lifelink | SubAbility$ DBAnimate | SpellDescription$ Until end of turn, target creature gets +1/+0 and gains lifelink and "When this creature dies, return it to the battlefield tapped under its owner's control."
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ TrigReturn | Duration$ EndOfTurn
+SVar:TrigReturn:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBReturn | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Until end of turn, target creature gets +1/+0 and gains lifelink and "When this creature dies, return it to the battlefield tapped under its owner's control."

@@ -1,0 +1,11 @@
+Name:Tainted Pact
+ManaCost:1 B
+Types:Instant
+A:SP$ Repeat | RepeatSubAbility$ DBExile | RepeatCheckSVar$ Stop | RepeatSVarCompare$ EQ0 | SubAbility$ DBCleanup | SpellDescription$ Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.
+SVar:DBExile:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | Imprint$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | ConditionDefined$ Remembered | ConditionPresent$ Card.WithSameName | ConditionCompare$ EQ0 | Defined$ Imprinted | Origin$ Exile | Destination$ Hand | Optional$ True | SubAbility$ DBForgetImp
+SVar:DBForgetImp:DB$ Cleanup | ClearImprinted$ True
+SVar:Stop:Count$ValidHand Card.IsRemembered/Plus.Dup
+SVar:Dup:Count$ValidExile Card.IsRemembered+WithSameName
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Exile the top card of your library. You may put that card into your hand unless it has the same name as another card exiled this way. Repeat this process until you put a card into your hand or you exile two cards with the same name, whichever comes first.

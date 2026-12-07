@@ -1,0 +1,7 @@
+Name:Rise of the Witch-king
+ManaCost:2 B G
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ Player | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBReturn | SpellDescription$ Each player sacrifices a creature of their choice. If you sacrificed a creature this way, you may return another permanent card from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.YouOwn+!IsRemembered | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.YouOwn | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player sacrifices a creature of their choice. If you sacrificed a creature this way, you may return another permanent card from your graveyard to the battlefield.

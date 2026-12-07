@@ -1,0 +1,11 @@
+Name:Chancellor of the Forge
+ManaCost:4 R R R
+Types:Creature Phyrexian Giant
+PT:5/5
+K:MayEffectFromOpeningHand:DBFirst
+SVar:DBFirst:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigFirstToken | TriggerDescription$ At the beginning of the first upkeep, create a 1/1 red Phyrexian Goblin creature token with haste.
+SVar:TrigFirstToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_phyrexian_goblin_haste | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create X 1/1 red Phyrexian Goblin creature tokens with haste, where X is the number of creatures you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_phyrexian_goblin_haste | TokenOwner$ You
+SVar:X:Count$Valid Creature.YouCtrl
+Oracle:You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, create a 1/1 red Phyrexian Goblin creature token with haste.\nWhen this creature enters, create X 1/1 red Phyrexian Goblin creature tokens with haste, where X is the number of creatures you control.

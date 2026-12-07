@@ -1,0 +1,11 @@
+Name:Terra, Herald of Hope
+ManaCost:R W B
+Types:Legendary Creature Human Wizard Warrior
+PT:3/3
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Trance — At the beginning of combat on your turn, mill two cards. Terra gains flying until end of turn.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | SubAbility$ DBFly
+SVar:DBFly:DB$ Pump | Defined$ Self | KW$ Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigPay | TriggerDescription$ Whenever Terra deals combat damage to a player, you may pay {2}. When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 2 | Execute$ TrigReturn | TriggerDescription$ When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+powerLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with power 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Trance — At the beginning of combat on your turn, mill two cards. Terra gains flying until end of turn.\nWhenever Terra deals combat damage to a player, you may pay {2}. When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped.

@@ -1,0 +1,10 @@
+Name:Thoughtweft's Call
+ManaCost:W
+Types:Sorcery
+A:SP$ Charm | Choices$ DBSeek,DBPump
+SVar:DBSeek:DB$ Seek | Defined$ You | Type$ Card.Kithkin | Num$ 1 | RememberFound$ True | SubAbility$ DBDelay | SpellDescription$ Seek a Kithkin card. At the beginning of the next end step, if that card is in your hand, exile it.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBExile | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:DBExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Hand | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouOwn | PumpZone$ Hand | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | SpellDescription$ Creature cards in your hand perpetually get +1/+1.
+Oracle:Choose one —\n• Seek a Kithkin card. At the beginning of the next end step, if that card is in your hand, exile it.\n• Creature cards in your hand perpetually get +1/+1.

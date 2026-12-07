@@ -1,0 +1,13 @@
+Name:Inspirit, Flagship Vessel
+ManaCost:U R W
+Types:Legendary Artifact Spacecraft
+PT:5/5
+K:Station:8
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_CHARGE | Execute$ TrigChoice | TriggerDescription$ 1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.
+SVar:TrigChoice:DB$ Pump | ValidTgts$ Artifact.Other | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ You | Choices$ DBP1,DBCharge
+SVar:DBP1:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on it.
+SVar:DBCharge:DB$ PutCounter | Defined$ Targeted | CounterType$ CHARGE | CounterNum$ 2 | SpellDescription$ Put two charge counters on it.
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE8_CHARGE | AddType$ Creature | AddKeyword$ Flying | Description$ 8+ — Flying
+S:Mode$ Continuous | Affected$ Artifact.YouCtrl+Other | IsPresent$ Card.Self+counters_GE8_CHARGE | AddKeyword$ Hexproof & Indestructible | Description$ Other artifacts you control have hexproof and indestructible.
+Oracle:Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.\n8+ | Flying\nOther artifacts you control have hexproof and indestructible.

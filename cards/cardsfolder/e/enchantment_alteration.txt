@@ -1,0 +1,8 @@
+Name:Enchantment Alteration
+ManaCost:U
+Types:Instant
+A:SP$ Pump | ValidTgts$ Aura.AttachedTo Creature,Aura.AttachedTo Land | TgtPrompt$ Select target Aura attached to a creature or land | SubAbility$ DBCreature | SpellDescription$ Attach target Aura attached to a creature or land to another permanent of that type.
+SVar:DBCreature:DB$ ChooseCard | Choices$ Creature.!EnchantedBy Targeted | Mandatory$ True | ConditionDefined$ Targeted | ConditionPresent$ Aura.AttachedTo Creature | SubAbility$ DBLand
+SVar:DBLand:DB$ ChooseCard | Choices$ Land.!EnchantedBy Targeted | Mandatory$ True | ConditionDefined$ Targeted | ConditionPresent$ Aura.AttachedTo Land.!Creature | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Targeted | Defined$ ChosenCard
+Oracle:Attach target Aura attached to a creature or land to another permanent of that type.

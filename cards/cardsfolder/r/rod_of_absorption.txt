@@ -1,0 +1,8 @@
+Name:Rod of Absorption
+ManaCost:2 U
+Types:Artifact
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Instant,Sorcery | Origin$ Stack | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ Whenever a player casts an instant or sorcery spell, exile it instead of putting it into a graveyard as it resolves.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Exile | Imprint$ True
+A:AB$ Play | Cost$ X T Sac<1/CARDNAME> | ValidZone$ Exile | Valid$ Card.IsImprinted | ValidSA$ Spell | Amount$ All | WithTotalCMC$ X | WithoutManaCost$ True | Optional$ True | SpellDescription$ You may cast any number of spells from among cards exiled with this artifact with total mana value X or less without paying their mana costs.
+SVar:X:Count$xPaid
+Oracle:Whenever a player casts an instant or sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{X}, {T}, Sacrifice this artifact: You may cast any number of spells from among cards exiled with this artifact with total mana value X or less without paying their mana costs.

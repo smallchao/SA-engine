@@ -1,0 +1,10 @@
+Name:Kerblam! Warehouse
+ManaCost:no cost
+Types:Plane Kandoka
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ RolledChaos | TriggerDescription$ Whenever chaos ensues, until your next turn, noncreature artifacts you control gain "{T}, Sacrifice this artifact: Flip a coin. If you win the flip, this artifact deals 3 damage to any target."
+SVar:RolledChaos:DB$ AnimateAll | ValidCards$ Artifact.nonCreature+YouCtrl | Abilities$ ABFlip | Duration$ UntilYourNextTurn
+SVar:ABFlip:AB$ FlipCoin | Cost$ T Sac<1/CARDNAME> | ValidTgts$ Any | TgtPrompt$ Select any target | WinSubAbility$ DBDamage | SpellDescription$ Flip a coin. If you win the flip, this artifact deals 3 damage to any target.
+SVar:DBDamage:DB$ DealDamage | Defined$ Targeted | NumDmg$ 3
+Oracle:Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nWhenever chaos ensues, until your next turn, noncreature artifacts you control gain "{T}, Sacrifice this artifact: Flip a coin. If you win the flip, this artifact deals 3 damage to any target."

@@ -1,0 +1,9 @@
+Name:Poetic Ingenuity
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ AttackersDeclared | ValidAttackers$ Dinosaur.YouCtrl | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more Dinosaurs you control attack, create that many Treasure tokens.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+SVar:X:Count$Valid Dinosaur.YouCtrl+attacking
+T:Mode$ SpellCast | ValidCard$ Artifact | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDino | TriggerDescription$ Whenever you cast an artifact spell, create a 3/1 red Dinosaur creature token. This ability triggers only once each turn.
+SVar:TrigDino:DB$ Token | TokenAmount$ 1 | TokenScript$ r_3_1_dinosaur | TokenOwner$ You
+Oracle:Whenever one or more Dinosaurs you control attack, create that many Treasure tokens.\nWhenever you cast an artifact spell, create a 3/1 red Dinosaur creature token. This ability triggers only once each turn.

@@ -1,0 +1,8 @@
+Name:Suspended Sentence
+ManaCost:3 B
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBLose | SpellDescription$ Destroy target creature an opponent controls. That player loses 3 life. Exile CARDNAME with three time counters on it.
+SVar:DBLose:DB$ LoseLife | Defined$ TargetedController | LifeAmount$ 3 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | WithCountersType$ TIME | WithCountersAmount$ 3
+K:Suspend:3:1 B
+Oracle:Destroy target creature an opponent controls. That player loses 3 life. Exile Suspended Sentence with three time counters on it.\nSuspend 3—{1}{B} (Rather than cast this card from your hand, you may pay {1}{B} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)

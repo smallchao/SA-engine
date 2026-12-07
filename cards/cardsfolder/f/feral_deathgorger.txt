@@ -1,0 +1,17 @@
+Name:Feral Deathgorger
+ManaCost:5 B
+Types:Creature Dragon
+PT:3/5
+K:Flying
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile up to two target cards from a single graveyard.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TargetsWithSameController$ True | TgtPrompt$ Select up to two target cards from a single graveyard | Origin$ Graveyard | Destination$ Exile
+AlternateMode:Omen
+Oracle:Flying, deathtouch\nWhen this creature enters, exile up to two target cards from a single graveyard.
+ALTERNATE
+Name:Dusk Sight
+ManaCost:1 B
+Types:Sorcery Omen
+A:SP$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw | SpellDescription$ Put a +1/+1 counter on up to one target creature. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Put a +1/+1 counter on up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)

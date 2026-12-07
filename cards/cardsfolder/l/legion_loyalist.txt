@@ -1,0 +1,11 @@
+Name:Legion Loyalist
+ManaCost:R
+Types:Creature Goblin Soldier
+PT:1/1
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Creature.attacking+Other | PresentCompare$ GE2 | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ First Strike & Trample | RememberPumped$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCantBlock | SubAbility$ DBCleanup
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.token | Description$ These creatures can't be blocked by creature tokens this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nBattalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.

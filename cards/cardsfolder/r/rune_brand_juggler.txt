@@ -1,0 +1,8 @@
+Name:Rune-Brand Juggler
+ManaCost:B R
+Types:Creature Human Shaman
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSuspect | TriggerDescription$ When this creature enters, suspect up to one target creature you control.
+SVar:TrigSuspect:DB$ AlterAttribute | Attributes$ Suspected | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control
+A:AB$ Pump | Cost$ 3 B R Sac<1/Creature.IsSuspected/suspected creature> | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -5 | NumDef$ -5 | SpellDescription$ Target creature gets -5/-5 until end of turn.
+Oracle:When this creature enters, suspect up to one target creature you control. (A suspected creature has menace and can't block.)\n{3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5 until end of turn.

@@ -1,0 +1,11 @@
+Name:Wedding Ring
+ManaCost:2 W W
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigCopy | TriggerDescription$ When this artifact enters, if it was cast, target opponent creates a token that's a copy of it.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Controller$ Targeted
+T:Mode$ Drawn | ValidPlayer$ Opponent+ActivePlayer | TriggerZones$ Battlefield | IsPresent$ Artifact.namedWedding_Ring+ControlledBy TriggeredPlayer | Execute$ TrigDraw | TriggerDescription$ Whenever an opponent who controls an artifact named Wedding Ring draws a card during their turn, you draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ LifeGained | ValidPlayer$ Opponent+ActivePlayer | TriggerZones$ Battlefield | IsPresent$ Artifact.namedWedding_Ring+ControlledBy TriggeredPlayer | Execute$ TrigGain | TriggerDescription$ Whenever an opponent who controls an artifact named Wedding Ring gains life during their turn, you gain that much life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$LifeAmount
+Oracle:When this artifact enters, if it was cast, target opponent creates a token that's a copy of it.\nWhenever an opponent who controls an artifact named Wedding Ring draws a card during their turn, you draw a card.\nWhenever an opponent who controls an artifact named Wedding Ring gains life during their turn, you gain that much life.

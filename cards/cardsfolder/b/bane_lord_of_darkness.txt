@@ -1,0 +1,13 @@
+Name:Bane, Lord of Darkness
+ManaCost:1 W U B
+Types:Legendary Creature God
+PT:5/2
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | CheckSVar$ Life | SVarCompare$ LEHalf | Description$ As long as your life total is less than or equal to half your starting life total, Bane has indestructible.
+SVar:Life:Count$YourLifeTotal
+SVar:Half:Count$YourStartingLife/HalfDown
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ Whenever another nontoken creature you control dies, target opponent may have you draw a card. If they don't, you may put a creature card with equal or lesser toughness from your hand onto the battlefield.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBDraw,DBPut
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Have Bane's controller draw a card.
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.toughnessLEY | ChangeNum$ 1 | Hidden$ True | Chooser$ You | SpellDescription$ Do not have Bane's controller draw a card. They may put a creature card with equal or lesser toughness from their hand onto the battlefield.
+SVar:Y:TriggeredCard$CardToughness
+Oracle:As long as your life total is less than or equal to half your starting life total, Bane has indestructible.\nWhenever another nontoken creature you control dies, target opponent may have you draw a card. If they don't, you may put a creature card with equal or lesser toughness from your hand onto the battlefield.

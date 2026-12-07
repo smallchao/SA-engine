@@ -1,0 +1,9 @@
+Name:Puresteel Paladin
+ManaCost:W W
+Types:Creature Human Knight
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Equipment.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever an Equipment you control enters, you may draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Equipment.YouCtrl | AddKeyword$ Equip:0 | CheckSVar$ X | SVarCompare$ GE3 | Description$ Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.
+SVar:X:Count$Valid Artifact.YouCtrl
+Oracle:Whenever an Equipment you control enters, you may draw a card.\nMetalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.

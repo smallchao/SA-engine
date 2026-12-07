@@ -1,0 +1,17 @@
+Name:Dowsing Dagger
+ManaCost:2
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPlants | TriggerDescription$ When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.
+SVar:TrigPlants:DB$ Token | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TokenAmount$ 2 | TokenScript$ g_0_2_plant_defender | TokenOwner$ Targeted
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ 2 | AddToughness$ 1 | Description$ Equipped creature gets +2/+1.
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigTransform | TriggerDescription$ Whenever equipped creature deals combat damage to a player, you may transform this Equipment.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+K:Equip:2
+AlternateMode:DoubleFaced
+Oracle:When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.\nEquipped creature gets +2/+1.\nWhenever equipped creature deals combat damage to a player, you may transform this Equipment.\nEquip {2}
+ALTERNATE
+Name:Lost Vale
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 3 | SpellDescription$ Add three mana of any one color.
+Oracle:(Transforms from Dowsing Dagger.)\n{T}: Add three mana of any one color.

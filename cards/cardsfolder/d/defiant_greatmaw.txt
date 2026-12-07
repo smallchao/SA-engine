@@ -1,0 +1,9 @@
+Name:Defiant Greatmaw
+ManaCost:2 G
+Types:Creature Hippo
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ When this creature enters, put two -1/-1 counters on target creature you control.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ M1M1 | CounterNum$ 2
+T:Mode$ CounterAdded | ValidCard$ Card.Self | CounterType$ M1M1 | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever you put one or more -1/-1 counters on this creature, remove a -1/-1 counter from another target creature you control.
+SVar:TrigRemove:DB$ RemoveCounter | ValidTgts$ Creature.YouCtrl+Other | CounterType$ M1M1 | CounterNum$ 1
+Oracle:When this creature enters, put two -1/-1 counters on target creature you control.\nWhenever you put one or more -1/-1 counters on this creature, remove a -1/-1 counter from another target creature you control.

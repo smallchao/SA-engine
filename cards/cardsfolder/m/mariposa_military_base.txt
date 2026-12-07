@@ -1,0 +1,11 @@
+Name:Mariposa Military Base
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ You may have this land enter tapped. If you do, you get two rad counters.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | Optional$ True | SubAbility$ DBRad
+SVar:DBRad:DB$ Radiation | Defined$ You | Num$ 2 | ConditionDefined$ Self | ConditionPresent$ Card.tapped | ConditionCompare$ GE1
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Draw | Cost$ 5 T | NumCards$ 1 | SpellDescription$ Draw a card. This ability costs {1} less to activate for each rad counter you have.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated | Amount$ X | Description$ This ability costs {1} less to activate for each rad counter you have.
+SVar:X:Count$YourCountersRad
+Oracle:You may have this land enter tapped. If you do, you get two rad counters.\n{T}: Add {C}.\n{5}, {T}: Draw a card. This ability costs {1} less to activate for each rad counter you have.

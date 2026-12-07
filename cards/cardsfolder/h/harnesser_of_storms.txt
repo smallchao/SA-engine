@@ -1,0 +1,10 @@
+Name:Harnesser of Storms
+ManaCost:2 R
+Types:Creature Otter Wizard
+PT:1/4
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature,Card.Otter | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever you cast a noncreature or Otter spell, you may exile the top card of your library. Until end of turn, you may play that card. This ability triggers only once each turn.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until end of turn, you may play that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast a noncreature or Otter spell, you may exile the top card of your library. Until end of turn, you may play that card. This ability triggers only once each turn.

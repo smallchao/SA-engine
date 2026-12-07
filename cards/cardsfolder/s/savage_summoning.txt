@@ -1,0 +1,11 @@
+Name:Savage Summoning
+ManaCost:G
+Types:Instant
+R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.
+A:SP$ Effect | StaticAbilities$ STFlash | ReplacementEffects$ RNoCounter,RCounter | SpellDescription$ The next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.
+SVar:STFlash:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Hand,Graveyard,Exile,Library | MayPlay$ True | MayPlayWithFlash$ True | MayPlayDontGrantZonePermissions$ True
+SVar:RNoCounter:Event$ Counter | ValidCard$ Creature.YouCtrl | ValidSA$ Spell | Layer$ CantHappen
+SVar:RCounter:Event$ Moved | Destination$ Battlefield | ValidCard$ Creature.YouCtrl+wasCast | ReplaceWith$ DBCounter | ReplacementResult$ Updated
+SVar:DBCounter:DB$ PutCounter | Defined$ ReplacedCard | ETB$ True | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:This spell can't be countered.\nThe next creature spell you cast this turn can be cast as though it had flash. That spell can't be countered. That creature enters with an additional +1/+1 counter on it.

@@ -1,0 +1,9 @@
+Name:Ertha Jo, Frontier Mentor
+ManaCost:2 R W
+Types:Legendary Creature Kor Advisor
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Ertha Jo enters, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_mercenary_pump_sorcery | TokenOwner$ You
+T:Mode$ AbilityCast | ValidSA$ Activated.!ManaAbility | ValidActivatingPlayer$ You | TargetsValid$ Creature,Player | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you activate an ability that targets a creature or player, copy that ability. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:When Ertha Jo enters, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."\nWhenever you activate an ability that targets a creature or player, copy that ability. You may choose new targets for the copy.

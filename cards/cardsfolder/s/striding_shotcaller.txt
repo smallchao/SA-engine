@@ -1,0 +1,18 @@
+Name:Striding Shotcaller
+ManaCost:G U
+Types:Creature Troll Druid
+PT:0/4
+K:Reach
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPrep | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:Reach\nWhenever one or more creatures you control deal combat damage to a player, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Run the Play
+ManaCost:X G U
+Types:Sorcery
+A:SP$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target creatures | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBFly | SpellDescription$ Put a +1/+1 counter on each of up to X target creatures. Those creatures gain flying until end of turn. Draw a card.
+SVar:DBFly:DB$ Pump | Defined$ Targeted | KW$ Flying | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:Count$xPaid
+Oracle:Put a +1/+1 counter on each of up to X target creatures. Those creatures gain flying until end of turn. Draw a card.

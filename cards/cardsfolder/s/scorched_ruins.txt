@@ -1,0 +1,9 @@
+Name:Scorched Ruins
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBSac | Description$ If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Land.untapped | Amount$ 2 | StrictAmount$ True | RememberSacrificed$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | SubAbility$ DBBury
+SVar:DBBury:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Graveyard | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ LT2
+A:AB$ Mana | Cost$ T | Produced$ C | Amount$ 4 | SpellDescription$ Add {C}{C}{C}{C}.
+Oracle:If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{C}{C}{C}.

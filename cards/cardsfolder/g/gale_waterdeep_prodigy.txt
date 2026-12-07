@@ -1,0 +1,10 @@
+Name:Gale, Waterdeep Prodigy
+ManaCost:2 U
+Types:Legendary Creature Human Wizard
+PT:1/3
+T:Mode$ SpellCast | ValidCard$ Instant.wasCastFromYourHand | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPlayS | TriggerDescription$ Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.
+SVar:TrigPlayS:DB$ Play | ValidTgts$ Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target sorcery card in your graveyard | TargetMin$ 0 | TargetMax$ 1 | Optional$ True | ReplaceGraveyard$ Exile
+T:Mode$ SpellCast | ValidCard$ Sorcery.wasCastFromYourHand | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPlayI | TriggerDescription$ Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.
+SVar:TrigPlayI:DB$ Play | ValidTgts$ Instant.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target instant card in your graveyard | TargetMin$ 0 | TargetMax$ 1 | Optional$ True | ReplaceGraveyard$ Exile
+K:Choose a Background
+Oracle:Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead.\nChoose a Background (You can have a Background as a second commander.)

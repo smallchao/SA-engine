@@ -1,0 +1,22 @@
+Name:Jetfire, Ingenious Scientist
+ManaCost:4 U
+Types:Legendary Artifact Creature Robot
+PT:3/4
+K:More Than Meets the Eye:3 U
+K:Flying
+A:AB$ Mana | Cost$ RemoveAnyCounter<X/P1P1/Artifact.YouCtrl> | XMin$ 1 | ValidTgts$ Player | Produced$ C | Amount$ X | RestrictValid$ Spell.Artifact | SubAbility$ DBConvert | SpellDescription$ Target player adds that much {C}. This mana can't be spent to cast nonartifact spells. Convert Jetfire.
+SVar:X:Count$xPaid
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {3}{U} (You may cast this card converted for {3}{U}.)\nFlying\nRemove one or more +1/+1 counters from among artifacts you control: Target player adds that much {C}. This mana can't be spent to cast nonartifact spells. Convert Jetfire.
+ALTERNATE
+Name:Jetfire, Air Guardian
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:blue
+PT:3/4
+K:Living metal
+K:Flying
+A:AB$ SetState | Cost$ U U U | Defined$ Self | Mode$ Transform | SubAbility$ DBAdapt | SpellDescription$ Convert Jetfire, then adapt 3.
+SVar:DBAdapt:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 3 | ConditionPresent$ Card.Self+counters_EQ0_P1P1
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nFlying\n{U}{U}{U}: Convert Jetfire, then adapt 3. (If it has no +1/+1 counters on it, put three +1/+1 counters on it.)

@@ -1,0 +1,9 @@
+Name:Ritual of Steel
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddToughness$ 2 | Description$ Enchanted creature gets +0/+2.
+Oracle:Enchant creature\nWhen this Aura enters, draw a card at the beginning of the next turn's upkeep.\nEnchanted creature gets +0/+2.

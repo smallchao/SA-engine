@@ -1,0 +1,10 @@
+Name:Mind Maggots
+ManaCost:3 B
+Types:Creature Insect
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, discard any number of creature cards. For each card discarded this way, put two +1/+1 counters on this creature.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | DiscardValid$ Card.Creature | RememberDiscarded$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$RememberedSize/Times.2
+Oracle:When this creature enters, discard any number of creature cards. For each card discarded this way, put two +1/+1 counters on this creature.

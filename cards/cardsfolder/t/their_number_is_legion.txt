@@ -1,0 +1,10 @@
+Name:Their Number Is Legion
+ManaCost:X B B B B
+Types:Sorcery
+A:SP$ Token | Cost$ X B B B B | TokenAmount$ X | TokenScript$ b_2_2_a_necron_warrior | TokenTapped$ True | TokenOwner$ You | SubAbility$ DBGain | SpellDescription$ Create X tapped 2/2 black Necron Warrior artifact creature tokens, then you gain life equal to the number of artifacts you control. Exile Their Number Is Legion.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+SVar:X:Count$xPaid
+SVar:Y:Count$Valid Artifact.YouCtrl
+S:Mode$ Continuous | MayPlay$ True | Affected$ Card.Self | AffectedZone$ Graveyard | Description$ You may cast this card from your graveyard.
+Oracle:Create X tapped 2/2 black Necron Warrior artifact creature tokens, then you gain life equal to the number of artifacts you control. Exile Their Number Is Legion.\nYou may cast this card from your graveyard.

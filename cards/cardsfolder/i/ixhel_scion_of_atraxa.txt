@@ -1,0 +1,12 @@
+Name:Ixhel, Scion of Atraxa
+ManaCost:1 W B G
+Types:Legendary Creature Phyrexian Angel
+PT:2/5
+K:Flying
+K:Vigilance
+K:Toxic:2
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ Corrupted — At the beginning of your end step, each opponent who has three or more poison counters exiles the top card of their library face down. You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent+counters_GE3_POISON | RepeatSubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ Remembered | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | MayLookAt$ You | Description$ You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells.
+Oracle:Flying, vigilance, toxic 2\nCorrupted — At the beginning of your end step, each opponent who has three or more poison counters exiles the top card of their library face down. You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells.

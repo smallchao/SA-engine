@@ -1,0 +1,10 @@
+Name:Kheru Goldkeeper
+ManaCost:1 B G U
+Types:Creature Dragon
+PT:3/3
+K:Flying
+T:Mode$ ChangesZoneAll | ValidCards$ Card.YouOwn | Origin$ Graveyard | Destination$ Any | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more cards leave your graveyard during your turn, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+A:AB$ PutCounter | Cost$ 2 B G U ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBFlying | SorcerySpeed$ True | PrecostDesc$ Renew — | SpellDescription$ Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.
+SVar:DBFlying:DB$ PutCounter | Defined$ Targeted | CounterType$ Flying | CounterNum$ 1
+Oracle:Flying\nWhenever one or more cards leave your graveyard during your turn, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nRenew — {2}{B}{G}{U}, Exile this card from your graveyard: Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.

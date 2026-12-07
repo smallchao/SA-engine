@@ -1,0 +1,9 @@
+Name:Dormant Volcano
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this land enters, sacrifice it unless you return an untapped Mountain you control to its owner's hand.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ Return<1/Mountain.untapped+YouCtrl/untapped Mountain you control> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ C R | SpellDescription$ Add {C}{R}.
+Oracle:This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Mountain you control to its owner's hand.\n{T}: Add {C}{R}.

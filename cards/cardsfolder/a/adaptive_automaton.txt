@@ -1,0 +1,9 @@
+Name:Adaptive Automaton
+ManaCost:3
+Types:Artifact Creature Construct
+PT:2/2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseCT | Description$ As this creature enters, choose a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ ChosenType | Description$ This creature is the chosen type in addition to its other types.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+ChosenType+Other | AddPower$ 1 | AddToughness$ 1 | Description$ Other creatures you control of the chosen type get +1/+1.
+Oracle:As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nOther creatures you control of the chosen type get +1/+1.

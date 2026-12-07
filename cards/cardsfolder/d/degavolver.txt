@@ -1,0 +1,11 @@
+Name:Degavolver
+ManaCost:1 W
+Types:Creature Volver
+PT:1/1
+K:Kicker:1 B:R
+K:etbCounter:P1P1:2:ValidCard$ Card.Self+kicked 1:If this creature was kicked with its {1}{B} kicker, it enters with two +1/+1 counters on it and with "Pay 3 life: Regenerate this creature."
+K:etbCounter:P1P1:1:ValidCard$ Card.Self+kicked 2:If this creature was kicked with its {R} kicker, it enters with a +1/+1 counter on it and with first strike.
+S:Mode$ Continuous | Affected$ Card.Self | AddAbility$ ABRegen | Condition$ Kicked 1 | Description$ If this creature was kicked with its {1}{B} kicker, it enters with two +1/+1 counters on it and with "Pay 3 life: Regenerate this creature."
+SVar:ABRegen:AB$ Regenerate | Cost$ PayLife<3> | Defined$ Self | SpellDescription$ Regenerate this creature.
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ First Strike | Condition$ Kicked 2 | Description$ If this creature was kicked with its {R} kicker, it enters with a +1/+1 counter on it and with first strike.
+Oracle:Kicker {1}{B} and/or {R} (You may pay an additional {1}{B} and/or {R} as you cast this spell.)\nIf this creature was kicked with its {1}{B} kicker, it enters with two +1/+1 counters on it and with "Pay 3 life: Regenerate this creature."\nIf this creature was kicked with its {R} kicker, it enters with a +1/+1 counter on it and with first strike.

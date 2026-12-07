@@ -1,0 +1,11 @@
+Name:Old Hob, Alleycat Blues
+ManaCost:4 R
+Types:Legendary Creature Cat Mutant Rebel
+PT:4/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, create a 2/2 red Mutant creature token. It gains haste until end of turn. Destroy it at the beginning of the next end step.
+SVar:TrigToken:DB$ Token | TokenScript$ r_2_2_mutant | TokenOwner$ You | PumpKeywords$ Haste | PumpDuration$ EOT | RememberTokens$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBDestroy | TriggerDescription$ Destroy it at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Pump | Cost$ 1 W | ValidTgts$ Creature.token+attacking | TgtPrompt$ Select target attacking creature token | KW$ Indestructible | SpellDescription$ Target attacking creature token gains indestructible until end of turn.
+Oracle:At the beginning of combat on your turn, create a 2/2 red Mutant creature token. It gains haste until end of turn. Destroy it at the beginning of the next end step.\n{1}{W}: Target attacking creature token gains indestructible until end of turn.

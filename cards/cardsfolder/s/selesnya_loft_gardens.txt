@@ -1,0 +1,13 @@
+Name:Selesnya Loft Gardens
+ManaCost:no cost
+Types:Plane Ravnica
+R:Event$ CreateToken | ActiveZones$ Command | ReplaceWith$ DoubleToken | Description$ If an effect would create one or more tokens, it creates twice that many of those tokens instead.
+SVar:DoubleToken:DB$ ReplaceToken | Type$ Amount | Amount$ Twice
+R:Event$ AddCounter | ActiveZones$ Command | ValidCard$ Permanent | ReplaceWith$ DoubleCounters | Description$ If an effect would put one or more counters on a permanent, it puts twice that many of those counters on that permanent instead.
+SVar:DoubleCounters:DB$ ReplaceCounter | Amount$ Y
+SVar:Y:ReplaceCount$CounterNum/Twice
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ Whenever chaos ensues, until end of turn, whenever you tap a land for mana, add one mana of any type that land produced.
+SVar:TrigEffect:DB$ Effect | Triggers$ TrigTap | Duration$ UntilEndOfTurn
+SVar:TrigTap:Mode$ TapsForMana | ValidCard$ Land.YouCtrl | Static$ True | Execute$ TrigMana | TriggerDescription$ Whenever you tap a land for mana, add one mana of any type that land produced.
+SVar:TrigMana:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ TriggeredCardController
+Oracle:If an effect would create one or more tokens, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent, it puts twice that many of those counters on that permanent instead.\nWhenever chaos ensues, until end of turn, whenever you tap a land for mana, add one mana of any type that land produced.

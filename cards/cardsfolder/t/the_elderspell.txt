@@ -1,0 +1,9 @@
+Name:The Elderspell
+ManaCost:B B
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Planeswalker | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target planeswalkers | RememberDestroyed$ True | SubAbility$ DBCounters | SpellDescription$ Destroy any number of target planeswalkers. Choose a planeswalker you control. Put two loyalty counters on it for each planeswalker destroyed this way.
+SVar:X:Count$Valid Planeswalker
+SVar:DBCounters:DB$ PutCounter | Choices$ Planeswalker.YouCtrl | ChoiceTitle$ Choose a planeswalker you control | CounterType$ LOYALTY | CounterNum$ Y | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedSize/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy any number of target planeswalkers. Choose a planeswalker you control. Put two loyalty counters on it for each planeswalker destroyed this way.

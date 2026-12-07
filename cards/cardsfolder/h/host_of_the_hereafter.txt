@@ -1,0 +1,9 @@
+Name:Host of the Hereafter
+ManaCost:2 B G
+Types:Creature Zombie Warlock
+PT:2/2
+K:etbCounter:P1P1:2:no Condition:This creature enters with two +1/+1 counters on it.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | CheckSVar$ C | SVarCompare$ GE1 | Execute$ TrigMove | TriggerDescription$ Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.
+SVar:TrigMove:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | EachFromSource$ TriggeredCardLKICopy | CounterType$ EachFromSource
+SVar:C:TriggeredCardLKICopy$CardCounters.All
+Oracle:This creature enters with two +1/+1 counters on it.\nWhenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.

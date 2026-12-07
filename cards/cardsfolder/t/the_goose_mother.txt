@@ -1,0 +1,15 @@
+Name:The Goose Mother
+ManaCost:X G U
+Types:Legendary Creature Bird Hydra
+PT:2/2
+K:Flying
+K:etbCounter:P1P1:X:no Condition:The Goose Mother enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When The Goose Mother enters, create half X Food tokens, rounded up.
+SVar:TrigFood:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_food_sac | TokenOwner$ You
+SVar:Y:Count$xPaid/HalfUp
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever The Goose Mother attacks, you may sacrifice a Food. If you do, draw a card.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Food | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nThe Goose Mother enters with X +1/+1 counters on it.\nWhen The Goose Mother enters, create half X Food tokens, rounded up.\nWhenever The Goose Mother attacks, you may sacrifice a Food. If you do, draw a card.

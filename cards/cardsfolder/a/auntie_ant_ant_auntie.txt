@@ -1,0 +1,14 @@
+Name:Auntie Ant, Ant Auntie
+ManaCost:3 R R
+Types:Legendary Creature Goblin Warlock
+PT:7/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlight | TriggerDescription$ When Auntie Ant enters, multiblight 4. (Distribute four -1/-1 counters among creatures you control.)
+SVar:TrigBlight:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TargetMin$ 1 | TargetMax$ 4 | CounterType$ M1M1 | CounterNum$ 4 | DividedAsYouChoose$ 4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ Whenever Auntie Ant attacks, for each creature you control, you may remove a counter from it. Create a 1/1 green Insect creature token for each counter removed this way.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Creature.YouCtrl+HasCounters | ChoiceZone$ Battlefield | Amount$ Z | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBRem
+SVar:DBRem:DB$ RemoveCounter | Defined$ Remembered | CounterType$ Any | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ g_1_1_insect | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Z:Count$Valid Creature.YouCtrl+HasCounters
+SVar:X:Remembered$Amount
+Oracle:When Auntie Ant enters, multiblight 4. (Distribute four -1/-1 counters among creatures you control.)\nWhenever Auntie Ant attacks, for each creature you control, you may remove a counter from it. Create a 1/1 green Insect creature token for each counter removed this way.

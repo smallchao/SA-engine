@@ -1,0 +1,12 @@
+Name:Charming Scoundrel
+ManaCost:1 R
+Types:Creature Human Rogue
+PT:1/1
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBLoot,DBTreasure,DBRole
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBDraw | SpellDescription$ Discard a card, then draw a card.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBRole:DB$ Token | ValidTgts$ Creature.YouCtrl | TokenAmount$ 1 | TokenScript$ wicked_role | TokenOwner$ You | AttachedTo$ Targeted | SpellDescription$ Create a Wicked Role token attached to target creature you control.
+Oracle:Haste\nWhen this creature enters, choose one —\n• Discard a card, then draw a card.\n• Create a Treasure token.\n• Create a Wicked Role token attached to target creature you control.

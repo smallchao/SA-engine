@@ -1,0 +1,10 @@
+Name:Haunting Apparition
+ManaCost:1 U B
+Types:Creature Spirit
+PT:1+*/2
+K:Flying
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | ReplacementResult$ Updated | Description$ As this creature enters, choose an opponent.
+SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Haunting Apparition's power is equal to 1 plus the number of green creature cards in the chosen player's graveyard.
+SVar:X:Count$ValidGraveyard Creature.Green+OwnedBy ChosenPlayer/Plus.1
+Oracle:Flying\nAs this creature enters, choose an opponent.\nHaunting Apparition's power is equal to 1 plus the number of green creature cards in the chosen player's graveyard.

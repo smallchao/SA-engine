@@ -1,0 +1,12 @@
+Name:Elderscale Wurm
+ManaCost:4 G G G
+Types:Creature Wurm
+PT:7/7
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Life | SVarCompare$ LT7 | Execute$ TrigSetLife | TriggerDescription$ When this creature enters, if your life total is less than 7, your life total becomes 7.
+SVar:TrigSetLife:DB$ SetLife | Defined$ You | LifeAmount$ 7
+R:Event$ LifeReduced | ActiveZones$ Battlefield | ValidPlayer$ You.lifeGE7 | IsDamage$ True | Result$ LT7 | ReplaceWith$ ReduceTo7 | Description$ As long as you have 7 or more life, damage that would reduce your life total to less than 7 reduces it to 7 instead.
+SVar:ReduceTo7:DB$ ReplaceEffect | VarName$ Amount | VarValue$ LifeLeft
+SVar:LifeLeft:Count$YourLifeTotal/Minus.7
+SVar:Life:Count$YourLifeTotal
+Oracle:Trample\nWhen this creature enters, if your life total is less than 7, your life total becomes 7.\nAs long as you have 7 or more life, damage that would reduce your life total to less than 7 reduces it to 7 instead.

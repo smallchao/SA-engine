@@ -1,0 +1,11 @@
+Name:A-Wizard Class
+ManaCost:U
+Types:Enchantment Class
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size.
+K:Class:2:2 U:AddTrigger$ TrigLvl2
+SVar:TrigLvl2:Mode$ ClassLevelGained | ValidCard$ Card.Self | ClassLevel$ 2 | Execute$ DBDraw | TriggerDescription$ When this Class becomes level 2, draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+K:Class:3:2 U:AddTrigger$ TrigLvl3
+SVar:TrigLvl3:Mode$ Drawn | ValidCard$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ DBCounter | TriggerDescription$ Whenever you draw a card, put a +1/+1 counter on target creature you control.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1
+Oracle:(Gain the next level as a sorcery to add its ability.)\nYou have no maximum hand size.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{2}{U}: Level 3\nWhenever you draw a card, put a +1/+1 counter on target creature you control.

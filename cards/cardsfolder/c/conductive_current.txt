@@ -1,0 +1,9 @@
+Name:Conductive Current
+ManaCost:R R R
+Types:Sorcery
+A:SP$ DamageAll | ValidCards$ Creature | NumDmg$ 3 | SubAbility$ DBChoose | SpellDescription$ CARDNAME deals 3 damage to each creature. Choose an instant or sorcery card in your hand. It perpetually gains "If this spell would deal noncombat damage to a permanent or player, it deals that much damage plus 2 instead."
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Instant.YouOwn,Sorcery.YouOwn | ChoiceZone$ Hand | Mandatory$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Duration$ Perpetual | Replacements$ ReplPlus
+SVar:ReplPlus:Event$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Permanent,Player | IsCombat$ False | ActiveZones$ Stack | ReplaceWith$ DBPlus | Description$ If this spell would deal noncombat damage to a permanent or player, it deals that much damage plus 2 instead.
+SVar:DBPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Plus.2
+Oracle:Conductive Current deals 3 damage to each creature. Choose an instant or sorcery card in your hand. It perpetually gains "If this spell would deal noncombat damage to a permanent or player, it deals that much damage plus 2 instead."

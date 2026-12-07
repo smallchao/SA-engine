@@ -1,0 +1,8 @@
+Name:Sewer Plague
+ManaCost:2 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.OppCtrl | NumAtt$ -2 | NumDef$ -2 | Duration$ Perpetual | SubAbility$ DBGrant | SpellDescription$ Target creature an opponent controls perpetually gets -2/-2 and gains "At the beginning of each upkeep, this creature perpetually gets -1/-1."
+SVar:DBGrant:DB$ Animate | Defined$ Targeted | Triggers$ TrigShrink | Duration$ Perpetual
+SVar:TrigShrink:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ DBShrink | TriggerDescription$ At the beginning of each upkeep, this creature perpetually gets -1/-1.
+SVar:DBShrink:DB$ Pump | Defined$ Self | NumAtt$ -1 | NumDef$ -1 | Duration$ Perpetual
+Oracle:Target creature an opponent controls perpetually gets -2/-2 and gains "At the beginning of each upkeep, this creature perpetually gets -1/-1."

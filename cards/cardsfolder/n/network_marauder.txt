@@ -1,0 +1,9 @@
+Name:Network Marauder
+ManaCost:2 U
+Types:Artifact Creature Robot Pirate
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters and whenever another artifact you control with mana value 3 or greater enters, all artifact creature cards and Spacecraft cards you own perpetually get +1/+1.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Artifact.Other+YouCtrl+cmcGE3 | TriggerZones$ Battlefield | Execute$ TrigPump | Secondary$ True | TriggerDescription$ When this creature enters and whenever another artifact you control with mana value 3 or greater enters, all artifact creature cards and Spacecraft cards you own perpetually get +1/+1.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Artifact+YouOwn,Spacecraft.YouOwn | PumpZone$ Hand,Library,Graveyard,Exile,Battlefield | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+K:Warp:1 U
+Oracle:When this creature enters and whenever another artifact you control with mana value 3 or greater enters, all artifact creature cards and Spacecraft cards you own perpetually get +1/+1.\nWarp {1}{U}

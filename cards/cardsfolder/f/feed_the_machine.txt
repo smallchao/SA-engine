@@ -1,0 +1,8 @@
+Name:Feed the Machine
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, the player sacrifices two creatures of their choice. If the player chooses others, each of your other opponents sacrifices a creature of their choice.
+SVar:TrigChoose:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBSelf,DBOthers
+SVar:DBSelf:DB$ Sacrifice | Defined$ Targeted | SacValid$ Creature | Amount$ 2 | SpellDescription$ Self — Sacrifice two creatures of your choice.
+SVar:DBOthers:DB$ Sacrifice | Defined$ Valid Opponent.!targetedBy | SacValid$ Creature | Amount$ 1 | SpellDescription$ Others — Each other opponent sacrifices a creature of their choice.
+Oracle:When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, the player sacrifices two creatures of their choice. If the player chooses others, each of your other opponents sacrifices a creature of their choice.

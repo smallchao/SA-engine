@@ -1,0 +1,8 @@
+Name:Fork in the Road
+ManaCost:1 G
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ 1 | NoShuffle$ True | Reveal$ True | RememberChanged$ True | SubAbility$ DBGrave | SpellDescription$ Search your library for up to two basic land cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.
+SVar:DBGrave:DB$ ChangeZone | Origin$ Library | Destination$ Graveyard | ChangeType$ Land.Basic | ChangeNum$ 1 | NoShuffle$ True | Reveal$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Search your library for up to two basic land cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.

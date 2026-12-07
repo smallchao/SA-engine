@@ -1,0 +1,10 @@
+Name:Argoth, Sanctum of Nature
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | IsPresent$ Creature.Legendary+Green+YouCtrl | PresentCompare$ EQ0 | Description$ This land enters tapped unless you control a legendary green creature.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+A:AB$ Token | Cost$ 2 G G T | SorcerySpeed$ True | TokenScript$ g_2_2_bear | TokenOwner$ You | SubAbility$ DBMill | SpellDescription$ Create a 2/2 green Bear creature token, then mill three cards. Activate only as a sorcery.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 3
+AlternateMode:Meld
+Oracle:This land enters tapped unless you control a legendary green creature.\n{T}: Add {G}.\n{2}{G}{G}, {T}: Create a 2/2 green Bear creature token, then mill three cards. Activate only as a sorcery.\n(Melds with Titania, Voice of Gaea.)

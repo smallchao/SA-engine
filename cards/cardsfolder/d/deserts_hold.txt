@@ -1,0 +1,12 @@
+Name:Desert's Hold
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigGain | TriggerDescription$ When this Aura enters, if you control a Desert or there is a Desert card in your graveyard, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 3
+SVar:Y:Count$Valid Desert.YouCtrl/Plus.Z
+SVar:Z:Count$ValidGraveyard Desert.YouOwn
+S:Mode$ CantAttack | ValidCard$ Creature.EnchantedBy | Description$ Enchanted creature can't attack or block, and its activated abilities can't be activated.
+S:Mode$ CantBlock | ValidCard$ Creature.EnchantedBy | Secondary$ True
+S:Mode$ CantBeActivated | ValidCard$ Creature.EnchantedBy | ValidSA$ Activated | Secondary$ True
+Oracle:Enchant creature\nWhen this Aura enters, if you control a Desert or there is a Desert card in your graveyard, you gain 3 life.\nEnchanted creature can't attack or block, and its activated abilities can't be activated.

@@ -1,0 +1,12 @@
+Name:Shimian Specter
+ManaCost:2 B B
+Types:Creature Specter
+PT:2/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ Whenever this creature deals combat damage to a player, that player reveals their hand. You choose a nonland card from it. Search that player's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.
+SVar:TrigReveal:DB$ RevealHand | Defined$ TriggeredTarget | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ TriggeredTarget | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | DefinedPlayer$ TriggeredTarget | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ All | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TriggeredTarget | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever this creature deals combat damage to a player, that player reveals their hand. You choose a nonland card from it. Search that player's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.

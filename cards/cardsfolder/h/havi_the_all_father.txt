@@ -1,0 +1,9 @@
+Name:Havi, the All-Father
+ManaCost:3 R G W
+Types:Legendary Creature God Warrior
+PT:6/6
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | CheckSVar$ X | SVarCompare$ GE4 | Description$ Havi has indestructible as long as there are four or more historic cards in your graveyard.
+SVar:X:Count$ValidGraveyard Card.Historic+YouOwn
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Legendary+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Sage Project — Whenever Havi or another legendary creature you control dies, return target legendary creature card with lesser mana value from your graveyard to the battlefield tapped.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.Legendary+YouOwn+cmcLTTriggeredCard$CardManaCost | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Havi has indestructible as long as there are four or more historic cards in your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nSage Project — Whenever Havi or another legendary creature you control dies, return target legendary creature card with lesser mana value from your graveyard to the battlefield tapped.

@@ -1,0 +1,9 @@
+Name:Canoptek Wraith
+ManaCost:3
+Types:Artifact Creature Wraith
+PT:2/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ Wraith Form — This creature can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Transdimensional Scout — When this creature deals combat damage to a player, you may pay {3} and sacrifice it. If you do, choose a land you control. Then search your library for up to two basic land cards which have the same name as the chosen land, put them onto the battlefield tapped, then shuffle.
+SVar:TrigPay:DB$ ChooseCard | Defined$ You | Choices$ Land.YouCtrl | Mandatory$ True | UnlessCost$ 3 Sac<1/CARDNAME> | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic+sharesNameWith ChosenCard | ChangeNum$ 2 | Tapped$ True
+Oracle:Wraith Form — This creature can't be blocked.\nTransdimensional Scout — When this creature deals combat damage to a player, you may pay {3} and sacrifice it. If you do, choose a land you control. Then search your library for up to two basic land cards which have the same name as the chosen land, put them onto the battlefield tapped, then shuffle.

@@ -1,0 +1,9 @@
+Name:Heliod's Punishment
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature
+K:etbCounter:TASK:4
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | RemoveAllAbilities$ True | AddAbility$ ABRemove | AddKeyword$ CARDNAME can't attack or block. | Description$ Enchanted creature can't attack or block. It loses all abilities and has "{T}: Remove a task counter from Heliod's Punishment. Then if it has no task counters on it, destroy Heliod's Punishment."
+SVar:ABRemove:AB$ RemoveCounter | Cost$ T | Defined$ OriginalHost | CounterType$ TASK | CounterNum$ 1 | SubAbility$ DBDestroy | SpellDescription$ Remove a task counter from Heliod's Punishment. Then if it has no task counters on it, destroy Heliod's Punishment.
+SVar:DBDestroy:DB$ Destroy | Defined$ OriginalHost | ConditionDefined$ OriginalHost | ConditionPresent$ Card.counters_EQ0_TASK | ConditionCompare$ GE1
+Oracle:Enchant creature\nThis Aura enters with four task counters on it.\nEnchanted creature can't attack or block. It loses all abilities and has "{T}: Remove a task counter from Heliod's Punishment. Then if it has no task counters on it, destroy Heliod's Punishment."

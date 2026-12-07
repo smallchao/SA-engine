@@ -1,0 +1,13 @@
+Name:Voltstorm Angel
+ManaCost:3 W W
+Types:Creature Angel
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get {E}{E}{E} (three energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 3
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {E}{E}. When you do, choose one — • This creature gains vigilance and lifelink until end of turn. • Other creatures you control get +1/+1 until end of turn.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ PayEnergy<2> | Execute$ DBCharm | TriggerDescription$ When you do, choose one — • This creature gains vigilance and lifelink until end of turn. • Other creatures you control get +1/+1 until end of turn.
+SVar:DBCharm:DB$ Charm | Choices$ DBPumpSelf,DBPumpOthers
+SVar:DBPumpSelf:DB$ Pump | Defined$ Self | KW$ Vigilance & Lifelink | SpellDescription$ This creature gains vigilance and lifelink until end of turn.
+SVar:DBPumpOthers:DB$ PumpAll | ValidCards$ Creature.Other+YouCtrl | NumAtt$ +1 | NumDef$ +1 | SpellDescription$ Other creatures you control get +1/+1 until end of turn.
+Oracle:Flying\nWhen this creature enters, you get {E}{E}{E} (three energy counters).\nAt the beginning of combat on your turn, you may pay {E}{E}. When you do, choose one —\n• This creature gains vigilance and lifelink until end of turn.\n• Other creatures you control get +1/+1 until end of turn.

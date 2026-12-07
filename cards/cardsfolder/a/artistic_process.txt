@@ -1,0 +1,10 @@
+Name:Artistic Process
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDmg,DBDmgAll,DBToken
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 6 | SpellDescription$ Artistic Process deals 6 damage to target creature.
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.YouDontCtrl | NumDmg$ 2 | SpellDescription$ Artistic Process deals 2 damage to each creature you don't control.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ ur_3_3_elemental_flying | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste | SpellDescription$ Create a 3/3 blue and red Elemental creature token with flying. It gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one —\n• Artistic Process deals 6 damage to target creature.\n• Artistic Process deals 2 damage to each creature you don't control.\n• Create a 3/3 blue and red Elemental creature token with flying. It gains haste until end of turn.

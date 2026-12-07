@@ -1,0 +1,8 @@
+Name:Stensia Uprising
+ManaCost:2 R R
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, create a 1/1 red Human creature token. Then if you control exactly thirteen permanents, you may sacrifice this enchantment. When you do, it deals 7 damage to any target.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_human | TokenOwner$ You | SubAbility$ DBSac
+SVar:DBSac:AB$ ImmediateTrigger | Cost$ Sac<1/CARDNAME> | Execute$ TrigDamage | ConditionPresent$ Permanent.YouCtrl | ConditionCompare$ EQ13 | TriggerDescription$ When you do, it deals 7 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 7
+Oracle:At the beginning of your end step, create a 1/1 red Human creature token. Then if you control exactly thirteen permanents, you may sacrifice this enchantment. When you do, it deals 7 damage to any target.

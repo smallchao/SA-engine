@@ -1,0 +1,9 @@
+Name:Johan
+ManaCost:3 R G W
+Types:Legendary Creature Human Wizard
+PT:5/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigNoAttack | TriggerDescription$ At the beginning of combat on your turn, you may have Johan gain "Johan can't attack" until end of combat. If you do, attacking doesn't cause creatures you control to tap this combat if Johan is untapped.
+SVar:TrigNoAttack:DB$ Pump | Defined$ Self | KW$ CARDNAME can't attack. | Duration$ UntilEndOfCombat | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STVig | Duration$ UntilEndOfCombat
+SVar:STVig:Mode$ Continuous | Affected$ Creature.YouCtrl | AddKeyword$ Vigilance | IsPresent$ Card.IsRemembered+untapped | PresentZone$ Battlefield | EffectZone$ Command | Description$ Attacking doesn't cause creatures you control to tap this combat if Johan is untapped.
+Oracle:At the beginning of combat on your turn, you may have Johan gain "Johan can't attack" until end of combat. If you do, attacking doesn't cause creatures you control to tap this combat if Johan is untapped.

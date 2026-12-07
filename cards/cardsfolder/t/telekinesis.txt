@@ -1,0 +1,9 @@
+Name:Telekinesis
+ManaCost:U U
+Types:Instant
+A:SP$ Tap | ValidTgts$ Creature | SubAbility$ DBPrev | SpellDescription$ Tap target creature. Prevent all combat damage that would be dealt by that creature this turn. It doesn't untap during its controller's next two untap steps.
+SVar:DBPrev:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrev | SubAbility$ DBNoUntap
+SVar:RPrev:Event$ DamageDone | ValidSource$ Card.IsRemembered | IsCombat$ True | PreventionEffect$ True | ReplaceWith$ DBZero
+SVar:DBZero:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0
+SVar:DBNoUntap:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 2
+Oracle:Tap target creature. Prevent all combat damage that would be dealt by that creature this turn. It doesn't untap during its controller's next two untap steps.

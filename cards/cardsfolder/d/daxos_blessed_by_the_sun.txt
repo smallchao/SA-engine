@@ -1,0 +1,10 @@
+Name:Daxos, Blessed by the Sun
+ManaCost:W W
+Types:Legendary Enchantment Creature Demigod
+PT:2/*
+S:Mode$ Continuous | CharacteristicDefining$ True | SetToughness$ X | Description$ Daxos's toughness is equal to your devotion to white.
+SVar:X:Count$Devotion.White
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever another creature you control enters or dies, you gain 1 life.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | Secondary$ True | TriggerDescription$ Whenever another creature you control enters or dies, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nWhenever another creature you control enters or dies, you gain 1 life.

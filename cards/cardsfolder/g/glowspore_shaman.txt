@@ -1,0 +1,8 @@
+Name:Glowspore Shaman
+ManaCost:B G
+Types:Creature Elf Shaman
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, mill three cards. You may put a land card from your graveyard on top of your library.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 3 | SubAbility$ DBTop
+SVar:DBTop:DB$ ChangeZone | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Land.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True
+Oracle:When this creature enters, mill three cards. You may put a land card from your graveyard on top of your library. (To mill a card, put the top card of your library into your graveyard.)

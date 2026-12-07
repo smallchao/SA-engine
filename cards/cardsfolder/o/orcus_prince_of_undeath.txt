@@ -1,0 +1,14 @@
+Name:Orcus, Prince of Undeath
+ManaCost:X 2 B R
+Types:Legendary Creature Demon
+PT:5/3
+K:Flying
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Orcus enters, choose one — Each other creature gets -X/-X until end of turn. You lose X life.; or return up to X target creature cards with total mana value X or less from your graveyard to the battlefield. They gain haste until end of turn.
+SVar:TrigCharm:DB$ Charm | Choices$ DBPump,DBReturn
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.Other | NumAtt$ -X | NumDef$ -X | Duration$ UntilEndOfTurn | SubAbility$ DBLose | SpellDescription$ Each other creature gets -X/-X until end of turn. You lose X life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn | TargetMin$ 0 | TargetMax$ X | MaxTotalTargetCMC$ X | SubAbility$ DBHaste | SpellDescription$ Return up to X target creature cards with total mana value X or less from your graveyard to the battlefield. They gain haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Targeted | KW$ Haste | Duration$ UntilEndOfTurn
+SVar:X:Count$xPaid
+Oracle:Flying, trample\nWhen Orcus enters, choose one —\n• Each other creature gets -X/-X until end of turn. You lose X life.\n• Return up to X target creature cards with total mana value X or less from your graveyard to the battlefield. They gain haste until end of turn.

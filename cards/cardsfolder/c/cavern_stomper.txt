@@ -1,0 +1,9 @@
+Name:Cavern Stomper
+ManaCost:4 G G
+Types:Creature Dinosaur
+PT:7/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When this creature enters, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+SVar:STBlock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.powerLE2 | Description$ This creature can't be blocked by creatures with power 2 or less this turn.
+A:AB$ Effect | Cost$ 3 G | RememberObjects$ Self | StaticAbilities$ STBlock | Duration$ UntilEndOfTurn | ExileOnMoved$ Battlefield | SpellDescription$ This creature can't be blocked by creatures with power 2 or less this turn.
+Oracle:When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\n{3}{G}: This creature can't be blocked by creatures with power 2 or less this turn.

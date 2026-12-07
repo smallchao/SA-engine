@@ -1,0 +1,13 @@
+Name:Vhal, Scholar of Tactics
+ManaCost:2 W U
+Types:Legendary Creature Human Wizard
+PT:4/4
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSpec | TriggerDescription$ When this creature specializes, remove all study counters from it. When you do, distribute that many +1/+1 counters among any number of target creatures.
+SVar:TrigSpec:DB$ RemoveCounter | Defined$ Self | CounterType$ STUDY | CounterNum$ All | RememberAmount$ True | SubAbility$ DBTrig
+SVar:DBTrig:DB$ DelayedTrigger | Mode$ Always | Execute$ DBPut | TriggerDescription$ When you do, distribute that many +1/+1 counters among any number of target creatures.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ X | DividedAsYouChoose$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
+A:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:When this creature specializes, remove all study counters from it. When you do, distribute that many +1/+1 counters among any number of target creatures.\n{T}: Draw a card, then discard a card.

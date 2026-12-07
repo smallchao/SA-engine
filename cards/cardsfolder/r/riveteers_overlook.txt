@@ -1,0 +1,10 @@
+Name:Riveteers Overlook
+ManaCost:no cost
+Types:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigSearch | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Swamp.Basic,Mountain.Basic,Forest.Basic | ChangeNum$ 1 | Tapped$ True | Shuffle$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.

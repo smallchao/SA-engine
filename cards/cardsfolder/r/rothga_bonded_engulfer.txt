@@ -1,0 +1,11 @@
+Name:Rothga, Bonded Engulfer
+ManaCost:2 G G
+Types:Legendary Creature Phyrexian Beast
+PT:4/4
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBoon | TriggerDescription$ When Rothga, Bonded Engulfer enters, you get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+X, where X is its power."
+SVar:TrigBoon:DB$ Effect | Boon$ True | Triggers$ BoonTrig | Duration$ Permanent
+SVar:BoonTrig:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ When you cast a creature spell, it perpetually gets +X/+X, where X is its power.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredCard | NumAtt$ X | NumDef$ X | Duration$ Perpetual | PumpZone$ Stack
+SVar:X:TriggeredCard$CardPower
+Oracle:Trample\nWhen Rothga, Bonded Engulfer enters, you get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+X, where X is its power."

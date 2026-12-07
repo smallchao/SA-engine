@@ -1,0 +1,15 @@
+Name:Commit
+ManaCost:3 U
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Card.nonLand | TgtZone$ Stack,Battlefield | TgtPrompt$ Select target spell or nonland permanent | Origin$ Stack,Battlefield | Destination$ Library | LibraryPosition$ 1 | SpellDescription$ Put target spell or nonland permanent into its owner's library second from the top.
+AlternateMode:Split
+Oracle:Put target spell or nonland permanent into its owner's library second from the top.
+ALTERNATE
+Name:Memory
+ManaCost:4 U U
+Types:Sorcery
+K:Aftermath
+A:SP$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | SubAbility$ DBShuffle | SpellDescription$ Each player shuffles their hand and graveyard into their library, then draws seven cards.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7
+Oracle:Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEach player shuffles their hand and graveyard into their library, then draws seven cards.

@@ -1,0 +1,9 @@
+Name:Disintegrate
+ManaCost:X R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | ReplaceDyingDefined$ Targeted | SubAbility$ DBEffect | SpellDescription$ CARDNAME deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.
+SVar:X:Count$xPaid
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STNoRegen | ConditionDefined$ Targeted | ConditionPresent$ Creature | SubAbility$ DBCleanup
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Creature.IsRemembered | Description$ It can't be regenerated this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.

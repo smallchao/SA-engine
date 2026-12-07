@@ -1,0 +1,10 @@
+Name:Eye of Vecna
+ManaCost:2
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Eye of Vecna enters, you draw a card and you lose 2 life.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | LifeAmount$ 2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.
+SVar:TrigPay:DB$ Draw | NumCards$ 1 | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBLoseP
+SVar:DBLoseP:DB$ LoseLife | LifeAmount$ 2
+Oracle:When Eye of Vecna enters, you draw a card and you lose 2 life.\nAt the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.

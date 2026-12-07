@@ -1,0 +1,12 @@
+Name:Atemsis, All-Seeing
+ManaCost:3 U U U
+Types:Legendary Creature Sphinx
+PT:4/5
+K:Flying
+A:AB$ Draw | Cost$ 2 U T | Defined$ You | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigReveal | OptionalDecider$ You | TriggerDescription$ Whenever CARDNAME deals damage to an opponent, you may reveal your hand. If cards with at least six different mana values are revealed this way, that player loses the game.
+SVar:TrigReveal:DB$ RevealHand | Defined$ You | SubAbility$ DBLose
+SVar:DBLose:DB$ LosesGame | Defined$ TriggeredTarget | ConditionCheckSVar$ X | ConditionSVarCompare$ GE6
+SVar:X:Count$ValidHand Card.YouOwn$DifferentCardManaCost
+Oracle:Flying\n{2}{U}, {T}: Draw two cards, then discard a card.\nWhenever Atemsis deals damage to an opponent, you may reveal your hand. If cards with at least six different mana values are revealed this way, that player loses the game.

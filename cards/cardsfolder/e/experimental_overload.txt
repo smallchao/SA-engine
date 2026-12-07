@@ -1,0 +1,8 @@
+Name:Experimental Overload
+ManaCost:2 U R
+Types:Sorcery
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ ur_x_x_weird | TokenPower$ X | TokenToughness$ X | TokenOwner$ You | SubAbility$ DBReturn | SpellDescription$ Create an X/X blue and red Weird creature token, where X is the number of instant and sorcery cards in your graveyard. Then you may return an instant or sorcery card from your graveyard to your hand. Exile Experimental Overload.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Instant.YouOwn,Sorcery.YouOwn | Hidden$ True | Optional$ True | ChangeNum$ 1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Create an X/X blue and red Weird creature token, where X is the number of instant and sorcery cards in your graveyard. Then you may return an instant or sorcery card from your graveyard to your hand. Exile Experimental Overload.

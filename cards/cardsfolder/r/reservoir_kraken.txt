@@ -1,0 +1,10 @@
+Name:Reservoir Kraken
+ManaCost:2 U U
+Types:Creature Kraken
+PT:6/6
+K:Trample
+K:Ward:2
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | IsPresent$ Card.Self+untapped | Execute$ TrigTap | TriggerDescription$ At the beginning of each combat, if this creature is untapped, any opponent may tap an untapped creature they control. If they do, tap this creature and create a 1/1 blue Fish creature token with "This token can't be blocked."
+SVar:TrigTap:DB$ Tap | Defined$ Self | UnlessCost$ tapXType<1/Creature.untapped/untapped creature> | UnlessPayer$ Player.Opponent | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_fish_unblockable | TokenOwner$ You
+Oracle:Trample, ward {2}\nAt the beginning of each combat, if this creature is untapped, any opponent may tap an untapped creature they control. If they do, tap this creature and create a 1/1 blue Fish creature token with "This token can't be blocked."

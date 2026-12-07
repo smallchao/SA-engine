@@ -1,0 +1,10 @@
+Name:Wyll of the Fiend Pact
+ManaCost:3 B R R
+Types:Legendary Creature Human Warlock
+PT:5/5
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature specializes, you may sacrifice another creature or an artifact. When you do, draw three cards unless target opponent pays 5 life.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other,Artifact | Optional$ True | RememberSacrificed$ True | SubAbility$ DBWhen
+SVar:DBWhen:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBDraw | SubAbility$ DBCleanup
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | UnlessCost$ PayLife<5> | UnlessPayer$ Targeted
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature specializes, you may sacrifice another creature or an artifact. When you do, draw three cards unless target opponent pays 5 life.

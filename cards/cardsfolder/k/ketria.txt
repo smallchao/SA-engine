@@ -1,0 +1,16 @@
+Name:Ketria
+ManaCost:no cost
+Types:Plane Ikoria
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ When you planeswalk to Ketria and at the beginning of your upkeep, put your choice of a vigilance, menace, or trample counter on target creature you control.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ When you planeswalk to Ketria and at the beginning of your upkeep, put your choice of a vigilance, menace, or trample counter on target creature you control.
+SVar:TrigCounter:DB$ Charm | Choices$ DBVigilance,DBMenace,DBTrample
+SVar:DBVigilance:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ Vigilance | CounterNum$ 1 | SpellDescription$ Put a vigilance counter on target creature you control.
+SVar:DBMenace:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ Menace | CounterNum$ 1 | SpellDescription$ Put a menace counter on target creature you control.
+SVar:DBTrample:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ Trample | CounterNum$ 1 | SpellDescription$ Put a trample counter on target creature you control.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ RolledChaos | TriggerDescription$ Whenever chaos ensues, exile cards from the top of your library until you exile a nonland permanent card. Put that card onto the battlefield or into your hand.
+SVar:RolledChaos:DB$ DigUntil | Valid$ Permanent.nonLand | FoundDestination$ Exile | RevealedDestination$ Exile | RememberFound$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ Charm | Choices$ DBBattlefield,DBHand
+SVar:DBBattlefield:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup | SpellDescription$ Put that card onto the battlefield.
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SubAbility$ DBCleanup | SpellDescription$ Put that card into your hand.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you planeswalk to Ketria and at the beginning of your upkeep, put your choice of a vigilance, menace, or trample counter on target creature you control.\nWhenever chaos ensues, exile cards from the top of your library until you exile a nonland permanent card. Put that card onto the battlefield or into your hand.

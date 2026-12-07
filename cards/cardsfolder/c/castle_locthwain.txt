@@ -1,0 +1,10 @@
+Name:Castle Locthwain
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | IsPresent$ Swamp.YouCtrl | PresentCompare$ EQ0 | Description$ This land enters tapped unless you control a Swamp.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+A:AB$ Draw | Cost$ 1 B B T | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ Draw a card, then you lose life equal to the number of cards in your hand.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:This land enters tapped unless you control a Swamp.\n{T}: Add {B}.\n{1}{B}{B}, {T}: Draw a card, then you lose life equal to the number of cards in your hand.

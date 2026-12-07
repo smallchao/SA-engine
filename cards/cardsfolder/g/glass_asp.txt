@@ -1,0 +1,8 @@
+Name:Glass Asp
+ManaCost:1 G G
+Types:Creature Snake
+PT:2/1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDelay | TriggerDescription$ Whenever this creature deals combat damage to a player, that player loses 2 life at the beginning of their next draw step unless they pay {2} before that step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Draw | ValidPlayer$ Player.IsRemembered | RememberObjects$ TriggeredTarget | Execute$ TrigLose | TriggerDescription$ That player loses 2 life at the beginning of their next draw step unless they pay {2}.
+SVar:TrigLose:DB$ LoseLife | Defined$ DelayTriggerRemembered | LifeAmount$ 2 | UnlessCost$ 2 | UnlessPayer$ DelayTriggerRemembered
+Oracle:Whenever this creature deals combat damage to a player, that player loses 2 life at the beginning of their next draw step unless they pay {2} before that step.

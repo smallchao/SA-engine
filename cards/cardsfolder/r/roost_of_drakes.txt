@@ -1,0 +1,9 @@
+Name:Roost of Drakes
+ManaCost:U
+Types:Enchantment
+K:Kicker:2 U
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, if it was kicked, create a 2/2 blue Drake creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_2_2_drake_flying | TokenOwner$ You | Condition$ Kicked
+T:Mode$ SpellCast | ValidCard$ Card.Kicked | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken2 | TriggerDescription$ Whenever you cast a kicked spell, create a 2/2 blue Drake creature token with flying.
+SVar:TrigToken2:DB$ Token | TokenAmount$ 1 | TokenScript$ u_2_2_drake_flying | TokenOwner$ You
+Oracle:Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\nWhen this enchantment enters, if it was kicked, create a 2/2 blue Drake creature token with flying.\nWhenever you cast a kicked spell, create a 2/2 blue Drake creature token with flying.

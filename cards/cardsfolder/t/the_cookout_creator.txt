@@ -1,0 +1,12 @@
+Name:The Cookout Creator
+ManaCost:W B G
+Types:Legendary Creature Human Gamer
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When The Cookout Creator enters, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigHumans | TriggerDescription$ At the beginning of your upkeep, create a 1/1 colorless Human creature token for each Food you control.
+SVar:TrigHumans:DB$ Token | TokenAmount$ X | TokenScript$ c_1_1_human | TokenOwner$ You
+SVar:X:Count$Valid Food.YouCtrl
+A:AB$ Draw | Cost$ tapXType<4/Human> | Defined$ You | NumCards$ 1 | SubAbility$ DBTreasure | SpellDescription$ You draw a card and create a Treasure token.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:When The Cookout Creator enters, create a Food token.\nAt the beginning of your upkeep, create a 1/1 colorless Human creature token for each Food you control.\nTapped four untapped Humans you control: You draw a card and create a Treasure token.

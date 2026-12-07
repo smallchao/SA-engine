@@ -1,0 +1,9 @@
+Name:Unforgiving One
+ManaCost:2 B
+Types:Creature Spirit
+PT:2/3
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of modified creatures you control.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEX | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:X:Count$Valid Creature.YouCtrl+modified
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of modified creatures you control. (Equipment, Auras you control, and counters are modifications.)

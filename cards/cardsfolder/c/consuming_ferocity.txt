@@ -1,0 +1,11 @@
+Name:Consuming Ferocity
+ManaCost:1 R
+Types:Enchantment Aura
+K:Enchant:Creature.nonWall
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | Description$ Enchanted creature gets +1/+0.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of your upkeep, put a +1/+0 counter on enchanted creature. If that creature has three or more +1/+0 counters on it, it deals damage equal to its power to its controller, then destroy that creature and it can't be regenerated.
+SVar:TrigPut:DB$ PutCounter | Defined$ Enchanted | CounterType$ P1P0 | CounterNum$ 1 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ EnchantedController | DamageSource$ Enchanted | NumDmg$ X | ConditionDefined$ Enchanted | ConditionPresent$ Card.counters_GE3_P1P0 | ConditionCompare$ GE1 | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Enchanted | NoRegen$ True | ConditionDefined$ Enchanted | ConditionPresent$ Card.counters_GE3_P1P0 | ConditionCompare$ GE1
+SVar:X:Enchanted$CardPower
+Oracle:Enchant non-Wall creature\nEnchanted creature gets +1/+0.\nAt the beginning of your upkeep, put a +1/+0 counter on enchanted creature. If that creature has three or more +1/+0 counters on it, it deals damage equal to its power to its controller, then destroy that creature and it can't be regenerated.

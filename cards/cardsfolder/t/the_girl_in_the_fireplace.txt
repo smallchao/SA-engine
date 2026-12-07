@@ -1,0 +1,10 @@
+Name:The Girl in the Fireplace
+ManaCost:2 W
+Types:Enchantment Saga
+K:Chapter:3:DBHuman,DBHorse,DBEffect
+SVar:DBHuman:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_human_noble_vanishing_prevent | TokenOwner$ You | SpellDescription$ Create a 1/1 white Human Noble creature token with vanishing 3 and "Prevent all damage that would be dealt to this token."
+SVar:DBHorse:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_horse_doctor_horsemanship | TokenOwner$ You | SpellDescription$ Create a 2/2 white Horse creature token with "Doctors you control have horsemanship."
+SVar:DBEffect:DB$ Effect | Triggers$ TrigTime | Duration$ EndOfTurn | SpellDescription$ Whenever a creature you control deals combat damage to a player this turn, time travel.
+SVar:TrigTime:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | Execute$ DBTravel | TriggerDescription$ Whenever a creature you control deals combat damage to a player this turn, time travel.
+SVar:DBTravel:DB$ TimeTravel
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 1/1 white Human Noble creature token with vanishing 3 and "Prevent all damage that would be dealt to this token."\nII — Create a 2/2 white Horse creature token with "Doctors you control have horsemanship." (They can't be blocked except by creatures with horsemanship.)\nIII — Whenever a creature you control deals combat damage to a player this turn, time travel.

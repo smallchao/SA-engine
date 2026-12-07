@@ -1,0 +1,10 @@
+Name:Disciple of Caelus Nin
+ManaCost:4 W
+Types:Creature Human Wizard
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, starting with you, each player chooses up to five permanents they control. All permanents other than this creature that weren't chosen this way phase out.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ Player | Choices$ Permanent | ControlledByPlayer$ Chooser | Amount$ 5 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBPhase
+SVar:DBPhase:DB$ Phases | AllValid$ Permanent.Other+!IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ CantPhaseIn | ValidCard$ Permanent | Description$ Permanents can't phase in.
+Oracle:When this creature enters, starting with you, each player chooses up to five permanents they control. All permanents other than this creature that weren't chosen this way phase out.\nPermanents can't phase in.

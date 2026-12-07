@@ -1,0 +1,11 @@
+Name:Fight the _____ Fight
+ManaCost:1 G
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSticker | TriggerDescription$ When this Aura enters, you may put a name sticker on it. When you do, enchanted creature fights up to one target creature you don't control.
+SVar:TrigSticker:DB$ PutSticker | Defined$ Self | Kind$ Name | Optional$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionCheckSVar$ StickersPlaced | ConditionSVarCompare$ GE1 | Execute$ DBFight | TriggerDescription$ When you do, enchanted creature fights up to one target creature you don't control.
+SVar:DBFight:DB$ Fight | Defined$ Enchanted | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddToughness$ X | Description$ Enchanted creature gets +0/+2 for each name sticker on this Aura with eight or more letters.
+SVar:X:Count$CardStickers.NameMinLetters.8/Twice
+Oracle:Enchant creature you control\nWhen this Aura enters, you may put a name sticker on it. When you do, enchanted creature fights up to one target creature you don't control.\nEnchanted creature gets +0/+2 for each name sticker on this Aura with eight or more letters.

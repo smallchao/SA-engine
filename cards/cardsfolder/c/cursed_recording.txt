@@ -1,0 +1,11 @@
+Name:Cursed Recording
+ManaCost:2 R R
+Types:Artifact
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast an instant or sorcery spell, put a time counter on this artifact. Then if there are seven or more time counters on it, remove those counters and it deals 20 damage to you.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ 20 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ TIME | CounterNum$ All | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7
+SVar:X:Count$CardCounters.TIME
+A:AB$ DelayedTrigger | Cost$ T | Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | ThisTurn$ True | Execute$ TrigCopy | SpellDescription$ When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Whenever you cast an instant or sorcery spell, put a time counter on this artifact. Then if there are seven or more time counters on it, remove those counters and it deals 20 damage to you.\n{T}: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.

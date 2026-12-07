@@ -1,0 +1,9 @@
+Name:Protector of the Crown
+ManaCost:5 W
+Types:Creature Giant Soldier
+PT:2/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this creature enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt to you is dealt to this creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Self | VarType$ Card
+Oracle:When this creature enters, you become the monarch.\nAll damage that would be dealt to you is dealt to this creature instead.

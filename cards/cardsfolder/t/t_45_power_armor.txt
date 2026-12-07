@@ -1,0 +1,15 @@
+Name:T-45 Power Armor
+ManaCost:2
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this Equipment enters, you get {E}{E} (two energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Equipped creature gets +3/+3 and doesn't untap during its controller's untap step.
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EquippedBy | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Equipped creature doesn't untap during its controller's untap step.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it.
+SVar:TrigPay:AB$ Untap | Cost$ PayEnergy<1> | Defined$ Equipped | SubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ You | Choices$ DBMenace,DBTrample,DBLifelink
+SVar:DBMenace:DB$ PutCounter | Defined$ Equipped | CounterType$ Menace | CounterNum$ 1 | SpellDescription$ Menace
+SVar:DBTrample:DB$ PutCounter | Defined$ Equipped | CounterType$ Trample | CounterNum$ 1 | SpellDescription$ Trample
+SVar:DBLifelink:DB$ PutCounter | Defined$ Equipped | CounterType$ Lifelink | CounterNum$ 1 | SpellDescription$ Lifelink
+K:Equip:3
+Oracle:When this Equipment enters, you get {E}{E} (two energy counters).\nEquipped creature gets +3/+3 and doesn't untap during its controller's untap step.\nAt the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it.\nEquip {3}

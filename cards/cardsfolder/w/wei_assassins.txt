@@ -1,0 +1,9 @@
+Name:Wei Assassins
+ManaCost:3 B B
+Types:Creature Human Soldier Assassin
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, target opponent chooses a creature they control. Destroy that creature.
+SVar:TrigChoose:DB$ ChooseCard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ Creature.ControlledBy Targeted | Amount$ 1 | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ ChosenCard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:When this creature enters, target opponent chooses a creature they control. Destroy that creature.

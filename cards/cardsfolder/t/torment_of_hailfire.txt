@@ -1,0 +1,9 @@
+Name:Torment of Hailfire
+ManaCost:X B B
+Types:Sorcery
+A:SP$ Repeat | RepeatCount$ X | RepeatSubAbility$ DBEach | SpellDescription$ Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSacCheck
+SVar:DBSacCheck:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 0 | UnlessCost$ Sac<1/Permanent.nonLand> | UnlessPayer$ Remembered | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBDiscardOrLose
+SVar:DBDiscardOrLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 3 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Remembered
+SVar:X:Count$xPaid
+Oracle:Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.

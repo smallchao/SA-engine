@@ -1,0 +1,9 @@
+Name:Lavabelly Sliver
+ManaCost:1 R W
+Types:Creature Sliver
+PT:2/2
+S:Mode$ Continuous | Affected$ Sliver.YouCtrl | AddTrigger$ TrigSliver | Description$ Sliver creatures you control have "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life."
+SVar:TrigSliver:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBDamage | TriggerDescription$ When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Player,Planeswalker | NumDmg$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ 1
+Oracle:Sliver creatures you control have "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life."

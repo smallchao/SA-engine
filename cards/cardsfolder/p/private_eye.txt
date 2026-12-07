@@ -1,0 +1,9 @@
+Name:Private Eye
+ManaCost:1 W U
+Types:Creature Homunculus Detective
+PT:3/3
+S:Mode$ Continuous | Affected$ Detective.Other+YouCtrl | AddPower$ 1 | AddToughness$ 1 | Description$ Other Detectives you control get +1/+1.
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigUnblockable | TriggerDescription$ Whenever you draw your second card each turn, target Detective can't be blocked this turn.
+SVar:TrigUnblockable:DB$ Effect | ValidTgts$ Detective | TgtPrompt$ Select target Detective | StaticAbilities$ STUnblockable | RememberObjects$ Targeted
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target Detective can't be blocked this turn.
+Oracle:Other Detectives you control get +1/+1.\nWhenever you draw your second card each turn, target Detective can't be blocked this turn.

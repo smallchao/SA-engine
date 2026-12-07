@@ -1,0 +1,12 @@
+Name:High Marshal Arguel
+ManaCost:1 W B
+Types:Legendary Creature Vampire Knight
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigFast | TriggerDescription$ When High Marshal Arguel dies, conjure a card named Arguel's Blood Fast onto the battlefield and you may transform it. If you control an enchantment named Arguel's Blood Fast and a land named Temple of Aclazotz, instead create two 4/3 white and black Vampire Demon creature tokens with flying.
+SVar:TrigFast:DB$ MakeCard | Conjure$ True | Name$ Arguel's Blood Fast | Zone$ Battlefield | RememberMade$ True | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ0 | SubAbility$ DBTrans
+SVar:DBTrans:DB$ SetState | Defined$ Remembered | Mode$ Transform | Optional$ True | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ0 | SubAbility$ DBTokens
+SVar:DBTokens:DB$ Token | TokenAmount$ 2 | TokenScript$ wb_4_3_vampire_demon_flying | TokenOwner$ You | ConditionCheckSVar$ Both | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Both:Count$Valid Enchantment.namedArguel's Blood Fast+YouCtrl/LimitMax.1/Times.HaveTemple
+SVar:HaveTemple:Count$Valid Land.namedTemple of Aclazotz+YouCtrl/LimitMax.1
+Oracle:When High Marshal Arguel dies, conjure a card named Arguel's Blood Fast onto the battlefield and you may transform it. If you control an enchantment named Arguel's Blood Fast and a land named Temple of Aclazotz, instead create two 4/3 white and black Vampire Demon creature tokens with flying.

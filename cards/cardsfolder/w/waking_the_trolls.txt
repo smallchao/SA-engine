@@ -1,0 +1,10 @@
+Name:Waking the Trolls
+ManaCost:4 R G
+Types:Enchantment Saga
+K:Chapter:3:Trig1,Trig2,Trig3
+SVar:Trig1:DB$ Destroy | ValidTgts$ Land | SpellDescription$ I — Destroy target land.
+SVar:Trig2:DB$ ChangeZone | ValidTgts$ Land | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SpellDescription$ II — Put target land card from a graveyard onto the battlefield under your control.
+SVar:Trig3:DB$ Token | ValidTgts$ Opponent | TokenAmount$ X | TokenScript$ g_4_4_troll_warrior_trample | TokenOwner$ You | SpellDescription$ III — Choose target opponent. If they control fewer lands than you, create a number of 4/4 green Troll Warrior creature tokens with trample equal to the difference.
+SVar:X:Count$Valid Land.YouCtrl/Minus.Y
+SVar:Y:Count$Valid Land.TargetedPlayerCtrl
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy target land.\nII — Put target land card from a graveyard onto the battlefield under your control.\nIII — Choose target opponent. If they control fewer lands than you, create a number of 4/4 green Troll Warrior creature tokens with trample equal to the difference.

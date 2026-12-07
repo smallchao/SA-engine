@@ -1,0 +1,11 @@
+Name:Strutting Turkey
+ManaCost:3 W
+Types:Host Creature Bird
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target creature card with mana value 2 or less from your graveyard. If it has augment, combine it with a host you control. Otherwise, put it onto the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE2 | Origin$ Graveyard | Destination$ Exile | Imprint$ True | SubAbility$ DBChooseHost
+SVar:DBChooseHost:DB$ ChooseCard | Choices$ Creature.Host+YouCtrl | RememberChosen$ True | ConditionDefined$ Imprinted | ConditionPresent$ Card.withAugment | SubAbility$ DBBranch
+SVar:DBBranch:DB$ CombineAugment | DefinedAugment$ Imprinted | DefinedHost$ Remembered | ConditionDefined$ Imprinted | ConditionPresent$ Card.withAugment | SubAbility$ DBElse
+SVar:DBElse:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Battlefield | ConditionDefined$ Imprinted | ConditionPresent$ Card.!withAugment | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:When this creature enters,\nexile target creature card with mana value 2 or less from your graveyard. If it has augment, combine it with a host you control. Otherwise, put it onto the battlefield.

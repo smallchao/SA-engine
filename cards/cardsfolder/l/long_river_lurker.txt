@@ -1,0 +1,14 @@
+Name:Long River Lurker
+ManaCost:2 U
+Types:Creature Frog Scout
+PT:2/3
+K:Ward:1
+S:Mode$ Continuous | Affected$ Frog.YouCtrl+Other | AddKeyword$ Ward:1 | Description$ Other Frogs you control have ward {1}.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When this creature enters, target creature you control can't be blocked this turn. Whenever that creature deals combat damage this turn, you may exile it. If you do, return it to the battlefield under its owner's control.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RememberObjects$ Targeted | StaticAbilities$ STUnblockable | Triggers$ TrigDmg
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature you control can't be blocked this turn.
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.IsRemembered | CombatDamage$ True | TriggerZones$ Command | Execute$ DBExile | TriggerDescription$ Whenever that creature deals combat damage this turn, you may exile it. If you do, return it to the battlefield under its owner's control.
+SVar:DBExile:DB$ ChangeZone | Defined$ TriggeredSource | Origin$ Battlefield | Destination$ Exile | Optional$ True | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Ward {1}\nOther Frogs you control have ward {1}.\nWhen this creature enters, target creature you control can't be blocked this turn. Whenever that creature deals combat damage this turn, you may exile it. If you do, return it to the battlefield under its owner's control.

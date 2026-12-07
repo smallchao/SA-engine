@@ -1,0 +1,7 @@
+Name:Fatal Fissure
+ManaCost:1 B
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | TgtPrompt$ Choose target creature | RememberObjects$ Targeted | Triggers$ TrigDies | SpellDescription$ Choose target creature. When that creature dies this turn, you earthbend 4.
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBEarthbend | TriggerDescription$ When that creature dies this turn, you earthbend 4.
+SVar:DBEarthbend:DB$ Earthbend | Num$ 4 | ValidTgts$ Land.YouCtrl
+Oracle:Choose target creature. When that creature dies this turn, you earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)

@@ -1,0 +1,9 @@
+Name:Entrancing Lyre
+ManaCost:3
+Types:Artifact
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Tap | Cost$ X T | ValidTgts$ Creature.powerLEX | TgtPrompt$ Select target creature with power X or less | SubAbility$ DBLock | SpellDescription$ Tap target creature with power X or less. It doesn't untap during its controller's untap step for as long as this artifact remains tapped.
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ UntilUntaps
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | Layer$ CantHappen | Description$ It doesn't untap during its controller's untap step for as long as this artifact remains tapped.
+SVar:X:Count$xPaid
+Oracle:You may choose not to untap this artifact during your untap step.\n{X}, {T}: Tap target creature with power X or less. It doesn't untap during its controller's untap step for as long as this artifact remains tapped.

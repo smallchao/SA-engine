@@ -1,0 +1,11 @@
+Name:Magmakin Artillerist
+ManaCost:2 R
+Types:Creature Elemental Pirate
+PT:1/4
+T:Mode$ DiscardedAll | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you discard one or more cards, this creature deals that much damage to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:TriggerCount$Amount
+K:Cycling:1 R
+T:Mode$ Cycled | ValidCard$ Card.Self | Execute$ TrigPing | TriggerDescription$ When you cycle this card, it deals 1 damage to each opponent.
+SVar:TrigPing:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
+Oracle:Whenever you discard one or more cards, this creature deals that much damage to each opponent.\nCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, it deals 1 damage to each opponent.

@@ -1,0 +1,14 @@
+Name:Vhal, Scholar of Creation
+ManaCost:2 G U
+Types:Legendary Creature Human Wizard
+PT:4/4
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSpec | TriggerDescription$ When this creature specializes, remove all study counters from it. Seek two creature cards with mana value less than or equal to the number of study counters removed this way. Put one of them onto the battlefield and shuffle the other into your library.
+SVar:TrigSpec:DB$ RemoveCounter | Defined$ Self | CounterType$ STUDY | CounterNum$ All | RememberAmount$ True | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Type$ Creature.cmcLEX | Num$ 2 | RememberFound$ True | SubAbility$ DBChoose
+SVar:X:Count$RememberedNumber
+SVar:DBChoose:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Library | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:When this creature specializes, remove all study counters from it. Seek two creature cards with mana value less than or equal to the number of study counters removed this way. Put one of them onto the battlefield and shuffle the other into your library.\n{T}: Draw a card, then discard a card.

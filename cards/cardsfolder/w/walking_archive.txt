@@ -1,0 +1,11 @@
+Name:Walking Archive
+ManaCost:3
+Types:Artifact Creature Golem
+PT:1/1
+K:Defender
+K:etbCounter:P1P1:1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of each player's upkeep, that player draws a card for each +1/+1 counter on this creature.
+SVar:TrigDraw:DB$ Draw | Defined$ TriggeredPlayer | NumCards$ X
+SVar:X:Count$CardCounters.P1P1
+A:AB$ PutCounter | Cost$ 2 W U | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on this creature.
+Oracle:Defender (This creature can't attack.)\nThis creature enters with a +1/+1 counter on it.\nAt the beginning of each player's upkeep, that player draws a card for each +1/+1 counter on this creature.\n{2}{W}{U}: Put a +1/+1 counter on this creature.

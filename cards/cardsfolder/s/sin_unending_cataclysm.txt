@@ -1,0 +1,16 @@
+Name:Sin, Unending Cataclysm
+ManaCost:5 G U
+Types:Legendary Creature Leviathan Avatar
+PT:5/5
+K:Flying
+K:Trample
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ DBChoose | ReplacementResult$ Updated | Description$ As Sin enters, remove all counters from any number of artifacts, creatures, and enchantments. Sin enters with X +1/+1 counters on it, where X is twice the number of counters removed this way.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Artifact,Creature,Enchantment | ChoiceZone$ Battlefield | MinAmount$ 0 | Amount$ 99 | RememberChosen$ True | SubAbility$ DBRem
+SVar:DBRem:DB$ RemoveCounter | Defined$ Remembered | CounterType$ Any | CounterNum$ All | RememberRemoved$ True | SubAbility$ DBAdd
+SVar:DBAdd:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigMove | TriggerDescription$ When Sin dies, put its counters on target creature you control, then shuffle this card into its owner's library.
+SVar:TrigMove:DB$ MoveCounter | Source$ Self | ValidTgts$ Creature.YouCtrl | CounterType$ Any | CounterNum$ All | SubAbility$ DBShuf
+SVar:DBShuf:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | Shuffle$ True
+Oracle:Flying, trample\nAs Sin enters, remove all counters from any number of artifacts, creatures, and enchantments. Sin enters with X +1/+1 counters on it, where X is twice the number of counters removed this way.\nWhen Sin dies, put its counters on target creature you control, then shuffle this card into its owner's library.

@@ -1,0 +1,9 @@
+Name:Cloak of Confusion
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl:creature you control
+T:Mode$ AttackerUnblocked | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigNoDmg | TriggerDescription$ Whenever enchanted creature attacks and isn't blocked, you may have it assign no combat damage this turn. If you do, defending player discards a card at random.
+SVar:TrigNoDmg:DB$ Effect | RememberObjects$ TriggeredAttacker | StaticAbilities$ STNoDmg | SubAbility$ DBDiscard
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | Description$ This creature assigns no combat damage this turn.
+SVar:DBDiscard:DB$ Discard | Defined$ TriggeredDefendingPlayer | Mode$ Random | NumCards$ 1
+Oracle:Enchant creature you control\nWhenever enchanted creature attacks and isn't blocked, you may have it assign no combat damage this turn. If you do, defending player discards a card at random.

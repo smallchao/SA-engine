@@ -1,0 +1,10 @@
+Name:Worf, Honor-Bound Warrior
+ManaCost:RW RW
+Types:Legendary Creature Klingon Warrior Officer
+PT:1/1
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE8 | Execute$ TrigPump | TriggerDescription$ Whenever you attack while creatures you control have total power 8 or greater, double Worf's power until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +Y
+SVar:X:Count$Valid Creature.YouCtrl$CardPower
+SVar:Y:Count$CardPower
+A:AB$ PutCounter | Cost$ tapXType<2/Artifact;Creature/untapped artifacts and/or creatures you control> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SorcerySpeed$ True | SpellDescription$ Put a +1/+1 counter on Worf. Activate only as a sorcery.
+Oracle:Whenever you attack while creatures you control have total power 8 or greater, double Worf's power until end of turn.\nTap two untapped artifacts and/or creatures you control: Put a +1/+1 counter on Worf. Activate only as a sorcery.

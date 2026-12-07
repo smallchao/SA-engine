@@ -1,0 +1,13 @@
+Name:Spider-Man, To the Rescue
+ManaCost:2 GW
+Types:Legendary Creature Spider Human Hero
+PT:3/2
+K:Flash
+K:Vigilance
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigTap | TriggerDescription$ No One Dies! — When Spider-Man enters, you may tap him. When you do, another target nonattacking creature you control gains indestructible until end of turn.
+SVar:TrigTap:DB$ Tap | Defined$ Self | RememberTapped$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBPump | TriggerDescription$ When you do, another target nonattacking creature you control gains indestructible until end of turn. | SubAbility$ DBCleanup
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl+Other+!attacking | TgtPrompt$ Select another target nonattacking creature you control | KW$ Indestructible
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nVigilance, reach\nNo One Dies! — When Spider-Man enters, you may tap him. When you do, another target nonattacking creature you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

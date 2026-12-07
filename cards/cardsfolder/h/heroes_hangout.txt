@@ -1,0 +1,10 @@
+Name:Heroes' Hangout
+ManaCost:R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDate,DBPatrol
+SVar:DBDate:DB$ Dig | DigNum$ 2 | ChangeNum$ 1 | DestinationZone$ Exile | DestinationZone2$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Date Night — Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until the end of your next turn, you may play that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBPatrol:DB$ Pump | ValidTgts$ Creature | TargetMin$ 1 | TargetMax$ 2 | TgtPrompt$ Select one or two target creatures | NumAtt$ +1 | KW$ First Strike | SpellDescription$ Patrol Night — One or two target creatures each get +1/+0 and gain first strike until end of turn.
+Oracle:Choose one —\n• Date Night — Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.\n• Patrol Night — One or two target creatures each get +1/+0 and gain first strike until end of turn.

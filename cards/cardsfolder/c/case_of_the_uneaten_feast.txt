@@ -1,0 +1,11 @@
+Name:Case of the Uneaten Feast
+ManaCost:W
+Types:Enchantment Case
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever a creature you control enters, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsSolved | CheckSVar$ X | SVarCompare$ GE5 | Execute$ TrigSolve | TriggerDescription$ To solve — You've gained 5 or more life this turn. (If unsolved, solve at the beginning of your end step.)
+SVar:TrigSolve:DB$ AlterAttribute | Defined$ Self | Attributes$ Solved
+SVar:X:PlayerCountPropertyYou$LifeGainedThisTurn
+A:AB$ Effect | Cost$ Sac<1/CARDNAME> | Activation$ Solved | StaticAbilities$ STPlay | SpellDescription$ Solved — Sacrifice this Case: Creature cards in your graveyard gain "You may cast this card from your graveyard" until end of turn.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | ValidSA$ Spell | Description$ Creature cards in your graveyard gain "You may cast this card from your graveyard" until end of turn.
+Oracle:Whenever a creature you control enters, you gain 1 life.\nTo solve — You've gained 5 or more life this turn. (If unsolved, solve at the beginning of your end step.)\nSolved — Sacrifice this Case: Creature cards in your graveyard gain "You may cast this card from your graveyard" until end of turn.

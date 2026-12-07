@@ -1,0 +1,13 @@
+Name:The Eleventh Doctor
+ManaCost:1 W U
+Types:Legendary Creature Time Lord Doctor
+PT:3/2
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ I. AM. TALKING! — Whenever The Eleventh Doctor deals combat damage to a player, you may exile a card from your hand with a number of time counters on it equal to its mana value. If it doesn't have suspend, it gains suspend.
+SVar:TrigExile:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | Chooser$ You | RememberChanged$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend
+SVar:X:Remembered$CardManaCost
+SVar:DBSuspend:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ 2 | ValidTgts$ Creature.powerLE3 | TgtPrompt$ Select target creature with power 3 or less | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | Duration$ EndOfTurn | SpellDescription$ Target creature with power 3 or less can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature with power 3 or less can't be blocked this turn.
+Oracle:I. AM. TALKING! — Whenever The Eleventh Doctor deals combat damage to a player, you may exile a card from your hand with a number of time counters on it equal to its mana value. If it doesn't have suspend, it gains suspend.\n{2}: Target creature with power 3 or less can't be blocked this turn.

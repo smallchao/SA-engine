@@ -1,0 +1,9 @@
+Name:Consider the Prime Directive
+ManaCost:2 U
+Types:Instant
+A:SP$ Charm | Choices$ DBInterfere,DBObserve
+SVar:DBInterfere:DB$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ 3 | UnlessPayer$ TargetedController | SpellDescription$ Interfere — Counter target spell unless its controller pays {3}.
+SVar:DBObserve:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | SubAbility$ DBStun | SpellDescription$ Observe — Tap up to one target creature and put a stun counter on it. Draw a card.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Choose one —\n• Interfere — Counter target spell unless its controller pays {3}.\n• Observe — Tap up to one target creature and put a stun counter on it. Draw a card. (If a permanent with a stun counter would become untapped, remove one from it instead.)

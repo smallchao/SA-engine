@@ -1,0 +1,11 @@
+Name:Soulfire Grand Master
+ManaCost:1 W
+Types:Creature Human Monk
+PT:2/2
+K:Lifelink
+S:Mode$ Continuous | Affected$ Instant.YouCtrl,Sorcery.YouCtrl | AffectedZone$ Stack | AddKeyword$ Lifelink | Description$ Instant and sorcery spells you control have lifelink.
+A:AB$ Effect | Cost$ 2 UR UR | ReplacementEffects$ RHand | SpellDescription$ The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves.
+SVar:RHand:Event$ Moved | ValidCard$ Instant.wasCastFromYourHandByYou,Sorcery.wasCastFromYourHandByYou | Origin$ Stack | Destination$ Graveyard | ReplaceWith$ DBHand | Description$ The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves.
+SVar:DBHand:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Hand | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Lifelink\nInstant and sorcery spells you control have lifelink.\n{2}{U/R}{U/R}: The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves.

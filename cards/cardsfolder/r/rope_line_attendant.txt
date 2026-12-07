@@ -1,0 +1,9 @@
+Name:Rope Line Attendant
+ManaCost:G W
+Types:Creature Cat Citizen
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAnim | TriggerDescription$ When Rope Line Attendant enters the battlefield, creature cards in your hand perpetually gain "When this creature enters the battlefield, create a 1/1 green and white Citizen creature token."
+SVar:TrigAnim:DB$ AnimateAll | ValidCards$ Creature.YouOwn | Zone$ Hand | Duration$ Perpetual | Triggers$ TrigTok
+SVar:TrigTok:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBTok | TriggerDescription$ When this creature enters the battlefield, create a 1/1 green and white Citizen creature token.
+SVar:DBTok:DB$ Token | TokenAmount$ 1 | TokenScript$ gw_1_1_citizen | TokenOwner$ You
+Oracle:When Rope Line Attendant enters the battlefield, creature cards in your hand perpetually gain "When this creature enters the battlefield, create a 1/1 green and white Citizen creature token."

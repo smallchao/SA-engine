@@ -1,0 +1,7 @@
+Name:Selvala's Stampede
+ManaCost:4 G G
+Types:Sorcery
+A:SP$ Vote | Defined$ Player | Choices$ DBWild,DBFree | EachVote$ True | SpellDescription$ Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.
+SVar:DBWild:DB$ DigUntil | Valid$ Creature | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True | SpellDescription$ Wild
+SVar:DBFree:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Permanent.YouOwn | ChangeNum$ 1 | Mandatory$ False | SpellDescription$ Free
+Oracle:Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.

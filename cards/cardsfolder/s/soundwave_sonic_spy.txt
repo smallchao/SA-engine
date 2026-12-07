@@ -1,0 +1,26 @@
+Name:Soundwave, Sonic Spy
+ManaCost:1 W U B
+Types:Legendary Artifact Creature Robot
+PT:5/4
+K:More Than Meets the Eye:2 W U B
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.token+YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever one or more creature tokens you control deal combat damage to a player, exile target instant or sorcery card with mana value equal to the damage dealt from their graveyard. Copy it. You may cast the copy without paying its mana cost. If you do, convert Soundwave.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Instant.cmcEQX,Sorcery.cmcEQX | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:X:TriggerCount$DamageAmount
+SVar:DBPlay:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBConv
+SVar:DBConv:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ P | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:P:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {2}{W}{U}{B} (You may cast this card converted for {2}{W}{U}{B}.)\nWhenever one or more creature tokens you control deal combat damage to a player, exile target instant or sorcery card with mana value equal to the damage dealt from their graveyard. Copy it. You may cast the copy without paying its mana cost. If you do, convert Soundwave.
+ALTERNATE
+Name:Soundwave, Superior Captain
+ManaCost:no cost
+Types:Legendary Artifact
+Colors:white,blue,black
+T:Mode$ SpellCast | ValidCard$ Card.cmcM21 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOdd | TriggerDescription$ Whenever you cast a spell with an odd mana value, convert Soundwave. If you do, create Ravage, a legendary 3/3 black Robot artifact creature token with menace and deathtouch.
+SVar:TrigOdd:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBRavage
+SVar:DBRavage:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_a_robot_ravage | TokenOwner$ You
+T:Mode$ SpellCast | ValidCard$ Card.cmcM20 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEven | TriggerDescription$ Whenever you cast a spell with an even mana value, convert Soundwave. If you do, create Laserbeak, a legendary 2/2 blue Robot artifact creature token with flying and hexproof.
+SVar:TrigEven:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBLaser
+SVar:DBLaser:DB$ Token | TokenAmount$ 1 | TokenScript$ u_2_2_a_robot_laserbeak | TokenOwner$ You
+Oracle:Whenever you cast a spell with an odd mana value, convert Soundwave. If you do, create Ravage, a legendary 3/3 black Robot artifact creature token with menace and deathtouch.\nWhenever you cast a spell with an even mana value, convert Soundwave. If you do, create Laserbeak, a legendary 2/2 blue Robot artifact creature token with flying and hexproof.

@@ -1,0 +1,13 @@
+Name:Construct a Cosmic Cube
+ManaCost:2 B
+Types:Enchantment Plan
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace and put a plan counter on this enchantment.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_1_villain_menace | TokenOwner$ You | SubAbility$ DBPlan
+SVar:DBPlan:DB$ PutCounter | Defined$ Self | CounterType$ PLAN | CounterNum$ 1
+T:Mode$ CounterAdded | ValidCard$ Card.Self | CounterType$ PLAN | CheckSVar$ X | SVarCompare$ EQ7 | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When the seventh plan counter is put on this enchantment, sacrifice it. When you do, you control target opponent during their next turn. (You see all cards that player could see and make all decisions for them.)
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ TrigControl | TriggerDescription$ When you do, you control target opponent during their next turn. | SubAbility$ DBCleanup
+SVar:TrigControl:DB$ ControlPlayer | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Controller$ You
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardCounters.PLAN
+Oracle:Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace and put a plan counter on this enchantment.\nWhen the seventh plan counter is put on this enchantment, sacrifice it. When you do, you control target opponent during their next turn. (You see all cards that player could see and make all decisions for them.)

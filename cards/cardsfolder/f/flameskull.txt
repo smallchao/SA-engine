@@ -1,0 +1,13 @@
+Name:Flameskull
+ManaCost:1 R R
+Types:Creature Skeleton
+PT:3/1
+K:Flying
+S:Mode$ CantBlockBy | ValidBlocker$ Card.Self | Description$ This creature can't block.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Rejuvenation — When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards. (If you cast Flameskull this way, you can't play the other card, and vice versa.)
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the end of your next turn, you may play one of those cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nThis creature can't block.\nRejuvenation — When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards. (If you cast Flameskull this way, you can't play the other card, and vice versa.)

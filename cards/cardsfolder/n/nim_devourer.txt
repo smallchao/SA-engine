@@ -1,0 +1,9 @@
+Name:Nim Devourer
+ManaCost:3 B B
+Types:Creature Zombie
+PT:4/1
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | Description$ This creature gets +1/+0 for each artifact you control.
+SVar:X:Count$Valid Artifact.YouCtrl
+A:AB$ ChangeZone | Cost$ B B | Origin$ Graveyard | Destination$ Battlefield | ActivationZone$ Graveyard | Defined$ Self | PlayerTurn$ True | ActivationPhases$ Upkeep | SubAbility$ DBSac | SpellDescription$ Return this card from your graveyard to the battlefield, then sacrifice a creature. Activate only during your upkeep.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature | Amount$ 1
+Oracle:This creature gets +1/+0 for each artifact you control.\n{B}{B}: Return this card from your graveyard to the battlefield, then sacrifice a creature. Activate only during your upkeep.

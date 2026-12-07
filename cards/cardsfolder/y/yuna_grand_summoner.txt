@@ -1,0 +1,14 @@
+Name:Yuna, Grand Summoner
+ManaCost:1 G W U
+Types:Legendary Creature Human Cleric
+PT:1/5
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBNext | SpellDescription$ Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.
+SVar:DBNext:DB$ Effect | Triggers$ TCast | Duration$ UntilEndOfTurn
+SVar:TCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | OneOff$ True | Execute$ TrigETB | TriggerDescription$ When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.
+SVar:TrigETB:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RECounter | Duration$ UntilEndOfTurn
+SVar:RECounter:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBAddCounters | ActiveZones$ Command | Description$ That creature enters with two additional +1/+1 counters on it.
+SVar:DBAddCounters:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Permanent.Other+YouCtrl | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | OptionalDecider$ You | Execute$ TrigMove | TriggerDescription$ Whenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.
+SVar:TrigMove:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggeredCard$CardCounters.ALL
+Oracle:Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.\nWhenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.

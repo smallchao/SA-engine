@@ -1,0 +1,13 @@
+Name:Mishra's Command
+ManaCost:X R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDiscard,DBCreature,DBWalker,DBPump | CharmNum$ 2
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | Mode$ TgtChoose | UpTo$ True | NumCards$ X | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way.
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCreature:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ X | SpellDescription$ This spell deals X damage to target creature.
+SVar:DBWalker:DB$ DealDamage | ValidTgts$ Planeswalker | NumDmg$ X | SpellDescription$ This spell deals X damage to target planeswalker.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ +X | KW$ Haste | SpellDescription$ Target creature gets +X/+0 and gains haste until end of turn.
+SVar:X:Count$xPaid
+SVar:Y:Remembered$Amount
+Oracle:Choose two —\n• Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way.\n• This spell deals X damage to target creature.\n• This spell deals X damage to target planeswalker.\n• Target creature gets +X/+0 and gains haste until end of turn.

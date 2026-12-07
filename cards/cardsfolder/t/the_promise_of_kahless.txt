@@ -1,0 +1,7 @@
+Name:The Promise of Kahless
+ManaCost:4 B
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Klingon,Warrior | Optional$ True | RememberSacrificed$ True | SubAbility$ DBReturn | SpellDescription$ You may sacrifice a Klingon or Warrior. If you do, return all other Klingon and Warrior creature cards from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Creature.Klingon+YouOwn+!IsRemembered,Creature.Warrior+YouOwn+!IsRemembered | Origin$ Graveyard | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may sacrifice a Klingon or Warrior. If you do, return all other Klingon and Warrior creature cards from your graveyard to the battlefield.

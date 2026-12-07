@@ -1,0 +1,10 @@
+Name:The First Eruption
+ManaCost:2 R
+Types:Enchantment Saga
+K:Chapter:3:DBDmg,DBMana,DBSac
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.withoutFlying | NumDmg$ 1 | SpellDescription$ This Saga deals 1 damage to each creature without flying.
+SVar:DBMana:DB$ Mana | Produced$ R | Amount$ 2 | SpellDescription$ Add {R}{R}.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Mountain | RememberSacrificed$ True | SubAbility$ DBDmg3 | SpellDescription$ Sacrifice a Mountain. If you do, this Saga deals 3 damage to each creature.
+SVar:DBDmg3:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga deals 1 damage to each creature without flying.\nII — Add {R}{R}.\nIII — Sacrifice a Mountain. If you do, this Saga deals 3 damage to each creature.

@@ -1,0 +1,15 @@
+Name:Bloodrage Alpha
+ManaCost:3 R
+Types:Creature Wolf
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBFight,DBBoon
+SVar:DBFight:DB$ Fight | ValidTgts$ Wolf.Other+YouCtrl,Werewolf.Other+YouCtrl | TgtPrompt$ Select another target Wolf or Werewolf you control | SubAbility$ DBFight2 | SpellDescription$ Another target Wolf or Werewolf you control fights target creature you don't control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature you don't control
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent | SpellDescription$ You get a one-time boon with "When you cast a Wolf or Werewolf spell, it gains 'When this creature enters, it fights up to one target creature you don't control.'"
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Wolf,Werewolf | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBGrant | TriggerDescription$ When you cast a Wolf or Werewolf spell, it gains "When this creature enters, it fights up to one target creature you don't control."
+SVar:DBGrant:DB$ Effect | RememberObjects$ TriggeredCard | StaticAbilities$ STTrig | Duration$ Permanent | ExileOnMoved$ Stack
+SVar:STTrig:Mode$ Continuous | Affected$ Card.IsRemembered | AddTrigger$ TrigETBFight | EffectZone$ Command
+SVar:TrigETBFight:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBETBFight | TriggerDescription$ When this creature enters, it fights up to one target creature you don't control.
+SVar:DBETBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
+Oracle:When this creature enters, choose one —\n• Another target Wolf or Werewolf you control fights target creature you don't control.\n• You get a one-time boon with "When you cast a Wolf or Werewolf spell, it gains 'When this creature enters, it fights up to one target creature you don't control.'"

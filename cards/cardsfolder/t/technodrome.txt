@@ -1,0 +1,11 @@
+Name:Technodrome
+ManaCost:2
+Types:Artifact Creature Construct
+PT:3/3
+K:Reach
+K:Trample
+S:Mode$ CantAttack | ValidCard$ Card.Self | IsPresent$ Card.Self+powerLE5 | Description$ This creature can't attack or block unless its power is 6 or greater.
+S:Mode$ CantBlockBy | ValidBlocker$ Card.Self | IsPresent$ Card.Self+powerLE5 | Secondary$ True | Description$ This creature can't attack or block unless its power is 6 or greater.
+A:AB$ Draw | Cost$ T Sac<1/Artifact.Other/another artifact> | Defined$ You | NumCards$ 1 | SubAbility$ DBCounter | SpellDescription$ Draw a card. Put a +1/+1 counter on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Reach, trample\nThis creature can't attack or block unless its power is 6 or greater.\n{T}, Sacrifice another artifact: Draw a card. Put a +1/+1 counter on this creature.

@@ -1,0 +1,9 @@
+Name:Savage Thallid
+ManaCost:3 G G
+Types:Creature Fungus
+PT:5/2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSpore | TriggerDescription$ At the beginning of your upkeep, put a spore counter on this creature.
+SVar:TrigSpore:DB$ PutCounter | Defined$ Self | CounterType$ SPORE | CounterNum$ 1
+A:AB$ Token | Cost$ SubCounter<3/SPORE> | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You | SpellDescription$ Create a 1/1 green Saproling creature token.
+A:AB$ Regenerate | Cost$ Sac<1/Saproling> | ValidTgts$ Fungus | SpellDescription$ Regenerate target Fungus.
+Oracle:At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\nSacrifice a Saproling: Regenerate target Fungus.

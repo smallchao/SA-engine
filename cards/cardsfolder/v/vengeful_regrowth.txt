@@ -1,0 +1,9 @@
+Name:Vengeful Regrowth
+ManaCost:4 G G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Land.YouOwn | TgtPrompt$ Select up to three target land cards in your graveyard | TargetMin$ 0 | TargetMax$ 3 | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | RememberChanged$ True | SubAbility$ DBToken | SpellDescription$ Return up to three target land cards from your graveyard to the battlefield tapped. Create that many 4/2 green Plant Warrior creature tokens with reach.
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ g_4_2_plant_warrior_reach | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Flashback:6 G G
+Oracle:Return up to three target land cards from your graveyard to the battlefield tapped. Create that many 4/2 green Plant Warrior creature tokens with reach.\nFlashback {6}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

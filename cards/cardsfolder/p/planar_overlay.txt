@@ -1,0 +1,12 @@
+Name:Planar Overlay
+ManaCost:2 U
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPlains | SubAbility$ DBReturn | SpellDescription$ Each player chooses a land they control of each basic land type. Return those lands to their owners' hands.
+SVar:DBPlains:DB$ ChooseCard | Defined$ Remembered | Choices$ Land.Plains | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBIsland
+SVar:DBIsland:DB$ ChooseCard | Defined$ Remembered | Choices$ Land.Island | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBSwamp
+SVar:DBSwamp:DB$ ChooseCard | Defined$ Remembered | Choices$ Land.Swamp | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBMountain
+SVar:DBMountain:DB$ ChooseCard | Defined$ Remembered | Choices$ Land.Mountain | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBForest
+SVar:DBForest:DB$ ChooseCard | Defined$ Remembered | Choices$ Land.Forest | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 1 | ImprintChosen$ True
+SVar:DBReturn:DB$ ChangeZone | Defined$ Imprinted | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Each player chooses a land they control of each basic land type. Return those lands to their owners' hands.

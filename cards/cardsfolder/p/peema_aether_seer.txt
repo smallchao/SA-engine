@@ -1,0 +1,9 @@
+Name:Peema Aether-Seer
+ManaCost:3 G
+Types:Creature Elf Druid
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get an amount of {E} (energy counters) equal to the greatest power among creatures you control.
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ X
+SVar:X:Count$Valid Creature.YouCtrl$GreatestCardPower
+A:AB$ MustBlock | Cost$ PayEnergy<3> | ValidTgts$ Creature | SpellDescription$ Target creature blocks this turn if able.
+Oracle:When this creature enters, you get an amount of {E} (energy counters) equal to the greatest power among creatures you control.\nPay {E}{E}{E}: Target creature blocks this turn if able.

@@ -1,0 +1,9 @@
+Name:Boneyard Aberration
+ManaCost:4 B
+Types:Creature Skeleton Dog
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Boneyard Aberration dies, exile it. If you do, conjure three cards named Reassembling Skeleton into your graveyard.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Name$ Reassembling Skeleton | Amount$ 3 | Zone$ Graveyard | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Boneyard Aberration dies, exile it. If you do, conjure three cards named Reassembling Skeleton into your graveyard.

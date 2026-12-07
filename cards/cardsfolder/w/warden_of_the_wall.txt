@@ -1,0 +1,9 @@
+Name:Warden of the Wall
+ManaCost:3
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+S:Mode$ Continuous | Affected$ Card.Self | CheckSVar$ OppTurn | SVarCompare$ GE1 | AddType$ Creature,Gargoyle | SetPower$ 2 | SetToughness$ 3 | AddKeyword$ Flying | Description$ During turns other than yours, this artifact is a 2/3 Gargoyle artifact creature with flying.
+SVar:OppTurn:Count$Valid Player.Opponent+ActivePlayer
+Oracle:This artifact enters tapped.\n{T}: Add {C}.\nDuring turns other than yours, this artifact is a 2/3 Gargoyle artifact creature with flying.

@@ -1,0 +1,8 @@
+Name:Stone of Erech
+ManaCost:1
+Types:Legendary Artifact
+R:Event$ Moved | ValidCard$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | ActiveZones$ Battlefield | Description$ If a creature an opponent controls would die, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+A:AB$ ChangeZoneAll | Cost$ 2 T Sac<1/CARDNAME> | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBDraw | SpellDescription$ Exile target player's graveyard. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:If a creature an opponent controls would die, exile it instead.\n{2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card.

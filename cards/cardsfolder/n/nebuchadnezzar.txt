@@ -1,0 +1,10 @@
+Name:Nebuchadnezzar
+ManaCost:3 U B
+Types:Legendary Creature Human Wizard
+PT:3/3
+A:AB$ NameCard | Cost$ X T | PlayerTurn$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBReveal | SpellDescription$ Choose a card name. Target opponent reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way. Activate only during your turn.
+SVar:DBReveal:DB$ Reveal | Defined$ Targeted | NumCards$ X | Random$ True | RememberRevealed$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | Mode$ Defined | DefinedCards$ Remembered.namedChosenName | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:{X}, {T}: Choose a card name. Target opponent reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way. Activate only during your turn.

@@ -1,0 +1,15 @@
+Name:Chandra, Chill of Compliance
+ManaCost:1 U U
+Types:Legendary Planeswalker Chandra
+Loyalty:3
+A:AB$ Surveil | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Amount$ 1 | RememberMoved$ True | SubAbility$ DBHand | SpellDescription$ Surveil 1. If you put a noncreature, nonland card into your graveyard this way, put that card into your hand.
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card.nonCreature+nonLand | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Mana | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Produced$ U | RestrictValid$ Spell.nonCreature | SpellDescription$ Add {U}. Spend this mana only to cast a noncreature spell.
+A:AB$ Tap | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact,Creature | SubAbility$ DBStun | SpellDescription$ Tap target artifact or creature. Put X stun counters on it.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ X
+SVar:X:Count$xPaid
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Chandra, Chill of Compliance | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever you cast a spell, draw a card."
+SVar:TrigEmblem:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigEmblemDraw | TriggerDescription$ Whenever you cast a spell, draw a card.
+SVar:TrigEmblemDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:[+1]: Surveil 1. If you put a noncreature, nonland card into your graveyard this way, put that card into your hand.\n[+1]: Add {U}. Spend this mana only to cast a noncreature spell.\n[−X]: Tap target artifact or creature. Put X stun counters on it.\n[−6]: You get an emblem with "Whenever you cast a spell, draw a card."

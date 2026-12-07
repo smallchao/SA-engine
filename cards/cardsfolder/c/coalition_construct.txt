@@ -1,0 +1,11 @@
+Name:Coalition Construct
+ManaCost:3
+Types:Artifact Creature Construct
+PT:2/2
+K:ETBReplacement:Other:ChooseCT
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature | SpellDescription$ As Coalition Construct enters, choose a creature type.
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ ChosenType | Description$ Coalition Construct is the chosen type in addition to its other types.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When Coalition Construct enters, other creatures you control of the chosen type and creature cards of that type in your hand perpetually get +1/+1.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Other+YouCtrl+ChosenType | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Battlefield | SubAbility$ DBPumpHand
+SVar:DBPumpHand:DB$ PumpAll | ValidCards$ Creature.YouOwn+ChosenType | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Hand
+Oracle:As Coalition Construct enters, choose a creature type.\nCoalition Construct is the chosen type in addition to its other types.\nWhen Coalition Construct enters, other creatures you control of the chosen type and creature cards of that type in your hand perpetually get +1/+1.

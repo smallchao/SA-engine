@@ -1,0 +1,10 @@
+Name:Myrkul's Edict
+ManaCost:1 B
+Types:Sorcery
+A:SP$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBOne,10-19:DBEach,20:DBMost | SpellDescription$ Roll a d20.
+SVar:DBOne:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBSacOne | SpellDescription$ 1-9 | Choose an opponent. That player sacrifices a creature of their choice.
+SVar:DBSacOne:DB$ Sacrifice | Defined$ ChosenPlayer | SacValid$ Creature
+SVar:DBEach:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | SpellDescription$ 10-19 | Each opponent sacrifices a creature of their choice.
+SVar:DBMost:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSacMost | SpellDescription$ 20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls.
+SVar:DBSacMost:DB$ Sacrifice | Defined$ Player.IsRemembered | SacValid$ Creature.greatestPowerControlledByRemembered
+Oracle:Roll a d20.\n1—9 | Choose an opponent. That player sacrifices a creature of their choice.\n10—19 | Each opponent sacrifices a creature of their choice.\n20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls.

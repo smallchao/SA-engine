@@ -1,0 +1,16 @@
+Name:Wernog, Rider's Chaplain
+ManaCost:W B
+Types:Legendary Creature Human
+PT:1/2
+K:Partner:Friends forever
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOpp | TriggerDescription$ When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigOpp | TriggerDescription$ When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.
+SVar:TrigOpp:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBOppChoice | SubAbility$ DBYouInv
+SVar:DBOppChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBOppInv,DBOppLose
+SVar:DBOppInv:DB$ Investigate | Defined$ Remembered | SubAbility$ DBMark | SpellDescription$ Investigate.
+SVar:DBMark:DB$ Effect | RememberObjects$ Remembered
+SVar:DBOppLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 1 | SpellDescription$ Lose 1 life.
+SVar:DBYouInv:DB$ Investigate | Defined$ You | Num$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Player.IsRemembered/Plus.1
+Oracle:When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.\nPartner—Friends forever (You can have two commanders if both have this ability.)

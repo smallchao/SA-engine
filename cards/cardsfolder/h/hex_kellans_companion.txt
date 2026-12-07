@@ -1,0 +1,13 @@
+Name:Hex, Kellan's Companion
+ManaCost:1 G
+Types:Legendary Creature Dog
+PT:1/1
+K:Haste
+T:Mode$ SpellCast | ValidCard$ Card.Adventure | ValidActivatingPlayer$ You | TriggerZones$ Battlefield,Exile | Execute$ TrigBuff | TriggerDescription$ Whenever you cast an Adventure spell, if Hex, Kellan's Companion is on the battlefield or in exile, it perpetually gets +1/+1. Then if it's on the battlefield, exile it with a fetch counter on it.
+SVar:TrigBuff:DB$ Pump | Defined$ Self | NumAtt$ 1 | NumDef$ 1 | Duration$ Perpetual | PumpZone$ Battlefield,Exile | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBFetch
+SVar:DBFetch:DB$ PutCounter | Defined$ Remembered | CounterType$ FETCH | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Exile | IsPresent$ Card.Self+counters_GE1_FETCH | Execute$ TrigReturn | TriggerDescription$ Whenever you cast a spell from exile, if Hex is in exile with a fetch counter on it, put it onto the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:Haste\nWhenever you cast an Adventure spell, if Hex, Kellan's Companion is on the battlefield or in exile, it perpetually gets +1/+1. Then if it's on the battlefield, exile it with a fetch counter on it.\nWhenever you cast a spell from exile, if Hex is in exile with a fetch counter on it, put it onto the battlefield.

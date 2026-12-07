@@ -1,0 +1,9 @@
+Name:Rabid Attack
+ManaCost:1 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ X | NumAtt$ +1 | SubAbility$ DBGrant | SpellDescription$ Until end of turn, any number of target creatures you control each get +1/+0 and gain "When this creature dies, draw a card."
+SVar:X:Count$Valid Creature.YouCtrl
+SVar:DBGrant:DB$ Animate | Defined$ Targeted | Triggers$ TrigDies | Duration$ UntilEndOfTurn
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature dies, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Until end of turn, any number of target creatures you control each get +1/+0 and gain "When this creature dies, draw a card."

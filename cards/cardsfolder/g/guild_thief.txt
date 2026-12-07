@@ -1,0 +1,9 @@
+Name:Guild Thief
+ManaCost:1 U
+Types:Creature Orc Rogue
+PT:1/1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Effect | Cost$ 3 U | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn | PrecostDesc$ Cunning Action — | SpellDescription$ This creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature | Description$ This creature can't be blocked this turn.
+Oracle:Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nCunning Action — {3}{U}: This creature can't be blocked this turn.

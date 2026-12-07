@@ -1,0 +1,10 @@
+Name:Kosei, Penitent Warlord
+ManaCost:1 G G
+Types:Legendary Creature Ogre Samurai
+PT:0/5
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+enchanted+equipped+HasCounters | AddTrigger$ TrigKosei | Description$ As long as Kosei is enchanted, equipped, and has a counter on it, Kosei has "Whenever Kosei deals combat damage to an opponent, you draw that many cards and Kosei deals that much damage to each other opponent."
+SVar:TrigKosei:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever Kosei deals combat damage to an opponent, you draw that many cards and Kosei deals that much damage to each other opponent.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ OppNonTriggeredTarget | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:As long as Kosei is enchanted, equipped, and has a counter on it, Kosei has "Whenever Kosei deals combat damage to an opponent, you draw that many cards and Kosei deals that much damage to each other opponent."

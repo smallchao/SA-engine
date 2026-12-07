@@ -1,0 +1,9 @@
+Name:Sanity Grinding
+ManaCost:U U U
+Types:Sorcery
+A:SP$ PeekAndReveal | PeekAmount$ 10 | RememberRevealed$ True | SubAbility$ DBMill | SpellDescription$ Chroma — Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target opponent mills a card. Then put the cards you revealed this way on the bottom of your library in any order.
+SVar:DBMill:DB$ Mill | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ X | SubAbility$ DBBottom
+SVar:X:Remembered$ChromaSource.Blue
+SVar:DBBottom:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Chroma — Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target opponent mills a card. Then put the cards you revealed this way on the bottom of your library in any order.

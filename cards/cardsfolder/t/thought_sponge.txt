@@ -1,0 +1,11 @@
+Name:Thought Sponge
+ManaCost:3 U
+Types:Creature Sponge
+PT:1/1
+K:Flash
+K:etbCounter:P1P1:X:no Condition:This creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.
+SVar:X:PlayerCountOpponents$HighestCardsDrawn
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature dies, draw cards equal to its power.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ Y
+SVar:Y:TriggeredCard$CardPower
+Oracle:Flash\nThis creature enters with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn.\nWhen this creature dies, draw cards equal to its power.

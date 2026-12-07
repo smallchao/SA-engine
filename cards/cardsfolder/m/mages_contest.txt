@@ -1,0 +1,9 @@
+Name:Mages' Contest
+ManaCost:1 R R
+Types:Instant
+A:SP$ BidLife | ValidTgts$ Card | TgtZone$ Stack | TargetType$ Spell | TgtPrompt$ Select target spell | StartBidding$ 1 | OtherBidder$ TargetedController | BidSubAbility$ DBLose | SpellDescription$ You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell.
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | SubAbility$ DBCounter
+SVar:DBCounter:DB$ Counter | Defined$ Targeted | ConditionDefined$ Remembered | ConditionPresent$ Player.You | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ChosenNumber
+Oracle:You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell.

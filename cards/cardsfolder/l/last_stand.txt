@@ -1,0 +1,15 @@
+Name:Last Stand
+ManaCost:W U B R G
+Types:Sorcery
+A:SP$ LoseLife | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | LifeAmount$ A | SubAbility$ DBDmg | SpellDescription$ Target opponent loses 2 life for each Swamp you control. Last Stand deals damage to target creature equal to the number of Mountains you control. Create a 1/1 green Saproling creature token for each Forest you control. You gain 2 life for each Plains you control. Draw a card for each Island you control, then discard that many cards.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ B | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ C | TokenScript$ g_1_1_saproling | TokenOwner$ You | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ D | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ F | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ F | Mode$ TgtChoose
+SVar:A:Count$Valid Swamp.YouCtrl/Times.2
+SVar:B:Count$Valid Mountain.YouCtrl
+SVar:C:Count$Valid Forest.YouCtrl
+SVar:D:Count$Valid Plains.YouCtrl/Times.2
+SVar:F:Count$Valid Island.YouCtrl
+Oracle:Target opponent loses 2 life for each Swamp you control. Last Stand deals damage to target creature equal to the number of Mountains you control. Create a 1/1 green Saproling creature token for each Forest you control. You gain 2 life for each Plains you control. Draw a card for each Island you control, then discard that many cards.

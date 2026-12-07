@@ -1,0 +1,8 @@
+Name:Words of Waste
+ManaCost:2 B
+Types:Enchantment
+A:AB$ Effect | Cost$ 1 | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, each opponent discards a card instead.
+SVar:RDraw:Event$ Draw | ValidPlayer$ You | ReplaceWith$ DBDiscard | Description$ The next time you would draw a card this turn, each opponent discards a card instead.
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{1}: The next time you would draw a card this turn, each opponent discards a card instead.

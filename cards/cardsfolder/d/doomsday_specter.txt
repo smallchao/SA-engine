@@ -1,0 +1,10 @@
+Name:Doomsday Specter
+ManaCost:2 U B
+Types:Creature Specter
+PT:2/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return a blue or black creature you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.Blue+YouCtrl,Creature.Black+YouCtrl | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever this creature deals combat damage to a player, look at that player's hand and choose a card from it. The player discards that card.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredTarget | Mode$ RevealYouChoose | NumCards$ 1
+Oracle:Flying\nWhen this creature enters, return a blue or black creature you control to its owner's hand.\nWhenever this creature deals combat damage to a player, look at that player's hand and choose a card from it. The player discards that card.

@@ -1,0 +1,17 @@
+Name:Midgar, City of Mako
+ManaCost:no cost
+Types:Land Town
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+AlternateMode:Adventure
+Oracle:This land enters tapped.\n{T}: Add {B}.
+ALTERNATE
+Name:Reactor Raid
+ManaCost:2 B
+Types:Sorcery Adventure
+Colors:colorless
+A:SP$ Sacrifice | SacValid$ Artifact,Creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ You may sacrifice an artifact or creature. If you do, draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may sacrifice an artifact or creature. If you do, draw two cards. (Then exile this card. You may play the land later from exile.)

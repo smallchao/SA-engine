@@ -1,0 +1,15 @@
+Name:Conclave Sledge-Captain
+ManaCost:5 G
+Types:Creature Elephant Soldier
+PT:4/4
+K:Backup:1:DBGrant
+K:Backup:1:DBGrant
+K:Backup:1:DBGrant
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+SVar:TrigCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+SVar:DBGrant:DB$ Animate | Keywords$ Trample | Triggers$ TrigGrant | Duration$ UntilEndOfTurn
+SVar:TrigGrant:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigGrantCounters | TriggerDescription$ Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+SVar:TrigGrantCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+Oracle:Backup 1, backup 1, backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn. Each backup ability triggers separately.)\nTrample\nWhenever this creature deals combat damage to a player, put that many +1/+1 counters on it.

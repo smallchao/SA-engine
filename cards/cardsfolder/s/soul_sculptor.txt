@@ -1,0 +1,9 @@
+Name:Soul Sculptor
+ManaCost:2 W
+Types:Creature Human
+PT:1/1
+A:AB$ Effect | Cost$ 1 W T | ValidTgts$ Creature | RememberObjects$ Targeted | StaticAbilities$ STEnc | Triggers$ TrigCast | Duration$ Permanent | SpellDescription$ Target creature becomes an enchantment and loses all abilities until a player casts a creature spell.
+SVar:STEnc:Mode$ Continuous | Affected$ Card.IsRemembered | AddType$ Enchantment | RemoveCardTypes$ True | RemoveAllAbilities$ True
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Creature | TriggerZones$ Command | Execute$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{1}{W}, {T}: Target creature becomes an enchantment and loses all abilities until a player casts a creature spell.

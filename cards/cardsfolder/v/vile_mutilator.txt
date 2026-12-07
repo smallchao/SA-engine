@@ -1,0 +1,11 @@
+Name:Vile Mutilator
+ManaCost:5 B B
+Types:Creature Demon
+PT:6/5
+A:SP$ PermanentCreature | Cost$ 5 B B Sac<1/Creature,Enchantment/creature or enchantment>
+K:Flying
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac1 | TriggerDescription$ When this creature enters, each opponent sacrifices a nontoken enchantment of their choice, then sacrifices a nontoken creature of their choice.
+SVar:TrigSac1:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Enchantment.nonToken | SubAbility$ TrigSac2
+SVar:TrigSac2:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature.nonToken
+Oracle:As an additional cost to cast this spell, sacrifice a creature or enchantment.\nFlying, trample\nWhen this creature enters, each opponent sacrifices a nontoken enchantment of their choice, then sacrifices a nontoken creature of their choice.

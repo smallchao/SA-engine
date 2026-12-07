@@ -1,0 +1,11 @@
+Name:Forgefire Automaton
+ManaCost:7
+Types:Artifact Creature Construct
+PT:8/5
+K:Prototype:2 B:3:2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your upkeep, return target creature card with power less than this creature's power from your graveyard to the battlefield. Its base power perpetually becomes equal to this creature's power.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+powerLTX | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with power less than this creature's power from your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | Power$ X | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardPower
+Oracle:Prototype {2}{B} — 3/2\nAt the beginning of your upkeep, return target creature card with power less than this creature's power from your graveyard to the battlefield. Its base power perpetually becomes equal to this creature's power.

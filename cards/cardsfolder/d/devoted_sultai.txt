@@ -1,0 +1,8 @@
+Name:Devoted Sultai
+ManaCost:2 G
+Types:Creature Snake Druid
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ When this creature enters, you may return target card from your graveyard with mana value X or less to your hand where X is your devotion to Sultai.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Card.YouOwn+cmcLEX | TgtZone$ Graveyard | TgtPrompt$ Select target card in your graveyard with mana value X or less | Origin$ Graveyard | Destination$ Hand
+SVar:X:Count$Devotion.Blue.Black.Green
+Oracle:When this creature enters, you may return target card from your graveyard with mana value X or less to your hand where X is your devotion to Sultai. (Each {U}, {B}, or {G} in the mana cost of permanents you control counts towards your devotion those colors.)

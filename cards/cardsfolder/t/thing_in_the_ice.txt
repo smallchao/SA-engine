@@ -1,0 +1,20 @@
+Name:Thing in the Ice
+ManaCost:1 U
+Types:Creature Horror
+PT:0/4
+K:Defender
+K:etbCounter:ICE:4
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ ICE | CounterNum$ 1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_ICE | ConditionCompare$ GE1
+AlternateMode:DoubleFaced
+Oracle:Defender\nThis creature enters with four ice counters on it.\nWhenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.
+ALTERNATE
+Name:Awoken Horror
+ManaCost:no cost
+Types:Creature Kraken Horror
+Colors:blue
+PT:7/8
+T:Mode$ Transformed | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigBounce | TriggerDescription$ When this creature transforms into Awoken Horror, return all non-Horror creatures to their owners' hands.
+SVar:TrigBounce:DB$ ChangeZoneAll | ChangeType$ Creature.nonHorror | Origin$ Battlefield | Destination$ Hand
+Oracle:When this creature transforms into Awoken Horror, return all non-Horror creatures to their owners' hands.

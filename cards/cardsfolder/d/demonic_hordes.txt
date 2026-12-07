@@ -1,0 +1,11 @@
+Name:Demonic Hordes
+ManaCost:3 B B B
+Types:Creature Demon
+PT:5/5
+A:AB$ Destroy | Cost$ T | ValidTgts$ Land | TgtPrompt$ Select target land | SpellDescription$ Destroy target land.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of your upkeep, unless you pay {B}{B}{B}, tap this creature and sacrifice a land of an opponent's choice.
+SVar:TrigUpkeep:DB$ Tap | Defined$ Self | UnlessCost$ B B B | UnlessPayer$ You | SubAbility$ DBOppPick
+SVar:DBOppPick:DB$ ChooseCard | Defined$ Opponent | Choices$ Land.YouCtrl | RememberChosen$ True | SubAbility$ DBSacLand
+SVar:DBSacLand:DB$ Sacrifice | Defined$ You | SacValid$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Destroy target land.\nAt the beginning of your upkeep, unless you pay {B}{B}{B}, tap this creature and sacrifice a land of an opponent's choice.

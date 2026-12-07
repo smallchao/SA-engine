@@ -1,0 +1,10 @@
+Name:Loran of the Third Path
+ManaCost:2 W
+Types:Legendary Creature Human Artificer
+PT:2/1
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When Loran enters, destroy up to one target artifact or enchantment.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact or enchantment
+A:AB$ Draw | Cost$ T | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | NumCards$ 1 | SubAbility$ DBDraw | SpellDescription$ You and target opponent each draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ 1
+Oracle:Vigilance\nWhen Loran enters, destroy up to one target artifact or enchantment.\n{T}: You and target opponent each draw a card.

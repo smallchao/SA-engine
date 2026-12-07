@@ -1,0 +1,16 @@
+Name:Emeritus of Abundance
+ManaCost:2 G
+Types:Creature Elf Druid
+PT:3/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | IsPresent$ Land.YouCtrl | PresentCompare$ GE8 | Execute$ TrigPrep | TriggerDescription$ Whenever this creature attacks, if you control eight or more lands, this creature becomes prepared.
+AlternateMode:Prepare
+Oracle:Vigilance\nThis creature enters prepared.\nWhenever this creature attacks, if you control eight or more lands, this creature becomes prepared.
+ALTERNATE
+Name:Regrowth
+ManaCost:1 G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card in your graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target card from your graveyard to your hand.
+Oracle:Return target card from your graveyard to your hand.

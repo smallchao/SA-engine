@@ -1,0 +1,11 @@
+Name:The Millennium Calendar
+ManaCost:1
+Types:Legendary Artifact
+T:Mode$ UntapAll | ValidCards$ Permanent.YouCtrl | ValidPlayer$ You | Phase$ Untap | TriggerZones$ Battlefield | Execute$ TrigTime | TriggerDescription$ Whenever you untap one or more permanents during your untap step, put that many time counters on The Millennium Calendar.
+SVar:TrigTime:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ X
+SVar:X:TriggerCount$Amount
+A:AB$ MultiplyCounter | Cost$ 2 T | Defined$ Self | CounterType$ TIME | SpellDescription$ Double the number of time counters on The Millennium Calendar.
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1000_TIME | Execute$ TrigWin | TriggerDescription$ When there are 1,000 or more time counters on The Millennium Calendar, sacrifice it and each opponent loses 1,000 life.
+SVar:TrigWin:DB$ Sacrifice | Defined$ Self | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1000
+Oracle:Whenever you untap one or more permanents during your untap step, put that many time counters on The Millennium Calendar.\n{2}, {T}: Double the number of time counters on The Millennium Calendar.\nWhen there are 1,000 or more time counters on The Millennium Calendar, sacrifice it and each opponent loses 1,000 life.

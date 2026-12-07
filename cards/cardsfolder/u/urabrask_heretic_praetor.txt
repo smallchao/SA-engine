@@ -1,0 +1,18 @@
+Name:Urabrask, Heretic Praetor
+ManaCost:3 R R
+Types:Legendary Creature Phyrexian Praetor
+PT:4/4
+K:Haste
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top card of your library. You may play it this turn.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command | Description$ You may play it this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigOppLock | TriggerDescription$ At the beginning of each opponent's upkeep, the next time they would draw a card this turn, instead they exile the top card of their library. They may play it this turn.
+SVar:TrigOppLock:DB$ Effect | RememberObjects$ TriggeredPlayer | ReplacementEffects$ REOppDraw
+SVar:REOppDraw:Event$ Draw | ValidPlayer$ Player.IsRemembered | EffectZone$ Command | ReplaceWith$ OppExile
+SVar:OppExile:DB$ Dig | Defined$ ReplacedPlayer | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBOppPlay
+SVar:DBOppPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STOppPlay | SubAbility$ DBExpireOpp
+SVar:STOppPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ CardOwner | EffectZone$ Command
+SVar:DBExpireOpp:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile | SubAbility$ DBCleanup
+Oracle:Haste\nAt the beginning of your upkeep, exile the top card of your library. You may play it this turn.\nAt the beginning of each opponent's upkeep, the next time they would draw a card this turn, instead they exile the top card of their library. They may play it this turn.

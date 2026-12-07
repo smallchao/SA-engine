@@ -1,0 +1,11 @@
+Name:Electrostatic Blast
+ManaCost:1 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 2 | SubAbility$ DBBoon | SpellDescription$ Electrostatic Blast deals 2 damage to any target. You get a one-time boon with "When you cast an instant or sorcery spell, exile the top three cards of your library. You may play one of those cards until end of turn."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBDig | TriggerDescription$ When you cast an instant or sorcery spell, exile the top three cards of your library. You may play one of those cards until end of turn.
+SVar:DBDig:DB$ Dig | Defined$ You | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play one of those cards until end of turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Electrostatic Blast deals 2 damage to any target. You get a one-time boon with "When you cast an instant or sorcery spell, exile the top three cards of your library. You may play one of those cards until end of turn."

@@ -1,0 +1,11 @@
+Name:Pass the Torch
+ManaCost:1 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ 2 | SubAbility$ DBChoose | SpellDescription$ Pass the Torch deals 2 damage to any target. Choose a creature card in your hand. It perpetually gains "Whenever this creature deals combat damage to a player, you may cast target card named Pass the Torch from your graveyard without paying its mana cost. If you do, this creature perpetually loses this ability".
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Triggers$ TrigPass | Duration$ Perpetual
+SVar:TrigPass:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | OptionalDecider$ You | Execute$ DBPlay | TriggerDescription$ Whenever this creature deals combat damage to a player, you may cast target card named Pass the Torch from your graveyard without paying its mana cost. If you do, this creature perpetually loses this ability.
+SVar:DBPlay:DB$ Play | ValidTgts$ Card.namedPass the Torch+YouOwn | TgtZone$ Graveyard | WithoutManaCost$ True | RememberPlayed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LosePerpetual | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Pass the Torch deals 2 damage to any target. Choose a creature card in your hand. It perpetually gains "Whenever this creature deals combat damage to a player, you may cast target card named Pass the Torch from your graveyard without paying its mana cost. If you do, this creature perpetually loses this ability".

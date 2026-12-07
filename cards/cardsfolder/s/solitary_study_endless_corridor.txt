@@ -1,0 +1,16 @@
+Name:Solitary Study
+ManaCost:1 W
+Types:Enchantment Room
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | Description$ Creatures you control get +1/+0.
+AlternateMode:Split
+Oracle:Creatures you control get +1/+0.
+ALTERNATE
+Name:Endless Corridor
+ManaCost:1 W
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigConjure | TriggerDescription$ When you unlock this door, conjure a duplicate of this card into your hand. When you do, target creature you control gains first strike until end of turn.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Self | Zone$ Hand | RememberMade$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigPump | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | TriggerDescription$ When you do, target creature you control gains first strike until end of turn. | SubAbility$ DBCleanup
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ First Strike
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you unlock this door, conjure a duplicate of this card into your hand. When you do, target creature you control gains first strike until end of turn.

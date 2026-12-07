@@ -1,0 +1,8 @@
+Name:Mise
+ManaCost:U
+Types:Instant
+A:SP$ NameCard | Defined$ You | ValidCards$ Card.nonLand | SubAbility$ DBRev | SpellDescription$ Choose a nonland card name, then reveal the top card of your library. If that card has the chosen name, you draw three cards.
+SVar:DBRev:DB$ Reveal | Defined$ You | RevealDefined$ TopOfLibrary | RememberRevealed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card.NamedCard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a nonland card name, then reveal the top card of your library. If that card has the chosen name, you draw three cards.

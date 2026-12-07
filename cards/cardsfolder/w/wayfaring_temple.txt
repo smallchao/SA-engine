@@ -1,0 +1,9 @@
+Name:Wayfaring Temple
+ManaCost:1 G W
+Types:Creature Elemental
+PT:*/*
+S:Mode$ Continuous | EffectZone$ All | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Wayfaring Temple's power and toughness are each equal to the number of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPop | TriggerDescription$ Whenever this creature deals combat damage to a player, populate.
+SVar:TrigPop:DB$ CopyPermanent | Populate$ True
+Oracle:Wayfaring Temple's power and toughness are each equal to the number of creatures you control.\nWhenever this creature deals combat damage to a player, populate. (Create a token that's a copy of a creature token you control.)

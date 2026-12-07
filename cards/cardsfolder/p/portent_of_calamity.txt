@@ -1,0 +1,13 @@
+Name:Portent of Calamity
+ManaCost:X U
+Types:Sorcery
+A:SP$ PeekAndReveal | Defined$ You | PeekAmount$ X | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBRepeat | SpellDescription$ Reveal the top X cards of your library. For each card type, you may exile a card of that type from among them. Put the rest into your graveyard. You may cast a spell from among the exiled cards without paying its mana cost if you exiled four or more cards this way. Then put the rest of the exiled cards into your hand.
+SVar:X:Count$xPaid
+SVar:DBRepeat:DB$ RepeatEach | RepeatTypesFrom$ Remembered | RepeatSubAbility$ DBPick | SubAbility$ DBGY
+SVar:DBPick:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card.IsRemembered+ChosenType | ChangeNum$ 1 | Hidden$ True | Optional$ True | Imprint$ True
+SVar:DBGY:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+inZoneLibrary | Origin$ Library | Destination$ Graveyard | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Imprinted | Amount$ 1 | WithoutManaCost$ True | Optional$ True | ConditionCheckSVar$ ExiledCnt | ConditionSVarCompare$ GE4 | SubAbility$ DBHand
+SVar:ExiledCnt:Count$ValidExile Card.IsImprinted
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.IsImprinted+inZoneExile | Origin$ Exile | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Reveal the top X cards of your library. For each card type, you may exile a card of that type from among them. Put the rest into your graveyard. You may cast a spell from among the exiled cards without paying its mana cost if you exiled four or more cards this way. Then put the rest of the exiled cards into your hand.

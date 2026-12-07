@@ -1,0 +1,9 @@
+Name:Water Weird
+ManaCost:3 U
+Types:Creature Elemental Weird
+PT:3/4
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever Water Weird deals combat damage to a player, put a +1/+1 counter on Water Weird if the top card of your library is a nonland card. Otherwise, you may mill a card.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ TopOfLibrary | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 1 | Optional$ True | ConditionDefined$ TopOfLibrary | ConditionPresent$ Card.nonLand | ConditionCompare$ EQ0
+A:AB$ Pump | Cost$ 1 U | Defined$ Self | NumAtt$ +1 | NumDef$ -1 | SpellDescription$ Water Weird gets +1/-1 until end of turn.
+Oracle:Whenever Water Weird deals combat damage to a player, put a +1/+1 counter on Water Weird if the top card of your library is a nonland card. Otherwise, you may mill a card.\n{1}{U}: Water Weird gets +1/-1 until end of turn.

@@ -1,0 +1,11 @@
+Name:Worlds Within Worlds
+ManaCost:5 G U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Creature | Origin$ Battlefield | Destination$ Exile | Imprint$ True | SubAbility$ DBPut | SpellDescription$ Exile all creatures. Each player may put any number of creature cards from their hand onto the battlefield. Then put all cards exiled this way into their owners' hands. Exile Worlds Within Worlds.
+SVar:DBPut:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPutEach | SubAbility$ DBReturn
+SVar:DBPutEach:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ X | Mandatory$ False
+SVar:X:PlayerCountRemembered$CardsInHand
+SVar:DBReturn:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Hand | SubAbility$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Exile all creatures. Each player may put any number of creature cards from their hand onto the battlefield. Then put all cards exiled this way into their owners' hands. Exile Worlds Within Worlds.

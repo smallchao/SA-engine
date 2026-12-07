@@ -1,0 +1,10 @@
+Name:Gryffwing Cavalry
+ManaCost:3 W
+Types:Creature Human Knight
+PT:2/2
+K:Flying
+K:Training
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature attacks, you may pay {1}{W}. If you do, target attacking creature without flying gains flying until end of turn.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 1 W | Execute$ TrigPump | TriggerDescription$ When you do, target attacking creature without flying gains flying until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.attacking+withoutFlying | KW$ Flying
+Oracle:Flying\nTraining (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\nWhenever this creature attacks, you may pay {1}{W}. If you do, target attacking creature without flying gains flying until end of turn.

@@ -1,0 +1,10 @@
+Name:Nurturing Presence
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigGrow | Description$ Enchanted creature has "Whenever a creature you control enters, this creature gets +1/+1 until end of turn."
+SVar:TrigGrow:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ DBPump | TriggerDescription$ Whenever a creature you control enters, this creature gets +1/+1 until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this Aura enters, create a 1/1 white Spirit creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_spirit_flying | TokenOwner$ You
+Oracle:Enchant creature\nEnchanted creature has "Whenever a creature you control enters, this creature gets +1/+1 until end of turn."\nWhen this Aura enters, create a 1/1 white Spirit creature token with flying.

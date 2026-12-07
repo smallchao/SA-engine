@@ -1,0 +1,29 @@
+Name:Valki, God of Lies
+ManaCost:1 B
+Types:Legendary Creature God
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When CARDNAME enters, each opponent reveals their hand. For each opponent, exile a creature card they revealed this way until CARDNAME leaves the battlefield.
+SVar:TrigReveal:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBRev
+SVar:DBRev:DB$ RevealHand | Defined$ RememberedPlayer | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.OwnedBy RememberedPlayer | ChoiceZone$ Hand | ChoiceTitle$ Choose a creature card to exile | RememberChosen$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Exile | Duration$ UntilHostLeavesPlay | SubAbility$ DBCleanup
+A:AB$ ChooseCard | Cost$ X | Defined$ You | Choices$ Creature.ExiledWithSource+cmcEQX | ChoiceZone$ Exile | ChoiceTitle$ Choose a creature card exiled with CARDNAME with mana value X | RememberChosen$ True | SubAbility$ DBClone | SpellDescription$ Choose a creature card exiled with CARDNAME with mana value X. CARDNAME becomes a copy of that card.
+SVar:X:Count$xPaid
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Self | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:Modal
+Oracle:When Valki enters, each opponent reveals their hand. For each opponent, exile a creature card they revealed this way until Valki leaves the battlefield.\n{X}: Choose a creature card exiled with Valki with mana value X. Valki becomes a copy of that card.
+ALTERNATE
+Name:Tibalt, Cosmic Impostor
+ManaCost:5 B R
+Types:Legendary Planeswalker Tibalt
+Loyalty:5
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBEmblem | Description$ As CARDNAME enters, you get an emblem with "You may play cards exiled with Tibalt, Cosmic Impostor, and you may spend mana as though it were mana of any color to cast those spells."
+SVar:DBEmblem:DB$ Effect | Name$ Emblem — Tibalt, Cosmic Impostor | StaticAbilities$ STPlay | Duration$ Permanent
+SVar:STPlay:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | EffectZone$ Command
+A:AB$ RepeatEach | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Player | RepeatSubAbility$ DBExileTop | SpellDescription$ Exile the top card of each player's library.
+SVar:DBExileTop:DB$ Dig | Defined$ RememberedPlayer | DigNum$ 1 | DestinationZone$ Exile
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact,Creature | TgtPrompt$ Select target artifact or creature | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target artifact or creature.
+A:AB$ ChangeZoneAll | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBMana | SpellDescription$ Exile all graveyards. Add {R}{R}{R}.
+SVar:DBMana:DB$ Mana | Produced$ R | Amount$ 3
+Oracle:As Tibalt enters, you get an emblem with "You may play cards exiled with Tibalt, Cosmic Impostor, and you may spend mana as though it were mana of any color to cast those spells."\n[+2]: Exile the top card of each player's library.\n[−3]: Exile target artifact or creature.\n[−8]: Exile all graveyards. Add {R}{R}{R}.

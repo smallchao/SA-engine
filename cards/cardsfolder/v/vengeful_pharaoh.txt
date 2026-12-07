@@ -1,0 +1,9 @@
+Name:Vengeful Pharaoh
+ManaCost:2 B B B
+Types:Creature Zombie
+PT:5/4
+K:Deathtouch
+T:Mode$ DamageDoneOnce | ValidTarget$ You,Planeswalker.YouCtrl | CombatDamage$ True | TriggerZones$ Graveyard | Execute$ TrigDestroy | TriggerDescription$ Whenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | SubAbility$ DBTop
+SVar:DBTop:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0
+Oracle:Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library.

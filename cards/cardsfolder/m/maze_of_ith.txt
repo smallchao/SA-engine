@@ -1,0 +1,8 @@
+Name:Maze of Ith
+ManaCost:no cost
+Types:Land
+A:AB$ Untap | Cost$ T | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | SubAbility$ DBPrevent | SpellDescription$ Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.
+SVar:DBPrevent:DB$ Effect | ReplacementEffects$ RPreventTo,RPreventBy | RememberObjects$ Targeted | ExileOnMoved$ Battlefield
+SVar:RPreventTo:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt to that creature this turn.
+SVar:RPreventBy:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt by that creature this turn.
+Oracle:{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.

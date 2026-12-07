@@ -1,0 +1,10 @@
+Name:Li'l Giri Saves the Day
+ManaCost:no cost
+Types:Plane Secret Lair
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Food.Legendary+token+YouCtrl | AddKeyword$ Hexproof & Indestructible | Description$ Legendary Food tokens you control have hexproof and indestructible.
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigToken | TriggerDescription$ When you planeswalk to this plane, create Li'l Giri, a legendary 1/1 colorless Food Warrior artifact creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_a_food_warrior_lil_giri | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, put X +1/+1 counters on target legendary artifact creature you control, where X is the number of times you've rolled the planar die this turn.
+SVar:TrigChaos:DB$ PutCounter | ValidTgts$ Artifact.Creature+Legendary+YouCtrl | TgtPrompt$ Select target legendary artifact creature you control | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$YouRollThisTurn
+Oracle:Legendary Food tokens you control have hexproof and indestructible.\nWhen you planeswalk to this plane, create Li'l Giri, a legendary 1/1 colorless Food Warrior artifact creature token.\nWhenever chaos ensues, put X +1/+1 counters on target legendary artifact creature you control, where X is the number of times you've rolled the planar die this turn.

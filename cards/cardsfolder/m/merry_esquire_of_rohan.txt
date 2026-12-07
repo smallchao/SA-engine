@@ -1,0 +1,10 @@
+Name:Merry, Esquire of Rohan
+ManaCost:R W
+Types:Legendary Creature Halfling Knight
+PT:2/2
+K:Haste
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ First Strike | IsPresent$ Card.Self+equipped | Description$ Merry has first strike as long as it's equipped.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ Whenever you attack with Merry and another legendary creature, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:Count$Valid Creature.attacking+Legendary+Other+YouCtrl
+Oracle:Haste\nMerry has first strike as long as it's equipped.\nWhenever you attack with Merry and another legendary creature, draw a card.

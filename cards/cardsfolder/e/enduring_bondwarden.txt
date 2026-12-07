@@ -1,0 +1,10 @@
+Name:Enduring Bondwarden
+ManaCost:W
+Types:Creature Human Scout
+PT:0/1
+K:Backup:1:BackupAbility
+SVar:BackupAbility:DB$ Animate | Triggers$ TrigDies | Duration$ UntilEndOfTurn
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBMove | TriggerDescription$ When this creature dies, put its counters on target creature you control.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBMove | TriggerDescription$ When this creature dies, put its counters on target creature you control.
+SVar:DBMove:DB$ MoveCounter | Source$ TriggeredCardLKICopy | ValidTgts$ Creature.YouCtrl | CounterType$ All | CounterNum$ All
+Oracle:Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhen this creature dies, put its counters on target creature you control.

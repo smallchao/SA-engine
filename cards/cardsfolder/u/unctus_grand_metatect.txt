@@ -1,0 +1,11 @@
+Name:Unctus, Grand Metatect
+ManaCost:1 U U
+Types:Legendary Artifact Creature Phyrexian Vedalken
+PT:2/4
+S:Mode$ Continuous | Affected$ Creature.Blue+Other+YouCtrl | AddTrigger$ TrigLoot | Description$ Other blue creatures you control have "Whenever this creature becomes tapped, draw a card, then discard a card."
+SVar:TrigLoot:Mode$ Taps | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBLoot | TriggerDescription$ Whenever this creature becomes tapped, draw a card, then discard a card.
+SVar:DBLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+S:Mode$ Continuous | Affected$ Artifact.Creature+Other+YouCtrl | AddPower$ 1 | AddToughness$ 1 | Description$ Other artifact creatures you control get +1/+1.
+A:AB$ Animate | Cost$ PU | ValidTgts$ Creature.YouCtrl | Types$ Artifact | Colors$ Blue | SorcerySpeed$ True | SpellDescription$ Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types. Activate only as a sorcery.
+Oracle:Other blue creatures you control have "Whenever this creature becomes tapped, draw a card, then discard a card."\nOther artifact creatures you control get +1/+1.\n{U/P}: Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types. Activate only as a sorcery. ({U/P} can be paid with either {U} or 2 life.)

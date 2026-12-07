@@ -1,0 +1,9 @@
+Name:Smokestack
+ManaCost:4
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, you may put a soot counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SOOT | CounterNum$ 1
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of each player's upkeep, that player sacrifices a permanent of their choice for each soot counter on this artifact.
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredPlayer | SacValid$ Permanent | Amount$ X
+SVar:X:Count$CardCounters.SOOT
+Oracle:At the beginning of your upkeep, you may put a soot counter on this artifact.\nAt the beginning of each player's upkeep, that player sacrifices a permanent of their choice for each soot counter on this artifact.

@@ -1,0 +1,10 @@
+Name:Diminished Returner
+ManaCost:1 B B
+Types:Creature Phyrexian Skeleton
+PT:4/3
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Diminished Returner enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Pump | Cost$ B B | Defined$ Self | NumAtt$ -1 | NumDef$ -1 | Duration$ Perpetual | PumpZone$ Graveyard | ActivationZone$ Graveyard | CheckSVar$ Y | SVarCompare$ GE2 | SubAbility$ DBReturn | SpellDescription$ Diminished Returner perpetually gets -1/-1, then return it to the battlefield. Activate only if Diminished Returner is in your graveyard and its toughness is 2 or greater.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield
+SVar:Y:Count$CardToughness
+Oracle:Diminished Returner enters tapped.\n{B}{B}: Diminished Returner perpetually gets -1/-1, then return it to the battlefield. Activate only if Diminished Returner is in your graveyard and its toughness is 2 or greater.

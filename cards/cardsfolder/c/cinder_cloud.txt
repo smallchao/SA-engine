@@ -1,0 +1,8 @@
+Name:Cinder Cloud
+ManaCost:3 R R
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberDestroyed$ True | SubAbility$ DBDamage | SpellDescription$ Destroy target creature. If a white creature dies this way, Cinder Cloud deals damage to that creature's controller equal to the creature's power.
+SVar:DBDamage:DB$ DealDamage | Defined$ TargetedController | NumDmg$ X | ConditionDefined$ Remembered | ConditionPresent$ Card.White | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:X:RememberedLKI$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy target creature. If a white creature dies this way, Cinder Cloud deals damage to that creature's controller equal to the creature's power.

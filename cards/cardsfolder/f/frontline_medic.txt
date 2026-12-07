@@ -1,0 +1,9 @@
+Name:Frontline Medic
+ManaCost:2 W
+Types:Creature Human Cleric
+PT:3/3
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | ValidAttackers$ Creature | Execute$ TrigPump | CheckSVar$ Atk | SVarCompare$ GE3 | IsPresent$ Card.Self+attacking | TriggerDescription$ Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain indestructible until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Indestructible
+SVar:Atk:Count$AttackersDeclared
+A:AB$ Counter | Cost$ Sac<1/CARDNAME> | TargetType$ Spell | ValidTgts$ Card.hasXCost | TgtPrompt$ Select target spell with {X} in its mana cost | UnlessCost$ 3 | UnlessPayer$ TargetedController | SpellDescription$ Counter target spell with {X} in its mana cost unless its controller pays {3}.
+Oracle:Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain indestructible until end of turn.\nSacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {3}.

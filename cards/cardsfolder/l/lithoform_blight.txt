@@ -1,0 +1,10 @@
+Name:Lithoform Blight
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Land.EnchantedBy | RemoveAllAbilities$ True | RemoveLandTypes$ True | AddAbility$ ABColorless & ABAny | Description$ Enchanted land loses all land types and abilities and has "{T}: Add {C}" and "{T}, Pay 1 life: Add one mana of any color."
+SVar:ABColorless:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+SVar:ABAny:AB$ Mana | Cost$ T PayLife<1> | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land loses all land types and abilities and has "{T}: Add {C}" and "{T}, Pay 1 life: Add one mana of any color."

@@ -1,0 +1,9 @@
+Name:Sludge Monster
+ManaCost:3 U U
+Types:Creature Horror
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSlime | TriggerDescription$ Whenever this creature enters or attacks, put a slime counter on up to one other target creature.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSlime | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, put a slime counter on up to one other target creature.
+SVar:TrigSlime:DB$ PutCounter | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | CounterType$ SLIME | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.nonHorror+counters_GE1_SLIME | RemoveAllAbilities$ True | SetPower$ 2 | SetToughness$ 2 | Description$ Non-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2.
+Oracle:Whenever this creature enters or attacks, put a slime counter on up to one other target creature.\nNon-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2.

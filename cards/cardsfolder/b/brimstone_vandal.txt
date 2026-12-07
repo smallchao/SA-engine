@@ -1,0 +1,10 @@
+Name:Brimstone Vandal
+ManaCost:2 R
+Types:Creature Devil
+PT:2/3
+K:Menace
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | DayTime$ Neither | ReplacementResult$ Updated | ReplaceWith$ DBDay | Description$ If it's neither day nor night, it becomes day as this creature enters.
+SVar:DBDay:DB$ DayTime | Value$ Day
+T:Mode$ DayTimeChanges | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever day becomes night or night becomes day, this creature deals 1 damage to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nIf it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, this creature deals 1 damage to each opponent.

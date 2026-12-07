@@ -1,0 +1,10 @@
+Name:Uurg, Spawn of Turg
+ManaCost:B B G
+Types:Legendary Creature Frog Beast
+PT:*/5
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Uurg's power is equal to the number of land cards in your graveyard.
+SVar:X:Count$ValidGraveyard Land.YouOwn
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ At the beginning of your upkeep, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+A:AB$ GainLife | Cost$ B G Sac<1/Land> | LifeAmount$ 2 | SpellDescription$ You gain 2 life.
+Oracle:Uurg's power is equal to the number of land cards in your graveyard.\nAt the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n{B}{G}, Sacrifice a land: You gain 2 life.

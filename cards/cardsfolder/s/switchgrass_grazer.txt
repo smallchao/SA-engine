@@ -1,0 +1,15 @@
+Name:Switchgrass Grazer
+ManaCost:2 R R
+Types:Creature Horse Mount
+PT:4/4
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self+!IsSaddled | Execute$ TrigDmg | TriggerDescription$ Whenever Switchgrass Grazer attacks, it deals 1 damage to any target. If Switchgrass Grazer is saddled and a creature was dealt damage this way, that creature perpetually gains "This creature can't block" and "Damage isn't removed from this creature during cleanup steps."
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1 | DamageSource$ Self
+T:Mode$ Attacks | ValidCard$ Card.Self+IsSaddled | Execute$ TrigDmgSaddled | Secondary$ True | TriggerDescription$ Whenever Switchgrass Grazer attacks, it deals 1 damage to any target. If Switchgrass Grazer is saddled and a creature was dealt damage this way, that creature perpetually gains "This creature can't block" and "Damage isn't removed from this creature during cleanup steps."
+SVar:TrigDmgSaddled:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1 | DamageSource$ Self | RememberDamaged$ True | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Animate | Defined$ Remembered.Creature | Duration$ Perpetual | staticAbilities$ STNoBlock,STNoClean | SubAbility$ DBCleanup
+SVar:STNoBlock:Mode$ CantBlock | ValidCard$ Creature.Self | Description$ This creature can't block.
+SVar:STNoClean:Mode$ NoCleanupDamage | ValidCard$ Card.Self | Description$ Damage isn't removed from this creature during cleanup steps.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Saddle:1
+Oracle:Haste\nWhenever Switchgrass Grazer attacks, it deals 1 damage to any target. If Switchgrass Grazer is saddled and a creature was dealt damage this way, that creature perpetually gains "This creature can't block" and "Damage isn't removed from this creature during cleanup steps."\nSaddle 1

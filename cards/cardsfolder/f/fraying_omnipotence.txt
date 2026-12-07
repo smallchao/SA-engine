@@ -1,0 +1,13 @@
+Name:Fraying Omnipotence
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose | SubAbility$ DBDiscardAll | SpellDescription$ Each player loses half their life, then discards half the cards in their hand, then sacrifices half the creatures they control of their choice. Round up each time.
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ A
+SVar:DBDiscardAll:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard | SubAbility$ DBSacAll
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ B | Mode$ TgtChoose
+SVar:DBSacAll:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ C
+SVar:A:PlayerCountRemembered$LifeTotal/HalfUp
+SVar:B:PlayerCountRemembered$CardsInHand/HalfUp
+SVar:C:Count$Valid Creature.RememberedPlayerCtrl/HalfUp
+Oracle:Each player loses half their life, then discards half the cards in their hand, then sacrifices half the creatures they control of their choice. Round up each time.

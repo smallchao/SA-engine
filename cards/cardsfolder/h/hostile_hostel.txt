@@ -1,0 +1,24 @@
+Name:Hostile Hostel
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ PutCounter | Cost$ 1 T Sac<1/Creature> | SorcerySpeed$ True | Defined$ Self | CounterType$ SOUL | CounterNum$ 1 | SubAbility$ DBTransform | SpellDescription$ Put a soul counter on this land. Then if there are three or more soul counters on it, remove those counters, transform it, then untap it. Activate only as a sorcery.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_SOUL | ConditionCompare$ GE1 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_SOUL | ConditionCompare$ GE1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounterAll | ValidCards$ Card.Self | CounterType$ SOUL | AllCounters$ True | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_SOUL | ConditionCompare$ GE1
+AlternateMode:DoubleFaced
+Oracle:{T}: Add {C}.\n{1}, {T}, Sacrifice a creature: Put a soul counter on this land. Then if there are three or more soul counters on it, remove those counters, transform it, then untap it. Activate only as a sorcery.
+ALTERNATE
+Name:Creeping Inn
+ManaCost:no cost
+Types:Artifact Creature Horror Construct
+Colors:black
+PT:3/7
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigExile | OptionalDecider$ You | TriggerDescription$ Whenever this creature attacks, you may exile a creature card from your graveyard. If you do, each opponent loses X life and you gain X life, where X is the number of creature cards exiled with this creature.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | Hidden$ True | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Mandatory$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBDrain
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidExile Creature.ExiledWithSource
+A:AB$ Phases | Cost$ 4 | Defined$ Self | SpellDescription$ This creature phases out.
+Oracle:Whenever this creature attacks, you may exile a creature card from your graveyard. If you do, each opponent loses X life and you gain X life, where X is the number of creature cards exiled with this creature.\n{4}: This creature phases out.

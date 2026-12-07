@@ -1,0 +1,13 @@
+Name:The Falcon, Airship Restored
+ManaCost:2 B
+Types:Legendary Artifact Vehicle
+PT:4/3
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever The Falcon deals combat damage to a player, you may sacrifice it. When you do, return target creature card from your graveyard to the battlefield.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | Optional$ True | RememberSacrificed$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBReturn | TriggerDescription$ When you do, return target creature card from your graveyard to the battlefield. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ 4 B | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Defined$ Self | SpellDescription$ Return this card from your graveyard to the battlefield tapped.
+K:Crew:2
+Oracle:Flying\nWhenever The Falcon deals combat damage to a player, you may sacrifice it. When you do, return target creature card from your graveyard to the battlefield.\n{4}{B}: Return this card from your graveyard to the battlefield tapped.\nCrew 2

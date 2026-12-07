@@ -1,0 +1,10 @@
+Name:Scrutiny of the Guildpact
+ManaCost:1 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChoose | TriggerDescription$ When CARDNAME enters, you may choose a creature card in your hand. If you do, that card perpetually incorporates {W} and gains "When you cast this spell, create a 2/2 white and blue Detective creature token."
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Mandatory$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Duration$ Perpetual | Incorporate$ W | Triggers$ TrigCast
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBToken | TriggerDescription$ When you cast this spell, create a 2/2 white and blue Detective creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ wu_2_2_detective | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+MultiColor | AddPower$ 1 | AddToughness$ 1 | Description$ Multicolored creatures you control get +1/+1.
+Oracle:When Scrutiny of the Guildpact enters, you may choose a creature card in your hand. If you do, that card perpetually incorporates {W} and gains "When you cast this spell, create a 2/2 white and blue Detective creature token."\nMulticolored creatures you control get +1/+1.

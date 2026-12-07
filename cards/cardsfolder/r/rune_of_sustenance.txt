@@ -1,0 +1,10 @@
+Name:Rune of Sustenance
+ManaCost:1 W
+Types:Enchantment Aura Rune
+K:Enchant:Permanent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Lifelink | Description$ As long as enchanted permanent is a creature, it has lifelink.
+S:Mode$ Continuous | Affected$ Equipment.EnchantedBy | AddStaticAbility$ STEquip | Description$ As long as enchanted permanent is an Equipment, it has "Equipped creature has lifelink."
+SVar:STEquip:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Lifelink | Description$ Equipped creature has lifelink.
+Oracle:Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it has lifelink.\nAs long as enchanted permanent is an Equipment, it has "Equipped creature has lifelink."

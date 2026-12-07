@@ -1,0 +1,8 @@
+Name:Sample Collector
+ManaCost:2 G
+Types:Creature Troll Detective
+PT:2/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCollect | TriggerDescription$ Whenever this creature attacks, you may collect evidence 3. When you do, put a +1/+1 counter on target creature you control.
+SVar:TrigCollect:AB$ ImmediateTrigger | Cost$ CollectEvidence<3> | Execute$ TrigCounter | TriggerDescription$ When you do, put a +1/+1 counter on target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Whenever this creature attacks, you may collect evidence 3. When you do, put a +1/+1 counter on target creature you control. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)

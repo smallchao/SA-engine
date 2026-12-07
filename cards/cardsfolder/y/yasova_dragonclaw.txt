@@ -1,0 +1,11 @@
+Name:Yasova Dragonclaw
+ManaCost:2 G
+Types:Legendary Creature Human Warrior
+PT:4/2
+K:Trample
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {1}{U/R}{U/R}. If you do, gain control of target creature an opponent controls with power less than Yasova Dragonclaw's power until end of turn, untap that creature, and it gains haste until end of turn.
+SVar:TrigPay:DB$ GainControl | ValidTgts$ Creature.OppCtrl+powerLTX | TgtPrompt$ Select target creature an opponent controls with power less than Yasova Dragonclaw's power | UnlessCost$ 1 UR UR | UnlessPayer$ You | LoseControl$ EOT | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Targeted | KW$ Haste
+SVar:X:Count$CardPower
+Oracle:Trample\nAt the beginning of combat on your turn, you may pay {1}{U/R}{U/R}. If you do, gain control of target creature an opponent controls with power less than Yasova Dragonclaw's power until end of turn, untap that creature, and it gains haste until end of turn.

@@ -1,0 +1,7 @@
+Name:Folk Hero
+ManaCost:1 W
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigDraw | Description$ Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."
+SVar:TrigDraw:Mode$ SpellCast | ValidCard$ Card.sharesCreatureTypeWith Self | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ DBDraw | TriggerDescription$ Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."

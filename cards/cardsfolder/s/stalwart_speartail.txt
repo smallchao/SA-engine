@@ -1,0 +1,10 @@
+Name:Stalwart Speartail
+ManaCost:1 R G
+Types:Creature Dinosaur
+PT:4/4
+T:Mode$ DamageDone | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Enrage — Whenever Stalwart Speartail is dealt damage, other Dinosaurs you control and Dinosaur cards in your hand and library perpetually get +1/+1.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Dinosaur.Other+YouCtrl | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | SubAbility$ DBPump2
+SVar:DBPump2:DB$ PumpAll | ValidCards$ Dinosaur.YouOwn | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Hand,Library
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever Stalwart Speartail attacks, Stalwart Speartail deals 1 damage to each creature and each planeswalker.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature,Planeswalker | NumDmg$ 1
+Oracle:Enrage — Whenever Stalwart Speartail is dealt damage, other Dinosaurs you control and Dinosaur cards in your hand and library perpetually get +1/+1.\nWhenever Stalwart Speartail attacks, Stalwart Speartail deals 1 damage to each creature and each planeswalker.

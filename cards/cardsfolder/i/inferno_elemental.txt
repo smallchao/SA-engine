@@ -1,0 +1,9 @@
+Name:Inferno Elemental
+ManaCost:4 R R
+Types:Creature Elemental
+PT:4/4
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDmg | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredAttacker | NumDmg$ 3
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ TrigDmg2 | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature.
+SVar:TrigDmg2:DB$ DealDamage | Defined$ TriggeredBlocker | NumDmg$ 3
+Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature.

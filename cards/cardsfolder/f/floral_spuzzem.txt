@@ -1,0 +1,10 @@
+Name:Floral Spuzzem
+ManaCost:3 G
+Types:Creature Elemental
+PT:2/2
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDestroy | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may destroy target artifact defending player controls. If you do, this creature assigns no combat damage this turn.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact.DefenderCtrl | TgtPrompt$ Select target artifact defending player controls | RememberDestroyed$ True | SubAbility$ DBNoDmg
+SVar:DBNoDmg:DB$ Effect | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | StaticAbilities$ STNoDmg | SubAbility$ DBCleanup
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks and isn't blocked, you may destroy target artifact defending player controls. If you do, this creature assigns no combat damage this turn.

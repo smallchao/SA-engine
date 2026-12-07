@@ -1,0 +1,9 @@
+Name:Fludge, Gunk Guardian
+ManaCost:3 B G
+Types:Legendary Creature Slug Ooze
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Slug.Other+YouCtrl,Ooze.Other+YouCtrl,Fungus.Other+YouCtrl,Mutant.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGunk | TriggerDescription$ Whenever Fludge, Gunk Guardian or another Slug, Ooze, Fungus, or Mutant enters the battlefield under your control, each opponent shuffles three Gunk cards into their library. (Gunk is a colorless sorcery card with no mana cost that has cycling {4}.)
+SVar:TrigGunk:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Name$ Gunk | Zone$ Library | Amount$ 3 | Defined$ Remembered | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Remembered
+Oracle:Whenever Fludge, Gunk Guardian or another Slug, Ooze, Fungus, or Mutant enters the battlefield under your control, each opponent shuffles three Gunk cards into their library. (Gunk is a colorless sorcery card with no mana cost that has cycling {4}.)

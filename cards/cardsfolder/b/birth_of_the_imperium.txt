@@ -1,0 +1,12 @@
+Name:Birth of the Imperium
+ManaCost:2 W U B
+Types:Enchantment Saga
+K:Chapter:3:DBToken,DBSac,DBDraw
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ w_2_2_astartes_warrior_vigilance | SpellDescription$ Create a 2/2 white Astartes Warrior creature token with vigilance for each opponent you have.
+SVar:DBSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | SpellDescription$ Each opponent sacrifices a creature of their choice.
+SVar:DBDraw:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDrawTwo | SpellDescription$ Draw two cards for each opponent who controls fewer creatures than you.
+SVar:DBDrawTwo:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE1
+SVar:TheirCreatures:Count$Valid Creature.RememberedPlayerCtrl
+SVar:Diff:Count$Valid Creature.YouCtrl/Minus.TheirCreatures
+SVar:X:PlayerCountOpponents$Amount
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 2/2 white Astartes Warrior creature token with vigilance for each opponent you have.\nII — Each opponent sacrifices a creature of their choice.\nIII — Draw two cards for each opponent who controls fewer creatures than you.

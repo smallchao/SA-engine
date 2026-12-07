@@ -1,0 +1,7 @@
+Name:Argivian Welcome
+ManaCost:W U
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature.powerGE4 | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBChoose | SpellDescription$ Destroy up to one target creature with power 4 or greater. Choose a nonland card in your hand. It perpetually gains flash.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+YouOwn | ChoiceZone$ Hand | Mandatory$ True | SubAbility$ DBFlash
+SVar:DBFlash:DB$ Pump | Defined$ ChosenCard | PumpZone$ Hand | KW$ Flash | Duration$ Perpetual
+Oracle:Destroy up to one target creature with power 4 or greater.\nChoose a nonland card in your hand. It perpetually gains flash.

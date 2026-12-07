@@ -1,0 +1,8 @@
+Name:Tide of War
+ManaCost:4 R R
+Types:Enchantment
+T:Mode$ BlockersDeclared | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever one or more creatures block, flip a coin. If you win the flip, each blocking creature is sacrificed by its controller. If you lose the flip, each blocked creature is sacrificed by its controller.
+SVar:TrigFlip:DB$ FlipCoin | WinSubAbility$ DBSacBlockers | LoseSubAbility$ DBSacBlocked
+SVar:DBSacBlockers:DB$ SacrificeAll | ValidCards$ Creature.blocking
+SVar:DBSacBlocked:DB$ SacrificeAll | ValidCards$ Creature.blocked
+Oracle:Whenever one or more creatures block, flip a coin. If you win the flip, each blocking creature is sacrificed by its controller. If you lose the flip, each blocked creature is sacrificed by its controller.

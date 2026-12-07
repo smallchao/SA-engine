@@ -1,0 +1,9 @@
+Name:Gladehart Cavalry
+ManaCost:5 G G
+Types:Creature Elf Knight
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSupport | TriggerDescription$ When this creature enters, support 6. (Put a +1/+1 counter on each of up to six other target creatures.)
+SVar:TrigSupport:DB$ PutCounter | Support$ 6
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl+counters_GE1_P1P1 | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever a creature you control with a +1/+1 counter on it dies, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:When this creature enters, support 6. (Put a +1/+1 counter on each of up to six other target creatures.)\nWhenever a creature you control with a +1/+1 counter on it dies, you gain 2 life.

@@ -1,0 +1,14 @@
+Name:Monster Manual
+ManaCost:3 G
+Types:Artifact Book
+A:AB$ ChangeZone | Cost$ 1 G T | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True | SpellDescription$ You may put a creature card from your hand onto the battlefield.
+AlternateMode:Adventure
+Oracle:{1}{G}, {T}: You may put a creature card from your hand onto the battlefield.
+ALTERNATE
+Name:Zoological Study
+ManaCost:2 G
+Types:Sorcery Adventure
+A:SP$ Mill | Defined$ You | NumCards$ 5 | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill five cards, then return a creature card milled this way to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill five cards, then return a creature card milled this way to your hand. (Then exile this card. You may cast the artifact later from exile.)

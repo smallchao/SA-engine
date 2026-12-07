@@ -1,0 +1,10 @@
+Name:Psychotic Episode
+ManaCost:1 B B
+Types:Sorcery
+K:Madness:1 B
+A:SP$ RevealHand | ValidTgts$ Player | RememberRevealed$ True | SubAbility$ DBTop | SpellDescription$ Target player reveals their hand and the top card of their library. You choose a card revealed this way. That player puts the chosen card on the bottom of their library.
+SVar:DBTop:DB$ PeekAndReveal | Defined$ Targeted | PeekAmount$ 1 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | DefinedCards$ Remembered | Amount$ 1 | Mandatory$ True | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand,Library | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player reveals their hand and the top card of their library. You choose a card revealed this way. That player puts the chosen card on the bottom of their library.\nMadness {1}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)

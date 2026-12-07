@@ -1,0 +1,13 @@
+Name:All-Seeing Arbiter
+ManaCost:4 U U
+Types:Creature Avatar
+PT:5/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, draw two cards, then discard a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLoot | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, draw two cards, then discard a card.
+SVar:TrigLoot:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ Discarded | ValidCard$ Card.YouOwn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you discard a card, target creature an opponent controls gets -X/-0 until your next turn, where X is the number of different mana values among cards in your graveyard.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.OppCtrl | NumAtt$ -X | Duration$ UntilYourNextTurn
+SVar:X:Count$Valid Card.YouOwn+inZoneGraveyard$DifferentCardManaCost
+Oracle:Flying\nWhenever this creature enters or attacks, draw two cards, then discard a card.\nWhenever you discard a card, target creature an opponent controls gets -X/-0 until your next turn, where X is the number of different mana values among cards in your graveyard.

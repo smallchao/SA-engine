@@ -1,0 +1,11 @@
+Name:Ziatora, the Incinerator
+ManaCost:3 B R G
+Types:Legendary Creature Demon Dragon
+PT:6/6
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, you may sacrifice another creature. When you do, Ziatora deals damage equal to that creature's power to any target and you create three Treasure tokens.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Creature.Other/another creature> | Execute$ TrigDmg | TriggerDescription$ When you do, Ziatora deals damage equal to that creature's power to any target and you create three Treasure tokens.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | SubAbility$ DBTreasure
+SVar:X:Sacrificed$CardPower
+SVar:DBTreasure:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Flying\nAt the beginning of your end step, you may sacrifice another creature. When you do, Ziatora deals damage equal to that creature's power to any target and you create three Treasure tokens.

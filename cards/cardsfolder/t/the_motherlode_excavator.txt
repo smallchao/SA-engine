@@ -1,0 +1,12 @@
+Name:The Motherlode, Excavator
+ManaCost:3 R R
+Types:Legendary Artifact Creature Robot
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When The Motherlode enters, choose target opponent. You get an amount of {E} (energy counters) equal to the number of nonbasic lands that player controls.
+SVar:TrigEnergy:DB$ PutCounter | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | CounterType$ ENERGY | CounterNum$ X
+SVar:X:Count$Valid Land.nonBasic+TargetedPlayerCtrl
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever The Motherlode attacks, you may pay {E}{E}{E}{E}. When you do, destroy target nonbasic land defending player controls, and creatures that player controls without flying can't block this turn.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ PayEnergy<4> | Execute$ TrigDestroy | TriggerDescription$ When you do, destroy target nonbasic land defending player controls, and creatures that player controls without flying can't block this turn.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Land.nonBasic+DefenderCtrl | TgtPrompt$ Select target nonbasic land defending player controls | SubAbility$ DBNoBlock
+SVar:DBNoBlock:DB$ PumpAll | ValidCards$ Creature.withoutFlying+DefenderCtrl | KW$ HIDDEN CARDNAME can't block.
+Oracle:When The Motherlode enters, choose target opponent. You get an amount of {E} (energy counters) equal to the number of nonbasic lands that player controls.\nWhenever The Motherlode attacks, you may pay {E}{E}{E}{E}. When you do, destroy target nonbasic land defending player controls, and creatures that player controls without flying can't block this turn.

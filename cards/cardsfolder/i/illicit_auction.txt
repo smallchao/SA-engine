@@ -1,0 +1,9 @@
+Name:Illicit Auction
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ BidLife | ValidTgts$ Creature | TgtPrompt$ Select target creature | BidSubAbility$ DBLose | SpellDescription$ Each player may bid life for control of target creature. You start the bidding with a bid of 0. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature. (This effect lasts indefinitely.)
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | SubAbility$ DBControl
+SVar:DBControl:DB$ GainControl | Defined$ Targeted | NewController$ Remembered | SubAbility$ DBCleanup
+SVar:X:Count$ChosenNumber
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player may bid life for control of target creature. You start the bidding with a bid of 0. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature. (This effect lasts indefinitely.)

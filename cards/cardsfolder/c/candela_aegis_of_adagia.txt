@@ -1,0 +1,14 @@
+Name:Candela, Aegis of Adagia
+ManaCost:W
+Types:Legendary Artifact Spacecraft
+PT:3/3
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When Candela enters, return up to one target creature you control to its owner's hand. It perpetually gets +1/+1.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select up to one target creature you control | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Station:8
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE8_CHARGE | AddType$ Creature | AddKeyword$ Flying | Description$ 8+: Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | IsPresent$ Card.Self+counters_GE8_CHARGE | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ Whenever Candela deals combat damage to a player, you may put a creature card with mana value 3 or less from your hand onto the battlefield.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.cmcLE3 | ChangeNum$ 1 | Hidden$ True
+Oracle:Flash\nWhen Candela enters, return up to one target creature you control to its owner's hand. It perpetually gets +1/+1.\nStation\n8+ | Flying\nWhenever Candela deals combat damage to a player, you may put a creature card with mana value 3 or less from your hand onto the battlefield.

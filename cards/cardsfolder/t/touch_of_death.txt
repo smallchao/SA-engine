@@ -1,0 +1,8 @@
+Name:Touch of Death
+ManaCost:2 B
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Player,Planeswalker | NumDmg$ 1 | SubAbility$ DBGain | SpellDescription$ CARDNAME deals 1 damage to target player or planeswalker. You gain 1 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Touch of Death deals 1 damage to target player or planeswalker. You gain 1 life.\nDraw a card at the beginning of the next turn's upkeep.

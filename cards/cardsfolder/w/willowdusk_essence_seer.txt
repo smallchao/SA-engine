@@ -1,0 +1,11 @@
+Name:Willowdusk, Essence Seer
+ManaCost:1 B G
+Types:Legendary Creature Dryad Druid
+PT:3/3
+A:AB$ Branch | Cost$ 1 T | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | SorcerySpeed$ True | BranchConditionSVar$ Diff | BranchConditionSVarCompare$ GE0 | TrueSubAbility$ DBGainCnt | FalseSubAbility$ DBLoseCnt | SpellDescription$ Choose another target creature. Put a number of +1/+1 counters on it equal to the amount of life you gained this turn or the amount of life you lost this turn, whichever is greater. Activate only as a sorcery.
+SVar:DBGainCnt:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ Gained
+SVar:DBLoseCnt:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ Lost
+SVar:Gained:Count$LifeYouGainedThisTurn
+SVar:Lost:Count$LifeYouLostThisTurn
+SVar:Diff:Count$LifeYouGainedThisTurn/Minus.Lost
+Oracle:{1}, {T}: Choose another target creature. Put a number of +1/+1 counters on it equal to the amount of life you gained this turn or the amount of life you lost this turn, whichever is greater. Activate only as a sorcery.

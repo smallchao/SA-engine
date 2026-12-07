@@ -1,0 +1,8 @@
+Name:Volcanic Vision
+ManaCost:5 R R
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | SubAbility$ DBDmg | SpellDescription$ Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.OppCtrl | NumDmg$ X | SubAbility$ DBExile
+SVar:X:Targeted$CardManaCost
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision.

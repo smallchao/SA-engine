@@ -1,0 +1,22 @@
+Name:Soulcipher Board
+ManaCost:1 U
+Types:Artifact
+K:etbCounter:OMEN:3
+A:AB$ Dig | Cost$ 1 U T | DigNum$ 2 | ChangeNum$ 1 | DestinationZone$ Graveyard | LibraryPosition2$ 0 | SpellDescription$ Look at the top two cards of your library. Put one of them into your graveyard.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Creature.YouOwn | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever a creature card is put into your graveyard from anywhere, remove an omen counter from this artifact. Then if it has no omen counters on it, transform it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ OMEN | CounterNum$ 1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ Y | ConditionSVarCompare$ EQ0
+SVar:Y:Count$CardCounters.OMEN
+AlternateMode:DoubleFaced
+Oracle:This artifact enters with three omen counters on it.\n{1}{U}, {T}: Look at the top two cards of your library. Put one of them into your graveyard.\nWhenever a creature card is put into your graveyard from anywhere, remove an omen counter from this artifact. Then if it has no omen counters on it, transform it.
+ALTERNATE
+Name:Cipherbound Spirit
+ManaCost:no cost
+Types:Creature Spirit
+Colors:blue
+PT:3/2
+K:Flying
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.withoutFlying | ValidBlocker$ Card.Self | Description$ This creature can block only creatures with flying.
+A:AB$ Draw | Cost$ 3 U | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Flying\nThis creature can block only creatures with flying.\n{3}{U}: Draw two cards, then discard a card.

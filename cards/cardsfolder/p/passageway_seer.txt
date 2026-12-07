@@ -1,0 +1,11 @@
+Name:Passageway Seer
+ManaCost:3 B
+Types:Creature Tiefling Warlock
+PT:2/2
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | CheckSVar$ HasInit | SVarCompare$ GE1 | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of your end step, if you have the initiative, put a +1/+1 counter on this creature.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+SVar:HasInit:PlayerCountPropertyYou$HasPropertyhasInitiative
+Oracle:Lifelink\nWhen this creature enters, you take the initiative.\nAt the beginning of your end step, if you have the initiative, put a +1/+1 counter on this creature.

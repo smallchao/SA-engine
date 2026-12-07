@@ -1,0 +1,8 @@
+Name:Goblin Festival
+ManaCost:1 R
+Types:Enchantment
+A:AB$ DealDamage | Cost$ 2 | ValidTgts$ Any | NumDmg$ 1 | SubAbility$ DBFlip | SpellDescription$ This enchantment deals 1 damage to any target. Flip a coin. If you lose the flip, choose one of your opponents. That player gains control of this enchantment.
+SVar:DBFlip:DB$ FlipCoin | LoseSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBGive
+SVar:DBGive:DB$ GainControl | Defined$ Self | NewController$ ChosenPlayer
+Oracle:{2}: This enchantment deals 1 damage to any target. Flip a coin. If you lose the flip, choose one of your opponents. That player gains control of this enchantment.

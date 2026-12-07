@@ -1,0 +1,12 @@
+Name:Spell Queller
+ManaCost:1 W U
+Types:Creature Spirit
+PT:2/3
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target spell with mana value 4 or less.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Spell.cmcLE4 | TgtZone$ Stack | TgtPrompt$ Select target spell with mana value 4 or less | Origin$ Stack | Destination$ Exile | Imprint$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigPlay | TriggerDescription$ When this creature leaves the battlefield, the exiled card's owner may cast that card without paying its mana cost.
+SVar:TrigPlay:DB$ Play | Defined$ Imprinted | Controller$ ImprintedOwner | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Flash\nFlying\nWhen this creature enters, exile target spell with mana value 4 or less.\nWhen this creature leaves the battlefield, the exiled card's owner may cast that card without paying its mana cost.

@@ -1,0 +1,10 @@
+Name:Detective of the Month
+ManaCost:2 U
+Types:Creature Human Detective
+PT:2/3
+K:Ascend
+S:Mode$ CantBlockBy | ValidAttacker$ Detective.YouCtrl | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as you have the city's blessing, Detectives you control can't be blocked.
+SVar:X:Count$Blessing.1.0
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you draw your second card each turn, create a 2/2 white and blue Detective creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ wu_2_2_detective | TokenOwner$ You
+Oracle:Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAs long as you have the city's blessing, Detectives you control can't be blocked.\nWhenever you draw your second card each turn, create a 2/2 white and blue Detective creature token.

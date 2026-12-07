@@ -1,0 +1,11 @@
+Name:Curse of the Cabal
+ManaCost:9 B
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Permanent | Amount$ X | SpellDescription$ Target player sacrifices half the permanents they control of their choice, rounded down.
+SVar:X:Count$Valid Permanent.TargetedPlayerCtrl/HalfDown
+K:Suspend:2:2 B B
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Exile | IsPresent$ Card.Self+suspended | PresentZone$ Exile | Execute$ TrigSac | TriggerDescription$ At the beginning of each player's upkeep, if this card is suspended, that player may sacrifice a permanent of their choice. If the player does, put two time counters on this card.
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredPlayer | SacValid$ Permanent | Optional$ True | RememberSacrificed$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player sacrifices half the permanents they control of their choice, rounded down.\nSuspend 2—{2}{B}{B} (Rather than cast this card from your hand, you may pay {2}{B}{B} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nAt the beginning of each player's upkeep, if this card is suspended, that player may sacrifice a permanent of their choice. If the player does, put two time counters on this card.

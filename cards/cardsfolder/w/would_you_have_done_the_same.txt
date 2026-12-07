@@ -1,0 +1,8 @@
+Name:Would You Have Done the Same?
+ManaCost:B
+Types:Instant
+S:Mode$ CantBeCast | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ EQ0 | EffectZone$ All | Description$ Cast this spell only if you control a creature.
+SVar:X:Count$Valid Creature.YouCtrl
+A:SP$ Destroy | ValidTgts$ Creature | SubAbility$ DBArrest | SpellDescription$ Destroy target creature. That creature's controller may create an Arrest token attached to a creature you control.
+SVar:DBArrest:DB$ MakeCard | Name$ Arrest | Defined$ TargetedController | AttachedTo$ Creature.YouCtrl | TokenCard$ True | Optional$ True
+Oracle:Cast this spell only if you control a creature.\nDestroy target creature. That creature's controller may create an Arrest token attached to a creature you control. (It's a copy of the card Arrest)

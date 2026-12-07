@@ -1,0 +1,9 @@
+Name:Aethermage's Touch
+ManaCost:2 W U
+Types:Instant
+A:SP$ Dig | DigNum$ 4 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Battlefield | Reveal$ True | RememberChanged$ True | SubAbility$ DBGrant | SpellDescription$ Reveal the top four cards of your library. You may put a creature card from among them onto the battlefield. It gains "At the beginning of your end step, return this creature to its owner's hand." Then put the rest of the cards revealed this way on the bottom of your library in any order.
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Triggers$ TrigReturn | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigReturn:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBBounce | TriggerDescription$ At the beginning of your end step, return this creature to its owner's hand.
+SVar:DBBounce:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal the top four cards of your library. You may put a creature card from among them onto the battlefield. It gains "At the beginning of your end step, return this creature to its owner's hand." Then put the rest of the cards revealed this way on the bottom of your library in any order.

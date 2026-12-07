@@ -1,0 +1,16 @@
+Name:Grizzled Angler
+ManaCost:2 U
+Types:Creature Human
+PT:2/3
+A:AB$ Mill | Cost$ T | Defined$ You | NumCards$ 2 | SubAbility$ DBTransform | SpellDescription$ Mill two cards. Then if there is a colorless creature card in your graveyard, transform this creature.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionPresent$ Creature.Colorless+YouOwn | ConditionZone$ Graveyard | ConditionCompare$ GE1
+AlternateMode:DoubleFaced
+Oracle:{T}: Mill two cards. Then if there is a colorless creature card in your graveyard, transform this creature. (To mill two cards, put the top two cards of your library into your graveyard.)
+ALTERNATE
+Name:Grisly Anglerfish
+ManaCost:no cost
+Types:Creature Eldrazi Fish
+PT:4/5
+A:AB$ Effect | Cost$ 6 | StaticAbilities$ STAttack | Duration$ EndOfTurn | SpellDescription$ Creatures your opponents control attack this turn if able.
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Creature.OppCtrl | Description$ Creatures your opponents control attack this turn if able.
+Oracle:{6}: Creatures your opponents control attack this turn if able.

@@ -1,0 +1,10 @@
+Name:Seatower Imprisonment
+ManaCost:2 W W
+Types:Enchantment Aura
+K:Enchant:Creature.YouDontCtrl,Planeswalker.YouDontCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When this enchantment enters, conjure a card named Soldiers of the Watch onto the battlefield.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Soldiers of the Watch | Zone$ Battlefield
+S:Mode$ CantAttack | ValidCard$ Permanent.EnchantedBy | Description$ Enchanted permanent can't attack or block, and its activated abilities can't be activated.
+S:Mode$ CantBlock | ValidCard$ Permanent.EnchantedBy | Secondary$ True
+S:Mode$ CantBeActivated | ValidCard$ Permanent.EnchantedBy | ValidSA$ Activated | Secondary$ True
+Oracle:Enchant creature or planeswalker you don't control\nWhen this enchantment enters, conjure a card named Soldiers of the Watch onto the battlefield.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated.

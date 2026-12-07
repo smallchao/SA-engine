@@ -1,0 +1,10 @@
+Name:Valiant Farewell
+ManaCost:1 W
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +2 | SubAbility$ DBDelay | SpellDescription$ Target creature you control gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, you get a boon with "When you cast your next creature spell, it perpetually gets +2/+0." Draw a card.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ DBBoon | SubAbility$ DBDraw | TriggerDescription$ When that creature leaves the battlefield this turn, you get a boon with "When you cast your next creature spell, it perpetually gets +2/+0."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBPerp | TriggerDescription$ When you cast your next creature spell, it perpetually gets +2/+0.
+SVar:DBPerp:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +2 | Duration$ Perpetual | PumpZone$ Stack
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Target creature you control gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, you get a boon with "When you cast your next creature spell, it perpetually gets +2/+0."\nDraw a card.

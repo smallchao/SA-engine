@@ -1,0 +1,11 @@
+Name:Tamiyo's Compleation
+ManaCost:3 U
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Artifact,Creature,Planeswalker
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, tap enchanted permanent. If it's an Equipment, unattach it.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBUnattach
+SVar:DBUnattach:DB$ Unattach | Defined$ Enchanted | ConditionDefined$ Enchanted | ConditionPresent$ Equipment | ConditionCompare$ GE1
+S:Mode$ Continuous | Affected$ Permanent.EnchantedBy | RemoveAllAbilities$ True | Description$ Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Permanent.EnchantedBy | Layer$ CantHappen | Secondary$ True | Description$ Enchanted permanent doesn't untap during its controller's untap step.
+Oracle:Flash\nEnchant artifact, creature, or planeswalker\nWhen this Aura enters, tap enchanted permanent. If it's an Equipment, unattach it.\nEnchanted permanent loses all abilities and doesn't untap during its controller's untap step.

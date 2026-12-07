@@ -1,0 +1,9 @@
+Name:Anthem of Rakdos
+ManaCost:2 B R R
+Types:Enchantment
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever a creature you control attacks, it gets +2/+0 until end of turn and this enchantment deals 1 damage to you.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +2 | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 1
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.YouCtrl | Condition$ Hellbent | ReplaceWith$ DmgTwice | Description$ Hellbent — As long as you have no cards in hand, if a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+SVar:DmgTwice:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Twice
+Oracle:Whenever a creature you control attacks, it gets +2/+0 until end of turn and this enchantment deals 1 damage to you.\nHellbent — As long as you have no cards in hand, if a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.

@@ -1,0 +1,10 @@
+Name:Aether Membrane
+ManaCost:1 R R
+Types:Creature Wall
+PT:0/5
+K:Defender
+K:Reach
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBBounce | TriggerDescription$ Return that creature to its owner's hand at end of combat.
+SVar:DBBounce:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Hand
+Oracle:Defender; reach (This creature can block creatures with flying.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.

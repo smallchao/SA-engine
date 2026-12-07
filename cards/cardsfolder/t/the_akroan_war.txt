@@ -1,0 +1,10 @@
+Name:The Akroan War
+ManaCost:3 R
+Types:Enchantment Saga
+K:Chapter:3:DBGain,DBEffect,DBDamage
+SVar:DBGain:DB$ GainControl | ValidTgts$ Creature | TgtPrompt$ Select target creature | LoseControl$ LeavesPlay | SpellDescription$ Gain control of target creature for as long as this Saga remains on the battlefield.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STAttack | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, creatures your opponents control attack each combat if able.
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Creature.OppCtrl | EffectZone$ Command | Description$ Creatures your opponents control attack each combat if able.
+SVar:DBDamage:DB$ EachDamage | ValidCards$ Creature.tapped | EachToItself$ True | NumDmg$ X | SpellDescription$ Each tapped creature deals damage to itself equal to its power.
+SVar:X:Count$CardPower
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Gain control of target creature for as long as this Saga remains on the battlefield.\nII — Until your next turn, creatures your opponents control attack each combat if able.\nIII — Each tapped creature deals damage to itself equal to its power.

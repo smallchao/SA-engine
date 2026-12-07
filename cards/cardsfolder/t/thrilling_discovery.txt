@@ -1,0 +1,8 @@
+Name:Thrilling Discovery
+ManaCost:R W
+Types:Sorcery
+A:SP$ GainLife | LifeAmount$ 2 | SubAbility$ DBDiscard | SpellDescription$ You gain 2 life. Then you may discard two cards. If you do, draw three cards.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | ConditionPresent$ Card.YouOwn | ConditionZone$ Hand | ConditionCompare$ GE2 | Optional$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You gain 2 life. Then you may discard two cards. If you do, draw three cards.

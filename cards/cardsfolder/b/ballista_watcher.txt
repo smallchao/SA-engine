@@ -1,0 +1,18 @@
+Name:Ballista Watcher
+ManaCost:2 R R
+Types:Creature Human Soldier Werewolf
+PT:4/3
+A:AB$ DealDamage | Cost$ 2 R T | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to any target.
+K:Daybound
+AlternateMode:DoubleFaced
+Oracle:{2}{R}, {T}: This creature deals 1 damage to any target.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)
+ALTERNATE
+Name:Ballista Wielder
+ManaCost:no cost
+Types:Creature Werewolf
+Colors:red
+PT:5/5
+A:AB$ DealDamage | Cost$ 2 R | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 1 | SubAbility$ DBCantBlock | SpellDescription$ This creature deals 1 damage to any target. A creature dealt damage this way can't block this turn.
+SVar:DBCantBlock:DB$ Pump | Defined$ Targeted | KW$ HIDDEN CARDNAME can't block. | ConditionDefined$ Targeted | ConditionPresent$ Creature | ConditionCompare$ GE1
+K:Nightbound
+Oracle:{2}{R}: This creature deals 1 damage to any target. A creature dealt damage this way can't block this turn.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)

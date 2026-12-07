@@ -1,0 +1,12 @@
+Name:Queen Kayla bin-Kroog
+ManaCost:1 R W
+Types:Legendary Creature Human Noble
+PT:2/3
+A:AB$ Discard | Cost$ 4 T | Defined$ You | Mode$ Hand | RememberDiscarded$ True | SorcerySpeed$ True | SubAbility$ DBDraw | SpellDescription$ Discard all the cards in your hand, then draw that many cards. You may choose an artifact or creature card with mana value 1 you discarded this way, then do the same for artifact or creature cards with mana values 2 and 3. Return those cards to the battlefield. Activate only as a sorcery.
+SVar:DBDraw:DB$ Draw | NumCards$ X | SubAbility$ DBReturn1
+SVar:X:Remembered$Amount
+SVar:DBReturn1:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Artifact.cmcEQ1+IsRemembered,Creature.cmcEQ1+IsRemembered | ChangeNum$ 1 | Hidden$ True | SubAbility$ DBReturn2
+SVar:DBReturn2:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Artifact.cmcEQ2+IsRemembered,Creature.cmcEQ2+IsRemembered | ChangeNum$ 1 | Hidden$ True | SubAbility$ DBReturn3
+SVar:DBReturn3:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Artifact.cmcEQ3+IsRemembered,Creature.cmcEQ3+IsRemembered | ChangeNum$ 1 | Hidden$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{4}, {T}: Discard all the cards in your hand, then draw that many cards. You may choose an artifact or creature card with mana value 1 you discarded this way, then do the same for artifact or creature cards with mana values 2 and 3. Return those cards to the battlefield. Activate only as a sorcery.

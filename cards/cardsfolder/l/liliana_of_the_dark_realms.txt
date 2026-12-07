@@ -1,0 +1,13 @@
+Name:Liliana of the Dark Realms
+ManaCost:2 B B
+Types:Legendary Planeswalker Liliana
+Loyalty:3
+A:AB$ ChangeZone | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Origin$ Library | Destination$ Hand | ChangeType$ Swamp | ChangeNum$ 1 | Reveal$ True | Shuffle$ True | SpellDescription$ Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.
+A:AB$ Charm | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Choices$ DBPlus,DBMinus
+SVar:DBPlus:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +X | NumDef$ +X | SpellDescription$ Target creature gets +X/+X until end of turn, where X is the number of Swamps you control.
+SVar:DBMinus:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -X | NumDef$ -X | SpellDescription$ Target creature gets -X/-X until end of turn, where X is the number of Swamps you control.
+SVar:X:Count$Valid Swamp.YouCtrl
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Liliana of the Dark Realms | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"
+SVar:STEmblem:Mode$ Continuous | Affected$ Swamp.YouCtrl | AddAbility$ ABMana | EffectZone$ Command | Description$ Swamps you control have "{T}: Add {B}{B}{B}{B}."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ B | Amount$ 4 | SpellDescription$ Add {B}{B}{B}{B}.
+Oracle:[+1]: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.\n[−3]: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.\n[−6]: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"

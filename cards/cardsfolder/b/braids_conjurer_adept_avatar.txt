@@ -1,0 +1,10 @@
+Name:Braids, Conjurer Adept Avatar
+ManaCost:no cost
+Types:Vanguard
+A:AB$ RepeatEach | Cost$ 2 | ActivationZone$ Command | RepeatPlayers$ Player | RepeatSubAbility$ DBLand | SpellDescription$ Each player may put a land card from their hand onto the battlefield tapped.
+SVar:DBLand:DB$ ChangeZone | Hidden$ True | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Tapped$ True | Optional$ True
+A:AB$ RepeatEach | Cost$ 3 | ActivationZone$ Command | RepeatPlayers$ Player | RepeatSubAbility$ DBArt | SpellDescription$ Each player may put a noncreature artifact card from their hand onto the battlefield.
+SVar:DBArt:DB$ ChangeZone | Hidden$ True | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Artifact.nonCreature | ChangeNum$ 1 | Optional$ True
+A:AB$ RepeatEach | Cost$ 4 | ActivationZone$ Command | SorcerySpeed$ True | RepeatPlayers$ Player | RepeatSubAbility$ DBCre | SpellDescription$ Each player may put a creature card from their hand onto the battlefield. Activate only as a sorcery.
+SVar:DBCre:DB$ ChangeZone | Hidden$ True | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Optional$ True
+Oracle:{2}: Each player may put a land card from their hand onto the battlefield tapped.\n{3}: Each player may put a noncreature artifact card from their hand onto the battlefield.\n{4}: Each player may put a creature card from their hand onto the battlefield. Activate only as a sorcery.

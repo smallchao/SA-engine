@@ -1,0 +1,9 @@
+Name:Saprazzan Breaker
+ManaCost:4 U
+Types:Creature Beast
+PT:3/3
+A:AB$ Mill | Cost$ U | NumCards$ 1 | Defined$ You | RememberMilled$ True | SubAbility$ DBUnblock | SpellDescription$ Mill a card. If a land card was milled this way, this creature can't be blocked this turn.
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can't be blocked this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{U}: Mill a card. If a land card was milled this way, this creature can't be blocked this turn.

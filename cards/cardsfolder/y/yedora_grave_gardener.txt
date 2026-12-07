@@ -1,0 +1,10 @@
+Name:Yedora, Grave Gardener
+ManaCost:4 G
+Types:Legendary Creature Treefolk Druid
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever another nontoken creature you control dies, you may return it to the battlefield face down under its owner's control. It's a Forest land.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Battlefield | FaceDown$ True | RememberChanged$ True | SubAbility$ DBForest
+SVar:DBForest:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STForest | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STForest:Mode$ Continuous | Affected$ Card.IsRemembered+faceDown | RemoveCardTypes$ True | RemoveSubTypes$ True | AddType$ Land & Forest | RemoveAllAbilities$ True | EffectZone$ Command | Description$ It's a Forest land.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever another nontoken creature you control dies, you may return it to the battlefield face down under its owner's control. It's a Forest land. (It has no other types or abilities.)

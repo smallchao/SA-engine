@@ -1,0 +1,10 @@
+Name:Outfitted Jouster
+ManaCost:2 B R
+Types:Creature Human Knight
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Outfitted Jouster enters, conjure a card named Steelclaw Lance and a card named Brawler's Plate onto the battlefield and attach them to Outfitted Jouster.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Names$ Steelclaw Lance,Brawler's Plate | Zone$ Battlefield | AttachedTo$ Self
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self+equipped | Prevent$ True | Description$ If damage would be dealt to Outfitted Jouster while it's equipped, prevent that damage.
+T:Mode$ DamagePreventedOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When damage is prevented this way, sacrifice an Equipment attached to Outfitted Jouster.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Equipment.Attached | Amount$ 1 | SacMessage$ Equipment attached to Outfitted Jouster
+Oracle:When Outfitted Jouster enters, conjure a card named Steelclaw Lance and a card named Brawler's Plate onto the battlefield and attach them to Outfitted Jouster.\nIf damage would be dealt to Outfitted Jouster while it's equipped, prevent that damage. When damage is prevented this way, sacrifice an Equipment attached to Outfitted Jouster.

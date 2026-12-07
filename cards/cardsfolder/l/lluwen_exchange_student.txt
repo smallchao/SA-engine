@@ -1,0 +1,15 @@
+Name:Lluwen, Exchange Student
+ManaCost:2 B G
+Types:Legendary Creature Elf Druid
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ Lluwen enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+A:AB$ AlterAttribute | Cost$ ExileFromGrave<1/Creature> | Defined$ Self | Attributes$ Prepared | SorcerySpeed$ True | SpellDescription$ Lluwen becomes prepared. Activate only as a sorcery.
+AlternateMode:Prepare
+Oracle:Lluwen enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)\nExile a creature card from your graveyard: Lluwen becomes prepared. Activate only as a sorcery.
+ALTERNATE
+Name:Pest Friend
+ManaCost:BG
+Types:Sorcery
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_pest_attack_gain | TokenOwner$ You | SpellDescription$ Create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
+Oracle:Create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."

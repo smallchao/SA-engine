@@ -1,0 +1,8 @@
+Name:Endless Foot Assault
+ManaCost:2 W
+Types:Enchantment
+K:Squad:1 W
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ Whenever you attack, for each opponent, create a 1/1 black Ninja creature token that's tapped and attacking that player.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_ninja | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ RememberedPlayer
+Oracle:Squad {1}{W} (As an additional cost to cast this spell, you may pay {1}{W} any number of times. When this enchantment enters, create that many tokens that are copies of it.)\nWhenever you attack, for each opponent, create a 1/1 black Ninja creature token that's tapped and attacking that player.

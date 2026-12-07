@@ -1,0 +1,8 @@
+Name:Ribbons of Night
+ManaCost:4 B
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 4 | SubAbility$ DBGain | SpellDescription$ CARDNAME deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ XU | ConditionSVarCompare$ GE1
+SVar:XU:Count$xColorPaid U
+Oracle:Ribbons of Night deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card.

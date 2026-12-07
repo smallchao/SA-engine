@@ -1,0 +1,12 @@
+Name:Xolatoyac, the Smiling Flood
+ManaCost:4 G U
+Types:Legendary Creature Salamander Serpent
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFlood | TriggerDescription$ Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFlood | Secondary$ True | TriggerDescription$ Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it.
+SVar:TrigFlood:DB$ PutCounter | ValidTgts$ Land | TgtPrompt$ Select target land | CounterType$ FLOOD | CounterNum$ 1 | SubAbility$ DBIsland
+SVar:DBIsland:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STIsland | Duration$ Permanent
+SVar:STIsland:Mode$ Continuous | Affected$ Land.IsRemembered+counters_GE1_FLOOD | AddType$ Island | EffectZone$ Command | Description$ That land is an Island in addition to its other types for as long as it has a flood counter on it.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ At the beginning of your end step, untap each permanent you control with a counter on it.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Permanent.YouCtrl+HasCounters
+Oracle:Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it.\nAt the beginning of your end step, untap each permanent you control with a counter on it.

@@ -1,0 +1,9 @@
+Name:Strata Scythe
+ManaCost:3
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigImprint | TriggerDescription$ Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.
+SVar:TrigImprint:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Land | ChangeNum$ 1 | Imprint$ True | Shuffle$ True
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ X | AddToughness$ X | Description$ Equipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.
+SVar:X:Count$Valid Land.sharesNameWith Imprinted
+K:Equip:3
+Oracle:Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.\nEquipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.\nEquip {3}

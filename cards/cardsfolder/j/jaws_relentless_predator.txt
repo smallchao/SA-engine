@@ -1,0 +1,13 @@
+Name:Jaws, Relentless Predator
+ManaCost:3 R R
+Types:Legendary Creature Shark
+PT:5/5
+K:Trample
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ Whenever Jaws deals combat damage to a player, create that many Blood tokens.
+SVar:TrigBlood:DB$ Token | TokenAmount$ X | TokenScript$ c_a_blood_draw | TokenOwner$ You
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ Sacrificed | ValidCard$ Artifact.nonCreature | TriggerZones$ Battlefield | Execute$ TrigPing | TriggerDescription$ Whenever a noncreature artifact is sacrificed or destroyed, Jaws deals 1 damage to each opponent.
+T:Mode$ Destroyed | ValidCard$ Artifact.nonCreature | TriggerZones$ Battlefield | Execute$ TrigPing | Secondary$ True | TriggerDescription$ Whenever a noncreature artifact is sacrificed or destroyed, Jaws deals 1 damage to each opponent.
+SVar:TrigPing:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
+Oracle:Trample, haste\nWhenever Jaws deals combat damage to a player, create that many Blood tokens. (They're artifacts with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")\nWhenever a noncreature artifact is sacrificed or destroyed, Jaws deals 1 damage to each opponent.

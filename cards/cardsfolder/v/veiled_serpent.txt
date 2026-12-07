@@ -1,0 +1,9 @@
+Name:Veiled Serpent
+ManaCost:2 U
+Types:Enchantment
+T:Mode$ SpellCast | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | IsPresent$ Card.Self+Enchantment | Execute$ TrigAnim | TriggerDescription$ When an opponent casts a spell, if this permanent is an enchantment, it becomes a 4/4 Serpent creature with "This creature can't attack unless defending player controls an Island."
+SVar:TrigAnim:DB$ Animate | Defined$ Self | Power$ 4 | Toughness$ 4 | Types$ Creature,Serpent | RemoveTypes$ Enchantment | Duration$ Permanent | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | StaticAbilities$ STCantAttack
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Card.EffectSource | UnlessDefender$ controlsIsland | EffectZone$ Command | Description$ This creature can't attack unless defending player controls an Island.
+K:Cycling:2
+Oracle:When an opponent casts a spell, if this permanent is an enchantment, it becomes a 4/4 Serpent creature with "This creature can't attack unless defending player controls an Island."\nCycling {2} ({2}, Discard this card: Draw a card.)

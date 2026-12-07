@@ -1,0 +1,7 @@
+Name:Skyship Weatherlight
+ManaCost:4
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Skyship Weatherlight enters, search your library for any number of artifact and/or creature cards, exile them, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Artifact,Creature | ChangeNum$ 99 | Hidden$ True | Optional$ True | Shuffle$ True
+A:AB$ ChangeZone | Cost$ 4 T | Origin$ Exile | Destination$ Hand | ChangeType$ Card.ExiledWithSource | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | SpellDescription$ Choose a card at random that was exiled with Skyship Weatherlight. Put that card into its owner's hand.
+Oracle:When Skyship Weatherlight enters, search your library for any number of artifact and/or creature cards, exile them, then shuffle.\n{4}, {T}: Choose a card at random that was exiled with Skyship Weatherlight. Put that card into its owner's hand.

@@ -1,0 +1,12 @@
+Name:Emptiness
+ManaCost:4 WB WB
+Types:Creature Elemental Incarnation
+PT:3/5
+K:Evoke:WB WB
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ XW | SVarCompare$ GE2 | Execute$ TrigReturn | TriggerDescription$ When this creature enters, if {W}{W} was spent to cast it, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:XW:Count$xColorPaid W
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ XB | SVarCompare$ GE2 | Execute$ TrigCounters | TriggerDescription$ When this creature enters, if {B}{B} was spent to cast it, put three -1/-1 counters on up to one target creature.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ M1M1 | CounterNum$ 3
+SVar:XB:Count$xColorPaid B
+Oracle:When this creature enters, if {W}{W} was spent to cast it, return target creature card with mana value 3 or less from your graveyard to the battlefield.\nWhen this creature enters, if {B}{B} was spent to cast it, put three -1/-1 counters on up to one target creature.\nEvoke {W/B}{W/B}

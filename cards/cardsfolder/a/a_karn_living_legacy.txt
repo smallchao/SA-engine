@@ -1,0 +1,12 @@
+Name:A-Karn, Living Legacy
+ManaCost:4
+Types:Legendary Planeswalker Karn
+Loyalty:4
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create a tapped Powerstone token.
+A:AB$ ImmediateTrigger | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | Execute$ TrigPay | SpellDescription$ Pay any amount of mana. Look at that many cards from the top of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ Mana<1\NumTimes> | Announce$ NumTimes | Execute$ TrigDig
+SVar:NumTimes:Number$0
+SVar:TrigDig:DB$ Dig | DigNum$ NumTimes | ChangeNum$ 1 | Mandatory$ True | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Karn, Living Legacy | Abilities$ ABEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Tap an untapped artifact you control: This emblem deals 1 damage to any target."
+SVar:ABEmblem:AB$ DealDamage | Cost$ tapXType<1/Artifact.untapped/untapped artifact you control> | ValidTgts$ Any | NumDmg$ 1 | ActivationZone$ Command | SpellDescription$ This emblem deals 1 damage to any target.
+Oracle:[+1]: Create a tapped Powerstone token. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")\n[0]: Pay any amount of mana. Look at that many cards from the top of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.\n[−6]: You get an emblem with "Tap an untapped artifact you control: This emblem deals 1 damage to any target."

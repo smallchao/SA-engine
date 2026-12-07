@@ -1,0 +1,8 @@
+Name:Thought Dissector
+ManaCost:4
+Types:Artifact
+A:AB$ DigUntil | Cost$ X T | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Valid$ Artifact | MaxRevealed$ X | FoundDestination$ Battlefield | GainControl$ True | RevealedDestination$ Graveyard | RememberFound$ True | SubAbility$ DBSac | SpellDescription$ Target opponent reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice this artifact. Put the rest of the revealed cards into that player's graveyard.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:{X}, {T}: Target opponent reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice this artifact. Put the rest of the revealed cards into that player's graveyard.

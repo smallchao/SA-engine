@@ -1,0 +1,11 @@
+Name:Rix Maadi Reveler
+ManaCost:1 R
+Types:Creature Human Shaman
+PT:2/2
+K:Spectacle:2 B R
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ When this creature enters, discard a card, then draw a card. If this creature's spectacle cost was paid, instead discard your hand, then draw three cards.
+SVar:TrigLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Self | ConditionPresent$ Card.Self+spectacle | ConditionCompare$ EQ0 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Self+spectacle | ConditionCompare$ EQ0 | SubAbility$ DBHand
+SVar:DBHand:DB$ Discard | Defined$ You | Mode$ Hand | ConditionDefined$ Self | ConditionPresent$ Card.Self+spectacle | ConditionCompare$ GE1 | SubAbility$ DBDraw3
+SVar:DBDraw3:DB$ Draw | Defined$ You | NumCards$ 3 | ConditionDefined$ Self | ConditionPresent$ Card.Self+spectacle | ConditionCompare$ GE1
+Oracle:Spectacle {2}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nWhen this creature enters, discard a card, then draw a card. If this creature's spectacle cost was paid, instead discard your hand, then draw three cards.

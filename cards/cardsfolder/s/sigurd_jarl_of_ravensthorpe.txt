@@ -1,0 +1,13 @@
+Name:Sigurd, Jarl of Ravensthorpe
+ManaCost:R G W
+Types:Legendary Creature Human Warrior
+PT:3/3
+K:Vigilance
+K:Trample
+K:Lifelink
+A:AB$ Charm | Cost$ 1 | Boast$ True | Choices$ DBPut,DBRemove
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Saga.YouCtrl | TgtPrompt$ Select target Saga you control | CounterType$ LORE | CounterNum$ 1 | SpellDescription$ Put a lore counter on target Saga you control.
+SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Saga.YouCtrl | TgtPrompt$ Select target Saga you control | CounterType$ LORE | CounterNum$ 1 | SpellDescription$ Remove a lore counter from target Saga you control.
+T:Mode$ CounterAdded | ValidCard$ Saga.YouCtrl | CounterType$ LORE | ValidSource$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you put a lore counter on a Saga you control, put a +1/+1 counter on up to one other target creature.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Vigilance, trample, lifelink\nBoast — {1}: Put a lore counter on target Saga you control or remove one from it. (Activate only if this creature attacked this turn and only once each turn.)\nWhenever you put a lore counter on a Saga you control, put a +1/+1 counter on up to one other target creature.

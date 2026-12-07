@@ -1,0 +1,11 @@
+Name:Slinza, the Spiked Stampede
+ManaCost:4 G
+Types:Legendary Creature Beast
+PT:5/5
+S:Mode$ ReduceCost | ValidCard$ Beast | Type$ Spell | Activator$ You | Amount$ 2 | EffectZone$ All | Description$ Beast spells you cast cost {2} less to cast.
+R:Event$ Moved | ValidCard$ Creature.Beast+Other+YouCtrl | Destination$ Battlefield | ReplaceWith$ AddCounter | ReplacementResult$ Updated | Description$ Each other Beast creature you control enters with an additional +1/+1 counter on it.
+SVar:AddCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Creature.powerGE4 | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever Slinza or another creature with power 4 or greater enters, you may pay {1}{R/G}. When you do, Slinza fights target creature you don't control.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 1 RG | Execute$ TrigFight | TriggerDescription$ When you do, Slinza fights target creature you don't control.
+SVar:TrigFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control
+Oracle:Beast spells you cast cost {2} less to cast.\nEach other Beast creature you control enters with an additional +1/+1 counter on it.\nWhenever Slinza or another creature with power 4 or greater enters, you may pay {1}{R/G}. When you do, Slinza fights target creature you don't control.

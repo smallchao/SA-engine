@@ -1,0 +1,13 @@
+Name:Sandbender Scavengers
+ManaCost:W B
+Types:Creature Human Rogue
+PT:1/1
+T:Mode$ Sacrificed | ValidCard$ Permanent.Other | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBReturn | SubAbility$ DBCleanup | TriggerDescription$ When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEZ | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:Z:TriggeredCardLKICopy$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.\nWhen this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.

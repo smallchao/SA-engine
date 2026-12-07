@@ -1,0 +1,11 @@
+Name:Riveting Rigger
+ManaCost:2 W
+Types:Artifact Creature Cyborg Rigger
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another artifact. If you do, put two +1/+1 counters on this creature and it assembles a Contraption.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Artifact.Other | Amount$ 1 | Optional$ True | RememberSacrificed$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionCheckSVar$ SacCnt | ConditionSVarCompare$ GE1 | SubAbility$ DBAssemble
+SVar:DBAssemble:DB$ AssembleContraption | ConditionCheckSVar$ SacCnt | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:SacCnt:Count$RememberedSize
+Oracle:When this creature enters, you may sacrifice another artifact. If you do, put two +1/+1 counters on this creature and it assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)

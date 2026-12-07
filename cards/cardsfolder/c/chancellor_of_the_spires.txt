@@ -1,0 +1,11 @@
+Name:Chancellor of the Spires
+ManaCost:4 U U U
+Types:Creature Phyrexian Sphinx
+PT:5/7
+K:MayEffectFromOpeningHand:DBFirst
+SVar:DBFirst:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigMill | TriggerDescription$ At the beginning of the first upkeep, each opponent mills seven cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player.Opponent | NumCards$ 7
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPlay | TriggerDescription$ When this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.
+SVar:TrigPlay:DB$ Play | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtZone$ Graveyard | WithoutManaCost$ True | Optional$ True
+Oracle:You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent mills seven cards.\nFlying\nWhen this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.

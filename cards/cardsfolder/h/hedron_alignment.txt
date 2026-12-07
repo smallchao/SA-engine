@@ -1,0 +1,16 @@
+Name:Hedron Alignment
+ManaCost:2 U
+Types:Enchantment
+K:Hexproof
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReveal | TriggerDescription$ At the beginning of your upkeep, you may reveal your hand. If you do, you win the game if you own a card named Hedron Alignment in exile, in your hand, in your graveyard, and on the battlefield.
+SVar:TrigReveal:DB$ RevealHand | Defined$ You | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ Total | ConditionSVarCompare$ GE4
+SVar:AE:Count$ValidExile Card.YouOwn+namedHedron Alignment/LimitMax.1
+SVar:AH:Count$ValidHand Card.YouOwn+namedHedron Alignment/LimitMax.1
+SVar:AG:Count$ValidGraveyard Card.YouOwn+namedHedron Alignment/LimitMax.1
+SVar:AB:Count$Valid Card.YouOwn+namedHedron Alignment/LimitMax.1
+SVar:T1:SVar$AE/Plus.AH
+SVar:T2:SVar$T1/Plus.AG
+SVar:Total:SVar$T2/Plus.AB
+A:AB$ Scry | Cost$ 1 U | ScryNum$ 1 | SpellDescription$ Scry 1.
+Oracle:Hexproof\nAt the beginning of your upkeep, you may reveal your hand. If you do, you win the game if you own a card named Hedron Alignment in exile, in your hand, in your graveyard, and on the battlefield.\n{1}{U}: Scry 1.

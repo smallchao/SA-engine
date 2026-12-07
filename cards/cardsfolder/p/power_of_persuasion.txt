@@ -1,0 +1,8 @@
+Name:Power of Persuasion
+ManaCost:2 U
+Types:Sorcery
+A:SP$ RollDice | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Sides$ 20 | ResultSubAbilities$ 1-9:DBReturn,10-19:DBLib,20:DBSteal | SpellDescription$ Choose target creature an opponent controls, then roll a d20.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return it to its owner's hand.
+SVar:DBLib:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | DestinationAlternative$ Library | LibraryPositionAlternative$ -1 | AlternativeDecider$ TargetedOwner | SpellDescription$ Its owner puts it on their choice of the top or bottom of their library.
+SVar:DBSteal:DB$ GainControl | Defined$ Targeted | LoseControl$ UntilTheEndOfYourNextTurn | SpellDescription$ Gain control of it until the end of your next turn.
+Oracle:Choose target creature an opponent controls, then roll a d20.\n1—9 | Return it to its owner's hand.\n10—19 | Its owner puts it on their choice of the top or bottom of their library.\n20 | Gain control of it until the end of your next turn.

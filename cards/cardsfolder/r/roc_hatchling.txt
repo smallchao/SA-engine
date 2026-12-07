@@ -1,0 +1,10 @@
+Name:Roc Hatchling
+ManaCost:R
+Types:Creature Bird
+PT:0/1
+K:etbCounter:SHELL:4:no Condition:This creature enters with four shell counters on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, remove a shell counter from this creature.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ SHELL | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 3 | AddToughness$ 2 | AddKeyword$ Flying | CheckSVar$ X | SVarCompare$ EQ0 | Description$ As long as this creature has no shell counters on it, it gets +3/+2 and has flying.
+SVar:X:Count$CardCounters.SHELL
+Oracle:This creature enters with four shell counters on it.\nAt the beginning of your upkeep, remove a shell counter from this creature.\nAs long as this creature has no shell counters on it, it gets +3/+2 and has flying.

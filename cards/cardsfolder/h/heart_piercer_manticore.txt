@@ -1,0 +1,12 @@
+Name:Heart-Piercer Manticore
+ManaCost:2 R R
+Types:Creature Manticore
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another creature. When you do, this creature deals damage equal to that creature's power to any target.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other+YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDamage | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:RememberedLKI$CardPower
+K:Embalm:5 R
+Oracle:When this creature enters, you may sacrifice another creature. When you do, this creature deals damage equal to that creature's power to any target.\nEmbalm {5}{R} ({5}{R}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Manticore with no mana cost. Embalm only as a sorcery.)

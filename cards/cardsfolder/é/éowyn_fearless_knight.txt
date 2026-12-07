@@ -1,0 +1,12 @@
+Name:Éowyn, Fearless Knight
+ManaCost:2 R W
+Types:Legendary Creature Human Knight
+PT:3/4
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Éowyn enters, exile target creature an opponent controls with greater power. Legendary creatures you control gain protection from each of that creature's colors until end of turn.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl+powerGTX | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBProt
+SVar:X:Count$CardPower
+SVar:DBProt:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STProt | SubAbility$ DBCleanup
+SVar:STProt:Mode$ Continuous | Affected$ Creature.Legendary+YouCtrl | AddKeyword$ Protection:Card.SharesColorWith Remembered | EffectZone$ Command | Description$ Legendary creatures you control gain protection from each of that creature's colors until end of turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nWhen Éowyn enters, exile target creature an opponent controls with greater power. Legendary creatures you control gain protection from each of that creature's colors until end of turn.

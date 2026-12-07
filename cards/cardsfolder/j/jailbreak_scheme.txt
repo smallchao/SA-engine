@@ -1,0 +1,10 @@
+Name:Jailbreak Scheme
+ManaCost:U
+Types:Sorcery
+K:Spree
+A:SP$ Charm | Choices$ DBCounter,DBLibrary | MinCharmNum$ 1 | CharmNum$ 2
+SVar:DBCounter:DB$ PutCounter | ModeCost$ 3 | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUnblockable | SpellDescription$ Put a +1/+1 counter on target creature. It can't be blocked this turn.
+SVar:DBUnblockable:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STUnblockable
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ It can't be blocked this turn.
+SVar:DBLibrary:DB$ ChangeZone | ModeCost$ 2 | ValidTgts$ Artifact,Creature | TgtPrompt$ Select target artifact or creature | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | DestinationAlternative$ Library | LibraryPositionAlternative$ -1 | AlternativeDecider$ TargetedOwner | SpellDescription$ Target artifact or creature's owner puts it on their choice of the top or bottom of their library.
+Oracle:Spree (Choose one or more additional costs.)\n+ {3} — Put a +1/+1 counter on target creature. It can't be blocked this turn.\n+ {2} — Target artifact or creature's owner puts it on their choice of the top or bottom of their library.

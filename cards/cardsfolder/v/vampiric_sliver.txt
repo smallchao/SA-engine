@@ -1,0 +1,8 @@
+Name:Vampiric Sliver
+ManaCost:3 B
+Types:Creature Sliver
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.Sliver | AddTrigger$ TrigKill | Description$ All Sliver creatures have "Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature."
+SVar:TrigKill:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.DamagedBy | TriggerZones$ Battlefield | Execute$ DBCounter | TriggerDescription$ Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:All Sliver creatures have "Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature."

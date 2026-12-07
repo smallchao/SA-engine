@@ -1,0 +1,11 @@
+Name:Shanna, Purifying Blade
+ManaCost:G W U
+Types:Legendary Creature Human Warrior
+PT:3/3
+K:Lifelink
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of your end step, you may pay {X}. If you do, draw X cards. X can't be greater than the amount of life you gained this turn.
+SVar:TrigChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ Y | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ X | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$ChosenNumber
+SVar:Y:Count$LifeYouGainedThisTurn
+Oracle:Lifelink\nAt the beginning of your end step, you may pay {X}. If you do, draw X cards. X can't be greater than the amount of life you gained this turn.

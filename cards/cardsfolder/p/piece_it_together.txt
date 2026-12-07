@@ -1,0 +1,9 @@
+Name:Piece It Together
+ManaCost:U
+Types:Sorcery
+K:Starting intensity:1
+A:SP$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ NE4 | SubAbility$ DBTurn | SpellDescription$ Draw a card. If Piece It Together's intensity is 4, instead take an extra turn after this one.
+SVar:DBTurn:DB$ AddTurn | NumTurns$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ4 | SubAbility$ DBIntensify
+SVar:DBIntensify:DB$ Intensify | AllDefined$ Card.YouOwn+namedPiece It Together | Amount$ 1 | SpellDescription$ Cards you own named Piece It Together intensify by 1.
+SVar:X:Count$Intensity
+Oracle:Starting intensity 1\nDraw a card. If Piece It Together's intensity is 4, instead take an extra turn after this one.\nCards you own named Piece It Together intensify by 1.

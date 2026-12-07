@@ -1,0 +1,8 @@
+Name:Hellish Rebuke
+ManaCost:2 B
+Types:Instant
+A:SP$ AnimateAll | ValidCards$ Permanent.OppCtrl | Triggers$ TrigDamage | SpellDescription$ Until end of turn, permanents your opponents control gain "When this permanent deals damage to the player who cast Hellish Rebuke, sacrifice this permanent. You lose 2 life."
+SVar:TrigDamage:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ EffectSourceController | TriggerZones$ Battlefield | Execute$ DBSacLose | TriggerDescription$ When this permanent deals damage to the player who cast Hellish Rebuke, sacrifice this permanent. You lose 2 life.
+SVar:DBSacLose:DB$ Sacrifice | Defined$ Self | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+Oracle:Until end of turn, permanents your opponents control gain "When this permanent deals damage to the player who cast Hellish Rebuke, sacrifice this permanent. You lose 2 life."

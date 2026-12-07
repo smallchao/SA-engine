@@ -1,0 +1,14 @@
+Name:Multiform Wonder
+ManaCost:5
+Types:Artifact Creature Construct
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get {E}{E}{E} (three energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 3
+A:AB$ Charm | Cost$ PayEnergy<1> | Choices$ DBFly,DBVig,DBLife | SpellDescription$ This creature gains your choice of flying, vigilance, or lifelink until end of turn.
+SVar:DBFly:DB$ Pump | Defined$ Self | KW$ Flying | SpellDescription$ This creature gains flying until end of turn.
+SVar:DBVig:DB$ Pump | Defined$ Self | KW$ Vigilance | SpellDescription$ This creature gains vigilance until end of turn.
+SVar:DBLife:DB$ Pump | Defined$ Self | KW$ Lifelink | SpellDescription$ This creature gains lifelink until end of turn.
+A:AB$ Charm | Cost$ PayEnergy<1> | Choices$ DBUp,DBDown | SpellDescription$ This creature gets +2/-2 or -2/+2 until end of turn.
+SVar:DBUp:DB$ Pump | Defined$ Self | NumAtt$ +2 | NumDef$ -2 | SpellDescription$ This creature gets +2/-2 until end of turn.
+SVar:DBDown:DB$ Pump | Defined$ Self | NumAtt$ -2 | NumDef$ +2 | SpellDescription$ This creature gets -2/+2 until end of turn.
+Oracle:When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}: This creature gains your choice of flying, vigilance, or lifelink until end of turn.\nPay {E}: This creature gets +2/-2 or -2/+2 until end of turn.

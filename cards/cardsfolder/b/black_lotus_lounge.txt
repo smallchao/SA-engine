@@ -1,0 +1,11 @@
+Name:Black Lotus Lounge
+ManaCost:no cost
+Types:Plane MagicCon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigLotus | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Black Lotus artifact token.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigLotus | Secondary$ True | TriggerDescription$ When you planeswalk here and at the beginning of your upkeep, create a Black Lotus artifact token.
+SVar:TrigLotus:DB$ Token | TokenScript$ c_a_black_lotus
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever Chaos ensues, each player draws a card for each artifact token they control.
+SVar:TrigDraw:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDrawEach
+SVar:DBDrawEach:DB$ Draw | Defined$ Remembered | NumCards$ X
+SVar:X:Count$Valid Artifact.token+RememberedPlayerCtrl
+Oracle:When you planeswalk here and at the beginning of your upkeep, create a Black Lotus artifact token.\nWhenever Chaos ensues, each player draws a card for each artifact token they control.

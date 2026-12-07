@@ -1,0 +1,11 @@
+Name:Thanos, the Mad Titan
+ManaCost:R W B
+Types:Legendary Creature Eternal Villain
+PT:4/4
+K:Deathtouch
+K:Lifelink
+A:AB$ PutCounter | Cost$ C W U B R G | PowerUp$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBChoose | PrecostDesc$ Power-up — | SpellDescription$ Put two +1/+1 counters on Thanos. Choose odd or even. Destroy each other creature with mana value of the chosen quality.
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBOdd,DBEven
+SVar:DBOdd:DB$ DestroyAll | ValidCards$ Creature.Other+cmcOdd | SpellDescription$ Odd
+SVar:DBEven:DB$ DestroyAll | ValidCards$ Creature.Other+cmcEven | SpellDescription$ Even
+Oracle:Deathtouch, lifelink\nPower-up — {C}{W}{U}{B}{R}{G}: Put two +1/+1 counters on Thanos. Choose odd or even. Destroy each other creature with mana value of the chosen quality. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn. Zero is even.)

@@ -1,0 +1,12 @@
+Name:Rising Chicane
+ManaCost:no cost
+Types:Artifact Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | CheckSVar$ X | SVarCompare$ GE1 | Description$ If you were the starting player, this land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+SVar:X:Count$StartingPlayer.1.0
+K:Start your engines
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE4 | Execute$ TrigAnimate | TriggerDescription$ Max speed — At the beginning of combat on your turn, this land becomes a 2/2 Construct creature in addition to its other types until end of turn.
+SVar:TrigAnimate:DB$ Animate | Defined$ Self | Power$ 2 | Toughness$ 2 | Types$ Creature,Construct | Duration$ UntilEndOfTurn
+SVar:Y:Count$YourSpeed
+Oracle:If you were the starting player, this land enters tapped.\nStart your engines!\n{T}: Add {C}.\nMax speed — At the beginning of combat on your turn, this land becomes a 2/2 Construct creature in addition to its other types until end of turn.

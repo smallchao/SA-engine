@@ -1,0 +1,8 @@
+Name:Scrambleverse
+ManaCost:6 R R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatCards$ Permanent.nonLand | Zone$ Battlefield | RepeatSubAbility$ DBChoose | SubAbility$ DBUntap | SpellDescription$ For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents.
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player | Random$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Remembered | NewController$ ChosenPlayer
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Permanent.nonLand
+Oracle:For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents.

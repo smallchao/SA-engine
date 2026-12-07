@@ -1,0 +1,12 @@
+Name:Yuna's Decision
+ManaCost:3 G
+Types:Sorcery
+A:SP$ Charm | Choices$ DBContinue,DBFind
+SVar:DBContinue:DB$ Sacrifice | Defined$ You | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ Sacrifice a creature. If you do, draw a card, then you may put a creature card and/or a land card from your hand onto the battlefield.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBPutCreature
+SVar:X:Count$RememberedSize
+SVar:DBPutCreature:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBPutLand
+SVar:DBPutLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBFind:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TargetMin$ 1 | TargetMax$ 2 | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return one or two target permanent cards from your graveyard to your hand.
+Oracle:Choose one —\n• Continue the Pilgrimage — Sacrifice a creature. If you do, draw a card, then you may put a creature card and/or a land card from your hand onto the battlefield.\n• Find Another Way — Return one or two target permanent cards from your graveyard to your hand.

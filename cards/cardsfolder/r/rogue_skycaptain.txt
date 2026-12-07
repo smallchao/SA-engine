@@ -1,0 +1,11 @@
+Name:Rogue Skycaptain
+ManaCost:2 R
+Types:Creature Human Rogue Mercenary
+PT:3/4
+K:Flying
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWage | TriggerDescription$ At the beginning of your upkeep, put a wage counter on this creature. You may pay {2} for each wage counter on it. If you don't, remove all wage counters from this creature and an opponent gains control of it.
+SVar:TrigWage:DB$ PutCounter | Defined$ Self | CounterType$ WAGE | CounterNum$ 1 | SubAbility$ DBPay
+SVar:DBPay:DB$ GainControl | Defined$ Self | NewController$ Player.Opponent | UnlessCost$ X | UnlessPayer$ You | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ WAGE | CounterNum$ All
+SVar:X:Count$CardCounters.WAGE/Twice
+Oracle:Flying\nAt the beginning of your upkeep, put a wage counter on this creature. You may pay {2} for each wage counter on it. If you don't, remove all wage counters from this creature and an opponent gains control of it.

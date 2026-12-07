@@ -1,0 +1,9 @@
+Name:Biblioplex Tomekeeper
+ManaCost:4
+Types:Artifact Creature Construct
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose up to one — • Target creature becomes prepared. (Only creatures with prepare spells can become prepared.) • Target creature becomes unprepared.
+SVar:TrigCharm:DB$ Charm | Choices$ DBPrepare,DBUnprepare | CharmNum$ 1 | MinCharmNum$ 0
+SVar:DBPrepare:DB$ AlterAttribute | ValidTgts$ Creature | TgtPrompt$ Select target creature | Attributes$ Prepared | SpellDescription$ Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)
+SVar:DBUnprepare:DB$ AlterAttribute | ValidTgts$ Creature | TgtPrompt$ Select target creature | Attributes$ Prepared | Activate$ False | SpellDescription$ Target creature becomes unprepared.
+Oracle:When this creature enters, choose up to one —\n• Target creature becomes prepared. (Only creatures with prepare spells can become prepared.)\n• Target creature becomes unprepared.

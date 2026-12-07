@@ -1,0 +1,9 @@
+Name:Ichor Synthesizer
+ManaCost:1 U
+Types:Creature Phyrexian Wizard
+PT:1/3
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOil | TriggerDescription$ Whenever you cast a noncreature spell, put an oil counter on this creature.
+SVar:TrigOil:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | IsPresent$ Card.Self+counters_GE4_OIL | Description$ As long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked.
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | IsPresent$ Card.Self+counters_GE4_OIL | Secondary$ True | Description$ As long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked.
+Oracle:Whenever you cast a noncreature spell, put an oil counter on this creature.\nAs long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked.

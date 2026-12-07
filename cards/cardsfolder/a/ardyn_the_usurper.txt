@@ -1,0 +1,10 @@
+Name:Ardyn, the Usurper
+ManaCost:5 B B B
+Types:Legendary Creature Elder Human Noble
+PT:4/4
+S:Mode$ Continuous | Affected$ Demon.YouCtrl | AddKeyword$ Menace & Lifelink & Haste | Description$ Demons you control have menace, lifelink, and haste.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Starscourge — At the beginning of combat on your turn, exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of that card, except it's a 5/5 black Demon.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | SetPower$ 5 | SetToughness$ 5 | SetColor$ Black | AddTypes$ Demon | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Demons you control have menace, lifelink, and haste.\nStarscourge — At the beginning of combat on your turn, exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of that card, except it's a 5/5 black Demon.

@@ -1,0 +1,12 @@
+Name:Speedbrood Stalker
+ManaCost:3 B B
+Types:Creature Insect Assassin
+PT:3/4
+K:Flying
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigStalk | TriggerDescription$ When this creature enters, choose target opponent. Secretly choose a creature or planeswalker that player controls. That player sacrifices a creature or planeswalker of their choice, then sacrifices the chosen permanent.
+SVar:TrigStalk:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ You | Choices$ Creature.ControlledBy Targeted,Planeswalker.ControlledBy Targeted | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBSac1
+SVar:DBSac1:DB$ Sacrifice | Defined$ Targeted | SacValid$ Creature,Planeswalker | Amount$ 1 | SubAbility$ DBSac2
+SVar:DBSac2:DB$ Sacrifice | Defined$ Targeted | SacValid$ Card.IsRemembered | Amount$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, Lifelink\nWhen this creature enters, choose target opponent. Secretly choose a creature or planeswalker that player controls. That player sacrifices a creature or planeswalker of their choice, then sacrifices the chosen permanent.

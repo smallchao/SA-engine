@@ -1,0 +1,11 @@
+Name:Will of the Abzan
+ManaCost:3 B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBSac,DBReanimate | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:DBSac:DB$ RepeatEach | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 99 | TgtPrompt$ Select any number of target opponents | RepeatTargeted$ True | RepeatSubAbility$ DBSacOne | SpellDescription$ Any number of target opponents each sacrifice a creature with the greatest power among creatures that player controls and lose 3 life.
+SVar:DBSacOne:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature.greatestPowerControlledByRemembered | Amount$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 3
+SVar:DBReanimate:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card from your graveyard to the battlefield.
+SVar:X:Count$Compare Y GE1.2.1
+SVar:Y:Count$Valid Card.IsCommander+YouCtrl
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Any number of target opponents each sacrifice a creature with the greatest power among creatures that player controls and lose 3 life.\n• Return target creature card from your graveyard to the battlefield.

@@ -1,0 +1,12 @@
+Name:The Fantastic Four
+ManaCost:R G W U
+Types:Legendary Creature Human Hero
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When The Fantastic Four enter and whenever you cast a spell with power, toughness, or mana value 4, choose one that hasn't been chosen this turn —
+T:Mode$ SpellCast | ValidCard$ Card.powerEQ4,Card.toughnessEQ4,Card.cmcEQ4 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | Secondary$ True | TriggerDescription$ When The Fantastic Four enter and whenever you cast a spell with power, toughness, or mana value 4, choose one that hasn't been chosen this turn —
+SVar:TrigCharm:DB$ Charm | Choices$ DBWall,DBDmg,DBCounters,DBDraw | CharmNum$ 1 | ChoiceRestriction$ ThisTurn
+SVar:DBWall:DB$ Token | TokenAmount$ 1 | TokenScript$ c_0_4_wall_defender | TokenOwner$ You | SpellDescription$ Create a 0/4 colorless Wall creature token with defender.
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 3 | SpellDescription$ The Fantastic Four deal 3 damage to each opponent.
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target creature.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:When The Fantastic Four enter and whenever you cast a spell with power, toughness, or mana value 4, choose one that hasn't been chosen this turn.\n• Create a 0/4 colorless Wall creature token with defender.\n• The Fantastic Four deal 3 damage to each opponent.\n• Put two +1/+1 counters on target creature.\n• Draw a card.

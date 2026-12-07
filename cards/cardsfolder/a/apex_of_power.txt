@@ -1,0 +1,10 @@
+Name:Apex of Power
+ManaCost:7 R R R
+Types:Sorcery
+A:SP$ Dig | DigNum$ 7 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | SubAbility$ DBChoose
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered+nonLand | AffectedZone$ Exile | Description$ Until end of turn, you may cast spells from among them.
+SVar:DBChoose:DB$ ChooseColor | Defined$ You | ConditionDefined$ Self | ConditionPresent$ Card.Self+wasCastFromYourHand | ConditionCompare$ GE1 | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ Chosen | Amount$ 10 | ConditionDefined$ Self | ConditionPresent$ Card.Self+wasCastFromYourHand | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.\nIf this spell was cast from your hand, add ten mana of any one color.

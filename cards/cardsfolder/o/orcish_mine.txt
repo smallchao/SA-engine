@@ -1,0 +1,12 @@
+Name:Orcish Mine
+ManaCost:1 R R
+Types:Enchantment Aura
+K:Enchant:Land
+K:etbCounter:ORE:3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep and whenever enchanted land becomes tapped, remove an ore counter from this Aura.
+T:Mode$ Taps | ValidCard$ Land.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigRemove | Secondary$ True | TriggerDescription$ At the beginning of your upkeep and whenever enchanted land becomes tapped, remove an ore counter from this Aura.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ ORE | CounterNum$ 1
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ ORE | NewCounterAmount$ 0 | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ When the last ore counter is removed from this Aura, destroy enchanted land and this Aura deals 2 damage to that land's controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ EnchantedController | NumDmg$ 2 | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Enchanted
+Oracle:Enchant land\nThis Aura enters with three ore counters on it.\nAt the beginning of your upkeep and whenever enchanted land becomes tapped, remove an ore counter from this Aura.\nWhen the last ore counter is removed from this Aura, destroy enchanted land and this Aura deals 2 damage to that land's controller.

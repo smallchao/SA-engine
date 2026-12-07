@@ -1,0 +1,11 @@
+Name:Redemptor Dreadnought
+ManaCost:5
+Types:Artifact Creature Astartes Dreadnought
+PT:4/4
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ ExileFromGrave<1/Creature> | Description$ Fallen Warrior — As an additional cost to cast this spell, you may exile a creature card from your graveyard.
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigPump | TriggerDescription$ Plasma Incinerator — Whenever this creature attacks, if a card is exiled with it, it gets +X/+X until end of turn, where X is the power of the exiled card.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$ValidExile Card.ExiledWithSource$CardPower
+SVar:Y:Count$ValidExile Card.ExiledWithSource
+Oracle:Fallen Warrior — As an additional cost to cast this spell, you may exile a creature card from your graveyard.\nTrample\nPlasma Incinerator — Whenever this creature attacks, if a card is exiled with it, it gets +X/+X until end of turn, where X is the power of the exiled card.

@@ -1,0 +1,9 @@
+Name:Donnie & April, Adorkable Duo
+ManaCost:4 U
+Types:Legendary Creature Mutant Ninja Human Turtle
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Donnie & April enter, choose one or both. Each mode must target a different player.
+SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBReturn | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 2 | TargetUnique$ True | SpellDescription$ Target player draws two cards.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Player | TgtPrompt$ Select target player | Origin$ Graveyard | Destination$ Hand | ChangeType$ Artifact,Instant,Sorcery | Hidden$ True | DefinedPlayer$ Targeted | Chooser$ Targeted | TargetUnique$ True | SpellDescription$ Target player returns an artifact, instant, or sorcery card from their graveyard to their hand.
+Oracle:When Donnie & April enter, choose one or both. Each mode must target a different player.\n• Target player draws two cards.\n• Target player returns an artifact, instant, or sorcery card from their graveyard to their hand.

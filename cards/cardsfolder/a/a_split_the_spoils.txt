@@ -1,0 +1,9 @@
+Name:A-Split the Spoils
+ManaCost:1 G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 5 | TgtPrompt$ Select up to five target permanent cards in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPiles | SpellDescription$ Exile up to five target permanent cards from your graveyard and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. (Piles can be empty.)
+SVar:DBPiles:DB$ TwoPiles | Separator$ You | Chooser$ Opponent | DefinedCards$ Remembered | ChosenPile$ DBHand | UnchosenPile$ DBGrave | SubAbility$ DBCleanup
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile up to five target permanent cards from your graveyard and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. (Piles can be empty.)

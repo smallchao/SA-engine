@@ -1,0 +1,14 @@
+Name:Tasha, the Witch Queen
+ManaCost:3 U B
+Types:Legendary Planeswalker Tasha
+Loyalty:4
+T:Mode$ SpellCast | ValidCard$ Card.YouDontOwn | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast a spell you don't own, create a 3/3 black Demon creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_demon | TokenOwner$ You
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | NumCards$ 1 | SubAbility$ DBExile | SpellDescription$ Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it.
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target instant or sorcery card from each opponent's graveyard | TargetMin$ 0 | TargetMax$ Y | TargetsForEachPlayer$ True | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPage
+SVar:DBPage:DB$ PutCounter | Defined$ Remembered | CounterType$ PAGE | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:PlayerCountOpponents$Amount
+A:AB$ Play | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Valid$ Card.counters_GE1_PAGE | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Amount$ 1 | Optional$ True | SpellDescription$ You may cast a spell from among cards in exile with page counters on them without paying its mana cost.
+K:CARDNAME can be your commander.
+Oracle:Whenever you cast a spell you don't own, create a 3/3 black Demon creature token.\n[+1]: Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it.\n[−3]: You may cast a spell from among cards in exile with page counters on them without paying its mana cost.\nTasha, the Witch Queen can be your commander.

@@ -1,0 +1,10 @@
+Name:Kalitas, Bloodchief of Ghet
+ManaCost:5 B B
+Types:Legendary Creature Vampire Warrior
+PT:5/5
+A:AB$ Destroy | Cost$ B B B T | ValidTgts$ Creature | RememberDestroyed$ True | SubAbility$ DBToken | SpellDescription$ Destroy target creature. If that creature dies this way, create a black Vampire creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_x_x_vampire | TokenOwner$ You | TokenPower$ Y | TokenToughness$ Z | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Y:RememberedLKI$CardPower
+SVar:Z:RememberedLKI$CardToughness
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{B}{B}{B}, {T}: Destroy target creature. If that creature dies this way, create a black Vampire creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness.

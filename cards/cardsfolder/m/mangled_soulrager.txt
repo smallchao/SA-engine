@@ -1,0 +1,12 @@
+Name:Mangled Soulrager
+ManaCost:1 U R
+Types:Creature Spirit
+PT:1/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSwitch | TriggerDescription$ When Mangled Soulrager enters, switch the power and toughness of each creature on the battlefield. You get a twelve-time boon with "Whenever a creature you control enters, switch its power and toughness."
+SVar:TrigSwitch:DB$ PumpAll | ValidCards$ Creature | KW$ HIDDEN CARDNAME's power and toughness are switched | Duration$ Permanent | SubAbility$ DBBoon
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon
+SVar:TrigBoon:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | BoonAmount$ 12 | Execute$ DBSwitch | TriggerDescription$ Whenever a creature you control enters, switch its power and toughness.
+SVar:DBSwitch:DB$ Pump | Defined$ TriggeredCard | KW$ HIDDEN CARDNAME's power and toughness are switched | Duration$ Permanent
+K:Cycling:1 U
+Oracle:Flying\nWhen Mangled Soulrager enters, switch the power and toughness of each creature on the battlefield. You get a twelve-time boon with "Whenever a creature you control enters, switch its power and toughness."\nCycling {1}{U}

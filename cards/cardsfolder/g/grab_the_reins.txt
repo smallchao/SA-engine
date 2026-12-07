@@ -1,0 +1,11 @@
+Name:Grab the Reins
+ManaCost:3 R
+Types:Instant
+A:SP$ Charm | Choices$ DBControl,DBSacrifice
+SVar:DBControl:DB$ GainControl | ValidTgts$ Creature | TgtPrompt$ Select target creature | LoseControl$ EOT | AddKWs$ Haste | SpellDescription$ Until end of turn, you gain control of target creature and it gains haste.
+SVar:DBSacrifice:DB$ Sacrifice | Defined$ You | SacValid$ Creature | Amount$ 1 | RememberSacrificed$ True | SubAbility$ DBDamage | SpellDescription$ Sacrifice a creature. CARDNAME deals damage equal to that creature's power to any target.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Sacrificed$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Entwine:2 R
+Oracle:Choose one —\n• Until end of turn, you gain control of target creature and it gains haste.\n• Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)

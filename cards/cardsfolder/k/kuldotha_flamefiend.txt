@@ -1,0 +1,8 @@
+Name:Kuldotha Flamefiend
+ManaCost:4 R R
+Types:Creature Elemental
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact> | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals 4 damage divided as you choose among any number of targets.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any number of targets | TargetMin$ 1 | TargetMax$ 4 | NumDmg$ 4 | DividedAsYouChoose$ 4
+Oracle:When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.

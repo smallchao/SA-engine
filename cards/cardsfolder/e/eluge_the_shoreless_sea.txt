@@ -1,0 +1,14 @@
+Name:Eluge, the Shoreless Sea
+ManaCost:1 U U U
+Types:Legendary Creature Elemental Fish
+PT:*/*
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Eluge's power and toughness are each equal to the number of Islands you control.
+SVar:X:Count$Valid Island.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFlood | TriggerDescription$ Whenever Eluge enters or attacks, put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFlood | Secondary$ True | TriggerDescription$ Whenever Eluge enters or attacks, put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it.
+SVar:TrigFlood:DB$ PutCounter | ValidTgts$ Land | TgtPrompt$ Select target land | CounterType$ FLOOD | CounterNum$ 1 | SubAbility$ DBIsland
+SVar:DBIsland:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STIsland | Duration$ Permanent
+SVar:STIsland:Mode$ Continuous | Affected$ Card.IsRemembered+counters_GE1_FLOOD | AddType$ Island | Description$ It's an Island in addition to its other types for as long as it has a flood counter on it.
+S:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Color$ U | Amount$ Y | OnlyFirstSpell$ True | Description$ The first instant or sorcery spell you cast each turn costs {U} (or {1}) less to cast for each land you control with a flood counter on it.
+SVar:Y:Count$Valid Land.YouCtrl+counters_GE1_FLOOD
+Oracle:Eluge's power and toughness are each equal to the number of Islands you control.\nWhenever Eluge enters or attacks, put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it.\nThe first instant or sorcery spell you cast each turn costs {U} (or {1}) less to cast for each land you control with a flood counter on it.

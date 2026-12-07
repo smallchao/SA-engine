@@ -1,0 +1,11 @@
+Name:The Food Court
+ManaCost:no cost
+Types:Plane Eldraine
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Artifact | AddType$ Food | AddAbility$ ABFood | Description$ Artifacts are Foods in addition to their other types (They have "{2}, {T}, Sacrifice this artifact: You gain 3 life.")
+SVar:ABFood:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | Defined$ You | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+A:AB$ Mana | Cost$ Sac<3/Food> | ActivationZone$ Command | Produced$ W U B R G | ActivationLimit$ 1 | PlayerTurn$ True | SpellDescription$ Add {W}{U}{B}{R}{G}. Activate only once each turn and only during your turn.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigMonarch | TriggerDescription$ Chaos: You become the Monarch. If you are already the Monarch, draw a card.
+SVar:TrigMonarch:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ M | ConditionSVarCompare$ GE1 | SubAbility$ DBMonarch
+SVar:DBMonarch:DB$ BecomeMonarch | Defined$ You
+SVar:M:Count$Monarch
+Oracle:Artifacts are Foods in addition to their other types (They have "{2}, {T}, Sacrifice this artifact: You gain 3 life.")\nSacrifice three Foods: Add {W}{U}{B}{R}{G}. Activate only once each turn and only during your turn.\nChaos: You become the Monarch. If you are already the Monarch, draw a card.

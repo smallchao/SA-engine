@@ -1,0 +1,8 @@
+Name:Embrace My Diabolical Vision
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigShuffle | TriggerDescription$ When you set this scheme in motion, each player shuffles their hand and graveyard into their library. You draw seven cards, then each other player draws four cards.
+SVar:TrigShuffle:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDrawYou
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBDrawOthers
+SVar:DBDrawOthers:DB$ Draw | Defined$ Player.Other | NumCards$ 4
+Oracle:When you set this scheme in motion, each player shuffles their hand and graveyard into their library. You draw seven cards, then each other player draws four cards.

@@ -1,0 +1,10 @@
+Name:Lord of Shatterskull Pass
+ManaCost:3 R
+Types:Creature Minotaur Shaman
+PT:3/3
+K:Level up:1 R
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ 6 | SetToughness$ 6 | IsPresent$ Card.Self+counters_GE1_LEVEL+counters_LE5_LEVEL | Description$ LEVEL 1-5: 6/6
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ 6 | SetToughness$ 6 | IsPresent$ Card.Self+counters_GE6_LEVEL | Description$ LEVEL 6+: 6/6
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+counters_GE6_LEVEL | Execute$ TrigDmg | TriggerDescription$ Whenever this creature attacks, it deals 6 damage to each creature defending player controls.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature.DefenderCtrl | NumDmg$ 6
+Oracle:Level up {1}{R} ({1}{R}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-5\n6/6\nLEVEL 6+\n6/6\nWhenever this creature attacks, it deals 6 damage to each creature defending player controls.

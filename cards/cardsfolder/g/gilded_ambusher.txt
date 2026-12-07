@@ -1,0 +1,13 @@
+Name:Gilded Ambusher
+ManaCost:1 B R
+Types:Enchantment Creature Lizard Glimmer
+PT:4/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Gilded Ambusher attacks, you may sacrifice another nonland permanent. When you do, each opponent exiles a nonland, nontoken permanent they control and a random nonland card from their library, then Gilded Ambusher deals damage to them equal to the total mana value of the cards exiled this way.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Permanent.nonLand+Other> | Execute$ TrigEach | TriggerDescription$ When you do, each opponent exiles a nonland, nontoken permanent they control and a random nonland card from their library, then Gilded Ambusher deals damage to them equal to the total mana value of the cards exiled this way.
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBPerm
+SVar:DBPerm:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Permanent.nonLand+nonToken+RememberedPlayerCtrl | Chooser$ RememberedPlayer | Hidden$ True | Mandatory$ True | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBLib
+SVar:DBLib:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ RememberedPlayer | ChangeType$ Card.nonLand | AtRandom$ True | Hidden$ True | Mandatory$ True | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ X | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+Oracle:Whenever Gilded Ambusher attacks, you may sacrifice another nonland permanent. When you do, each opponent exiles a nonland, nontoken permanent they control and a random nonland card from their library, then Gilded Ambusher deals damage to them equal to the total mana value of the cards exiled this way.

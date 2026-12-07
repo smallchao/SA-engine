@@ -1,0 +1,12 @@
+Name:Mothlight Processionist
+ManaCost:1 W
+Types:Creature Human Cleric
+PT:2/2
+S:Mode$ Continuous | Affected$ Enchantment.YouCtrl | AffectedZone$ Stack | AddKeyword$ Convoke | Description$ Enchantment spells you cast have convoke.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, conjure a card named Mothlight Processionist into your hand. Discard that card at the beginning of the next end step.
+T:Mode$ FullyUnlock | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigConjure | Secondary$ True | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, conjure a card named Mothlight Processionist into your hand. Discard that card at the beginning of the next end step.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Mothlight Processionist | Zone$ Hand | RememberMade$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigDiscard | RememberObjects$ Remembered | TriggerDescription$ Discard that card at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Defined | DefinedCards$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchantment spells you cast have convoke.\nEerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, conjure a card named Mothlight Processionist into your hand. Discard that card at the beginning of the next end step.

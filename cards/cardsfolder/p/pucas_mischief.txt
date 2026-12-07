@@ -1,0 +1,8 @@
+Name:Puca's Mischief
+ManaCost:3 U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPick | TriggerDescription$ At the beginning of your upkeep, you may exchange control of target nonland permanent you control and target nonland permanent an opponent controls with equal or lesser mana value.
+SVar:TrigPick:DB$ Pump | ValidTgts$ Permanent.nonLand+YouCtrl | TgtPrompt$ Select target nonland permanent you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBExch
+SVar:DBExch:DB$ ExchangeControl | ValidTgts$ Permanent.nonLand+OppCtrl+cmcLEX | TgtPrompt$ Select target nonland permanent an opponent controls with equal or lesser mana value | Defined$ ParentTarget
+SVar:X:ParentTargeted$CardManaCost
+Oracle:At the beginning of your upkeep, you may exchange control of target nonland permanent you control and target nonland permanent an opponent controls with equal or lesser mana value.

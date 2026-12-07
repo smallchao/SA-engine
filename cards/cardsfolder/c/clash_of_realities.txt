@@ -1,0 +1,10 @@
+Name:Clash of Realities
+ManaCost:3 R
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Spirit | AddTrigger$ TrigSpiritDmg | Description$ All Spirits have "When this permanent enters, you may have it deal 3 damage to target non-Spirit creature."
+SVar:TrigSpiritDmg:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBSpiritDmg | TriggerDescription$ When this permanent enters, you may have it deal 3 damage to target non-Spirit creature.
+SVar:DBSpiritDmg:DB$ DealDamage | ValidTgts$ Creature.nonSpirit | TgtPrompt$ Select target non-Spirit creature | NumDmg$ 3
+S:Mode$ Continuous | Affected$ Creature.nonSpirit | AddTrigger$ TrigOtherDmg | Description$ Non-Spirit creatures have "When this creature enters, you may have it deal 3 damage to target Spirit creature."
+SVar:TrigOtherDmg:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBOtherDmg | TriggerDescription$ When this creature enters, you may have it deal 3 damage to target Spirit creature.
+SVar:DBOtherDmg:DB$ DealDamage | ValidTgts$ Creature.Spirit | TgtPrompt$ Select target Spirit creature | NumDmg$ 3
+Oracle:All Spirits have "When this permanent enters, you may have it deal 3 damage to target non-Spirit creature."\nNon-Spirit creatures have "When this creature enters, you may have it deal 3 damage to target Spirit creature."

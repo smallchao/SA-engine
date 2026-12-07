@@ -1,0 +1,12 @@
+Name:Assassin Gauntlet
+ManaCost:2 U
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target opponent controls.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | SubAbility$ DBTapAll
+SVar:DBTapAll:DB$ TapAll | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | ValidCards$ Creature.TargetedPlayerCtrl
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigDrawLoot | Description$ Equipped creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, draw a card, then discard a card."
+SVar:TrigDrawLoot:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBLoot | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card, then discard a card.
+SVar:DBLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscardLoot
+SVar:DBDiscardLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+K:Equip:2
+Oracle:When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target opponent controls.\nEquipped creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, draw a card, then discard a card."\nEquip {2}

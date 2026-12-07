@@ -1,0 +1,12 @@
+Name:Saskia the Unyielding
+ManaCost:B R G W
+Types:Legendary Creature Human Soldier
+PT:3/4
+K:Vigilance
+K:Haste
+K:ETBReplacement:Other:ChoosePl
+SVar:ChoosePl:DB$ ChoosePlayer | Defined$ You | Choices$ Player | SpellDescription$ As Saskia enters, choose a player.
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ X | DamageSource$ TriggeredSource
+SVar:X:TriggerCount$DamageAmount
+Oracle:Vigilance, haste\nAs Saskia enters, choose a player.\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player.

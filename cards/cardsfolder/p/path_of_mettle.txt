@@ -1,0 +1,18 @@
+Name:Path of Mettle
+ManaCost:R W
+Types:Legendary Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When Path of Mettle enters, it deals 1 damage to each creature that doesn't have first strike, double strike, vigilance, or haste.
+SVar:TrigDamage:DB$ DamageAll | ValidCards$ Creature.withoutFirst Strike+withoutDouble Strike+withoutVigilance+withoutHaste | NumDmg$ 1
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.attacking+YouCtrl+withFirst Strike,Creature.attacking+YouCtrl+withDouble Strike,Creature.attacking+YouCtrl+withVigilance,Creature.attacking+YouCtrl+withHaste | PresentCompare$ GE2 | Execute$ TrigTransform | TriggerDescription$ Whenever you attack with at least two creatures that have first strike, double strike, vigilance, and/or haste, transform Path of Mettle.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:When Path of Mettle enters, it deals 1 damage to each creature that doesn't have first strike, double strike, vigilance, or haste.\nWhenever you attack with at least two creatures that have first strike, double strike, vigilance, and/or haste, transform Path of Mettle.
+ALTERNATE
+Name:Metzali, Tower of Triumph
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ DealDamage | Cost$ 1 R T | Defined$ Player.Opponent | NumDmg$ 2 | SpellDescription$ Metzali deals 2 damage to each opponent.
+A:AB$ ChooseCard | Cost$ 2 W T | Defined$ You | Choices$ Creature.attackedThisTurn | AtRandom$ True | SubAbility$ DBDestroy | SpellDescription$ Choose a creature at random that attacked this turn. Destroy that creature.
+SVar:DBDestroy:DB$ Destroy | Defined$ ChosenCard
+Oracle:(Transforms from Path of Mettle.)\n{T}: Add one mana of any color.\n{1}{R}, {T}: Metzali deals 2 damage to each opponent.\n{2}{W}, {T}: Choose a creature at random that attacked this turn. Destroy that creature.

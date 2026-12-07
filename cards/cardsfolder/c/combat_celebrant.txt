@@ -1,0 +1,8 @@
+Name:Combat Celebrant
+ManaCost:2 R
+Types:Creature Human Warrior
+PT:4/1
+S:Mode$ OptionalAttackCost | ValidCard$ Card.Self+notExertedThisTurn | Cost$ Exert<1/CARDNAME> | Trigger$ TrigUntap | Description$ If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Creature.YouCtrl+Other | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+Oracle:If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)

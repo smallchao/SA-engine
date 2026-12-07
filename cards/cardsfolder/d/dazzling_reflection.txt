@@ -1,0 +1,10 @@
+Name:Dazzling Reflection
+ManaCost:1 W
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBGain | SpellDescription$ You gain life equal to target creature's power. The next time that creature would deal damage this turn, prevent that damage.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBEffect
+SVar:X:Targeted$CardPower
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ReplaceWith$ DBExpire | PreventionEffect$ True | Description$ The next time that creature would deal damage this turn, prevent that damage.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:You gain life equal to target creature's power. The next time that creature would deal damage this turn, prevent that damage.

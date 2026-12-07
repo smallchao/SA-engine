@@ -1,0 +1,12 @@
+Name:Faldorn, Dread Wolf Herald
+ManaCost:1 R G
+Types:Legendary Creature Human Druid
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWolf | TriggerDescription$ Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token.
+T:Mode$ ChangesZone | Origin$ Exile | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigWolf | Secondary$ True | TriggerDescription$ Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token.
+SVar:TrigWolf:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_wolf | TokenOwner$ You
+A:AB$ Dig | Cost$ 1 T Discard<1/Card> | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. You may play it this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play it this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token.\n{1}, {T}, Discard a card: Exile the top card of your library. You may play it this turn.

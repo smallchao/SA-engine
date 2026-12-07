@@ -1,0 +1,10 @@
+Name:Gran-Gran
+ManaCost:U
+Types:Legendary Creature Human Peasant Ally
+PT:1/2
+T:Mode$ Taps | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoot | TriggerDescription$ Whenever CARDNAME becomes tapped, draw a card, then discard a card.
+SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+S:Mode$ ReduceCost | ValidCard$ Card.nonCreature | Type$ Spell | Activator$ You | Amount$ 1 | CheckSVar$ X | SVarCompare$ GE3 | Description$ Noncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.
+SVar:X:Count$ValidGraveyard Lesson.YouOwn
+Oracle:Whenever Gran-Gran becomes tapped, draw a card, then discard a card.\nNoncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.

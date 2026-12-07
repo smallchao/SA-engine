@@ -1,0 +1,9 @@
+Name:Feywild Caretaker
+ManaCost:4 U
+Types:Creature Orc Wizard
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative | Defined$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Player.You+hasInitiative | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, if you have the initiative, create a 1/1 blue Faerie Dragon creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_faerie_dragon_flying | TokenOwner$ You
+Oracle:When this creature enters, you take the initiative.\nAt the beginning of your end step, if you have the initiative, create a 1/1 blue Faerie Dragon creature token with flying.

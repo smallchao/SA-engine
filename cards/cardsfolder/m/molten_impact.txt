@@ -1,0 +1,10 @@
+Name:Molten Impact
+ManaCost:1 R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ 4 | RememberTargets$ True | SubAbility$ DBBoon | SpellDescription$ This sorcery deals 4 damage to target creature or planeswalker. If excess damage was dealt this way, note that excess damage, then you get a one-time boon with "When you cast an instant or sorcery spell, this boon deals damage equal to the noted number to target creature or planeswalker an opponent controls."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigCast | ConditionDefined$ Remembered | ConditionPresent$ Card.wasDealtExcessDamageThisTurn | SubAbility$ DBCleanup
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | Execute$ DBDmg | TriggerDescription$ When you cast an instant or sorcery spell, this boon deals damage equal to the noted number to target creature or planeswalker an opponent controls.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl,Planeswalker.OppCtrl | NumDmg$ X
+SVar:X:Remembered$ExcessDamageReceivedThisTurn
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This sorcery deals 4 damage to target creature or planeswalker. If excess damage was dealt this way, note that excess damage, then you get a one-time boon with "When you cast an instant or sorcery spell, this boon deals damage equal to the noted number to target creature or planeswalker an opponent controls."

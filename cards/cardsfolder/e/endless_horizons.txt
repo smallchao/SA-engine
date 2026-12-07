@@ -1,0 +1,8 @@
+Name:Endless Horizons
+ManaCost:3 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this enchantment enters, search your library for any number of Plains cards, exile them, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Plains | ChangeNum$ 100 | Shuffle$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | OptionalDecider$ You | TriggerDescription$ At the beginning of your upkeep, you may put a card you own exiled with this enchantment into your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.ExiledWithSource+YouOwn | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
+Oracle:When this enchantment enters, search your library for any number of Plains cards, exile them, then shuffle.\nAt the beginning of your upkeep, you may put a card you own exiled with this enchantment into your hand.

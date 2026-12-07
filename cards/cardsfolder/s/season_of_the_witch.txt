@@ -1,0 +1,8 @@
+Name:Season of the Witch
+ManaCost:B B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you pay 2 life.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ PayLife<2> | UnlessPayer$ You
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ At the beginning of the end step, destroy all untapped creatures that didn't attack this turn, except for creatures that couldn't attack.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Creature.untapped+couldAttackButNotAttacking
+Oracle:At the beginning of your upkeep, sacrifice this enchantment unless you pay 2 life.\nAt the beginning of the end step, destroy all untapped creatures that didn't attack this turn, except for creatures that couldn't attack.

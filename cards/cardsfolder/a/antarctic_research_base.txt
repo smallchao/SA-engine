@@ -1,0 +1,11 @@
+Name:Antarctic Research Base
+ManaCost:no cost
+Types:Plane Earth
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigInv | TriggerDescription$ When you planeswalk to Antarctic Research Base and at the beginning of your upkeep, investigate.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigInv | Secondary$ True | TriggerDescription$ When you planeswalk to Antarctic Research Base and at the beginning of your upkeep, investigate.
+SVar:TrigInv:DB$ Investigate
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, put X +1/+1 counters on target creature you control, where X is the number of artifacts you control. It becomes a Plant in addition to its other types.
+SVar:TrigChaos:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBPlant
+SVar:DBPlant:DB$ Animate | Defined$ Targeted | Types$ Plant | Duration$ Permanent
+SVar:X:Count$Valid Artifact.YouCtrl
+Oracle:When you planeswalk to Antarctic Research Base and at the beginning of your upkeep, investigate.\nWhenever chaos ensues, put X +1/+1 counters on target creature you control, where X is the number of artifacts you control. It becomes a Plant in addition to its other types.

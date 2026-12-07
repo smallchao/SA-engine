@@ -1,0 +1,11 @@
+Name:Stoic Farmer
+ManaCost:3 W
+Types:Creature Dwarf Peasant
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearchField | TriggerDescription$ When this creature enters, search your library for a basic Plains card and reveal it. If an opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into your hand. Then shuffle.
+SVar:TrigSearchField:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic+Plains | ChangeNum$ 1 | Reveal$ True | Shuffle$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GTY | SubAbility$ DBSearchHand
+SVar:DBSearchHand:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic+Plains | ChangeNum$ 1 | Reveal$ True | Shuffle$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ LEY
+SVar:X:Count$Valid Land.OppCtrl
+SVar:Y:Count$Valid Land.YouCtrl
+K:Foretell:1 W
+Oracle:When this creature enters, search your library for a basic Plains card and reveal it. If an opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into your hand. Then shuffle.\nForetell {1}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

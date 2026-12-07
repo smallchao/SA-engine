@@ -1,0 +1,10 @@
+Name:HONK!
+ManaCost:G
+Types:Instant
+A:SP$ Charm | Choices$ DBDestroy,DBCounter | SpellDescription$ Choose one —
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | RememberDestroyed$ True | SubAbility$ DBFoodOpp | SpellDescription$ The Goose is Loose — Destroy target artifact or enchantment. Its controller creates a Food token.
+SVar:DBFoodOpp:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ TargetedController | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBFoodYou | SpellDescription$ The Goose Laid an Egg — Put a +1/+1 counter on target creature. You create a Food token.
+SVar:DBFoodYou:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+Oracle:Choose one —\n• The Goose is Loose — Destroy target artifact or enchantment. Its controller creates a Food token.\n• The Goose Laid an Egg — Put a +1/+1 counter on target creature. You create a Food token.

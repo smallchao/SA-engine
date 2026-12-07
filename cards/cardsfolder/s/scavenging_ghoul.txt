@@ -1,0 +1,9 @@
+Name:Scavenging Ghoul
+ManaCost:3 B
+Types:Creature Zombie
+PT:2/2
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of each end step, put a corpse counter on this creature for each creature that died this turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CORPSE | CounterNum$ X
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+A:AB$ Regenerate | Cost$ SubCounter<1/CORPSE> | Defined$ Self | SpellDescription$ Regenerate this creature.
+Oracle:At the beginning of each end step, put a corpse counter on this creature for each creature that died this turn.\nRemove a corpse counter from this creature: Regenerate this creature.

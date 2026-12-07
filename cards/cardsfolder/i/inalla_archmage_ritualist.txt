@@ -1,0 +1,8 @@
+Name:Inalla, Archmage Ritualist
+ManaCost:2 U B R
+Types:Legendary Creature Human Wizard
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Wizard.nonToken+Other+YouCtrl | TriggerZones$ Command,Battlefield | Execute$ TrigCopy | OptionalDecider$ You | TriggerDescription$ Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.
+SVar:TrigCopy:AB$ CopyPermanent | Cost$ 1 | Defined$ TriggeredCard | AddKeywords$ Haste | AtEOT$ Exile
+A:AB$ LoseLife | Cost$ tapXType<5/Wizard/untapped Wizards you control> | ValidTgts$ Player | TgtPrompt$ Select target player | LifeAmount$ 7 | SpellDescription$ Target player loses 7 life.
+Oracle:Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.\nTap five untapped Wizards you control: Target player loses 7 life.

@@ -1,0 +1,9 @@
+Name:Launch the Fleet
+ManaCost:W
+Types:Sorcery
+K:Strive:1
+A:SP$ Animate | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target creatures | Triggers$ TrigAttack | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, any number of target creatures each gain "Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBToken | TriggerDescription$ Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_soldier | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ True
+SVar:X:Count$Valid Creature
+Oracle:Strive — This spell costs {1} more to cast for each target beyond the first.\nUntil end of turn, any number of target creatures each gain "Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking."

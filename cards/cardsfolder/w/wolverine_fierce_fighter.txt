@@ -1,0 +1,10 @@
+Name:Wolverine, Fierce Fighter
+ManaCost:2 R G
+Types:Legendary Creature Mutant Berserker Hero
+PT:3/5
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFight | TriggerDescription$ When Wolverine enters, he fights up to one other target creature.
+SVar:TrigFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature
+R:Event$ DamageDone | ValidTarget$ Card.Self | ReplacementResult$ Updated | ReplaceWith$ DBHeal | ActiveZones$ Battlefield | Description$ If damage would be dealt to Wolverine, instead that damage is dealt, but all other damage already dealt to him is healed.
+SVar:DBHeal:DB$ HealDamage | Defined$ Self
+Oracle:Haste\nWhen Wolverine enters, he fights up to one other target creature.\nIf damage would be dealt to Wolverine, instead that damage is dealt, but all other damage already dealt to him is healed.

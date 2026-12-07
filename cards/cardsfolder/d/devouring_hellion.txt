@@ -1,0 +1,10 @@
+Name:Devouring Hellion
+ManaCost:2 R
+Types:Creature Hellion
+PT:2/2
+K:ETBReplacement:Other:DBSac
+SVar:DBSac:DB$ Sacrifice | SacValid$ Creature,Planeswalker | Defined$ You | Optional$ True | Amount$ 100 | RememberSacrificed$ True | SubAbility$ DBCounters | SpellDescription$ As this creature enters, you may sacrifice any number of creatures and/or planeswalkers. If you do, it enters with twice that many +1/+1 counters on it.
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As this creature enters, you may sacrifice any number of creatures and/or planeswalkers. If you do, it enters with twice that many +1/+1 counters on it.

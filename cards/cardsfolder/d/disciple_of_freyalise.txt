@@ -1,0 +1,20 @@
+Name:Disciple of Freyalise
+ManaCost:3 G G G
+Types:Creature Elf Druid
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other | Optional$ True | RememberSacrificed$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:RememberedLKI$CardPower
+AlternateMode:Modal
+Oracle:When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.
+ALTERNATE
+Name:Garden of Freyalise
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.

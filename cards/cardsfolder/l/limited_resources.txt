@@ -1,0 +1,11 @@
+Name:Limited Resources
+ManaCost:W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this enchantment enters, each player chooses five lands they control and sacrifices the rest.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Land | ControlledByPlayer$ Remembered | Amount$ 5 | ImprintChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Land.ControlledBy Player.IsRemembered+!IsImprinted | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
+S:Mode$ CantPlayLand | Player$ Player | CheckSVar$ X | SVarCompare$ GE10 | Description$ Players can't play lands as long as ten or more lands are on the battlefield.
+SVar:X:Count$Valid Land
+Oracle:When this enchantment enters, each player chooses five lands they control and sacrifices the rest.\nPlayers can't play lands as long as ten or more lands are on the battlefield.

@@ -1,0 +1,14 @@
+Name:Forsaken Crossroads
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBChoose | Description$ This land enters tapped. As this land enters, choose a color.
+SVar:ETBChoose:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBChooseColor
+SVar:DBChooseColor:DB$ ChooseColor | Defined$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When this land enters, scry 1. If you weren't the starting player, you may untap this land instead.
+SVar:TrigScry:DB$ Scry | ScryNum$ 1 | ConditionCheckSVar$ S | ConditionSVarCompare$ EQ1 | SubAbility$ DBAlt
+SVar:DBAlt:DB$ GenericChoice | Defined$ You | Choices$ DBScry,DBUntap | ConditionCheckSVar$ S | ConditionSVarCompare$ EQ0
+SVar:DBScry:DB$ Scry | ScryNum$ 1 | SpellDescription$ Scry 1.
+SVar:DBUntap:DB$ Untap | Defined$ Self | SpellDescription$ Untap this land.
+SVar:S:Count$StartingPlayer.1.0
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of the chosen color.
+Oracle:Forsaken Crossroads enters the battlefield tapped.\nAs Forsaken Crossroads enters the battlefield, choose a color.\nWhen Forsaken Crossroads enters the battlefield, scry 1. If you weren't the starting player, you may untap Forsaken Crossroads instead.\n{T}: Add one mana of the chosen color.

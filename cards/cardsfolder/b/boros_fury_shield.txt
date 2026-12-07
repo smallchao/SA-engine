@@ -1,0 +1,8 @@
+Name:Boros Fury-Shield
+ManaCost:2 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn | SubAbility$ DBDamage | SpellDescription$ Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {R} was spent to cast this spell, Boros Fury-Shield deals damage to that creature's controller equal to the creature's power.
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage that would be dealt by target attacking or blocking creature this turn.
+SVar:DBDamage:DB$ DealDamage | Defined$ TargetedController | NumDmg$ X | ConditionManaSpent$ R
+SVar:X:Targeted$CardPower
+Oracle:Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {R} was spent to cast this spell, Boros Fury-Shield deals damage to that creature's controller equal to the creature's power.

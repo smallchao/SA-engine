@@ -1,0 +1,12 @@
+Name:Akiri, Fearless Voyager
+ManaCost:1 R W
+Types:Legendary Creature Kor Warrior
+PT:3/3
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | AttackedTarget$ Player | ValidAttackers$ Creature.equipped+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you attack a player with one or more equipped creatures, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+A:AB$ ChooseCard | Cost$ W | Defined$ You | Choices$ Equipment.YouCtrl+AttachedTo Creature.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | Optional$ True | SubAbility$ DBTap | SpellDescription$ You may unattach an Equipment from a creature you control. If you do, tap that creature and it gains indestructible until end of turn.
+SVar:DBTap:DB$ Tap | Defined$ Valid Creature.EquippedByChosenCard | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Valid Creature.EquippedByChosenCard | KW$ Indestructible | SubAbility$ DBUnattach
+SVar:DBUnattach:DB$ Unattach | Defined$ ChosenCard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Whenever you attack a player with one or more equipped creatures, draw a card.\n{W}: You may unattach an Equipment from a creature you control. If you do, tap that creature and it gains indestructible until end of turn.

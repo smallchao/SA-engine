@@ -1,0 +1,7 @@
+Name:Gaze of the Gorgon
+ManaCost:3 BG
+Types:Instant
+A:SP$ Regenerate | ValidTgts$ Creature | SubAbility$ DBDelay | SpellDescription$ Regenerate target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ TrigDestroy | RememberObjects$ ParentTarget | ThisTurn$ True | TriggerDescription$ At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Creature.blockedByRemembered,Creature.blockingRemembered
+Oracle:({B/G} can be paid with either {B} or {G}.)\nRegenerate target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.

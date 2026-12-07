@@ -1,0 +1,12 @@
+Name:The Great Aerie
+ManaCost:no cost
+Types:Plane Tarkir
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigBolster | TriggerDescription$ When you planeswalk to The Great Aerie, bolster 3.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigBolster | TriggerDescription$ At the beginning of your upkeep, bolster 3.
+SVar:TrigBolster:DB$ PutCounter | Bolster$ 3
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigFight | TriggerDescription$ Whenever chaos ensues, choose up to one target creature you control and up to one target creature an opponent controls. Each of those creatures deals damage equal to its toughness to the other.
+SVar:TrigFight:DB$ DealDamage | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | NumDmg$ Y | DamageSource$ ParentTargeted | SubAbility$ DBTarget2
+SVar:DBTarget2:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature an opponent controls | NumDmg$ X | DamageSource$ ParentTargeted
+SVar:X:Targeted$CardToughness
+SVar:Y:Targeted$CardToughness
+Oracle:When you planeswalk to The Great Aerie and at the beginning of your upkeep, bolster 3. (Choose a creature with the least toughness among creatures you control and put three +1/+1 counters on it.)\nWhenever chaos ensues, choose up to one target creature you control and up to one target creature an opponent controls. Each of those creatures deals damage equal to its toughness to the other.

@@ -1,0 +1,18 @@
+Name:Birgi, God of Storytelling
+ManaCost:2 R
+Types:Legendary Creature God
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.
+SVar:TrigMana:DB$ Mana | Produced$ R | PersistentMana$ True
+S:Mode$ Activations | ValidCard$ Creature.YouCtrl | ValidSA$ Activated.Boast | PlayerTurn$ You | MinLimit$ 2 | Description$ Creatures you control can boast twice during each of your turns rather than once.
+AlternateMode:Modal
+Oracle:Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\nCreatures you control can boast twice during each of your turns rather than once.
+ALTERNATE
+Name:Harnfel, Horn of Bounty
+ManaCost:4 R
+Types:Legendary Artifact
+A:AB$ Dig | Cost$ Discard<1/Card> | DigNum$ 2 | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBMayPlay | SpellDescription$ Exile the top two cards of your library. You may play those cards this turn.
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | Duration$ EndOfTurn | StaticAbilities$ STMayPlay | SubAbility$ DBCleanup
+SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ You may play those cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Discard a card: Exile the top two cards of your library. You may play those cards this turn.

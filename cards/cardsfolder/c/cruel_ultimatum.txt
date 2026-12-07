@@ -1,0 +1,10 @@
+Name:Cruel Ultimatum
+ManaCost:U U B B B R R
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SacValid$ Creature | Defined$ Targeted | SubAbility$ DBDiscard | SpellDescription$ Target opponent sacrifices a creature of their choice, discards three cards, then loses 5 life. You return a creature card from your graveyard to your hand, draw three cards, then gain 5 life.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 3 | Mode$ TgtChoose | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 5 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 5
+Oracle:Target opponent sacrifices a creature of their choice, discards three cards, then loses 5 life. You return a creature card from your graveyard to your hand, draw three cards, then gain 5 life.

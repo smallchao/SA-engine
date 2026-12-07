@@ -1,0 +1,11 @@
+Name:Oglor, Devoted Assistant
+ManaCost:1 U
+Types:Legendary Creature Homunculus
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ At the beginning of your upkeep, look at the top two cards of your library, then put one of them into your graveyard.
+SVar:TrigDig:DB$ Dig | DigNum$ 2 | ChangeNum$ 1 | DestinationZone$ Graveyard | DestinationZone2$ Library | LibraryPosition2$ 0 | Mandatory$ True
+T:Mode$ ChangesZone | Origin$ Library,Hand | Destination$ Graveyard | ValidCard$ Creature.YouOwn | TriggerZones$ Battlefield | Execute$ TrigPerpetual | TriggerDescription$ Whenever a creature card is put into your graveyard from your library or hand, it perpetually gains "When this card leaves your graveyard, create a tapped 2/2 black Zombie creature token."
+SVar:TrigPerpetual:DB$ Animate | Defined$ TriggeredNewCardLKICopy | Triggers$ TrigZombie | Duration$ Perpetual
+SVar:TrigZombie:Mode$ ChangesZone | Origin$ Graveyard | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Graveyard | Execute$ DBZombie | TriggerDescription$ When this card leaves your graveyard, create a tapped 2/2 black Zombie creature token.
+SVar:DBZombie:DB$ Token | TokenScript$ b_2_2_zombie | TokenOwner$ You | TokenTapped$ True
+Oracle:At the beginning of your upkeep, look at the top two cards of your library, then put one of them into your graveyard.\nWhenever a creature card is put into your graveyard from your library or hand, it perpetually gains "When this card leaves your graveyard, create a tapped 2/2 black Zombie creature token."

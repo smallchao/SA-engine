@@ -1,0 +1,9 @@
+Name:Rotfeaster Maggot
+ManaCost:4 B
+Types:Creature Insect
+PT:3/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target creature card from a graveyard. You gain life equal to that card's toughness.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card from a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Targeted$CardToughness
+Oracle:When this creature enters, exile target creature card from a graveyard. You gain life equal to that card's toughness.

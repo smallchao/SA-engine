@@ -1,0 +1,11 @@
+Name:Glacierwood Siege
+ManaCost:1 G U
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Temur,Sultai | SpellDescription$ As this enchantment enters, choose Temur or Sultai.
+SVar:Temur:DB$ Pump | Defined$ Self | SpellDescription$ Temur — Whenever you cast an instant or sorcery spell, target player mills four cards.
+SVar:Sultai:DB$ Pump | Defined$ Self | SpellDescription$ Sultai — You may play lands from your graveyard.
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeTemur | Execute$ TrigMill | TriggerDescription$ Temur — Whenever you cast an instant or sorcery spell, target player mills four cards.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | NumCards$ 4
+S:Mode$ Continuous | Affected$ Land.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | IsPresent$ Card.Self+ChosenModeSultai | Description$ Sultai — You may play lands from your graveyard.
+Oracle:As this enchantment enters, choose Temur or Sultai.\n• Temur — Whenever you cast an instant or sorcery spell, target player mills four cards.\n• Sultai — You may play lands from your graveyard.

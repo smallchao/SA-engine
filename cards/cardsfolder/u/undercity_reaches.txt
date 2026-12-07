@@ -1,0 +1,9 @@
+Name:Undercity Reaches
+ManaCost:no cost
+Types:Plane Ravnica
+T:Mode$ DamageDone | ValidSource$ Creature | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | OptionalDecider$ TriggeredCardController | Execute$ TrigDraw | TriggerDescription$ Whenever a creature deals combat damage to a player, its controller may draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ TriggeredCardController | NumCards$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ Whenever chaos ensues, you have no maximum hand size for the rest of the game.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STNoMax | Duration$ Permanent
+SVar:STNoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | EffectZone$ Command
+Oracle:Whenever a creature deals combat damage to a player, its controller may draw a card.\nWhenever chaos ensues, you have no maximum hand size for the rest of the game.

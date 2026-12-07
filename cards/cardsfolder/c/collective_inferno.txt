@@ -1,0 +1,10 @@
+Name:Collective Inferno
+ManaCost:3 R R
+Types:Enchantment
+K:Convoke
+K:ETBReplacement:Other:ChooseCT
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature | SpellDescription$ As this enchantment enters, choose a creature type.
+R:Event$ DamageDone | ValidSource$ Card.YouCtrl+ChosenType | ReplaceWith$ DBDouble | ActiveZones$ Battlefield | Description$ Double all damage that sources you control of the chosen type would deal.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+Oracle:Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAs this enchantment enters, choose a creature type.\nDouble all damage that sources you control of the chosen type would deal.

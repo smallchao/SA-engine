@@ -1,0 +1,9 @@
+Name:Enter the God-Eternals
+ManaCost:2 U U B
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 4 | SubAbility$ DBGain | SpellDescription$ Enter the God-Eternals deals 4 damage to target creature and you gain life equal to the damage dealt this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBMill
+SVar:Y:Self$TotalDamageDoneByThisTurn
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | NumCards$ 4 | SubAbility$ DBAmass
+SVar:DBAmass:DB$ Amass | Type$ Zombie | Num$ 4
+Oracle:Enter the God-Eternals deals 4 damage to target creature and you gain life equal to the damage dealt this way. Target player mills four cards. Amass Zombies 4. (Put four +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)

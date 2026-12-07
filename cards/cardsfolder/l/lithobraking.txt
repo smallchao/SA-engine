@@ -1,0 +1,9 @@
+Name:Lithobraking
+ManaCost:2 R
+Types:Instant
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ c_a_lander_search | TokenOwner$ You | SubAbility$ DBSac | SpellDescription$ Create a Lander token. Then you may sacrifice an artifact. When you do, Lithobraking deals 2 damage to each creature.
+SVar:DBSac:DB$ Sacrifice | SacValid$ Artifact | Defined$ You | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDmg | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | TriggerDescription$ When you do, Lithobraking deals 2 damage to each creature. | SubAbility$ DBCleanup
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Create a Lander token. Then you may sacrifice an artifact. When you do, Lithobraking deals 2 damage to each creature. (A Lander token is an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")

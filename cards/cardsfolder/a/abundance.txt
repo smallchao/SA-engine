@@ -1,0 +1,8 @@
+Name:Abundance
+ManaCost:2 G G
+Types:Enchantment
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | Optional$ True | ReplaceWith$ DBChoose | Description$ If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBLand,DBNonland
+SVar:DBLand:DB$ DigUntil | Defined$ You | Valid$ Land | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | SpellDescription$ Land
+SVar:DBNonland:DB$ DigUntil | Defined$ You | Valid$ Card.nonLand | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | SpellDescription$ Nonland
+Oracle:If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.

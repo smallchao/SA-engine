@@ -1,0 +1,9 @@
+Name:Bristling Hydra
+ManaCost:2 G G
+Types:Creature Hydra
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEnergy | TriggerDescription$ When this creature enters, you get {E}{E}{E} (three energy counters).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 3
+A:AB$ PutCounter | Cost$ PayEnergy<3> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBHexproof | SpellDescription$ Put a +1/+1 counter on this creature. It gains hexproof until end of turn.
+SVar:DBHexproof:DB$ Pump | Defined$ Self | KW$ Hexproof
+Oracle:When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn.

@@ -1,0 +1,14 @@
+Name:Emrakul, the Aeons Torn
+ManaCost:15
+Types:Legendary Creature Eldrazi
+PT:15/15
+R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigTurn | TriggerDescription$ When you cast this spell, take an extra turn after this one.
+SVar:TrigTurn:DB$ AddTurn | NumTurns$ 1
+K:Flying
+K:Protection:Spell.nonColorless:Protection from spells that are one or more colors
+K:Annihilator:6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigShuffle | TriggerDescription$ When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+SVar:TrigShuffle:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Graveyard | Destination$ Library | Defined$ TriggeredCardOwner | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TriggeredCardOwner
+Oracle:This spell can't be countered.\nWhen you cast this spell, take an extra turn after this one.\nFlying, protection from spells that are one or more colors, annihilator 6\nWhen Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.

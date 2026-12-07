@@ -1,0 +1,9 @@
+Name:Dark Deal
+ManaCost:2 B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard | SpellDescription$ Each player discards all the cards in their hand, then draws that many cards minus one.
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Minus.1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player discards all the cards in their hand, then draws that many cards minus one.

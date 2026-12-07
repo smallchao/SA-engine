@@ -1,0 +1,14 @@
+Name:Mordenkainen
+ManaCost:4 U U
+Types:Legendary Planeswalker Mordenkainen
+Loyalty:5
+A:AB$ Draw | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | NumCards$ 2 | SubAbility$ DBBottom | SpellDescription$ Draw two cards, then put a card from your hand on the bottom of your library.
+SVar:DBBottom:DB$ ChangeZone | Origin$ Hand | Destination$ Library | LibraryPosition$ -1 | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True
+A:AB$ Token | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ u_x_x_dog_illusion | SpellDescription$ Create a blue Dog Illusion creature token with "This token's power and toughness are each equal to twice the number of cards in your hand."
+A:AB$ ChangeZoneAll | Cost$ SubCounter<10/LOYALTY> | Planeswalker$ True | ChangeType$ Card.YouOwn | Origin$ Hand | Destination$ Library | RememberChanged$ True | SubAbility$ DBToHand | SpellDescription$ Exchange your hand and library, then shuffle. You get an emblem with "You have no maximum hand size."
+SVar:DBToHand:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn+!IsRemembered | Origin$ Library | Destination$ Hand | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBEmblem
+SVar:DBEmblem:DB$ Effect | Duration$ Permanent | StaticAbilities$ STHand | SubAbility$ DBCleanup
+SVar:STHand:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:[+2]: Draw two cards, then put a card from your hand on the bottom of your library.\n[−2]: Create a blue Dog Illusion creature token with "This token's power and toughness are each equal to twice the number of cards in your hand."\n[−10]: Exchange your hand and library, then shuffle. You get an emblem with "You have no maximum hand size."

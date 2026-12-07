@@ -1,0 +1,8 @@
+Name:Hunted by The Family
+ManaCost:5 U U
+Types:Sorcery
+A:SP$ RepeatEach | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 4 | TgtPrompt$ Select up to four target creatures you don't control | RepeatTargeted$ True | UseImprinted$ True | RepeatSubAbility$ DBVillain | SpellDescription$ Choose up to four target creatures you don't control. For each of them, that creature's controller faces a villainous choice — That creature becomes a 1/1 white Human creature and loses all abilities, or you create a token that's a copy of it.
+SVar:DBVillain:DB$ VillainousChoice | Defined$ ImprintedController | Choices$ DBHuman,DBCopy
+SVar:DBHuman:DB$ Animate | Defined$ Imprinted | Power$ 1 | Toughness$ 1 | Types$ Human | RemoveCreatureTypes$ True | Colors$ White | OverwriteColors$ True | RemoveAllAbilities$ True | Duration$ Permanent | SpellDescription$ That creature becomes a 1/1 white Human creature and loses all abilities.
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Imprinted | SpellDescription$ You create a token that's a copy of it.
+Oracle:Choose up to four target creatures you don't control. For each of them, that creature's controller faces a villainous choice — That creature becomes a 1/1 white Human creature and loses all abilities, or you create a token that's a copy of it.

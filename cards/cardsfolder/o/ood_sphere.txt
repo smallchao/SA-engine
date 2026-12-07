@@ -1,0 +1,10 @@
+Name:Ood Sphere
+ManaCost:no cost
+Types:Plane Horsehead Nebula
+S:Mode$ Continuous | Affected$ Card.nonCreature | AffectedZone$ Stack | AddKeyword$ Convoke | EffectZone$ Command | Description$ Song of the Ood — Noncreature spells have convoke.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigGoad | TriggerDescription$ Red-Eye — Whenever chaos ensues, for each opponent, goad up to one target creature that opponent controls. Until your next turn, those creatures can't become tapped unless they're being declared as attackers.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ X | TargetsWithDifferentControllers$ True | SubAbility$ DBEffect
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoTap | Duration$ UntilYourNextTurn
+SVar:RNoTap:Event$ Tap | ValidCard$ Card.IsRemembered | Attacker$ False | Layer$ CantHappen | Description$ Until your next turn, those creatures can't become tapped unless they're being declared as attackers.
+Oracle:Song of the Ood — Noncreature spells have convoke. (A player's creatures can help cast those spells. Each creature they tap while casting a noncreature spell pays for {1} or one mana of that creature's color.)\nRed-Eye — Whenever chaos ensues, for each opponent, goad up to one target creature that opponent controls. Until your next turn, those creatures can't become tapped unless they're being declared as attackers.

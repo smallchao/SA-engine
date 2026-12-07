@@ -1,0 +1,12 @@
+Name:Veteran's Armaments
+ManaCost:2
+Types:Kindred Artifact Soldier Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddTrigger$ TrigAttack & TrigBlock | Description$ Equipped creature has "Whenever this creature attacks or blocks, it gets +1/+1 until end of turn for each attacking creature."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBPump | TriggerDescription$ Whenever this creature attacks or blocks, it gets +1/+1 until end of turn for each attacking creature.
+SVar:TrigBlock:Mode$ Blocks | ValidCard$ Card.Self | Execute$ DBPump | TriggerDescription$ Whenever this creature attacks or blocks, it gets +1/+1 until end of turn for each attacking creature.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Creature.attacking
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Soldier | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigAttach | TriggerDescription$ Whenever a Soldier creature enters, you may attach this Equipment to it.
+SVar:TrigAttach:DB$ Attach | Defined$ TriggeredCardLKICopy
+K:Equip:2
+Oracle:Equipped creature has "Whenever this creature attacks or blocks, it gets +1/+1 until end of turn for each attacking creature."\nWhenever a Soldier creature enters, you may attach this Equipment to it.\nEquip {2}

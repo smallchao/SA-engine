@@ -1,0 +1,10 @@
+Name:Reconstruct History
+ManaCost:2 R W
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBEnchantment | SpellDescription$ Return up to one target artifact card, up to one target enchantment card, up to one target instant card, up to one target sorcery card, and up to one target planeswalker card from your graveyard to your hand.
+SVar:DBEnchantment:DB$ ChangeZone | ValidTgts$ Enchantment.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target enchantment card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBInstant
+SVar:DBInstant:DB$ ChangeZone | ValidTgts$ Instant.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target instant card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBSorcery
+SVar:DBSorcery:DB$ ChangeZone | ValidTgts$ Sorcery.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target sorcery card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBPlaneswalker
+SVar:DBPlaneswalker:DB$ ChangeZone | ValidTgts$ Planeswalker.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target planeswalker card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile Reconstruct History.
+Oracle:Return up to one target artifact card, up to one target enchantment card, up to one target instant card, up to one target sorcery card, and up to one target planeswalker card from your graveyard to your hand.\nExile Reconstruct History.

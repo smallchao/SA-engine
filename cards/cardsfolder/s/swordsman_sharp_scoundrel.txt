@@ -1,0 +1,10 @@
+Name:Swordsman, Sharp Scoundrel
+ManaCost:1 B
+Types:Legendary Creature Human Hero Villain
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Villain.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigAttach | TriggerDescription$ Whenever another Villain you control enters, attach up to one target Equipment you control to target creature you control.
+SVar:TrigAttach:DB$ Pump | ValidTgts$ Equipment.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Equipment you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Object$ ParentTargeted
+T:Mode$ Attacks | ValidCard$ Creature.equipped+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigConnive | TriggerDescription$ Whenever an equipped creature you control attacks, it connives.
+SVar:TrigConnive:DB$ Connive | Defined$ TriggeredAttacker
+Oracle:Whenever another Villain you control enters, attach up to one target Equipment you control to target creature you control.\nWhenever an equipped creature you control attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)

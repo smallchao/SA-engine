@@ -1,0 +1,15 @@
+Name:Storm Herald
+ManaCost:2 R
+Types:Creature Human Shaman
+PT:3/2
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters, return any number of Aura cards from your graveyard to the battlefield attached to creatures you control. Exile those Auras at the beginning of your next end step. If those Auras would leave the battlefield, exile them instead of putting them anywhere else.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Hidden$ True | ChangeType$ Aura.YouOwn | ChangeNum$ X | AttachedTo$ Creature.YouCtrl | RememberChanged$ True | SubAbility$ DBEff
+SVar:DBEff:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RExile | Duration$ Permanent | ExileOnMoved$ Battlefield | SubAbility$ DBDelay
+SVar:RExile:Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExileIt | Description$ If those Auras would leave the battlefield, exile them instead of putting them anywhere else.
+SVar:DBExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | RememberObjects$ Remembered | Execute$ DBExile | TriggerDescription$ Exile those Auras at the beginning of your next end step. | SubAbility$ DBCleanup
+SVar:DBExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidGraveyard Aura.YouOwn
+Oracle:Haste\nWhen this creature enters, return any number of Aura cards from your graveyard to the battlefield attached to creatures you control. Exile those Auras at the beginning of your next end step. If those Auras would leave the battlefield, exile them instead of putting them anywhere else.

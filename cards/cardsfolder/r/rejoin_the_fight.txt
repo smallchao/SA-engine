@@ -1,0 +1,9 @@
+Name:Rejoin the Fight
+ManaCost:5 B
+Types:Sorcery
+A:SP$ Mill | Defined$ You | NumCards$ 3 | SubAbility$ DBRepeat | SpellDescription$ Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose | SubAbility$ DBReturn
+SVar:DBChoose:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Creature.YouOwn+!IsImprinted | ChoiceZone$ Graveyard | Amount$ 1 | Mandatory$ True | ImprintChosen$ True
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Card.IsImprinted | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control.

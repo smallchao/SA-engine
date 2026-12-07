@@ -1,0 +1,10 @@
+Name:Lyzolda, the Blood Witch Avatar
+ManaCost:no cost
+Types:Vanguard
+R:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.YouCtrl | CheckSVar$ HandCount | SVarCompare$ EQ0 | ReplaceWith$ DmgDouble | Description$ Hellbent — As long as you have no cards in hand, if a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+SVar:DmgDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ Dmg2
+SVar:Dmg2:ReplaceCount$DamageAmount/Twice
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | CheckSVar$ HandCount | SVarCompare$ EQ0 | Execute$ TrigDiscard | TriggerDescription$ Hellbent — At the beginning of your end step, if you have no cards in hand, each of your opponents discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | Mode$ TgtChoose | NumCards$ 1
+SVar:HandCount:Count$ValidHand Card.YouOwn
+Oracle:Hellbent — As long as you have no cards in hand, if a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.\nHellbent — At the beginning of your end step, if you have no cards in hand, each of your opponents discards a card.

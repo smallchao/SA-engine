@@ -1,0 +1,9 @@
+Name:Threats Undetected
+ManaCost:2 G
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library | ChangeType$ Creature | ChangeNum$ 4 | DifferentPower$ True | RememberChanged$ True | SubAbility$ DBChoose | SpellDescription$ Search your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Player.Opponent | Choices$ Card.IsRemembered | ChoiceZone$ Library | Amount$ 2 | Mandatory$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+nonChosenCard | Origin$ Library | Destination$ Hand | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Search your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand.

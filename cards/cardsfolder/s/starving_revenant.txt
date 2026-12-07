@@ -1,0 +1,16 @@
+Name:Starving Revenant
+ManaCost:2 B B
+Types:Creature Spirit Horror
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSurveil | TriggerDescription$ When this creature enters, surveil 2. Then for each card you put on top of your library, you draw a card and you lose 3 life.
+SVar:TrigSurveil:DB$ Surveil | Defined$ You | Amount$ 2 | RememberKept$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+SVar:Y:Remembered$Amount/Times.3
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE8 | Execute$ TrigDrain | TriggerDescription$ Descend 8 — Whenever you draw a card, if there are eight or more permanent cards in your graveyard, target opponent loses 1 life and you gain 1 life.
+SVar:TrigDrain:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+SVar:D:Count$ValidGraveyard Permanent.YouOwn
+Oracle:When this creature enters, surveil 2. Then for each card you put on top of your library, you draw a card and you lose 3 life.\nDescend 8 — Whenever you draw a card, if there are eight or more permanent cards in your graveyard, target opponent loses 1 life and you gain 1 life.

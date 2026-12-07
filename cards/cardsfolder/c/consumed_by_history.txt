@@ -1,0 +1,8 @@
+Name:Consumed by History
+ManaCost:1 R
+Types:Sorcery
+A:SP$ Effect | Triggers$ TrigDies | Duration$ EndOfTurn | SubAbility$ DBDamage | SpellDescription$ Until end of turn, whenever a nontoken creature dies, it perpetually gains unearth {5}. CARDNAME deals 3 damage to each creature.
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken | TriggerZones$ Command | Execute$ DBUnearth | TriggerDescription$ Whenever a nontoken creature dies, it perpetually gains unearth {5}.
+SVar:DBUnearth:DB$ Animate | Defined$ TriggeredNewCardLKICopy | Keywords$ Unearth:5 | Duration$ Perpetual
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 3
+Oracle:Until end of turn, whenever a nontoken creature dies, it perpetually gains unearth {5}.\nConsumed by History deals 3 damage to each creature.

@@ -1,0 +1,18 @@
+Name:Tarrian's Journal
+ManaCost:1 B
+Types:Legendary Artifact Book
+A:AB$ Draw | Cost$ T Sac<1/Artifact.Other;Creature.Other/another artifact or creature> | NumCards$ 1 | SorcerySpeed$ True | SpellDescription$ Draw a card. Activate only as a sorcery.
+A:AB$ SetState | Cost$ 2 T Discard<1/Hand> | Defined$ Self | Mode$ Transform | SpellDescription$ Transform Tarrian's Journal.
+AlternateMode:DoubleFaced
+Oracle:{T}, Sacrifice another artifact or creature: Draw a card. Activate only as a sorcery.\n{2}, {T}, Discard your hand: Transform Tarrian's Journal.
+ALTERNATE
+Name:The Tomb of Aclazotz
+ManaCost:no cost
+Types:Legendary Land Cave
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+A:AB$ Effect | Cost$ T | StaticAbilities$ STPlay | ReplacementEffects$ REFinal | SpellDescription$ You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.
+SVar:STPlay:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Command | Description$ You may cast a creature spell from your graveyard this turn.
+SVar:REFinal:Event$ Moved | ValidCard$ Creature.wasCastFromYourGraveyardByYou | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBFinality | Description$ If you cast a spell this way, that creature enters with a finality counter on it and is a Vampire in addition to its other types.
+SVar:DBFinality:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1 | SubAbility$ DBVampire
+SVar:DBVampire:DB$ Animate | Defined$ ReplacedCard | Types$ Vampire | Duration$ Permanent
+Oracle:(Transforms from Tarrian's Journal.)\n{T}: Add {B}.\n{T}: You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)

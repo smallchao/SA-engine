@@ -1,0 +1,19 @@
+Name:Malevolent Hermit
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:2/1
+A:AB$ Counter | Cost$ U Sac<1/CARDNAME> | TargetType$ Spell | ValidTgts$ Card.nonCreature | UnlessCost$ 3 | SpellDescription$ Counter target noncreature spell unless its controller pays {3}.
+K:Disturb:2 U
+AlternateMode:DoubleFaced
+Oracle:{U}, Sacrifice this creature: Counter target noncreature spell unless its controller pays {3}.\nDisturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:Benevolent Geist
+ManaCost:no cost
+Types:Creature Spirit Wizard
+Colors:blue
+PT:2/2
+K:Flying
+R:Event$ Counter | ValidCard$ Card.nonCreature+YouCtrl | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Battlefield | Description$ Noncreature spells you control can't be countered.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If Benevolent Geist would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Flying\nNoncreature spells you control can't be countered.\nIf Benevolent Geist would be put into a graveyard from anywhere, exile it instead.

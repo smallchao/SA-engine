@@ -1,0 +1,10 @@
+Name:Mistform Wakecaster
+ManaCost:4 U
+Types:Creature Illusion
+PT:2/3
+K:Flying
+A:AB$ ChooseType | Cost$ 1 | Defined$ You | Type$ Creature | SubAbility$ DBAnimate | SpellDescription$ This creature becomes the creature type of your choice until end of turn.
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Types$ ChosenType | RemoveCreatureTypes$ True | Duration$ EndOfTurn
+A:AB$ ChooseType | Cost$ 2 U U T | Defined$ You | Type$ Creature | SubAbility$ DBAnimateAll | SpellDescription$ Choose a creature type. Each creature you control becomes that type until end of turn.
+SVar:DBAnimateAll:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Types$ ChosenType | RemoveCreatureTypes$ True | Duration$ EndOfTurn
+Oracle:Flying\n{1}: This creature becomes the creature type of your choice until end of turn.\n{2}{U}{U}, {T}: Choose a creature type. Each creature you control becomes that type until end of turn.

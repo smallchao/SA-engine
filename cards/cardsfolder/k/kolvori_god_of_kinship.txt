@@ -1,0 +1,17 @@
+Name:Kolvori, God of Kinship
+ManaCost:2 G G
+Types:Legendary Creature God
+PT:2/4
+S:Mode$ Continuous | Affected$ Card.Self | CheckSVar$ X | SVarCompare$ GE3 | AddPower$ 4 | AddToughness$ 2 | AddKeyword$ Vigilance | Description$ As long as you control three or more legendary creatures, CARDNAME gets +4/+2 and has vigilance.
+SVar:X:Count$Valid Creature.Legendary+YouCtrl
+A:AB$ Dig | Cost$ 1 G T | DigNum$ 6 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature.Legendary | RestRandomOrder$ True | SpellDescription$ Look at the top six cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+AlternateMode:Modal
+Oracle:As long as you control three or more legendary creatures, Kolvori gets +4/+2 and has vigilance.\n{1}{G}, {T}: Look at the top six cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+ALTERNATE
+Name:The Ringhart Crest
+ManaCost:1 G
+Types:Legendary Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseCT | Description$ As The Ringhart Crest enters, choose a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature
+A:AB$ Mana | Cost$ T | Produced$ G | RestrictValid$ Spell.Creature+ChosenType,Spell.Creature+Legendary | SpellDescription$ Add {G}. Spend this mana only to cast a creature spell of the chosen type or a legendary creature spell.
+Oracle:As The Ringhart Crest enters, choose a creature type.\n{T}: Add {G}. Spend this mana only to cast a creature spell of the chosen type or a legendary creature spell.

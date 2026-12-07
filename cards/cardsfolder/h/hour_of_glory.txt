@@ -1,0 +1,7 @@
+Name:Hour of Glory
+ManaCost:3 B
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReveal | SpellDescription$ Exile target creature. If that creature was a God, its controller reveals their hand and exiles all cards from it with the same name as that creature.
+SVar:DBReveal:DB$ RevealHand | Defined$ TargetedController | ConditionDefined$ Targeted | ConditionPresent$ Card.God | ConditionCompare$ GE1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZoneAll | DefinedPlayer$ TargetedController | ChangeType$ Card.sharesNameWith Targeted | Origin$ Hand | Destination$ Exile | ConditionDefined$ Targeted | ConditionPresent$ Card.God | ConditionCompare$ GE1
+Oracle:Exile target creature. If that creature was a God, its controller reveals their hand and exiles all cards from it with the same name as that creature.

@@ -1,0 +1,10 @@
+Name:Valiant Batrider
+ManaCost:2 W
+Types:Creature Human Knight
+PT:3/3
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigBoon | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, that player gets a one-time boon with "When you cast a noncreature spell, you may pay {1}. If you don't, each opponent draws a card."
+SVar:TrigBoon:DB$ Effect | Boon$ True | EffectOwner$ TriggeredTarget | Triggers$ TrigCast | Duration$ Permanent
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBDraw | TriggerDescription$ When you cast a noncreature spell, you may pay {1}. If you don't, each opponent draws a card.
+SVar:DBDraw:DB$ Draw | Defined$ Player.Opponent | NumCards$ 1 | UnlessCost$ 1 | UnlessPayer$ You
+Oracle:Flying\nWhenever Valiant Batrider deals combat damage to a player, that player gets a one-time boon with "When you cast a noncreature spell, you may pay {1}. If you don't, each opponent draws a card."

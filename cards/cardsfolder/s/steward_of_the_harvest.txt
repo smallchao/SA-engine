@@ -1,0 +1,8 @@
+Name:Steward of the Harvest
+ManaCost:3 G
+Types:Creature Human Druid
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile up to three target land cards from your graveyard.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Land.YouOwn | TgtPrompt$ Select up to three target land cards in your graveyard | TargetMin$ 0 | TargetMax$ 3
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | GainsAbilitiesOf$ Land.ExiledWithSource | GainsAbilitiesOfZones$ Exile | GainsValidAbilities$ Activated | Description$ Creatures you control have all activated abilities of all land cards exiled with this creature.
+Oracle:When this creature enters, exile up to three target land cards from your graveyard.\nCreatures you control have all activated abilities of all land cards exiled with this creature.

@@ -1,0 +1,9 @@
+Name:Xanathar, Guild Kingpin
+ManaCost:4 U B
+Types:Legendary Creature Beholder
+PT:5/6
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ At the beginning of your upkeep, choose target opponent. Until end of turn, that player can't cast spells, you may look at the top card of their library any time, you may play the top card of their library, and you may spend mana as though it were mana of any color to cast spells this way.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RememberObjects$ Targeted | StaticAbilities$ STCantCast,STLookPlay | Duration$ EndOfTurn
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player.IsRemembered | EffectZone$ Command | Description$ That player can't cast spells this turn.
+SVar:STLookPlay:Mode$ Continuous | Affected$ Card.TopLibrary+OwnedBy Remembered | AffectedZone$ Library | MayLookAt$ You | MayPlay$ True | MayPlayIgnoreColor$ True | EffectZone$ Command | Description$ You may look at and play the top card of that player's library, and spend mana as though it were mana of any color.
+Oracle:At the beginning of your upkeep, choose target opponent. Until end of turn, that player can't cast spells, you may look at the top card of their library any time, you may play the top card of their library, and you may spend mana as though it were mana of any color to cast spells this way.

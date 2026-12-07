@@ -1,0 +1,8 @@
+Name:Earthlink
+ManaCost:3 B R G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you pay {2}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ 2 | UnlessPayer$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigLand | TriggerDescription$ Whenever a creature dies, that creature's controller sacrifices a land of their choice.
+SVar:TrigLand:DB$ Sacrifice | Defined$ TriggeredCardController | SacValid$ Land | Amount$ 1
+Oracle:At the beginning of your upkeep, sacrifice this enchantment unless you pay {2}.\nWhenever a creature dies, that creature's controller sacrifices a land of their choice.

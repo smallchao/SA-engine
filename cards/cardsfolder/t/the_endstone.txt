@@ -1,0 +1,10 @@
+Name:The Endstone
+ManaCost:7
+Types:Legendary Artifact
+T:Mode$ LandPlayed | ValidCard$ Land | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you play a land or cast a spell, draw a card.
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever you play a land or cast a spell, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLife | TriggerDescription$ At the beginning of your end step, your life total becomes half your starting life total, rounded up.
+SVar:TrigLife:DB$ SetLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$YourStartingLife/HalfUp
+Oracle:Whenever you play a land or cast a spell, draw a card.\nAt the beginning of your end step, your life total becomes half your starting life total, rounded up.

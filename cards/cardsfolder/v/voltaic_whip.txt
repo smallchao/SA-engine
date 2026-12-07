@@ -1,0 +1,9 @@
+Name:Voltaic Whip
+ManaCost:2 B
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddTrigger$ TrigAttack | Description$ Equipped creature gets +2/+0 and has "Whenever this creature attacks alone, you draw a card and lose 1 life."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Alone$ True | TriggerZones$ Battlefield | Execute$ DBDraw | TriggerDescription$ Whenever this creature attacks alone, you draw a card and lose 1 life.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+K:Equip:2
+Oracle:Equipped creature gets +2/+0 and has "Whenever this creature attacks alone, you draw a card and lose 1 life."\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

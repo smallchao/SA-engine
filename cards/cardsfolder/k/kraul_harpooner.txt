@@ -1,0 +1,10 @@
+Name:Kraul Harpooner
+ManaCost:1 G
+Types:Creature Insect Warrior
+PT:3/2
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Undergrowth — When this creature enters, choose up to one target creature you don't control with flying. This creature gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard, then you may have this creature fight that creature.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +X | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.OppCtrl+withFlying | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control with flying | Optional$ True
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+Oracle:Reach\nUndergrowth — When this creature enters, choose up to one target creature you don't control with flying. This creature gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard, then you may have this creature fight that creature.

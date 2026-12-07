@@ -1,0 +1,12 @@
+Name:Night Out in Vegas
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBBuffet,DBShow,DBGames,DBSleep | ChoiceRestriction$ ThisGame
+SVar:DBBuffet:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_food_sac | TokenOwner$ You | SpellDescription$ Buffet — Create three Food tokens.
+SVar:DBShow:DB$ Token | TokenAmount$ 2 | TokenScript$ w_2_2_performer | TokenOwner$ You | SpellDescription$ See a Show — Create two 2/2 white Performer creature tokens.
+SVar:DBGames:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | SubAbility$ DBDisc | SpellDescription$ Play Games — Search your library for a card, put that card into your hand, discard a card at random, then shuffle.
+SVar:DBDisc:DB$ Discard | Defined$ You | Mode$ Random | NumCards$ 1
+SVar:DBSleep:DB$ LoseLife | Defined$ You | LifeAmount$ 15 | SubAbility$ DBSac | SpellDescription$ Go to Sleep — You lose 15 life. Sacrifice Night Out in Vegas.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:At the beginning of your upkeep, choose one that hasn't been chosen —\n• Buffet — Create three Food tokens.\n• See a Show — Create two 2/2 white Performer creature tokens.\n• Play Games — Search your library for a card, put that card into your hand, discard a card at random, then shuffle.\n• Go to Sleep — You lose 15 life. Sacrifice Night Out in Vegas.

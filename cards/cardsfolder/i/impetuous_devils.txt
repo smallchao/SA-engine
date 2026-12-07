@@ -1,0 +1,11 @@
+Name:Impetuous Devils
+ManaCost:2 R R
+Types:Creature Devil
+PT:6/1
+K:Trample
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigBlock | TriggerDescription$ When this creature attacks, up to one target creature defending player controls blocks it this combat if able.
+SVar:TrigBlock:DB$ MustBlock | ValidTgts$ Creature.DefenderCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature defending player controls
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of the end step, sacrifice this creature.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self
+Oracle:Trample, haste\nWhen this creature attacks, up to one target creature defending player controls blocks it this combat if able.\nAt the beginning of the end step, sacrifice this creature.

@@ -1,0 +1,11 @@
+Name:Vampirism
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Creature:creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | Execute$ TrigDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ X | AddToughness$ X | Description$ Enchanted creature gets +1/+1 for each other creature you control.
+SVar:X:Count$Valid Creature.YouCtrl+!EnchantedBy
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+!EnchantedBy | AddPower$ -1 | AddToughness$ -1 | Description$ Other creatures you control get -1/-1.
+Oracle:Enchant creature\nWhen this Aura enters, draw a card at the beginning of the next turn's upkeep.\nEnchanted creature gets +1/+1 for each other creature you control.\nOther creatures you control get -1/-1.

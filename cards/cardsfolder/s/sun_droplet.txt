@@ -1,0 +1,9 @@
+Name:Sun Droplet
+ManaCost:2
+Types:Artifact
+T:Mode$ DamageDoneOnce | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you're dealt damage, put that many charge counters on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | UnlessCost$ SubCounter<1/CHARGE> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Whenever you're dealt damage, put that many charge counters on this artifact.\nAt the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.

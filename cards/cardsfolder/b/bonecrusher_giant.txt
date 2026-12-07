@@ -1,0 +1,16 @@
+Name:Bonecrusher Giant
+ManaCost:2 R
+Types:Creature Giant
+PT:4/3
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Spell | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredSourceSAController | NumDmg$ 2
+AlternateMode:Adventure
+Oracle:Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.
+ALTERNATE
+Name:Stomp
+ManaCost:1 R
+Types:Instant Adventure
+A:SP$ Effect | StaticAbilities$ STNoPrevent | SubAbility$ DBDmg | SpellDescription$ Damage can't be prevented this turn. Stomp deals 2 damage to any target.
+SVar:STNoPrevent:Mode$ CantPreventDamage | Description$ Damage can't be prevented this turn.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 2
+Oracle:Damage can't be prevented this turn. Stomp deals 2 damage to any target.

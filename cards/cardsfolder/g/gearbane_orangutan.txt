@@ -1,0 +1,12 @@
+Name:Gearbane Orangutan
+ManaCost:2 R
+Types:Creature Ape
+PT:2/2
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDestroy,DBSac
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | SpellDescription$ Destroy up to one target artifact.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Artifact | RememberSacrificed$ True | SubAbility$ DBCtr | SpellDescription$ Sacrifice an artifact. If you do, put two +1/+1 counters on this creature.
+SVar:DBCtr:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reach\nWhen this creature enters, choose one —\n• Destroy up to one target artifact.\n• Sacrifice an artifact. If you do, put two +1/+1 counters on this creature.

@@ -1,0 +1,17 @@
+Name:Helm of Kaldra
+ManaCost:3
+Types:Legendary Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ First Strike & Trample & Haste | Description$ Equipped creature has first strike, trample, and haste.
+A:AB$ Token | Cost$ 1 | ConditionCheckSVar$ HasAll | ConditionSVarCompare$ GE1 | TokenScript$ kaldra | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBAttach1 | SpellDescription$ If you control Equipment named Helm of Kaldra, Sword of Kaldra, and Shield of Kaldra, create Kaldra, a legendary 4/4 colorless Avatar creature token. Attach those Equipment to it.
+SVar:DBAttach1:DB$ Attach | Object$ Valid Equipment.YouCtrl+namedHelm_of_Kaldra | Defined$ Remembered | SubAbility$ DBAttach2
+SVar:DBAttach2:DB$ Attach | Object$ Valid Equipment.YouCtrl+namedSword_of_Kaldra | Defined$ Remembered | SubAbility$ DBAttach3
+SVar:DBAttach3:DB$ Attach | Object$ Valid Equipment.YouCtrl+namedShield_of_Kaldra | Defined$ Remembered | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:HasH:Count$Valid Equipment.YouCtrl+namedHelm_of_Kaldra
+SVar:HasS:Count$Valid Equipment.YouCtrl+namedSword_of_Kaldra
+SVar:HasSh:Count$Valid Equipment.YouCtrl+namedShield_of_Kaldra
+SVar:C1:Count$Compare HasSh GE1.1.0
+SVar:C2:Count$Compare HasS GE1.C1.0
+SVar:HasAll:Count$Compare HasH GE1.C2.0
+K:Equip:2
+Oracle:Equipped creature has first strike, trample, and haste.\n{1}: If you control Equipment named Helm of Kaldra, Sword of Kaldra, and Shield of Kaldra, create Kaldra, a legendary 4/4 colorless Avatar creature token. Attach those Equipment to it.\nEquip {2}

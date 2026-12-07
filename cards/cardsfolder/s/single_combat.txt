@@ -1,0 +1,9 @@
+Name:Single Combat
+ManaCost:3 W W
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ Player | Choices$ Creature,Planeswalker | ChoiceZone$ Battlefield | ControlledByPlayer$ Chooser | Amount$ 1 | SubAbility$ DBSac | SpellDescription$ Each player chooses a creature or planeswalker they control, then sacrifices the rest. Players can't cast creature or planeswalker spells until the end of your next turn.
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Creature.nonChosenCard,Planeswalker.nonChosenCard | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STCant | Duration$ UntilTheEndOfYourNextTurn | SubAbility$ DBCleanup
+SVar:STCant:Mode$ CantBeCast | ValidCard$ Creature,Planeswalker | Caster$ Player | EffectZone$ Command | Description$ Players can't cast creature or planeswalker spells until the end of your next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Each player chooses a creature or planeswalker they control, then sacrifices the rest. Players can't cast creature or planeswalker spells until the end of your next turn.

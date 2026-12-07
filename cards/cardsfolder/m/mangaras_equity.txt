@@ -1,0 +1,11 @@
+Name:Mangara's Equity
+ManaCost:1 W W
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBChooseColor | Description$ As this enchantment enters, choose black or red.
+SVar:DBChooseColor:DB$ ChooseColor | Defined$ You | Choices$ Black,Red
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you pay {1}{W}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ 1 W | UnlessPayer$ You
+T:Mode$ DamageDone | ValidSource$ Creature.ChosenColor | ValidTarget$ You,Creature.White+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a creature of the chosen color deals damage to you or a white creature you control, this enchantment deals that much damage to that creature.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredSource | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:As this enchantment enters, choose black or red.\nAt the beginning of your upkeep, sacrifice this enchantment unless you pay {1}{W}.\nWhenever a creature of the chosen color deals damage to you or a white creature you control, this enchantment deals that much damage to that creature.

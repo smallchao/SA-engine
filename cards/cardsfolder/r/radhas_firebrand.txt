@@ -1,0 +1,11 @@
+Name:Radha's Firebrand
+ManaCost:1 R
+Types:Creature Human Warrior
+PT:3/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlock | TriggerDescription$ Whenever this creature attacks, target creature defending player controls with power less than this creature's power can't block this turn.
+SVar:TrigBlock:DB$ Pump | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer+powerLTX | KW$ HIDDEN CARDNAME can't block.
+SVar:X:Count$CardPower
+A:AB$ Pump | Cost$ 5 R | Defined$ Self | NumAtt$ +2 | NumDef$ +2 | ActivationLimit$ 1 | SpellDescription$ Domain — This creature gets +2/+2 until end of turn. This ability costs {1} less to activate for each basic land type among lands you control. Activate only once each turn.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | Amount$ D | EffectZone$ Battlefield | Description$ This ability costs {1} less to activate for each basic land type among lands you control.
+SVar:D:Count$Domain
+Oracle:Whenever this creature attacks, target creature defending player controls with power less than this creature's power can't block this turn.\nDomain — {5}{R}: This creature gets +2/+2 until end of turn. This ability costs {1} less to activate for each basic land type among lands you control. Activate only once each turn.

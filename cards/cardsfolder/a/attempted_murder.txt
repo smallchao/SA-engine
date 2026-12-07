@@ -1,0 +1,8 @@
+Name:Attempted Murder
+ManaCost:X B B
+Types:Sorcery
+A:SP$ RollDice | ValidTgts$ Creature | Sides$ 6 | Amount$ X | SubsForEach$ True | ResultSubAbilities$ 1:DBOdd,2:DBEven,3:DBOdd,4:DBEven,5:DBOdd,6:DBEven | SpellDescription$ Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.
+SVar:DBEven:DB$ PutCounter | Defined$ Targeted | CounterType$ M1M1 | CounterNum$ 2
+SVar:DBOdd:DB$ Token | TokenScript$ u_1_2_bird_flying_storm_crow | TokenOwner$ You
+SVar:X:Count$xPaid
+Oracle:Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.

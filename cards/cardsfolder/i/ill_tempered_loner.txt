@@ -1,0 +1,23 @@
+Name:Ill-Tempered Loner
+ManaCost:2 R R
+Types:Creature Human Werewolf
+PT:3/3
+T:Mode$ DamageDone | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever this creature is dealt damage, it deals that much damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+A:AB$ Pump | Cost$ 1 R | Defined$ Self | NumAtt$ +2 | SpellDescription$ This creature gets +2/+0 until end of turn.
+K:Daybound
+AlternateMode:DoubleFaced
+Oracle:Whenever this creature is dealt damage, it deals that much damage to any target.\n{1}{R}: This creature gets +2/+0 until end of turn.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)
+ALTERNATE
+Name:Howlpack Avenger
+ManaCost:no cost
+Types:Creature Werewolf
+Colors:red
+PT:4/4
+T:Mode$ DamageDone | ValidTarget$ Permanent.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a permanent you control is dealt damage, this creature deals that much damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+A:AB$ Pump | Cost$ 1 R | Defined$ Self | NumAtt$ +2 | SpellDescription$ This creature gets +2/+0 until end of turn.
+K:Nightbound
+Oracle:Whenever a permanent you control is dealt damage, this creature deals that much damage to any target.\n{1}{R}: This creature gets +2/+0 until end of turn.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)

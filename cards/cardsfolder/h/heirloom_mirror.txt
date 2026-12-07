@@ -1,0 +1,20 @@
+Name:Heirloom Mirror
+ManaCost:1 B
+Types:Artifact
+A:AB$ Draw | Cost$ 1 T PayLife<1> Discard<1/Card> | NumCards$ 1 | SorcerySpeed$ True | SubAbility$ DBMill | SpellDescription$ Draw a card, mill a card, then put a ritual counter on this artifact. Then if it has three or more ritual counters on it, remove them and transform it. Activate only as a sorcery.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ RITUAL | CounterNum$ 1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_RITUAL | ConditionCompare$ GE1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ RITUAL | CounterNum$ All | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE3_RITUAL | ConditionCompare$ GE1
+AlternateMode:DoubleFaced
+Oracle:{1}, {T}, Pay 1 life, Discard a card: Draw a card, mill a card, then put a ritual counter on this artifact. Then if it has three or more ritual counters on it, remove them and transform it. Activate only as a sorcery.
+ALTERNATE
+Name:Inherited Fiend
+ManaCost:no cost
+Types:Creature Demon
+Colors:black
+PT:4/4
+K:Flying
+A:AB$ ChangeZone | Cost$ 2 B | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBCounter | SpellDescription$ Exile target creature card from a graveyard. Put a +1/+1 counter on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Flying\n{2}{B}: Exile target creature card from a graveyard. Put a +1/+1 counter on this creature.

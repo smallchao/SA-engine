@@ -1,0 +1,10 @@
+Name:Valley Floodcaller
+ManaCost:2 U
+Types:Creature Otter Wizard
+PT:2/2
+K:Flash
+S:Mode$ Continuous | Affected$ Card.nonCreature+YouOwn | AffectedZone$ Hand | AddKeyword$ Flash | Description$ You may cast noncreature spells as though they had flash.
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Bird.YouCtrl,Frog.YouCtrl,Otter.YouCtrl,Rat.YouCtrl | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Bird.YouCtrl,Frog.YouCtrl,Otter.YouCtrl,Rat.YouCtrl
+Oracle:Flash\nYou may cast noncreature spells as though they had flash.\nWhenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.

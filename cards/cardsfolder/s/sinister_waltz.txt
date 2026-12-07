@@ -1,0 +1,8 @@
+Name:Sinister Waltz
+ManaCost:3 B R
+Types:Sorcery
+A:SP$ ChooseCard | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 3 | TargetMax$ 3 | Defined$ You | DefinedCards$ Targeted | ChoiceZone$ Graveyard | Amount$ 2 | AtRandom$ True | RememberChosen$ True | SubAbility$ DBReturn | SpellDescription$ Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on the bottom of your library.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Library | LibraryPosition$ -1 | ConditionPresent$ Card.!IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose three target creature cards in your graveyard. Return two of them at random to the battlefield and put the other on the bottom of your library.

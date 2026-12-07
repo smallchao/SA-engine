@@ -1,0 +1,16 @@
+Name:Crude Abattoir
+ManaCost:R
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigDmg | TriggerDescription$ When you unlock this door, this Room deals 2 damage to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 2
+AlternateMode:Split
+Oracle:When you unlock this door, this Room deals 2 damage to target creature.
+ALTERNATE
+Name:Unsavory Kitchen
+ManaCost:2 R
+Types:Enchantment Room
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ Creature | CombatDamage$ False | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever a source you control deals noncombat damage to a creature, choose a creature card in your hand. It perpetually gets +2/+0 and gains haste.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | PumpZone$ Hand | NumAtt$ +2 | KW$ Haste | Duration$ Perpetual | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Whenever a source you control deals noncombat damage to a creature, choose a creature card in your hand. It perpetually gets +2/+0 and gains haste.

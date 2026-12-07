@@ -1,0 +1,10 @@
+Name:Venerable Warsinger
+ManaCost:1 R W
+Types:Creature Spirit Cleric
+PT:3/3
+K:Vigilance
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever this creature deals combat damage to a player, you may return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of damage this creature dealt to that player.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLEX | TgtPrompt$ Select target creature card with mana value X or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+SVar:X:TriggerCount$DamageAmount
+Oracle:Vigilance, trample\nWhenever this creature deals combat damage to a player, you may return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of damage this creature dealt to that player.

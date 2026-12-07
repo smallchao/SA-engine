@@ -1,0 +1,12 @@
+Name:Haazda Shield Mate
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you pay {W}{W}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ W W | UnlessPayer$ You
+A:AB$ ChooseSource | Cost$ W | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBExile | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, sacrifice this creature unless you pay {W}{W}.\n{W}: The next time a source of your choice would deal damage to you this turn, prevent that damage.

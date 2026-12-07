@@ -1,0 +1,18 @@
+Name:Kellan, Daring Traveler
+ManaCost:1 W
+Types:Legendary Creature Human Faerie Scout
+PT:2/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ Whenever Kellan attacks, reveal the top card of your library. If it's a creature card with mana value 3 or less, put it into your hand. Otherwise, you may put it into your graveyard.
+SVar:TrigReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Creature.cmcLE3 | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.nonCreature,Card.cmcGE4 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:Adventure
+Oracle:Whenever Kellan attacks, reveal the top card of your library. If it's a creature card with mana value 3 or less, put it into your hand. Otherwise, you may put it into your graveyard.
+ALTERNATE
+Name:Journey On
+ManaCost:G
+Types:Sorcery Adventure
+A:SP$ Token | TokenAmount$ X | TokenScript$ c_a_map_explore | TokenOwner$ You | SpellDescription$ Create X Map tokens, where X is one plus the number of opponents who control an artifact.
+SVar:X:PlayerCountOpponents$HasPropertycontrolsArtifact/Plus.1
+Oracle:Create X Map tokens, where X is one plus the number of opponents who control an artifact. (Then exile this card. You may cast the creature later from exile.)

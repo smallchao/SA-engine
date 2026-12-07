@@ -1,0 +1,8 @@
+Name:The Mighty Will Fall
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, choose an opponent with the highest life total among your opponents. That player loses 7 life.
+SVar:TrigChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent.withMostLife | RememberChosen$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 7 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, choose an opponent with the highest life total among your opponents. That player loses 7 life.

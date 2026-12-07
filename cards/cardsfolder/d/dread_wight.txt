@@ -1,0 +1,13 @@
+Name:Dread Wight
+ManaCost:3 B B
+Types:Creature Zombie
+PT:3/4
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | Execute$ TrigParalyze | TriggerDescription$ At end of combat, put a paralyzation counter on each creature blocking or blocked by this creature and tap those creatures. Each of those creatures doesn't untap during its controller's untap step for as long as it has a paralyzation counter on it. Each of those creatures gains "{4}: Remove a paralyzation counter from this creature."
+SVar:TrigParalyze:DB$ PutCounterAll | ValidCards$ Creature.blockingSource,Creature.blockedBySource | CounterType$ PARALYZATION | CounterNum$ 1 | RememberCards$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.blockingSource,Creature.blockedBySource | SubAbility$ DBEff
+SVar:DBEff:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RNoUntap | StaticAbilities$ STRemove | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RNoUntap:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Card.IsRemembered+counters_GE1_PARALYZATION | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Each of those creatures doesn't untap during its controller's untap step for as long as it has a paralyzation counter on it.
+SVar:STRemove:Mode$ Continuous | Affected$ Card.IsRemembered+counters_GE1_PARALYZATION | AddAbility$ ABRemove | Description$ Each of those creatures gains "{4}: Remove a paralyzation counter from this creature."
+SVar:ABRemove:AB$ RemoveCounter | Cost$ 4 | Defined$ Self | CounterType$ PARALYZATION | CounterNum$ 1 | SpellDescription$ Remove a paralyzation counter from this creature.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At end of combat, put a paralyzation counter on each creature blocking or blocked by this creature and tap those creatures. Each of those creatures doesn't untap during its controller's untap step for as long as it has a paralyzation counter on it. Each of those creatures gains "{4}: Remove a paralyzation counter from this creature."

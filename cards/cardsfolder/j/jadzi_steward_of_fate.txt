@@ -1,0 +1,19 @@
+Name:Jadzi, Steward of Fate
+ManaCost:2 U
+Types:Legendary Creature Human Wizard
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ Jadzi enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Jadzi enters, draw two cards, then discard two cards.
+SVar:TrigDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose
+AlternateMode:Prepare
+Oracle:Jadzi enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)\nWhen Jadzi enters, draw two cards, then discard two cards.
+ALTERNATE
+Name:Oracle's Gift
+ManaCost:X X U
+Types:Sorcery
+A:SP$ Token | TokenAmount$ X | TokenScript$ gu_0_0_fractal | TokenOwner$ You | SubAbility$ DBCounters | SpellDescription$ Create X 0/0 green and blue Fractal creature tokens, then put X +1/+1 counters on each Fractal you control.
+SVar:DBCounters:DB$ PutCounterAll | ValidCards$ Fractal.YouCtrl | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$xPaid
+Oracle:Create X 0/0 green and blue Fractal creature tokens, then put X +1/+1 counters on each Fractal you control.

@@ -1,0 +1,31 @@
+Name:Super-Adaptoid
+ManaCost:2
+Types:Legendary Artifact Creature Robot Villain
+PT:*/2
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ P | Description$ Super-Adaptoid's power is equal to the number of legendary creatures you control.
+SVar:P:Count$Valid Creature.Legendary+YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy0 | TriggerDescription$ Whenever Super-Adaptoid enters or attacks, choose another target creature. If that creature has haste and Super-Adaptoid doesn't, put a haste counter on Super-Adaptoid. Do the same for flying, first strike, double strike, deathtouch, indestructible, lifelink, menace, reach, trample, and vigilance.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopy0 | Secondary$ True | TriggerDescription$ Whenever Super-Adaptoid enters or attacks, choose another target creature. If that creature has haste and Super-Adaptoid doesn't, put a haste counter on Super-Adaptoid. Do the same for flying, first strike, double strike, deathtouch, indestructible, lifelink, menace, reach, trample, and vigilance.
+SVar:TrigCopy0:DB$ PutCounter | Defined$ Self | CounterType$ Haste | CounterNum$ 1 | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | ConditionDefined$ Targeted | ConditionPresent$ Card.withHaste | ConditionCompare$ GE1 | ConditionCheckSVar$ H0 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy1
+SVar:H0:Count$Valid Card.Self+withHaste
+SVar:TrigCopy1:DB$ PutCounter | Defined$ Self | CounterType$ Flying | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withFlying | ConditionCompare$ GE1 | ConditionCheckSVar$ H1 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy2
+SVar:H1:Count$Valid Card.Self+withFlying
+SVar:TrigCopy2:DB$ PutCounter | Defined$ Self | CounterType$ First Strike | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withFirst Strike | ConditionCompare$ GE1 | ConditionCheckSVar$ H2 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy3
+SVar:H2:Count$Valid Card.Self+withFirst Strike
+SVar:TrigCopy3:DB$ PutCounter | Defined$ Self | CounterType$ Double Strike | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withDouble Strike | ConditionCompare$ GE1 | ConditionCheckSVar$ H3 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy4
+SVar:H3:Count$Valid Card.Self+withDouble Strike
+SVar:TrigCopy4:DB$ PutCounter | Defined$ Self | CounterType$ Deathtouch | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withDeathtouch | ConditionCompare$ GE1 | ConditionCheckSVar$ H4 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy5
+SVar:H4:Count$Valid Card.Self+withDeathtouch
+SVar:TrigCopy5:DB$ PutCounter | Defined$ Self | CounterType$ Indestructible | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withIndestructible | ConditionCompare$ GE1 | ConditionCheckSVar$ H5 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy6
+SVar:H5:Count$Valid Card.Self+withIndestructible
+SVar:TrigCopy6:DB$ PutCounter | Defined$ Self | CounterType$ Lifelink | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withLifelink | ConditionCompare$ GE1 | ConditionCheckSVar$ H6 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy7
+SVar:H6:Count$Valid Card.Self+withLifelink
+SVar:TrigCopy7:DB$ PutCounter | Defined$ Self | CounterType$ Menace | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withMenace | ConditionCompare$ GE1 | ConditionCheckSVar$ H7 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy8
+SVar:H7:Count$Valid Card.Self+withMenace
+SVar:TrigCopy8:DB$ PutCounter | Defined$ Self | CounterType$ Reach | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withReach | ConditionCompare$ GE1 | ConditionCheckSVar$ H8 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy9
+SVar:H8:Count$Valid Card.Self+withReach
+SVar:TrigCopy9:DB$ PutCounter | Defined$ Self | CounterType$ Trample | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withTrample | ConditionCompare$ GE1 | ConditionCheckSVar$ H9 | ConditionSVarCompare$ EQ0 | SubAbility$ TrigCopy10
+SVar:H9:Count$Valid Card.Self+withTrample
+SVar:TrigCopy10:DB$ PutCounter | Defined$ Self | CounterType$ Vigilance | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.withVigilance | ConditionCompare$ GE1 | ConditionCheckSVar$ H10 | ConditionSVarCompare$ EQ0
+SVar:H10:Count$Valid Card.Self+withVigilance
+Oracle:Super-Adaptoid's power is equal to the number of legendary creatures you control.\nWhenever Super-Adaptoid enters or attacks, choose another target creature. If that creature has haste and Super-Adaptoid doesn't, put a haste counter on Super-Adaptoid. Do the same for flying, first strike, double strike, deathtouch, indestructible, lifelink, menace, reach, trample, and vigilance.

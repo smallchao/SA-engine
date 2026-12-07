@@ -1,0 +1,10 @@
+Name:A-Heartfire Hero
+ManaCost:R
+Types:Creature Mouse Soldier
+PT:0/1
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ SpellAbility.YouCtrl | Valiant$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature dies, it deals damage equal to its power to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:TriggeredCardLKICopy$CardPower
+Oracle:Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.\nWhen this creature dies, it deals damage equal to its power to each opponent.

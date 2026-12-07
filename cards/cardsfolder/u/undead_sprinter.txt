@@ -1,0 +1,11 @@
+Name:Undead Sprinter
+ManaCost:B R
+Types:Creature Zombie
+PT:2/2
+K:Trample
+K:Haste
+S:Mode$ Continuous | MayPlay$ True | Affected$ Card.Self | AffectedZone$ Graveyard | EffectZone$ Graveyard | CheckSVar$ X | SVarCompare$ GE1 | Description$ You may cast this card from your graveyard if a non-Zombie creature died this turn.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.nonZombie
+R:Event$ Moved | ValidCard$ Card.Self+wasCastFromGraveyard | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBCounter | Description$ If you do, this creature enters with a +1/+1 counter on it.
+SVar:ETBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ETB$ True
+Oracle:Trample, haste\nYou may cast this card from your graveyard if a non-Zombie creature died this turn. If you do, this creature enters with a +1/+1 counter on it.

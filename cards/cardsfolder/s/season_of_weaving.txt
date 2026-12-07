@@ -1,0 +1,9 @@
+Name:Season of Weaving
+ManaCost:4 U U
+Types:Sorcery
+A:SP$ Charm | Pawprint$ 5 | CanRepeatModes$ True | CharmNum$ 5 | MinCharmNum$ 0 | Choices$ DBDraw,DBCopy,DBBounce
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | Pawprint$ 1 | SpellDescription$ Draw a card.
+SVar:DBCopy:DB$ ChooseCard | Defined$ You | Choices$ Artifact.YouCtrl,Creature.YouCtrl | Amount$ 1 | Mandatory$ True | Pawprint$ 2 | SubAbility$ DBCopyIt | SpellDescription$ Choose an artifact or creature you control. Create a token that's a copy of it.
+SVar:DBCopyIt:DB$ CopyPermanent | Defined$ ChosenCard
+SVar:DBBounce:DB$ ChangeZoneAll | ChangeType$ Permanent.nonLand+nonToken | Origin$ Battlefield | Destination$ Hand | Pawprint$ 3 | SpellDescription$ Return each nonland, nontoken permanent to its owner's hand.
+Oracle:Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Draw a card.\n{P}{P} — Choose an artifact or creature you control. Create a token that's a copy of it.\n{P}{P}{P} — Return each nonland, nontoken permanent to its owner's hand.

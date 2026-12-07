@@ -1,0 +1,13 @@
+Name:Energy Vortex
+ManaCost:3 U U
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Description$ As this enchantment enters, choose an opponent.
+SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, remove all vortex counters from this enchantment.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ VORTEX | CounterNum$ All
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Chosen | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of the chosen player's upkeep, this enchantment deals 3 damage to that player unless they pay {1} for each vortex counter on this enchantment.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Chosen | NumDmg$ 3 | UnlessCost$ Z | UnlessPayer$ Player.Chosen
+SVar:Z:Count$CardCounters.VORTEX
+A:AB$ PutCounter | Cost$ X | Defined$ Self | CounterType$ VORTEX | CounterNum$ Y | ActivationPhases$ Upkeep | PlayerTurn$ True | SpellDescription$ Put X vortex counters on this enchantment. Activate only during your upkeep.
+SVar:Y:Count$xPaid
+Oracle:As this enchantment enters, choose an opponent.\nAt the beginning of your upkeep, remove all vortex counters from this enchantment.\nAt the beginning of the chosen player's upkeep, this enchantment deals 3 damage to that player unless they pay {1} for each vortex counter on this enchantment.\n{X}: Put X vortex counters on this enchantment. Activate only during your upkeep.

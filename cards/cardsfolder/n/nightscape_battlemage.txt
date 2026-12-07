@@ -1,0 +1,10 @@
+Name:Nightscape Battlemage
+ManaCost:2 B
+Types:Creature Zombie Wizard
+PT:2/2
+K:Kicker:2 U:2 R
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+kicked 1 | Execute$ TrigBounce | TriggerDescription$ When this creature enters, if it was kicked with its {2}{U} kicker, return up to two target nonblack creatures to their owners' hands.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.nonBlack | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target nonblack creatures | Origin$ Battlefield | Destination$ Hand
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+kicked 2 | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, if it was kicked with its {2}{R} kicker, destroy target land.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Land | TgtPrompt$ Select target land
+Oracle:Kicker {2}{U} and/or {2}{R} (You may pay an additional {2}{U} and/or {2}{R} as you cast this spell.)\nWhen this creature enters, if it was kicked with its {2}{U} kicker, return up to two target nonblack creatures to their owners' hands.\nWhen this creature enters, if it was kicked with its {2}{R} kicker, destroy target land.

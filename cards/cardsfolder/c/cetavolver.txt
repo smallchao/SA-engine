@@ -1,0 +1,12 @@
+Name:Cetavolver
+ManaCost:1 U
+Types:Creature Volver
+PT:1/1
+K:Kicker:1 R:G
+R:Event$ Moved | ValidCard$ Card.Self+kicked 1 | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBEtbR | Description$ If this creature was kicked with its {1}{R} kicker, it enters with two +1/+1 counters on it and with first strike.
+SVar:DBEtbR:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 2
+S:Mode$ Continuous | Affected$ Card.Self+kicked 1 | AddKeyword$ First Strike | Description$ If this creature was kicked with its {1}{R} kicker, it has first strike.
+R:Event$ Moved | ValidCard$ Card.Self+kicked 2 | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBEtbG | Description$ If this creature was kicked with its {G} kicker, it enters with a +1/+1 counter on it and with trample.
+SVar:DBEtbG:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self+kicked 2 | AddKeyword$ Trample | Description$ If this creature was kicked with its {G} kicker, it has trample.
+Oracle:Kicker {1}{R} and/or {G} (You may pay an additional {1}{R} and/or {G} as you cast this spell.)\nIf this creature was kicked with its {1}{R} kicker, it enters with two +1/+1 counters on it and with first strike.\nIf this creature was kicked with its {G} kicker, it enters with a +1/+1 counter on it and with trample.

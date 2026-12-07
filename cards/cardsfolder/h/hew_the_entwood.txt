@@ -1,0 +1,10 @@
+Name:Hew the Entwood
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | ChoiceZone$ Battlefield | Choices$ Land.YouCtrl | Amount$ 99 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBSac | SpellDescription$ Sacrifice any number of lands. Reveal the top X cards of your library, where X is the number of lands sacrificed this way. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order.
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Land.IsRemembered | SubAbility$ DBDig
+SVar:DBDig:DB$ Dig | DigNum$ X | ChangeValid$ Artifact,Land | AnyNumber$ True | DestinationZone$ Battlefield | RememberChanged$ True | RestRandomOrder$ True | Reveal$ True | SubAbility$ DBTapLands
+SVar:X:Count$RememberedSize
+SVar:DBTapLands:DB$ TapAll | ValidCards$ Land.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice any number of lands. Reveal the top X cards of your library, where X is the number of lands sacrificed this way. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order.

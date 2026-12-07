@@ -1,0 +1,9 @@
+Name:Boiling Rock Rioter
+ManaCost:2 B
+Types:Creature Human Rogue Ally
+PT:3/3
+K:Firebending:1
+A:AB$ ChangeZone | Cost$ tapXType<1/Ally.untapped/untapped Ally you control> | ValidTgts$ Card | TgtPrompt$ Select target card in a graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SpellDescription$ Exile target card from a graveyard.
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigPlay | TriggerDescription$ Whenever this creature attacks, you may cast an Ally spell from among cards you own exiled with this creature.
+SVar:TrigPlay:DB$ Play | Valid$ Card.Ally+IsRemembered+YouOwn | ValidZone$ Exile | ValidSA$ Spell | Amount$ 1 | Optional$ True
+Oracle:Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nTap an untapped Ally you control: Exile target card from a graveyard.\nWhenever this creature attacks, you may cast an Ally spell from among cards you own exiled with this creature.

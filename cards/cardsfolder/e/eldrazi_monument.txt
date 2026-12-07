@@ -1,0 +1,10 @@
+Name:Eldrazi Monument
+ManaCost:5
+Types:Artifact
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | AddToughness$ 1 | AddKeyword$ Flying & Indestructible | Description$ Creatures you control get +1/+1 and have flying and indestructible.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ At the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBSacCreature | FalseSubAbility$ DBSacSelf
+SVar:DBSacCreature:DB$ Sacrifice | SacValid$ Creature | Defined$ You
+SVar:DBSacSelf:DB$ Sacrifice | Defined$ Self
+SVar:X:Count$Valid Creature.YouCtrl
+Oracle:Creatures you control get +1/+1 and have flying and indestructible.\nAt the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.

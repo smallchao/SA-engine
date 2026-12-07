@@ -1,0 +1,9 @@
+Name:Writ of Passage
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy+powerLE2 | TriggerZones$ Battlefield | Execute$ TrigUnblock | TriggerDescription$ Whenever enchanted creature attacks, if its power is 2 or less, it can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | RememberObjects$ TriggeredAttacker | StaticAbilities$ STUnblockable
+A:AB$ Effect | Cost$ 1 U Reveal<1/CARDNAME> | Forecast$ True | ValidTgts$ Creature.powerLE2 | TgtPrompt$ Select target creature with power 2 or less | RememberObjects$ Targeted | StaticAbilities$ STUnblockable | SpellDescription$ Forecast — Target creature with power 2 or less can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ That creature can't be blocked this turn.
+Oracle:Enchant creature\nWhenever enchanted creature attacks, if its power is 2 or less, it can't be blocked this turn.\nForecast — {1}{U}, Reveal this card from your hand: Target creature with power 2 or less can't be blocked this turn. (Activate only during your upkeep and only once each turn.)

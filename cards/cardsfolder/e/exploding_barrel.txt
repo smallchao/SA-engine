@@ -1,0 +1,9 @@
+Name:Exploding Barrel
+ManaCost:3
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBCounter | SpellDescription$ Add one mana of any color. Put a pressure counter on this artifact.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ PRESSURE | CounterNum$ 1
+A:AB$ DealDamage | Cost$ 8 T Sac<1/CARDNAME> | ValidTgts$ Creature | NumDmg$ 20 | SorcerySpeed$ True | SpellDescription$ It deals 20 damage to target creature. This ability costs {1} less to activate for each pressure counter on this artifact. Activate only as a sorcery.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated | Amount$ X | Description$ This ability costs {1} less to activate for each pressure counter on this artifact.
+SVar:X:Count$CardCounters.PRESSURE
+Oracle:{T}: Add one mana of any color. Put a pressure counter on this artifact.\n{8}, {T}, Sacrifice this artifact: It deals 20 damage to target creature. This ability costs {1} less to activate for each pressure counter on this artifact. Activate only as a sorcery.

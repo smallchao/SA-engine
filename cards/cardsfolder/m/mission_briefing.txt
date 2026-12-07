@@ -1,0 +1,8 @@
+Name:Mission Briefing
+ManaCost:U U
+Types:Instant
+A:SP$ Surveil | Amount$ 2 | SubAbility$ DBChoose | SpellDescription$ Surveil 2, then choose an instant or sorcery card in your graveyard. You may cast it this turn. If that spell would be put into your graveyard, exile it instead.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Instant.YouOwn,Sorcery.YouOwn | ChoiceZone$ Graveyard | Amount$ 1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ ChosenCard | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | ValidSA$ Spell | ReplaceGraveyard$ Exile | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | Description$ You may cast it this turn. If that spell would be put into your graveyard, exile it instead.
+Oracle:Surveil 2, then choose an instant or sorcery card in your graveyard. You may cast it this turn. If that spell would be put into your graveyard, exile it instead. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)

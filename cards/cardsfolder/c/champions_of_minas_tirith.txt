@@ -1,0 +1,11 @@
+Name:Champions of Minas Tirith
+ManaCost:5 W
+Types:Creature Human Soldier
+PT:4/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this creature enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Opponent | CheckDefinedPlayer$ You.isMonarch | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {X}, where X is the number of cards in their hand. If they don't, they can't attack you this combat.
+SVar:TrigPay:DB$ Effect | StaticAbilities$ STCantAttack | UnlessCost$ X | UnlessPayer$ TriggeredPlayer
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Creature.ActivePlayerCtrl | Target$ You | EffectZone$ Command | Description$ They can't attack you this combat.
+SVar:X:TriggeredPlayer$CardsInHand
+Oracle:When this creature enters, you become the monarch.\nAt the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {X}, where X is the number of cards in their hand. If they don't, they can't attack you this combat.

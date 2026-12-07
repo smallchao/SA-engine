@@ -1,0 +1,13 @@
+Name:Damocles Base, Sword of Kang
+ManaCost:4 B
+Types:Legendary Artifact Vehicle
+PT:5/5
+K:Flying
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigVillain | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, that player faces a villainous choice — They sacrifice a nontoken creature of their choice, or they lose 2 life and you draw two cards.
+SVar:TrigVillain:DB$ VillainousChoice | Defined$ TriggeredTarget | Choices$ DBSac,DBLoseDraw
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature.nonToken | SpellDescription$ They sacrifice a nontoken creature of their choice.
+SVar:DBLoseDraw:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 2 | SubAbility$ DBDraw | SpellDescription$ They lose 2 life and you draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+K:Crew:3
+Oracle:Flying, deathtouch\nWhenever Damocles Base deals combat damage to a player, that player faces a villainous choice — They sacrifice a nontoken creature of their choice, or they lose 2 life and you draw two cards.\nCrew 3

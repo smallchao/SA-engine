@@ -1,0 +1,13 @@
+Name:Ant-Man, Reformed Rogue
+ManaCost:2 GU
+Types:Legendary Creature Human Rogue Hero
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Card.Green | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGreen | TriggerDescription$ Whenever you cast a green spell, Ant-Man gets +1/+0 and gains trample until end of turn.
+SVar:TrigGreen:DB$ Pump | Defined$ Self | NumAtt$ +1 | KW$ Trample
+T:Mode$ SpellCast | ValidCard$ Card.Blue | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBlue | TriggerDescription$ Whenever you cast a blue spell, Ant-Man gets -1/-0 until end of turn and can't be blocked this turn.
+SVar:TrigBlue:DB$ Pump | Defined$ Self | NumAtt$ -1 | SubAbility$ DBUnblockable
+SVar:DBUnblockable:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature | Description$ Ant-Man can't be blocked this turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDraw | TriggerDescription$ Whenever Ant-Man deals combat damage to a player, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Whenever you cast a green spell, Ant-Man gets +1/+0 and gains trample until end of turn.\nWhenever you cast a blue spell, Ant-Man gets -1/-0 until end of turn and can't be blocked this turn.\nWhenever Ant-Man deals combat damage to a player, draw a card.

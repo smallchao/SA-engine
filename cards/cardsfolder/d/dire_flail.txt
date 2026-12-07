@@ -1,0 +1,20 @@
+Name:Dire Flail
+ManaCost:R
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | Description$ Equipped creature gets +2/+0.
+K:Equip:1
+K:Craft:3 R R ExileCtrlOrGrave<1/Artifact.Other/artifact>
+AlternateMode:DoubleFaced
+Oracle:Equipped creature gets +2/+0.\nEquip {1}\nCraft with artifact {3}{R}{R} ({3}{R}{R}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Dire Blunderbuss
+ManaCost:no cost
+Types:Artifact Equipment
+Colors:red
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 3 | AddTrigger$ TrigAtk | Description$ Equipped creature gets +3/+0 and has "Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature."
+SVar:TrigAtk:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact.!namedDire_Blunderbuss/artifact other than Dire Blunderbuss> | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals damage equal to its power to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ P | DamageSource$ Self
+SVar:P:Count$CardPower
+K:Equip:1
+Oracle:Equipped creature gets +3/+0 and has "Whenever this creature attacks, you may sacrifice an artifact other than Dire Blunderbuss. When you do, this creature deals damage equal to its power to target creature."\nEquip {1}

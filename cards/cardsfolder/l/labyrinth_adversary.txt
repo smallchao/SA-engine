@@ -1,0 +1,9 @@
+Name:Labyrinth Adversary
+ManaCost:3 R
+Types:Creature Minotaur
+PT:4/3
+K:Trample
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you attack, you may pay {1}{R}. When you do, target creature can't block this turn.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 1 R | Execute$ TrigNoBlock | TriggerDescription$ When you do, target creature can't block this turn.
+SVar:TrigNoBlock:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ HIDDEN CARDNAME can't block. | IsCurse$ True
+Oracle:Trample (This creature can deal excess combat damage to the player it's attacking.)\nWhenever you attack, you may pay {1}{R}. When you do, target creature can't block this turn.

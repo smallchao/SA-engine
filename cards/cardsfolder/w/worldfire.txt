@@ -1,0 +1,8 @@
+Name:Worldfire
+ManaCost:6 R R R
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Permanent | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBExileHands | SpellDescription$ Exile all permanents. Exile all cards from all hands and graveyards. Each player's life total becomes 1.
+SVar:DBExileHands:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand | Destination$ Exile | SubAbility$ DBExileGraves
+SVar:DBExileGraves:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBSetLife
+SVar:DBSetLife:DB$ SetLife | Defined$ Player | LifeAmount$ 1
+Oracle:Exile all permanents. Exile all cards from all hands and graveyards. Each player's life total becomes 1.

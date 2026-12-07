@@ -1,0 +1,8 @@
+Name:Sirocco
+ManaCost:1 R
+Types:Instant
+A:SP$ Reveal | ValidTgts$ Player | TgtPrompt$ Select target player | RememberRevealed$ True | SubAbility$ DBEach | SpellDescription$ Target player reveals their hand. For each blue instant card revealed this way, that player discards that card unless they pay 4 life.
+SVar:DBEach:DB$ RepeatEach | RepeatCards$ Instant.Blue+IsRemembered | Zone$ Hand | RepeatSubAbility$ DBDisc | SubAbility$ DBCleanup
+SVar:DBDisc:DB$ Discard | Defined$ Targeted | Mode$ Defined | DefinedCards$ Remembered | UnlessCost$ PayLife<4> | UnlessPayer$ Targeted
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player reveals their hand. For each blue instant card revealed this way, that player discards that card unless they pay 4 life.

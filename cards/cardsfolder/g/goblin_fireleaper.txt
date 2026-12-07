@@ -1,0 +1,9 @@
+Name:Goblin Fireleaper
+ManaCost:1 R
+Types:Creature Goblin Warrior
+PT:1/1
+A:AB$ Pump | Cost$ 1 R | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature dies, it deals damage equal to its power to target creature an opponent controls.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | NumDmg$ X
+SVar:X:TriggeredCard$CardPower
+Oracle:{1}{R}: This creature gets +1/+0 until end of turn.\nWhen this creature dies, it deals damage equal to its power to target creature an opponent controls.

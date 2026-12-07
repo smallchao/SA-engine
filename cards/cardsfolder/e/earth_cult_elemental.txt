@@ -1,0 +1,10 @@
+Name:Earth-Cult Elemental
+ManaCost:4 R R
+Types:Creature Elemental
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Siege Monster — When this creature enters, roll a d20.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBEach,10-19:DBOpp,20:DBOpp2
+SVar:DBEach:DB$ Sacrifice | Defined$ Player | SacValid$ Permanent | Amount$ 1 | SpellDescription$ 1-9 | Each player sacrifices a permanent of their choice.
+SVar:DBOpp:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Permanent | Amount$ 1 | SpellDescription$ 10-19 | Each opponent sacrifices a permanent of their choice.
+SVar:DBOpp2:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Permanent | Amount$ 2 | SpellDescription$ 20 | Each opponent sacrifices two permanents of their choice.
+Oracle:Siege Monster — When this creature enters, roll a d20.\n1—9 | Each player sacrifices a permanent of their choice.\n10—19 | Each opponent sacrifices a permanent of their choice.\n20 | Each opponent sacrifices two permanents of their choice.

@@ -1,0 +1,10 @@
+Name:Spry and Mighty
+ManaCost:4 G
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Amount$ 2 | Mandatory$ True | SubAbility$ DBDraw | SpellDescription$ Choose exactly two creatures you control. You draw X cards and the chosen creatures get +X/+X and gain trample until end of turn, where X is the difference between the chosen creatures' powers.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | NumAtt$ +X | NumDef$ +X | KW$ Trample | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+SVar:X:ChosenCard$GreatestCardPower/Minus.Y
+SVar:Y:ChosenCard$LeastCardPower
+Oracle:Choose exactly two creatures you control. You draw X cards and the chosen creatures get +X/+X and gain trample until end of turn, where X is the difference between the chosen creatures' powers.

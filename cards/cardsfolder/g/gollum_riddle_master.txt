@@ -1,0 +1,13 @@
+Name:Gollum, Riddle Master
+ManaCost:1 B
+Types:Legendary Creature Halfling Horror
+PT:3/1
+K:ETBReplacement:Other:ChooseOE
+SVar:ChooseOE:DB$ ChooseEvenOdd | Defined$ You | SpellDescription$ As Gollum enters, choose odd or even. (Zero is even.)
+T:Mode$ SpellCast | ValidCard$ Card.cmcChosenEvenOdd | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever an opponent casts a spell with mana value of the chosen quality, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | ChoiceRestriction$ ThisGame | Choices$ DBP1P1,DBDrain,DBDraw
+SVar:DBP1P1:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on Gollum.
+SVar:DBDrain:DB$ LoseLife | Defined$ Opponent | LifeAmount$ 2 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 2 life and you gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:As Gollum enters, choose odd or even. (Zero is even.)\nWhenever an opponent casts a spell with mana value of the chosen quality, choose one that hasn't been chosen —\n• Put a +1/+1 counter on Gollum.\n• Each opponent loses 2 life and you gain 2 life.\n• Draw a card.

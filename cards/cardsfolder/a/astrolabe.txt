@@ -1,0 +1,8 @@
+Name:Astrolabe
+ManaCost:3
+Types:Artifact
+A:AB$ ChooseColor | Cost$ 1 T Sac<1/CARDNAME> | Defined$ You | SubAbility$ DBMana | SpellDescription$ Add two mana of any one color. Draw a card at the beginning of the next turn's upkeep.
+SVar:DBMana:DB$ Mana | Produced$ Chosen | Amount$ 2 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ DBDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:{1}, {T}, Sacrifice this artifact: Add two mana of any one color. Draw a card at the beginning of the next turn's upkeep.

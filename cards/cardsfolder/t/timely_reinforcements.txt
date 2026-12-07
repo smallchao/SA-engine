@@ -1,0 +1,10 @@
+Name:Timely Reinforcements
+ManaCost:2 W
+Types:Sorcery
+A:SP$ GainLife | LifeAmount$ 6 | ConditionCheckSVar$ MyLife | ConditionSVarCompare$ LTX | SubAbility$ DBToken | SpellDescription$ If you have less life than an opponent, you gain 6 life. If you control fewer creatures than an opponent, create three 1/1 white Soldier creature tokens.
+SVar:DBToken:DB$ Token | TokenAmount$ 3 | TokenScript$ w_1_1_soldier | TokenOwner$ You | ConditionCheckSVar$ MyCreatures | ConditionSVarCompare$ LTY
+SVar:MyLife:Count$YourLifeTotal
+SVar:X:Count$OppGreatestLifeTotal
+SVar:MyCreatures:Count$Valid Creature.YouCtrl
+SVar:Y:PlayerCountOpponents$HighestValid Creature.YouCtrl
+Oracle:If you have less life than an opponent, you gain 6 life. If you control fewer creatures than an opponent, create three 1/1 white Soldier creature tokens.

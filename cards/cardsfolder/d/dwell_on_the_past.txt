@@ -1,0 +1,7 @@
+Name:Dwell on the Past
+ManaCost:G
+Types:Sorcery
+A:SP$ Effect | ValidTgts$ Player | TgtPrompt$ Select target player | RememberObjects$ Targeted | SubAbility$ DBShuffle | SpellDescription$ Target player shuffles up to four target cards from their graveyard into their library.
+SVar:DBShuffle:DB$ ChangeZone | ValidTgts$ Card.TargetedPlayerOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TgtPrompt$ Select up to four target cards in that player's graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player shuffles up to four target cards from their graveyard into their library.

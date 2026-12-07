@@ -1,0 +1,13 @@
+Name:Jinxed Choker
+ManaCost:3
+Types:Artifact
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your end step, target opponent gains control of this artifact and puts a charge counter on it.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Self | NewController$ Targeted | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | Placer$ Targeted
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ At the beginning of your upkeep, this artifact deals damage to you equal to the number of charge counters on it.
+SVar:TrigDamage:DB$ DealDamage | Defined$ You | NumDmg$ X
+SVar:X:Count$CardCounters.CHARGE
+A:AB$ GenericChoice | Cost$ 3 | Defined$ You | Choices$ DBAdd,DBRemove | SpellDescription$ Put a charge counter on this artifact or remove one from it.
+SVar:DBAdd:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | SpellDescription$ Put a charge counter on this artifact.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | SpellDescription$ Remove a charge counter from this artifact.
+Oracle:At the beginning of your end step, target opponent gains control of this artifact and puts a charge counter on it.\nAt the beginning of your upkeep, this artifact deals damage to you equal to the number of charge counters on it.\n{3}: Put a charge counter on this artifact or remove one from it.

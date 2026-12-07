@@ -1,0 +1,12 @@
+Name:Sower of Discord
+ManaCost:4 B B
+Types:Creature Demon
+PT:6/6
+K:Flying
+K:ETBReplacement:Other:DBChoose1
+SVar:DBChoose1:DB$ ChoosePlayer | Defined$ You | Choices$ Player | RememberChosen$ True | SubAbility$ DBChoose2 | SpellDescription$ As this creature enters, choose two players.
+SVar:DBChoose2:DB$ ChoosePlayer | Defined$ You | Choices$ Player.!IsRemembered | RememberChosen$ True
+T:Mode$ DamageDone | ValidTarget$ Player.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever damage is dealt to one of the chosen players, the other chosen player also loses that much life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Valid Player.IsRemembered+!TriggeredTarget | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Flying\nAs this creature enters, choose two players.\nWhenever damage is dealt to one of the chosen players, the other chosen player also loses that much life.

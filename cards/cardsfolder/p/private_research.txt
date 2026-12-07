@@ -1,0 +1,10 @@
+Name:Private Research
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPage | TriggerDescription$ At the beginning of your upkeep, you may put a page counter on this Aura.
+SVar:TrigPage:DB$ PutCounter | Defined$ Self | CounterType$ PAGE | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ When enchanted creature dies, draw a card for each page counter on this Aura.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$CardCounters.PAGE
+Oracle:Enchant creature\nAt the beginning of your upkeep, you may put a page counter on this Aura.\nWhen enchanted creature dies, draw a card for each page counter on this Aura.

@@ -1,0 +1,8 @@
+Name:Heartwood Storyteller
+ManaCost:1 G G
+Types:Creature Treefolk
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.OpponentOf TriggeredActivator | RepeatSubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ 1 | OptionalDecider$ Remembered
+Oracle:Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.

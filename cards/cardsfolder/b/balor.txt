@@ -1,0 +1,14 @@
+Name:Balor
+ManaCost:3 R R
+Types:Creature Demon
+PT:5/5
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever this creature attacks or dies, choose one or more. Each mode must target a different player.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCharm | Secondary$ True | TriggerDescription$ Whenever this creature attacks or dies, choose one or more. Each mode must target a different player.
+SVar:TrigCharm:DB$ Charm | MinCharmNum$ 1 | CharmNum$ 3 | Choices$ DBDraw,DBSac,DBDmg
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 3 | SubAbility$ DBDiscard | SpellDescription$ Target opponent draws three cards, then discards three cards at random.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 3 | Mode$ Random
+SVar:DBSac:DB$ Sacrifice | ValidTgts$ Opponent | TargetUnique$ True | TgtPrompt$ Select another target opponent | Defined$ Targeted | SacValid$ Artifact.nonToken | Amount$ 1 | SpellDescription$ Target opponent sacrifices a nontoken artifact of their choice.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Opponent | TargetUnique$ True | TgtPrompt$ Select another target opponent | NumDmg$ X | SpellDescription$ This creature deals damage to target opponent equal to the number of cards in their hand.
+SVar:X:TargetedPlayer$CardsInHand
+Oracle:Flying\nWhenever this creature attacks or dies, choose one or more. Each mode must target a different player.\n• Target opponent draws three cards, then discards three cards at random.\n• Target opponent sacrifices a nontoken artifact of their choice.\n• This creature deals damage to target opponent equal to the number of cards in their hand.

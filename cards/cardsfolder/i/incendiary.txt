@@ -1,0 +1,10 @@
+Name:Incendiary
+ManaCost:R
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, you may put a fuse counter on this Aura.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ FUSE | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ When enchanted creature dies, this Aura deals X damage to any target, where X is the number of fuse counters on this Aura.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:Count$CardCounters.FUSE
+Oracle:Enchant creature\nAt the beginning of your upkeep, you may put a fuse counter on this Aura.\nWhen enchanted creature dies, this Aura deals X damage to any target, where X is the number of fuse counters on this Aura.

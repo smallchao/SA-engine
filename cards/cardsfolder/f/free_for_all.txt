@@ -1,0 +1,10 @@
+Name:Free-for-All
+ManaCost:3 U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, exile all creatures face down.
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Creature | Origin$ Battlefield | Destination$ Exile | ExileFaceDown$ True | RememberChanged$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | Execute$ TrigReturn | TriggerDescription$ At the beginning of each player's upkeep, that player chooses a card exiled with this enchantment at random and puts it onto the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | AtRandom$ True | Chooser$ TriggeredPlayer | GainControl$ True | ForgetChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigGY | TriggerDescription$ When this enchantment leaves the battlefield, put all cards exiled with it into their owners' graveyards.
+SVar:TrigGY:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Graveyard
+Oracle:When this enchantment enters, exile all creatures face down.\nAt the beginning of each player's upkeep, that player chooses a card exiled with this enchantment at random and puts it onto the battlefield.\nWhen this enchantment leaves the battlefield, put all cards exiled with it into their owners' graveyards.

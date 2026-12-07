@@ -1,0 +1,12 @@
+Name:Auratouched Mage
+ManaCost:5 W
+Types:Creature Human Wizard
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature enters, search your library for an Aura card that could enchant it. If this creature is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.
+SVar:TrigSearch:DB$ Branch | BranchConditionSVar$ OnBtf | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBAttach | FalseSubAbility$ DBHand
+SVar:OnBtf:Count$Valid Card.Self
+SVar:DBAttach:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Aura.CanEnchantSource | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBDoAttach
+SVar:DBDoAttach:DB$ Attach | Defined$ Remembered | Object$ Self | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBHand:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Aura.CanEnchantSource | ChangeNum$ 1 | Reveal$ True
+Oracle:When this creature enters, search your library for an Aura card that could enchant it. If this creature is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.

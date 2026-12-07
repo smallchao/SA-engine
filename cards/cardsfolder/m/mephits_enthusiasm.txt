@@ -1,0 +1,10 @@
+Name:Mephit's Enthusiasm
+ManaCost:1 R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ 4 | RememberTargets$ True | SubAbility$ DBBoon | SpellDescription$ This sorcery deals 4 damage to target creature or planeswalker. If excess damage was dealt this way, note that excess damage, then you get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigCast | ConditionDefined$ Remembered | ConditionPresent$ Card.wasDealtExcessDamageThisTurn | SubAbility$ DBCleanup
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | Execute$ DBPump | TriggerDescription$ When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +X | Duration$ Perpetual
+SVar:X:Remembered$ExcessDamageReceivedThisTurn
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This sorcery deals 4 damage to target creature or planeswalker. If excess damage was dealt this way, note that excess damage, then you get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number."

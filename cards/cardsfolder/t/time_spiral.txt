@@ -1,0 +1,9 @@
+Name:Time Spiral
+ManaCost:4 U U
+Types:Sorcery
+A:SP$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBMove | SpellDescription$ Exile CARDNAME. Each player shuffles their hand and graveyard into their library, then draws seven cards. You untap up to six lands.
+SVar:DBMove:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ You | UntapUpTo$ True | UntapType$ Land | Amount$ 6
+Oracle:Exile Time Spiral. Each player shuffles their hand and graveyard into their library, then draws seven cards. You untap up to six lands.

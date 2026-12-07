@@ -1,0 +1,12 @@
+Name:Ezrim, Agency Chief
+ManaCost:1 W W U U
+Types:Legendary Creature Archon Detective
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInvestigate | TriggerDescription$ When Ezrim enters, investigate twice.
+SVar:TrigInvestigate:DB$ Investigate | Num$ 2
+A:AB$ GenericChoice | Cost$ 1 Sac<1/Artifact> | Defined$ You | Choices$ DBVigilance,DBLifelink,DBHexproof | SpellDescription$ Ezrim gains your choice of vigilance, lifelink, or hexproof until end of turn.
+SVar:DBVigilance:DB$ Pump | Defined$ Self | KW$ Vigilance | SpellDescription$ Vigilance
+SVar:DBLifelink:DB$ Pump | Defined$ Self | KW$ Lifelink | SpellDescription$ Lifelink
+SVar:DBHexproof:DB$ Pump | Defined$ Self | KW$ Hexproof | SpellDescription$ Hexproof
+Oracle:Flying\nWhen Ezrim enters, investigate twice. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\n{1}, Sacrifice an artifact: Ezrim gains your choice of vigilance, lifelink, or hexproof until end of turn.

@@ -1,0 +1,8 @@
+Name:Carbonize
+ManaCost:2 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | ReplaceDyingDefined$ Targeted | SubAbility$ DBEffect | SpellDescription$ Carbonize deals 3 damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STNoRegen | ConditionDefined$ Targeted | ConditionPresent$ Creature | SubAbility$ DBCleanup
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Creature.IsRemembered | Description$ It can't be regenerated this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Carbonize deals 3 damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.

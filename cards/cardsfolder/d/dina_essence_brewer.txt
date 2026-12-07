@@ -1,0 +1,10 @@
+Name:Dina, Essence Brewer
+ManaCost:1 B G
+Types:Legendary Creature Dryad Druid
+PT:2/3
+T:Mode$ Sacrificed | ValidCard$ Creature | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | ActivationLimit$ 1 | TriggerDescription$ Whenever you sacrifice a creature, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ GainLife | Cost$ 2 T Sac<1/Creature.Other/another creature> | LifeAmount$ X | SubAbility$ DBCounter | SpellDescription$ You gain X life and put X +1/+1 counters on target creature you control, where X is the sacrificed creature's power.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ X
+SVar:X:SacrificedLKI$CardPower
+Oracle:Whenever you sacrifice a creature, draw a card. This ability triggers only once each turn.\n{2}, {T}, Sacrifice another creature: You gain X life and put X +1/+1 counters on target creature you control, where X is the sacrificed creature's power.

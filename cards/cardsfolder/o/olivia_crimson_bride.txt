@@ -1,0 +1,13 @@
+Name:Olivia, Crimson Bride
+ManaCost:4 B R
+Types:Legendary Creature Vampire Noble
+PT:3/4
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever Olivia attacks, return target creature card from your graveyard to the battlefield tapped and attacking. It gains "When you don't control a legendary Vampire, exile this creature."
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Attacking$ True | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Triggers$ TrigExile | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigExile:Mode$ Always | IsPresent$ Creature.Vampire+Legendary+YouCtrl | PresentCompare$ EQ0 | TriggerZones$ Battlefield | Execute$ DBExileSelf | TriggerDescription$ When you don't control a legendary Vampire, exile this creature.
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, haste\nWhenever Olivia attacks, return target creature card from your graveyard to the battlefield tapped and attacking. It gains "When you don't control a legendary Vampire, exile this creature."

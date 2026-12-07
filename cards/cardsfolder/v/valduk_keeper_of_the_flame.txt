@@ -1,0 +1,11 @@
+Name:Valduk, Keeper of the Flame
+ManaCost:2 R
+Types:Legendary Creature Human Shaman
+PT:3/2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, for each Aura and Equipment attached to CARDNAME, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ r_3_1_elemental_trample_haste | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBDelay
+SVar:X:Count$Valid Aura.Attached,Equipment.Attached
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBExile | TriggerDescription$ Exile those tokens at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:DBExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.

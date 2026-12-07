@@ -1,0 +1,10 @@
+Name:Vantress Gargoyle
+ManaCost:1 U
+Types:Artifact Creature Gargoyle
+PT:5/4
+K:Flying
+S:Mode$ CantAttack | ValidCard$ Card.Self | UnlessDefender$ HasCardsInGraveyard_Card_GE7 | Description$ This creature can't attack unless defending player has seven or more cards in their graveyard.
+S:Mode$ CantBlock | ValidCard$ Card.Self | CheckSVar$ HandCount | SVarCompare$ LT4 | Description$ This creature can't block unless you have four or more cards in hand.
+SVar:HandCount:Count$ValidHand Card.YouOwn
+A:AB$ Mill | Cost$ T | Defined$ Player | NumCards$ 1 | SpellDescription$ Each player mills a card.
+Oracle:Flying\nThis creature can't attack unless defending player has seven or more cards in their graveyard.\nThis creature can't block unless you have four or more cards in hand.\n{T}: Each player mills a card.

@@ -1,0 +1,8 @@
+Name:Rhino's Rampage
+ManaCost:RG
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | SubAbility$ DBFight | SpellDescription$ Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.
+SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | ExcessSVar$ Excess | ExcessSVarCondition$ Creature.OppCtrl | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionCheckSVar$ Excess | ConditionSVarCompare$ GE1 | Execute$ TrigDestroy | TriggerDescription$ When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact.nonCreature+cmcLE3 | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target noncreature artifact with mana value 3 or less
+Oracle:Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.

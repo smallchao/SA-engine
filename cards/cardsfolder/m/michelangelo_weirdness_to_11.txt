@@ -1,0 +1,10 @@
+Name:Michelangelo, Weirdness to 11
+ManaCost:1 G
+Types:Legendary Creature Mutant Ninja Turtle
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMutagen | TriggerDescription$ When Michelangelo enters, create a Mutagen token.
+SVar:TrigMutagen:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_mutagen | TokenOwner$ You
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidCard$ Creature.YouCtrl | ValidCounterType$ P1P1 | ReplaceWith$ DBPlusOne | Description$ If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.
+SVar:DBPlusOne:DB$ ReplaceCounter | Amount$ Y
+SVar:Y:ReplaceCount$CounterNum/Plus.1
+Oracle:When Michelangelo enters, create a Mutagen token. (It's an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")\nIf one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.

@@ -1,0 +1,9 @@
+Name:Shark Shredder, Killer Clone
+ManaCost:2 B B
+Types:Legendary Creature Shark Octopus Ninja
+PT:4/4
+K:Sneak:3 B B
+K:First Strike
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigReturn | TriggerDescription$ Whenever Shark Shredder deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control. It enters tapped and attacking that player.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.OwnedBy TriggeredTarget | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | Tapped$ True | Attacking$ TriggeredTarget
+Oracle:Sneak {3}{B}{B}\nFirst strike\nWhenever Shark Shredder deals combat damage to a player, put up to one target creature card from that player's graveyard onto the battlefield under your control. It enters tapped and attacking that player.

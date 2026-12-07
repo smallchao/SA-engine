@@ -1,0 +1,11 @@
+Name:Glorious Sunrise
+ManaCost:3 G G
+Types:Enchantment
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of combat on your turn, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBPump,DBLand,DBDraw,DBGain
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | NumDef$ +1 | KW$ Trample | SpellDescription$ Creatures you control get +1/+1 and gain trample until end of turn.
+SVar:DBLand:DB$ Animate | ValidTgts$ Land | TgtPrompt$ Select target land | Abilities$ ABMana | SpellDescription$ Target land gains "{T}: Add {G}{G}{G}" until end of turn.
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ G | Amount$ 3 | SpellDescription$ Add {G}{G}{G}.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionPresent$ Creature.powerGE3+YouCtrl | ConditionCompare$ GE1 | SpellDescription$ Draw a card if you control a creature with power 3 or greater.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+Oracle:At the beginning of combat on your turn, choose one —\n• Creatures you control get +1/+1 and gain trample until end of turn.\n• Target land gains "{T}: Add {G}{G}{G}" until end of turn.\n• Draw a card if you control a creature with power 3 or greater.\n• You gain 3 life.

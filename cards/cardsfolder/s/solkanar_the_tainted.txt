@@ -1,0 +1,15 @@
+Name:Sol'Kanar the Tainted
+ManaCost:2 U B R
+Types:Legendary Creature Elemental Demon
+PT:5/5
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your end step, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBDrain,DBDamage,DBExile | CharmNum$ 1 | ChoiceRestriction$ ThisGame
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 2 life and you gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.Other,Planeswalker | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature or planeswalker | NumDmg$ 3 | SpellDescription$ Sol'Kanar deals 3 damage to up to one other target creature or planeswalker.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBChoose | SpellDescription$ Exile Sol'Kanar, then return it to the battlefield under an opponent's control.
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ ChosenPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your end step, choose one that hasn't been chosen —\n• Draw a card.\n• Each opponent loses 2 life and you gain 2 life.\n• Sol'Kanar deals 3 damage to up to one other target creature or planeswalker.\n• Exile Sol'Kanar, then return it to the battlefield under an opponent's control.

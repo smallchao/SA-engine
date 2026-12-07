@@ -1,0 +1,12 @@
+Name:Snowblind
+ManaCost:3 G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy+attacking | AddPower$ -X1 | AddToughness$ -Y1 | Description$ Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of snow lands defending player controls. Otherwise, X is the number of snow lands its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller.
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy+!attacking | AddPower$ -X2 | AddToughness$ -Y2 | Description$ Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of snow lands defending player controls. Otherwise, X is the number of snow lands its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller.
+SVar:X1:Count$Valid Land.Snow+DefenderCtrl
+SVar:Y1:Count$Valid Land.Snow+DefenderCtrl/LimitMax.Z
+SVar:X2:Count$Valid Land.Snow+EnchantedControllerCtrl
+SVar:Y2:Count$Valid Land.Snow+EnchantedControllerCtrl/LimitMax.Z
+SVar:Z:Enchanted$CardToughness/Minus.1
+Oracle:Enchant creature\nEnchanted creature gets -X/-Y. If that creature is attacking, X is the number of snow lands defending player controls. Otherwise, X is the number of snow lands its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller.

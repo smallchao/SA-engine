@@ -1,0 +1,10 @@
+Name:Push the Limit
+ManaCost:5 R R
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Mount.YouOwn,Vehicle.YouOwn | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBDelayed | SpellDescription$ Return all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the beginning of the next end step.
+SVar:DBDelayed:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigSac | SubAbility$ DBAnimate | TriggerDescription$ Sacrifice them at the beginning of the next end step.
+SVar:TrigSac:DB$ SacrificeAll | Defined$ DelayTriggerRemembered
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Vehicle.YouCtrl | Types$ Artifact,Creature | Duration$ UntilEndOfTurn | SubAbility$ DBHaste | SpellDescription$ Vehicles you control become artifact creatures until end of turn.
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Haste | SubAbility$ DBCleanup | SpellDescription$ Creatures you control gain haste until end of turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the beginning of the next end step.\nVehicles you control become artifact creatures until end of turn. Creatures you control gain haste until end of turn.

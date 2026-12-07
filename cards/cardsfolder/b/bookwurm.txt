@@ -1,0 +1,10 @@
+Name:Bookwurm
+ManaCost:7 G
+Types:Creature Wurm
+PT:7/7
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 3 life and draw a card.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ ChangeZone | Cost$ 2 G | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 2 | Defined$ Self | SpellDescription$ Put this card from your graveyard into your library third from the top.
+Oracle:Trample\nWhen this creature enters, you gain 3 life and draw a card.\n{2}{G}: Put this card from your graveyard into your library third from the top.

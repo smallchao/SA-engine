@@ -1,0 +1,11 @@
+Name:Sword of the Ages
+ManaCost:6
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ DealDamage | Cost$ T Sac<1/CARDNAME> Sac<X/Creature/creatures> | ValidTgts$ Any | NumDmg$ Y | SubAbility$ DBExile | SpellDescription$ This artifact deals X damage to any target, where X is the total power of the creatures sacrificed this way, then exile this artifact and those creature cards.
+SVar:X:Count$xPaid
+SVar:Y:SacrificedLKI$CardPower
+SVar:DBExile:DB$ ChangeZone | Defined$ Sacrificed | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile
+Oracle:This artifact enters tapped.\n{T}, Sacrifice this artifact and any number of creatures you control: This artifact deals X damage to any target, where X is the total power of the creatures sacrificed this way, then exile this artifact and those creature cards.

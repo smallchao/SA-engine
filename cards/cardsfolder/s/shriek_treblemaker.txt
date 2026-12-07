@@ -1,0 +1,10 @@
+Name:Shriek, Treblemaker
+ManaCost:2 BR
+Types:Legendary Creature Mutant Villain
+PT:2/3
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ At the beginning of your first main phase, you may discard a card. When you do, target creature can't block this turn.
+SVar:TrigDiscard:AB$ ImmediateTrigger | Cost$ Discard<1/Card> | Execute$ TrigCantBlock | TriggerDescription$ When you do, target creature can't block this turn.
+SVar:TrigCantBlock:DB$ Pump | ValidTgts$ Creature | KW$ HIDDEN CARDNAME can't block.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.OppCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Sonic Blast — Whenever a creature an opponent controls dies, Shriek deals 1 damage to that player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredCardController | NumDmg$ 1
+Oracle:At the beginning of your first main phase, you may discard a card. When you do, target creature can't block this turn.\nSonic Blast — Whenever a creature an opponent controls dies, Shriek deals 1 damage to that player.

@@ -1,0 +1,10 @@
+Name:Covetous Elegy
+ManaCost:4 W B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBSac | SpellDescription$ Each player chooses up to two creatures they control, then sacrifices the rest. Then you create a tapped Treasure token for each creature your opponents control.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 2 | MinAmount$ 0 | ImprintChosen$ True
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Creature.!IsImprinted | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenTapped$ True | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:X:Count$Valid Creature.OppCtrl
+Oracle:Each player chooses up to two creatures they control, then sacrifices the rest. Then you create a tapped Treasure token for each creature your opponents control.

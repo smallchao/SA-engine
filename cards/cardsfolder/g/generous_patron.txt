@@ -1,0 +1,9 @@
+Name:Generous Patron
+ManaCost:2 G
+Types:Creature Elf Advisor
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSupport | TriggerDescription$ When this creature enters, support 2.
+SVar:TrigSupport:DB$ PutCounter | Support$ 2
+T:Mode$ CounterAddedOnce | ValidSource$ You | ValidCard$ Creature.YouDontCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you put one or more counters on a creature you don't control, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)\nWhenever you put one or more counters on a creature you don't control, draw a card.

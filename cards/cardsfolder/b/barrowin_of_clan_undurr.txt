@@ -1,0 +1,10 @@
+Name:Barrowin of Clan Undurr
+ManaCost:2 W B
+Types:Legendary Creature Dwarf Cleric
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigVenture | TriggerDescription$ When Barrowin enters, venture into the dungeon.
+SVar:TrigVenture:DB$ Venture
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigRet | TriggerDescription$ Whenever Barrowin attacks, return up to one creature card with mana value 3 or less from your graveyard to the battlefield if you've completed a dungeon.
+SVar:TrigRet:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn+cmcLE3 | ChangeNum$ 1 | Optional$ True
+SVar:X:DungeonsCompleted$Amount
+Oracle:When Barrowin enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nWhenever Barrowin attacks, return up to one creature card with mana value 3 or less from your graveyard to the battlefield if you've completed a dungeon.

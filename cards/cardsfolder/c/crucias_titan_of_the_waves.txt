@@ -1,0 +1,13 @@
+Name:Crucias, Titan of the Waves
+ManaCost:1 B R
+Types:Legendary Creature Human Pirate
+PT:3/1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ At the beginning of your end step, you may discard a card. If you do, create a Treasure token and choose ambitious or expedient. If you chose ambitious, seek a card with greater mana value than the discarded card. If you chose expedient, seek a card with lesser mana value than the discarded card.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | Optional$ True | RememberDiscarded$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBChoose
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBAmbitious,DBExpedient | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBAmbitious:DB$ Seek | Defined$ You | Num$ 1 | Type$ Card.cmcGTX | SpellDescription$ Ambitious
+SVar:DBExpedient:DB$ Seek | Defined$ You | Num$ 1 | Type$ Card.cmcLTX | SpellDescription$ Expedient
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your end step, you may discard a card. If you do, create a Treasure token and choose ambitious or expedient. If you chose ambitious, seek a card with greater mana value than the discarded card. If you chose expedient, seek a card with lesser mana value than the discarded card.

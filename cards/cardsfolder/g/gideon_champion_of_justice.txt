@@ -1,0 +1,12 @@
+Name:Gideon, Champion of Justice
+ManaCost:2 W W
+Types:Legendary Planeswalker Gideon
+Loyalty:4
+A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Self | CounterType$ LOYALTY | CounterNum$ X | SpellDescription$ Put a loyalty counter on Gideon for each creature target opponent controls.
+SVar:X:Count$Valid Creature.TargetedPlayerCtrl
+A:AB$ Animate | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | Defined$ Self | Power$ Y | Toughness$ Y | Types$ Creature,Human,Soldier | Keywords$ Indestructible | Duration$ UntilEndOfTurn | SubAbility$ DBPrevent | SpellDescription$ Until end of turn, Gideon becomes a Human Soldier creature with power and toughness each equal to the number of loyalty counters on him and gains indestructible. He's still a planeswalker. Prevent all damage that would be dealt to him this turn.
+SVar:Y:Count$CardCounters.LOYALTY
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Self | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to him this turn.
+A:AB$ ChangeZoneAll | Cost$ SubCounter<15/LOYALTY> | Planeswalker$ True | ChangeType$ Permanent.Other | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile all other permanents.
+Oracle:[+1]: Put a loyalty counter on Gideon for each creature target opponent controls.\n[0]: Until end of turn, Gideon becomes a Human Soldier creature with power and toughness each equal to the number of loyalty counters on him and gains indestructible. He's still a planeswalker. Prevent all damage that would be dealt to him this turn.\n[−15]: Exile all other permanents.

@@ -1,0 +1,7 @@
+Name:Exotic Pets
+ManaCost:1 W U
+Types:Instant
+A:SP$ Token | TokenScript$ u_1_1_fish_unblockable | TokenAmount$ 2 | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBCounters | SpellDescription$ Create two 1/1 blue Fish creature tokens with "This token can't be blocked." Then for each kind of counter among creatures you control, put a counter of that kind on either of those tokens.
+SVar:DBCounters:DB$ PutCounter | CounterTypes$ EachType_Creature.YouCtrl | Choices$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Create two 1/1 blue Fish creature tokens with "This token can't be blocked." Then for each kind of counter among creatures you control, put a counter of that kind on either of those tokens.

@@ -1,0 +1,8 @@
+Name:Jaws of Defeat
+ManaCost:3 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever a creature you control enters, target opponent loses life equal to the difference between that creature's power and toughness.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | LifeAmount$ X
+SVar:X:TriggeredCard$CardPower/Minus.Y/Abs
+SVar:Y:TriggeredCard$CardToughness
+Oracle:Whenever a creature you control enters, target opponent loses life equal to the difference between that creature's power and its toughness.

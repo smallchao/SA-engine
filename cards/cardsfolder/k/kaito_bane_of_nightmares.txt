@@ -1,0 +1,14 @@
+Name:Kaito, Bane of Nightmares
+ManaCost:2 U B
+Types:Legendary Planeswalker Kaito
+Loyalty:4
+K:Ninjutsu:1 U B
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ 3 | SetToughness$ 4 | AddType$ Creature & Ninja | AddKeyword$ Hexproof | Condition$ PlayerTurn | IsPresent$ Card.Self+counters_GE1_LOYALTY | Description$ During your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Name$ Emblem — Kaito, Bane of Nightmares | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Ninjas you control get +1/+1."
+SVar:STEmblem:Mode$ Continuous | Affected$ Creature.Ninja+YouCtrl | AddPower$ 1 | AddToughness$ 1 | EffectZone$ Command | Description$ Ninjas you control get +1/+1.
+A:AB$ Surveil | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | Amount$ 2 | SubAbility$ DBDraw | SpellDescription$ Surveil 2. Then draw a card for each opponent who lost life this turn.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Player.Opponent+LostLifeThisTurn GE1
+A:AB$ Tap | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | SubAbility$ DBStun | SpellDescription$ Tap target creature. Put two stun counters on it.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 2
+Oracle:Ninjutsu {1}{U}{B} ({1}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nDuring your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.\n[+1]: You get an emblem with "Ninjas you control get +1/+1."\n[0]: Surveil 2. Then draw a card for each opponent who lost life this turn.\n[−2]: Tap target creature. Put two stun counters on it.

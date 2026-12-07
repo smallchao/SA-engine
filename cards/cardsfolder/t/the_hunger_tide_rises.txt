@@ -1,0 +1,11 @@
+Name:The Hunger Tide Rises
+ManaCost:2 G
+Types:Enchantment Saga
+K:Chapter:4:SVarI,SVarI,SVarI,SVarIV
+SVar:SVarI:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_insect | TokenOwner$ You | SpellDescription$ Create a 1/1 black and green Insect creature token.
+SVar:SVarIV:DB$ Sacrifice | Defined$ You | SacValid$ Creature | Amount$ Y | Optional$ True | RememberSacrificed$ True | SubAbility$ DBSearch | SpellDescription$ Sacrifice any number of creatures. Search your library and/or graveyard for a creature card with mana value less than or equal to the number of creatures sacrificed this way and put it onto the battlefield. If you search your library this way, shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library,Graveyard | Destination$ Battlefield | ChangeType$ Creature.cmcLEX | ChangeNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$Valid Creature.YouCtrl
+SVar:X:Remembered$Amount
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II, III — Create a 1/1 black and green Insect creature token.\nIV — Sacrifice any number of creatures. Search your library and/or graveyard for a creature card with mana value less than or equal to the number of creatures sacrificed this way and put it onto the battlefield. If you search your library this way, shuffle.

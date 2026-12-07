@@ -1,0 +1,7 @@
+Name:Mutinous Massacre
+ManaCost:3 B B R R
+Types:Sorcery
+A:SP$ ChooseEvenOdd | Defined$ You | SubAbility$ DBDestroy | SpellDescription$ Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn. (Zero is even.)
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.cmcChosenEvenOdd | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | AllValid$ Creature | NewController$ You | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
+Oracle:Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn. (Zero is even.)

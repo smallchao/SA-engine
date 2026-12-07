@@ -1,0 +1,8 @@
+Name:Eye of Singularity
+ManaCost:3 W
+Types:World Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this enchantment enters, destroy each permanent with the same name as another permanent, except for basic lands. They can't be regenerated.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Permanent.nonBasic+sharesNameWith Battlefield | NoRegen$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Permanent.nonBasic | TriggerZones$ Battlefield | Execute$ TrigDestroyOthers | TriggerDescription$ Whenever a permanent other than a basic land enters, destroy all other permanents with that name. They can't be regenerated.
+SVar:TrigDestroyOthers:DB$ DestroyAll | ValidCards$ Permanent.sharesNameWith TriggeredCard+!TriggeredCard | NoRegen$ True
+Oracle:When this enchantment enters, destroy each permanent with the same name as another permanent, except for basic lands. They can't be regenerated.\nWhenever a permanent other than a basic land enters, destroy all other permanents with that name. They can't be regenerated.

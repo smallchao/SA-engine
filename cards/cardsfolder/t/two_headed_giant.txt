@@ -1,0 +1,9 @@
+Name:Two-Headed Giant
+ManaCost:2 R R
+Types:Creature Giant Warrior
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFlip | TriggerDescription$ Whenever this creature attacks, flip two coins. If both coins come up heads, this creature gains double strike until end of turn. If both coins come up tails, this creature gains menace until end of turn.
+SVar:TrigFlip:DB$ FlipCoin | NoCall$ True | Amount$ 2 | HeadsSubAbility$ DBHeads | TailsSubAbility$ DBTails
+SVar:DBHeads:DB$ Pump | Defined$ Self | KW$ Double Strike | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2
+SVar:DBTails:DB$ Pump | Defined$ Self | KW$ Menace | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2
+Oracle:Whenever this creature attacks, flip two coins. If both coins come up heads, this creature gains double strike until end of turn. If both coins come up tails, this creature gains menace until end of turn.

@@ -1,0 +1,9 @@
+Name:Pumpkin Bombs
+ManaCost:1 R
+Types:Artifact
+A:AB$ Draw | Cost$ T Discard<2/Card> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | NumCards$ 3 | SubAbility$ DBFuse | SpellDescription$ Draw three cards, then put a fuse counter on this artifact. It deals damage equal to the number of fuse counters on it to target opponent. They gain control of this artifact.
+SVar:DBFuse:DB$ PutCounter | Defined$ Self | CounterType$ FUSE | CounterNum$ 1 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBControl
+SVar:DBControl:DB$ GainControl | Defined$ Self | NewController$ Targeted
+SVar:X:Count$CardCounters.FUSE
+Oracle:{T}, Discard two cards: Draw three cards, then put a fuse counter on this artifact. It deals damage equal to the number of fuse counters on it to target opponent. They gain control of this artifact.

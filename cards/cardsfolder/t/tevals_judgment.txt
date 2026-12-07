@@ -1,0 +1,9 @@
+Name:Teval's Judgment
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ ChangesZoneAll | ValidCards$ Card.YouOwn | Origin$ Graveyard | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever one or more cards leave your graveyard, choose one that hasn't been chosen this turn —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBTreasure,DBZombie | CharmNum$ 1 | ChoiceRestriction$ ThisTurn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBZombie:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie_druid | TokenOwner$ You | SpellDescription$ Create a 2/2 black Zombie Druid creature token.
+Oracle:Whenever one or more cards leave your graveyard, choose one that hasn't been chosen this turn —\n• Draw a card.\n• Create a Treasure token.\n• Create a 2/2 black Zombie Druid creature token.

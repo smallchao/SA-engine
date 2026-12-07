@@ -1,0 +1,15 @@
+Name:Rampaging Aetherhood
+ManaCost:4 G
+Types:Creature Snake Hydra
+PT:4/4
+K:Trample
+K:Ward:2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEnergy | TriggerDescription$ At the beginning of your upkeep, you get an amount of {E} (energy counters) equal to this creature's power. Then you may pay one or more {E}. If you do, put that many +1/+1 counters on this creature.
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ Y | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ E | SubAbility$ DBPay
+SVar:DBPay:DB$ RemoveCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ N | RememberRemoved$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ N
+SVar:Y:Count$CardPower
+SVar:E:Count$YourCountersENERGY
+SVar:N:Count$ChosenNumber
+Oracle:Trample, ward {2}\nAt the beginning of your upkeep, you get an amount of {E} (energy counters) equal to this creature's power. Then you may pay one or more {E}. If you do, put that many +1/+1 counters on this creature.

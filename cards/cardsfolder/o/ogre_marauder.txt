@@ -1,0 +1,8 @@
+Name:Ogre Marauder
+ManaCost:1 B B
+Types:Creature Ogre Warrior
+PT:3/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, it gains "this creature can't be blocked" until end of turn unless defending player sacrifices a creature of their choice.
+SVar:TrigPump:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ EndOfTurn | UnlessCost$ Sac<1/Creature> | UnlessPayer$ TriggeredDefendingPlayer
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature | Description$ This creature can't be blocked.
+Oracle:Whenever this creature attacks, it gains "this creature can't be blocked" until end of turn unless defending player sacrifices a creature of their choice.

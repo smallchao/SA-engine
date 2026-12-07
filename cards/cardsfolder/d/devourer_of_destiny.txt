@@ -1,0 +1,10 @@
+Name:Devourer of Destiny
+ManaCost:5 C C
+Types:Creature Eldrazi
+PT:6/6
+K:MayEffectFromOpeningHand:DBFirst
+SVar:DBFirst:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigDig | TriggerDescription$ At the beginning of your first upkeep, look at the top four cards of your library. You may put one of those cards back on top of your library. Exile the rest.
+SVar:TrigDig:DB$ Dig | DigNum$ 4 | ChangeNum$ 1 | Optional$ True | DestinationZone$ Library | LibraryPosition$ 0 | DestinationZone2$ Exile
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigExile | TriggerDescription$ When you cast this spell, exile target permanent that's one or more colors.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonColorless | Origin$ Battlefield | Destination$ Exile
+Oracle:You may reveal this card from your opening hand. If you do, at the beginning of your first upkeep, look at the top four cards of your library. You may put one of those cards back on top of your library. Exile the rest.\nWhen you cast this spell, exile target permanent that's one or more colors.

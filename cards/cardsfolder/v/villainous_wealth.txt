@@ -1,0 +1,9 @@
+Name:Villainous Wealth
+ManaCost:X B G U
+Types:Sorcery
+A:SP$ Dig | ValidTgts$ Opponent | DigNum$ X | DestinationZone$ Exile | RememberChanged$ True | ChangeNum$ All | SubAbility$ DBRepeat | SpellDescription$ Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered+nonLand+cmcLEX | RepeatSubAbility$ DBPlay | SubAbility$ DBCleanup
+SVar:DBPlay:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.

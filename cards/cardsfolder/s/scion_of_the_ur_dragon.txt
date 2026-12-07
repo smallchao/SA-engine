@@ -1,0 +1,9 @@
+Name:Scion of the Ur-Dragon
+ManaCost:W U B R G
+Types:Legendary Creature Dragon Avatar
+PT:4/4
+K:Flying
+A:AB$ ChangeZone | Cost$ 2 | Origin$ Library | Destination$ Graveyard | ChangeType$ Permanent.Dragon | ChangeNum$ 1 | Hidden$ True | RememberChanged$ True | Shuffle$ True | SubAbility$ DBClone | SpellDescription$ Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Self | Duration$ UntilEndOfTurn | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\n{2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.

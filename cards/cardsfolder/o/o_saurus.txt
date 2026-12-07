@@ -1,0 +1,9 @@
+Name:_____-o-saurus
+ManaCost:4 G G
+Types:Creature Alien Dinosaur
+PT:3/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSticker | TriggerDescription$ When this creature enters, you may put a name sticker on it. Put a +1/+1 counter on it for each unique vowel on that sticker.
+SVar:TrigSticker:DB$ PutSticker | Defined$ Self | Kind$ Name | Optional$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ StickerUniqueVowels
+Oracle:Trample\nWhen this creature enters, you may put a name sticker on it. Put a +1/+1 counter on it for each unique vowel on that sticker. (The vowels are A, E, I, O, U, and Y.)

@@ -1,0 +1,10 @@
+Name:Puppet Master, String Puller
+ManaCost:2 R
+Types:Legendary Creature Human Artificer Villain
+PT:2/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever you attack, goad target creature an opponent controls. It can't block this turn.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBNoBlock
+SVar:DBNoBlock:DB$ Pump | Defined$ Targeted | KW$ HIDDEN CARDNAME can't block.
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.IsGoaded | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more goaded creatures deal combat damage to one of your opponents, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Whenever you attack, goad target creature an opponent controls. It can't block this turn. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)\nWhenever one or more goaded creatures deal combat damage to one of your opponents, create a Treasure token.

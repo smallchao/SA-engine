@@ -1,0 +1,10 @@
+Name:Gravelighter
+ManaCost:2 B
+Types:Creature Spirit
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | SacMessage$ creature | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+Oracle:Flying\nWhen this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice.

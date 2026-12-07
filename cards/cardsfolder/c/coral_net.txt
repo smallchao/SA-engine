@@ -1,0 +1,8 @@
+Name:Coral Net
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature.Green,Creature.White:green or white creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigUpkeep | Description$ Enchanted creature has "At the beginning of your upkeep, sacrifice this creature unless you discard a card."
+SVar:TrigUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you discard a card.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | UnlessCost$ Discard<1/Card> | UnlessPayer$ You
+Oracle:Enchant green or white creature\nEnchanted creature has "At the beginning of your upkeep, sacrifice this creature unless you discard a card."

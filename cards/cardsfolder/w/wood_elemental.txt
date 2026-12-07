@@ -1,0 +1,10 @@
+Name:Wood Elemental
+ManaCost:3 G
+Types:Creature Elemental
+PT:*/*
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBSac | Description$ As this creature enters, sacrifice any number of untapped Forests.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Forest.untapped | Amount$ A | Optional$ True | RememberSacrificed$ True
+SVar:A:Count$Valid Forest.untapped+YouCtrl
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Wood Elemental's power and toughness are each equal to the number of Forests sacrificed as it entered.
+SVar:X:Count$RememberedSize
+Oracle:As this creature enters, sacrifice any number of untapped Forests.\nWood Elemental's power and toughness are each equal to the number of Forests sacrificed as it entered.

@@ -1,0 +1,13 @@
+Name:Zoyowa Lava-Tongue
+ManaCost:B R
+Types:Legendary Creature Goblin Warlock
+PT:2/2
+K:Deathtouch
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ D | SVarCompare$ GE1 | Execute$ TrigPunish | TriggerDescription$ At the beginning of your end step, if you descended this turn, each opponent may discard a card or sacrifice a permanent of their choice. Zoyowa deals 3 damage to each opponent who didn't.
+SVar:D:Count$YouDescendedThisTurn
+SVar:TrigPunish:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ GenericChoice | Defined$ Remembered | Choices$ DBDisc,DBSac,DBTake | SpellDescription$ Discard a card, sacrifice a permanent, or take 3 damage.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent | Amount$ 1 | SpellDescription$ Sacrifice a permanent
+SVar:DBTake:DB$ DealDamage | Defined$ Remembered | NumDmg$ 3 | SpellDescription$ Take 3 damage
+Oracle:Deathtouch\nAt the beginning of your end step, if you descended this turn, each opponent may discard a card or sacrifice a permanent of their choice. Zoyowa deals 3 damage to each opponent who didn't. (You descended if a permanent card was put into your graveyard from anywhere.)

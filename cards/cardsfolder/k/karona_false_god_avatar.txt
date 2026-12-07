@@ -1,0 +1,9 @@
+Name:Karona, False God Avatar
+ManaCost:no cost
+Types:Vanguard
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigExchange | TriggerDescription$ At the beginning of your upkeep, exchange control of a permanent you control chosen at random and a permanent target opponent controls chosen at random.
+SVar:TrigExchange:DB$ ChooseCard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | Choices$ Permanent.YouCtrl | AtRandom$ True | RememberChosen$ True | SubAbility$ DBChooseOpp
+SVar:DBChooseOpp:DB$ ChooseCard | Defined$ You | Choices$ Permanent.TargetedPlayerCtrl | AtRandom$ True | RememberChosen$ True | SubAbility$ DBSwap
+SVar:DBSwap:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, exchange control of a permanent you control chosen at random and a permanent target opponent controls chosen at random.

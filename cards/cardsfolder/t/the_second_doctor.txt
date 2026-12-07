@@ -1,0 +1,13 @@
+Name:The Second Doctor
+ManaCost:2 W U
+Types:Legendary Creature Time Lord Doctor
+PT:2/4
+S:Mode$ Continuous | Affected$ Player | SetMaxHandSize$ Unlimited | Description$ Players have no maximum hand size.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ How Civil of You — At the beginning of your end step, each player may draw a card. Each opponent who does can't attack you or permanents you control during their next turn.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBDraw | SubAbility$ DBNoAtk
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ImprintCards$ Remembered
+SVar:DBNoAtk:DB$ RepeatEach | RepeatPlayers$ Imprinted | NextTurnForEachPlayer$ True | RepeatSubAbility$ DBEffect | SubAbility$ DBCleanup
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STNoAtk | Duration$ End of Turn | ConditionDefined$ Remembered | ConditionPresent$ Player.Opponent
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Creature.RememberedPlayerCtrl | Target$ You,Permanent.YouCtrl | EffectZone$ Command | Description$ That opponent can't attack you or permanents you control during their next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Players have no maximum hand size.\nHow Civil of You — At the beginning of your end step, each player may draw a card. Each opponent who does can't attack you or permanents you control during their next turn.

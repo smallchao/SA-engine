@@ -1,0 +1,13 @@
+Name:Dune Chanter
+ManaCost:2 G
+Types:Creature Plant Druid
+PT:2/3
+K:Reach
+S:Mode$ Continuous | Affected$ Land.YouCtrl,Land.YouOwn+!inZoneBattlefield | AffectedZone$ All | AddType$ Desert | Description$ Lands you control and land cards you own that aren't on the battlefield are Deserts in addition to their other types.
+S:Mode$ Continuous | Affected$ Land.YouCtrl | AddAbility$ ABMana | Description$ Lands you control have "{T}: Add one mana of any color."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ Mill | Cost$ T | NumCards$ 2 | Defined$ You | RememberMilled$ True | SubAbility$ DBGain | SpellDescription$ Mill two cards. You gain 1 life for each land card milled this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Land
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reach\nLands you control and land cards you own that aren't on the battlefield are Deserts in addition to their other types.\nLands you control have "{T}: Add one mana of any color."\n{T}: Mill two cards. You gain 1 life for each land card milled this way.

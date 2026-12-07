@@ -1,0 +1,9 @@
+Name:Stinging Licid
+ManaCost:1 U
+Types:Creature Licid
+PT:1/1
+A:AB$ Animate | Cost$ 1 U T | Defined$ Self | Types$ Enchantment,Aura | RemoveCardTypes$ True | RemoveCreatureTypes$ True | Keywords$ Enchant:Creature | RemoveThisAbility$ True | RevertCost$ U | Duration$ Permanent | SubAbility$ DBAttach | SpellDescription$ This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {U} to end this effect.
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature | TgtPrompt$ Select target creature | Object$ Self | Defined$ Targeted
+T:Mode$ Taps | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever enchanted creature becomes tapped, this creature deals 2 damage to that creature's controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredCardController | NumDmg$ 2
+Oracle:{1}{U}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {U} to end this effect.\nWhenever enchanted creature becomes tapped, this creature deals 2 damage to that creature's controller.

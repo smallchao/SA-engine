@@ -1,0 +1,9 @@
+Name:Temple of the Dragon Queen
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ Reveal<1/Dragon> | UnlessPayer$ You | ConditionPresent$ Dragon.YouCtrl | ConditionCompare$ EQ0
+K:ETBReplacement:Other:ChooseCol
+SVar:ChooseCol:DB$ ChooseColor | Defined$ You | SpellDescription$ As this land enters, choose a color.
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of the chosen color.
+Oracle:As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.\nAs this land enters, choose a color.\n{T}: Add one mana of the chosen color.

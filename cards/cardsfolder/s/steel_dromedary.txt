@@ -1,0 +1,11 @@
+Name:Steel Dromedary
+ManaCost:3
+Types:Artifact Creature Camel
+PT:2/2
+K:etbCounter:P1P1:2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped with two +1/+1 counters on it.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+R:Event$ Untap | ValidCard$ Card.Self | ValidStepTurnToController$ You | IsPresent$ Card.Self+counters_GE1_P1P1 | Layer$ CantHappen | Description$ This creature doesn't untap during your untap step if it has a +1/+1 counter on it.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMove | OptionalDecider$ You | TriggerDescription$ At the beginning of combat on your turn, you may move a +1/+1 counter from this creature onto target creature.
+SVar:TrigMove:DB$ MoveCounter | Source$ Self | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1
+Oracle:This creature enters tapped with two +1/+1 counters on it.\nThis creature doesn't untap during your untap step if it has a +1/+1 counter on it.\nAt the beginning of combat on your turn, you may move a +1/+1 counter from this creature onto target creature.

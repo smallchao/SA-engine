@@ -1,0 +1,7 @@
+Name:Mind Roots
+ManaCost:1 B G
+Types:Sorcery
+A:SP$ Discard | ValidTgts$ Player | NumCards$ 2 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBPut | SpellDescription$ Target player discards two cards. Put up to one land card discarded this way onto the battlefield tapped under your control.
+SVar:DBPut:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Land.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Optional$ True | Tapped$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player discards two cards. Put up to one land card discarded this way onto the battlefield tapped under your control.

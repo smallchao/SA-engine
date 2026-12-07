@@ -1,0 +1,9 @@
+Name:Preston Garvey, Minuteman
+ManaCost:2 R G W
+Types:Legendary Creature Human Soldier
+PT:4/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, create a green Aura enchantment token named Settlement attached to up to one target land you control. It has enchant land and "Enchanted land has '{T}: Add one mana of any color.'"
+SVar:TrigToken:DB$ Token | TokenScript$ settlement | TokenOwner$ You | ValidTgts$ Land.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target land you control | AttachedTo$ Targeted
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigUntap | Secondary$ True | TriggerDescription$ Whenever Preston Garvey attacks, untap each enchanted permanent you control.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Permanent.YouCtrl+enchanted
+Oracle:At the beginning of combat on your turn, create a green Aura enchantment token named Settlement attached to up to one target land you control. It has enchant land and "Enchanted land has '{T}: Add one mana of any color.'"\nWhenever Preston Garvey attacks, untap each enchanted permanent you control.

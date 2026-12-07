@@ -1,0 +1,10 @@
+Name:Shard of the Nightbringer
+ManaCost:5 B B B
+Types:Creature C'tan
+PT:8/8
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigDrain | TriggerDescription$ Drain Life — When this creature enters, if you cast it, target opponent loses half their life, rounded up. You gain life equal to the life lost this way.
+SVar:TrigDrain:DB$ GainLife | ValidTgts$ Opponent | Defined$ You | LifeAmount$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ X
+SVar:X:TargetedPlayer$LifeTotal/HalfUp
+Oracle:Flying\nDrain Life — When this creature enters, if you cast it, target opponent loses half their life, rounded up. You gain life equal to the life lost this way.

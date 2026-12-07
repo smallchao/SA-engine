@@ -1,0 +1,9 @@
+Name:Jet Collector
+ManaCost:1 G
+Types:Creature Merfolk Scout
+PT:2/2
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.YouOwn | PresentZone$ Graveyard | PresentCompare$ GE4 | GameActivationLimit$ 1 | Execute$ TrigConjure | TriggerDescription$ At the beginning of your second main phase, if four or more cards are in your graveyard, conjure a card named Mox Jet into your hand. This ability triggers only once.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Mox Jet | Zone$ Hand
+A:AB$ ChangeZone | Cost$ X B | SorcerySpeed$ True | ValidTgts$ Creature.YouOwn+cmcEQX | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value X in your graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ FINALITY | SpellDescription$ Put target creature card with mana value X from your graveyard onto the battlefield with a finality counter on it. Activate only as a sorcery.
+SVar:X:Count$xPaid
+Oracle:At the beginning of your second main phase, if four or more cards are in your graveyard, conjure a card named Mox Jet into your hand. This ability triggers only once.\n{X}{B}: Put target creature card with mana value X from your graveyard onto the battlefield with a finality counter on it. Activate only as a sorcery.

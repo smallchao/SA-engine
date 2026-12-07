@@ -1,0 +1,10 @@
+Name:Wyll of the Elder Pact
+ManaCost:3 U R R
+Types:Legendary Creature Human Warlock
+PT:5/5
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature specializes, you may sacrifice another creature or an artifact. When you do, return target instant or sorcery card from your graveyard to your hand.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other,Artifact | Optional$ True | RememberSacrificed$ True | SubAbility$ DBWhen
+SVar:DBWhen:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBReturn | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | Origin$ Graveyard | Destination$ Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature specializes, you may sacrifice another creature or an artifact. When you do, return target instant or sorcery card from your graveyard to your hand.

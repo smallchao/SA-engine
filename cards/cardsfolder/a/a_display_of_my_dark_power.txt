@@ -1,0 +1,8 @@
+Name:A Display of My Dark Power
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ When you set this scheme in motion, until your next turn, whenever a player taps a land for mana, that player adds one mana of any type that land produced.
+SVar:TrigEffect:DB$ Effect | Triggers$ TapsLand | Duration$ UntilYourNextTurn
+SVar:TapsLand:Mode$ TapsForMana | ValidCard$ Land | Static$ True | Execute$ TrigMana | TriggerDescription$ Whenever a player taps a land for mana, that player adds one mana of any type that land produced.
+SVar:TrigMana:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ TriggeredCardController
+Oracle:When you set this scheme in motion, until your next turn, whenever a player taps a land for mana, that player adds one mana of any type that land produced.

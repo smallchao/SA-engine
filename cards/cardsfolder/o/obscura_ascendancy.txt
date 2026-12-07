@@ -1,0 +1,10 @@
+Name:Obscura Ascendancy
+ManaCost:W U B
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card.cmcEQX | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell, if its mana value is equal to 1 plus the number of soul counters on this enchantment, put a soul counter on this enchantment, then create a 2/2 white Spirit creature token with flying.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SOUL | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_spirit_flying | TokenOwner$ You
+SVar:X:Count$CardCounters.SOUL/Plus.1
+S:Mode$ Continuous | Affected$ Spirit.YouCtrl | AddPower$ 3 | AddToughness$ 3 | CheckSVar$ Y | SVarCompare$ GE5 | Description$ As long as there are five or more soul counters on this enchantment, Spirits you control get +3/+3.
+SVar:Y:Count$CardCounters.SOUL
+Oracle:Whenever you cast a spell, if its mana value is equal to 1 plus the number of soul counters on this enchantment, put a soul counter on this enchantment, then create a 2/2 white Spirit creature token with flying.\nAs long as there are five or more soul counters on this enchantment, Spirits you control get +3/+3.

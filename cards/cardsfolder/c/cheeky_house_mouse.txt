@@ -1,0 +1,13 @@
+Name:Cheeky House-Mouse
+ManaCost:W
+Types:Creature Mouse
+PT:2/1
+AlternateMode:Adventure
+ALTERNATE
+Name:Squeak By
+ManaCost:W
+Types:Sorcery Adventure
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBEvade | SpellDescription$ Target creature you control gets +1/+1 until end of turn. It can't be blocked by creatures with power 3 or greater this turn.
+SVar:DBEvade:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STEvade
+SVar:STEvade:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.powerGE3 | EffectZone$ Command | Description$ It can't be blocked by creatures with power 3 or greater this turn.
+Oracle:Target creature you control gets +1/+1 until end of turn. It can't be blocked by creatures with power 3 or greater this turn.

@@ -1,0 +1,10 @@
+Name:Unexpected Results
+ManaCost:2 G U
+Types:Sorcery
+A:SP$ Shuffle | Defined$ You | SubAbility$ DBReveal | SpellDescription$ Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return Unexpected Results to its owner's hand.
+SVar:DBReveal:DB$ PeekAndReveal | PeekAmount$ 1 | NoPeek$ True | RememberRevealed$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Optional$ True | WithoutManaCost$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Battlefield | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Land | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Land.inZoneBattlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Shuffle your library, then reveal the top card. If it's a nonland card, you may cast it without paying its mana cost. If it's a land card, you may put it onto the battlefield and return Unexpected Results to its owner's hand.

@@ -1,0 +1,26 @@
+Name:Flamewar, Brash Veteran
+ManaCost:1 B R
+Types:Legendary Artifact Creature Robot
+PT:3/2
+K:More Than Meets the Eye:B R
+A:AB$ PutCounter | Cost$ Sac<1/Artifact.Other> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SorcerySpeed$ True | SubAbility$ DBConvert | SpellDescription$ Sacrifice another artifact: Put a +1/+1 counter on Flamewar and convert it. Activate only as a sorcery.
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+A:AB$ ChangeZoneAll | Cost$ 1 Discard<1/Hand> | ChangeType$ Card.YouOwn+counters_GE1_INTEL | Origin$ Exile | Destination$ Hand | SpellDescription$ Put all exiled cards you own with intel counters on them into your hand.
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {B}{R} (You may cast this card converted for {B}{R}.)\nSacrifice another artifact: Put a +1/+1 counter on Flamewar and convert it. Activate only as a sorcery.\n{1}, Discard your hand: Put all exiled cards you own with intel counters on them into your hand.
+ALTERNATE
+Name:Flamewar, Streetwise Operative
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:black,red
+PT:2/1
+K:Living metal
+K:Menace
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigExile | TriggerDescription$ Whenever Flamewar deals combat damage to a player, exile that many cards from the top of your library face down. Put an intel counter on each of them. Convert Flamewar.
+SVar:TrigExile:DB$ Dig | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ INTEL | CounterNum$ 1 | SubAbility$ DBConvert2
+SVar:DBConvert2:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggerCount$DamageAmount
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nMenace, deathtouch\nWhenever Flamewar deals combat damage to a player, exile that many cards from the top of your library face down. Put an intel counter on each of them. Convert Flamewar.

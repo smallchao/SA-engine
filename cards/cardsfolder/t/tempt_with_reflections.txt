@@ -1,0 +1,10 @@
+Name:Tempt with Reflections
+ManaCost:3 U
+Types:Sorcery
+A:SP$ CopyPermanent | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBRepeat | SpellDescription$ Tempting offer — Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOpp | SubAbility$ DBYou
+SVar:DBOpp:DB$ CopyPermanent | Defined$ Targeted | Controller$ Remembered | ImprintCards$ Remembered
+SVar:DBYou:DB$ CopyPermanent | Defined$ Targeted | NumCopies$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:X:Count$ImprintedSize
+Oracle:Tempting offer — Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature.

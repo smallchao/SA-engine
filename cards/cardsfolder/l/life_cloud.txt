@@ -1,0 +1,11 @@
+Name:Life Cloud
+ManaCost:X W W W
+Types:Sorcery
+A:SP$ GainLife | Defined$ Player | LifeAmount$ X | SubAbility$ DBDraw | SpellDescription$ Each player gains X life, draws X cards, returns X creatures from their graveyard to the battlefield, then returns X lands from their graveyard to the battlefield.
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ X | SubAbility$ DBRetCre
+SVar:DBRetCre:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBCreOne | SubAbility$ DBRetLand
+SVar:DBCreOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.OwnedBy Player.IsRemembered | ChangeNum$ X | Chooser$ Remembered | Hidden$ True
+SVar:DBRetLand:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLandOne
+SVar:DBLandOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Land.OwnedBy Player.IsRemembered | ChangeNum$ X | Chooser$ Remembered | Hidden$ True
+SVar:X:Count$xPaid
+Oracle:Each player gains X life, draws X cards, returns X creatures from their graveyard to the battlefield, then returns X lands from their graveyard to the battlefield.

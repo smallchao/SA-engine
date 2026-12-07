@@ -1,0 +1,10 @@
+Name:Archery Training
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigArrow | TriggerDescription$ At the beginning of your upkeep, you may put an arrow counter on this Aura.
+SVar:TrigArrow:DB$ PutCounter | Defined$ Self | CounterType$ ARROW | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddAbility$ ArrowShot | Description$ Enchanted creature has "{T}: This creature deals X damage to target attacking or blocking creature, where X is the number of arrow counters on Archery Training."
+SVar:ArrowShot:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ X | SpellDescription$ This creature deals X damage to target attacking or blocking creature, where X is the number of arrow counters on Archery Training.
+SVar:X:Count$ValidBattlefield Card.AttachedBy+Self$CardCounters.ARROW
+Oracle:Enchant creature\nAt the beginning of your upkeep, you may put an arrow counter on this Aura.\nEnchanted creature has "{T}: This creature deals X damage to target attacking or blocking creature, where X is the number of arrow counters on Archery Training."

@@ -1,0 +1,8 @@
+Name:Ezuri's Predation
+ManaCost:5 G G G
+Types:Sorcery
+A:SP$ RepeatEach | RepeatCards$ Creature.OppCtrl | RepeatSubAbility$ DBToken | SpellDescription$ For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_phyrexian_beast | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures.

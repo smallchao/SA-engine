@@ -1,0 +1,12 @@
+Name:Shorecrasher Elemental
+ManaCost:U U U
+Types:Creature Elemental
+PT:3/3
+A:AB$ ChangeZone | Cost$ U | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this creature, then return it to the battlefield face down under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | FaceDown$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Charm | Cost$ 1 | Choices$ DBUp,DBDown | SpellDescription$ This creature gets +1/-1 or -1/+1 until end of turn.
+SVar:DBUp:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ -1 | SpellDescription$ This creature gets +1/-1 until end of turn.
+SVar:DBDown:DB$ Pump | Defined$ Self | NumAtt$ -1 | NumDef$ +1 | SpellDescription$ This creature gets -1/+1 until end of turn.
+K:Megamorph:4 U
+Oracle:{U}: Exile this creature, then return it to the battlefield face down under its owner's control.\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.\nMegamorph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)

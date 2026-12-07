@@ -1,0 +1,11 @@
+Name:Power Plant Worker
+ManaCost:5
+Types:Artifact Creature Assembly-Worker
+PT:4/4
+A:AB$ Pump | Cost$ 3 | Defined$ Self | NumAtt$ +2 | NumDef$ +2 | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ0 | ActivationLimit$ 1 | SubAbility$ DBCounters | SpellDescription$ This creature gets +2/+2 until end of turn. If you control creatures named Mine Worker and Tower Worker, put two +1/+1 counters on this creature instead. Activate only once each turn.
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ1
+SVar:Both:Count$Compare Mine GE1.Tower.0
+SVar:Mine:Count$Valid Creature.YouCtrl+namedMine Worker
+SVar:Tower:Count$Compare TowerN GE1.1.0
+SVar:TowerN:Count$Valid Creature.YouCtrl+namedTower Worker
+Oracle:{3}: This creature gets +2/+2 until end of turn. If you control creatures named Mine Worker and Tower Worker, put two +1/+1 counters on this creature instead. Activate only once each turn.

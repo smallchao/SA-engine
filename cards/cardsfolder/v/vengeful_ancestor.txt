@@ -1,0 +1,11 @@
+Name:Vengeful Ancestor
+ManaCost:2 R R
+Types:Creature Spirit Dragon
+PT:3/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGoad | TriggerDescription$ Whenever this creature enters or attacks, goad target creature.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigGoad | TriggerDescription$ Whenever this creature enters or attacks, goad target creature.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature
+T:Mode$ Attacks | ValidCard$ Creature.IsGoaded | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a goaded creature attacks, it deals 1 damage to its controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredCardController | DamageSource$ TriggeredCard | NumDmg$ 1
+Oracle:Flying\nWhenever this creature enters or attacks, goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)\nWhenever a goaded creature attacks, it deals 1 damage to its controller.

@@ -1,0 +1,11 @@
+Name:Gatta and Luzzu
+ManaCost:2 W
+Types:Legendary Creature Human Soldier
+PT:1/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrevent | TriggerDescription$ When Gatta and Luzzu enters, choose target creature you control. If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.
+SVar:TrigPrevent:DB$ Effect | ValidTgts$ Creature.YouCtrl | RememberObjects$ Targeted | ReplacementEffects$ RepDmg
+SVar:RepDmg:Event$ DamageDone | ValidTarget$ Card.IsRemembered | ReplaceWith$ PutCtr | PreventionEffect$ True | Description$ If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.
+SVar:PutCtr:DB$ PutCounter | Defined$ ReplacedTarget | CounterType$ P1P1 | CounterNum$ DmgX
+SVar:DmgX:ReplaceCount$DamageAmount
+Oracle:Flash\nWhen Gatta and Luzzu enters, choose target creature you control. If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.

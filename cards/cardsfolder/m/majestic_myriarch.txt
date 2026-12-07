@@ -1,0 +1,20 @@
+Name:Majestic Myriarch
+ManaCost:4 G
+Types:Creature Chimera
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | SetToughness$ X | CharacteristicDefining$ True | Description$ Majestic Myriarch's power and toughness are each equal to twice the number of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl/Twice
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | Execute$ TrigK0 | TriggerDescription$ At the beginning of each combat, this creature gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.
+SVar:TrigK0:DB$ Pump | Defined$ Self | KW$ Flying | ConditionPresent$ Creature.withFlying+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK1
+SVar:TrigK1:DB$ Pump | Defined$ Self | KW$ First Strike | ConditionPresent$ Creature.withFirst Strike+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK2
+SVar:TrigK2:DB$ Pump | Defined$ Self | KW$ Double Strike | ConditionPresent$ Creature.withDouble Strike+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK3
+SVar:TrigK3:DB$ Pump | Defined$ Self | KW$ Deathtouch | ConditionPresent$ Creature.withDeathtouch+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK4
+SVar:TrigK4:DB$ Pump | Defined$ Self | KW$ Haste | ConditionPresent$ Creature.withHaste+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK5
+SVar:TrigK5:DB$ Pump | Defined$ Self | KW$ Hexproof | ConditionPresent$ Creature.withHexproof+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK6
+SVar:TrigK6:DB$ Pump | Defined$ Self | KW$ Indestructible | ConditionPresent$ Creature.withIndestructible+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK7
+SVar:TrigK7:DB$ Pump | Defined$ Self | KW$ Lifelink | ConditionPresent$ Creature.withLifelink+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK8
+SVar:TrigK8:DB$ Pump | Defined$ Self | KW$ Menace | ConditionPresent$ Creature.withMenace+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK9
+SVar:TrigK9:DB$ Pump | Defined$ Self | KW$ Reach | ConditionPresent$ Creature.withReach+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK10
+SVar:TrigK10:DB$ Pump | Defined$ Self | KW$ Trample | ConditionPresent$ Creature.withTrample+YouCtrl | ConditionCompare$ GE1 | SubAbility$ TrigK11
+SVar:TrigK11:DB$ Pump | Defined$ Self | KW$ Vigilance | ConditionPresent$ Creature.withVigilance+YouCtrl | ConditionCompare$ GE1
+Oracle:Majestic Myriarch's power and toughness are each equal to twice the number of creatures you control.\nAt the beginning of each combat, this creature gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.

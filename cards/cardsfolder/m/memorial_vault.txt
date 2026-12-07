@@ -1,0 +1,9 @@
+Name:Memorial Vault
+ManaCost:3 R
+Types:Artifact
+A:AB$ Dig | Cost$ T Sac<1/Artifact.Other/another artifact> | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top X cards of your library, where X is one plus the mana value of the sacrificed artifact. You may play those cards this turn.
+SVar:X:Sacrificed$CardManaCost/Plus.1
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play those cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}, Sacrifice another artifact: Exile the top X cards of your library, where X is one plus the mana value of the sacrificed artifact. You may play those cards this turn.

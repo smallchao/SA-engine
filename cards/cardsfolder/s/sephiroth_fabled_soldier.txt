@@ -1,0 +1,33 @@
+Name:Sephiroth, Fabled SOLDIER
+ManaCost:2 B
+Types:Legendary Creature Human Avatar Soldier
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Secondary$ True | TriggerDescription$ Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card.
+SVar:TrigSac:DB$ Draw | Defined$ You | NumCards$ 1 | UnlessCost$ Sac<1/Creature.Other/another creature> | UnlessPayer$ You | UnlessSwitched$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time this ability has resolved this turn, transform Sephiroth.
+SVar:TrigDrain:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ4
+SVar:X:Count$ResolvedThisTurn
+AlternateMode:DoubleFaced
+Oracle:Whenever Sephiroth enters or attacks, you may sacrifice another creature. If you do, draw a card.\nWhenever another creature dies, target opponent loses 1 life and you gain 1 life. If this is the fourth time this ability has resolved this turn, transform Sephiroth.
+ALTERNATE
+Name:Sephiroth, One-Winged Angel
+ManaCost:no cost
+Types:Legendary Creature Angel Nightmare Avatar
+Colors:black
+PT:5/5
+K:Flying
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigEmblem | TriggerDescription$ Super Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."
+SVar:TrigEmblem:DB$ Effect | Name$ Emblem — Sephiroth | Triggers$ TrigEmblemDrain | Duration$ Permanent
+SVar:TrigEmblemDrain:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigEmblemLose | TriggerDescription$ Whenever a creature dies, target opponent loses 1 life and you gain 1 life.
+SVar:TrigEmblemLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 1 | SubAbility$ TrigEmblemGain
+SVar:TrigEmblemGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSacMany | TriggerDescription$ Whenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.
+SVar:TrigSacMany:DB$ ChooseCard | Defined$ You | Choices$ Creature.Other+YouCtrl | Amount$ 100 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBSacAll
+SVar:DBSacAll:DB$ SacrificeAll | ValidCards$ Creature.IsRemembered | SubAbility$ DBDrawMany
+SVar:DBDrawMany:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nSuper Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."\nWhenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.

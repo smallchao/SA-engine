@@ -1,0 +1,9 @@
+Name:Grenzo, Crooked Jailer
+ManaCost:4 B R
+Types:Legendary Creature Goblin Rogue
+PT:6/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigHeist | TriggerDescription$ When Grenzo enters and at the beginning of your upkeep, heist target opponent's library.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigHeist | Secondary$ True
+SVar:TrigHeist:DB$ Heist | ValidTgts$ Opponent
+S:Mode$ Continuous | Affected$ Card.nonLand+cmcLE3+!YouOwn | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | MayPlayLimit$ 1 | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast that you don't own with mana value 3 or less.
+Oracle:When Grenzo enters and at the beginning of your upkeep, heist target opponent's library.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast that you don't own with mana value 3 or less.

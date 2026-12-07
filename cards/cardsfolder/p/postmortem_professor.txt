@@ -1,0 +1,10 @@
+Name:Postmortem Professor
+ManaCost:1 B
+Types:Creature Zombie Warlock
+PT:2/2
+S:Mode$ CantBlockBy | ValidBlocker$ Card.Self | Description$ This creature can't block.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever this creature attacks, each opponent loses 1 life and you gain 1 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ ChangeZone | Cost$ 1 B ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | SpellDescription$ Return this card from your graveyard to the battlefield.
+Oracle:This creature can't block.\nWhenever this creature attacks, each opponent loses 1 life and you gain 1 life.\n{1}{B}, Exile an instant or sorcery card from your graveyard: Return this card from your graveyard to the battlefield.

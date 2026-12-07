@@ -1,0 +1,10 @@
+Name:Celestial Convergence
+ManaCost:2 W W
+Types:Enchantment
+K:etbCounter:OMEN:7
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, remove an omen counter from this enchantment. If there are no omen counters on this enchantment, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ OMEN | CounterNum$ 1 | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ Player.withMostLife | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_OMEN | ConditionCheckSVar$ Y | ConditionSVarCompare$ EQ1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ GameDrawn | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_OMEN | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE2
+SVar:Y:Count$Valid Player.withMostLife
+Oracle:This enchantment enters with seven omen counters on it.\nAt the beginning of your upkeep, remove an omen counter from this enchantment. If there are no omen counters on this enchantment, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw.

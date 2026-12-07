@@ -1,0 +1,9 @@
+Name:Maestros' Totally Safe Hideout
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Maestros' Totally Safe Hideout enters the battlefield tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCas | TriggerDescription$ Land casualty 2 (As this land enters, you may sacrifice a creature with power 2 or greater. If you do, create a token that's a copy of this land.)
+SVar:TrigCas:AB$ CopyPermanent | Cost$ Sac<1/Creature.powerGE2> | Defined$ Self
+A:AB$ Mana | Cost$ T | Produced$ Combo U B R | SpellDescription$ Add {U}, {B}, or {R}.
+Oracle:Land casualty 2 (As this land enters, you may sacrifice a creature with power 2 or greater. If you do, create a token that's a copy of this land.)\nMaestros' Totally Safe Hideout enters the battlefield tapped.\n{T}: Add {U}, {B}, or {R}.

@@ -1,0 +1,8 @@
+Name:Planeswalker's Fury
+ManaCost:2 R
+Types:Enchantment
+A:AB$ Reveal | Cost$ 3 R | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Random$ True | RememberRevealed$ True | SorcerySpeed$ True | SubAbility$ DBDmg | SpellDescription$ Target opponent reveals a card at random from their hand. This enchantment deals damage equal to that card's mana value to that player. Activate only as a sorcery.
+SVar:DBDmg:DB$ DealDamage | Defined$ ParentTarget | NumDmg$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+Oracle:{3}{R}: Target opponent reveals a card at random from their hand. This enchantment deals damage equal to that card's mana value to that player. Activate only as a sorcery.

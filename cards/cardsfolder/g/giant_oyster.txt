@@ -1,0 +1,15 @@
+Name:Giant Oyster
+ManaCost:2 U U
+Types:Creature Oyster
+PT:0/3
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature.tapped | TgtPrompt$ Select target tapped creature | NumAtt$ +0 | NumDef$ +0 | RememberTargets$ True | SubAbility$ DBEffect | SpellDescription$ For as long as this creature remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature. When this creature leaves the battlefield or becomes untapped, remove all -1/-1 counters from the creature.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Triggers$ TrigCounter | Duration$ UntilUntaps | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ That creature doesn't untap during its controller's untap step.
+SVar:TrigCounter:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Command | Execute$ DBCounter | TriggerDescription$ At the beginning of each of your draw steps, put a -1/-1 counter on that creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ M1M1 | CounterNum$ 1
+T:Mode$ Untaps | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ When this creature leaves the battlefield or becomes untapped, remove all -1/-1 counters from the creature.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigRemove | Secondary$ True | TriggerDescription$ When this creature leaves the battlefield or becomes untapped, remove all -1/-1 counters from the creature.
+SVar:TrigRemove:DB$ RemoveCounterAll | ValidCards$ Card.IsRemembered | CounterType$ M1M1 | AllCounters$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may choose not to untap this creature during your untap step.\n{T}: For as long as this creature remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature. When this creature leaves the battlefield or becomes untapped, remove all -1/-1 counters from the creature.

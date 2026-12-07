@@ -1,0 +1,8 @@
+Name:Sphinx's Decree
+ManaCost:1 W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDelay | SpellDescription$ Each opponent can't cast instant or sorcery spells during that player's next turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Untap | ValidPlayer$ Player.IsRemembered | Execute$ TrigLock | RememberObjects$ Remembered | TriggerDescription$ That player can't cast instant or sorcery spells during their next turn.
+SVar:TrigLock:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STCantCast
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Instant,Sorcery | Caster$ Player.IsRemembered
+Oracle:Each opponent can't cast instant or sorcery spells during that player's next turn.

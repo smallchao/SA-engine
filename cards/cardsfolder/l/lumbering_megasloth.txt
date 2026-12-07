@@ -1,0 +1,11 @@
+Name:Lumbering Megasloth
+ManaCost:10 G G
+Types:Creature Sloth Mutant
+PT:8/8
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each counter among players and permanents.
+SVar:X:Count$Valid Permanent$CardCounters.ALL/Plus.Y
+SVar:Y:PlayerCountPlayers$Counters.ALL
+K:Trample
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+Oracle:This spell costs {1} less to cast for each counter among players and permanents.\nTrample\nThis creature enters tapped.

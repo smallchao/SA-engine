@@ -1,0 +1,13 @@
+Name:Hydroid Krasis
+ManaCost:X G U
+Types:Creature Jellyfish Hydra Beast
+PT:0/0
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigGain | TriggerDescription$ When you cast this spell, you gain half X life and draw half X cards. Round down each time.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ H | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ H
+SVar:H:Count$xPaid/HalfDown
+K:Flying
+K:Trample
+K:etbCounter:P1P1:X:no Condition:This creature enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+Oracle:When you cast this spell, you gain half X life and draw half X cards. Round down each time.\nFlying, trample\nThis creature enters with X +1/+1 counters on it.

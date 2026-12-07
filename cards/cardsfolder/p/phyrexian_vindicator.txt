@@ -1,0 +1,10 @@
+Name:Phyrexian Vindicator
+ManaCost:W W W W
+Types:Creature Phyrexian Horror
+PT:5/5
+K:Flying
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | Prevent$ True | Description$ If damage would be dealt to this creature, prevent that damage.
+T:Mode$ DamagePreventedOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ When damage is prevented this way, this creature deals that much damage to any other target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.Other,Planeswalker.Other,Player | TgtPrompt$ Select any other target | NumDmg$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Flying\nIf damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.

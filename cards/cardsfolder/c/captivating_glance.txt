@@ -1,0 +1,9 @@
+Name:Captivating Glance
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | Execute$ TrigClash | TriggerDescription$ At the beginning of your end step, clash with an opponent. If you win, gain control of enchanted creature. Otherwise, that player gains control of enchanted creature.
+SVar:TrigClash:DB$ Clash | RememberClasher$ True | WinSubAbility$ DBWin | OtherwiseSubAbility$ DBLose
+SVar:DBWin:DB$ GainControl | Defined$ Enchanted | NewController$ You
+SVar:DBLose:DB$ GainControl | Defined$ Enchanted | NewController$ Remembered
+Oracle:Enchant creature\nAt the beginning of your end step, clash with an opponent. If you win, gain control of enchanted creature. Otherwise, that player gains control of enchanted creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)

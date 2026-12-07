@@ -1,0 +1,11 @@
+Name:TARDIS
+ManaCost:2
+Types:Artifact Vehicle
+PT:2/4
+K:Flying
+K:Crew:2
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Creature.Time Lord+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCascade | TriggerDescription$ Whenever this Vehicle attacks, if you control a Time Lord, the next spell you cast this turn has cascade and you may planeswalk.
+SVar:TrigCascade:DB$ Effect | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STCascade | ForgetOnCast$ Spell.YouCtrl | Name$ TARDIS Cascade | SubAbility$ DBWalk
+SVar:STCascade:Mode$ Continuous | Affected$ Spell.YouCtrl | AffectedZone$ Stack,Hand | AddKeyword$ Cascade | EffectZone$ Command | Description$ The next spell you cast this turn has cascade.
+SVar:DBWalk:DB$ Planeswalk | Optional$ True
+Oracle:Flying\nWhenever this Vehicle attacks, if you control a Time Lord, the next spell you cast this turn has cascade and you may planeswalk.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)

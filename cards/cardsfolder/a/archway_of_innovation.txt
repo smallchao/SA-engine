@@ -1,0 +1,12 @@
+Name:Archway of Innovation
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | CheckSVar$ X | SVarCompare$ EQ0 | Description$ This land enters tapped unless you control an Island.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+SVar:X:Count$Valid Island.YouCtrl
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+A:AB$ Effect | Cost$ U T | StaticAbilities$ STImprov | Triggers$ TrigEnd | Duration$ EndOfTurn | SpellDescription$ The next spell you cast this turn has improvise.
+SVar:STImprov:Mode$ Continuous | Affected$ Card.YouCtrl | AffectedZone$ Hand,Exile,Graveyard,Library,Command,Stack | AddKeyword$ Improvise | EffectZone$ Command | Description$ The next spell you cast this turn has improvise.
+SVar:TrigEnd:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBExileSelf | TriggerDescription$ Remove effect after next spell.
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:This land enters tapped unless you control an Island.\n{T}: Add {U}.\n{U}, {T}: The next spell you cast this turn has improvise. (Your artifacts can help cast that spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)

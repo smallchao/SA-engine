@@ -1,0 +1,10 @@
+Name:Subtlety
+ManaCost:2 U U
+Types:Creature Elemental Incarnation
+PT:3/3
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ When this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.
+SVar:TrigPut:DB$ ChangeZone | ValidTgts$ Spell.Creature,Spell.Planeswalker | TgtPrompt$ Select up to one target creature spell or planeswalker spell | TgtZone$ Stack | TargetMin$ 0 | TargetMax$ 1 | Origin$ Stack | Destination$ Library | LibraryPosition$ 0 | DestinationAlternative$ Library | LibraryPositionAlternative$ -1 | AlternativeDecider$ TargetedOwner
+K:Evoke:ExileFromHand<1/Card.Blue>
+Oracle:Flash\nFlying\nWhen this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.\nEvoke—Exile a blue card from your hand.

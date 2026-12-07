@@ -1,0 +1,11 @@
+Name:Coffin Queen
+ManaCost:2 B
+Types:Creature Zombie Wizard
+PT:1/1
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ ChangeZone | Cost$ 2 B T | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBDelay1 | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control. When this creature becomes untapped or you lose control of this creature, exile that creature.
+SVar:DBDelay1:DB$ DelayedTrigger | Mode$ Untaps | ValidCard$ Card.Self | RememberObjects$ Remembered | Execute$ TrigExile | SubAbility$ DBDelay2 | TriggerDescription$ When this creature becomes untapped or you lose control of this creature, exile that creature.
+SVar:DBDelay2:DB$ DelayedTrigger | Mode$ ChangesController | ValidCard$ Card.Self | RememberObjects$ Remembered | Execute$ TrigExile | SubAbility$ DBCleanup | TriggerDescription$ When this creature becomes untapped or you lose control of this creature, exile that creature.
+SVar:TrigExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may choose not to untap this creature during your untap step.\n{2}{B}, {T}: Put target creature card from a graveyard onto the battlefield under your control. When this creature becomes untapped or you lose control of this creature, exile that creature.

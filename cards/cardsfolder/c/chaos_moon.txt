@@ -1,0 +1,15 @@
+Name:Chaos Moon
+ManaCost:3 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ At the beginning of each upkeep, count the number of permanents. If the number is odd, until end of turn, red creatures get +1/+1 and whenever a player taps a Mountain for mana, that player adds an additional {R}. If the number is even, until end of turn, red creatures get -1/-1 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ Parity | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ DBOdd | FalseSubAbility$ DBEven
+SVar:Parity:Count$Valid Permanent/Mod.2
+SVar:DBOdd:DB$ Effect | StaticAbilities$ STPlus | Triggers$ TrigMana | Duration$ UntilEndOfTurn
+SVar:STPlus:Mode$ Continuous | Affected$ Creature.Red | AddPower$ 1 | AddToughness$ 1 | EffectZone$ Command | Description$ Red creatures get +1/+1 until end of turn.
+SVar:TrigMana:Mode$ TapsForMana | ValidCard$ Mountain | Execute$ DBMana | Static$ True | TriggerDescription$ Whenever a player taps a Mountain for mana, that player adds an additional {R}.
+SVar:DBMana:DB$ Mana | Produced$ R | Defined$ TriggeredCardController
+SVar:DBEven:DB$ Effect | StaticAbilities$ STMinus | ReplacementEffects$ RColorless | Duration$ UntilEndOfTurn
+SVar:STMinus:Mode$ Continuous | Affected$ Creature.Red | AddPower$ -1 | AddToughness$ -1 | EffectZone$ Command | Description$ Red creatures get -1/-1 until end of turn.
+SVar:RColorless:Event$ ProduceMana | ValidCard$ Mountain | ReplaceWith$ DBColorless | Description$ If a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type.
+SVar:DBColorless:DB$ ReplaceMana | ReplaceMana$ C
+Oracle:At the beginning of each upkeep, count the number of permanents. If the number is odd, until end of turn, red creatures get +1/+1 and whenever a player taps a Mountain for mana, that player adds an additional {R}. If the number is even, until end of turn, red creatures get -1/-1 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type.

@@ -1,0 +1,11 @@
+Name:Demonic Pact
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDamage,DBDiscard,DBDraw,DBLose | ChoiceRestriction$ ThisGame
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 4 | SubAbility$ DBGain | SpellDescription$ This enchantment deals 4 damage to any target and you gain 4 life.
+SVar:DBGain:DB$ GainLife | LifeAmount$ 4
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Opponent | NumCards$ 2 | Mode$ TgtChoose | SpellDescription$ Target opponent discards two cards.
+SVar:DBDraw:DB$ Draw | NumCards$ 2 | SpellDescription$ Draw two cards.
+SVar:DBLose:DB$ LosesGame | Defined$ You | SpellDescription$ You lose the game.
+Oracle:At the beginning of your upkeep, choose one that hasn't been chosen —\n• This enchantment deals 4 damage to any target and you gain 4 life.\n• Target opponent discards two cards.\n• Draw two cards.\n• You lose the game.

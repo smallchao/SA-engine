@@ -1,0 +1,9 @@
+Name:Primal Surge
+ManaCost:8 G G
+Types:Sorcery
+A:SP$ Repeat | RepeatSubAbility$ DBExile | RepeatCheckSVar$ Y | RepeatSVarCompare$ GE1 | SubAbility$ DBCleanup | SpellDescription$ Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process.
+SVar:DBExile:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Permanent | ConditionCompare$ GE1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$ValidBattlefield Permanent.IsRemembered
+Oracle:Exile the top card of your library. If it's a permanent card, you may put it onto the battlefield. If you do, repeat this process.

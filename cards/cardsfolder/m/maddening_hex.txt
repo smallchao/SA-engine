@@ -1,0 +1,10 @@
+Name:Maddening Hex
+ManaCost:1 R R
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ Result | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ EnchantedPlayer | NumDmg$ Result | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent+!EnchantedBy | Random$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Self | Defined$ ChosenPlayer
+Oracle:Enchant player\nWhenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random.

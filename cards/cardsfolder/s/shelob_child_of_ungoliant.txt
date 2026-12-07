@@ -1,0 +1,11 @@
+Name:Shelob, Child of Ungoliant
+ManaCost:4 B G
+Types:Legendary Creature Spider Demon
+PT:8/8
+K:Deathtouch
+K:Ward:2
+S:Mode$ Continuous | Affected$ Spider.Other+YouCtrl | AddKeyword$ Deathtouch & Ward:2 | Description$ Other Spiders you control have deathtouch and ward {2}.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+DamagedBySpider.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever another creature dealt damage this turn by a Spider you controlled dies, create a token that's a copy of that creature, except it's a Food artifact with "{2}, {T}, Sacrifice this token: You gain 3 life," and it loses all other card types.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ TriggeredCardLKICopy | RemoveCardTypes$ True | AddTypes$ Artifact & Food | AddAbilities$ ABFood
+SVar:ABFood:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+Oracle:Deathtouch, ward {2}\nOther Spiders you control have deathtouch and ward {2}.\nWhenever another creature dealt damage this turn by a Spider you controlled dies, create a token that's a copy of that creature, except it's a Food artifact with "{2}, {T}, Sacrifice this token: You gain 3 life," and it loses all other card types.

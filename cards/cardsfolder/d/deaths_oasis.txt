@@ -1,0 +1,10 @@
+Name:Death's Oasis
+ManaCost:W B G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever a nontoken creature you control dies, mill two cards. Then return a creature card with lesser mana value than the creature that died from your graveyard to your hand.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.YouOwn+cmcLTX | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
+SVar:X:TriggeredCardLKICopy$CardManaCost
+A:AB$ GainLife | Cost$ 1 Sac<1/CARDNAME> | LifeAmount$ Y | SpellDescription$ You gain life equal to the greatest mana value among creatures you control.
+SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardManaCost
+Oracle:Whenever a nontoken creature you control dies, mill two cards. Then return a creature card with lesser mana value than the creature that died from your graveyard to your hand.\n{1}, Sacrifice this enchantment: You gain life equal to the greatest mana value among creatures you control.

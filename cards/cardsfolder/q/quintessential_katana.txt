@@ -1,0 +1,11 @@
+Name:Quintessential Katana
+ManaCost:W
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigDamage | Description$ Equipped creature gets +1/+1 and has "Whenever this creature deals combat damage, untap it and you gain 2 life."
+SVar:TrigDamage:Mode$ DamageDone | ValidSource$ Card.Self | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBUntap | TriggerDescription$ Whenever this creature deals combat damage, untap it and you gain 2 life.
+SVar:DBUntap:DB$ Untap | Defined$ Self | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Ninja.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAttach | TriggerDescription$ Whenever a Ninja you control enters, you may attach this Equipment to it.
+SVar:TrigAttach:DB$ Attach | Object$ Self | Defined$ TriggeredCard
+K:Equip:2
+Oracle:Equipped creature gets +1/+1 and has "Whenever this creature deals combat damage, untap it and you gain 2 life."\nWhenever a Ninja you control enters, you may attach this Equipment to it.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

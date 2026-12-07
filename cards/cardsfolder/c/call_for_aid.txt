@@ -1,0 +1,11 @@
+Name:Call for Aid
+ManaCost:4 R
+Types:Sorcery
+A:SP$ GainControl | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | AllValid$ Creature.TargetedPlayerCtrl | LoseControl$ EOT | Untap$ True | RememberControlled$ True | SubAbility$ DBHaste | SpellDescription$ Gain control of all creatures target opponent controls until end of turn. Untap those creatures. They gain haste until end of turn. You can't attack that player this turn. You can't sacrifice those creatures this turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | Duration$ EndOfTurn | StaticAbilities$ STCantSac | SubAbility$ DBEffect2
+SVar:DBEffect2:DB$ Effect | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STCantAttack | SubAbility$ DBCleanup
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Creature.YouCtrl | Target$ Player.IsRemembered | Description$ You can't attack that player this turn.
+SVar:STCantSac:Mode$ CantSacrifice | ValidCard$ Card.IsRemembered | Description$ You can't sacrifice those creatures this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Gain control of all creatures target opponent controls until end of turn. Untap those creatures. They gain haste until end of turn. You can't attack that player this turn. You can't sacrifice those creatures this turn.

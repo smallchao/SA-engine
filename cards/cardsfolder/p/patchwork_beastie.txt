@@ -1,0 +1,10 @@
+Name:Patchwork Beastie
+ManaCost:G
+Types:Artifact Creature Beast
+PT:3/3
+S:Mode$ CantAttack | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ LT4 | Description$ Delirium — This creature can't attack or block unless there are four or more card types among cards in your graveyard.
+S:Mode$ CantBlock | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ LT4 | Secondary$ True | Description$ Delirium — This creature can't attack or block unless there are four or more card types among cards in your graveyard.
+SVar:X:Count$Valid Card.YouOwn+inZoneGraveyard$CardTypes
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, you may mill a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1
+Oracle:Delirium — This creature can't attack or block unless there are four or more card types among cards in your graveyard.\nAt the beginning of your upkeep, you may mill a card. (You may put the top card of your library into your graveyard.)

@@ -1,0 +1,10 @@
+Name:Green Slime
+ManaCost:2 G
+Types:Creature Ooze
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, counter target activated or triggered ability from an artifact or enchantment source. If a permanent's ability is countered this way, destroy that permanent.
+SVar:TrigCounter:DB$ Counter | ValidTgts$ Activated.Artifact,Activated.Enchantment,Triggered.Artifact,Triggered.Enchantment | TargetType$ Activated,Triggered | TgtPrompt$ Select target activated or triggered ability from an artifact or enchantment source | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ TargetedSource
+K:Foretell:G
+Oracle:Flash\nWhen this creature enters, counter target activated or triggered ability from an artifact or enchantment source. If a permanent's ability is countered this way, destroy that permanent.\nForetell {G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

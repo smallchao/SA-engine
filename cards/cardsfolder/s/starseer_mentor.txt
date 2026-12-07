@@ -1,0 +1,14 @@
+Name:Starseer Mentor
+ManaCost:3 W B
+Types:Creature Bat Warlock
+PT:3/5
+K:Flying
+K:Vigilance
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigChoice | TriggerDescription$ At the beginning of your end step, if you gained or lost life this turn, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Opponent | Defined$ Targeted | Choices$ DBLose,DBSac,DBDiscard
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 3 | SpellDescription$ Lose 3 life
+SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent.nonLand | SacMessage$ nonland permanent | SpellDescription$ Sacrifice a nonland permanent
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card
+SVar:X:PlayerCountPropertyYou$LifeGainedThisTurn/Plus.Y
+SVar:Y:PlayerCountPropertyYou$LifeLostThisTurn
+Oracle:Flying, vigilance\nAt the beginning of your end step, if you gained or lost life this turn, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.

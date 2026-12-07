@@ -1,0 +1,10 @@
+Name:Tyrant of Discord
+ManaCost:4 R R R
+Types:Creature Elemental
+PT:7/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, target opponent chooses a permanent they control at random and sacrifices it. If a nonland permanent is sacrificed this way, repeat this process.
+SVar:TrigRepeat:DB$ Repeat | ValidTgts$ Opponent | RepeatSubAbility$ DBClear | RepeatPresent$ Permanent.nonLand | RepeatDefined$ Remembered | SubAbility$ DBCleanup
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent | Random$ True | RememberSacrificed$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, target opponent chooses a permanent they control at random and sacrifices it. If a nonland permanent is sacrificed this way, repeat this process.

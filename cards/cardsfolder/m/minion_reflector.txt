@@ -1,0 +1,8 @@
+Name:Minion Reflector
+ManaCost:5
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.nonToken+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever a nontoken creature you control enters, you may pay {2}. If you do, create a token that's a copy of that creature, except it has haste and "At the beginning of the end step, sacrifice this permanent."
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ TriggeredNewCardLKICopy | AddKeywords$ Haste | AddTriggers$ TrigEndSac | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True
+SVar:TrigEndSac:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of the end step, sacrifice this permanent.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:Whenever a nontoken creature you control enters, you may pay {2}. If you do, create a token that's a copy of that creature, except it has haste and "At the beginning of the end step, sacrifice this permanent."

@@ -1,0 +1,8 @@
+Name:Sandstorm Eidolon
+ManaCost:3 R
+Types:Creature Spirit
+PT:2/2
+A:AB$ Pump | Cost$ R Sac<1/CARDNAME> | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ HIDDEN CARDNAME can't block. | IsCurse$ True | SpellDescription$ Target creature can't block this turn.
+T:Mode$ SpellCast | ValidCard$ Card.MultiColor | ValidActivatingPlayer$ You | TriggerZones$ Graveyard | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever you cast a multicolored spell, you may return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:{R}, Sacrifice this creature: Target creature can't block this turn.\nWhenever you cast a multicolored spell, you may return this card from your graveyard to your hand.

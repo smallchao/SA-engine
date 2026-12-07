@@ -1,0 +1,20 @@
+Name:Akki Lavarunner
+ManaCost:3 R
+Types:Creature Goblin Warrior
+PT:1/1
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever this creature deals damage to an opponent, flip it.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Flip
+AlternateMode:Flip
+Oracle:Haste\nWhenever this creature deals damage to an opponent, flip it.
+ALTERNATE
+Name:Tok-Tok, Volcano Born
+ManaCost:no cost
+Types:Legendary Creature Goblin Shaman
+Colors:red
+PT:2/2
+K:Protection:Card.Red:Protection from red
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.Red | ValidTarget$ Player | ReplaceWith$ DBPlusOne | Description$ If a red source would deal damage to a player, it deals that much damage plus 1 to that player instead.
+SVar:DBPlusOne:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ DmgPlus
+SVar:DmgPlus:ReplaceCount$DamageAmount/Plus.1
+Oracle:Protection from red\nIf a red source would deal damage to a player, it deals that much damage plus 1 to that player instead.

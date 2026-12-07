@@ -1,0 +1,9 @@
+Name:Brotherhood Outcast
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBReturn,DBShield
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Aura.YouOwn+cmcLE3,Equipment.YouOwn+cmcLE3 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target Aura or Equipment card with mana value 3 or less from your graveyard to the battlefield.
+SVar:DBShield:DB$ PutCounter | ValidTgts$ Creature | CounterType$ SHIELD | CounterNum$ 1 | SpellDescription$ Put a shield counter on target creature.
+Oracle:When this creature enters, choose one —\n• Return target Aura or Equipment card with mana value 3 or less from your graveyard to the battlefield.\n• Put a shield counter on target creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

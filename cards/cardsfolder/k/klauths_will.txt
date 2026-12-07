@@ -1,0 +1,10 @@
+Name:Klauth's Will
+ManaCost:X R R G
+Types:Instant
+A:SP$ Charm | Choices$ DBDmg,DBDestroy | CharmNum$ N | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.withoutFlying | NumDmg$ X | SpellDescription$ Klauth's Will deals X damage to each creature without flying.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target artifacts and/or enchantments | SpellDescription$ Destroy up to X target artifacts and/or enchantments.
+SVar:X:Count$xPaid
+SVar:N:Count$Compare Y GE1.2.1
+SVar:Y:Count$Valid Card.IsCommander+YouCtrl
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Breathe Flame — Klauth's Will deals X damage to each creature without flying.\n• Smash Relics — Destroy up to X target artifacts and/or enchantments.

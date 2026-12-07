@@ -1,0 +1,9 @@
+Name:Perilous Iteration
+ManaCost:R G
+Types:Sorcery
+A:SP$ Seek | Type$ Card.cmcLE2 | Num$ 1 | RememberFound$ True | SubAbility$ DBSeek2 | SpellDescription$ Seek a card with mana value 2 or less and a card with mana value 3 or greater. Discard those cards at the beginning of your next turn's end step.
+SVar:DBSeek2:DB$ Seek | Type$ Card.cmcGE3 | Num$ 1 | RememberFound$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | NextTurn$ True | RememberObjects$ Remembered | Execute$ TrigDiscard | TriggerDescription$ Discard those cards at the beginning of your next turn's end step. | SubAbility$ DBCleanup
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Defined | DefinedCards$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Seek a card with mana value 2 or less and a card with mana value 3 or greater. Discard those cards at the beginning of your next turn's end step.

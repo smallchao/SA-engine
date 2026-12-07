@@ -1,0 +1,9 @@
+Name:Errand-Rider of Gondor
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card. Then if you don't control a legendary creature, put a card from your hand on the bottom of your library.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Origin$ Hand | Destination$ Library | LibraryPosition$ -1 | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | ConditionCheckSVar$ L | ConditionSVarCompare$ EQ0
+SVar:L:Count$Valid Creature.Legendary+YouCtrl
+Oracle:When this creature enters, draw a card. Then if you don't control a legendary creature, put a card from your hand on the bottom of your library.

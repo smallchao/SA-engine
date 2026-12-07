@@ -1,0 +1,17 @@
+Name:Sundering Eruption
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Land | TgtPrompt$ Select target land | SubAbility$ DBSearch | SpellDescription$ Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle. Creatures without flying can't block this turn.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | Tapped$ True | DefinedPlayer$ TargetedController | Chooser$ TargetedController | Optional$ True | Shuffle$ True | SubAbility$ DBCant
+SVar:DBCant:DB$ Effect | StaticAbilities$ STCantBlock
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Creature.withoutFlying | EffectZone$ Command | Description$ Creatures without flying can't block this turn.
+AlternateMode:Modal
+Oracle:Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle. Creatures without flying can't block this turn.
+ALTERNATE
+Name:Volcanic Fissure
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ R | SpellDescription$ Add {R}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {R}.

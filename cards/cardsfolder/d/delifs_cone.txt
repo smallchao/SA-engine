@@ -1,0 +1,10 @@
+Name:Delif's Cone
+ManaCost:0
+Types:Artifact
+A:AB$ Effect | Cost$ T Sac<1/CARDNAME> | ValidTgts$ Creature.YouCtrl | RememberObjects$ Targeted | Triggers$ TrigUnblocked | SpellDescription$ This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.
+SVar:TrigUnblocked:Mode$ AttackerUnblocked | ValidCard$ Card.IsRemembered | OptionalDecider$ You | Execute$ DBGain | TriggerDescription$ When target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBNoDamage
+SVar:X:Remembered$CardPower
+SVar:DBNoDamage:DB$ Effect | RememberObjects$ TriggeredAttacker | StaticAbilities$ STNoDamage
+SVar:STNoDamage:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ This creature assigns no combat damage this turn.
+Oracle:{T}, Sacrifice this artifact: This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.

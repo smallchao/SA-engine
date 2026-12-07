@@ -1,0 +1,10 @@
+Name:Elixir
+ManaCost:1
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ ChangeZoneAll | Cost$ 5 T Exile<1/CARDNAME> | ChangeType$ Card.nonLand+YouOwn | Origin$ Graveyard | Destination$ Library | Shuffle$ True | RememberChanged$ True | SubAbility$ DBGain | SpellDescription$ Shuffle all nonland cards from your graveyard into your library. You gain life equal to the number of cards shuffled into your library this way.
+SVar:DBGain:DB$ GainLife | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This artifact enters tapped.\n{5}, {T}, Exile this artifact: Shuffle all nonland cards from your graveyard into your library. You gain life equal to the number of cards shuffled into your library this way.

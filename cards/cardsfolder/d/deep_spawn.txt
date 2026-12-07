@@ -1,0 +1,11 @@
+Name:Deep Spawn
+ManaCost:5 U U U
+Types:Creature Homarid
+PT:6/6
+K:Trample
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you mill two cards.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ Mill<2> | UnlessPayer$ You
+A:AB$ Pump | Cost$ U | Defined$ Self | KW$ Shroud | SubAbility$ DBNoUntap | SpellDescription$ This creature gains shroud until end of turn and doesn't untap during your next untap step. Tap this creature.
+SVar:DBNoUntap:DB$ Pump | Defined$ Self | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Self
+Oracle:Trample\nAt the beginning of your upkeep, sacrifice this creature unless you mill two cards.\n{U}: This creature gains shroud until end of turn and doesn't untap during your next untap step. Tap this creature. (A creature with shroud can't be the target of spells or abilities.)

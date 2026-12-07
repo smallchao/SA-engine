@@ -1,0 +1,9 @@
+Name:Escape Protocol
+ManaCost:1 U
+Types:Enchantment
+T:Mode$ Cycled | ValidCard$ Card.YouOwn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you cycle a card, you may pay {1}. When you do, exile target artifact or creature you control, then return it to the battlefield under its owner's control.
+SVar:TrigPay:DB$ ImmediateTrigger | Execute$ TrigFlicker | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | TriggerDescription$ When you do, exile target artifact or creature you control, then return it to the battlefield under its owner's control.
+SVar:TrigFlicker:DB$ ChangeZone | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | TgtPrompt$ Select target artifact or creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cycle a card, you may pay {1}. When you do, exile target artifact or creature you control, then return it to the battlefield under its owner's control.

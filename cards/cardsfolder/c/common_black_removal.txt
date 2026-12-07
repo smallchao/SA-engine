@@ -1,0 +1,12 @@
+Name:Common Black Removal
+ManaCost:2 B B
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature | AlwaysRemember$ True | RememberLKI$ True | SubAbility$ DBCharm | SpellDescription$ Choose one. Destroy target creature, then —
+SVar:DBCharm:DB$ Charm | Choices$ DBFood,DBTreasure,DBMenace,DBMill
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SpellDescription$ Create a Food token.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBMenace:DB$ PutCounter | Choices$ Creature.YouCtrl | CounterType$ Menace | CounterNum$ 1 | SpellDescription$ Put a menace counter on a creature you control.
+SVar:DBMill:DB$ Mill | Defined$ RememberedController | NumCards$ P | SubAbility$ DBCleanup | SpellDescription$ That creature's controller mills cards equal to its power.
+SVar:P:RememberedLKI$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one. Destroy target creature, then —\n• Create a Food token.\n• Create a Treasure token.\n• Put a menace counter on a creature you control.\n• That creature's controller mills cards equal to its power.

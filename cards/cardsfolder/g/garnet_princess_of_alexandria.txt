@@ -1,0 +1,10 @@
+Name:Garnet, Princess of Alexandria
+ManaCost:G W
+Types:Legendary Creature Human Noble Cleric
+PT:2/2
+K:Lifelink
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever Garnet attacks, you may remove a lore counter from each of any number of Sagas you control. Put a +1/+1 counter on Garnet for each lore counter removed this way.
+SVar:TrigRemove:DB$ RemoveCounter | Choices$ Saga.YouCtrl | ChoiceOptional$ True | CounterType$ LORE | CounterNum$ 1 | RememberAmount$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$RememberedNumber
+Oracle:Lifelink\nWhenever Garnet attacks, you may remove a lore counter from each of any number of Sagas you control. Put a +1/+1 counter on Garnet for each lore counter removed this way.

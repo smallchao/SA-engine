@@ -1,0 +1,11 @@
+Name:Archelos, Lagoon Mystic
+ManaCost:1 B G U
+Types:Legendary Creature Turtle Shaman
+PT:2/4
+R:Event$ Moved | ValidCard$ Permanent.Other | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTap | CheckSVar$ ArchTapped | SVarCompare$ GE1 | Description$ As long as Archelos is tapped, other permanents enter tapped.
+SVar:ETBTap:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+SVar:ArchTapped:Count$Valid Card.Self+tapped
+R:Event$ Moved | ValidCard$ Permanent.Other | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBUntap | CheckSVar$ ArchUntapped | SVarCompare$ GE1 | Description$ As long as Archelos is untapped, other permanents enter untapped.
+SVar:ETBUntap:DB$ Untap | Defined$ ReplacedCard | ETB$ True
+SVar:ArchUntapped:Count$Valid Card.Self+untapped
+Oracle:As long as Archelos is tapped, other permanents enter tapped.\nAs long as Archelos is untapped, other permanents enter untapped.

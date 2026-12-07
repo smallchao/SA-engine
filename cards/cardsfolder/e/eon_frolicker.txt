@@ -1,0 +1,10 @@
+Name:Eon Frolicker
+ManaCost:2 U U
+Types:Creature Elemental Otter
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigTurn | TriggerDescription$ When this creature enters, if you cast it, target opponent takes an extra turn after this one. Until your next turn, you and planeswalkers you control gain protection from that player.
+SVar:TrigTurn:DB$ AddTurn | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumTurns$ 1 | SubAbility$ DBProtYou
+SVar:DBProtYou:DB$ Pump | Defined$ You | KW$ Protection:Player.PlayerUID_ChosenPlayerUID:that player | DefinedKW$ Targeted | Duration$ UntilYourNextTurn | SubAbility$ DBProtPW
+SVar:DBProtPW:DB$ Pump | Defined$ Valid Planeswalker.YouCtrl | KW$ Protection:Player.PlayerUID_ChosenPlayerUID:that player | DefinedKW$ Targeted | Duration$ UntilYourNextTurn
+Oracle:Flying\nWhen this creature enters, if you cast it, target opponent takes an extra turn after this one. Until your next turn, you and planeswalkers you control gain protection from that player. (You and planeswalkers you control can't be targeted, dealt damage, or enchanted by anything controlled by that player.)

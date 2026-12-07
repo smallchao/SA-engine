@@ -1,0 +1,10 @@
+Name:Carnage Interpreter
+ManaCost:1 BR BR
+Types:Creature Devil Detective
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, discard your hand, then investigate four times.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBInvestigate
+SVar:DBInvestigate:DB$ Investigate | Num$ 4
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddToughness$ 2 | AddKeyword$ Menace | CheckSVar$ X | SVarCompare$ LE1 | Description$ As long as you have one or fewer cards in hand, this creature gets +2/+2 and has menace.
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:When this creature enters, discard your hand, then investigate four times. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\nAs long as you have one or fewer cards in hand, this creature gets +2/+2 and has menace.

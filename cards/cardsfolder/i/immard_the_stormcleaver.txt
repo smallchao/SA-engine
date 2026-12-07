@@ -1,0 +1,15 @@
+Name:Immard, the Stormcleaver
+ManaCost:1 U R W
+Types:Legendary Creature Human Soldier
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ Whenever Immard, the Stormcleaver enters or attacks, put a charge counter on it or remove one from it. When you remove a counter this way, choose one —
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoice | Secondary$ True | TriggerDescription$ Whenever Immard, the Stormcleaver enters or attacks, put a charge counter on it or remove one from it. When you remove a counter this way, choose one —
+SVar:TrigChoice:DB$ GenericChoice | Defined$ You | Choices$ DBPut,DBRemove
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | SpellDescription$ Put a charge counter on it
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBReflex | SpellDescription$ Remove a charge counter from it
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ TrigCharm | TriggerDescription$ When you remove a counter this way, choose one — | SubAbility$ DBCleanup
+SVar:TrigCharm:DB$ Charm | Choices$ DBDmg,DBLife
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 4 | SpellDescription$ Immard deals 4 damage to any target.
+SVar:DBLife:DB$ Pump | Defined$ Self | KW$ Lifelink & Indestructible | SpellDescription$ Immard gains lifelink and indestructible until end of turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever Immard, the Stormcleaver enters or attacks, put a charge counter on it or remove one from it. When you remove a counter this way, choose one —\n• Immard deals 4 damage to any target.\n• Immard gains lifelink and indestructible until end of turn.

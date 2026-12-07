@@ -1,0 +1,9 @@
+Name:Pick the Brain
+ManaCost:2 B
+Types:Sorcery
+A:SP$ RevealHand | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBExile | SpellDescription$ Target opponent reveals their hand. You choose a nonland card from it and exile that card.
+SVar:DBExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Targeted | Chooser$ You | ChangeType$ Card.nonLand | ChangeNum$ 1 | Hidden$ True | RememberChanged$ True | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 99 | DefinedPlayer$ Targeted | Chooser$ You | Condition$ Delirium | SubAbility$ DBShuffle | StackDescription$ Delirium — If there are four or more card types among cards in your graveyard, search that player's graveyard, hand, and library for any number of cards with the same name as the exiled card, exile those cards, then that player shuffles.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | Condition$ Delirium | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent reveals their hand. You choose a nonland card from it and exile that card.\nDelirium — If there are four or more card types among cards in your graveyard, search that player's graveyard, hand, and library for any number of cards with the same name as the exiled card, exile those cards, then that player shuffles.

@@ -1,0 +1,11 @@
+Name:Bronzebeak Foragers
+ManaCost:3 W
+Types:Creature Dinosaur
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, for each opponent, exile up to one target nonland permanent that player controls until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+OppCtrl | TargetsForEachPlayer$ True | TargetMin$ 0 | TargetMax$ OneEach | TgtPrompt$ Select up to one target nonland permanent each opponent controls | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:OneEach:PlayerCountOpponents$Amount
+A:AB$ ChangeZone | Cost$ X W | ValidTgts$ Card.ExiledWithSource+cmcEQX | TgtZone$ Exile | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBGain | SpellDescription$ Put target card with mana value X exiled with this creature into its owner's graveyard. You gain X life.
+SVar:X:Count$xPaid
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+Oracle:When this creature enters, for each opponent, exile up to one target nonland permanent that player controls until this creature leaves the battlefield.\n{X}{W}: Put target card with mana value X exiled with this creature into its owner's graveyard. You gain X life.

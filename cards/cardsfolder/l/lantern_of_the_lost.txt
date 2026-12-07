@@ -1,0 +1,8 @@
+Name:Lantern of the Lost
+ManaCost:1
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this artifact enters, exile target card from a graveyard.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TgtPrompt$ Select target card in a graveyard | Origin$ Graveyard | Destination$ Exile
+A:AB$ ChangeZoneAll | Cost$ 1 T Exile<1/CARDNAME> | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBDraw | SpellDescription$ Exile all cards from all graveyards, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:When this artifact enters, exile target card from a graveyard.\n{1}, {T}, Exile this artifact: Exile all cards from all graveyards, then draw a card.

@@ -1,0 +1,9 @@
+Name:Goblin Savant
+ManaCost:2
+Types:Artifact Creature Goblin Wizard
+PT:2/1
+A:AB$ Dig | Cost$ T | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBMayPlay | SpellDescription$ Exile the top card of your library. If that card is a Goblin or an artifact card, you may play it this turn.
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered+Goblin,Card.IsRemembered+Artifact | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Exile the top card of your library. If that card is a Goblin or an artifact card, you may play it this turn.

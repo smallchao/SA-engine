@@ -1,0 +1,10 @@
+Name:Regal Behemoth
+ManaCost:4 G G
+Types:Creature Dinosaur
+PT:5/5
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this creature enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ TapsForMana | ValidCard$ Land.YouCtrl | Static$ True | IsPresent$ Player.You+isMonarch | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever you tap a land for mana while you're the monarch, add an additional one mana of any color.
+SVar:TrigMana:DB$ Mana | Produced$ Any | Amount$ 1
+Oracle:Trample\nWhen this creature enters, you become the monarch.\nWhenever you tap a land for mana while you're the monarch, add an additional one mana of any color.

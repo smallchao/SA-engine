@@ -1,0 +1,8 @@
+Name:Leeches
+ManaCost:1 W W
+Types:Sorcery
+A:SP$ RemoveCounter | ValidTgts$ Player | CounterType$ Poison | CounterNum$ All | RememberRemoved$ True | SubAbility$ DBDamage | SpellDescription$ Target player loses all poison counters. CARDNAME deals that much damage to that player.
+SVar:DBDamage:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player loses all poison counters. Leeches deals that much damage to that player.

@@ -1,0 +1,9 @@
+Name:Bygone Marvels
+ManaCost:G G
+Types:Sorcery
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ X | SVarCompare$ GE8 | Execute$ TrigCopy | TriggerDescription$ Descend 8 — When you cast this spell, if there are eight or more permanent cards in your graveyard, copy this spell twice. You may choose new targets for the copies.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ 2 | MayChooseTarget$ True
+SVar:X:Count$ValidGraveyard Permanent.YouOwn
+A:SP$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBExile | SpellDescription$ Return target permanent card from your graveyard to your hand. Exile Bygone Marvels.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Descend 8 — When you cast this spell, if there are eight or more permanent cards in your graveyard, copy this spell twice. You may choose new targets for the copies.\nReturn target permanent card from your graveyard to your hand. Exile Bygone Marvels.

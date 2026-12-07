@@ -1,0 +1,9 @@
+Name:Zidane, Tantalus Thief
+ManaCost:3 R W
+Types:Legendary Creature Human Mutant Scout
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When Zidane enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains lifelink and haste until end of turn.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Creature.OppCtrl | LoseControl$ EOT | Untap$ True | AddKWs$ Lifelink & Haste
+T:Mode$ ChangesController | ValidCard$ Permanent.OppCtrl | ValidOriginalController$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever an opponent gains control of a permanent from you, you create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:When Zidane enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains lifelink and haste until end of turn.\nWhenever an opponent gains control of a permanent from you, you create a Treasure token.

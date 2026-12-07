@@ -1,0 +1,10 @@
+Name:Detention Sphere
+ManaCost:1 W U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, you may exile target nonland permanent not named Detention Sphere and all other permanents with the same name as that permanent.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+!namedDetention_Sphere | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBExileSame
+SVar:DBExileSame:DB$ ChangeZoneAll | ChangeType$ Permanent.sharesNameWith Remembered | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this enchantment leaves the battlefield, return the exiled cards to the battlefield under their owner's control.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this enchantment enters, you may exile target nonland permanent not named Detention Sphere and all other permanents with the same name as that permanent.\nWhen this enchantment leaves the battlefield, return the exiled cards to the battlefield under their owner's control.

@@ -1,0 +1,11 @@
+Name:Eloren Wilds
+ManaCost:no cost
+Types:Plane Shandalar
+T:Mode$ TapsForMana | ValidCard$ Permanent | Static$ True | TriggerZones$ Command | Execute$ TrigMana | TriggerDescription$ Whenever a player taps a permanent for mana, that player adds one mana of any type that permanent produced.
+SVar:TrigMana:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ TriggeredCardController
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCant | TriggerDescription$ Whenever chaos ensues, target player can't cast spells until a player planeswalks.
+SVar:TrigCant:DB$ Effect | ValidTgts$ Player | TgtPrompt$ Select target player | Duration$ Permanent | RememberObjects$ Targeted | StaticAbilities$ STCant | Triggers$ TrigExpire
+SVar:STCant:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player.IsRemembered | EffectZone$ Command | Description$ This player can't cast spells until a player planeswalks.
+SVar:TrigExpire:Mode$ PlaneswalkedFrom | ValidCard$ Plane | TriggerZones$ Command | Execute$ DBExpire | TriggerDescription$ Until a player planeswalks.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Whenever a player taps a permanent for mana, that player adds one mana of any type that permanent produced.\nWhenever chaos ensues, target player can't cast spells until a player planeswalks.

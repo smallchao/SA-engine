@@ -1,0 +1,9 @@
+Name:Reborn Hero
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:2/2
+K:Vigilance
+S:Mode$ Continuous | Affected$ Card.Self | AddTrigger$ DiesTrig | Condition$ Threshold | Description$ Threshold — As long as there are seven or more cards in your graveyard, this creature has "When this creature dies, you may pay {W}{W}. If you do, return this card to the battlefield under your control."
+SVar:DiesTrig:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBReturn | TriggerDescription$ When this creature dies, you may pay {W}{W}. If you do, return this card to the battlefield under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | UnlessCost$ W W | UnlessSwitched$ True | UnlessPayer$ You
+Oracle:Vigilance\nThreshold — As long as there are seven or more cards in your graveyard, this creature has "When this creature dies, you may pay {W}{W}. If you do, return this card to the battlefield under your control."

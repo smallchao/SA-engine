@@ -1,0 +1,12 @@
+Name:Rush of Dread
+ManaCost:1 B B
+Types:Sorcery
+K:Spree
+A:SP$ Charm | Choices$ DBSac,DBDiscard,DBLose | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBSac:DB$ Sacrifice | ModeCost$ 1 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | SacValid$ Creature | Amount$ X | SpellDescription$ Target opponent sacrifices half the creatures they control of their choice, rounded up.
+SVar:DBDiscard:DB$ Discard | ModeCost$ 2 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ Y | Mode$ TgtChoose | SpellDescription$ Target opponent discards half the cards in their hand, rounded up.
+SVar:DBLose:DB$ LoseLife | ModeCost$ 2 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | LifeAmount$ Z | SpellDescription$ Target opponent loses half their life, rounded up.
+SVar:X:Count$Valid Creature.TargetedPlayerCtrl/HalfUp
+SVar:Y:TargetedPlayer$CardsInHand/HalfUp
+SVar:Z:TargetedPlayer$LifeTotal/HalfUp
+Oracle:Spree (Choose one or more additional costs.)\n+ {1} — Target opponent sacrifices half the creatures they control of their choice, rounded up.\n+ {2} — Target opponent discards half the cards in their hand, rounded up.\n+ {2} — Target opponent loses half their life, rounded up.

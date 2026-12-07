@@ -1,0 +1,8 @@
+Name:Sacred Boon
+ManaCost:1 W
+Types:Instant
+A:SP$ PreventDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | Amount$ 3 | PreventionSubAbility$ DBLater | ShieldEffectTarget$ Targeted | SpellDescription$ Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.
+SVar:DBLater:DB$ Effect | RememberObjects$ ShieldEffectTarget | Triggers$ TrigEnd | Duration$ EndOfTurn
+SVar:TrigEnd:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Command | Execute$ DBCounter | TriggerDescription$ At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P0P1 | CounterNum$ PreventedDamage
+Oracle:Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.

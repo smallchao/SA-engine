@@ -1,0 +1,9 @@
+Name:Glaring Spotlight
+ManaCost:1
+Types:Artifact
+S:Mode$ IgnoreHexproof | ValidEntity$ Creature.OppCtrl | Activator$ You | Description$ Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.
+A:AB$ PumpAll | Cost$ 3 Sac<1/CARDNAME> | ValidCards$ Creature.YouCtrl | KW$ Hexproof | RememberPumped$ True | SubAbility$ DBEffect | SpellDescription$ Creatures you control gain hexproof until end of turn and can't be blocked this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STUnblockable | SubAbility$ DBCleanup
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Those creatures can't be blocked this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.\n{3}, Sacrifice this artifact: Creatures you control gain hexproof until end of turn and can't be blocked this turn.

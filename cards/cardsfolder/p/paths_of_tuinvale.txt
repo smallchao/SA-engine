@@ -1,0 +1,12 @@
+Name:Paths of Tuinvale
+ManaCost:1 U
+Types:Instant
+A:SP$ Charm | Choices$ DBOwn,DBOpp | MinCharmNum$ 1 | CharmNum$ 2 | SpellDescription$ Choose one or both —
+SVar:DBOwn:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBLess | SpellDescription$ Return target creature you control to its owner's hand. That card perpetually gains "This spell costs {1} less to cast."
+SVar:DBLess:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | staticAbilities$ STReduce | SubAbility$ DBCleanup
+SVar:DBOpp:DB$ ChangeZone | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBMore | SpellDescription$ Return target creature you don't control to its owner's hand. That card perpetually gains "This spell costs {1} more to cast."
+SVar:DBMore:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | staticAbilities$ STRaise | SubAbility$ DBCleanup
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+SVar:STRaise:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} more to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one or both —\n• Return target creature you control to its owner's hand. That card perpetually gains "This spell costs {1} less to cast."\n• Return target creature you don't control to its owner's hand. That card perpetually gains "This spell costs {1} more to cast."

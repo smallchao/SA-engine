@@ -1,0 +1,15 @@
+Name:Agyrem
+ManaCost:no cost
+Types:Plane Ravnica
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.White | TriggerZones$ Command | Execute$ TrigWhite | TriggerDescription$ Whenever a white creature dies, return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:TrigWhite:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredCard | Execute$ DBReturnBF | TriggerDescription$ Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DBReturnBF:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonWhite | TriggerZones$ Command | Execute$ TrigNonWhite | TriggerDescription$ Whenever a nonwhite creature dies, return it to its owner's hand at the beginning of the next end step.
+SVar:TrigNonWhite:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredCard | Execute$ DBReturnHand | TriggerDescription$ Return it to its owner's hand at the beginning of the next end step.
+SVar:DBReturnHand:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Hand
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, creatures can't attack you until a player planeswalks.
+SVar:TrigChaos:DB$ Effect | Duration$ Permanent | StaticAbilities$ STCantAttack | Triggers$ TrigExpire
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Creature | Target$ You | EffectZone$ Command | Description$ Creatures can't attack you until a player planeswalks.
+SVar:TrigExpire:Mode$ PlaneswalkedFrom | ValidCard$ Plane | TriggerZones$ Command | Execute$ DBExpire | TriggerDescription$ Until a player planeswalks.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Whenever a white creature dies, return it to the battlefield under its owner's control at the beginning of the next end step.\nWhenever a nonwhite creature dies, return it to its owner's hand at the beginning of the next end step.\nWhenever chaos ensues, creatures can't attack you until a player planeswalks.

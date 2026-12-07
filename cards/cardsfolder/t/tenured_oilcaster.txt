@@ -1,0 +1,11 @@
+Name:Tenured Oilcaster
+ManaCost:3 B
+Types:Creature Phyrexian Wizard
+PT:2/4
+K:Menace
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 3 | CheckSVar$ X | SVarCompare$ GE1 | Description$ This creature gets +3/+0 as long as an opponent has eight or more cards in their graveyard.
+SVar:X:PlayerCountOpponents$HasPropertyHasCardsInGraveyard_Card_GE8
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever this creature attacks or blocks, each player mills a card.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 1
+T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | Secondary$ True | TriggerDescription$ Whenever this creature attacks or blocks, each player mills a card.
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nThis creature gets +3/+0 as long as an opponent has eight or more cards in their graveyard.\nWhenever this creature attacks or blocks, each player mills a card.

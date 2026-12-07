@@ -1,0 +1,11 @@
+Name:Kappa Tech-Wrecker
+ManaCost:1 G
+Types:Creature Turtle Ninja
+PT:1/3
+K:Ninjutsu:1 G
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | Description$ This creature enters with a deathtouch counter on it.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ Deathtouch | CounterNum$ 1 | ETB$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigPay | TriggerDescription$ Whenever this creature deals combat damage to a player, you may remove a deathtouch counter from it. When you do, exile target artifact or enchantment that player controls.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ SubCounter<1/DEATHTOUCH> | Execute$ TrigExile | TriggerDescription$ When you do, exile target artifact or enchantment that player controls.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Artifact.ControlledBy TriggeredTarget,Enchantment.ControlledBy TriggeredTarget | Origin$ Battlefield | Destination$ Exile
+Oracle:Ninjutsu {1}{G}\nThis creature enters with a deathtouch counter on it.\nWhenever this creature deals combat damage to a player, you may remove a deathtouch counter from it. When you do, exile target artifact or enchantment that player controls.

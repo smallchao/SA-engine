@@ -1,0 +1,11 @@
+Name:Unidentified Hovership
+ManaCost:1 W W
+Types:Artifact Vehicle
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this Vehicle enters, exile up to one target creature with toughness 5 or less.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.toughnessLE5 | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigDread | TriggerDescription$ When this Vehicle leaves the battlefield, the exiled card's owner manifests dread.
+SVar:TrigDread:DB$ ManifestDread | DefinedPlayer$ RememberedOwner | ConditionDefined$ Remembered | ConditionPresent$ Card
+K:Crew:1
+Oracle:Flying\nWhen this Vehicle enters, exile up to one target creature with toughness 5 or less.\nWhen this Vehicle leaves the battlefield, the exiled card's owner manifests dread.\nCrew 1

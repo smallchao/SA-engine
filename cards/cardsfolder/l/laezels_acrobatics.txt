@@ -1,0 +1,11 @@
+Name:Lae'zel's Acrobatics
+ManaCost:3 W
+Types:Instant
+A:SP$ ChangeZoneAll | ChangeType$ Creature.nonToken+YouCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBRoll | SpellDescription$ Exile all nontoken creatures you control, then roll a d20.
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBDelay,10-20:DBNow | SubAbility$ DBCleanup
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBReturn | TriggerDescription$ Return those cards to the battlefield under their owner's control at the beginning of the next end step. | SpellDescription$ 1—9 | Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBNow:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBAgain | SpellDescription$ 10—20 | Return those cards to the battlefield under their owner's control, then exile them again. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+SVar:DBAgain:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBDelay
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all nontoken creatures you control, then roll a d20.\n1—9 | Return those cards to the battlefield under their owner's control at the beginning of the next end step.\n10—20 | Return those cards to the battlefield under their owner's control, then exile them again. Return those cards to the battlefield under their owner's control at the beginning of the next end step.

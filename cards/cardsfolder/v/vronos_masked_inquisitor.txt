@@ -1,0 +1,12 @@
+Name:Vronos, Masked Inquisitor
+ManaCost:3 U U
+Types:Legendary Planeswalker Vronos
+Loyalty:5
+A:AB$ DelayedTrigger | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Planeswalker.Other+YouCtrl | TgtPrompt$ Select up to two other target planeswalkers you control | TargetMin$ 0 | TargetMax$ 2 | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | Execute$ DBPhase | SpellDescription$ Up to two other target planeswalkers you control phase out at the beginning of the next end step.
+SVar:DBPhase:DB$ Phases | Defined$ DelayTriggerRemembered
+A:AB$ ChangeZone | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select up to one target nonland permanent each opponent controls | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Hand | SpellDescription$ For each opponent, return up to one target nonland permanent that player controls to its owner's hand.
+SVar:X:PlayerCountOpponents$Amount
+A:AB$ Animate | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact.YouCtrl | TgtPrompt$ Select target artifact you control | Power$ 9 | Toughness$ 9 | Types$ Artifact,Creature,Construct | Keywords$ Vigilance & Indestructible | Duration$ Permanent | SubAbility$ DBUnblock | SpellDescription$ Target artifact you control becomes a 9/9 Construct artifact creature and gains vigilance, indestructible, and "This creature can't be blocked."
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STUnblock | Duration$ Permanent
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command
+Oracle:[+1]: Up to two other target planeswalkers you control phase out at the beginning of the next end step. (Treat them and anything attached to them as though they don't exist until your next turn.)\n[−2]: For each opponent, return up to one target nonland permanent that player controls to its owner's hand.\n[−7]: Target artifact you control becomes a 9/9 Construct artifact creature and gains vigilance, indestructible, and "This creature can't be blocked."

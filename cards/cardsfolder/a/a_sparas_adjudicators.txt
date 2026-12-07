@@ -1,0 +1,11 @@
+Name:A-Spara's Adjudicators
+ManaCost:2 G W U
+Types:Creature Cat Citizen
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLock | TriggerDescription$ When Spara's Adjudicators enters, target creature an opponent controls can't attack or block until your next turn.
+SVar:TrigLock:DB$ Pump | ValidTgts$ Creature.OppCtrl | KW$ HIDDEN CARDNAME can't attack or block. | Duration$ UntilYourNextTurn
+A:AB$ Effect | ActivationZone$ Hand | Cost$ 1 ExileFromHand<1/CARDNAME> | ValidTgts$ Land | RememberObjects$ Targeted | StaticAbilities$ STMana,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {G}, {W}, or {U}" until Spara's Adjudicators is cast from exile. You may cast Spara's Adjudicators for as long as it remains exiled.
+SVar:STMana:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.OriginalHost+inZoneExile | PresentZone$ Exile
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo G W U | SpellDescription$ Add {G}, {W}, or {U}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.OriginalHost | AffectedZone$ Exile | MayPlay$ True
+Oracle:When Spara's Adjudicators enters, target creature an opponent controls can't attack or block until your next turn.\n{1}, Exile Spara's Adjudicators from your hand: Target land gains "{T}: Add {G}, {W}, or {U}" until Spara's Adjudicators is cast from exile. You may cast Spara's Adjudicators for as long as it remains exiled.

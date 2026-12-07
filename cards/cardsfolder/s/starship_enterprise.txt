@@ -1,0 +1,12 @@
+Name:Starship Enterprise
+ManaCost:5
+Types:Legendary Artifact Spacecraft
+PT:4/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Landfall — Whenever a land you control enters, put four charge counters on Starship Enterprise.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 4
+K:Station:16
+S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Card.counters_GE16_CHARGE | AddType$ Creature | AddKeyword$ Flying | AddTrigger$ EnterpriseTrig | Description$ STATION 16+ Flying. Whenever Starship Enterprise deals combat damage to a player, draw that many cards.
+SVar:EnterpriseTrig:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ EnterpriseDraw | TriggerDescription$ Whenever Starship Enterprise deals combat damage to a player, draw that many cards.
+SVar:EnterpriseDraw:DB$ Draw | NumCards$ EnterpriseX
+SVar:EnterpriseX:TriggerCount$DamageAmount
+Oracle:Landfall — Whenever a land you control enters, put four charge counters on Starship Enterprise.\nStation\nSTATION 16+\nFlying\nWhenever Starship Enterprise deals combat damage to a player, draw that many cards.

@@ -1,0 +1,10 @@
+Name:Cyclops Gladiator
+ManaCost:1 R R R
+Types:Creature Cyclops Warrior
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever this creature attacks, you may have it deal damage equal to its power to target creature defending player controls. If you do, that creature deals damage equal to its power to this creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls | DamageSource$ Self | NumDmg$ X | SubAbility$ DBBack
+SVar:DBBack:DB$ DealDamage | Defined$ Self | DamageSource$ Targeted | NumDmg$ Y
+SVar:X:Count$CardPower
+SVar:Y:Targeted$CardPower
+Oracle:Whenever this creature attacks, you may have it deal damage equal to its power to target creature defending player controls. If you do, that creature deals damage equal to its power to this creature.

@@ -1,0 +1,9 @@
+Name:Against All Odds
+ManaCost:3 W
+Types:Sorcery
+A:SP$ Charm | Choices$ DBBlink,DBReturn | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBBlink:DB$ ChangeZone | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | TgtPrompt$ Select target artifact or creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack | SpellDescription$ Exile target artifact or creature you control, then return it to the battlefield under its owner's control.
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Artifact.YouOwn+cmcLE3,Creature.YouOwn+cmcLE3 | TgtPrompt$ Select target artifact or creature card with mana value 3 or less in your graveyard | SpellDescription$ Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield.
+Oracle:Choose one or both —\n• Exile target artifact or creature you control, then return it to the battlefield under its owner's control.\n• Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield.

@@ -1,0 +1,9 @@
+Name:Creeping Crystal Coating
+ManaCost:2 G
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddToughness$ 3 | AddTrigger$ TrigFood | Description$ Enchanted creature gets +0/+3 and has "Whenever this creature attacks, create a Food token." (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+SVar:TrigFood:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBFood | TriggerDescription$ Whenever this creature attacks, create a Food token.
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+Oracle:Flash\nEnchant creature\nEnchanted creature gets +0/+3 and has "Whenever this creature attacks, create a Food token." (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")

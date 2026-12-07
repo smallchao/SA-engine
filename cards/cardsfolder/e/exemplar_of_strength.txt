@@ -1,0 +1,12 @@
+Name:Exemplar of Strength
+ManaCost:1 G
+Types:Creature Human Warrior
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put three -1/-1 counters on target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ M1M1 | CounterNum$ 3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever this creature attacks, remove a -1/-1 counter from it. If you do, you gain 1 life.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | ConditionCheckSVar$ Z | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Z:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, put three -1/-1 counters on target creature you control.\nWhenever this creature attacks, remove a -1/-1 counter from it. If you do, you gain 1 life.

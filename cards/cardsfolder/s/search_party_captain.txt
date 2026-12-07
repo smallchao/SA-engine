@@ -1,0 +1,9 @@
+Name:Search Party Captain
+ManaCost:3 W
+Types:Creature Human Soldier
+PT:2/2
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each creature you attacked with this turn.
+SVar:X:Count$AttackersDeclared
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:This spell costs {1} less to cast for each creature you attacked with this turn.\nWhen this creature enters, draw a card.

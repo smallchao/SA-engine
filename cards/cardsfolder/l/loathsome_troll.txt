@@ -1,0 +1,9 @@
+Name:Loathsome Troll
+ManaCost:3 G G
+Types:Creature Troll
+PT:6/2
+A:AB$ RollDice | Cost$ 3 G | ActivationZone$ Graveyard | Sides$ 20 | ResultSubAbilities$ 1-9:DBTop,10-19:DBHand,20:DBBattlefield | SpellDescription$ Roll a d20. Activate only if this card is in your graveyard.
+SVar:DBTop:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | SpellDescription$ 1-9 | Put this card on top of your library.
+SVar:DBHand:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand | SpellDescription$ 10-19 | Return this card to your hand.
+SVar:DBBattlefield:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | SpellDescription$ 20 | Return this card to the battlefield tapped.
+Oracle:{3}{G}: Roll a d20. Activate only if this card is in your graveyard.\n1—9 | Put this card on top of your library.\n10—19 | Return this card to your hand.\n20 | Return this card to the battlefield tapped.

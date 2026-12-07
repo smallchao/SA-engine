@@ -1,0 +1,7 @@
+Name:Drudge Spell
+ManaCost:B B
+Types:Enchantment
+A:AB$ Token | Cost$ B ExileFromGrave<2/Creature> | TokenAmount$ 1 | TokenScript$ b_1_1_skeleton_regen | TokenOwner$ You | SpellDescription$ Create a 1/1 black Skeleton creature token. It has "{B}: Regenerate this token."
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this enchantment leaves the battlefield, destroy all Skeleton tokens. They can't be regenerated.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Skeleton.token | NoRegen$ True
+Oracle:{B}, Exile two creature cards from your graveyard: Create a 1/1 black Skeleton creature token. It has "{B}: Regenerate this token."\nWhen this enchantment leaves the battlefield, destroy all Skeleton tokens. They can't be regenerated.

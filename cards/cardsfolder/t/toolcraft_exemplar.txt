@@ -1,0 +1,8 @@
+Name:Toolcraft Exemplar
+ManaCost:W
+Types:Creature Dwarf Artificer
+PT:1/1
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Artifact.YouCtrl | Execute$ TrigPump | TriggerDescription$ At the beginning of combat on your turn, if you control an artifact, this creature gets +2/+1 until end of turn. If you control three or more artifacts, it also gains first strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +2 | NumDef$ +1 | SubAbility$ DBFirst
+SVar:DBFirst:DB$ Pump | Defined$ Self | KW$ First Strike | ConditionPresent$ Artifact.YouCtrl | ConditionCompare$ GE3
+Oracle:At the beginning of combat on your turn, if you control an artifact, this creature gets +2/+1 until end of turn. If you control three or more artifacts, it also gains first strike until end of turn.

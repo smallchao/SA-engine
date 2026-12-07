@@ -1,0 +1,13 @@
+Name:Duelist of the Mind
+ManaCost:1 U
+Types:Creature Human Advisor
+PT:*/3
+K:Flying
+K:Vigilance
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | Description$ Duelist of the Mind's power is equal to the number of cards you've drawn this turn.
+SVar:X:PlayerCountPropertyYou$CardsDrawn
+T:Mode$ CommitCrime | ValidPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | Optional$ True | RememberDrawn$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, vigilance\nDuelist of the Mind's power is equal to the number of cards you've drawn this turn.\nWhenever you commit a crime, you may draw a card. If you do, discard a card. This ability triggers only once each turn.

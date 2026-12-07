@@ -1,0 +1,8 @@
+Name:Subterranean Scout
+ManaCost:1 R
+Types:Creature Goblin Scout
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When this creature enters, target creature with power 2 or less can't be blocked this turn.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Creature.powerLE2 | TgtPrompt$ Select target creature with power 2 or less | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | Duration$ UntilEndOfTurn
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature with power 2 or less can't be blocked this turn.
+Oracle:When this creature enters, target creature with power 2 or less can't be blocked this turn.

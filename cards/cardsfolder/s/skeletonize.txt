@@ -1,0 +1,7 @@
+Name:Skeletonize
+ManaCost:4 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 3 | SubAbility$ DBTrig | SpellDescription$ Skeletonize deals 3 damage to target creature. When a creature dealt damage this way dies this turn, create a 1/1 black Skeleton creature token with "{B}: Regenerate this token."
+SVar:DBTrig:DB$ DelayedTrigger | Mode$ ChangesZone | ValidCard$ Creature.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ThisTurn$ True | RememberObjects$ Targeted | Execute$ TrigSkel | TriggerDescription$ When a creature dealt damage this way dies this turn, create a 1/1 black Skeleton creature token with "{B}: Regenerate this token."
+SVar:TrigSkel:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_skeleton_regen | TokenOwner$ You
+Oracle:Skeletonize deals 3 damage to target creature. When a creature dealt damage this way dies this turn, create a 1/1 black Skeleton creature token with "{B}: Regenerate this token."

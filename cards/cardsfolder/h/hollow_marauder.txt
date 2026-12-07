@@ -1,0 +1,15 @@
+Name:Hollow Marauder
+ManaCost:6 B
+Types:Creature Specter Rogue
+PT:4/2
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {1} less to cast for each creature card in your graveyard.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, any number of target opponents each discard a card. For each of those opponents who didn't discard a card with mana value 4 or greater, draw a card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ MaxTgts | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:MaxTgts:PlayerCountOpponents$Amount
+SVar:Y:TargetedObjects$Amount/Minus.Z
+SVar:Z:Remembered$Valid Card.cmcGE4
+Oracle:This spell costs {1} less to cast for each creature card in your graveyard.\nFlying\nWhen this creature enters, any number of target opponents each discard a card. For each of those opponents who didn't discard a card with mana value 4 or greater, draw a card.

@@ -1,0 +1,13 @@
+Name:Rakdos the Defiler
+ManaCost:2 B B R R
+Types:Legendary Creature Demon
+PT:7/6
+K:Flying
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Rakdos attacks, sacrifice half the non-Demon permanents you control, rounded up.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent.nonDemon | Amount$ X
+SVar:X:Count$Valid Permanent.nonDemon+YouCtrl/HalfUp
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigSac2 | TriggerDescription$ Whenever Rakdos deals combat damage to a player, that player sacrifices half the non-Demon permanents they control of their choice, rounded up.
+SVar:TrigSac2:DB$ Sacrifice | Defined$ TriggeredTarget | SacValid$ Permanent.nonDemon | Amount$ Y
+SVar:Y:Count$Valid Permanent.nonDemon+ControlledBy TriggeredTarget/HalfUp
+Oracle:Flying, trample\nWhenever Rakdos attacks, sacrifice half the non-Demon permanents you control, rounded up.\nWhenever Rakdos deals combat damage to a player, that player sacrifices half the non-Demon permanents they control of their choice, rounded up.

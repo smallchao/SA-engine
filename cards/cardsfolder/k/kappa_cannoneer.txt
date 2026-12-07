@@ -1,0 +1,11 @@
+Name:Kappa Cannoneer
+ManaCost:5 U
+Types:Artifact Creature Turtle Warrior
+PT:4/4
+K:Improvise
+K:Ward:4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Artifact.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUnblock
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ExileOnMoved$ Battlefield
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ It can't be blocked this turn.
+Oracle:Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWard {4}\nWhenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.

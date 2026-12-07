@@ -1,0 +1,15 @@
+Name:Sejiri Shelter
+ManaCost:1 W
+Types:Instant
+A:SP$ ChooseColor | Defined$ You | SubAbility$ DBProt | SpellDescription$ Target creature you control gains protection from the color of your choice until end of turn.
+SVar:DBProt:DB$ Protection | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Gains$ ChosenColor
+AlternateMode:Modal
+Oracle:Target creature you control gains protection from the color of your choice until end of turn.
+ALTERNATE
+Name:Sejiri Glacier
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ This land enters tapped.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ W | SpellDescription$ Add {W}.
+Oracle:This land enters tapped.\n{T}: Add {W}.

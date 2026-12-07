@@ -1,0 +1,9 @@
+Name:Trufflesnout
+ManaCost:2 G
+Types:Creature Boar
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one — Put a +1/+1 counter on this creature; or you gain 4 life.
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounter,DBGain
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on this creature.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | SpellDescription$ You gain 4 life.
+Oracle:When this creature enters, choose one —\n• Put a +1/+1 counter on this creature.\n• You gain 4 life.

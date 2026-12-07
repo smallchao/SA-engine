@@ -1,0 +1,12 @@
+Name:Shapeshifter
+ManaCost:6
+Types:Artifact Creature Shapeshifter
+PT:*/7-*
+K:ETBReplacement:Other:ChooseNum
+SVar:ChooseNum:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ 7 | SpellDescription$ As this creature enters, choose a number between 0 and 7.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigChoose | TriggerDescription$ At the beginning of your upkeep, you may choose a number between 0 and 7.
+SVar:TrigChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ 7
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ Y | Description$ Shapeshifter's power is equal to the last chosen number and its toughness is equal to 7 minus that number.
+SVar:X:Count$ChosenNumber
+SVar:Y:7-X
+Oracle:As this creature enters, choose a number between 0 and 7.\nAt the beginning of your upkeep, you may choose a number between 0 and 7.\nShapeshifter's power is equal to the last chosen number and its toughness is equal to 7 minus that number.

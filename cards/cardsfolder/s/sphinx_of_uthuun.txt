@@ -1,0 +1,10 @@
+Name:Sphinx of Uthuun
+ManaCost:5 U U
+Types:Creature Sphinx
+PT:5/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPiles | TriggerDescription$ When this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.
+SVar:TrigPiles:DB$ TwoPiles | Separator$ Opponent | Chooser$ You | Defined$ You | DefinedCards$ Top_5_OfLibrary | ChosenPile$ DBHand | UnchosenPile$ DBGrave
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard
+Oracle:Flying\nWhen this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.

@@ -1,0 +1,8 @@
+Name:Regna's Sanction
+ManaCost:3 W
+Types:Sorcery
+A:SP$ AssignGroup | Choices$ DBFriend,DBFoe | SpellDescription$ For each player, choose friend or foe. Each friend puts a +1/+1 counter on each creature they control. Each foe chooses one untapped creature they control, then taps the rest.
+SVar:DBFriend:DB$ PutCounterAll | ValidCards$ Creature.ControlledBy Remembered | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBFoe:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.untapped+ControlledBy Remembered | Amount$ 1 | Mandatory$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.untapped+ControlledBy Remembered+!ChosenCard
+Oracle:For each player, choose friend or foe. Each friend puts a +1/+1 counter on each creature they control. Each foe chooses one untapped creature they control, then taps the rest.

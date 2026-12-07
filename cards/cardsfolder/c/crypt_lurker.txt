@@ -1,0 +1,12 @@
+Name:Crypt Lurker
+ManaCost:3 B
+Types:Creature Horror
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, you may sacrifice a creature or discard a creature card. If you do, draw a card.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ You | Choices$ DBSac,DBDiscard,DBNone
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ Sacrifice a creature
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Creature | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard a creature card
+SVar:DBNone:DB$ Cleanup | ClearRemembered$ True | SpellDescription$ Do nothing
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may sacrifice a creature or discard a creature card. If you do, draw a card.

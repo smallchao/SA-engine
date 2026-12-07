@@ -1,0 +1,8 @@
+Name:Candlekeep Sage
+ManaCost:2 U
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigEnter & TrigLeave | Description$ Commander creatures you own have "When this creature enters or leaves the battlefield, draw a card."
+SVar:TrigEnter:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature enters or leaves the battlefield, draw a card.
+SVar:TrigLeave:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBDraw | Secondary$ True | TriggerDescription$ When this creature enters or leaves the battlefield, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Commander creatures you own have "When this creature enters or leaves the battlefield, draw a card."

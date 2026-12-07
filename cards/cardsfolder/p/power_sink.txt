@@ -1,0 +1,8 @@
+Name:Power Sink
+ManaCost:X U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ X | UnlessPayer$ TargetedController | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBTap | SpellDescription$ Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana.
+SVar:DBTap:DB$ TapAll | ValidCards$ Land.hasManaAbility+ControlledBy TargetedController | SubAbility$ DBDrain
+SVar:DBDrain:DB$ DrainMana | Defined$ TargetedController
+SVar:X:Count$xPaid
+Oracle:Counter target spell unless its controller pays {X}. If that player doesn't, they tap all lands with mana abilities they control and lose all unspent mana.

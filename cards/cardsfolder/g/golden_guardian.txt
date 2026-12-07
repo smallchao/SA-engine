@@ -1,0 +1,17 @@
+Name:Golden Guardian
+ManaCost:4
+Types:Artifact Creature Golem
+PT:4/4
+K:Defender
+A:AB$ DelayedTrigger | Cost$ 2 | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Self | ThisTurn$ True | Execute$ TrigReturn | SubAbility$ DBFight | SpellDescription$ This creature fights another target creature you control. When this creature dies this turn, return it to the battlefield transformed under your control.
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ You
+AlternateMode:DoubleFaced
+Oracle:Defender\n{2}: This creature fights another target creature you control. When this creature dies this turn, return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Gold-Forge Garrison
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 2 | SpellDescription$ Add two mana of any one color.
+A:AB$ Token | Cost$ 4 T | TokenAmount$ 1 | TokenScript$ c_4_4_a_golem | TokenOwner$ You | SpellDescription$ Create a 4/4 colorless Golem artifact creature token.
+Oracle:(Transforms from Golden Guardian.)\n{T}: Add two mana of any one color.\n{4}, {T}: Create a 4/4 colorless Golem artifact creature token.

@@ -1,0 +1,12 @@
+Name:Consuming Oni
+ManaCost:2 B B
+Types:Creature Ogre Demon
+PT:6/6
+K:Flying
+K:Menace
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of your end step, a random nonland card in your hand perpetually gains "When you cast this spell, you lose 3 life."
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+YouOwn | ChoiceZone$ Hand | AtRandom$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Triggers$ TrigCast | Duration$ Perpetual
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBLose | TriggerDescription$ When you cast this spell, you lose 3 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+Oracle:Flying, menace\nAt the beginning of your end step, a random nonland card in your hand perpetually gains "When you cast this spell, you lose 3 life."

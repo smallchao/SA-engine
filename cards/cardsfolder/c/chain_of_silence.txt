@@ -1,0 +1,7 @@
+Name:Chain of Silence
+ManaCost:1 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCopy | SpellDescription$ Prevent all damage target creature would deal this turn. That creature's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy.
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage target creature would deal this turn.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ Parent | Controller$ TargetedController | MayChooseTarget$ True | UnlessCost$ Sac<1/Land> | UnlessPayer$ TargetedController | UnlessSwitched$ True
+Oracle:Prevent all damage target creature would deal this turn. That creature's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy.

@@ -1,0 +1,9 @@
+Name:Ferocious Tigorilla
+ManaCost:3 R
+Types:Creature Cat Ape
+PT:4/3
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ ChooseCounter | ReplacementResult$ Updated | Description$ This creature enters with your choice of a trample counter or a menace counter on it.
+SVar:ChooseCounter:DB$ GenericChoice | Defined$ You | Choices$ DBTrample,DBMenace
+SVar:DBTrample:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ Trample | CounterNum$ 1 | SpellDescription$ Trample counter
+SVar:DBMenace:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ Menace | CounterNum$ 1 | SpellDescription$ Menace counter
+Oracle:This creature enters with your choice of a trample counter or a menace counter on it. (A creature with menace can't be blocked except by two or more creatures.)

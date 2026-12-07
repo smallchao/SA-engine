@@ -1,0 +1,9 @@
+Name:Friendly Fire
+ManaCost:3 R
+Types:Instant
+A:SP$ ChooseCard | ValidTgts$ Creature | TgtPrompt$ Select target creature | Defined$ TargetedController | Choices$ Card | ChoiceZone$ Hand | ControlledByPlayer$ Chooser | AtRandom$ True | SubAbility$ DBDmg | SpellDescription$ Target creature's controller reveals a card at random from their hand. CARDNAME deals damage to that creature and that player equal to the revealed card's mana value.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBDmgPlayer
+SVar:DBDmgPlayer:DB$ DealDamage | Defined$ TargetedController | NumDmg$ X | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearChosenCard$ True
+SVar:X:ChosenCard$CardManaCost
+Oracle:Target creature's controller reveals a card at random from their hand. Friendly Fire deals damage to that creature and that player equal to the revealed card's mana value.

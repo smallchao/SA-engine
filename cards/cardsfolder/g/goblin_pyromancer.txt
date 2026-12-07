@@ -1,0 +1,9 @@
+Name:Goblin Pyromancer
+ManaCost:3 R
+Types:Creature Goblin Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters, Goblin creatures get +3/+0 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Goblin | NumAtt$ +3
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ At the beginning of the end step, destroy all Goblins.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Goblin
+Oracle:When this creature enters, Goblin creatures get +3/+0 until end of turn.\nAt the beginning of the end step, destroy all Goblins.

@@ -1,0 +1,11 @@
+Name:Turf War
+ManaCost:4 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigContested | TriggerDescription$ When this enchantment enters, for each player, put a contested counter on target land that player controls.
+SVar:TrigContested:DB$ PutCounter | ValidTgts$ Land | TargetsForEachPlayer$ True | TargetMin$ 0 | TargetMax$ OneEach | TgtPrompt$ Select a target land each player controls | CounterType$ CONTESTED | CounterNum$ 1
+SVar:OneEach:PlayerCountPlayers$Amount
+T:Mode$ DamageDone | ValidSource$ Creature | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | IsPresent$ Land.counters_GE1_CONTESTED+ControlledBy TriggeredTarget | Execute$ TrigSteal | TriggerDescription$ Whenever a creature deals combat damage to a player, if that player controls one or more lands with contested counters on them, that creature's controller gains control of one of those lands of their choice and untaps it.
+SVar:TrigSteal:DB$ ChooseCard | Defined$ TriggeredSourceController | Choices$ Land.counters_GE1_CONTESTED+ControlledBy TriggeredTarget | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Remembered | NewController$ TriggeredSourceController | Untap$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this enchantment enters, for each player, put a contested counter on target land that player controls.\nWhenever a creature deals combat damage to a player, if that player controls one or more lands with contested counters on them, that creature's controller gains control of one of those lands of their choice and untaps it.

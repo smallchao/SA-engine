@@ -1,0 +1,16 @@
+Name:Maelstrom Archangel Avatar
+ManaCost:no cost
+Types:Vanguard
+T:Mode$ DamageDone | CombatDamage$ True | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | TriggerZones$ Command | Execute$ TrigNote | TriggerDescription$ Record creatures you controlled that dealt combat damage to a player this turn.
+SVar:TrigNote:DB$ Pump | NoteCards$ TriggeredSource | NoteCardsFor$ MaelstromDmg
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Command | CheckSVar$ NotedCount | SVarCompare$ GE1 | Execute$ TrigRepeat | TriggerDescription$ At end of combat, for each creature you controlled at the time it dealt combat damage to a player this turn, copy a random card with the same mana cost as that creature. You may pay {3}. If you do, choose one of those copies. If a copy of a permanent card is chosen, you may create a token that's a copy of that card. If a copy of an instant or sorcery card is chosen, you may cast the copy without paying its mana cost.
+SVar:NotedCount:Count$Valid Card.NotedForMaelstromDmg
+SVar:TrigRepeat:DB$ RepeatEach | RepeatCards$ Card.NotedForMaelstromDmg | RepeatSubAbility$ DBName | SubAbility$ DBPay
+SVar:DBName:DB$ NameCard | ValidCards$ Card.ManaCost=Remembered | AtRandom$ True | SubAbility$ DBMake
+SVar:DBMake:DB$ MakeCard | Name$ ChosenName | Zone$ None | RememberMade$ True
+SVar:DBPay:DB$ ChooseCard | Defined$ You | ChoiceZone$ None | Choices$ Card.IsRemembered | UnlessCost$ 3 | UnlessPayer$ You | UnlessSwitched$ True | ImprintChosen$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ MakeCard | DefinedName$ Imprinted | Zone$ Battlefield | TokenCard$ True | Optional$ True | ConditionDefined$ Imprinted | ConditionPresent$ Permanent | ConditionCompare$ GE1 | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Imprinted | ValidZone$ None | CopyCard$ True | WithoutManaCost$ True | Optional$ True | ConditionDefined$ Imprinted | ConditionPresent$ Instant,Sorcery | ConditionCompare$ GE1 | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True | SubAbility$ DBClearNote
+SVar:DBClearNote:DB$ Pump | ClearNotedCardsFor$ MaelstromDmg
+Oracle:At end of combat, for each creature you controlled at the time it dealt combat damage to a player this turn, copy a random card with the same mana cost as that creature. You may pay {3}. If you do, choose one of those copies. If a copy of a permanent card is chosen, you may create a token that's a copy of that card. If a copy of an instant or sorcery card is chosen, you may cast the copy without paying its mana cost.

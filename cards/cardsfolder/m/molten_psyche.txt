@@ -1,0 +1,12 @@
+Name:Molten Psyche
+ManaCost:1 R R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBStore | SubAbility$ DBMetal | SpellDescription$ Each player shuffles the cards from their hand into their library, then draws that many cards.
+SVar:DBStore:DB$ StoreSVar | SVar$ W | Type$ Calculate | Expression$ RememberedPlayer$CardsInHand | SubAbility$ DBMove
+SVar:DBMove:DB$ ChangeZoneAll | ChangeType$ Card.RememberedPlayerOwn | Origin$ Hand | Destination$ Library | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Remembered | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ W
+SVar:DBMetal:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDmg | Condition$ Metalcraft | SpellDescription$ Metalcraft — If you control three or more artifacts, CARDNAME deals damage to each opponent equal to the number of cards that player has drawn this turn.
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ Z
+SVar:Z:RememberedPlayer$CardsDrawn
+Oracle:Each player shuffles the cards from their hand into their library, then draws that many cards.\nMetalcraft — If you control three or more artifacts, Molten Psyche deals damage to each opponent equal to the number of cards that player has drawn this turn.

@@ -1,0 +1,9 @@
+Name:Salt Flats
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mana | Cost$ T | Produced$ Combo W B | SubAbility$ DBDamage | SpellDescription$ Add {W} or {B}. This land deals 1 damage to you.
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 1
+Oracle:This land enters tapped.\n{T}: Add {C}.\n{T}: Add {W} or {B}. This land deals 1 damage to you.

@@ -1,0 +1,9 @@
+Name:Werefox Bodyguard
+ManaCost:1 W W
+Types:Creature Elf Fox Knight
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile up to one other target non-Fox creature until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.Other+nonFox | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target non-Fox creature | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+A:AB$ GainLife | Cost$ 1 W Sac<1/CARDNAME> | Defined$ You | LifeAmount$ 2 | SpellDescription$ You gain 2 life.
+Oracle:Flash\nWhen this creature enters, exile up to one other target non-Fox creature until this creature leaves the battlefield.\n{1}{W}, Sacrifice this creature: You gain 2 life.

@@ -1,0 +1,11 @@
+Name:Northern Air Temple
+ManaCost:B
+Types:Legendary Enchantment Shrine
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDrain | TriggerDescription$ When Northern Air Temple enters, each opponent loses X life and you gain X life, where X is the number of Shrines you control.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Valid Shrine.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Shrine.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDrain1 | TriggerDescription$ Whenever another Shrine you control enters, each opponent loses 1 life and you gain 1 life.
+SVar:TrigDrain1:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain1
+SVar:DBGain1:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:When Northern Air Temple enters, each opponent loses X life and you gain X life, where X is the number of Shrines you control.\nWhenever another Shrine you control enters, each opponent loses 1 life and you gain 1 life.

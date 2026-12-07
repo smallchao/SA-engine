@@ -1,0 +1,9 @@
+Name:Undercover Operative
+ManaCost:2 U U
+Types:Creature Shapeshifter Rogue
+PT:0/0
+K:ETBReplacement:Copy:DBCopy:Optional
+SVar:DBCopy:DB$ Clone | Choices$ Creature | RememberCloneOrigin$ True | SubAbility$ DBShield
+SVar:DBShield:DB$ PutCounter | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1 | ETB$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.YouCtrl | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may have this creature enter as a copy of any creature on the battlefield, except it enters with a shield counter on it if you control that creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

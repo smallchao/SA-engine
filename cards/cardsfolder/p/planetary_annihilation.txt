@@ -1,0 +1,9 @@
+Name:Planetary Annihilation
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBSac | SpellDescription$ Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Land | ControlledByPlayer$ Remembered | ChoiceZone$ Battlefield | Amount$ 6 | ImprintChosen$ True
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Land.!IsImprinted | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 6 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature.

@@ -1,0 +1,9 @@
+Name:Genji Glove
+ManaCost:5
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Double Strike | Description$ Equipped creature has double strike.
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | FirstCombat$ True | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.
+SVar:TrigUntap:DB$ Untap | Defined$ TriggeredAttacker | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+K:Equip:3
+Oracle:Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}

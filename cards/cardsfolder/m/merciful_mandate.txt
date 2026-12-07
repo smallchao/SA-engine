@@ -1,0 +1,8 @@
+Name:Merciful Mandate
+ManaCost:1 W
+Types:Instant
+A:SP$ UntapAll | ValidCards$ Creature.YouCtrl | SubAbility$ DBEnd | SpellDescription$ Untap all creatures you control. If it's a combat phase, you may end the combat phase.
+SVar:DBEnd:DB$ GenericChoice | Defined$ You | Choices$ DBEndCombat,DBKeep | ConditionPhases$ BeginCombat->EndCombat
+SVar:DBEndCombat:DB$ EndCombatPhase | SpellDescription$ End the combat phase.
+SVar:DBKeep:DB$ Cleanup | SpellDescription$ Don't end the combat phase.
+Oracle:Untap all creatures you control. If it's a combat phase, you may end the combat phase. (Remove all attackers and blockers from combat. Exile all spells and abilities from the stack, including this spell.)

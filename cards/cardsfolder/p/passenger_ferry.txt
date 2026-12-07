@@ -1,0 +1,10 @@
+Name:Passenger Ferry
+ManaCost:3
+Types:Artifact Vehicle
+PT:4/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever this Vehicle attacks, you may pay {U}. When you do, another target attacking creature can't be blocked this turn.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ U | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigUnblock | TriggerDescription$ When you do, another target attacking creature can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | ValidTgts$ Creature.attacking+Other | StaticAbilities$ STUnblockable | RememberObjects$ Targeted
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Another target attacking creature can't be blocked this turn.
+K:Crew:2
+Oracle:Whenever this Vehicle attacks, you may pay {U}. When you do, another target attacking creature can't be blocked this turn.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)

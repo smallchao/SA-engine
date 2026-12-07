@@ -1,0 +1,9 @@
+Name:Reckless Ringleader
+ManaCost:R
+Types:Creature Goblin Rogue
+PT:1/1
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When Reckless Ringleader enters the battlefield, choose a creature card in your hand. It perpetually gains haste.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | KW$ Haste | Duration$ Perpetual | PumpZone$ Hand
+Oracle:Haste\nWhen Reckless Ringleader enters the battlefield, choose a creature card in your hand. It perpetually gains haste.

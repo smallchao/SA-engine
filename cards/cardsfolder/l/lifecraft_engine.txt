@@ -1,0 +1,10 @@
+Name:Lifecraft Engine
+ManaCost:3
+Types:Artifact Vehicle
+PT:4/4
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseCT | Description$ As this Vehicle enters, choose a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature
+S:Mode$ Continuous | Affected$ Creature.Vehicle+YouCtrl | AddType$ ChosenType | Description$ Vehicle creatures you control are the chosen creature type in addition to their other types.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+ChosenType+Other | AddPower$ 1 | AddToughness$ 1 | Description$ Each creature you control of the chosen type other than this Vehicle gets +1/+1.
+K:Crew:3
+Oracle:As this Vehicle enters, choose a creature type.\nVehicle creatures you control are the chosen creature type in addition to their other types.\nEach creature you control of the chosen type other than this Vehicle gets +1/+1.\nCrew 3

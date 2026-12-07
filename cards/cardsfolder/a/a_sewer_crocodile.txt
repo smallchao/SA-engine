@@ -1,0 +1,9 @@
+Name:A-Sewer Crocodile
+ManaCost:5 U
+Types:Creature Crocodile
+PT:4/7
+A:AB$ Effect | Cost$ 3 U | ReduceCost$ R | RememberObjects$ Self | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SpellDescription$ This creature can't be blocked this turn. This ability costs {3} less to activate if there are five or more mana values among cards in your graveyard.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+SVar:R:Count$Compare Y GE5.3.0
+SVar:Y:Count$ValidGraveyard Card.YouOwn$DifferentCardManaCost
+Oracle:{3}{U}: Sewer Crocodile can't be blocked this turn. This ability costs {3} less to activate if there are five or more mana values among cards in your graveyard.

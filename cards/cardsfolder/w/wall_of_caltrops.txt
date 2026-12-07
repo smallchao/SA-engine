@@ -1,0 +1,9 @@
+Name:Wall of Caltrops
+ManaCost:1 W
+Types:Creature Wall
+PT:2/1
+K:Defender
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigBand | TriggerDescription$ Whenever this creature blocks a creature, if at least one other Wall creature is blocking that creature and no non-Wall creatures are blocking that creature, this creature gains banding until end of turn.
+SVar:TrigBand:DB$ Pump | Defined$ Self | KW$ Banding | ConditionCheckSVar$ W | ConditionSVarCompare$ GE1 | ConditionPresent$ Creature.nonWall+blockingTriggeredAttacker | ConditionCompare$ EQ0
+SVar:W:Count$Valid Creature.Wall+Other+blockingTriggeredAttacker
+Oracle:Defender (This creature can't attack.)\nWhenever this creature blocks a creature, if at least one other Wall creature is blocking that creature and no non-Wall creatures are blocking that creature, this creature gains banding until end of turn. (If any creatures with banding you control are blocking a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by.)

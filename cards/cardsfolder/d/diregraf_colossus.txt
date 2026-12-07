@@ -1,0 +1,10 @@
+Name:Diregraf Colossus
+ManaCost:2 B
+Types:Creature Zombie Giant
+PT:2/2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | Description$ This creature enters with a +1/+1 counter on it for each Zombie card in your graveyard.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ETB$ True
+SVar:X:Count$ValidGraveyard Zombie.YouOwn
+T:Mode$ SpellCast | ValidCard$ Zombie | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie | TokenOwner$ You | TokenTapped$ True
+Oracle:This creature enters with a +1/+1 counter on it for each Zombie card in your graveyard.\nWhenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.

@@ -1,0 +1,9 @@
+Name:Kemba, Kha Enduring
+ManaCost:1 W
+Types:Legendary Creature Cat Cleric
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Cat.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigAttach | TriggerDescription$ Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that creature.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Equipment.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Equipment you control | Object$ Targeted | Defined$ TriggeredCard
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+equipped | AddPower$ 1 | AddToughness$ 1 | Description$ Equipped creatures you control get +1/+1.
+A:AB$ Token | Cost$ 3 W W | TokenAmount$ 1 | TokenScript$ w_2_2_cat | TokenOwner$ You | SpellDescription$ Create a 2/2 white Cat creature token.
+Oracle:Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that creature.\nEquipped creatures you control get +1/+1.\n{3}{W}{W}: Create a 2/2 white Cat creature token.

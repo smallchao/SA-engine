@@ -1,0 +1,8 @@
+Name:Draconic Fealty
+ManaCost:B
+Types:Sorcery
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Behold<1/Dragon/Dragon> | Description$ As an additional cost to cast this spell, you may behold a Dragon.
+A:SP$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.cmcEQX | SubAbility$ DBExileGY | SpellDescription$ Target player discards a card with the greatest mana value among cards in their hand. If a Dragon was beheld, exile that player's graveyard.
+SVar:X:Count$ValidHand Card.TargetedPlayerOwn$GreatestCardManaCost
+SVar:DBExileGY:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.TargetedPlayerOwn | Condition$ OptionalCost | ConditionOptionalPaid$ True
+Oracle:As an additional cost to cast this spell, you may behold a Dragon.\nTarget player discards a card with the greatest mana value among cards in their hand. If a Dragon was beheld, exile that player's graveyard.

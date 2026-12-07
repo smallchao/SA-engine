@@ -1,0 +1,9 @@
+Name:Tip the Scales
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Sacrifice | SacValid$ Creature | Defined$ You | RememberSacrificed$ True | SubAbility$ DBImm | SpellDescription$ Sacrifice a creature. When you do, all creatures get -X/-X until end of turn, where X is the sacrificed creature's toughness.
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBPumpAll | TriggerDescription$ When you do, all creatures get -X/-X until end of turn, where X is the sacrificed creature's toughness. | SubAbility$ DBCleanup
+SVar:DBPumpAll:DB$ PumpAll | ValidCards$ Creature | NumAtt$ -X | NumDef$ -X
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:SacrificedLKI$CardToughness
+Oracle:Sacrifice a creature. When you do, all creatures get -X/-X until end of turn, where X is the sacrificed creature's toughness.

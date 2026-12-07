@@ -1,0 +1,16 @@
+Name:Catch
+ManaCost:1 U R
+Types:Sorcery
+K:Fuse
+A:SP$ GainControl | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SpellDescription$ Gain control of target permanent until end of turn. Untap it. It gains haste until end of turn.
+AlternateMode:Split
+Oracle:Gain control of target permanent until end of turn. Untap it. It gains haste until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)
+ALTERNATE
+Name:Release
+ManaCost:4 R W
+Types:Sorcery
+K:Fuse
+A:SP$ ChooseCard | Defined$ Player | ChooseEach$ Artifact & Creature & Enchantment & Land & Planeswalker | ControlledByPlayer$ Chooser | ImprintChosen$ True | SubAbility$ DBSac | SpellDescription$ Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of their choice.
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.IsImprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of their choice.\nFuse (You may cast one or both halves of this card from your hand.)

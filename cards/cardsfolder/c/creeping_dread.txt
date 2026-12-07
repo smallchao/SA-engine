@@ -1,0 +1,14 @@
+Name:Creeping Dread
+ManaCost:3 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigYou | TriggerDescription$ At the beginning of your upkeep, each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 3 life.
+SVar:TrigYou:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBImprint
+SVar:DBImprint:DB$ ChooseCard | Defined$ You | DefinedCards$ Remembered | ImprintChosen$ True | SubAbility$ DBClearFirst
+SVar:DBClearFirst:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBOppDisc | SubAbility$ DBCleanup
+SVar:DBOppDisc:DB$ Discard | Defined$ RememberedPlayer | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ RememberedPlayer | LifeAmount$ 3 | ConditionCheckSVar$ Match | ConditionSVarCompare$ GE1 | SubAbility$ DBForget
+SVar:Match:Count$ValidGraveyard Card.IsRemembered+sharesCardTypeWith Imprinted
+SVar:DBForget:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:At the beginning of your upkeep, each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 3 life. (Players reveal the discarded cards simultaneously.)

@@ -1,0 +1,12 @@
+Name:Sauron, Dino Devotee
+ManaCost:3 G G
+Types:Legendary Creature Dinosaur Vampire Villain
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever Sauron enters or attacks, choose one —
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCharm | Secondary$ True | TriggerDescription$ Whenever Sauron enters or attacks, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBGain,DBCounter
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SpellDescription$ Cure Cancer — You gain 3 life.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | CounterType$ SAURIAN | CounterNum$ 1 | SpellDescription$ Turn People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with base power and toughness 5/5 for as long as it has a saurian counter on it.
+S:Mode$ Continuous | Affected$ Creature.counters_GE1_SAURIAN | RemoveCreatureTypes$ True | AddType$ Dinosaur | SetColor$ Green | SetPower$ 5 | SetToughness$ 5 | Description$ It's a green Dinosaur with base power and toughness 5/5 for as long as it has a saurian counter on it.
+Oracle:Flying\nWhenever Sauron enters or attacks, choose one —\n• Cure Cancer — You gain 3 life.\n• Turn People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with base power and toughness 5/5 for as long as it has a saurian counter on it.

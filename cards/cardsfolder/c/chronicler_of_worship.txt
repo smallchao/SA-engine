@@ -1,0 +1,12 @@
+Name:Chronicler of Worship
+ManaCost:1 G
+Types:Creature Human Monk
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When Chronicler of Worship enters the battlefield, put a random Shrine card from among the top seven cards of your library into your hand. It perpetually gains "This spell costs {1} less to cast." Then shuffle.
+SVar:TrigSeek:DB$ Seek | Type$ Shrine | DefinedCards$ Top_7_OfLibrary | RememberFound$ True | SubAbility$ DBReduce
+SVar:DBReduce:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STReduce | SubAbility$ DBCleanup
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:When Chronicler of Worship enters the battlefield, put a random Shrine card from among the top seven cards of your library into your hand. It perpetually gains "This spell costs {1} less to cast." Then shuffle.\n{T}: Add one mana of any color.

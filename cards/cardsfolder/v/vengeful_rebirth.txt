@@ -1,0 +1,9 @@
+Name:Vengeful Rebirth
+ManaCost:4 R G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Card.YouOwn | Origin$ Graveyard | Destination$ Hand | RememberChanged$ True | SubAbility$ DBDmg | SpellDescription$ Return target card from your graveyard to your hand. If you return a nonland card to your hand this way, Vengeful Rebirth deals damage equal to that card's mana value to any target. Exile Vengeful Rebirth.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | SubAbility$ DBExile
+SVar:X:Remembered$CardManaCost
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return target card from your graveyard to your hand. If you return a nonland card to your hand this way, Vengeful Rebirth deals damage equal to that card's mana value to any target.\nExile Vengeful Rebirth.

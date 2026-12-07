@@ -1,0 +1,13 @@
+Name:Ziatora's Envoy
+ManaCost:1 B R G
+Types:Creature Lizard Warrior
+PT:5/4
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigLook | TriggerDescription$ Whenever this creature deals combat damage to a player, look at the top card of your library. You may play a land from the top of your library or cast a spell with mana value less than or equal to the damage dealt from the top of your library without paying its mana cost. If you don't, put that card into your hand.
+SVar:TrigLook:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Library | LibraryPosition$ 0 | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Valid$ Land,Card.cmcLEX | WithoutManaCost$ True | Optional$ True | SubAbility$ DBHand
+SVar:X:TriggerCount$DamageAmount
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card.inZoneLibrary | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Blitz:2 B R G
+Oracle:Trample\nWhenever this creature deals combat damage to a player, look at the top card of your library. You may play a land from the top of your library or cast a spell with mana value less than or equal to the damage dealt from the top of your library without paying its mana cost. If you don't, put that card into your hand.\nBlitz {2}{B}{R}{G}

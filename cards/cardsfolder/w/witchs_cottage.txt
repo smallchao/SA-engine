@@ -1,0 +1,9 @@
+Name:Witch's Cottage
+ManaCost:no cost
+Types:Land Swamp
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | CheckSVar$ X | SVarCompare$ LT3 | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped unless you control three or more other Swamps.
+SVar:X:Count$Valid Swamp.Other+YouCtrl
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+untapped | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ When this land enters untapped, you may put target creature card from your graveyard on top of your library.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0
+Oracle:({T}: Add {B}.)\nThis land enters tapped unless you control three or more other Swamps.\nWhen this land enters untapped, you may put target creature card from your graveyard on top of your library.

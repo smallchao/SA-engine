@@ -1,0 +1,10 @@
+Name:Hellkite Charger
+ManaCost:4 R R
+Types:Creature Dragon
+PT:5/5
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.
+SVar:TrigPay:DB$ UntapAll | ValidCards$ Creature.attacking | UnlessCost$ 5 R R | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+Oracle:Flying, haste\nWhenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.

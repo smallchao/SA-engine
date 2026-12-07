@@ -1,0 +1,11 @@
+Name:Coveted Jewel
+ManaCost:6
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this artifact enters, draw three cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 3
+A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 3 | SpellDescription$ Add three mana of any one color.
+T:Mode$ AttackerUnblockedOnce | ValidAttackingPlayer$ Player.Opponent | ValidDefenders$ You | TriggerZones$ Battlefield | Execute$ TrigSteal | TriggerDescription$ Whenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of this artifact. Untap it.
+SVar:TrigSteal:DB$ Draw | Defined$ TriggeredPlayer | NumCards$ 3 | SubAbility$ DBControl
+SVar:DBControl:DB$ GainControl | Defined$ Self | NewController$ TriggeredPlayer | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self
+Oracle:When this artifact enters, draw three cards.\n{T}: Add three mana of any one color.\nWhenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of this artifact. Untap it.

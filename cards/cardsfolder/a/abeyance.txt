@@ -1,0 +1,8 @@
+Name:Abeyance
+ManaCost:1 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Player | RememberObjects$ Targeted | StaticAbilities$ STCantSpell,STCantAbility | SubAbility$ DBDraw | SpellDescription$ Until end of turn, target player can't cast instant or sorcery spells, and that player can't activate abilities that aren't mana abilities.
+SVar:STCantSpell:Mode$ CantBeCast | ValidCard$ Instant,Sorcery | Caster$ Player.IsRemembered | Description$ Target player can't cast instant or sorcery spells.
+SVar:STCantAbility:Mode$ CantBeActivated | ValidSA$ Activated.!ManaAbility | Activator$ Player.IsRemembered | Description$ That player can't activate abilities that aren't mana abilities.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Until end of turn, target player can't cast instant or sorcery spells, and that player can't activate abilities that aren't mana abilities.\nDraw a card.

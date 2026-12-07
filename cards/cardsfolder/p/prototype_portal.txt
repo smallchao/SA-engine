@@ -1,0 +1,8 @@
+Name:Prototype Portal
+ManaCost:4
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigImprint | TriggerDescription$ Imprint — When this artifact enters, you may exile an artifact card from your hand.
+SVar:TrigImprint:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Artifact | ChangeNum$ 1 | Imprint$ True
+A:AB$ CopyPermanent | Cost$ X T | Defined$ Imprinted | SpellDescription$ Create a token that's a copy of the exiled card. X is the mana value of that card.
+SVar:X:Imprinted$CardManaCost
+Oracle:Imprint — When this artifact enters, you may exile an artifact card from your hand.\n{X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card.

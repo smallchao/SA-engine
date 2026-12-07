@@ -1,0 +1,9 @@
+Name:Jasmine Seer
+ManaCost:3 W
+Types:Creature Human Wizard
+PT:1/1
+A:AB$ Reveal | Cost$ 2 W T | Defined$ You | RevealValid$ Card.White+YouOwn | AnyNumber$ True | RememberRevealed$ True | SubAbility$ DBGain | SpellDescription$ Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount/Times.2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}{W}, {T}: Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.

@@ -1,0 +1,12 @@
+Name:Norn's Fetchling
+ManaCost:1 W
+Types:Creature Phyrexian Insect
+PT:1/1
+K:Toxic:1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBranch | TriggerDescription$ Corrupted — When Norn's Fetchling enters, conjure a card named Plains into your hand. If an opponent has three or more poison counters, you may seek a nonland card instead.
+SVar:TrigBranch:DB$ GenericChoice | Choices$ DBConjure,DBSeek | ConditionCheckSVar$ Corrupted | ConditionSVarCompare$ GE1 | SubAbility$ DBConjureOnly
+SVar:DBConjureOnly:DB$ MakeCard | Name$ Plains | Zone$ Hand | Conjure$ True | ConditionCheckSVar$ Corrupted | ConditionSVarCompare$ EQ0
+SVar:DBConjure:DB$ MakeCard | Name$ Plains | Zone$ Hand | Conjure$ True | SpellDescription$ Conjure a card named Plains into your hand.
+SVar:DBSeek:DB$ Seek | Type$ Card.nonLand | SpellDescription$ Seek a nonland card.
+SVar:Corrupted:PlayerCountOpponents$HasPropertyIsCorrupted
+Oracle:Toxic 1\nCorrupted — When Norn's Fetchling enters, conjure a card named Plains into your hand. If an opponent has three or more poison counters, you may seek a nonland card instead.

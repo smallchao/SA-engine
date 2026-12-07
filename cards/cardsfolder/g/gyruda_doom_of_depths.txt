@@ -1,0 +1,10 @@
+Name:Gyruda, Doom of Depths
+ManaCost:4 UB UB
+Types:Legendary Creature Demon Kraken
+PT:6/6
+K:Companion:Card.cmcEven:Your starting deck contains only cards with even mana values.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When Gyruda enters, each player mills four cards. Put a creature card with an even mana value from among the milled cards onto the battlefield under your control.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBReanimate
+SVar:DBReanimate:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.cmcEven+IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Companion — Your starting deck contains only cards with even mana values. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\nWhen Gyruda enters, each player mills four cards. Put a creature card with an even mana value from among the milled cards onto the battlefield under your control.

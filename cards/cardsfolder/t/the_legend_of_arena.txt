@@ -1,0 +1,13 @@
+Name:The Legend of Arena
+ManaCost:1 U R W
+Types:Legendary Enchantment Saga
+K:CARDNAME can be your commander.
+K:Chapter:3:DB1,DB1,DB3
+SVar:DB1:DB$ Token | TokenAmount$ 1 | TokenScript$ r_2_1_human_wizard | TokenOwner$ You | SubAbility$ DBDiscount | SpellDescription$ Create a 2/1 red Human Wizard creature token. Spells you cast this turn cost {1} less to cast for each Wizard you control.
+SVar:DBDiscount:DB$ Effect | StaticAbilities$ STDiscount
+SVar:STDiscount:Mode$ ReduceCost | ValidCard$ Card | Type$ Spell | Activator$ You | Amount$ W | EffectZone$ Command | Description$ Spells you cast this turn cost {1} less to cast for each Wizard you control.
+SVar:W:Count$Valid Wizard.YouCtrl
+SVar:DB3:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Planeswalker | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBLoyalty | SpellDescription$ Search your library for a planeswalker card, put it onto the battlefield, then shuffle your library. It enters with an additional loyalty counter on it for each Wizard you control.
+SVar:DBLoyalty:DB$ PutCounter | Defined$ Remembered | CounterType$ LOYALTY | CounterNum$ W | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The Legend of Arena can be your commander.\nI, II — Create a 2/1 red Human Wizard creature token. Spells you cast this turn cost {1} less to cast for each Wizard you control.\nIII — Search your library for a planeswalker card, put it onto the battlefield, then shuffle your library. It enters with an additional loyalty counter on it for each Wizard you control.

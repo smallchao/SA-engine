@@ -1,0 +1,14 @@
+Name:Revival Experiment
+ManaCost:4 B G
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Artifact.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBBattle | SpellDescription$ For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way. Exile Revival Experiment.
+SVar:DBBattle:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Battle.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBCreature
+SVar:DBCreature:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBEnchantment
+SVar:DBEnchantment:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Enchantment.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Land.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBWalker
+SVar:DBWalker:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Planeswalker.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBExile
+SVar:X:Remembered$Amount/Times.3
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way. Exile Revival Experiment.

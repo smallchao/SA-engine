@@ -1,0 +1,10 @@
+Name:Windshaper Planetar
+ManaCost:4 W
+Types:Creature Angel
+PT:4/4
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Phase$ Declare Attackers | Execute$ TrigRepeat | TriggerDescription$ When this creature enters during the declare attackers step, for each attacking creature, you may reselect which player or permanent that creature is attacking.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatCards$ Creature.attacking | RepeatSubAbility$ DBReselect
+SVar:DBReselect:DB$ ChangeCombatants | Defined$ Remembered | Optional$ True
+Oracle:Flash\nFlying\nWhen this creature enters during the declare attackers step, for each attacking creature, you may reselect which player or permanent that creature is attacking. (It can't attack its controller or their permanents.)

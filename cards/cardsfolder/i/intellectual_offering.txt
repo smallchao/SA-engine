@@ -1,0 +1,9 @@
+Name:Intellectual Offering
+ManaCost:4 U
+Types:Instant
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBDrawYou | SpellDescription$ Choose an opponent. You and that player each draw three cards.
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBDrawOpp
+SVar:DBDrawOpp:DB$ Draw | Defined$ ChosenPlayer | NumCards$ 3 | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBUntap | SpellDescription$ Choose an opponent. Untap all nonland permanents you control and all nonland permanents that player controls.
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Permanent.nonLand+YouCtrl,Permanent.nonLand+ChosenCtrl
+Oracle:Choose an opponent. You and that player each draw three cards.\nChoose an opponent. Untap all nonland permanents you control and all nonland permanents that player controls.

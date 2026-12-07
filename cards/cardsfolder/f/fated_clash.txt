@@ -1,0 +1,8 @@
+Name:Fated Clash
+ManaCost:3 W W
+Types:Sorcery
+S:Mode$ CastWithFlash | ValidCard$ Card.Self | IsPresent$ Creature.attacking | IsPresent2$ Creature.blocking | EffectZone$ All | Description$ You may cast this spell as though it had flash if a creature is attacking and a creature is blocking.
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ Indestructible | SubAbility$ DBPumpOpp | SpellDescription$ Target creature you control and target creature an opponent controls each gain indestructible until end of turn. Then destroy all creatures.
+SVar:DBPumpOpp:DB$ Pump | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | KW$ Indestructible | SubAbility$ DBDestroyAll
+SVar:DBDestroyAll:DB$ DestroyAll | ValidCards$ Creature
+Oracle:You may cast this spell as though it had flash if a creature is attacking and a creature is blocking.\nTarget creature you control and target creature an opponent controls each gain indestructible until end of turn. Then destroy all creatures.

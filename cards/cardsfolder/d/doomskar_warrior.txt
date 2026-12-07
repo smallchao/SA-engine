@@ -1,0 +1,12 @@
+Name:Doomskar Warrior
+ManaCost:2 G G
+Types:Creature Human Warrior
+PT:4/3
+K:Backup:1:DBGrant
+SVar:DBGrant:DB$ Animate | Keywords$ Trample | Triggers$ TrigDig | Duration$ UntilEndOfTurn
+SVar:TrigDig:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | Execute$ DBDig | TriggerDescription$ Whenever this creature deals combat damage to a player or battle, look at that many cards from the top of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+SVar:DBDig:DB$ Dig | DigNum$ X | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature,Land | RestRandomOrder$ True | Reveal$ True
+SVar:X:TriggerCount$DamageAmount
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBDig | TriggerDescription$ Whenever this creature deals combat damage to a player or battle, look at that many cards from the top of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+Oracle:Backup 1\nTrample\nWhenever this creature deals combat damage to a player or battle, look at that many cards from the top of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

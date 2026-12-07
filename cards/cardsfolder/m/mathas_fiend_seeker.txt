@@ -1,0 +1,12 @@
+Name:Mathas, Fiend Seeker
+ManaCost:R W B
+Types:Legendary Creature Vampire
+PT:3/3
+K:Menace
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your end step, put a bounty counter on target creature an opponent controls. For as long as that creature has a bounty counter on it, it has "When this creature dies, each opponent draws a card and gains 2 life."
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | CounterType$ BOUNTY | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.counters_GE1_BOUNTY | AddTrigger$ TrigBountyDies | Description$ For as long as that creature has a bounty counter on it, it has "When this creature dies, each opponent draws a card and gains 2 life."
+SVar:TrigBountyDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDrawGain | TriggerDescription$ When this creature dies, each opponent draws a card and gains 2 life.
+SVar:TrigDrawGain:DB$ Draw | Defined$ Player.Opponent | NumCards$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ Player.Opponent | LifeAmount$ 2
+Oracle:Menace\nAt the beginning of your end step, put a bounty counter on target creature an opponent controls. For as long as that creature has a bounty counter on it, it has "When this creature dies, each opponent draws a card and gains 2 life."

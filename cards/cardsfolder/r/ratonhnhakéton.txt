@@ -1,0 +1,12 @@
+Name:Ratonhnhaké꞉ton
+ManaCost:W U B
+Types:Legendary Creature Human Assassin
+PT:3/3
+S:Mode$ Continuous | Affected$ Card.Self+!dealtDamagetoAny | AddKeyword$ Hexproof | Description$ As long as Ratonhnhaké꞉ton hasn't dealt damage yet, it has hexproof and can't be blocked.
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self+!dealtDamagetoAny | Secondary$ True | Description$ As long as Ratonhnhaké꞉ton hasn't dealt damage yet, it has hexproof and can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever Ratonhnhaké꞉ton deals combat damage to a player, create a 1/1 black Assassin creature token with menace. When you do, return target Equipment card from your graveyard to the battlefield, then attach it to that token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_assassin_menace | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ DBReturn | TriggerDescription$ When you do, return target Equipment card from your graveyard to the battlefield, then attach it to that token. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Equipment.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target Equipment card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ Remembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As long as Ratonhnhaké꞉ton hasn't dealt damage yet, it has hexproof and can't be blocked.\nWhenever Ratonhnhaké꞉ton deals combat damage to a player, create a 1/1 black Assassin creature token with menace. When you do, return target Equipment card from your graveyard to the battlefield, then attach it to that token.

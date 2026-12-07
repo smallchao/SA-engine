@@ -1,0 +1,11 @@
+Name:Mu Yanling, Sky Dancer
+ManaCost:1 U U
+Types:Legendary Planeswalker Yanling
+Loyalty:2
+A:AB$ Pump | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumAtt$ -2 | Duration$ UntilYourNextTurn | SubAbility$ DBDebuff | SpellDescription$ Until your next turn, up to one target creature gets -2/-0 and loses flying.
+SVar:DBDebuff:DB$ Debuff | Defined$ Targeted | Keywords$ Flying | Duration$ UntilYourNextTurn
+A:AB$ Token | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ u_4_4_elemental_bird_flying | TokenOwner$ You | SpellDescription$ Create a 4/4 blue Elemental Bird creature token with flying.
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Mu Yanling | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Islands you control have '{T}: Draw a card.'"
+SVar:STEmblem:Mode$ Continuous | Affected$ Island.YouCtrl | AddAbility$ ABDraw | EffectZone$ Command | Description$ Islands you control have "{T}: Draw a card."
+SVar:ABDraw:AB$ Draw | Cost$ T | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:[+2]: Until your next turn, up to one target creature gets -2/-0 and loses flying.\n[−3]: Create a 4/4 blue Elemental Bird creature token with flying.\n[−8]: You get an emblem with "Islands you control have '{T}: Draw a card.'"

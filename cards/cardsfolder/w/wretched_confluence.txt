@@ -1,0 +1,9 @@
+Name:Wretched Confluence
+ManaCost:3 B B
+Types:Instant
+A:SP$ Charm | Choices$ DBDraw,DBPump,DBReturn | CharmNum$ 3 | CanRepeatModes$ True
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ Target player draws a card and loses 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 1
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -2 | NumDef$ -2 | SpellDescription$ Target creature gets -2/-2 until end of turn.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target creature card from your graveyard to your hand.
+Oracle:Choose three. You may choose the same mode more than once.\n• Target player draws a card and loses 1 life.\n• Target creature gets -2/-2 until end of turn.\n• Return target creature card from your graveyard to your hand.

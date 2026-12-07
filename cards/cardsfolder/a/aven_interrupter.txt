@@ -1,0 +1,13 @@
+Name:Aven Interrupter
+ManaCost:1 W W
+Types:Creature Bird Rogue
+PT:2/2
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target spell. It becomes plotted.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TargetType$ Spell | TgtZone$ Stack | TgtPrompt$ Select target spell | Origin$ Stack | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPlot
+SVar:DBPlot:DB$ AlterAttribute | Defined$ Remembered | Attributes$ Plotted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Activator$ Opponent | AffectedZone$ Graveyard | Amount$ 2 | Description$ Spells your opponents cast from graveyards or from exile cost {2} more to cast.
+S:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Activator$ Opponent | AffectedZone$ Exile | Amount$ 2 | Secondary$ True | Description$ Spells your opponents cast from graveyards or from exile cost {2} more to cast.
+Oracle:Flash\nFlying\nWhen this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)\nSpells your opponents cast from graveyards or from exile cost {2} more to cast.

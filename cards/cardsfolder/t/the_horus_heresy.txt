@@ -1,0 +1,13 @@
+Name:The Horus Heresy
+ManaCost:3 U B R
+Types:Enchantment Saga
+K:Chapter:3:DBSteal,DBDraw,DBChoose
+SVar:DBSteal:DB$ GainControl | ValidTgts$ Creature.nonLegendary+OppCtrl | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target nonlegendary creature each opponent controls | LoseControl$ LeavesPlay | SpellDescription$ For each opponent, gain control of up to one target nonlegendary creature that player controls for as long as this Saga remains on the battlefield.
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SpellDescription$ Draw a card for each creature you control but don't own.
+SVar:Y:Count$Valid Creature.YouCtrl+YouDontOwn
+SVar:DBChoose:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBPick | SubAbility$ DBDestroy | SpellDescription$ Starting with you, each player chooses a creature. Destroy each creature chosen this way.
+SVar:DBPick:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ImprintChosen$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.IsImprinted | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — For each opponent, gain control of up to one target nonlegendary creature that player controls for as long as this Saga remains on the battlefield.\nII — Draw a card for each creature you control but don't own.\nIII — Starting with you, each player chooses a creature. Destroy each creature chosen this way.

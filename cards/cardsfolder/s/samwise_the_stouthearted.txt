@@ -1,0 +1,9 @@
+Name:Samwise the Stouthearted
+ManaCost:1 W
+Types:Legendary Creature Halfling Peasant
+PT:2/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Samwise enters, choose up to one target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn+ThisTurnEnteredFrom_Battlefield | TargetMin$ 0 | TargetMax$ 1 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBRing
+SVar:DBRing:DB$ RingTemptsYou
+Oracle:Flash\nWhen Samwise enters, choose up to one target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you.

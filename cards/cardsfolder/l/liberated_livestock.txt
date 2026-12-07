@@ -1,0 +1,12 @@
+Name:Liberated Livestock
+ManaCost:5 W
+Types:Creature Cat Bird Ox
+PT:4/6
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCat | TriggerDescription$ When this creature dies, create a 1/1 white Cat creature token with lifelink, a 1/1 white Bird creature token with flying, and a 2/4 white Ox creature token. For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it.
+SVar:TrigCat:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_cat_lifelink | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBBird
+SVar:DBBird:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_bird_flying | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBOx
+SVar:DBOx:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_4_ox | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | DefinedCards$ Remembered | UseImprinted$ True | RepeatSubAbility$ DBAura | SubAbility$ DBClean
+SVar:DBAura:DB$ ChangeZone | Origin$ Hand,Graveyard | Destination$ Battlefield | ChangeType$ Aura.YouOwn | ChangeNum$ 1 | AttachedTo$ Imprinted | Optional$ True
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:When this creature dies, create a 1/1 white Cat creature token with lifelink, a 1/1 white Bird creature token with flying, and a 2/4 white Ox creature token. For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it.

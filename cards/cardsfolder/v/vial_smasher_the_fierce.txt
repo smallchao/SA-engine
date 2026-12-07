@@ -1,0 +1,14 @@
+Name:Vial Smasher the Fierce
+ManaCost:1 B R
+Types:Legendary Creature Goblin Berserker
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.
+SVar:TrigChoose:DB$ ChoosePlayer | Choices$ Player.Opponent | Random$ True | RememberChosen$ True | SubAbility$ DBChoice
+SVar:DBChoice:DB$ Charm | Choices$ DBDmgPlayer,DBDmgPW | SubAbility$ DBCleanup
+SVar:DBDmgPlayer:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ X | SpellDescription$ Deal damage to that player
+SVar:DBDmgPW:DB$ ChooseCard | Choices$ Planeswalker.RememberedPlayerCtrl | RememberChosen$ True | SubAbility$ DBDmgPW2 | SpellDescription$ Deal damage to a planeswalker that player controls
+SVar:DBDmgPW2:DB$ DealDamage | Defined$ Remembered | NumDmg$ X
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggeredCard$CardManaCost
+K:Partner
+Oracle:Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.\nPartner (You can have two commanders if both have partner.)

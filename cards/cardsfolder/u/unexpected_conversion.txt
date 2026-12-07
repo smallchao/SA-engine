@@ -1,0 +1,11 @@
+Name:Unexpected Conversion
+ManaCost:2 U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBExileHand | SpellDescription$ Draw two cards. Then you may exile an instant or sorcery card from your hand. If you do, search your hand and library for any number of cards with the same name, exile them, then shuffle. Seek an instant or sorcery card for each card exiled from your hand this way.
+SVar:DBExileHand:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | ChangeType$ Instant.YouOwn,Sorcery.YouOwn | ChangeNum$ 1 | Mandatory$ False | RememberChanged$ True | SubAbility$ DBSearchHand
+SVar:DBSearchHand:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | ChangeType$ Card.YouOwn+sharesNameWith Remembered | ChangeNum$ 99 | Mandatory$ False | RememberChanged$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBSearchLib
+SVar:DBSearchLib:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card.YouOwn+sharesNameWith Remembered | ChangeNum$ 99 | Mandatory$ False | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Defined$ You | Type$ Instant,Sorcery | Num$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Draw two cards. Then you may exile an instant or sorcery card from your hand. If you do, search your hand and library for any number of cards with the same name, exile them, then shuffle. Seek an instant or sorcery card for each card exiled from your hand this way.

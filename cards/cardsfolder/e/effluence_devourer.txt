@@ -1,0 +1,10 @@
+Name:Effluence Devourer
+ManaCost:B R G
+Types:Creature Crocodile
+PT:4/3
+T:Mode$ Sacrificed | ValidCard$ Card.Self,Creature.Other | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever you sacrifice Effluence Devourer or another creature, it perpetually gains "{2}, Exile this card from your graveyard: Create an X/X green Ooze creature token, where X is this card's power. Activate only as a sorcery."
+SVar:TrigPerp:DB$ Animate | Defined$ TriggeredCard | Duration$ Perpetual | Abilities$ ABOoze
+SVar:ABOoze:AB$ Token | Cost$ 2 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | TokenAmount$ 1 | TokenScript$ g_x_x_ooze | TokenOwner$ You | TokenPower$ X | TokenToughness$ X | SpellDescription$ Create an X/X green Ooze creature token, where X is this card's power. Activate only as a sorcery.
+SVar:X:Count$CardPower
+K:Blitz:B R G
+Oracle:Whenever you sacrifice Effluence Devourer or another creature, it perpetually gains "{2}, Exile this card from your graveyard: Create an X/X green Ooze creature token, where X is this card's power. Activate only as a sorcery."\nBlitz {B}{R}{G} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)

@@ -1,0 +1,7 @@
+Name:Domineering Will
+ManaCost:3 U
+Types:Instant
+A:SP$ Pump | ValidTgts$ Player | TgtPrompt$ Select target player | SubAbility$ DBGain | SpellDescription$ Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.
+SVar:DBGain:DB$ GainControl | ValidTgts$ Creature.!attacking | TargetMin$ 0 | TargetMax$ 3 | TgtPrompt$ Select up to three target nonattacking creatures | NewController$ ParentTarget | LoseControl$ EOT | Untap$ True | SubAbility$ DBBlock
+SVar:DBBlock:DB$ MustBlock | Defined$ Targeted
+Oracle:Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.

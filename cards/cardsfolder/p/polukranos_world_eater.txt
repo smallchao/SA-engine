@@ -1,0 +1,12 @@
+Name:Polukranos, World Eater
+ManaCost:2 G G
+Types:Legendary Creature Hydra
+PT:5/5
+A:AB$ PutCounter | Cost$ X X G | Monstrosity$ X | SpellDescription$ Monstrosity X.
+SVar:X:Count$xPaid
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ Y | DividedAsYouChoose$ Y | NumDmg$ Y | TgtPrompt$ Select any number of target creatures your opponents control | SubAbility$ DBBack
+SVar:DBBack:DB$ EachDamage | DefinedDamagers$ Targeted | Defined$ Self | NumDmg$ P
+SVar:Y:TriggerCount$Amount
+SVar:P:Count$CardPower
+Oracle:{X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.

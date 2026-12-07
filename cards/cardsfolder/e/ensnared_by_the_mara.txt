@@ -1,0 +1,12 @@
+Name:Ensnared by the Mara
+ManaCost:2 R R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoice | SpellDescription$ Each opponent faces a villainous choice — They exile cards from the top of their library until they exile a nonland card, then you may cast that card without paying its mana cost, or that player exiles the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana value of those exiled cards to that player.
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBCast,DBBurn
+SVar:DBCast:DB$ DigUntil | Defined$ Remembered | Valid$ Card.nonLand | FoundDestination$ Exile | RevealedDestination$ Exile | RememberFound$ True | SubAbility$ DBPlayFree | SpellDescription$ Exile cards from the top of your library until you exile a nonland card, then opponent may cast it without paying its mana cost.
+SVar:DBPlayFree:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBBurn:DB$ Dig | Defined$ Remembered | DigNum$ 4 | ChangeNum$ 4 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBDmg | SpellDescription$ Exile the top four cards of your library and take damage equal to their total mana value.
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each opponent faces a villainous choice — They exile cards from the top of their library until they exile a nonland card, then you may cast that card without paying its mana cost, or that player exiles the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana value of those exiled cards to that player.

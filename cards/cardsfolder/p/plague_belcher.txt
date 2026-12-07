@@ -1,0 +1,10 @@
+Name:Plague Belcher
+ManaCost:2 B
+Types:Creature Zombie Beast
+PT:5/4
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put two -1/-1 counters on target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ M1M1 | CounterNum$ 2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Zombie.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever another Zombie you control dies, each opponent loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+Oracle:Menace\nWhen this creature enters, put two -1/-1 counters on target creature you control.\nWhenever another Zombie you control dies, each opponent loses 1 life.

@@ -1,0 +1,9 @@
+Name:Don't Blink
+ManaCost:1 U
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RExile,RCast | SpellDescription$ Until end of turn, if one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead.
+SVar:RExile:Event$ Moved | ValidCard$ Creature | Origin$ Exile | Destination$ Battlefield | ReplaceWith$ DBShuffle | Description$ If one or more creatures would enter from exile, their owners shuffle them into their libraries instead.
+SVar:RCast:Event$ Moved | ValidCard$ Creature.wasCastFromExile | Origin$ Stack | Destination$ Battlefield | ReplaceWith$ DBShuffle | Description$ If one or more creatures would enter after being cast from exile, their owners shuffle them into their libraries instead.
+SVar:DBShuffle:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Library | Shuffle$ True
+K:Cycling:2
+Oracle:Until end of turn, if one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead.\nCycling {2} ({2}, Discard this card: Draw a card.)

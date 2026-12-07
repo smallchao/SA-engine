@@ -1,0 +1,8 @@
+Name:Grave Peril
+ManaCost:1 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.nonBlack | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self | RememberSacrificed$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ TriggeredCard | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When a nonblack creature enters, sacrifice this enchantment. If you do, destroy that creature.

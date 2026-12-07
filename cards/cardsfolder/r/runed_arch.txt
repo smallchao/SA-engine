@@ -1,0 +1,9 @@
+Name:Runed Arch
+ManaCost:3
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Effect | Cost$ X T Sac<1/CARDNAME> | ValidTgts$ Creature.powerLE2 | TgtPrompt$ Select X target creatures with power 2 or less | TargetMin$ X | TargetMax$ X | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ X target creatures with power 2 or less can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ X target creatures with power 2 or less can't be blocked this turn.
+SVar:X:Count$xPaid
+Oracle:This artifact enters tapped.\n{X}, {T}, Sacrifice this artifact: X target creatures with power 2 or less can't be blocked this turn.

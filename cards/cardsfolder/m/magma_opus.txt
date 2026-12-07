@@ -1,0 +1,9 @@
+Name:Magma Opus
+ManaCost:6 U R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any number of targets | TargetMin$ 0 | TargetMax$ 4 | DividedAsYouChoose$ 4 | NumDmg$ 4 | SubAbility$ DBTap | SpellDescription$ Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.
+SVar:DBTap:DB$ Tap | ValidTgts$ Permanent | TgtPrompt$ Select two target permanents | TargetMin$ 2 | TargetMax$ 2 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ ur_4_4_elemental | TokenOwner$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+A:AB$ Token | Cost$ UR UR Discard<1/CARDNAME> | ActivationZone$ Hand | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+Oracle:Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.\n{U/R}{U/R}, Discard this card: Create a Treasure token.

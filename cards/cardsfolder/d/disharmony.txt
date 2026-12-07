@@ -1,0 +1,7 @@
+Name:Disharmony
+ManaCost:2 R
+Types:Instant
+A:SP$ Untap | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | ActivationPhases$ BeginCombat->Declare Attackers | SubAbility$ DBRemove | SpellDescription$ Cast this spell only during combat before blockers are declared. Untap target attacking creature and remove it from combat. Gain control of that creature until end of turn.
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ Targeted | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Targeted | LoseControl$ EOT
+Oracle:Cast this spell only during combat before blockers are declared.\nUntap target attacking creature and remove it from combat. Gain control of that creature until end of turn.

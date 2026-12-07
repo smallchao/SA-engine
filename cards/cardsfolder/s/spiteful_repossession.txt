@@ -1,0 +1,10 @@
+Name:Spiteful Repossession
+ManaCost:4 R
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDmg | SubAbility$ DBToken | SpellDescription$ CARDNAME deals damage to each opponent who controls more lands than you equal to the difference. Then create a number of Treasure tokens equal to the damage dealt this way.
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Valid Land.RememberedPlayerCtrl/Minus.Y
+SVar:Y:Count$Valid Land.YouCtrl
+SVar:DBToken:DB$ Token | TokenAmount$ Z | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+SVar:Z:Self$TotalDamageDoneByThisTurn
+Oracle:Spiteful Repossession deals damage to each opponent who controls more lands than you equal to the difference. Then create a number of Treasure tokens equal to the damage dealt this way.

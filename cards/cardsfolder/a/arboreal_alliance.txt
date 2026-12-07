@@ -1,0 +1,9 @@
+Name:Arboreal Alliance
+ManaCost:X G G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, create an X/X green Treefolk creature token.
+SVar:TrigToken:DB$ Token | TokenScript$ g_x_x_treefolk | TokenPower$ X | TokenToughness$ X | TokenOwner$ You
+SVar:X:Count$xPaid
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Elf | TriggerZones$ Battlefield | Execute$ TrigPopulate | TriggerDescription$ Whenever you attack with one or more Elves, populate.
+SVar:TrigPopulate:DB$ CopyPermanent | Populate$ True
+Oracle:When this enchantment enters, create an X/X green Treefolk creature token.\nWhenever you attack with one or more Elves, populate. (Create a token that's a copy of a creature token you control.)

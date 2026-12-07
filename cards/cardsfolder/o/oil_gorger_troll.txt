@@ -1,0 +1,8 @@
+Name:Oil-Gorger Troll
+ManaCost:3 G G
+Types:Creature Phyrexian Troll Warrior
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a card.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionPresent$ Permanent.YouCtrl+counters_GE1_OIL | ConditionCompare$ GE1
+Oracle:When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a card.

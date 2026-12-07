@@ -1,0 +1,11 @@
+Name:The Crimson Avenger
+ManaCost:3 R R
+Types:Legendary Creature Human Wizard
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When The Crimson Avenger enters the battlefield, choose target spell an opponent controls. Reveal cards from the top of your library until you reveal a card that shares a mana value with it. Cast that card without paying its mana cost. Then shuffle your library.
+SVar:TrigDig:DB$ DigUntil | TargetType$ Spell | ValidTgts$ Card.OppCtrl | Valid$ Card.SharesCMCWith Targeted | Amount$ 1 | FoundDestination$ Exile | RevealedDestination$ Library | RememberFound$ True | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nWhen The Crimson Avenger enters the battlefield, choose target spell an opponent controls. Reveal cards from the top of your library until you reveal a card that shares a mana value with it. Cast that card without paying its mana cost. Then shuffle your library.

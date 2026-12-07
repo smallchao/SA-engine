@@ -1,0 +1,11 @@
+Name:Nita, Forum Conciliator
+ManaCost:1 W B
+Types:Legendary Creature Human Advisor
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Card.YouDontOwn | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ 2 Sac<1/Creature.Other/another creature> | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in an opponent's graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBEffect | SpellDescription$ Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead. Activate only as a sorcery.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | ValidSA$ Spell | MayPlayIgnoreColor$ True | MayPlayIgnoreType$ True | ReplaceGraveyard$ Exile | Description$ You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast a spell you don't own, put a +1/+1 counter on each creature you control.\n{2}, Sacrifice another creature: Exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead. Activate only as a sorcery.

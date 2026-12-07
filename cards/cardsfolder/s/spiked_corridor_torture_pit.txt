@@ -1,0 +1,14 @@
+Name:Spiked Corridor
+ManaCost:3 R
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigToken | TriggerDescription$ When you unlock this door, create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target."
+SVar:TrigToken:DB$ Token | TokenAmount$ 3 | TokenScript$ r_1_1_devil_dies_ping | TokenOwner$ You
+AlternateMode:Split
+Oracle:When you unlock this door, create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target."\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+ALTERNATE
+Name:Torture Pit
+ManaCost:3 R
+Types:Enchantment Room
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent | IsCombat$ False | ReplaceWith$ DBPlus | Description$ If a source you control would deal noncombat damage to an opponent, it deals that much damage plus 2 instead.
+SVar:DBPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Plus.2
+Oracle:If a source you control would deal noncombat damage to an opponent, it deals that much damage plus 2 instead.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

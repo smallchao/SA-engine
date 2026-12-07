@@ -1,0 +1,13 @@
+Name:Jitte and Divining Top
+ManaCost:2
+Types:Legendary Artifact Equipment
+T:Mode$ DamageDone | ValidSource$ Card.EquippedBy | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever equipped creature deals combat damage, put 2 charge counters on Jitte and Divining Top.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 2
+A:AB$ Charm | Cost$ SubCounter<1/CHARGE> | Choices$ DBGain,DBTop3,DBTapDraw | SpellDescription$ Choose one —
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SpellDescription$ You gain 2 life.
+SVar:DBTop3:DB$ RearrangeTopOfLibrary | Defined$ You | NumCards$ 3 | SpellDescription$ Look at the top 3 cards of your library, then put them back in any order.
+SVar:DBTapDraw:DB$ Tap | Defined$ Self | ConditionPresent$ Card.Self+untapped | SubAbility$ DBDrawTop | SpellDescription$ Tap Jitte and Divining Top. If you do, draw a card, then put Jitte and Divining Top on top of its owner's library.
+SVar:DBDrawTop:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBPutTop
+SVar:DBPutTop:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0
+K:Equip:1
+Oracle:Whenever equipped creature deals combat damage, put 2 charge counters on Jitte and Divining Top.\nRemove a charge counter from Jitte and Divining Top: Choose one —\n• You gain 2 life.\n• Look at the top 3 cards of your library, then put them back in any order.\n• Tap Jitte and Divining Top. If you do, draw a card, then put Jitte and Divining Top on top of its owner's library.\nEquip {1}

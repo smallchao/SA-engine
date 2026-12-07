@@ -1,0 +1,15 @@
+Name:Elite Interceptor
+ManaCost:W
+Types:Creature Human Wizard
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Rejoinder
+ManaCost:1 W
+Types:Sorcery
+A:SP$ TapOrUntap | ValidTgts$ Creature | TgtPrompt$ Select target creature | Optional$ True | SubAbility$ DBDraw | SpellDescription$ You may tap or untap target creature. Draw a card.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+Oracle:You may tap or untap target creature.\nDraw a card.

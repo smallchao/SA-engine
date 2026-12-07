@@ -1,0 +1,9 @@
+Name:Rootcast Apprenticeship
+ManaCost:3 G
+Types:Sorcery
+A:SP$ Charm | Choices$ DBCounters,DBCopy,DBSquirrel,DBSac | CharmNum$ 3 | CanRepeatModes$ True
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target creature.
+SVar:DBCopy:DB$ CopyPermanent | ValidTgts$ Permanent.token+YouCtrl | TgtPrompt$ Select target token you control | Defined$ Targeted | SpellDescription$ Create a token that's a copy of target token you control.
+SVar:DBSquirrel:DB$ Token | ValidTgts$ Player | TgtPrompt$ Select target player | TokenAmount$ 1 | TokenScript$ g_1_1_squirrel | TokenOwner$ Targeted | SpellDescription$ Target player creates a 1/1 green Squirrel creature token.
+SVar:DBSac:DB$ Sacrifice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | SacValid$ Artifact.nonToken | SacMessage$ nontoken artifact | SpellDescription$ Target opponent sacrifices a nontoken artifact of their choice.
+Oracle:Choose three. You may choose the same mode more than once.\n• Put two +1/+1 counters on target creature.\n• Create a token that's a copy of target token you control.\n• Target player creates a 1/1 green Squirrel creature token.\n• Target opponent sacrifices a nontoken artifact of their choice.

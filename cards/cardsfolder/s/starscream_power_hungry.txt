@@ -1,0 +1,28 @@
+Name:Starscream, Power Hungry
+ManaCost:3 B
+Types:Legendary Artifact Creature Robot
+PT:2/3
+K:More Than Meets the Eye:2 B
+K:Flying
+T:Mode$ Drawn | ValidCard$ Card.YouCtrl | TriggerZones$ Battlefield | IsPresent$ Player.You+isMonarch | Execute$ TrigLose | TriggerDescription$ Whenever you draw a card, if you're the monarch, target opponent loses 2 life.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 2
+T:Mode$ DamageDoneOnce | ValidSource$ Creature | ValidTarget$ You | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigConv | TriggerDescription$ Whenever one or more creatures deal combat damage to you, convert Starscream.
+SVar:TrigConv:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {2}{B} (You may cast this card converted for {2}{B}.)\nFlying\nWhenever you draw a card, if you're the monarch, target opponent loses 2 life.\nWhenever one or more creatures deal combat damage to you, convert Starscream.
+ALTERNATE
+Name:Starscream, Seeker Leader
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:black
+PT:2/3
+K:Living metal
+K:Flying
+K:Menace
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | CheckSVar$ NoM | SVarCompare$ EQ0 | Execute$ TrigMonarch | TriggerDescription$ Whenever Starscream deals combat damage to a player, if there is no monarch, that player becomes the monarch.
+SVar:NoM:Count$Valid Player.isMonarch
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ TriggeredTarget
+T:Mode$ BecomeMonarch | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigConv2 | TriggerDescription$ Whenever you become the monarch, convert Starscream.
+SVar:TrigConv2:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nFlying, menace, haste\nWhenever Starscream deals combat damage to a player, if there is no monarch, that player becomes the monarch.\nWhenever you become the monarch, convert Starscream.

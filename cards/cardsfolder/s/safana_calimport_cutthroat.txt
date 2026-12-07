@@ -1,0 +1,11 @@
+Name:Safana, Calimport Cutthroat
+ManaCost:2 B
+Types:Legendary Creature Human Rogue
+PT:3/2
+K:Menace
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ You.hasInitiative | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, if you have the initiative, create a Treasure token. Create three of those tokens instead if you've completed a dungeon.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ Y | ConditionSVarCompare$ EQ0 | SubAbility$ DBToken3
+SVar:DBToken3:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1
+SVar:Y:DungeonsCompleted$Amount
+K:Choose a Background
+Oracle:Menace\nAt the beginning of your end step, if you have the initiative, create a Treasure token. Create three of those tokens instead if you've completed a dungeon.\nChoose a Background (You can have a Background as a second commander.)

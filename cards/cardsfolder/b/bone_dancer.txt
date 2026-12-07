@@ -1,0 +1,10 @@
+Name:Bone Dancer
+ManaCost:1 B B
+Types:Creature Zombie
+PT:2/2
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigReanimate | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may put the top creature card of defending player's graveyard onto the battlefield under your control. If you do, this creature assigns no combat damage this turn.
+SVar:TrigReanimate:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.TopGraveyardCreature | DefinedPlayer$ DefendingPlayer | GainControl$ True | RememberChanged$ True | SubAbility$ DBNoDmg
+SVar:DBNoDmg:DB$ Effect | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | StaticAbilities$ STNoDmg | SubAbility$ DBCleanup
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks and isn't blocked, you may put the top creature card of defending player's graveyard onto the battlefield under your control. If you do, this creature assigns no combat damage this turn.

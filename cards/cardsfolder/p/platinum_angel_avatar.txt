@@ -1,0 +1,10 @@
+Name:Platinum Angel Avatar
+ManaCost:no cost
+Types:Vanguard
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | Layer$ CantHappen | CheckSVar$ HasAll | SVarCompare$ EQ4 | Description$ If you control an artifact, a creature, an enchantment, and a land, you can't lose the game and your opponents can't win the game.
+R:Event$ GameWin | ActiveZones$ Command | ValidPlayer$ Player.Opponent | Layer$ CantHappen | CheckSVar$ HasAll | SVarCompare$ EQ4 | Secondary$ True | Description$ If you control an artifact, a creature, an enchantment, and a land, you can't lose the game and your opponents can't win the game.
+SVar:HasAll:Count$Valid Artifact.YouCtrl/LimitMax.1/Plus.HasCre
+SVar:HasCre:Count$Valid Creature.YouCtrl/LimitMax.1/Plus.HasEnc
+SVar:HasEnc:Count$Valid Enchantment.YouCtrl/LimitMax.1/Plus.HasLnd
+SVar:HasLnd:Count$Valid Land.YouCtrl/LimitMax.1
+Oracle:If you control an artifact, a creature, an enchantment, and a land, you can't lose the game and your opponents can't win the game.

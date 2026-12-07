@@ -1,0 +1,9 @@
+Name:Impending Doom
+ManaCost:2 R
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Enchanted creature gets +3/+3 and attacks each combat if able.
+S:Mode$ MustAttack | ValidCreature$ Creature.EnchantedBy | Secondary$ True | Description$ Enchanted creature attacks each combat if able.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ When enchanted creature dies, this Aura deals 3 damage to that creature's controller.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredCardController | NumDmg$ 3
+Oracle:Enchant creature\nEnchanted creature gets +3/+3 and attacks each combat if able.\nWhen enchanted creature dies, this Aura deals 3 damage to that creature's controller.

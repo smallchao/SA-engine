@@ -1,0 +1,13 @@
+Name:Cone of Cold
+ManaCost:3 U
+Types:Sorcery
+A:SP$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBTap,10-19:DBTapLock,20-20:DBTapLockEnter | SpellDescription$ Roll a d20.
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.OppCtrl | SpellDescription$ Tap all creatures your opponents control.
+SVar:DBTapLock:DB$ TapAll | ValidCards$ Creature.OppCtrl | SubAbility$ DBLock | SpellDescription$ Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps.
+SVar:DBLock:DB$ PumpAll | ValidCards$ Creature.OppCtrl | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+SVar:DBTapLockEnter:DB$ TapAll | ValidCards$ Creature.OppCtrl | SubAbility$ DBLock2 | SpellDescription$ Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps. Until your next turn, creatures your opponents control enter tapped.
+SVar:DBLock2:DB$ PumpAll | ValidCards$ Creature.OppCtrl | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent | SubAbility$ DBEnter
+SVar:DBEnter:DB$ Effect | ReplacementEffects$ RETapped | Duration$ UntilYourNextTurn
+SVar:RETapped:Event$ Moved | ValidCard$ Creature.OppCtrl | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Until your next turn, creatures your opponents control enter tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+Oracle:Roll a d20.\n1—9 | Tap all creatures your opponents control.\n10—19 | Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps.\n20 | Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps. Until your next turn, creatures your opponents control enter tapped.

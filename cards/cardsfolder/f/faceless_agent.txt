@@ -1,0 +1,9 @@
+Name:Faceless Agent
+ManaCost:3
+Types:Creature Shapeshifter
+PT:2/2
+K:Changeling
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When Faceless Agent enters the battlefield, seek a creature card of the most prevalent creature type in your library.
+SVar:TrigChoose:DB$ ChooseType | Defined$ You | Type$ Creature | MostPrevalentInDefinedZone$ You_Library | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Type$ Card.Creature+ChosenType | Num$ 1
+Oracle:Changeling\nWhen Faceless Agent enters the battlefield, seek a creature card of the most prevalent creature type in your library. (To seek a card, put one at random from your library into your hand.)

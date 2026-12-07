@@ -1,0 +1,15 @@
+Name:Linvala, Shield of Sea Gate
+ManaCost:1 W U
+Types:Legendary Creature Angel Wizard
+PT:3/3
+K:Flying
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE4 | Execute$ TrigLock | TriggerDescription$ At the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.
+SVar:TrigLock:DB$ Effect | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select target nonland permanent an opponent controls | RememberObjects$ Targeted | StaticAbilities$ STCantAttack,STCantBlock,STCantAct | Duration$ UntilYourNextTurn
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Card.IsRemembered | Description$ It can't attack.
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Card.IsRemembered | Description$ It can't block.
+SVar:STCantAct:Mode$ CantBeActivated | ValidCard$ Card.IsRemembered | ValidSA$ Activated | Description$ Its activated abilities can't be activated.
+SVar:X:Count$Party
+A:AB$ GenericChoice | Cost$ Sac<1/CARDNAME> | Defined$ You | Choices$ DBHex,DBInd | SpellDescription$ Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.
+SVar:DBHex:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Hexproof | SpellDescription$ Hexproof
+SVar:DBInd:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Indestructible | SpellDescription$ Indestructible
+Oracle:Flying\nAt the beginning of combat on your turn, if you have a full party, choose target nonland permanent an opponent controls. Until your next turn, it can't attack or block, and its activated abilities can't be activated.\nSacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.

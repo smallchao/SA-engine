@@ -1,0 +1,8 @@
+Name:Trade Caravan
+ManaCost:W
+Types:Creature Human Nomad
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a currency counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CURRENCY | CounterNum$ 1
+A:AB$ Untap | Cost$ SubCounter<2/CURRENCY> | ValidTgts$ Land.Basic | ActivationPhases$ Upkeep | OpponentTurn$ True | SpellDescription$ Untap target basic land. Activate only during an opponent's upkeep.
+Oracle:At the beginning of your upkeep, put a currency counter on this creature.\nRemove two currency counters from this creature: Untap target basic land. Activate only during an opponent's upkeep.

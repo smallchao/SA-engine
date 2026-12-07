@@ -1,0 +1,10 @@
+Name:Chandra, Flame's Fury
+ManaCost:4 R R
+Types:Legendary Planeswalker Chandra
+Loyalty:4
+A:AB$ DealDamage | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ CARDNAME deals 2 damage to any target.
+A:AB$ DealDamage | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | NumDmg$ 4 | SubAbility$ DBController | SpellDescription$ CARDNAME deals 4 damage to target creature and 2 damage to that creature's controller.
+SVar:DBController:DB$ DealDamage | Defined$ TargetedController | NumDmg$ 2
+A:AB$ DealDamage | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidTgts$ Player | NumDmg$ 10 | SubAbility$ DBAll | SpellDescription$ CARDNAME deals 10 damage to target player and each creature that player controls.
+SVar:DBAll:DB$ DamageAll | ValidCards$ Creature.TargetedPlayerCtrl | NumDmg$ 10
+Oracle:[+1]: Chandra deals 2 damage to any target.\n[−2]: Chandra deals 4 damage to target creature and 2 damage to that creature's controller.\n[−8]: Chandra deals 10 damage to target player and each creature that player controls.

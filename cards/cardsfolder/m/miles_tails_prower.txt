@@ -1,0 +1,10 @@
+Name:Miles "Tails" Prower
+ManaCost:1 W U
+Types:Legendary Creature Fox Artificer
+PT:3/1
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Vehicle.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a Vehicle you control enters, draw a card if it has flying. Otherwise, put a flying counter on it.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withFlying | ConditionCompare$ GE1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ TriggeredCard | CounterType$ Flying | CounterNum$ 1 | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withFlying | ConditionCompare$ EQ0
+Oracle:Flash\nFlying\nWhenever a Vehicle you control enters, draw a card if it has flying. Otherwise, put a flying counter on it.

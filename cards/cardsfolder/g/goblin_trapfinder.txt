@@ -1,0 +1,12 @@
+Name:Goblin Trapfinder
+ManaCost:R
+Types:Creature Goblin
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When this creature dies, seek a creature card with mana value 3 or less. That card perpetually gains haste, "This spell costs {1} less to cast," and "At the beginning of your end step, sacrifice this creature."
+SVar:TrigSeek:DB$ Seek | Type$ Creature.cmcLE3 | RememberFound$ True | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | Keywords$ Haste | staticAbilities$ STReduce | Triggers$ TrigSac | SubAbility$ DBCleanup
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+SVar:TrigSac:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, sacrifice this creature.
+SVar:DBSac:DB$ Sacrifice | SacValid$ Self
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature dies, seek a creature card with mana value 3 or less. That card perpetually gains haste, "This spell costs {1} less to cast," and "At the beginning of your end step, sacrifice this creature."

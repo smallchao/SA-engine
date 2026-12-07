@@ -1,0 +1,11 @@
+Name:Auron, Venerated Guardian
+ManaCost:3 W
+Types:Legendary Creature Human Spirit Samurai
+PT:2/5
+K:Vigilance
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Shooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigExile | TriggerDescription$ When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.DefenderCtrl+powerLTX | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:X:Count$CardPower
+Oracle:Vigilance\nShooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.

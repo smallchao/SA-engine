@@ -1,0 +1,10 @@
+Name:Jon Irenicus, the Exile
+ManaCost:2 U B
+Types:Legendary Creature Elf Wizard
+PT:3/5
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, draw a card if your library has more cards in it than target opponent's library. Otherwise, each opponent mills five cards.
+SVar:TrigDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GTY | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ Player.Opponent | NumCards$ 5 | ConditionCheckSVar$ X | ConditionSVarCompare$ LEY
+SVar:X:Count$ValidLibrary Card.YouOwn
+SVar:Y:TargetedPlayer$CardsInLibrary
+Oracle:At the beginning of your end step, draw a card if your library has more cards in it than target opponent's library. Otherwise, each opponent mills five cards.

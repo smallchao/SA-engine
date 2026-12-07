@@ -1,0 +1,13 @@
+Name:Astarion, the Decadent
+ManaCost:4 W B
+Types:Legendary Creature Vampire Elf Rogue
+PT:4/4
+K:Deathtouch
+K:Lifelink
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your end step, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBFeed,DBFriends
+SVar:DBFeed:DB$ LoseLife | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | LifeAmount$ X | SpellDescription$ Feed — Target opponent loses life equal to the amount of life they lost this turn.
+SVar:DBFriends:DB$ GainLife | Defined$ You | LifeAmount$ Y | SpellDescription$ Friends — You gain life equal to the amount of life you gained this turn.
+SVar:X:TargetedPlayer$LifeLostThisTurn
+SVar:Y:Count$LifeYouGainedThisTurn
+Oracle:Deathtouch, lifelink\nAt the beginning of your end step, choose one —\n• Feed — Target opponent loses life equal to the amount of life they lost this turn.\n• Friends — You gain life equal to the amount of life you gained this turn.

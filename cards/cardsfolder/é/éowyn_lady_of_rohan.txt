@@ -1,0 +1,11 @@
+Name:Éowyn, Lady of Rohan
+ManaCost:2 W
+Types:Legendary Creature Human Noble
+PT:2/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ At the beginning of combat on your turn, target creature gains your choice of first strike or vigilance until end of turn. If that creature is equipped, it gains first strike and vigilance until end of turn instead.
+SVar:TrigChoice:DB$ Pump | ValidTgts$ Creature | KW$ First Strike & Vigilance | ConditionDefined$ Targeted | ConditionPresent$ Card.equipped | SubAbility$ DBNotEq
+SVar:DBNotEq:DB$ GenericChoice | Defined$ You | Choices$ DBFS,DBVig | ConditionDefined$ Targeted | ConditionPresent$ Card.!equipped
+SVar:DBFS:DB$ Pump | Defined$ ParentTarget | KW$ First Strike | SpellDescription$ First strike
+SVar:DBVig:DB$ Pump | Defined$ ParentTarget | KW$ Vigilance | SpellDescription$ Vigilance
+S:Mode$ ReduceCost | ValidCard$ Equipment.YouCtrl | Type$ Ability | ValidSpell$ Activated.Equip | Amount$ 1 | Description$ Equip abilities you activate cost {1} less to activate.
+Oracle:At the beginning of combat on your turn, target creature gains your choice of first strike or vigilance until end of turn. If that creature is equipped, it gains first strike and vigilance until end of turn instead.\nEquip abilities you activate cost {1} less to activate.

@@ -1,0 +1,9 @@
+Name:Elektra, Femme Fatale
+ManaCost:3 R
+Types:Legendary Creature Human Assassin Hero
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSelf | TriggerDescription$ When Elektra enters, you may have her deal 2 damage to you. When you do, she deals 4 damage to target creature.
+SVar:TrigSelf:DB$ DealDamage | Defined$ You | NumDmg$ 2 | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigFour | TriggerDescription$ When you do, she deals 4 damage to target creature.
+SVar:TrigFour:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 4
+Oracle:When Elektra enters, you may have her deal 2 damage to you. When you do, she deals 4 damage to target creature.

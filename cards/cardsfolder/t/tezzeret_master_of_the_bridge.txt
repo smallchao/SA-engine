@@ -1,0 +1,11 @@
+Name:Tezzeret, Master of the Bridge
+ManaCost:4 U B
+Types:Legendary Planeswalker Tezzeret
+Loyalty:5
+S:Mode$ Continuous | Affected$ Creature.YouCtrl,Planeswalker.YouCtrl | AffectedZone$ Stack | AddKeyword$ Affinity:Artifact | Description$ Creature and planeswalker spells you cast have affinity for artifacts.
+A:AB$ DealDamage | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | NumDmg$ X | SubAbility$ DBGain | SpellDescription$ Tezzeret deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Valid Artifact.YouCtrl
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target artifact card from your graveyard to your hand.
+A:AB$ Dig | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | DigNum$ 10 | ChangeNum$ All | ChangeValid$ Artifact | DestinationZone$ Battlefield | DestinationZone2$ Exile | SpellDescription$ Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield.
+Oracle:Creature and planeswalker spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)\n[+2]: Tezzeret deals X damage to each opponent, where X is the number of artifacts you control. You gain X life.\n[−3]: Return target artifact card from your graveyard to your hand.\n[−8]: Exile the top ten cards of your library. Put all artifact cards from among them onto the battlefield.

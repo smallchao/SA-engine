@@ -1,0 +1,10 @@
+Name:Sanctuary Wall
+ManaCost:1 W
+Types:Artifact Creature Wall
+PT:0/4
+K:Defender
+A:AB$ Tap | Cost$ 2 W T | ValidTgts$ Creature | SubAbility$ DBStun | SpellDescription$ Tap target creature. You may put a stun counter on it. If you do, put a stun counter on this creature.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | Optional$ True | RememberPut$ True | SubAbility$ DBStunSelf
+SVar:DBStunSelf:DB$ PutCounter | Defined$ Self | CounterType$ STUN | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Defender\n{2}{W}, {T}: Tap target creature. You may put a stun counter on it. If you do, put a stun counter on this creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)

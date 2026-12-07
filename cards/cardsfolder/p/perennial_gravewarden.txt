@@ -1,0 +1,12 @@
+Name:Perennial Gravewarden
+ManaCost:B G
+Types:Creature Elf Warlock
+PT:1/1
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters, it perpetually gets +1/+1.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Graveyard | CheckSVar$ X | SVarCompare$ GE1 | CheckSecondSVar$ Y | SecondSVarCompare$ GE1 | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, if a creature entered and a creature died this turn, return this card from your graveyard to the battlefield tapped.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+SVar:X:Count$ThisTurnEntered_Battlefield_Creature
+SVar:Y:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+Oracle:Menace\nWhen this creature enters, it perpetually gets +1/+1.\nAt the beginning of your end step, if a creature entered and a creature died this turn, return this card from your graveyard to the battlefield tapped.

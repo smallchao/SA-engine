@@ -1,0 +1,10 @@
+Name:Conundrum Sphinx
+ManaCost:2 U U
+Types:Creature Sphinx
+PT:4/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigName | TriggerDescription$ Whenever this creature attacks, each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it on the bottom of their library.
+SVar:TrigName:DB$ NameCard | Defined$ Player | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBCheck
+SVar:DBCheck:DB$ Dig | Defined$ Remembered | DigNum$ 1 | Reveal$ True | ChangeNum$ 1 | ChangeValid$ Card.NamedByRememberedPlayer | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1
+Oracle:Flying\nWhenever this creature attacks, each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it on the bottom of their library.

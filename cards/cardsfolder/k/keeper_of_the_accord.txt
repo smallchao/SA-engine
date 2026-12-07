@@ -1,0 +1,13 @@
+Name:Keeper of the Accord
+ManaCost:3 W
+Types:Creature Human Soldier
+PT:3/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GTX | Execute$ TrigToken | TriggerDescription$ At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_soldier | TokenOwner$ You
+SVar:X:Count$Valid Creature.YouCtrl
+SVar:Y:Count$Valid Creature.ActivePlayerCtrl
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | CheckSVar$ B | SVarCompare$ GTA | Execute$ TrigSearch | TriggerDescription$ At the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Plains.Basic | ChangeNum$ 1 | Tapped$ True
+SVar:A:Count$Valid Land.YouCtrl
+SVar:B:Count$Valid Land.ActivePlayerCtrl
+Oracle:At the beginning of each opponent's end step, if that player controls more creatures than you, create a 1/1 white Soldier creature token.\nAt the beginning of each opponent's end step, if that player controls more lands than you, you may search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.

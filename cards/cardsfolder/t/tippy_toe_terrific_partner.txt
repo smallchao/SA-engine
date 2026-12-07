@@ -1,0 +1,10 @@
+Name:Tippy-Toe, Terrific Partner
+ManaCost:3 G
+Types:Legendary Creature Squirrel Hero
+PT:2/4
+R:Event$ CreateToken | ActiveZones$ Battlefield | ValidToken$ Card.YouCtrl | ValidPlayer$ You | ReplaceWith$ AddFood | Description$ If you would create one or more tokens, instead create those tokens plus an additional Food token.
+SVar:AddFood:DB$ ReplaceToken | Type$ AddToken | TokenScript$ c_a_food_sac
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, if you gained life this turn, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | Defined$ You
+SVar:X:Count$LifeYouGainedThisTurn
+Oracle:If you would create one or more tokens, instead create those tokens plus an additional Food token.\nAt the beginning of your end step, if you gained life this turn, draw a card.

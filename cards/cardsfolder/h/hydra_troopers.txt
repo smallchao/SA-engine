@@ -1,0 +1,9 @@
+Name:HYDRA Troopers
+ManaCost:2 B
+Types:Creature Human Soldier Villain
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_1_villain_menace | TokenOwner$ You | TokenTapped$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ LT2
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+Oracle:When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards. (Put the top two cards of your library into your graveyard.)

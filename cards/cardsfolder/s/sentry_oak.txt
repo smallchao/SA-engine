@@ -1,0 +1,10 @@
+Name:Sentry Oak
+ManaCost:4 W
+Types:Creature Treefolk Warrior
+PT:3/5
+K:Defender
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigClash | TriggerDescription$ At the beginning of combat on your turn, you may clash with an opponent. If you win, this creature gets +2/+0 and loses defender until end of turn.
+SVar:TrigClash:DB$ Clash | WinSubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +2 | SubAbility$ DBLose
+SVar:DBLose:DB$ Animate | Defined$ Self | RemoveKeywords$ Defender | Duration$ UntilEndOfTurn
+Oracle:Defender\nAt the beginning of combat on your turn, you may clash with an opponent. If you win, this creature gets +2/+0 and loses defender until end of turn. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)

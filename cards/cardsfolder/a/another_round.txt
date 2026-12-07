@@ -1,0 +1,10 @@
+Name:Another Round
+ManaCost:X X 2 W
+Types:Sorcery
+A:SP$ Repeat | RepeatCount$ Y | RepeatSubAbility$ DBExile | SpellDescription$ Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.
+SVar:DBExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.YouCtrl | ChangeNum$ 99 | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Plus.1
+Oracle:Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.

@@ -1,0 +1,9 @@
+Name:Kukemssa Serpent
+ManaCost:3 U
+Types:Creature Serpent
+PT:4/3
+S:Mode$ CantAttack | ValidCard$ Card.Self | UnlessDefender$ controlsIsland | Description$ This creature can't attack unless defending player controls an Island.
+A:AB$ Animate | Cost$ U Sac<1/Island> | ValidTgts$ Land.OppCtrl | TgtPrompt$ Select target land an opponent controls | Types$ Island | RemoveLandTypes$ True | Duration$ UntilEndOfTurn | SpellDescription$ Target land an opponent controls becomes an Island until end of turn.
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Island.YouCtrl | PresentCompare$ EQ0 | Execute$ TrigSac | TriggerDescription$ When you control no Islands, sacrifice this creature.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+Oracle:This creature can't attack unless defending player controls an Island.\n{U}, Sacrifice an Island: Target land an opponent controls becomes an Island until end of turn.\nWhen you control no Islands, sacrifice this creature.

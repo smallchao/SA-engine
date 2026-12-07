@@ -1,0 +1,13 @@
+Name:Ichor Aberration
+ManaCost:1 U B
+Types:Creature Phyrexian Horror
+PT:3/3
+K:Flying
+K:Defender
+S:Mode$ CanAttackDefender | ValidCard$ Card.Self | IsPresent$ Card.Self+powerGE7 | Description$ As long as Ichor Aberration's power is 7 or greater, it can attack as though it didn't have defender.
+T:Mode$ Proliferate | ValidPlayer$ You | TriggerZones$ Battlefield,Graveyard | Execute$ TrigPerp | TriggerDescription$ Whenever you proliferate, if Ichor Aberration is in your graveyard or on the battlefield, Ichor Aberration perpetually gets +1/+1. You may cast it from your graveyard this turn.
+SVar:TrigPerp:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Graveyard,Battlefield | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Self | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | AffectedZone$ Graveyard | EffectZone$ Command | Description$ You may cast it from your graveyard this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, Defender\nAs long as Ichor Aberration's power is 7 or greater, it can attack as though it didn't have defender.\nWhenever you proliferate, if Ichor Aberration is in your graveyard or on the battlefield, Ichor Aberration perpetually gets +1/+1. You may cast it from your graveyard this turn.

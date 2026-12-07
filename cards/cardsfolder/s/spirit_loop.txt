@@ -1,0 +1,10 @@
+Name:Spirit Loop
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+T:Mode$ DamageDone | ValidSource$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever enchanted creature deals damage, you gain that much life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Hand
+Oracle:Enchant creature you control\nWhenever enchanted creature deals damage, you gain that much life.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.

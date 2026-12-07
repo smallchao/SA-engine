@@ -1,0 +1,12 @@
+Name:Evolving Adaptive
+ManaCost:G
+Types:Creature Phyrexian Warrior
+PT:0/0
+K:etbCounter:OIL:1
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +1/+1 for each oil counter on it.
+SVar:X:Count$CardCounters.OIL
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl+powerGTPwr,Creature.Other+YouCtrl+toughnessGTTgh | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another creature you control enters, if that creature has greater power or toughness than this creature, put an oil counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+SVar:Pwr:Count$CardPower
+SVar:Tgh:Count$CardToughness
+Oracle:This creature enters with an oil counter on it.\nThis creature gets +1/+1 for each oil counter on it.\nWhenever another creature you control enters, if that creature has greater power or toughness than this creature, put an oil counter on this creature.

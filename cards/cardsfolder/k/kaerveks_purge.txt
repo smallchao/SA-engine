@@ -1,0 +1,9 @@
+Name:Kaervek's Purge
+ManaCost:X B R
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Creature.cmcEQX | TgtPrompt$ Select target creature with mana value X | RememberDestroyed$ True | SubAbility$ DBDmg | SpellDescription$ Destroy target creature with mana value X. If that creature dies this way, Kaervek's Purge deals damage equal to the creature's power to the creature's controller.
+SVar:DBDmg:DB$ DealDamage | Defined$ TargetedController | NumDmg$ Y | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Y:Remembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Destroy target creature with mana value X. If that creature dies this way, Kaervek's Purge deals damage equal to the creature's power to the creature's controller.

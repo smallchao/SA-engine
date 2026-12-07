@@ -1,0 +1,22 @@
+Name:Venat, Heart of Hydaelyn
+ManaCost:1 W W
+Types:Legendary Creature Elder Wizard
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Card.Legendary | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ ChangeZone | Cost$ 7 T | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent | Origin$ Battlefield | Destination$ Exile | SorcerySpeed$ True | SubAbility$ DBTransform | SpellDescription$ Hero's Sundering — Exile target nonland permanent. Transform Venat. Activate only as a sorcery.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.\nHero's Sundering — {7}, {T}: Exile target nonland permanent. Transform Venat. Activate only as a sorcery.
+ALTERNATE
+Name:Hydaelyn, the Mothercrystal
+ManaCost:no cost
+Types:Legendary Creature God
+Colors:white
+PT:4/4
+K:Indestructible
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Blessing of Light — At the beginning of combat on your turn, put a +1/+1 counter on another target creature you control. Until your next turn, it gains indestructible. If that creature is legendary, draw a card.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBIndest
+SVar:DBIndest:DB$ Pump | Defined$ Targeted | KW$ Indestructible | Duration$ UntilYourNextTurn | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.Legendary
+Oracle:Indestructible\nBlessing of Light — At the beginning of combat on your turn, put a +1/+1 counter on another target creature you control. Until your next turn, it gains indestructible. If that creature is legendary, draw a card.

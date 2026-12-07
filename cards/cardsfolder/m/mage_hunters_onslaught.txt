@@ -1,0 +1,8 @@
+Name:Mage Hunters' Onslaught
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | SubAbility$ DBEffect | SpellDescription$ Destroy target creature or planeswalker. Whenever a creature blocks this turn, its controller loses 1 life.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigBlock | Duration$ UntilEndOfTurn
+SVar:TrigBlock:Mode$ Blocks | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever a creature blocks this turn, its controller loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredCardController | LifeAmount$ 1
+Oracle:Destroy target creature or planeswalker.\nWhenever a creature blocks this turn, its controller loses 1 life.

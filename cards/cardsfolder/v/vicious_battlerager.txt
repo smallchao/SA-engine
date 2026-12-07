@@ -1,0 +1,9 @@
+Name:Vicious Battlerager
+ManaCost:3 B
+Types:Creature Dwarf Barbarian
+PT:1/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Spiked Retribution — Whenever this creature becomes blocked by a creature, that creature's controller loses 5 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredBlockerController | LifeAmount$ 5
+Oracle:When this creature enters, you take the initiative.\nSpiked Retribution — Whenever this creature becomes blocked by a creature, that creature's controller loses 5 life.

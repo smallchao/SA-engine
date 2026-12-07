@@ -1,0 +1,11 @@
+Name:Gogo, Mysterious Mime
+ManaCost:3 R
+Types:Legendary Creature Wizard
+PT:2/2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigClone | TriggerDescription$ At the beginning of combat on your turn, you may have Gogo become a copy of another target creature you control until end of turn, except its name is Gogo, Mysterious Mime. If you do, Gogo and that creature each get +2/+0 and gain haste until end of turn and attack this turn if able.
+SVar:TrigClone:DB$ Clone | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | NewName$ Gogo, Mysterious Mime | Duration$ UntilEndOfTurn | SubAbility$ DBPumpSelf
+SVar:DBPumpSelf:DB$ Pump | Defined$ Self | NumAtt$ +2 | KW$ Haste | SubAbility$ DBPumpOther
+SVar:DBPumpOther:DB$ Pump | Defined$ Targeted | NumAtt$ +2 | KW$ Haste | SubAbility$ DBMust
+SVar:DBMust:DB$ Effect | RememberObjects$ Self & Targeted | StaticAbilities$ STMust
+SVar:STMust:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ Gogo and that creature attack this turn if able.
+Oracle:At the beginning of combat on your turn, you may have Gogo become a copy of another target creature you control until end of turn, except its name is Gogo, Mysterious Mime. If you do, Gogo and that creature each get +2/+0 and gain haste until end of turn and attack this turn if able.

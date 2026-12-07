@@ -1,0 +1,12 @@
+Name:Spirited Simulacrum
+ManaCost:4
+Types:Artifact Creature Robot
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When this creature enters, seek a land card and put it onto the battlefield tapped.
+SVar:TrigSeek:DB$ Seek | Type$ Land | RememberFound$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSeek2 | TriggerDescription$ When this creature leaves the battlefield, seek a nonland card.
+SVar:TrigSeek2:DB$ Seek | Type$ Card.nonLand | Num$ 1
+K:Warp:4
+Oracle:When this creature enters, seek a land card and put it onto the battlefield tapped.\nWhen this creature leaves the battlefield, seek a nonland card.\nWarp {4}

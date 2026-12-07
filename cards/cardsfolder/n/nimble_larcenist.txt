@@ -1,0 +1,9 @@
+Name:Nimble Larcenist
+ManaCost:W U B
+Types:Creature Bird Rogue
+PT:2/1
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When this creature enters, target opponent reveals their hand. You choose an artifact, instant, or sorcery card from it and exile that card.
+SVar:TrigReveal:DB$ RevealHand | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Targeted | ChangeType$ Artifact,Instant,Sorcery | ChangeNum$ 1 | Chooser$ You | Mandatory$ True
+Oracle:Flying\nWhen this creature enters, target opponent reveals their hand. You choose an artifact, instant, or sorcery card from it and exile that card.

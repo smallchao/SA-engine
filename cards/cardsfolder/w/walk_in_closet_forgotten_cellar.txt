@@ -1,0 +1,16 @@
+Name:Walk-In Closet
+ManaCost:2 G
+Types:Enchantment Room
+S:Mode$ Continuous | Affected$ Land.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play lands from your graveyard.
+AlternateMode:Split
+Oracle:You may play lands from your graveyard.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+ALTERNATE
+Name:Forgotten Cellar
+ManaCost:3 G G
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigEffect | TriggerDescription$ When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into your graveyard from anywhere this turn, exile it instead.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STPlay | ReplacementEffects$ RExile | Duration$ UntilEndOfTurn
+SVar:STPlay:Mode$ Continuous | Affected$ Card.nonLand+YouOwn | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Command | Description$ You may cast spells from your graveyard this turn.
+SVar:RExile:Event$ Moved | ValidCard$ Card.YouOwn | Destination$ Graveyard | ActiveZones$ Command | ReplaceWith$ DBExile | Description$ If a card would be put into your graveyard from anywhere this turn, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
+Oracle:When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into your graveyard from anywhere this turn, exile it instead.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

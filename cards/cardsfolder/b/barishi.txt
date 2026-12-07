@@ -1,0 +1,8 @@
+Name:Barishi
+ManaCost:2 G G
+Types:Creature Elemental
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile it, then shuffle all creature cards from your graveyard into your library.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZoneAll | ChangeType$ Creature.YouOwn | Origin$ Graveyard | Destination$ Library | Shuffle$ True
+Oracle:When this creature dies, exile it, then shuffle all creature cards from your graveyard into your library.

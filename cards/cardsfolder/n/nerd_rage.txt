@@ -1,0 +1,12 @@
+Name:Nerd Rage
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw two cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddStaticAbility$ STNoMax | AddTrigger$ TrigAtk | Description$ Enchanted creature has "You have no maximum hand size" and "Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn."
+SVar:STNoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size.
+SVar:TrigAtk:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ H | SVarCompare$ GE10 | Execute$ DBPump | TriggerDescription$ Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +10 | NumDef$ +10
+SVar:H:Count$CardsInYourHand
+Oracle:Enchant creature\nWhen this Aura enters, draw two cards.\nEnchanted creature has "You have no maximum hand size" and "Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn."

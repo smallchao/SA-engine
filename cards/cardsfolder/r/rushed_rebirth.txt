@@ -1,0 +1,7 @@
+Name:Rushed Rebirth
+ManaCost:B G
+Types:Instant
+A:SP$ DelayedTrigger | ValidTgts$ Creature | TgtPrompt$ Select target creature | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigSearch | TriggerDescription$ When that creature dies this turn, search your library for a creature card with lesser mana value, put it onto the battlefield tapped, then shuffle. | SpellDescription$ Choose target creature. When that creature dies this turn, search your library for a creature card with lesser mana value, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Creature.cmcLTX | ChangeNum$ 1 | Shuffle$ True
+SVar:X:TriggeredCardLKICopy$CardManaCost
+Oracle:Choose target creature. When that creature dies this turn, search your library for a creature card with lesser mana value, put it onto the battlefield tapped, then shuffle.

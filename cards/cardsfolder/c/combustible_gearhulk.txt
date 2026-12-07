@@ -1,0 +1,13 @@
+Name:Combustible Gearhulk
+ManaCost:4 R R
+Types:Artifact Creature Construct
+PT:6/6
+K:First Strike
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPunish | TriggerDescription$ When this creature enters, target opponent may have you draw three cards. If the player doesn't, you mill three cards, then this creature deals damage to that player equal to the total mana value of those cards.
+SVar:TrigPunish:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBDraw,DBMill
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SpellDescription$ Opponent draws three cards.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 3 | RememberMilled$ True | SubAbility$ DBDmg | SpellDescription$ Opponent mills three cards and takes damage equal to their total mana value.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:First strike\nWhen this creature enters, target opponent may have you draw three cards. If the player doesn't, you mill three cards, then this creature deals damage to that player equal to the total mana value of those cards.

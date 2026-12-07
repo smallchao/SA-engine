@@ -1,0 +1,11 @@
+Name:Suspend Aggression
+ManaCost:1 R W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Permanent.nonLand | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffectA | SpellDescription$ Exile target nonland permanent and the top card of your library. For each of those cards, its owner may play it until the end of their next turn.
+SVar:DBEffectA:DB$ Effect | RememberObjects$ Remembered | EffectOwner$ RememberedOwner | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBTop
+SVar:DBTop:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffectB
+SVar:DBEffectB:DB$ Effect | RememberObjects$ Remembered | EffectOwner$ You | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Its owner may play it until the end of their next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target nonland permanent and the top card of your library. For each of those cards, its owner may play it until the end of their next turn.

@@ -1,0 +1,19 @@
+Name:Call the Spirit Dragons
+ManaCost:W U B R G
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Dragon.YouCtrl | AddKeyword$ Indestructible | Description$ Dragons you control have indestructible.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBW | TriggerDescription$ At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.
+SVar:DBW:DB$ ChooseCard | Defined$ You | Choices$ Dragon.YouCtrl+White | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPW
+SVar:DBPW:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBU
+SVar:DBU:DB$ ChooseCard | Defined$ You | Choices$ Dragon.YouCtrl+Blue | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPU
+SVar:DBPU:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBB
+SVar:DBB:DB$ ChooseCard | Defined$ You | Choices$ Dragon.YouCtrl+Black | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPB
+SVar:DBPB:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBR
+SVar:DBR:DB$ ChooseCard | Defined$ You | Choices$ Dragon.YouCtrl+Red | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPR
+SVar:DBPR:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBG
+SVar:DBG:DB$ ChooseCard | Defined$ You | Choices$ Dragon.YouCtrl+Green | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPG
+SVar:DBPG:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ Cnt | ConditionSVarCompare$ GE5 | SubAbility$ DBCleanup
+SVar:Cnt:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:Dragons you control have indestructible.\nAt the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.

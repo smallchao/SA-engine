@@ -1,0 +1,10 @@
+Name:Sunstar Expansionist
+ManaCost:1 W
+Types:Creature Human Knight
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ L | SVarCompare$ GE1 | Execute$ TrigLander | TriggerDescription$ When this creature enters, if an opponent controls more lands than you, create a Lander token.
+SVar:TrigLander:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_lander_search | TokenOwner$ You
+SVar:L:PlayerCountOpponents$HasPropertywithAtLeast1MoreLandsThanYou
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Landfall — Whenever a land you control enters, this creature gets +1/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1
+Oracle:When this creature enters, if an opponent controls more lands than you, create a Lander token. (It's an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")\nLandfall — Whenever a land you control enters, this creature gets +1/+0 until end of turn.

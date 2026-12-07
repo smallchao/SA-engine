@@ -1,0 +1,12 @@
+Name:Reluctant Role Model
+ManaCost:1 W
+Types:Creature Human Survivor
+PT:2/2
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+tapped | Execute$ TrigSurv | TriggerDescription$ Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.
+SVar:TrigSurv:DB$ GenericChoice | Choices$ DBFly,DBLife,DBP1
+SVar:DBFly:DB$ PutCounter | Defined$ Self | CounterType$ FLYING | CounterNum$ 1 | SpellDescription$ Put a flying counter on it.
+SVar:DBLife:DB$ PutCounter | Defined$ Self | CounterType$ LIFELINK | CounterNum$ 1 | SpellDescription$ Put a lifelink counter on it.
+SVar:DBP1:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on it.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl+HasCounters | TriggerZones$ Battlefield | Execute$ TrigMove | TriggerDescription$ Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.
+SVar:TrigMove:DB$ MoveCounter | Source$ TriggeredCardLKICopy | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | CounterType$ All | CounterNum$ All
+Oracle:Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.\nWhenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.

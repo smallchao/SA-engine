@@ -1,0 +1,12 @@
+Name:Nightmares and Daydreams
+ManaCost:2 U
+Types:Enchantment Saga
+K:Chapter:4:DBEffect,DBEffect,DBEffect,DBDraw
+SVar:DBEffect:DB$ Effect | Triggers$ TrigMill | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value.
+SVar:TrigMill:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBMill | TriggerDescription$ Whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value.
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ X
+SVar:X:TriggeredCard$CardManaCost
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Z | SpellDescription$ Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.
+SVar:Z:Count$Compare Y GE20.3.1
+SVar:Y:PlayerCountPlayers$HighestCardsInGraveyard
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II, III — Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value.\nIV — Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.

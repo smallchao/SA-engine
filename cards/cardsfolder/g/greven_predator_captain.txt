@@ -1,0 +1,15 @@
+Name:Greven, Predator Captain
+ManaCost:3 B R
+Types:Legendary Creature Phyrexian Human Warrior
+PT:5/5
+K:Menace
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | Description$ Greven gets +X/+0, where X is the amount of life you've lost this turn.
+SVar:X:PlayerCountPropertyYou$LifeLostThisTurn
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever Greven attacks, you may sacrifice another creature. If you do, you draw cards equal to that creature's power and you lose life equal to that creature's toughness.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other | Defined$ You | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ P | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ T | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:P:RememberedLKI$CardPower
+SVar:T:RememberedLKI$CardToughness
+Oracle:Menace\nGreven gets +X/+0, where X is the amount of life you've lost this turn.\nWhenever Greven attacks, you may sacrifice another creature. If you do, you draw cards equal to that creature's power and you lose life equal to that creature's toughness.

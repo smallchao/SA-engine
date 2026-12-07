@@ -1,0 +1,10 @@
+Name:Aether Revolt
+ManaCost:2 R R
+Types:Enchantment
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent,Permanent.OppCtrl | IsCombat$ False | CheckSVar$ Y | SVarCompare$ GE1 | ReplaceWith$ DBPlus | Description$ Revolt — As long as a permanent left the battlefield under your control this turn, if a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
+SVar:DBPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Plus.2
+SVar:Y:Count$Revolt.1.0
+T:Mode$ CounterPlayerAddedAll | ValidObject$ You | CounterType$ ENERGY | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you get one or more {E}, this enchantment deals that much damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ Z
+SVar:Z:TriggerCount$Amount
+Oracle:Revolt — As long as a permanent left the battlefield under your control this turn, if a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.\nWhenever you get one or more {E}, this enchantment deals that much damage to any target.

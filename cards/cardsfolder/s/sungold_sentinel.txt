@@ -1,0 +1,13 @@
+Name:Sungold Sentinel
+ManaCost:1 W
+Types:Creature Human Soldier
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever this creature enters or attacks, exile up to one target card from a graveyard.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, exile up to one target card from a graveyard.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TgtPrompt$ Select up to one target card from a graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile
+A:AB$ ChooseColor | Cost$ 1 W | Defined$ You | CheckSVar$ D | SVarCompare$ GE3 | SubAbility$ DBPump | SpellDescription$ Coven — Choose a color. This creature gains hexproof from that color until end of turn and can't be blocked by creatures of that color this turn. Activate only if you control three or more creatures with different powers.
+SVar:DBPump:DB$ Pump | Defined$ Self | KW$ Hexproof:ChosenColor | DefinedKW$ ChosenColor | SubAbility$ DBBlock
+SVar:DBBlock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | Duration$ EndOfTurn | ForgetOnMoved$ Battlefield
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.AnyChosenColor | Description$ It can't be blocked by creatures of that color this turn.
+SVar:D:Count$Valid Creature.YouCtrl$DifferentCardPower
+Oracle:Whenever this creature enters or attacks, exile up to one target card from a graveyard.\nCoven — {1}{W}: Choose a color. This creature gains hexproof from that color until end of turn and can't be blocked by creatures of that color this turn. Activate only if you control three or more creatures with different powers.

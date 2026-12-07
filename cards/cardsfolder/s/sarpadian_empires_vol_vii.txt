@@ -1,0 +1,16 @@
+Name:Sarpadian Empires, Vol. VII
+ManaCost:3
+Types:Artifact Book
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Citizen,Camarid,Thrull,Goblin,Saproling | SpellDescription$ As this artifact enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Saproling.
+SVar:Citizen:DB$ Pump | Defined$ Self | SpellDescription$ White Citizen
+SVar:Camarid:DB$ Pump | Defined$ Self | SpellDescription$ Blue Camarid
+SVar:Thrull:DB$ Pump | Defined$ Self | SpellDescription$ Black Thrull
+SVar:Goblin:DB$ Pump | Defined$ Self | SpellDescription$ Red Goblin
+SVar:Saproling:DB$ Pump | Defined$ Self | SpellDescription$ Green Saproling
+A:AB$ Token | Cost$ 3 T | TokenAmount$ 1 | TokenScript$ w_1_1_citizen | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.ChosenModeCitizen | ConditionCompare$ GE1 | SubAbility$ DBCamarid | SpellDescription$ Create a 1/1 creature token of the chosen color and type.
+SVar:DBCamarid:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_camarid | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.ChosenModeCamarid | ConditionCompare$ GE1 | SubAbility$ DBThrull
+SVar:DBThrull:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_thrull | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.ChosenModeThrull | ConditionCompare$ GE1 | SubAbility$ DBGoblin
+SVar:DBGoblin:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_goblin | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.ChosenModeGoblin | ConditionCompare$ GE1 | SubAbility$ DBSaproling
+SVar:DBSaproling:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You | ConditionDefined$ Self | ConditionPresent$ Card.ChosenModeSaproling | ConditionCompare$ GE1
+Oracle:As this artifact enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Saproling.\n{3}, {T}: Create a 1/1 creature token of the chosen color and type.

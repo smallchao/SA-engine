@@ -1,0 +1,9 @@
+Name:Pulmonic Sliver
+ManaCost:3 W W
+Types:Creature Sliver
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.Sliver | AddKeyword$ Flying | Description$ All Sliver creatures have flying.
+S:Mode$ Continuous | Affected$ Sliver | AddReplacementEffect$ RTopLib | Description$ All Slivers have "If this permanent would be put into a graveyard, you may put it on top of its owner's library instead."
+SVar:RTopLib:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBTop | Optional$ True | Description$ If this permanent would be put into a graveyard, you may put it on top of its owner's library instead.
+SVar:DBTop:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0
+Oracle:All Sliver creatures have flying.\nAll Slivers have "If this permanent would be put into a graveyard, you may put it on top of its owner's library instead."

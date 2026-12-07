@@ -1,0 +1,12 @@
+Name:Alora, Cheerful Scout
+ManaCost:3 G U
+Types:Legendary Creature Halfling Rogue Scout
+PT:4/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMain | TriggerDescription$ Whenever you attack, up to one target attacking creature can't be blocked this turn. At the beginning of the next end step, return that creature to its owner's hand. If you do, it perpetually gets +1/+1.
+SVar:TrigMain:DB$ Effect | ValidTgts$ Creature.attacking | TargetMin$ 0 | TargetMax$ 1 | RememberObjects$ Targeted | StaticAbilities$ STUnblock | Duration$ EndOfTurn | ForgetOnMoved$ Battlefield | SubAbility$ DBDelay
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ Up to one target attacking creature can't be blocked this turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ThisTurn$ True | RememberObjects$ Targeted | Execute$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBReward
+SVar:DBReward:DB$ Pump | Defined$ Remembered | NumAtt$ +1 | NumDef$ +1 | PumpZone$ Hand | Duration$ Perpetual | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you attack, up to one target attacking creature can't be blocked this turn. At the beginning of the next end step, return that creature to its owner's hand. If you do, it perpetually gets +1/+1.

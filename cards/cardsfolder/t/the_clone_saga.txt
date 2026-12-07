@@ -1,0 +1,12 @@
+Name:The Clone Saga
+ManaCost:3 U
+Types:Enchantment Saga
+K:Chapter:3:DBSurveil,DBDelay,DBName
+SVar:DBSurveil:DB$ Surveil | Amount$ 3 | SpellDescription$ Surveil 3.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | ThisTurn$ True | OneOff$ True | Execute$ DBCopy | TriggerDescription$ When you next cast a creature spell this turn, copy it, except the copy isn't legendary.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | NonLegendary$ True
+SVar:DBName:DB$ NameCard | Defined$ You | ValidCards$ Card | SubAbility$ DBEffect | SpellDescription$ Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigDraw | Duration$ EndOfTurn
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Creature.NamedCard | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | Execute$ DBDraw | TriggerDescription$ Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Surveil 3.\nII — When you next cast a creature spell this turn, copy it, except the copy isn't legendary.\nIII — Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this turn, draw a card.

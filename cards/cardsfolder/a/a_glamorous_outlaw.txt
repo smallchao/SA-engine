@@ -1,0 +1,13 @@
+Name:A-Glamorous Outlaw
+ManaCost:3 U B R
+Types:Creature Vampire Rogue
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When Glamorous Outlaw enters, it deals 2 damage to each opponent and you gain 2 life. Scry 2.
+SVar:TrigETB:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | ScryNum$ 2
+A:AB$ Effect | Cost$ 1 ExileFromHand<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Land | TgtPrompt$ Select target land | RememberObjects$ Targeted | StaticAbilities$ STLand,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {U}, {B}, or {R}" until Glamorous Outlaw is cast from exile. You may cast Glamorous Outlaw for as long as it remains exiled.
+SVar:STLand:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.EffectSource | PresentZone$ Exile | Description$ Target land gains "{T}: Add {U}, {B}, or {R}" until Glamorous Outlaw is cast from exile.
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo U B R | SpellDescription$ Add {U}, {B}, or {R}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.EffectSource | AffectedZone$ Exile | MayPlay$ True | Description$ You may cast Glamorous Outlaw for as long as it remains exiled.
+Oracle:When Glamorous Outlaw enters, it deals 2 damage to each opponent and you gain 2 life. Scry 2.\n{1}, Exile Glamorous Outlaw from your hand: Target land gains "{T}: Add {U}, {B}, or {R}" until Glamorous Outlaw is cast from exile. You may cast Glamorous Outlaw for as long as it remains exiled.

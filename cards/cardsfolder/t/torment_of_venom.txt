@@ -1,0 +1,8 @@
+Name:Torment of Venom
+ManaCost:2 B B
+Types:Instant
+A:SP$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ M1M1 | CounterNum$ 3 | RememberTargets$ True | SubAbility$ DBSacCheck | SpellDescription$ Put three -1/-1 counters on target creature. Its controller loses 3 life unless they sacrifice another nonland permanent of their choice or discard a card.
+SVar:DBSacCheck:DB$ LoseLife | Defined$ TargetedController | LifeAmount$ 0 | UnlessCost$ Sac<1/Permanent.nonLand+!IsRemembered> | UnlessPayer$ TargetedController | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBDiscardOrLose
+SVar:DBDiscardOrLose:DB$ LoseLife | Defined$ TargetedController | LifeAmount$ 3 | UnlessCost$ Discard<1/Card> | UnlessPayer$ TargetedController | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put three -1/-1 counters on target creature. Its controller loses 3 life unless they sacrifice another nonland permanent of their choice or discard a card.

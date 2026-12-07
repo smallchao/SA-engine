@@ -1,0 +1,10 @@
+Name:Paroxysm
+ManaCost:1 R
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedController | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a land card, destroy that creature. Otherwise, it gets +3/+3 until end of turn.
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ EnchantedController | PeekAmount$ 1 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Enchanted | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Enchanted | NumAtt$ +3 | NumDef$ +3 | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a land card, destroy that creature. Otherwise, it gets +3/+3 until end of turn.

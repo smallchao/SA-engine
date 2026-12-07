@@ -1,0 +1,9 @@
+Name:The Three Seasons
+ManaCost:G U
+Types:Enchantment Saga
+K:Chapter:3:DBChap1,DBChap2,DBChap3
+SVar:DBChap1:DB$ Mill | Defined$ You | NumCards$ 3 | SpellDescription$ Mill three cards.
+SVar:DBChap2:DB$ ChangeZone | ValidTgts$ Permanent.Snow+YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target snow permanent cards in your graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return up to two target snow permanent cards from your graveyard to your hand.
+SVar:DBChap3:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBShuf | SpellDescription$ Choose three cards in each graveyard. Their owners shuffle those cards into their libraries.
+SVar:DBShuf:DB$ ChangeZone | DefinedPlayer$ Remembered | Chooser$ You | Origin$ Graveyard | Destination$ Library | ChangeType$ Card.RememberedPlayerOwn | ChangeNum$ 3 | Shuffle$ True | Mandatory$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Mill three cards.\nII — Return up to two target snow permanent cards from your graveyard to your hand.\nIII — Choose three cards in each graveyard. Their owners shuffle those cards into their libraries.

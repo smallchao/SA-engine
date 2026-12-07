@@ -1,0 +1,8 @@
+Name:Elder Cathar
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ When this creature dies, put a +1/+1 counter on target creature you control. If that creature is a Human, put two +1/+1 counters on it instead.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.nonHuman | ConditionCompare$ GE1 | SubAbility$ DBPutTwo
+SVar:DBPutTwo:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Targeted | ConditionPresent$ Card.Human | ConditionCompare$ GE1
+Oracle:When this creature dies, put a +1/+1 counter on target creature you control. If that creature is a Human, put two +1/+1 counters on it instead.

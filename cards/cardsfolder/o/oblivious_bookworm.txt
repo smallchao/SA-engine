@@ -1,0 +1,11 @@
+Name:Oblivious Bookworm
+ManaCost:G U
+Types:Creature Human Wizard
+PT:2/3
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, you may draw a card. If you do, discard a card unless a permanent entered the battlefield face down under your control this turn or you turned a permanent face up this turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | ConditionCheckSVar$ Z | ConditionSVarCompare$ EQ0
+SVar:X:Count$Valid Permanent.YouCtrl+faceDown+ThisTurnEntered
+SVar:Y:Count$Valid Permanent.YouCtrl+turnedFaceUpThisTurn
+SVar:Z:SVar$X/Plus.Y
+Oracle:At the beginning of your end step, you may draw a card. If you do, discard a card unless a permanent entered the battlefield face down under your control this turn or you turned a permanent face up this turn.

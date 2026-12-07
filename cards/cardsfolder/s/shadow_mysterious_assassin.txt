@@ -1,0 +1,10 @@
+Name:Shadow, Mysterious Assassin
+ManaCost:2 B
+Types:Legendary Creature Human Assassin
+PT:3/3
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigThrow | OptionalDecider$ You | TriggerDescription$ Throw — Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.
+SVar:TrigThrow:AB$ Draw | Cost$ Sac<1/Permanent.nonLand+Other> | NumCards$ 2 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X
+SVar:X:Sacrificed$CardManaCost
+Oracle:Deathtouch\nThrow — Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.

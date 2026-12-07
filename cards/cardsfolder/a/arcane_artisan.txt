@@ -1,0 +1,12 @@
+Name:Arcane Artisan
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:0/3
+A:AB$ Draw | Cost$ 2 U T | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | NumCards$ 1 | SubAbility$ DBExile | SpellDescription$ Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that player creates a token that's a copy of that card.
+SVar:DBExile:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | DefinedPlayer$ Targeted | Chooser$ Targeted | Mandatory$ True | Imprint$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Imprinted | Controller$ Targeted | RememberTokens$ True | ConditionDefined$ Imprinted | ConditionPresent$ Creature | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ When this creature leaves the battlefield, exile all tokens created with it at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigExileTokens | RememberObjects$ RememberedLKI | TriggerDescription$ Exile all tokens created with Arcane Artisan.
+SVar:TrigExileTokens:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Battlefield | Destination$ Exile
+Oracle:{2}{U}, {T}: Target player draws a card, then exiles a card from their hand. If a creature card is exiled this way, that player creates a token that's a copy of that card.\nWhen this creature leaves the battlefield, exile all tokens created with it at the beginning of the next end step.

@@ -1,0 +1,8 @@
+Name:Guild Artisan
+ManaCost:1 R
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigAttack | Description$ Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player | TriggerZones$ Battlefield | IsPresent$ Player.Opponent+lifeGTX | PresentCompare$ EQ0 | Execute$ DBTreasure | TriggerDescription$ Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+SVar:X:TriggeredDefendingPlayer$LifeTotal
+Oracle:Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens." (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")

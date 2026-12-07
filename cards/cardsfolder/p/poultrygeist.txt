@@ -1,0 +1,10 @@
+Name:Poultrygeist
+ManaCost:2 B
+Types:Creature Bird Spirit
+PT:1/1
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | OptionalDecider$ You | Execute$ TrigRoll | TriggerDescription$ Whenever a creature dies, you may roll a six-sided die. If you roll a 1, sacrifice this creature. Otherwise, put a +1/+1 counter on this creature.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 1:DBSac,Else:DBCounter
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Flying\nWhenever a creature dies, you may roll a six-sided die. If you roll a 1, sacrifice this creature. Otherwise, put a +1/+1 counter on this creature.

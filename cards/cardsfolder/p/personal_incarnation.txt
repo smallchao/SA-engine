@@ -1,0 +1,11 @@
+Name:Personal Incarnation
+ManaCost:3 W W W
+Types:Creature Avatar Incarnation
+PT:6/6
+A:AB$ Effect | Cost$ 0 | Activator$ Player.Owner | ReplacementEffects$ RRedirect | SpellDescription$ The next 1 damage that would be dealt to this creature this turn is dealt to its owner instead. Only this creature's owner may activate this ability.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ Card.EffectSource | ReplaceWith$ DBSplit | Description$ The next 1 damage that would be dealt to this creature this turn is dealt to its owner instead.
+SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ You | VarName$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature dies, its owner loses half their life, rounded up.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredCardOwner | LifeAmount$ Y
+SVar:Y:TriggeredCardOwner$LifeTotal/HalfUp
+Oracle:{0}: The next 1 damage that would be dealt to this creature this turn is dealt to its owner instead. Only this creatures owner may activate this ability.\nWhen this creature dies, its owner loses half their life, rounded up.

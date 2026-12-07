@@ -1,0 +1,10 @@
+Name:Intrepid Paleontologist
+ManaCost:1 G
+Types:Creature Human Druid
+PT:2/2
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ ChangeZone | Cost$ 2 | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Card | RememberChanged$ True | SpellDescription$ Exile target card from a graveyard.
+S:Mode$ Continuous | Affected$ Creature.Dinosaur+YouOwn+IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ You may cast Dinosaur creature spells from among cards you own exiled with this creature.
+R:Event$ Moved | ValidCard$ Creature | ValidCause$ SpellAbility.MayPlaySource | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBFinality | Description$ If you cast a spell this way, that creature enters with a finality counter on it.
+SVar:DBFinality:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1
+Oracle:{T}: Add one mana of any color.\n{2}: Exile target card from a graveyard.\nYou may cast Dinosaur creature spells from among cards you own exiled with this creature. If you cast a spell this way, that creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

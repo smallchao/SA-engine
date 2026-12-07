@@ -1,0 +1,10 @@
+Name:Arcade Gannon
+ManaCost:2 W U
+Types:Legendary Creature Human Doctor
+PT:2/3
+A:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card. Put a quest counter on Arcade Gannon.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBQuest
+SVar:DBQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+S:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Artifact.YouOwn+cmcLEX,Human.YouOwn+cmcLEX | AffectedZone$ Graveyard | ValidSA$ Spell | Description$ For Auld Lang Syne — Once during each of your turns, you may cast an artifact or Human spell from your graveyard with mana value less than or equal to the number of quest counters on Arcade Gannon.
+SVar:X:Count$CardCounters.QUEST
+Oracle:{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.\nFor Auld Lang Syne — Once during each of your turns, you may cast an artifact or Human spell from your graveyard with mana value less than or equal to the number of quest counters on Arcade Gannon.

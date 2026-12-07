@@ -1,0 +1,9 @@
+Name:Verdant Haven
+ManaCost:2 G
+Types:Enchantment Aura
+K:Enchant:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this Aura enters, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ TapsForMana | ValidCard$ Land.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+SVar:TrigMana:DB$ Mana | Produced$ Any | Defined$ TriggeredCardController
+Oracle:Enchant land\nWhen this Aura enters, you gain 2 life.\nWhenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.

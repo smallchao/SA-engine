@@ -1,0 +1,8 @@
+Name:Diminishing Returns
+ManaCost:2 U U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | Defined$ Player | SubAbility$ DBShuffle | SpellDescription$ Each player shuffles their hand and graveyard into their library. You exile the top ten cards of your library. Then each player draws up to seven cards.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ You | DigNum$ 10 | ChangeNum$ All | DestinationZone$ Exile | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | UpTo$ True
+Oracle:Each player shuffles their hand and graveyard into their library. You exile the top ten cards of your library. Then each player draws up to seven cards.

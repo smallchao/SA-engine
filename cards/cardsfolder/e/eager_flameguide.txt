@@ -1,0 +1,12 @@
+Name:Eager Flameguide
+ManaCost:2 R
+Types:Enchantment Creature Raccoon Glimmer
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMana | TriggerDescription$ When Eager Flameguide enters, add {C}{C}{C}. Spend this mana only to cast creature spells.
+SVar:TrigMana:DB$ Mana | Produced$ C | Amount$ 3 | RestrictValid$ Spell.Creature
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Eager Flameguide dies, exile the top two cards of your library. Until the end of your next turn, you may cast creature spells from among the exiled cards.
+SVar:TrigExile:DB$ Dig | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Creature.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the end of your next turn, you may cast creature spells from among the exiled cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Eager Flameguide enters, add {C}{C}{C}. Spend this mana only to cast creature spells.\nWhen Eager Flameguide dies, exile the top two cards of your library. Until the end of your next turn, you may cast creature spells from among the exiled cards.

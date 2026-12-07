@@ -1,0 +1,11 @@
+Name:Malevolent Witchkite
+ManaCost:4 B B
+Types:Creature Dragon Warlock
+PT:5/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, sacrifice any number of artifacts, enchantments, and/or tokens, then draw that many cards.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Artifact,Enchantment,Permanent.token | Amount$ 100 | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Flying\nWhen this creature enters, sacrifice any number of artifacts, enchantments, and/or tokens, then draw that many cards.

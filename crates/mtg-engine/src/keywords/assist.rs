@@ -1,0 +1,72 @@
+//! 协助（702.132）：施放时可以选另一位牌手，由他决定替你付多少通用法术力。
+//!
+//! 施放本是一步做完的；协助要等那位牌手回答，所以拆成两步：先把施放搁着、问他付几点（PickNumber），
+//! 答了再按减去的费用施放，然后他付那几点。你照这个数付不起，施放就回退（整个没发生，优先权还在你）。
+
+use crate::card::Keyword;
+use crate::decision::{Choices, Decision, EngineError, Purpose};
+use crate::ids::{ObjectId, PlayerId};
+use crate::mana::ManaCost;
+use crate::state::Game;
+
+fn err(s: impl Into<String>) -> EngineError {
+    EngineError::Illegal(s.into())
+}
+
+impl Game {
+    pub(crate) fn has_assist(&self, card: ObjectId) -> bool {
+        self.chars(card).has(&Keyword::Assist)
+    }
+
+    /// 协助的那位牌手最多能付几点通用法术力。
+    fn assist_max(&self, helper: PlayerId, generic: u32) -> u32 {
+        (0..=generic).rev().find(|&k| self.plan_payment(helper, &ManaCost { generic: k, ..ManaCost::default() }, &[]).is_some()).unwrap_or(0)
+    }
+
+    /// 以协助施放：先问那位牌手付几点，施放等他答了再做。
+    pub(crate) fn begin_assist(&mut self, player: PlayerId, card: ObjectId, choices: Choices) -> Result<(), EngineError> {
+        let helper = choices.assist.ok_or_else(|| err("没选协助的牌手"))?;
+        if helper == player || self.player(helper).lost || !self.has_assist(card) {
+            return Err(err("不能这样协助"));
+        }
+        let generic = self.cast_cost(player, card, &choices)?.mana.generic;
+        if generic == 0 {
+            return Err(err("没有通用法术力可以协助"));
+        }
+        let max = self.assist_max(helper, generic);
+        // 他全力协助你也付不起就不合法
+        self.kw.assist_paid = Some(max);
+        let ok = self.check_cast(player, card, &choices);
+        self.kw.assist_paid = None;
+        ok?;
+        self.kw.pending_assist = Some((player, card, choices));
+        self.awaiting = Some(Decision::PickNumber { player: helper, source: Some(card), purpose: Purpose::Assist, min: 0, max: max as i32 });
+        Ok(())
+    }
+
+    /// 施放付费时：协助的牌手接着付他那份，两人付的记在同一笔里（「别的牌手花了法术力」要认得出）。
+    pub(crate) fn assist_pay_now(&mut self) {
+        let Some((helper, help, pay)) = self.kw.assist_pay.take() else { return };
+        let mine = std::mem::take(&mut self.track.last_paid);
+        self.pay_mana(helper, &help, &pay);
+        let theirs = std::mem::take(&mut self.track.last_paid);
+        self.track.last_paid = mine.into_iter().chain(theirs).collect();
+    }
+
+    /// 协助的牌手答了付几点：照减去后的费用施放，成了他再付；付不起就回退。
+    pub(crate) fn answer_assist(&mut self, n: i32) {
+        self.awaiting = None;
+        let Some((player, card, choices)) = self.kw.pending_assist.take() else { return };
+        let Some(helper) = choices.assist else { return };
+        let n = n.max(0) as u32;
+        let help = ManaCost { generic: n, ..ManaCost::default() };
+        let Some(pay) = self.plan_payment(helper, &help, &[]) else { return };
+        self.kw.assist_paid = Some(n);
+        self.kw.assist_pay = Some((helper, help, pay));
+        let _ = self.cast(player, card, choices);
+        self.kw.assist_paid = None;
+        self.kw.assist_pay = None;
+        self.priority = Some(player);
+        self.passes = 0;
+    }
+}

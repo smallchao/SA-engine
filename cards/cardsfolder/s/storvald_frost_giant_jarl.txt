@@ -1,0 +1,12 @@
+Name:Storvald, Frost Giant Jarl
+ManaCost:4 G W U
+Types:Legendary Creature Giant
+PT:7/7
+K:Ward:3
+S:Mode$ Continuous | Affected$ Creature.Other+YouCtrl | AddKeyword$ Ward:3 | Description$ Other creatures you control have ward {3}.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever CARDNAME enters or attacks, choose one or both — • Target creature has base power and toughness 7/7 until end of turn. • Target creature has base power and toughness 1/1 until end of turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCharm | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, choose one or both — • Target creature has base power and toughness 7/7 until end of turn. • Target creature has base power and toughness 1/1 until end of turn.
+SVar:TrigCharm:DB$ Charm | Choices$ DBBig,DBSmall | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBBig:DB$ Animate | ValidTgts$ Creature | TgtPrompt$ Select target creature | Power$ 7 | Toughness$ 7 | Duration$ EndOfTurn | SpellDescription$ Target creature has base power and toughness 7/7 until end of turn.
+SVar:DBSmall:DB$ Animate | ValidTgts$ Creature | TgtPrompt$ Select target creature | Power$ 1 | Toughness$ 1 | Duration$ EndOfTurn | SpellDescription$ Target creature has base power and toughness 1/1 until end of turn.
+Oracle:Ward {3}\nOther creatures you control have ward {3}.\nWhenever Storvald enters or attacks, choose one or both —\n• Target creature has base power and toughness 7/7 until end of turn.\n• Target creature has base power and toughness 1/1 until end of turn.

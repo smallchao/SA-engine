@@ -1,0 +1,9 @@
+Name:Spirit en-Kor
+ManaCost:3 W
+Types:Creature Kor Spirit
+PT:2/2
+K:Flying
+A:AB$ Effect | Cost$ 0 | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ Card.EffectSource | ReplaceWith$ DBSplit | Description$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ 1
+Oracle:Flying\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.

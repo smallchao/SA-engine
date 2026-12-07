@@ -1,0 +1,9 @@
+Name:Jackknight
+ManaCost:1 W
+Types:Artifact Creature Cyborg Knight
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Artifact.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another artifact you control enters, put a +1/+1 counter on this creature. If that artifact is a Contraption, this creature gains lifelink until end of turn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | KW$ Lifelink | ConditionCheckSVar$ IsContraption | ConditionSVarCompare$ GE1
+SVar:IsContraption:Count$Valid Card.TriggeredCard+Contraption
+Oracle:Whenever another artifact you control enters, put a +1/+1 counter on this creature. If that artifact is a Contraption, this creature gains lifelink until end of turn.

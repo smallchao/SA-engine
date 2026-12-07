@@ -1,0 +1,8 @@
+Name:Arachnogenesis
+ManaCost:2 G
+Types:Instant
+A:SP$ Token | TokenScript$ g_1_2_spider_reach | TokenAmount$ X | SubAbility$ DBFog | SpellDescription$ Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures.
+SVar:X:Count$Valid Creature.attackingYou
+SVar:DBFog:DB$ Effect | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Creature.nonSpider | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage that would be dealt this turn by non-Spider creatures.
+Oracle:Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures.

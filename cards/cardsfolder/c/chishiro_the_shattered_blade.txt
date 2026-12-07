@@ -1,0 +1,9 @@
+Name:Chishiro, the Shattered Blade
+ManaCost:2 R G
+Types:Legendary Creature Snake Samurai
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Aura.YouCtrl,Equipment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever an Aura or Equipment you control enters, create a 2/2 red Spirit creature token with menace.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_2_2_spirit_menace | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ At the beginning of your end step, put a +1/+1 counter on each modified creature you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.modified+YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Whenever an Aura or Equipment you control enters, create a 2/2 red Spirit creature token with menace.\nAt the beginning of your end step, put a +1/+1 counter on each modified creature you control. (Equipment, Auras you control, and counters are modifications.)

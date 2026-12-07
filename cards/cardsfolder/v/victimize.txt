@@ -1,0 +1,8 @@
+Name:Victimize
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 2 | TargetMax$ 2 | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBReturn | SpellDescription$ Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+Oracle:Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.

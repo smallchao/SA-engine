@@ -1,0 +1,9 @@
+Name:Mogg Assassin
+ManaCost:2 R
+Types:Creature Goblin Assassin
+PT:2/1
+A:AB$ FlipCoin | Cost$ T | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBOppTgt | WinSubAbility$ DBDestroyYours | LoseSubAbility$ DBDestroyOpp | SpellDescription$ You choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose.
+SVar:DBOppTgt:DB$ BlankLine | ValidTgts$ Creature | TargetingPlayer$ TargetedController | TgtPrompt$ Select target creature
+SVar:DBDestroyYours:DB$ Destroy | Defined$ ParentTarget
+SVar:DBDestroyOpp:DB$ Destroy | Defined$ Targeted
+Oracle:{T}: You choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose.

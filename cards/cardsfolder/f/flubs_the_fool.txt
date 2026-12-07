@@ -1,0 +1,12 @@
+Name:Flubs, the Fool
+ManaCost:G U R
+Types:Legendary Creature Frog Scout
+PT:0/5
+S:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | Description$ You may play an additional land on each of your turns.
+T:Mode$ LandPlayed | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ Whenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card.
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBranch | Secondary$ True | TriggerDescription$ Whenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ H | BranchConditionSVarCompare$ EQ0 | TrueSubAbility$ DBDraw | FalseSubAbility$ DBDiscard
+SVar:H:Count$ValidHand Card.YouOwn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:You may play an additional land on each of your turns.\nWhenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card.

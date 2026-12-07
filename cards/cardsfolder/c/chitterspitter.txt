@@ -1,0 +1,10 @@
+Name:Chitterspitter
+ManaCost:2 G
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.
+SVar:TrigCounter:AB$ ImmediateTrigger | Cost$ Sac<1/Permanent.token/token> | Execute$ DBCounter | TriggerDescription$ You may sacrifice a token. If you do, put an acorn counter on this artifact.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ ACORN | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Squirrel.YouCtrl | AddPower$ X | AddToughness$ X | Description$ Squirrels you control get +1/+1 for each acorn counter on this artifact.
+SVar:X:Count$CardCounters.ACORN
+A:AB$ Token | Cost$ G T | TokenAmount$ 1 | TokenScript$ g_1_1_squirrel | TokenOwner$ You | SpellDescription$ Create a 1/1 green Squirrel creature token.
+Oracle:At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.\nSquirrels you control get +1/+1 for each acorn counter on this artifact.\n{G}, {T}: Create a 1/1 green Squirrel creature token.

@@ -1,0 +1,11 @@
+Name:Nissa's Revelation
+ManaCost:5 G G
+Types:Sorcery
+A:SP$ Scry | ScryNum$ 5 | SubAbility$ DBReveal | SpellDescription$ Scry 5, then reveal the top card of your library. If it's a creature card, you draw cards equal to its power and you gain life equal to its toughness.
+SVar:DBReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ P | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ T | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:P:Remembered$CardPower
+SVar:T:Remembered$CardToughness
+Oracle:Scry 5, then reveal the top card of your library. If it's a creature card, you draw cards equal to its power and you gain life equal to its toughness.

@@ -1,0 +1,9 @@
+Name:Drach'Nyen
+ManaCost:4 B R
+Types:Legendary Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Echo of the First Murder — When CARDNAME enters, exile up to one target creature.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddKeyword$ Menace | AddPower$ X | Description$ Daemon Sword — Equipped creature has menace and gets +X/+0, where X is the exiled card's power.
+SVar:X:Remembered$CardPower
+K:Equip:2
+Oracle:Echo of the First Murder — When Drach'Nyen enters, exile up to one target creature.\nDaemon Sword — Equipped creature has menace and gets +X/+0, where X is the exiled card's power.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

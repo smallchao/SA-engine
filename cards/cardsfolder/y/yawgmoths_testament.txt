@@ -1,0 +1,8 @@
+Name:Yawgmoth's Testament
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Effect | StaticAbilities$ PlayExile | ReplacementEffects$ RepMove | Name$ Yawgmoth's Testament Effect | SpellDescription$ Until end of turn, you may play face-up cards you own from exile. If a card would be put into your graveyard or exile from anywhere this turn, put it on the bottom of your library instead.
+SVar:PlayExile:Mode$ Continuous | Affected$ Card.YouOwn+faceUp | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
+SVar:RepMove:Event$ Moved | ValidCard$ Card.YouOwn | Destination$ Graveyard,Exile | ReplaceWith$ DBBottom | ActiveZones$ Command
+SVar:DBBottom:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Library | LibraryPosition$ -1
+Oracle:Until end of turn, you may play face-up cards you own from exile.\nIf a card would be put into your graveyard or exile from anywhere this turn, put it on the bottom of your library instead.

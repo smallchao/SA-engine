@@ -1,0 +1,9 @@
+Name:Harvester Troll
+ManaCost:3 G
+Types:Creature Troll
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice a creature or land. If you do, put two +1/+1 counters on this creature.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature,Land | Optional$ True | RememberSacrificed$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may sacrifice a creature or land. If you do, put two +1/+1 counters on this creature.

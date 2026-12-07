@@ -1,0 +1,10 @@
+Name:The Flood of Mars
+ManaCost:2 U U
+Types:Creature Alien Zombie Horror
+PT:3/3
+K:Landwalk:Island
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigFlood | TriggerDescription$ Water Always Wins — Whenever this creature attacks, put a flood counter on another target creature or land. If it's a creature, it becomes a copy of this creature. If it's a land, it becomes an Island in addition to its other types.
+SVar:TrigFlood:DB$ PutCounter | ValidTgts$ Creature.Other,Land.Other | TgtPrompt$ Select another target creature or land | CounterType$ FLOOD | CounterNum$ 1 | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Self | CloneTarget$ Targeted | Duration$ Permanent | ConditionDefined$ Targeted | ConditionPresent$ Creature | SubAbility$ DBIsland
+SVar:DBIsland:DB$ Animate | Defined$ Targeted | Types$ Island | Duration$ Permanent | ConditionDefined$ Targeted | ConditionPresent$ Land
+Oracle:Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWater Always Wins — Whenever this creature attacks, put a flood counter on another target creature or land. If it's a creature, it becomes a copy of this creature. If it's a land, it becomes an Island in addition to its other types.

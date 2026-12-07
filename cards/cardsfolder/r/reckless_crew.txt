@@ -1,0 +1,10 @@
+Name:Reckless Crew
+ManaCost:3 R
+Types:Sorcery
+A:SP$ Token | TokenAmount$ X | TokenScript$ r_2_1_dwarf_berserker | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBRepeat | SpellDescription$ Create X 2/1 red Dwarf Berserker creature tokens, where X is the number of Vehicles you control plus the number of Equipment you control. For each of those tokens, you may attach an Equipment you control to it.
+SVar:DBRepeat:DB$ RepeatEach | DefinedCards$ Remembered | RepeatSubAbility$ DBAttach | SubAbility$ DBCleanup
+SVar:DBAttach:DB$ Attach | Choices$ Equipment.YouCtrl | Optional$ True | Defined$ Remembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Vehicle.YouCtrl/Plus.Y
+SVar:Y:Count$Valid Equipment.YouCtrl
+Oracle:Create X 2/1 red Dwarf Berserker creature tokens, where X is the number of Vehicles you control plus the number of Equipment you control. For each of those tokens, you may attach an Equipment you control to it.

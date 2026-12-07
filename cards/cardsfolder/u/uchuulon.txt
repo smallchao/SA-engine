@@ -1,0 +1,11 @@
+Name:Uchuulon
+ManaCost:3 B
+Types:Creature Crab Ooze Horror
+PT:*/4
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | CharacteristicDefining$ True | Description$ Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you control.
+SVar:X:Count$Valid Creature.Crab+YouCtrl,Creature.Ooze+YouCtrl,Creature.Horror+YouCtrl
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Horrific Symbiosis — At the beginning of your end step, exile up to one target creature card from an opponent's graveyard. If you do, create a token that's a copy of this creature.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.OppOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you control.\nHorrific Symbiosis — At the beginning of your end step, exile up to one target creature card from an opponent's graveyard. If you do, create a token that's a copy of this creature.

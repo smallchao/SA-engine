@@ -1,0 +1,9 @@
+Name:Luck Bobblehead
+ManaCost:3
+Types:Artifact Bobblehead
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ RollDice | Cost$ 1 T | Sides$ 6 | Amount$ X | EvenOddResults$ True | MaxRollsResults$ True | SubAbility$ DBTreasure | SpellDescription$ Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.
+SVar:DBTreasure:DB$ Token | TokenAmount$ EvenResults | TokenScript$ c_a_treasure_sac | TokenTapped$ True | TokenOwner$ You | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ MaxRolls | ConditionSVarCompare$ EQ7
+SVar:X:Count$Valid Bobblehead.YouCtrl
+Oracle:{T}: Add one mana of any color.\n{1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.

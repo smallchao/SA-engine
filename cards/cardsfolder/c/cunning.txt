@@ -1,0 +1,10 @@
+Name:Cunning
+ManaCost:1 U
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Enchanted creature gets +3/+3.
+T:Mode$ Attacks | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ When enchanted creature attacks or blocks, sacrifice this Aura at the beginning of the next cleanup step.
+T:Mode$ Blocks | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ When enchanted creature attacks or blocks, sacrifice this Aura at the beginning of the next cleanup step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Cleanup | Execute$ TrigSac | RememberObjects$ Self | TriggerDescription$ Sacrifice this Aura at the beginning of the next cleanup step.
+SVar:TrigSac:DB$ Sacrifice | Defined$ DelayTriggerRemembered
+Oracle:Enchant creature\nEnchanted creature gets +3/+3.\nWhen enchanted creature attacks or blocks, sacrifice this Aura at the beginning of the next cleanup step.

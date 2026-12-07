@@ -1,0 +1,9 @@
+Name:Expedition Diviner
+ManaCost:3 U
+Types:Creature Merfolk Wizard
+PT:3/2
+K:Flying
+S:Mode$ Continuous | Affected$ Card.Self | AddTrigger$ TrigDies | IsPresent$ Wizard.Other+YouCtrl | Description$ As long as you control another Wizard, this creature has "When this creature dies, draw a card."
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature dies, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying\nAs long as you control another Wizard, this creature has "When this creature dies, draw a card."

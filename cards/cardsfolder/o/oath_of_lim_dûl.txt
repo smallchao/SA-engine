@@ -1,0 +1,9 @@
+Name:Oath of Lim-Dûl
+ManaCost:3 B
+Types:Enchantment
+T:Mode$ LifeLost | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ Whenever you lose life, for each 1 life you lost, sacrifice a permanent other than this enchantment unless you discard a card.
+SVar:TrigRepeat:DB$ Repeat | RepeatCount$ X | RepeatSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | SacValid$ Permanent.Other | Defined$ You | UnlessCost$ Discard<1/Card> | UnlessPayer$ You
+SVar:X:TriggerCount$LifeAmount
+A:AB$ Draw | Cost$ B B | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Whenever you lose life, for each 1 life you lost, sacrifice a permanent other than this enchantment unless you discard a card. (Damage dealt to you causes you to lose life.)\n{B}{B}: Draw a card.

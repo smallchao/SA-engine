@@ -1,0 +1,8 @@
+Name:Rise of the Hobgoblins
+ManaCost:RW RW
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, you may pay {X}. If you do, create X 1/1 red and white Goblin Soldier creature tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ rw_1_1_goblin_soldier | TokenOwner$ You | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$xPaid
+A:AB$ PumpAll | Cost$ RW | ValidCards$ Creature.Red+YouCtrl,Creature.White+YouCtrl | KW$ First Strike | SpellDescription$ Red creatures and white creatures you control gain first strike until end of turn.
+Oracle:When this enchantment enters, you may pay {X}. If you do, create X 1/1 red and white Goblin Soldier creature tokens.\n{R/W}: Red creatures and white creatures you control gain first strike until end of turn.

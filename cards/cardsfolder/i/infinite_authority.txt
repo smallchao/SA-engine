@@ -1,0 +1,13 @@
+Name:Infinite Authority
+ManaCost:W W W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Blocks | ValidCard$ Creature.EnchantedBy | ValidBlocked$ Creature.toughnessLE3 | TriggerZones$ Battlefield | Execute$ TrigDelayBlock | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a creature with toughness 3 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature.
+SVar:TrigDelayBlock:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+T:Mode$ AttackerBlocked | ValidCard$ Creature.EnchantedBy | ValidBlocker$ Creature.toughnessLE3 | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | Secondary$ True | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a creature with toughness 3 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature.
+SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredBlockerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI | RememberDestroyed$ True | SubAbility$ DBNext
+SVar:DBNext:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Enchanted | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBCounter | TriggerDescription$ Put a +1/+1 counter on the first creature. | SubAbility$ DBCleanup
+SVar:DBCounter:DB$ PutCounter | Defined$ DelayTriggerRemembered | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature\nWhenever enchanted creature blocks or becomes blocked by a creature with toughness 3 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature.

@@ -1,0 +1,8 @@
+Name:Extirpate
+ManaCost:B
+Types:Instant
+K:Split second
+A:SP$ ChangeZone | ValidTgts$ Card.nonLand,Land.nonBasic | TgtZone$ Graveyard | TgtPrompt$ Select target card in a graveyard other than a basic land card | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBSearch | SpellDescription$ Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | DefinedPlayer$ TargetedOwner | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ All | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedOwner
+Oracle:Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.

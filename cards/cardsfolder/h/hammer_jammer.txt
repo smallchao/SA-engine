@@ -1,0 +1,12 @@
+Name:Hammer Jammer
+ManaCost:3 R
+Types:Creature Goblin Warrior
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBRollETB | Description$ As this creature enters, roll a six-sided die. This creature enters with a number of +1/+1 counters on it equal to the result.
+SVar:DBRollETB:DB$ RollDice | Sides$ 6 | ResultSVar$ X | ETB$ True | SubAbility$ DBCounterETB
+SVar:DBCounterETB:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ETB$ True
+T:Mode$ RolledDie | ValidPlayer$ You | Execute$ TrigReset | TriggerDescription$ Whenever you roll a die, remove all +1/+1 counters from this creature, then put a number of +1/+1 counters on it equal to the result.
+SVar:TrigReset:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ All | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:TriggerCount$Result
+Oracle:As this creature enters, roll a six-sided die. This creature enters with a number of +1/+1 counters on it equal to the result.\nWhenever you roll a die, remove all +1/+1 counters from this creature, then put a number of +1/+1 counters on it equal to the result.

@@ -1,0 +1,10 @@
+Name:Hunting Wilds
+ManaCost:3 G
+Types:Sorcery
+K:Kicker:3 G
+A:SP$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Forest | ChangeNum$ 2 | Tapped$ True | RememberChanged$ True | SubAbility$ DBUntap | SpellDescription$ Search your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Card.IsRemembered | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ GE1 | SubAbility$ DBAnimate | SpellDescription$ If this spell was kicked, untap all Forests put onto the battlefield this way. They become 3/3 green creatures with haste that are still lands.
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Power$ 3 | Toughness$ 3 | Colors$ Green | OverwriteColors$ True | Types$ Creature | Keywords$ Haste | Duration$ Permanent | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Kicked:Count$Kicked.1.0
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Kicker {3}{G} (You may pay an additional {3}{G} as you cast this spell.)\nSearch your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.\nIf this spell was kicked, untap all Forests put onto the battlefield this way. They become 3/3 green creatures with haste that are still lands.

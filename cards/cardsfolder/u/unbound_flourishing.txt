@@ -1,0 +1,8 @@
+Name:Unbound Flourishing
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Permanent.hasXCost | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDoubleX | TriggerDescription$ Whenever you cast a permanent spell with a mana cost that contains {X}, double the value of X.
+SVar:TrigDoubleX:DB$ ChangeX | Defined$ TriggeredSpellAbility | Value$ TriggeredSpellAbility>Count$xPaid/Twice
+T:Mode$ SpellAbilityCast | ValidSA$ Instant,Sorcery,Activated | HasXManaCost$ True | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast an instant or sorcery spell or activate an ability, if that spell's mana cost or that ability's activation cost contains {X}, copy that spell or ability. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Whenever you cast a permanent spell with a mana cost that contains {X}, double the value of X.\nWhenever you cast an instant or sorcery spell or activate an ability, if that spell's mana cost or that ability's activation cost contains {X}, copy that spell or ability. You may choose new targets for the copy.

@@ -1,0 +1,11 @@
+Name:Olórin's Searing Light
+ManaCost:2 R W
+Types:Instant
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SpellDescription$ Each opponent exiles a creature with the greatest power among creatures that player controls. Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Olórin's Searing Light deals damage to each opponent equal to the power of the creature they exiled.
+SVar:DBExile:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.ControlledBy Remembered+greatestPower | Amount$ 1 | RememberChosen$ True | SubAbility$ DBDoExile
+SVar:DBDoExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | Defined$ ChosenCard | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ Pow | ConditionCheckSVar$ Mastery | ConditionSVarCompare$ GE2 | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearChosenCard$ True
+SVar:Mastery:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+SVar:Pow:ChosenCard$CardPower
+Oracle:Each opponent exiles a creature with the greatest power among creatures that player controls.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Olórin's Searing Light deals damage to each opponent equal to the power of the creature they exiled.

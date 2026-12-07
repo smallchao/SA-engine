@@ -1,0 +1,8 @@
+Name:Pact of the Titan
+ManaCost:0
+Types:Instant
+Colors:red
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_giant | TokenOwner$ You | SubAbility$ DBDelay | SpellDescription$ Create a 4/4 red Giant creature token. At the beginning of your next upkeep, pay {4}{R}. If you don't, you lose the game.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigPay | TriggerDescription$ At the beginning of your next upkeep, pay {4}{R}. If you don't, you lose the game.
+SVar:TrigPay:DB$ LosesGame | Defined$ You | UnlessCost$ 4 R | UnlessPayer$ You
+Oracle:Create a 4/4 red Giant creature token.\nAt the beginning of your next upkeep, pay {4}{R}. If you don't, you lose the game.

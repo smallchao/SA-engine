@@ -1,0 +1,11 @@
+Name:Vesuvan Drifter
+ManaCost:2 U
+Types:Creature Shapeshifter
+PT:2/4
+K:Flying
+S:Mode$ Continuous | Affected$ Card.TopLibrary+YouOwn | AffectedZone$ Library | MayLookAt$ You | Description$ You may look at the top card of your library any time.
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReveal | TriggerDescription$ At the beginning of each combat, you may reveal the top card of your library. If you reveal a creature card this way, this creature becomes a copy of that card until end of turn, except it has flying.
+SVar:TrigReveal:DB$ Reveal | Defined$ You | RevealDefined$ TopOfLibrary | RememberRevealed$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Clone | Defined$ Remembered | CloneTarget$ Self | AddKeywords$ Flying | Duration$ EndOfTurn | ConditionDefined$ Remembered | ConditionPresent$ Creature | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nYou may look at the top card of your library any time.\nAt the beginning of each combat, you may reveal the top card of your library. If you reveal a creature card this way, this creature becomes a copy of that card until end of turn, except it has flying.

@@ -1,0 +1,10 @@
+Name:Silas Renn, Seeker Adept
+ManaCost:1 U B
+Types:Legendary Artifact Creature Human
+PT:2/2
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ Whenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | RememberObjects$ Targeted | StaticAbilities$ STPlay | ForgetOnMoved$ Graveyard
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | Description$ You may cast that card this turn.
+K:Partner
+Oracle:Deathtouch\nWhenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.\nPartner (You can have two commanders if both have partner.)

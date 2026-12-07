@@ -1,0 +1,12 @@
+Name:Dimensional Infiltrator
+ManaCost:1 U
+Types:Creature Eldrazi
+Colors:colorless
+PT:2/1
+K:Devoid
+K:Flash
+K:Flying
+A:AB$ Dig | Cost$ 1 C | ValidTgts$ Opponent | Defined$ Targeted | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.Land | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\nFlash\nFlying\n{1}{C}: Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand. ({C} represents colorless mana.)

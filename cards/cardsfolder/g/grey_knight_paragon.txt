@@ -1,0 +1,9 @@
+Name:Grey Knight Paragon
+ManaCost:4 W
+Types:Creature Astartes Knight
+PT:4/4
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ Rites of Banishment — When this creature enters, destroy target attacking creature. If that creature is a Demon, exile it instead.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.attacking+nonDemon | TgtPrompt$ Select target attacking creature | ConditionDefined$ Targeted | ConditionPresent$ Card.nonDemon | ConditionCompare$ GE1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile | ConditionDefined$ Targeted | ConditionPresent$ Card.Demon | ConditionCompare$ GE1
+Oracle:Flash\nRites of Banishment — When this creature enters, destroy target attacking creature. If that creature is a Demon, exile it instead.

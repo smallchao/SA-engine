@@ -1,0 +1,11 @@
+Name:Sontaran General
+ManaCost:4 R
+Types:Creature Alien Soldier
+PT:5/5
+K:Trample
+K:Haste
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature | TriggerZones$ Battlefield | CheckSVar$ Atk | SVarCompare$ GE3 | IsPresent$ Card.Self+attacking | Execute$ TrigGoad | TriggerDescription$ Battalion — Whenever this creature and at least two other creatures attack, for each opponent, goad up to one target creature that player controls. Those creatures can't block this turn.
+SVar:Atk:Count$AttackersDeclared
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 99 | TargetsWithDifferentControllers$ True | SubAbility$ DBCantBlock
+SVar:DBCantBlock:DB$ Pump | Defined$ Targeted | KW$ HIDDEN CARDNAME can't block.
+Oracle:Trample, haste\nBattalion — Whenever this creature and at least two other creatures attack, for each opponent, goad up to one target creature that player controls. Those creatures can't block this turn. (Until your next turn, they attack each combat if able and attack a player other than you if able.)

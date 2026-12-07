@@ -1,0 +1,10 @@
+Name:Nascent Metamorph
+ManaCost:1 U
+Types:Creature Shapeshifter
+PT:1/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ Whenever this creature attacks or blocks, target opponent reveals cards from the top of their library until they reveal a creature card. This creature becomes a copy of that card until end of turn. Then that player puts all cards revealed this way on the bottom of their library in a random order.
+T:Mode$ Blocks | ValidCard$ Card.Self | Secondary$ True | Execute$ TrigDig | TriggerDescription$ Whenever this creature attacks or blocks, target opponent reveals cards from the top of their library until they reveal a creature card. This creature becomes a copy of that card until end of turn. Then that player puts all cards revealed this way on the bottom of their library in a random order.
+SVar:TrigDig:DB$ DigUntil | ValidTgts$ Opponent | Valid$ Creature | RevealedDestination$ Library | RevealRandomOrder$ True | RememberFound$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Self | Duration$ UntilEndOfTurn | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks or blocks, target opponent reveals cards from the top of their library until they reveal a creature card. This creature becomes a copy of that card until end of turn. Then that player puts all cards revealed this way on the bottom of their library in a random order.

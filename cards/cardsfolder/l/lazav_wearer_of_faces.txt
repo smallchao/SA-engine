@@ -1,0 +1,10 @@
+Name:Lazav, Wearer of Faces
+ManaCost:U B
+Types:Legendary Creature Shapeshifter Detective
+PT:2/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Lazav attacks, exile target card from a graveyard, then investigate.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | Imprint$ True | SubAbility$ DBInvestigate
+SVar:DBInvestigate:DB$ Investigate
+T:Mode$ Sacrificed | ValidCard$ Clue.YouCtrl | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigClone | TriggerDescription$ Whenever you sacrifice a Clue, you may have Lazav become a copy of a creature card exiled with it until end of turn.
+SVar:TrigClone:DB$ Clone | Choices$ Creature.IsImprinted | ChoiceZone$ Exile | CloneTarget$ Self | Duration$ UntilEndOfTurn
+Oracle:Whenever Lazav attacks, exile target card from a graveyard, then investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\nWhenever you sacrifice a Clue, you may have Lazav become a copy of a creature card exiled with it until end of turn.

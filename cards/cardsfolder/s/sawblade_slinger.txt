@@ -1,0 +1,9 @@
+Name:Sawblade Slinger
+ManaCost:3 G
+Types:Creature Human Archer
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose up to one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDestroy,DBFight | MinCharmNum$ 0 | CharmNum$ 1
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact.OppCtrl | TgtPrompt$ Select target artifact an opponent controls | SpellDescription$ Destroy target artifact an opponent controls.
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Zombie.OppCtrl | TgtPrompt$ Select target Zombie an opponent controls | SpellDescription$ This creature fights target Zombie an opponent controls.
+Oracle:When this creature enters, choose up to one —\n• Destroy target artifact an opponent controls.\n• This creature fights target Zombie an opponent controls.

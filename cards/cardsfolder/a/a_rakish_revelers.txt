@@ -1,0 +1,11 @@
+Name:A-Rakish Revelers
+ManaCost:2 R G W
+Types:Creature Elf Druid Rogue
+PT:5/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Rakish Revelers enters, create a 1/1 green and white Citizen creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gw_1_1_citizen | TokenOwner$ You
+A:AB$ Effect | ActivationZone$ Hand | Cost$ 1 ExileFromHand<1/CARDNAME> | ValidTgts$ Land | RememberObjects$ Targeted | StaticAbilities$ STMana,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {R}, {G}, or {W}" until Rakish Revelers is cast from exile. You may cast Rakish Revelers for as long as it remains exiled.
+SVar:STMana:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.OriginalHost+inZoneExile | PresentZone$ Exile
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo R G W | SpellDescription$ Add {R}, {G}, or {W}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.OriginalHost | AffectedZone$ Exile | MayPlay$ True
+Oracle:When Rakish Revelers enters, create a 1/1 green and white Citizen creature token.\n{1}, Exile Rakish Revelers from your hand: Target land gains "{T}: Add {R}, {G}, or {W}" until Rakish Revelers is cast from exile. You may cast Rakish Revelers for as long as it remains exiled.

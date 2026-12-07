@@ -1,0 +1,10 @@
+Name:Volo, Itinerant Scholar
+ManaCost:2 U
+Types:Legendary Creature Human Wizard
+PT:2/3
+K:Choose a Background
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigJournal | TriggerDescription$ When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal."
+SVar:TrigJournal:DB$ Token | TokenAmount$ 1 | TokenScript$ volos_journal | TokenOwner$ You
+A:AB$ Draw | Cost$ 2 T | ValidTgts$ Permanent.YouCtrl+namedVolo's Journal | TgtPrompt$ Select target permanent you control named Volo's Journal | NumCards$ X | SpellDescription$ Draw a card for each creature type noted for target permanent you control named Volo's Journal.
+SVar:X:Targeted$CardNumNotedTypes
+Oracle:When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal."\n{2}, {T}: Draw a card for each creature type noted for target permanent you control named Volo's Journal.\nChoose a Background

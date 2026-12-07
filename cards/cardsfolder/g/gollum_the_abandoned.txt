@@ -1,0 +1,10 @@
+Name:Gollum the Abandoned
+ManaCost:1 B
+Types:Legendary Creature Halfling Horror
+PT:2/2
+S:Mode$ CantBlockBy | ValidBlocker$ Creature.Self | Description$ Gollum can't block.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Gollum enters, exile up to one target card from an opponent's graveyard. Each opponent loses 2 life.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target card from an opponent's graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2
+A:AB$ ChangeZone | Cost$ 2 Sac<1/Artifact;Creature/artifact or creature> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | Defined$ Self | SorcerySpeed$ True | SpellDescription$ Return this card from your graveyard to your hand. Activate only as a sorcery.
+Oracle:Gollum can't block.\nWhen Gollum enters, exile up to one target card from an opponent's graveyard. Each opponent loses 2 life.\n{2}, Sacrifice an artifact or creature: Return this card from your graveyard to your hand. Activate only as a sorcery.

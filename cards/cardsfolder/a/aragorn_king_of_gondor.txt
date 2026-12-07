@@ -1,0 +1,14 @@
+Name:Aragorn, King of Gondor
+ManaCost:1 U R W
+Types:Legendary Creature Human Noble
+PT:4/4
+K:Vigilance
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When Aragorn enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlock | TriggerDescription$ Whenever Aragorn attacks, up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn.
+SVar:TrigBlock:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | KW$ HIDDEN CARDNAME can't block. | SubAbility$ DBAll
+SVar:DBAll:DB$ Effect | StaticAbilities$ STNoBlock | Duration$ UntilEndOfTurn | ConditionCheckSVar$ M | ConditionSVarCompare$ GE1
+SVar:STNoBlock:Mode$ CantBlock | ValidCard$ Creature | Description$ Creatures can't block this turn.
+SVar:M:Count$Monarch.1.0
+Oracle:Vigilance, lifelink\nWhen Aragorn enters, you become the monarch.\nWhenever Aragorn attacks, up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn.

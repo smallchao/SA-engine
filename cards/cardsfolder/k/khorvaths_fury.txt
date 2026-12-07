@@ -1,0 +1,11 @@
+Name:Khorvath's Fury
+ManaCost:4 R
+Types:Sorcery
+A:SP$ AssignGroup | Choices$ DBFriend,DBFoe | SpellDescription$ For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.
+SVar:DBFriend:DB$ Discard | Defined$ Remembered | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBFoe:DB$ DealDamage | Defined$ Remembered | NumDmg$ Y
+SVar:Y:RememberedPlayer$CardsInHand
+Oracle:For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.

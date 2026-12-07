@@ -1,0 +1,13 @@
+Name:Midnight Clock
+ManaCost:2 U
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+A:AB$ PutCounter | Cost$ 2 U | Defined$ Self | CounterType$ HOUR | CounterNum$ 1 | SpellDescription$ Put an hour counter on this artifact.
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigHour | TriggerDescription$ At the beginning of each upkeep, put an hour counter on this artifact.
+SVar:TrigHour:DB$ PutCounter | Defined$ Self | CounterType$ HOUR | CounterNum$ 1
+T:Mode$ CounterAdded | ValidCard$ Card.Self | CounterType$ HOUR | TriggerZones$ Battlefield | CheckSVar$ Hours | SVarCompare$ EQ12 | Execute$ TrigShuffle | TriggerDescription$ When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact.
+SVar:Hours:Count$CardCounters.HOUR
+SVar:TrigShuffle:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand,Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile
+Oracle:{T}: Add {U}.\n{2}{U}: Put an hour counter on this artifact.\nAt the beginning of each upkeep, put an hour counter on this artifact.\nWhen the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact.

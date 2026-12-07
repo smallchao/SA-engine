@@ -1,0 +1,10 @@
+Name:Horde Ambusher
+ManaCost:1 R
+Types:Creature Human Berserker
+PT:2/2
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ Whenever this creature blocks, it deals 1 damage to you.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 1
+K:Morph:Reveal<1/Card.Red/red card>
+T:Mode$ TurnFaceUp | ValidCard$ Card.Self | Execute$ TrigCantBlock | TriggerDescription$ When this creature is turned face up, target creature can't block this turn.
+SVar:TrigCantBlock:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ HIDDEN CARDNAME can't block.
+Oracle:Whenever this creature blocks, it deals 1 damage to you.\nMorph—Reveal a red card in your hand. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, target creature can't block this turn.

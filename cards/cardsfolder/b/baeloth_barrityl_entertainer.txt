@@ -1,0 +1,10 @@
+Name:Baeloth Barrityl, Entertainer
+ManaCost:4 R
+Types:Legendary Creature Elf Shaman
+PT:2/5
+S:Mode$ Continuous | Affected$ Creature.OppCtrl+powerLTX | Goad$ True | Description$ Creatures your opponents control with power less than CARDNAME's power are goaded. (They attack each combat if able and attack a player other than you if able.)
+SVar:X:Count$CardPower
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.IsGoaded+attacking,Creature.IsGoaded+blocking | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever a goaded attacking or blocking creature dies, you create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+K:Choose a Background
+Oracle:Creatures your opponents control with power less than Baeloth Barrityl's power are goaded. (They attack each combat if able and attack a player other than you if able.)\nWhenever a goaded attacking or blocking creature dies, you create a Treasure token.\nChoose a Background (You can have a Background as a second commander.)

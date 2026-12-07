@@ -1,0 +1,8 @@
+Name:Jar of Eyeballs
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature you control dies, put two eyeball counters on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ EYEBALL | CounterNum$ 2
+A:AB$ Dig | Cost$ 3 T SubCounter<All/EYEBALL> | DigNum$ Y | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Library | SpellDescription$ Look at the top X cards of your library, where X is the number of eyeball counters removed this way. Put one of them into your hand and the rest on the bottom of your library in any order.
+SVar:Y:SVar$CostCountersRemoved
+Oracle:Whenever a creature you control dies, put two eyeball counters on this artifact.\n{3}, {T}, Remove all eyeball counters from this artifact: Look at the top X cards of your library, where X is the number of eyeball counters removed this way. Put one of them into your hand and the rest on the bottom of your library in any order.

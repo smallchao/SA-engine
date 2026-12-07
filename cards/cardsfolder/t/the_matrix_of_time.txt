@@ -1,0 +1,15 @@
+Name:The Matrix of Time
+ManaCost:no cost
+Types:Plane Gallifrey
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigExile | TriggerDescription$ When you planeswalk to The Matrix of Time, each player exiles the top card of their library.
+SVar:TrigExile:DB$ Dig | Defined$ Player | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBLink
+SVar:DBLink:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Exile | ExiledWithEffectSource$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command | Condition$ PlayerTurn | Description$ During your turn, you may play lands and cast spells from among cards exiled with The Matrix of Time.
+T:Mode$ LandPlayed | ValidCard$ Card.ExiledWithSource | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever you play a land or cast a spell from among cards exiled with The Matrix of Time, that card's owner loses 3 life and exiles the top card of their library.
+T:Mode$ SpellCast | ValidCard$ Card.ExiledWithSource | TriggerZones$ Command | Execute$ TrigLose | Secondary$ True | TriggerDescription$ Whenever you play a land or cast a spell from among cards exiled with The Matrix of Time, that card's owner loses 3 life and exiles the top card of their library.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredCardOwner | LifeAmount$ 3 | SubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ TriggeredCardOwner | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBLink
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigTreasure | TriggerDescription$ Whenever chaos ensues, create two Treasure tokens.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:When you planeswalk to The Matrix of Time, each player exiles the top card of their library.\nDuring your turn, you may play lands and cast spells from among cards exiled with The Matrix of Time.\nWhenever you play a land or cast a spell from among cards exiled with The Matrix of Time, that card's owner loses 3 life and exiles the top card of their library.\nWhenever chaos ensues, create two Treasure tokens.

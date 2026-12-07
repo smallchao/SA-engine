@@ -1,0 +1,11 @@
+Name:Syndicate Recruiter
+ManaCost:2 U B
+Types:Creature Vampire Rogue
+PT:4/5
+K:Flying
+K:Ward:1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME enters the battlefield, mill four cards. Then if there are five or more mana values among cards in your graveyard, conjure a card named Dig Up the Body into your hand.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4 | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Name$ Dig Up the Body | Zone$ Hand | ConditionCheckSVar$ X | ConditionSVarCompare$ GE5
+SVar:X:Count$Valid Card.YouOwn+inZoneGraveyard$DifferentCardManaCost
+Oracle:Flying, ward {1}\nWhen Syndicate Recruiter enters the battlefield, mill four cards. Then if there are five or more mana values among cards in your graveyard, conjure a card named Dig Up the Body into your hand.

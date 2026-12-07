@@ -1,0 +1,9 @@
+Name:Chance for Glory
+ManaCost:1 R W
+Types:Instant
+A:SP$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Indestructible | SubAbility$ DBTurn | SpellDescription$ Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.
+SVar:DBTurn:DB$ AddTurn | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DelayedStart | ExtraTurnDelayedTriggerExecute$ TrigStart
+SVar:DelayedStart:Mode$ Phase | Phase$ Upkeep | ThisTurn$ True | TriggerDescription$ At the beginning of that turn's end step, you lose the game.
+SVar:TrigStart:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ThisTurn$ True | Execute$ TrigLose | TriggerDescription$ At the beginning of that turn's end step, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+Oracle:Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.

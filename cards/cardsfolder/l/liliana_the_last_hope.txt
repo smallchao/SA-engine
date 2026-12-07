@@ -1,0 +1,12 @@
+Name:Liliana, the Last Hope
+ManaCost:1 B B
+Types:Legendary Planeswalker Liliana
+Loyalty:3
+A:AB$ Pump | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumAtt$ -2 | NumDef$ -1 | Duration$ UntilYourNextTurn | SpellDescription$ Up to one target creature gets -2/-1 until your next turn.
+A:AB$ Mill | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 2 | SubAbility$ DBReturn | SpellDescription$ Mill two cards, then you may return a creature card from your graveyard to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Optional$ True
+A:AB$ Effect | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Liliana, the Last Hope | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control."
+SVar:TrigEmblem:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigZombies | TriggerDescription$ At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control.
+SVar:TrigZombies:DB$ Token | TokenAmount$ X | TokenScript$ b_2_2_zombie | TokenOwner$ You
+SVar:X:Count$Valid Zombie.YouCtrl/Plus.2
+Oracle:[+1]: Up to one target creature gets -2/-1 until your next turn.\n[−2]: Mill two cards, then you may return a creature card from your graveyard to your hand.\n[−7]: You get an emblem with "At the beginning of your end step, create X 2/2 black Zombie creature tokens, where X is two plus the number of Zombies you control."

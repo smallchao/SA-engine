@@ -1,0 +1,9 @@
+Name:Neyam Shai Murad
+ManaCost:2 W B
+Types:Legendary Creature Human Rogue
+PT:3/3
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Rogue Trader — Whenever Neyam Shai Murad deals combat damage to a player, you may have that player return target permanent card from their graveyard to their hand. If you do, that player chooses a permanent card in your graveyard, then you put it onto the battlefield under your control.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.ControlledBy TriggeredTarget | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | RememberChanged$ True | SubAbility$ DBSteal
+SVar:DBSteal:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.YouOwn | ChangeNum$ 1 | Chooser$ TriggeredTarget | Hidden$ True | GainControl$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Rogue Trader — Whenever Neyam Shai Murad deals combat damage to a player, you may have that player return target permanent card from their graveyard to their hand. If you do, that player chooses a permanent card in your graveyard, then you put it onto the battlefield under your control.

@@ -1,0 +1,13 @@
+Name:Kaya, Intangible Slayer
+ManaCost:3 W W B B
+Types:Legendary Planeswalker Kaya
+Loyalty:6
+K:Hexproof
+A:AB$ LoseLife | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | LifeAmount$ 3 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 3 life and you gain 3 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+A:AB$ Draw | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 2 | SubAbility$ DBScry | SpellDescription$ You draw two cards. Then each opponent may scry 1.
+SVar:DBScry:DB$ Scry | Defined$ Player.Opponent | ScryNum$ 1 | Optional$ True
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Enchantment | TgtPrompt$ Select target creature or enchantment | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy | SpellDescription$ Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature with flying in addition to its other types.
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | ConditionDefined$ Remembered | ConditionPresent$ Card.nonAura | ConditionCompare$ GE1 | SetPower$ 1 | SetToughness$ 1 | SetColor$ White | AddTypes$ Creature & Spirit | AddKeywords$ Flying | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Hexproof\n[+2]: Each opponent loses 3 life and you gain 3 life.\n[0]: You draw two cards. Then each opponent may scry 1.\n[−3]: Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature with flying in addition to its other types.

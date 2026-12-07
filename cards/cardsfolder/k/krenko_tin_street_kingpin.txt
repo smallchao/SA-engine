@@ -1,0 +1,9 @@
+Name:Krenko, Tin Street Kingpin
+ManaCost:2 R
+Types:Legendary Creature Goblin
+PT:1/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_goblin | TokenOwner$ You
+SVar:X:Count$CardPower
+Oracle:Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power.

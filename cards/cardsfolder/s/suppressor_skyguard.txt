@@ -1,0 +1,9 @@
+Name:Suppressor Skyguard
+ManaCost:2 W U
+Types:Creature Human Knight
+PT:2/4
+K:Flying
+T:Mode$ AttackersDeclared | AttackingPlayer$ Opponent | ValidAttackers$ Creature.attackingYou | Condition$ AttackerHasUnattackedOpp | Execute$ TrigPrevent | TriggerDescription$ Whenever a player attacks you, if that player has another opponent who isn't being attacked, prevent all combat damage that would be dealt to you this combat.
+SVar:TrigPrevent:DB$ Effect | ReplacementEffects$ REPrevent | Duration$ UntilEndOfCombat
+SVar:REPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ You | IsCombat$ True | Prevent$ True
+Oracle:Flying\nWhenever a player attacks you, if that player has another opponent who isn't being attacked, prevent all combat damage that would be dealt to you this combat.

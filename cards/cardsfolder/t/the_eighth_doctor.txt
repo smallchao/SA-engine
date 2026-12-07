@@ -1,0 +1,12 @@
+Name:The Eighth Doctor
+ManaCost:4 W U
+Types:Legendary Creature Time Lord Doctor
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When The Eighth Doctor enters, mill three cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 3
+S:Mode$ Continuous | Affected$ Card.Historic+Permanent+YouOwn | AffectedZone$ Graveyard | MayPlay$ True | MayPlayLimit$ 1 | Condition$ PlayerTurn | Description$ Once during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."
+R:Event$ Moved | ValidCard$ Permanent | ValidCause$ SpellAbility.MayPlaySource | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ReplacedCard | Replacements$ REExile | Duration$ Permanent
+SVar:REExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExile | Description$ If this permanent would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+Oracle:When The Eighth Doctor enters, mill three cards.\nOnce during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."

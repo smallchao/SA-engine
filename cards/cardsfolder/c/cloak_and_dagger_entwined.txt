@@ -1,0 +1,16 @@
+Name:Cloak and Dagger, Entwined
+ManaCost:1 W B
+Types:Legendary Creature Human Hero
+PT:2/2
+K:Deathtouch
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When Cloak and Dagger enter, choose target opponent and up to one target creature they control. They reveal their hand. You may exile a nonland card from their hand or the chosen creature until Cloak and Dagger leave the battlefield.
+SVar:TrigReveal:DB$ RevealHand | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBTarget
+SVar:DBTarget:DB$ Pump | ValidTgts$ Creature.TargetedPlayerCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature that opponent controls | RememberTargets$ True | SubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ You | Optional$ True | Choices$ DBExileHand,DBExileCreature | SubAbility$ DBCleanup
+SVar:DBExileHand:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBChooseHand | SpellDescription$ Exile a nonland card from their hand until Cloak and Dagger leave the battlefield.
+SVar:DBChooseHand:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+TargetedPlayerOwn | ChoiceZone$ Hand | RememberChosen$ True | SubAbility$ DBDoExileHand
+SVar:DBDoExileHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:DBExileCreature:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay | SpellDescription$ Exile the chosen creature until Cloak and Dagger leave the battlefield.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch, lifelink\nWhen Cloak and Dagger enter, choose target opponent and up to one target creature they control. They reveal their hand. You may exile a nonland card from their hand or the chosen creature until Cloak and Dagger leave the battlefield.

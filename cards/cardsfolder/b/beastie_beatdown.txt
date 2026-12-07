@@ -1,0 +1,8 @@
+Name:Beastie Beatdown
+ManaCost:R G
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBPut | SpellDescription$ Choose target creature you control and target creature an opponent controls.
+SVar:DBPut:DB$ PutCounter | Defined$ ParentTarget | CounterType$ P1P1 | CounterNum$ 2 | Condition$ Delirium | SubAbility$ DBDamage | SpellDescription$ Delirium — If there are four or more card types among cards in your graveyard, put two +1/+1 counters on the creature you control.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ X | DamageSource$ ParentTarget | SpellDescription$ The creature you control deals damage equal to its power to the creature an opponent controls.
+SVar:X:ParentTargeted$CardPower
+Oracle:Choose target creature you control and target creature an opponent controls.\nDelirium — If there are four or more card types among cards in your graveyard, put two +1/+1 counters on the creature you control.\nThe creature you control deals damage equal to its power to the creature an opponent controls.

@@ -1,0 +1,8 @@
+Name:Rootwater Thief
+ManaCost:1 U
+Types:Creature Merfolk Rogue
+PT:1/2
+A:AB$ Pump | Cost$ U | Defined$ Self | KW$ Flying | SpellDescription$ This creature gains flying until end of turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSearch | TriggerDescription$ Whenever this creature deals combat damage to a player, you may pay {2}. If you do, search that player's library for a card and exile it, then the player shuffles.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | Chooser$ You | ChangeType$ Card | ChangeNum$ 1 | Shuffle$ True | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:{U}: This creature gains flying until end of turn.\nWhenever this creature deals combat damage to a player, you may pay {2}. If you do, search that player's library for a card and exile it, then the player shuffles.

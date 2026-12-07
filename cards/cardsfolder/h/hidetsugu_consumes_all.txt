@@ -1,0 +1,22 @@
+Name:Hidetsugu Consumes All
+ManaCost:1 B R
+Types:Enchantment Saga
+K:Chapter:3:DBDestroy,DBExileGY,DBExileTransform
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Permanent.nonLand+cmcLE1 | SpellDescription$ Destroy each nonland permanent with mana value 1 or less.
+SVar:DBExileGY:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card | SpellDescription$ Exile all graveyards.
+SVar:DBExileTransform:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Destroy each nonland permanent with mana value 1 or less.\nII — Exile all graveyards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Vessel of the All-Consuming
+ManaCost:no cost
+Types:Enchantment Creature Ogre Shaman
+Colors:black,red
+PT:3/3
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigP1P1 | TriggerDescription$ Whenever this creature deals damage, put a +1/+1 counter on it.
+SVar:TrigP1P1:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player.damageDoneSingleSource GE10 | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever this creature deals damage to a player, if it has dealt 10 or more damage to that player this turn, they lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ TriggeredTarget
+Oracle:Trample\nWhenever this creature deals damage, put a +1/+1 counter on it.\nWhenever this creature deals damage to a player, if it has dealt 10 or more damage to that player this turn, they lose the game.

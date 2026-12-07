@@ -1,0 +1,15 @@
+Name:Atraxa, Grand Unifier
+ManaCost:3 G W U B
+Types:Legendary Creature Phyrexian Angel
+PT:7/7
+K:Flying
+K:Vigilance
+K:Deathtouch
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When CARDNAME enters, reveal the top ten cards of your library. For each card type, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order.
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ You | PeekAmount$ 10 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatTypesFrom$ Remembered | RepeatSubAbility$ DBPick | SubAbility$ DBBottom
+SVar:DBPick:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+ChosenType | ChangeNum$ 1 | Hidden$ True | Optional$ True
+SVar:DBBottom:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, vigilance, deathtouch, lifelink\nWhen Atraxa enters, reveal the top ten cards of your library. For each card type, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order. (Artifact, battle, creature, enchantment, instant, land, planeswalker, and sorcery are card types.)

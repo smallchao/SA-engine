@@ -1,0 +1,10 @@
+Name:Sandcloud Harbinger
+ManaCost:2 W
+Types:Creature Elemental Horse
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConj | TriggerDescription$ When Sandcloud Harbinger enters, conjure three cards named Sunscorched Desert into the top ten cards of each player's library at random.
+SVar:TrigConj:DB$ MakeCard | Name$ Sunscorched Desert | Amount$ 3 | Zone$ Library | Defined$ Player | Conjure$ True
+T:Mode$ LandPlayed | ValidCard$ Desert | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a player plays a Desert, that player draws a card and you gain 3 life.
+SVar:TrigDraw:DB$ Draw | Defined$ TriggeredPlayer | NumCards$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+Oracle:When Sandcloud Harbinger enters, conjure three cards named Sunscorched Desert into the top ten cards of each player's library at random.\nWhenever a player plays a Desert, that player draws a card and you gain 3 life.

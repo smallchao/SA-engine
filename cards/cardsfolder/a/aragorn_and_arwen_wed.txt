@@ -1,0 +1,11 @@
+Name:Aragorn and Arwen, Wed
+ManaCost:4 G W
+Types:Legendary Creature Human Elf Noble
+PT:3/6
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ Whenever Aragorn and Arwen enters or attacks, put a +1/+1 counter on each other creature you control. You gain 1 life for each other creature you control.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPut | Secondary$ True | TriggerDescription$ Whenever Aragorn and Arwen enters or attacks, put a +1/+1 counter on each other creature you control. You gain 1 life for each other creature you control.
+SVar:TrigPut:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl+Other | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ X
+SVar:X:Count$Valid Creature.YouCtrl+Other
+Oracle:Vigilance\nWhenever Aragorn and Arwen enters or attacks, put a +1/+1 counter on each other creature you control. You gain 1 life for each other creature you control.

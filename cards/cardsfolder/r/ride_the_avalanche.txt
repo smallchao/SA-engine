@@ -1,0 +1,10 @@
+Name:Ride the Avalanche
+ManaCost:G U
+Types:Instant
+A:SP$ Effect | StaticAbilities$ STFlash | Triggers$ TrigNext | Duration$ EndOfTurn | SpellDescription$ The next spell you cast this turn can be cast as though it had flash. When you next cast a spell this turn, put X +1/+1 counters on up to one target creature, where X is the mana value of that spell.
+SVar:STFlash:Mode$ CastWithFlash | ValidCard$ Card | Caster$ You | EffectZone$ Command | Description$ The next spell you cast this turn can be cast as though it had flash.
+SVar:TrigNext:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBCounters | TriggerDescription$ When you next cast a spell this turn, put X +1/+1 counters on up to one target creature, where X is the mana value of that spell.
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBExileSelf
+SVar:X:TriggeredCard$CardManaCost
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:The next spell you cast this turn can be cast as though it had flash. When you next cast a spell this turn, put X +1/+1 counters on up to one target creature, where X is the mana value of that spell.

@@ -1,0 +1,12 @@
+Name:Black Market Connections
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your first main phase, choose one or more —
+SVar:TrigCharm:DB$ Charm | Choices$ DBSell,DBBuy,DBHire | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBSell:DB$ Token | TokenScript$ c_a_treasure_sac | SubAbility$ DBLose1 | SpellDescription$ Sell Contraband — Create a Treasure token. You lose 1 life.
+SVar:DBLose1:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:DBBuy:DB$ Draw | NumCards$ 1 | SubAbility$ DBLose2 | SpellDescription$ Buy Information — Draw a card. You lose 2 life.
+SVar:DBLose2:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:DBHire:DB$ Token | TokenScript$ c_3_2_shapeshifter_changeling | SubAbility$ DBLose3 | SpellDescription$ Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life.
+SVar:DBLose3:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+Oracle:At the beginning of your first main phase, choose one or more —\n• Sell Contraband — Create a Treasure token. You lose 1 life.\n• Buy Information — Draw a card. You lose 2 life.\n• Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)

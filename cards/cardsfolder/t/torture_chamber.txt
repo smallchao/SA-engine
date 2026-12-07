@@ -1,0 +1,11 @@
+Name:Torture Chamber
+ManaCost:3
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a pain counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ PAIN | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your end step, this artifact deals damage to you equal to the number of pain counters on it.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ X | DamageSource$ Self
+SVar:X:Count$CardCounters.PAIN
+A:AB$ DealDamage | Cost$ 1 T SubCounter<All/PAIN> | ValidTgts$ Creature | NumDmg$ Z | SpellDescription$ It deals damage to target creature equal to the number of pain counters removed this way.
+SVar:Z:SVar$CostCountersRemoved
+Oracle:At the beginning of your upkeep, put a pain counter on this artifact.\nAt the beginning of your end step, this artifact deals damage to you equal to the number of pain counters on it.\n{1}, {T}, Remove all pain counters from this artifact: It deals damage to target creature equal to the number of pain counters removed this way.

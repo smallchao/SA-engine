@@ -1,0 +1,14 @@
+Name:Sycorax Commander
+ManaCost:2 B R
+Types:Creature Alien Soldier
+PT:4/2
+K:First Strike
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigVillain | TriggerDescription$ Sanctified Rules of Combat — When this creature enters, each opponent faces a villainous choice — That opponent discards all the cards in their hand, then draws that many cards minus one, or this creature deals damage to that player equal to the number of cards in their hand.
+SVar:TrigVillain:DB$ VillainousChoice | Defined$ Player.Opponent | Choices$ DBDiscard,DBDamage
+SVar:DBDiscard:DB$ StoreSVar | SVar$ N | Type$ Calculate | Expression$ RememberedPlayer$CardsInHand/Minus.1/LimitMin.0 | SubAbility$ DBDiscardHand | SpellDescription$ That opponent discards all the cards in their hand, then draws that many cards minus one.
+SVar:DBDiscardHand:DB$ Discard | Defined$ Remembered | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ N
+SVar:DBDamage:DB$ DealDamage | Defined$ Remembered | NumDmg$ H | SpellDescription$ This creature deals damage to that player equal to the number of cards in their hand.
+SVar:H:RememberedPlayer$CardsInHand
+Oracle:First strike, haste\nSanctified Rules of Combat — When this creature enters, each opponent faces a villainous choice — That opponent discards all the cards in their hand, then draws that many cards minus one, or this creature deals damage to that player equal to the number of cards in their hand.

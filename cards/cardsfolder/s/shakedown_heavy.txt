@@ -1,0 +1,10 @@
+Name:Shakedown Heavy
+ManaCost:2 B
+Types:Creature Ogre Warrior
+PT:6/4
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ DefendingPlayer | Execute$ TrigDraw | TriggerDescription$ Whenever this creature attacks, defending player may have you draw a card. If they do, untap this creature and remove it from combat.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ Self
+Oracle:Menace\nWhenever this creature attacks, defending player may have you draw a card. If they do, untap this creature and remove it from combat.

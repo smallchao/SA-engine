@@ -1,0 +1,8 @@
+Name:Insatiable Appetite
+ManaCost:1 G
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +3 | NumDef$ +3 | SubAbility$ DBSac | SpellDescription$ You may sacrifice a Food. If you do, target creature gets +5/+5 until end of turn. Otherwise, that creature gets +3/+3 until end of turn.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Food | Optional$ True | RememberSacrificed$ True | SubAbility$ DBBonus
+SVar:DBBonus:DB$ Pump | Defined$ Targeted | NumAtt$ +2 | NumDef$ +2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may sacrifice a Food. If you do, target creature gets +5/+5 until end of turn. Otherwise, that creature gets +3/+3 until end of turn.

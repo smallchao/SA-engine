@@ -1,0 +1,11 @@
+Name:Nalathni Dragon
+ManaCost:2 R R
+Types:Creature Dragon
+PT:1/1
+K:Flying
+K:Banding
+A:AB$ Pump | Cost$ R | Defined$ Self | NumAtt$ +1 | SubAbility$ DBDelay | SpellDescription$ This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ThisTurn$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | Execute$ DBSac
+SVar:X:Count$ResolvedThisTurn
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:Flying; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)\n{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.

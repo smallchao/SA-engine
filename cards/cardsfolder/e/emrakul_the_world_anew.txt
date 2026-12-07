@@ -1,0 +1,12 @@
+Name:Emrakul, the World Anew
+ManaCost:12
+Types:Legendary Creature Eldrazi
+PT:12/12
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigGain | TriggerDescription$ When you cast this spell, gain control of all creatures target player controls.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Player | TgtPrompt$ Select target player | AllValid$ Creature.ControlledBy Targeted | NewController$ You
+K:Flying
+K:Protection:Card.inZoneStack,Permanent.wasCast+ThisTurnEntered:spells and permanents that were cast this turn
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When Emrakul leaves the battlefield, sacrifice all creatures you control.
+SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Creature.YouCtrl
+K:Madness:C C C C C C
+Oracle:When you cast this spell, gain control of all creatures target player controls.\nFlying, protection from spells and from permanents that were cast this turn\nWhen Emrakul leaves the battlefield, sacrifice all creatures you control.\nMadness—Pay six {C}.

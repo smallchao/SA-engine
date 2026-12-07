@@ -1,0 +1,10 @@
+Name:Let's Play a Game
+ManaCost:3 B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBPump,DBDiscard,DBDrain | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Delirium — Choose one. If there are four or more card types among cards in your graveyard, choose one or more instead.
+SVar:X:Count$Delirium.3.1
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.OppCtrl | NumAtt$ -1 | NumDef$ -1 | SpellDescription$ Creatures your opponents control get -1/-1 until end of turn.
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 2 | Mode$ TgtChoose | SpellDescription$ Each opponent discards two cards.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 3 life and you gain 3 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+Oracle:Delirium — Choose one. If there are four or more card types among cards in your graveyard, choose one or more instead.\n• Creatures your opponents control get -1/-1 until end of turn.\n• Each opponent discards two cards.\n• Each opponent loses 3 life and you gain 3 life.

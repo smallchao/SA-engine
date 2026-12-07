@@ -1,0 +1,9 @@
+Name:Mimic Vat
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken | TriggerZones$ Battlefield | Execute$ TrigImprint | OptionalDecider$ You | TriggerDescription$ Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.
+SVar:TrigImprint:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturnOthers
+SVar:DBReturnOthers:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource+!IsRemembered | Origin$ Exile | Destination$ Graveyard | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBImprint
+SVar:DBImprint:DB$ Cleanup | ClearRemembered$ True
+A:AB$ CopyPermanent | Cost$ 3 T | Defined$ ExiledWith | AddKeywords$ Haste | AtEOT$ Exile | SpellDescription$ Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.
+Oracle:Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.\n{3}, {T}: Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.

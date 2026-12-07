@@ -1,0 +1,8 @@
+Name:Hero in Training
+ManaCost:2 W
+Types:Creature Human Hero
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card. If you control another Hero, you gain 2 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionPresent$ Hero.Other+YouCtrl | ConditionCompare$ GE1
+Oracle:When this creature enters, draw a card. If you control another Hero, you gain 2 life.

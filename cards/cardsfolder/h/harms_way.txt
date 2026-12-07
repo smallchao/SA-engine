@@ -1,0 +1,10 @@
+Name:Harm's Way
+ManaCost:W
+Types:Instant
+A:SP$ ChooseSource | Defined$ You | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.
+SVar:DBEffect:DB$ Effect | ValidTgts$ Any | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RRedirect | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | ValidTarget$ You,Permanent.YouCtrl | ReplaceWith$ DBRedirect
+SVar:DBRedirect:DB$ ReplaceSplitDamage | DamageTarget$ Imprinted | VarName$ X | DivideShield$ True
+SVar:X:Number$2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.

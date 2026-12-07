@@ -1,0 +1,7 @@
+Name:Oath of Druids
+ManaCost:1 G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigOath | TriggerDescription$ At the beginning of each player's upkeep, that player chooses target player who controls more creatures than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a creature card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their graveyard.
+SVar:TrigOath:DB$ GainLife | ValidTgts$ Player.OpponentOf ActivePlayer+withMoreCreaturesThanActive | TargetingPlayer$ ActivePlayer | TgtPrompt$ Choose target player who controls more creatures than you | LifeAmount$ 0 | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ ActivePlayer | Valid$ Creature | FoundDestination$ Battlefield | RevealedDestination$ Graveyard | Optional$ True
+Oracle:At the beginning of each player's upkeep, that player chooses target player who controls more creatures than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a creature card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their graveyard.

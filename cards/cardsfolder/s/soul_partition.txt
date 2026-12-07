@@ -1,0 +1,9 @@
+Name:Soul Partition
+ManaCost:1 W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Permanent.nonLand | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A spell cast by an opponent this way costs {2} more to cast.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ PlayIt,Tax | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:PlayIt:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ CardOwner | EffectZone$ Command | Description$ Its owner may play it.
+SVar:Tax:Mode$ RaiseCost | ValidCard$ Card.IsRemembered | Type$ Spell | Activator$ Player.Opponent | Amount$ 2 | EffectZone$ Command | Description$ A spell cast by an opponent this way costs {2} more to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A spell cast by an opponent this way costs {2} more to cast.

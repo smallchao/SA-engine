@@ -1,0 +1,8 @@
+Name:The Doctor, EMH
+ManaCost:3 GW GW
+Types:Legendary Artifact Creature Illusion Doctor
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When The Doctor enters, put a +1/+1 counter on target creature. Then put a +1/+1 counter on each creature you control with a counter on it.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBAll
+SVar:DBAll:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl+HasCounters | CounterType$ P1P1 | CounterNum$ 1
+Oracle:When The Doctor enters, put a +1/+1 counter on target creature. Then put a +1/+1 counter on each creature you control with a counter on it.

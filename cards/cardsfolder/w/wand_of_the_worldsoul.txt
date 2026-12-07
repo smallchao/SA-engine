@@ -1,0 +1,9 @@
+Name:Wand of the Worldsoul
+ManaCost:2 W
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ W | SpellDescription$ Add {W}.
+A:AB$ Effect | Cost$ T | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STConvoke | ForgetOnCast$ Spell.YouCtrl | SpellDescription$ The next spell you cast this turn has convoke.
+SVar:STConvoke:Mode$ Continuous | Affected$ Spell.YouCtrl | AffectedZone$ Stack,Hand | AddKeyword$ Convoke | EffectZone$ Command | Description$ The next spell you cast this turn has convoke.
+Oracle:This artifact enters tapped.\n{T}: Add {W}.\n{T}: The next spell you cast this turn has convoke.

@@ -1,0 +1,9 @@
+Name:Harvesttide Sentry
+ManaCost:1 G
+Types:Creature Human Warrior
+PT:3/1
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigEvade | TriggerDescription$ Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature can't be blocked by creatures with power 2 or less this turn.
+SVar:TrigEvade:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STEvade | Duration$ UntilEndOfTurn
+SVar:STEvade:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.powerLE2 | Description$ This creature can't be blocked by creatures with power 2 or less this turn.
+SVar:X:Count$Valid Creature.YouCtrl$DifferentCardPower
+Oracle:Coven — At the beginning of combat on your turn, if you control three or more creatures with different powers, this creature can't be blocked by creatures with power 2 or less this turn.

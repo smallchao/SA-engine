@@ -1,0 +1,9 @@
+Name:Candlestick
+ManaCost:U
+Types:Artifact Clue Equipment
+K:Equip:2
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigSurveil | Description$ Equipped creature gets +1/+1 and has "Whenever this creature attacks, surveil 2."
+SVar:TrigSurveil:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBSurveil | TriggerDescription$ Whenever this creature attacks, surveil 2.
+SVar:DBSurveil:DB$ Surveil | Amount$ 2
+A:AB$ Draw | Cost$ 2 Sac<1/CARDNAME> | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Equipped creature gets +1/+1 and has "Whenever this creature attacks, surveil 2." (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\n{2}, Sacrifice this Equipment: Draw a card.\nEquip {2}

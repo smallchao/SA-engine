@@ -1,0 +1,11 @@
+Name:Form of the Squirrel
+ManaCost:G
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBToken | Description$ As this enchantment enters, create a 1/1 green Squirrel creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_squirrel | TokenOwner$ You | RememberTokens$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | Execute$ TrigLose | TriggerDescription$ You lose the game when that creature leaves the battlefield.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+S:Mode$ CantAttack | ValidCard$ Creature | Target$ You | Description$ Creatures can't attack you.
+S:Mode$ Continuous | Affected$ You | AddKeyword$ Shroud | Description$ You have shroud.
+S:Mode$ CantBeCast | Caster$ You | Description$ You can't cast spells.
+Oracle:As this enchantment enters, create a 1/1 green Squirrel creature token. You lose the game when that creature leaves the battlefield.\nCreatures can't attack you.\nYou have shroud.\nYou can't cast spells.

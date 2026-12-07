@@ -1,0 +1,12 @@
+Name:Evie Frye
+ManaCost:1 U
+Types:Legendary Creature Human Assassin
+PT:2/1
+K:Partner:Jacob Frye
+A:AB$ Draw | Cost$ 1 T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBTrig
+SVar:DBTrig:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ GE1 | Execute$ DBUnblock | SubAbility$ DBCleanup | TriggerDescription$ When you discard a creature card this way, target creature you control can't be blocked this turn.
+SVar:DBUnblock:DB$ Effect | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RememberObjects$ Targeted | StaticAbilities$ STUnblockable
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature you control can't be blocked this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Partner with Jacob Frye (When this creature enters, target player may put Jacob into their hand from their library, then shuffle.)\n{1}, {T}: Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn.

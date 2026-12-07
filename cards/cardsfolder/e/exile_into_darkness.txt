@@ -1,0 +1,9 @@
+Name:Exile into Darkness
+ManaCost:4 B
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Creature.cmcLE3 | Defined$ Targeted | SpellDescription$ Target player sacrifices a creature of their choice with mana value 3 or less.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | CheckSVar$ X | SVarCompare$ GTY | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+SVar:X:Count$CardsInYourHand
+SVar:Y:PlayerCountOpponents$HighestCardsInHand
+Oracle:Target player sacrifices a creature of their choice with mana value 3 or less.\nAt the beginning of your upkeep, if you have more cards in hand than each opponent, you may return this card from your graveyard to your hand.

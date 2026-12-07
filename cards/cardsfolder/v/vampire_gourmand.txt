@@ -1,0 +1,11 @@
+Name:Vampire Gourmand
+ManaCost:1 B
+Types:Creature Vampire
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card and this creature can't be blocked this turn.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBUnblock
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card and this creature can't be blocked this turn.

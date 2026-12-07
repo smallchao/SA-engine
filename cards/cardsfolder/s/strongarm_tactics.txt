@@ -1,0 +1,8 @@
+Name:Strongarm Tactics
+ManaCost:1 B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDisc | SpellDescription$ Each player discards a card. Then each player who didn't discard a creature card this way loses 4 life.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 4 | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player discards a card. Then each player who didn't discard a creature card this way loses 4 life.

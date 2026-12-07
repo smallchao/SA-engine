@@ -1,0 +1,12 @@
+Name:Summon: Magus Sisters
+ManaCost:4 G
+Types:Enchantment Creature Saga Faerie
+PT:5/5
+K:Chapter:3:DBRandom,DBRandom,DBRandom
+K:Haste
+SVar:DBRandom:DB$ GenericChoice | Defined$ You | AtRandom$ True | Choices$ DBCombine,DBDefense,DBFight | SpellDescription$ Choose one at random — Combine Powers! Put three +1/+1 counters on target creature; Defense! Put a shield counter on target creature. You gain 3 life; Fight! This creature fights up to one target creature an opponent controls.
+SVar:DBCombine:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 3 | SpellDescription$ Put three +1/+1 counters on target creature.
+SVar:DBDefense:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ Shield | CounterNum$ 1 | SubAbility$ DBGain | SpellDescription$ Put a shield counter on target creature. You gain 3 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select up to one target creature an opponent controls | TargetMin$ 0 | TargetMax$ 1 | SpellDescription$ This creature fights up to one target creature an opponent controls.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II, III — Choose one at random —\n• Combine Powers! — Put three +1/+1 counters on target creature.\n• Defense! — Put a shield counter on target creature. You gain 3 life.\n• Fight! — This creature fights up to one target creature an opponent controls.\nHaste

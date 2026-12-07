@@ -1,0 +1,14 @@
+Name:Eumidian Wastewaker
+ManaCost:2 B B
+Types:Creature Insect Cleric
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEach | TriggerDescription$ Whenever this creature attacks, you and defending player each discard a card or sacrifice a permanent. You draw a card for each land card put into a graveyard this way.
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player.You,Player.DefendingPlayer | RepeatSubAbility$ DBChoice | SubAbility$ DBDraw
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBDiscard,DBSac
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SpellDescription$ Discard a card.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent | RememberSacrificed$ True | SpellDescription$ Sacrifice a permanent.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Land
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Encore:6 B B
+Oracle:Whenever this creature attacks, you and defending player each discard a card or sacrifice a permanent. You draw a card for each land card put into a graveyard this way.\nEncore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)

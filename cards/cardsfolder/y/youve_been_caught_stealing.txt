@@ -1,0 +1,9 @@
+Name:You've Been Caught Stealing
+ManaCost:1 R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBThreaten,DBBribe
+SVar:DBThreaten:DB$ Effect | StaticAbilities$ STMustBlock | Duration$ UntilEndOfTurn | SpellDescription$ Each creature blocks this turn if able.
+SVar:STMustBlock:Mode$ MustBlock | ValidCreature$ Creature | EffectZone$ Command | Description$ Each creature blocks this turn if able.
+SVar:DBBribe:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ You create a Treasure token for each opponent who was dealt damage this turn.
+SVar:X:PlayerCountOpponents$HasPropertywasDealtDamageThisTurn
+Oracle:Choose one —\n• Threaten the Merchant — Each creature blocks this turn if able.\n• Bribe the Guards — You create a Treasure token for each opponent who was dealt damage this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")

@@ -1,0 +1,26 @@
+Name:Wowzer, the Aspirational
+ManaCost:C W U B R G S
+Types:Legendary Snow Creature Wurm
+PT:10/10
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ Energy | SVarCompare$ GE1 | Execute$ TrigB1 | TriggerDescription$ Whenever Wowzer, the Aspirational attacks, if you have an {E}, control a Blood, a Clue, a Food, a Map, a Powerstone, and a Treasure, are the monarch, and have the city's blessing and the initiative, you win the game.
+SVar:Energy:Count$YourCountersENERGY
+SVar:CBlood:Count$Valid Blood.YouCtrl
+SVar:CClue:Count$Valid Clue.YouCtrl
+SVar:CFood:Count$Valid Food.YouCtrl
+SVar:CMap:Count$Valid Map.YouCtrl
+SVar:CPower:Count$Valid Powerstone.YouCtrl
+SVar:CTreas:Count$Valid Treasure.YouCtrl
+SVar:IsMonarch:Count$Monarch.1.0
+SVar:HasBlessing:Count$Blessing.1.0
+SVar:HasInit:Count$Initiative.1.0
+SVar:TrigB1:DB$ Branch | BranchConditionSVar$ CBlood | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB2
+SVar:TrigB2:DB$ Branch | BranchConditionSVar$ CClue | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB3
+SVar:TrigB3:DB$ Branch | BranchConditionSVar$ CFood | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB4
+SVar:TrigB4:DB$ Branch | BranchConditionSVar$ CMap | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB5
+SVar:TrigB5:DB$ Branch | BranchConditionSVar$ CPower | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB6
+SVar:TrigB6:DB$ Branch | BranchConditionSVar$ CTreas | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ TrigB7
+SVar:TrigB7:DB$ Branch | BranchConditionSVar$ IsMonarch | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ TrigB8
+SVar:TrigB8:DB$ Branch | BranchConditionSVar$ HasBlessing | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ TrigB9
+SVar:TrigB9:DB$ Branch | BranchConditionSVar$ HasInit | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ TrigWin
+SVar:TrigWin:DB$ WinsGame | Defined$ You
+Oracle:Whenever Wowzer, the Aspirational attacks, if you have an {E}, control a Blood, a Clue, a Food, a Map, a Powerstone, and a Treasure, are the monarch, and have the city's blessing and the initiative, you win the game.

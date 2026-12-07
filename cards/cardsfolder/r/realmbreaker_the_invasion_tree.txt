@@ -1,0 +1,11 @@
+Name:Realmbreaker, the Invasion Tree
+ManaCost:3
+Types:Legendary Artifact
+A:AB$ Mill | Cost$ 2 T | ValidTgts$ Opponent | NumCards$ 3 | SubAbility$ DBReturn | SpellDescription$ Target opponent mills three cards. Put a land card from their graveyard onto the battlefield tapped under your control. It gains "If this land would leave the battlefield, exile it instead of putting it anywhere else."
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | DefinedPlayer$ Targeted | ChangeType$ Land | ChangeNum$ 1 | Mandatory$ True | GainControl$ True | Tapped$ True | RememberChanged$ True | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Duration$ Permanent | Replacements$ ExileRepl | SubAbility$ DBCleanup
+SVar:ExileRepl:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ ExileIt | Description$ If this land would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ 10 T Sac<1/CARDNAME> | Origin$ Library | Destination$ Battlefield | ChangeType$ Card.Praetor | ChangeNum$ 99 | ShuffleNonMandatory$ True | SpellDescription$ Search your library for any number of Praetor cards, put them onto the battlefield, then shuffle.
+Oracle:{2}, {T}: Target opponent mills three cards. Put a land card from their graveyard onto the battlefield tapped under your control. It gains "If this land would leave the battlefield, exile it instead of putting it anywhere else."\n{10}, {T}, Sacrifice Realmbreaker: Search your library for any number of Praetor cards, put them onto the battlefield, then shuffle.

@@ -1,0 +1,9 @@
+Name:Voldaren Ambusher
+ManaCost:2 R
+Types:Creature Vampire Archer
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ L | SVarCompare$ GE1 | Execute$ TrigDmg | TriggerDescription$ When this creature enters, if an opponent lost life this turn, it deals X damage to up to one target creature or planeswalker, where X is the number of Vampires you control.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select up to one target creature or planeswalker | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ X
+SVar:X:Count$Valid Vampire.YouCtrl
+SVar:L:PlayerCountOpponents$HasPropertyLostLifeThisTurn
+Oracle:When this creature enters, if an opponent lost life this turn, it deals X damage to up to one target creature or planeswalker, where X is the number of Vampires you control.

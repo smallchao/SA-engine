@@ -1,0 +1,10 @@
+Name:Juri, Master of the Revue
+ManaCost:B R
+Types:Legendary Creature Human Shaman
+PT:1/1
+T:Mode$ Sacrificed | ValidCard$ Permanent | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you sacrifice a permanent, put a +1/+1 counter on Juri.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Juri dies, it deals damage equal to its power to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X
+SVar:X:TriggeredCard$CardPower
+Oracle:Whenever you sacrifice a permanent, put a +1/+1 counter on Juri.\nWhen Juri dies, it deals damage equal to its power to any target.

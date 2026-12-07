@@ -1,0 +1,13 @@
+Name:Event Horizon
+ManaCost:no cost
+Types:Plane Blind Eternities
+S:Mode$ Continuous | Affected$ Land.nonBasic | RemoveLandTypes$ True | RemoveAllAbilities$ True | AddAbility$ ManaC | EffectZone$ Command | Description$ Nonbasic lands are Wastes.
+SVar:ManaC:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+T:Mode$ TapsForMana | ValidCard$ Permanent.YouCtrl | Produced$ C | Static$ True | TriggerZones$ Command | Execute$ TrigMana | TriggerDescription$ Whenever you tap a permanent for {C}, add an additional {C}.
+SVar:TrigMana:DB$ Mana | Defined$ TriggeredActivator | Produced$ C | Amount$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, choose one —
+SVar:TrigChaos:DB$ Charm | Choices$ DBDraw,DBDestroy,DBReturn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 4 | SpellDescription$ Draw four cards.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Permanent | SpellDescription$ Destroy target permanent.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Optional$ True | SpellDescription$ You may return target creature card from your graveyard to the battlefield.
+Oracle:Nonbasic lands are Wastes.\nWhenever you tap a permanent for {C}, add an additional {C}.\nWhenever chaos ensues, choose one —\n• Draw four cards.\n• Destroy target permanent.\n• You may return target creature card from your graveyard to the battlefield.

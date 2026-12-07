@@ -1,0 +1,11 @@
+Name:Practiced Scrollsmith
+ManaCost:R RW W
+Types:Creature Dwarf Cleric
+PT:3/2
+K:First Strike
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target noncreature, nonland card from your graveyard. Until the end of your next turn, you may cast that card.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.YouOwn+nonCreature+nonLand | TgtZone$ Graveyard | TgtPrompt$ Select target noncreature, nonland card in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the end of your next turn, you may cast that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:First strike\nWhen this creature enters, exile target noncreature, nonland card from your graveyard. Until the end of your next turn, you may cast that card.

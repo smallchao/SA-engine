@@ -1,0 +1,11 @@
+Name:Pyrewood Gearhulk
+ManaCost:2 R R G G
+Types:Artifact Creature Construct
+PT:7/7
+K:Vigilance
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters, other creatures you control get +2/+2 and gain vigilance and menace until end of turn. Damage can't be prevented this turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Other+YouCtrl | NumAtt$ +2 | NumDef$ +2 | KW$ Vigilance & Menace | SubAbility$ DBNoPrevent
+SVar:DBNoPrevent:DB$ Effect | StaticAbilities$ STNoPrevent
+SVar:STNoPrevent:Mode$ CantPreventDamage | Description$ Damage can't be prevented this turn.
+Oracle:Vigilance, menace\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and menace until end of turn. Damage can't be prevented this turn.

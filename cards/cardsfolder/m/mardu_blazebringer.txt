@@ -1,0 +1,9 @@
+Name:Mardu Blazebringer
+ManaCost:2 R
+Types:Creature Ogre Warrior
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this creature attacks or blocks, sacrifice it at end of combat.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ When this creature attacks or blocks, sacrifice it at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Self | Execute$ DBSac | TriggerDescription$ Sacrifice this creature at end of combat.
+SVar:DBSac:DB$ Sacrifice | Defined$ DelayTriggerRemembered
+Oracle:When this creature attacks or blocks, sacrifice it at end of combat.

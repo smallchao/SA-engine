@@ -1,0 +1,11 @@
+Name:Kozilek, the Great Distortion
+ManaCost:8 C C
+Types:Legendary Creature Eldrazi
+PT:12/12
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$ValidHand Card.YouOwn/NMinus.7/LimitMin.0
+K:Menace
+A:AB$ Counter | Cost$ Discard<1/Card.cmcEQY/card with mana value X> | Announce$ Y | ValidTgts$ Card.cmcEQY | TargetType$ Spell | TgtPrompt$ Select target spell with mana value X | SpellDescription$ Counter target spell with mana value X.
+SVar:Y:Count$xPaid
+Oracle:When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\nMenace\nDiscard a card with mana value X: Counter target spell with mana value X.

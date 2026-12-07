@@ -1,0 +1,9 @@
+Name:Netherese Puzzle-Ward
+ManaCost:3 U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Focus Beam — At the beginning of your upkeep, roll a d4. Scry X, where X is the result.
+SVar:TrigRoll:DB$ RollDice | Sides$ 4 | ResultSVar$ Result | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | ScryNum$ Result
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ Highest | Natural$ True | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Perfect Illumination — Whenever you roll a die's highest natural result, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Focus Beam — At the beginning of your upkeep, roll a d4. Scry X, where X is the result.\nPerfect Illumination — Whenever you roll a die's highest natural result, draw a card.

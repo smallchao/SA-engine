@@ -1,0 +1,27 @@
+Name:Jin-Gitaxias
+ManaCost:3 U U
+Types:Legendary Creature Phyrexian Praetor
+PT:5/5
+K:Ward:2
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature+cmcGE3 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a noncreature spell with mana value 3 or greater, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ ChangeZone | Cost$ 3 U | SorcerySpeed$ True | IsPresent$ Card.YouOwn | PresentZone$ Hand | PresentCompare$ GE7 | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile Jin-Gitaxias, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you have seven or more cards in hand.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:Ward {2}\nWhenever you cast a noncreature spell with mana value 3 or greater, draw a card.\n{3}{U}: Exile Jin-Gitaxias, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you have seven or more cards in hand.
+ALTERNATE
+Name:The Great Synthesis
+ManaCost:no cost
+Types:Enchantment Saga
+Colors:blue
+K:Chapter:3:DBDrawHand,DBBounce,DBCast
+SVar:DBDrawHand:DB$ Draw | Defined$ You | NumCards$ H | SpellDescription$ Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga.
+SVar:H:Count$ValidHand Card.YouOwn
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size for as long as you control this Saga.
+SVar:DBBounce:DB$ ChangeZoneAll | ChangeType$ Creature.nonPhyrexian | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return all non-Phyrexian creatures to their owners' hands.
+SVar:DBCast:DB$ Play | ValidZone$ Hand | Valid$ Card.nonLand | Amount$ All | WithoutManaCost$ True | Optional$ True | SubAbility$ DBExile | SpellDescription$ You may cast any number of spells from your hand without paying their mana costs. Exile this Saga, then return it to the battlefield (front face up).
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga.\nII — Return all non-Phyrexian creatures to their owners' hands.\nIII — You may cast any number of spells from your hand without paying their mana costs. Exile this Saga, then return it to the battlefield (front face up).

@@ -1,0 +1,8 @@
+Name:Form of the Stax Player
+ManaCost:5 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigMake | TriggerDescription$ At the beginning of your upkeep, create a random token that's a copy of one of the following: Aven Mindcensor, Drannith Magistrate, Ghostly Prison, Hushbringer, Smokestack, or Thalia, Guardian of Thraben.
+SVar:TrigMake:DB$ MakeCard | Names$ Aven Mindcensor,Drannith Magistrate,Ghostly Prison,Hushbringer,Smokestack,Thalia; Guardian of Thraben | Zone$ Battlefield | TokenCard$ True | RememberMade$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When Form of the Stax Player leaves the battlefield, sacrifice each token created with it.
+SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered
+Oracle:At the beginning of your upkeep, create a random token that's a copy of one of the following:\nAven Mindcensor, Drannith Magistrate, Ghostly Prison, Hushbringer, Smokestack, or Thalia, Guardian of Thraben. (There are six of them, so one easy way to select is to roll a D6.)\nWhen Form of the Stax Player leaves the battlefield, sacrifice each token created with it.

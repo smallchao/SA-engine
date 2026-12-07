@@ -1,0 +1,11 @@
+Name:Mister Fantastic
+ManaCost:2 U
+Types:Legendary Creature Human Scientist Hero
+PT:2/4
+K:Vigilance
+K:Reach
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ At the beginning of combat on your turn, if you've cast a noncreature spell this turn, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:Count$ThisTurnCast_Card.nonCreature+YouCtrl
+A:AB$ CopySpellAbility | Cost$ R G W U T | ValidTgts$ Triggered.YouCtrl | TargetType$ Triggered | Amount$ 2 | MayChooseTarget$ True | SpellDescription$ Copy target triggered ability you control twice. You may choose new targets for the copies.
+Oracle:Vigilance, reach\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, draw a card.\n{R}{G}{W}{U}, {T}: Copy target triggered ability you control twice. You may choose new targets for the copies.

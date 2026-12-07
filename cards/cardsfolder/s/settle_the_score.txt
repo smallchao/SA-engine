@@ -1,0 +1,8 @@
+Name:Settle the Score
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBChoose | SpellDescription$ Exile target creature. Put two loyalty counters on a planeswalker you control.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Planeswalker.YouCtrl | Amount$ 1 | SubAbility$ DBLoyalty
+SVar:DBLoyalty:DB$ PutCounter | Defined$ ChosenCard | CounterType$ LOYALTY | CounterNum$ 2 | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Exile target creature. Put two loyalty counters on a planeswalker you control.

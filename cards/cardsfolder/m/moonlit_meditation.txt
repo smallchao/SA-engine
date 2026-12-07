@@ -1,0 +1,8 @@
+Name:Moonlit Meditation
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Artifact.YouCtrl,Creature.YouCtrl
+R:Event$ CreateToken | ActiveZones$ Battlefield | ValidPlayer$ You | Optional$ True | CheckSVar$ TokensCreated | SVarCompare$ EQ0 | ReplaceWith$ DBReplace | Description$ The first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of enchanted permanent.
+SVar:DBReplace:DB$ ReplaceToken | Type$ ReplaceToken | TokenScript$ Chosen | ValidChoices$ Card.EnchantedBy
+SVar:TokensCreated:Count$ThisTurnEntered_Battlefield_Card.token+YouCtrl
+Oracle:Enchant artifact or creature you control\nThe first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of enchanted permanent.

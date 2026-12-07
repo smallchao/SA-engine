@@ -1,0 +1,7 @@
+Name:Tune Up
+ManaCost:3 W
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Return target artifact card from your graveyard to the battlefield. If it's a Vehicle, it becomes an artifact creature.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Types$ Artifact,Creature | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Vehicle | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return target artifact card from your graveyard to the battlefield. If it's a Vehicle, it becomes an artifact creature.

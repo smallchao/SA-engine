@@ -1,0 +1,9 @@
+Name:Desolation
+ManaCost:1 B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of each end step, each player who tapped a land for mana this turn sacrifices a land of their choice. This enchantment deals 2 damage to each player who sacrificed a Plains this way.
+SVar:TrigSac:DB$ RepeatEach | RepeatPlayers$ Player.TappedLandForManaThisTurn | RepeatSubAbility$ DBSacOne | SubAbility$ DBCleanup
+SVar:DBSacOne:DB$ Sacrifice | Defined$ Remembered | SacValid$ Land | RememberSacrificed$ True | SubAbility$ DBPing
+SVar:DBPing:DB$ DealDamage | Defined$ Remembered | NumDmg$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Plains
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of each end step, each player who tapped a land for mana this turn sacrifices a land of their choice. This enchantment deals 2 damage to each player who sacrificed a Plains this way.

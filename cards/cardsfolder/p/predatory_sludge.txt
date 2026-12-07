@@ -1,0 +1,10 @@
+Name:Predatory Sludge
+ManaCost:2 B
+Types:Creature Ooze
+PT:3/3
+K:Menace
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChoosePerm | Description$ As Predatory Sludge enters the battlefield, choose a permanent you don't control.
+SVar:ChoosePerm:DB$ ChooseCard | Defined$ You | Choices$ Permanent.YouDontCtrl | ChoiceZone$ Battlefield | Amount$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsChosenCard | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ When the chosen permanent is put into a graveyard from the battlefield, conjure a card named Predatory Sludge into your hand.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Predatory Sludge | Zone$ Hand
+Oracle:Menace\nAs Predatory Sludge enters the battlefield, choose a permanent you don't control. When the chosen permanent is put into a graveyard from the battlefield, conjure a card named Predatory Sludge into your hand.

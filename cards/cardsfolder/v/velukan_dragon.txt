@@ -1,0 +1,11 @@
+Name:Velukan Dragon
+ManaCost:5 R R
+Types:Creature Dragon
+PT:5/5
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Whenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Whenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | Modifier$ -1 | ResultSVar$ X | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X
+SVar:X:Number$0
+Oracle:Flying\nWhenever this creature attacks or blocks, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result minus 1.

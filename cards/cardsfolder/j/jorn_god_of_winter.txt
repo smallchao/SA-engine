@@ -1,0 +1,17 @@
+Name:Jorn, God of Winter
+ManaCost:2 G
+Types:Legendary Snow Creature God
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigUntap | TriggerDescription$ Whenever Jorn attacks, untap each snow permanent you control.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Permanent.Snow+YouCtrl
+AlternateMode:Modal
+Oracle:Whenever Jorn attacks, untap each snow permanent you control.
+ALTERNATE
+Name:Kaldring, the Rimestaff
+ManaCost:1 U B
+Types:Legendary Snow Artifact
+A:AB$ Effect | Cost$ T | ValidTgts$ Permanent.Snow+YouOwn | TgtZone$ Graveyard | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STPlay | ReplacementEffects$ RETapped | SpellDescription$ You may play target snow permanent card from your graveyard this turn. If you do, it enters tapped.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play target snow permanent card from your graveyard this turn.
+SVar:RETapped:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap | Description$ If you do, it enters tapped.
+SVar:DBTap:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+Oracle:{T}: You may play target snow permanent card from your graveyard this turn. If you do, it enters tapped.

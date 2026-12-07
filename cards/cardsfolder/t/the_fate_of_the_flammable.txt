@@ -1,0 +1,8 @@
+Name:The Fate of the Flammable
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, this scheme deals 6 damage to that player. If the player chooses others, this scheme deals 3 damage to each of your other opponents.
+SVar:TrigChoose:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBSelf,DBOthers
+SVar:DBSelf:DB$ DealDamage | Defined$ Targeted | NumDmg$ 6 | SpellDescription$ Self — This scheme deals 6 damage to you.
+SVar:DBOthers:DB$ DealDamage | Defined$ Valid Opponent.!targetedBy | NumDmg$ 3 | SpellDescription$ Others — This scheme deals 3 damage to each other opponent.
+Oracle:When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, this scheme deals 6 damage to that player. If the player chooses others, this scheme deals 3 damage to each of your other opponents.

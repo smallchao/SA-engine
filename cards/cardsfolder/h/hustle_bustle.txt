@@ -1,0 +1,15 @@
+Name:Hustle
+ManaCost:UR
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | StaticAbilities$ STAttack,STBlock | SpellDescription$ Target creature attacks or blocks this turn if able.
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ Target creature attacks this turn if able.
+SVar:STBlock:Mode$ MustBlock | ValidCreature$ Card.IsRemembered | Description$ Target creature blocks this turn if able.
+AlternateMode:Split
+Oracle:Target creature attacks or blocks this turn if able.
+ALTERNATE
+Name:Bustle
+ManaCost:4 RG RG
+Types:Sorcery
+A:SP$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +2 | NumDef$ +2 | KW$ Trample | SubAbility$ DBFaceUp | SpellDescription$ Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up.
+SVar:DBFaceUp:DB$ SetState | Mode$ TurnFaceUp | Choices$ Creature.YouCtrl+faceDown | Amount$ 1
+Oracle:Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up.

@@ -1,0 +1,9 @@
+Name:The Cloning of Shredder
+ManaCost:4 B B
+Types:Enchantment Saga
+K:Chapter:3:DBExile,DBCopy,DBCopy
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card from your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopyFirst | SpellDescription$ Exile target creature card from your graveyard. Create a token that's a copy of it, except it isn't legendary and is a Mutant in addition to its other types.
+SVar:DBCopyFirst:DB$ CopyPermanent | Defined$ Remembered | NonLegendary$ True | AddTypes$ Mutant | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCopy:DB$ CopyPermanent | Defined$ ExiledWith | NonLegendary$ True | AddTypes$ Mutant | SpellDescription$ Create a token that's a copy of a card exiled with this Saga, except it isn't legendary and is a Mutant in addition to its other types.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile target creature card from your graveyard. Create a token that's a copy of it, except it isn't legendary and is a Mutant in addition to its other types.\nII, III — Create a token that's a copy of a card exiled with this Saga, except it isn't legendary and is a Mutant in addition to its other types.

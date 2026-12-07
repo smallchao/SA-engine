@@ -1,0 +1,9 @@
+Name:Settle the Wilds
+ManaCost:2 G
+Types:Sorcery
+A:SP$ Seek | Defined$ You | Type$ Card.Basic+Land | Num$ 1 | RememberFound$ True | SubAbility$ DBPut | SpellDescription$ Seek a basic land card and put it onto the battlefield tapped. Then seek a permanent card with mana value equal to the number of lands you control.
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Defined$ You | Type$ Permanent.cmcEQX | Num$ 1 | SubAbility$ DBClean
+SVar:X:Count$Valid Land.YouCtrl
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Seek a basic land card and put it onto the battlefield tapped. Then seek a permanent card with mana value equal to the number of lands you control.

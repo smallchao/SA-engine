@@ -1,0 +1,10 @@
+Name:Shivan Sand-Mage
+ManaCost:2 R R
+Types:Creature Lizard Shaman
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBRemove,DBPut
+SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Permanent,Card.suspended | TgtZone$ Battlefield,Exile | TgtPrompt$ Select target permanent or suspended card | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Remove two time counters from target permanent or suspended card.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Permanent.counters_GE1_TIME,Card.suspended | TgtZone$ Battlefield,Exile | TgtPrompt$ Select target permanent with a time counter on it or suspended card | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Put two time counters on target permanent with a time counter on it or suspended card.
+K:Suspend:4:R
+Oracle:When this creature enters, choose one —\n• Remove two time counters from target permanent or suspended card.\n• Put two time counters on target permanent with a time counter on it or suspended card.\nSuspend 4—{R}

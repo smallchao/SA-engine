@@ -1,0 +1,11 @@
+Name:Vaultborn Tyrant
+ManaCost:5 G G
+Types:Creature Dinosaur
+PT:6/6
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Creature.Other+YouCtrl+powerGE4 | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+nonToken | Execute$ TrigCopy | TriggerDescription$ When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self | AddTypes$ Artifact
+Oracle:Trample\nWhenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.\nWhen this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.

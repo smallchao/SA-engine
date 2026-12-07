@@ -1,0 +1,10 @@
+Name:Quest for Pure Flame
+ManaCost:R
+Types:Enchantment
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever a source you control deals damage to an opponent, you may put a quest counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+A:AB$ Effect | Cost$ SubCounter<4/QUEST> Sac<1/CARDNAME> | ReplacementEffects$ RDouble | SpellDescription$ If any source you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.
+SVar:RDouble:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.YouCtrl | ReplaceWith$ DBDouble | Description$ If any source you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+Oracle:Whenever a source you control deals damage to an opponent, you may put a quest counter on this enchantment.\nRemove four quest counters from this enchantment and sacrifice it: If any source you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.

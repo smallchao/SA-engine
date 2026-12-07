@@ -1,0 +1,10 @@
+Name:Spellweaver Volute
+ManaCost:3 U U
+Types:Enchantment Aura
+K:Enchant:Instant.inZoneGraveyard
+T:Mode$ SpellCast | ValidCard$ Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach this Aura to another instant card in a graveyard.
+SVar:TrigCopy:DB$ Play | Defined$ Enchanted | CopyCard$ True | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | ConditionPresent$ Card.IsRemembered | Defined$ Enchanted | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | ConditionPresent$ Card.IsRemembered | Defined$ Self | Choices$ Instant.inZoneGraveyard+Other | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant instant card in a graveyard\nWhenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach this Aura to another instant card in a graveyard.

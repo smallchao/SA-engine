@@ -1,0 +1,11 @@
+Name:Mind Raker
+ManaCost:3 B
+Types:Creature Eldrazi Processor
+Colors:colorless
+PT:3/3
+K:Devoid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMove | TriggerDescription$ When this creature enters, you may put a card an opponent owns from exile into that player's graveyard. If you do, each opponent discards a card.
+SVar:TrigMove:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Optional$ True | RememberChanged$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\nWhen this creature enters, you may put a card an opponent owns from exile into that player's graveyard. If you do, each opponent discards a card.

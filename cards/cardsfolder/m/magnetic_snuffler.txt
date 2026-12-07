@@ -1,0 +1,9 @@
+Name:Magnetic Snuffler
+ManaCost:5
+Types:Artifact Creature Construct
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters, return target Equipment card from your graveyard to the battlefield attached to this creature.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Equipment.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ Self
+T:Mode$ Sacrificed | ValidCard$ Artifact.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you sacrifice an artifact, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:When this creature enters, return target Equipment card from your graveyard to the battlefield attached to this creature.\nWhenever you sacrifice an artifact, put a +1/+1 counter on this creature.

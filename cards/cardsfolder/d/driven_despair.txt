@@ -1,0 +1,17 @@
+Name:Driven
+ManaCost:1 G
+Types:Sorcery
+A:SP$ AnimateAll | ValidCards$ Creature.YouCtrl | Keywords$ Trample | Triggers$ TrigDraw | Duration$ EndOfTurn | SpellDescription$ Until end of turn, creatures you control gain trample and "Whenever this creature deals combat damage to a player, draw a card."
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+AlternateMode:Split
+Oracle:Until end of turn, creatures you control gain trample and "Whenever this creature deals combat damage to a player, draw a card."
+ALTERNATE
+Name:Despair
+ManaCost:1 B
+Types:Sorcery
+K:Aftermath
+A:SP$ AnimateAll | ValidCards$ Creature.YouCtrl | Keywords$ Menace | Triggers$ TrigDiscard | Duration$ EndOfTurn | SpellDescription$ Until end of turn, creatures you control gain menace and "Whenever this creature deals combat damage to a player, that player discards a card."
+SVar:TrigDiscard:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDiscard | TriggerDescription$ Whenever this creature deals combat damage to a player, that player discards a card.
+SVar:DBDiscard:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Aftermath (Cast this spell only from your graveyard. Then exile it.)\nUntil end of turn, creatures you control gain menace and "Whenever this creature deals combat damage to a player, that player discards a card."

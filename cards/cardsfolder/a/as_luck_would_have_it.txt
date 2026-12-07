@@ -1,0 +1,10 @@
+Name:As Luck Would Have It
+ManaCost:G
+Types:Enchantment
+K:Hexproof
+T:Mode$ RolledDie | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you roll a die, put a number of luck counters on this enchantment equal to the result. Then if there are 100 or more luck counters on this enchantment, you win the game.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ LUCK | CounterNum$ X | SubAbility$ DBWin
+SVar:X:TriggerCount$Result
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE100
+SVar:Y:Count$CardCounters.LUCK
+Oracle:Hexproof\nWhenever you roll a die, put a number of luck counters on this enchantment equal to the result. Then if there are 100 or more luck counters on this enchantment, you win the game. (Count both rolls if you reroll a die.)

@@ -1,0 +1,10 @@
+Name:Nalfeshnee
+ManaCost:5 R
+Types:Creature Beast Demon
+PT:4/6
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a spell from exile, copy it. You may choose new targets for the copy. If it's a permanent spell, the copy gains haste and "At the beginning of the end step, sacrifice this permanent."
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | AddKeywords$ Haste | AddTriggers$ TrigSacCopy
+SVar:TrigSacCopy:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ DBSacCopy | TriggerDescription$ At the beginning of the end step, sacrifice this permanent.
+SVar:DBSacCopy:DB$ Sacrifice | SacValid$ Self
+Oracle:Flying\nWhenever you cast a spell from exile, copy it. You may choose new targets for the copy. If it's a permanent spell, the copy gains haste and "At the beginning of the end step, sacrifice this permanent." (A copy of a permanent spell becomes a token.)

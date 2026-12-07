@@ -1,0 +1,11 @@
+Name:Space Marine Scout
+ManaCost:2 W
+Types:Creature Astartes Scout
+PT:2/1
+K:First Strike
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ OppLands | SVarCompare$ GTMyLands | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ Concealed Position — When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Plains | ChangeNum$ 1 | Tapped$ True | Shuffle$ True
+SVar:OppLands:PlayerCountOpponents$HighestValid Land.YouCtrl
+SVar:MyLands:Count$Valid Land.YouCtrl
+Oracle:First strike, vigilance\nConcealed Position — When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.

@@ -1,0 +1,8 @@
+Name:Hammer Helper
+ManaCost:3 R
+Types:Sorcery
+A:SP$ GainControl | ValidTgts$ Creature | LoseControl$ EOT | SubAbility$ DBUntap | SpellDescription$ Gain control of target creature until end of turn. Untap that creature and roll a six-sided die. Until end of turn, it gains haste and gets +X/+0, where X is the result.
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | SubAbility$ DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ X | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Targeted | NumAtt$ +X | KW$ Haste
+Oracle:Gain control of target creature until end of turn. Untap that creature and roll a six-sided die. Until end of turn, it gains haste and gets +X/+0, where X is the result.

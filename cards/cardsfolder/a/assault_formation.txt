@@ -1,0 +1,8 @@
+Name:Assault Formation
+ManaCost:1 G
+Types:Enchantment
+S:Mode$ CombatDamageToughness | ValidCard$ Creature.YouCtrl | Description$ Each creature you control assigns combat damage equal to its toughness rather than its power.
+A:AB$ Effect | Cost$ G | ValidTgts$ Creature.withDefender | TgtPrompt$ Select target creature with defender | StaticAbilities$ STAttack | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | SpellDescription$ Target creature with defender can attack this turn as though it didn't have defender.
+SVar:STAttack:Mode$ CanAttackDefender | ValidCard$ Card.IsRemembered | Description$ Target creature with defender can attack this turn as though it didn't have defender.
+A:AB$ PumpAll | Cost$ 2 G | ValidCards$ Creature.YouCtrl | NumDef$ +1 | SpellDescription$ Creatures you control get +0/+1 until end of turn.
+Oracle:Each creature you control assigns combat damage equal to its toughness rather than its power.\n{G}: Target creature with defender can attack this turn as though it didn't have defender.\n{2}{G}: Creatures you control get +0/+1 until end of turn.

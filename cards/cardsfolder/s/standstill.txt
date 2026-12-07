@@ -1,0 +1,8 @@
+Name:Standstill
+ManaCost:1 U
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When a player casts a spell, sacrifice this enchantment. If you do, each of that player's opponents draws three cards.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player.OpponentOf TriggeredActivator | NumCards$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:When a player casts a spell, sacrifice this enchantment. If you do, each of that player's opponents draws three cards.

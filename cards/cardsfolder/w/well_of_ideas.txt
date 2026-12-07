@@ -1,0 +1,10 @@
+Name:Well of Ideas
+ManaCost:5 U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this enchantment enters, draw two cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ Player.Other | TriggerZones$ Battlefield | Execute$ TrigOppDraw | TriggerDescription$ At the beginning of each other player's draw step, that player draws an additional card.
+SVar:TrigOppDraw:DB$ Draw | Defined$ TriggeredPlayer | NumCards$ 1
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigYouDraw | TriggerDescription$ At the beginning of your draw step, draw two additional cards.
+SVar:TrigYouDraw:DB$ Draw | Defined$ You | NumCards$ 2
+Oracle:When this enchantment enters, draw two cards.\nAt the beginning of each other player's draw step, that player draws an additional card.\nAt the beginning of your draw step, draw two additional cards.

@@ -1,0 +1,10 @@
+Name:Surveillance Monitor
+ManaCost:3 U
+Types:Creature Vedalken Detective
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCollect | TriggerDescription$ When this creature enters, you may collect evidence 4.
+SVar:TrigCollect:AB$ ImmediateTrigger | Cost$ CollectEvidence<4> | Execute$ DBNone
+SVar:DBNone:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ CollectEvidence | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you collect evidence, create a 1/1 colorless Thopter artifact creature token with flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_a_thopter_flying | TokenOwner$ You
+Oracle:When this creature enters, you may collect evidence 4. (Exile cards with total mana value 4 or greater from your graveyard.)\nWhenever you collect evidence, create a 1/1 colorless Thopter artifact creature token with flying.

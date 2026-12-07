@@ -1,0 +1,9 @@
+Name:Devastating Mastery
+ManaCost:2 W W W W
+Types:Sorcery
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 2 W W | Description$ You may pay {2}{W}{W} rather than pay this spell's mana cost.
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBBounce | SpellDescription$ If the {2}{W}{W} cost was paid, an opponent chooses up to two nonland permanents they control and returns them to their owner's hand. Destroy all nonland permanents.
+SVar:DBBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | DefinedPlayer$ ChosenPlayer | ChangeType$ Permanent.nonLand | ChangeNum$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Permanent.nonLand
+SVar:X:Count$AltCost.1.0
+Oracle:You may pay {2}{W}{W} rather than pay this spell's mana cost.\nIf the {2}{W}{W} cost was paid, an opponent chooses up to two nonland permanents they control and returns them to their owner's hand.\nDestroy all nonland permanents.

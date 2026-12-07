@@ -1,0 +1,10 @@
+Name:Court of Vantress
+ManaCost:2 U U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this enchantment enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ At the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability.
+SVar:TrigCopy:DB$ CopyPermanent | ValidTgts$ Enchantment.Other,Artifact.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target enchantment or artifact | Optional$ True | ConditionCheckSVar$ IsMonarch | ConditionSVarCompare$ GE1 | SubAbility$ DBCloneSelf
+SVar:DBCloneSelf:DB$ Clone | Defined$ Targeted | Optional$ True | GainThisAbility$ True | ConditionCheckSVar$ IsMonarch | ConditionSVarCompare$ EQ0
+SVar:IsMonarch:Count$Monarch
+Oracle:When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability.

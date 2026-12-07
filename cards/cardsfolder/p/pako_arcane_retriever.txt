@@ -1,0 +1,13 @@
+Name:Pako, Arcane Retriever
+ManaCost:3 R G
+Types:Legendary Creature Elemental Dog
+PT:3/3
+K:Partner:Haldan, Avid Arcanist
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Pako attacks, exile the top card of each player's library and put a fetch counter on each of them. Put a +1/+1 counter on Pako for each noncreature card exiled this way.
+SVar:TrigExile:DB$ Dig | Defined$ Player | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBFetch
+SVar:DBFetch:DB$ PutCounterAll | ValidZone$ Exile | ValidCards$ Card.IsRemembered | CounterType$ FETCH | CounterNum$ 1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Card.nonCreature
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Partner with Haldan, Avid Arcanist\nHaste\nWhenever Pako attacks, exile the top card of each player's library and put a fetch counter on each of them. Put a +1/+1 counter on Pako for each noncreature card exiled this way.

@@ -1,0 +1,10 @@
+Name:Hundred-Battle Veteran
+ManaCost:3 B
+Types:Creature Zombie Warrior
+PT:4/2
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddToughness$ 4 | CheckSVar$ X | SVarCompare$ GE3 | Description$ As long as there are three or more different kinds of counters among creatures you control, this creature gets +2/+4.
+SVar:X:Count$DifferentCounterKinds_Creature.YouCtrl
+S:Mode$ Continuous | Affected$ Card.Self | MayPlay$ True | AffectedZone$ Graveyard | EffectZone$ Graveyard | Description$ You may cast this card from your graveyard.
+R:Event$ Moved | ValidCard$ Card.Self+wasCastFromYourGraveyardByYou | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBFinality | Description$ If you cast it this way, it enters with a finality counter on it.
+SVar:DBFinality:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1
+Oracle:As long as there are three or more different kinds of counters among creatures you control, this creature gets +2/+4.\nYou may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

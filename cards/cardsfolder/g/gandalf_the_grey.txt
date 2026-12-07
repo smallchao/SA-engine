@@ -1,0 +1,11 @@
+Name:Gandalf the Grey
+ManaCost:3 U R
+Types:Legendary Creature Avatar Wizard
+PT:3/4
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever you cast an instant or sorcery spell, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBTap,DBDmg,DBCopy,DBTop | ChoiceRestriction$ ThisGame
+SVar:DBTap:DB$ TapOrUntap | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | Optional$ True | SpellDescription$ You may tap or untap target permanent.
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 3 | SpellDescription$ Gandalf deals 3 damage to each opponent.
+SVar:DBCopy:DB$ CopySpellAbility | ValidTgts$ Instant.YouCtrl,Sorcery.YouCtrl | TargetType$ Spell | MayChooseTarget$ True | SpellDescription$ Copy target instant or sorcery spell you control. You may choose new targets for the copy.
+SVar:DBTop:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | SpellDescription$ Put Gandalf on top of its owner's library.
+Oracle:Whenever you cast an instant or sorcery spell, choose one that hasn't been chosen —\n• You may tap or untap target permanent.\n• Gandalf deals 3 damage to each opponent.\n• Copy target instant or sorcery spell you control. You may choose new targets for the copy.\n• Put Gandalf on top of its owner's library.

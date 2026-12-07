@@ -1,0 +1,10 @@
+Name:Alpine Guide
+ManaCost:2 R
+Types:Snow Creature Human Scout
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | OptionalDecider$ You | TriggerDescription$ When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Mountain | ChangeNum$ 1 | Tapped$ True | ShuffleNonMandatory$ True
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ This creature attacks each combat if able.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature leaves the battlefield, sacrifice a Mountain.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Mountain.YouCtrl | Defined$ You
+Oracle:When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.\nThis creature attacks each combat if able.\nWhen this creature leaves the battlefield, sacrifice a Mountain.

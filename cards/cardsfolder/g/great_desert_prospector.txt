@@ -1,0 +1,8 @@
+Name:Great Desert Prospector
+ManaCost:4 W
+Types:Creature Human Artificer
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create a tapped Powerstone token for each other creature you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True
+SVar:X:Count$Valid Creature.YouCtrl+Other
+Oracle:When this creature enters, create a tapped Powerstone token for each other creature you control. (They're artifacts with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")

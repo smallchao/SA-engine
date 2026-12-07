@@ -1,0 +1,8 @@
+Name:Mistcaller
+ManaCost:U
+Types:Creature Merfolk Wizard
+PT:1/1
+A:AB$ Effect | Cost$ Sac<1/CARDNAME> | ReplacementEffects$ RExile | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead.
+SVar:RExile:Event$ Moved | ActiveZones$ Command | ValidCard$ Creature.nonToken+!wasCast | Destination$ Battlefield | ReplaceWith$ DBExile | Description$ Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
+Oracle:Sacrifice this creature: Until end of turn, if a nontoken creature would enter and it wasn't cast, exile it instead.

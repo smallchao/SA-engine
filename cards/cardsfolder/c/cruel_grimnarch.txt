@@ -1,0 +1,13 @@
+Name:Cruel Grimnarch
+ManaCost:5 B
+Types:Creature Phyrexian Cleric
+PT:5/5
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, each opponent discards a card. For each opponent who can't, you gain 4 life.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | RememberDiscardingPlayers$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Z | SubAbility$ DBCleanup
+SVar:Z:SVar$X/Times.4
+SVar:X:PlayerCountOpponents$Amount/Minus.Y
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch\nWhen this creature enters, each opponent discards a card. For each opponent who can't, you gain 4 life.

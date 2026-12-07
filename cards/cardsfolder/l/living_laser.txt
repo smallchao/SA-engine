@@ -1,0 +1,9 @@
+Name:Living Laser
+ManaCost:4 R
+Types:Legendary Creature Elemental Villain
+PT:4/4
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCopy | TriggerDescription$ Whenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self | NumCopies$ X | NonLegendary$ True | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Exile
+SVar:X:PlayerCountPropertyYou$CardsDiscardedThisTurn
+Oracle:Haste\nWhenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.

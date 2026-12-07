@@ -1,0 +1,8 @@
+Name:Signal the Clans
+ManaCost:R G
+Types:Instant
+A:SP$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Creature | ChangeNum$ 3 | DifferentNames$ True | RememberChanged$ True | SubAbility$ DBShuffle | SpellDescription$ Search your library for three creature cards and reveal them. If you reveal three cards with different names, choose one of them at random and put that card into your hand. Shuffle the rest into your library.
+SVar:DBShuffle:DB$ ChooseCard | Defined$ You | DefinedCards$ Remembered | ChoiceZone$ Hand | Amount$ 1 | AtRandom$ True | ForgetChosen$ True | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Library | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Search your library for three creature cards and reveal them. If you reveal three cards with different names, choose one of them at random and put that card into your hand. Shuffle the rest into your library.

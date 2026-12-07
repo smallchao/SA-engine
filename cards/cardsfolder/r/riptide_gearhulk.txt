@@ -1,0 +1,10 @@
+Name:Riptide Gearhulk
+ManaCost:1 W W U U
+Types:Artifact Creature Construct
+PT:2/5
+K:Double Strike
+K:Prowess
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTuck | TriggerDescription$ When this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.
+SVar:TrigTuck:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+OppCtrl | TargetMin$ 0 | TargetMax$ OppCount | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 2
+SVar:OppCount:PlayerCountOpponents$Amount
+Oracle:Double strike\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.

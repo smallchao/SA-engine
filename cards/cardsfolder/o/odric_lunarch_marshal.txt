@@ -1,0 +1,32 @@
+Name:Odric, Lunarch Marshal
+ManaCost:3 W
+Types:Legendary Creature Human Soldier
+PT:3/3
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | Execute$ TrigFS | TriggerDescription$ At the beginning of each combat, creatures you control gain first strike until end of turn if a creature you control has first strike. The same is true for flying, deathtouch, double strike, haste, hexproof, indestructible, lifelink, menace, reach, skulk, trample, and vigilance.
+SVar:TrigFS:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ First Strike | ConditionCheckSVar$ HasFS | ConditionSVarCompare$ GE1 | SubAbility$ DBFlying
+SVar:HasFS:Count$Valid Creature.YouCtrl+withFirst Strike
+SVar:DBFlying:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Flying | ConditionCheckSVar$ HasFlying | ConditionSVarCompare$ GE1 | SubAbility$ DBDeathtouch
+SVar:HasFlying:Count$Valid Creature.YouCtrl+withFlying
+SVar:DBDeathtouch:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Deathtouch | ConditionCheckSVar$ HasDeathtouch | ConditionSVarCompare$ GE1 | SubAbility$ DBDouble
+SVar:HasDeathtouch:Count$Valid Creature.YouCtrl+withDeathtouch
+SVar:DBDouble:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Double Strike | ConditionCheckSVar$ HasDouble | ConditionSVarCompare$ GE1 | SubAbility$ DBHaste
+SVar:HasDouble:Count$Valid Creature.YouCtrl+withDouble Strike
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Haste | ConditionCheckSVar$ HasHaste | ConditionSVarCompare$ GE1 | SubAbility$ DBHexproof
+SVar:HasHaste:Count$Valid Creature.YouCtrl+withHaste
+SVar:DBHexproof:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Hexproof | ConditionCheckSVar$ HasHexproof | ConditionSVarCompare$ GE1 | SubAbility$ DBIndestructible
+SVar:HasHexproof:Count$Valid Creature.YouCtrl+withHexproof
+SVar:DBIndestructible:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Indestructible | ConditionCheckSVar$ HasIndestructible | ConditionSVarCompare$ GE1 | SubAbility$ DBLifelink
+SVar:HasIndestructible:Count$Valid Creature.YouCtrl+withIndestructible
+SVar:DBLifelink:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Lifelink | ConditionCheckSVar$ HasLifelink | ConditionSVarCompare$ GE1 | SubAbility$ DBMenace
+SVar:HasLifelink:Count$Valid Creature.YouCtrl+withLifelink
+SVar:DBMenace:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Menace | ConditionCheckSVar$ HasMenace | ConditionSVarCompare$ GE1 | SubAbility$ DBReach
+SVar:HasMenace:Count$Valid Creature.YouCtrl+withMenace
+SVar:DBReach:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Reach | ConditionCheckSVar$ HasReach | ConditionSVarCompare$ GE1 | SubAbility$ DBSkulk
+SVar:HasReach:Count$Valid Creature.YouCtrl+withReach
+SVar:DBSkulk:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Skulk | ConditionCheckSVar$ HasSkulk | ConditionSVarCompare$ GE1 | SubAbility$ DBTrample
+SVar:HasSkulk:Count$Valid Creature.YouCtrl+withSkulk
+SVar:DBTrample:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Trample | ConditionCheckSVar$ HasTrample | ConditionSVarCompare$ GE1 | SubAbility$ DBVigilance
+SVar:HasTrample:Count$Valid Creature.YouCtrl+withTrample
+SVar:DBVigilance:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Vigilance | ConditionCheckSVar$ HasVigilance | ConditionSVarCompare$ GE1
+SVar:HasVigilance:Count$Valid Creature.YouCtrl+withVigilance
+Oracle:At the beginning of each combat, creatures you control gain first strike until end of turn if a creature you control has first strike. The same is true for flying, deathtouch, double strike, haste, hexproof, indestructible, lifelink, menace, reach, skulk, trample, and vigilance.

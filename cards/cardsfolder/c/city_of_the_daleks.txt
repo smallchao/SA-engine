@@ -1,0 +1,13 @@
+Name:City of the Daleks
+ManaCost:no cost
+Types:Plane Skaro
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever you attack, target opponent loses X life, where X is the number of artifacts you control.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ X
+SVar:X:Count$Valid Artifact.YouCtrl
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigRepeat | TriggerDescription$ Whenever chaos ensues, for each opponent, you create a 3/3 black Dalek artifact creature token with menace that attacks that opponent this turn if able. Those tokens gain haste. Sacrifice them at the beginning of the next end step.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_a_dalek_menace | TokenOwner$ You | PumpKeywords$ Haste | PumpDuration$ EOT | RememberTokens$ True | AtEOT$ Sacrifice | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard & RememberedPlayer | StaticAbilities$ STAttack | SubAbility$ DBCleanup
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Player.IsRemembered | Description$ This token attacks that opponent this turn if able.
+SVar:DBCleanup:DB$ Cleanup | ForgetDefined$ RememberedCard
+Oracle:Whenever you attack, target opponent loses X life, where X is the number of artifacts you control.\nWhenever chaos ensues, for each opponent, you create a 3/3 black Dalek artifact creature token with menace that attacks that opponent this turn if able. Those tokens gain haste. Sacrifice them at the beginning of the next end step.

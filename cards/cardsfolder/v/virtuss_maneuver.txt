@@ -1,0 +1,8 @@
+Name:Virtus's Maneuver
+ManaCost:2 B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice.
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBFriend,DBFoe
+SVar:DBFriend:DB$ ChangeZone | DefinedPlayer$ Remembered | Chooser$ Remembered | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature | ChangeNum$ 1 | SpellDescription$ Friend — Return a creature card from their graveyard to their hand.
+SVar:DBFoe:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | SpellDescription$ Foe — Sacrifice a creature of their choice.
+Oracle:For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe sacrifices a creature of their choice.

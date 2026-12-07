@@ -1,0 +1,10 @@
+Name:Skyrider Patrol
+ManaCost:2 G U
+Types:Creature Elf Scout
+PT:2/3
+K:Flying
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {G}{U}. When you do, put a +1/+1 counter on another target creature you control, and that creature gains flying until end of turn.
+SVar:TrigPay:DB$ ImmediateTrigger | Execute$ TrigPut | UnlessCost$ G U | UnlessPayer$ You | UnlessSwitched$ True | TriggerDescription$ When you do, put a +1/+1 counter on another target creature you control, and that creature gains flying until end of turn.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Flying
+Oracle:Flying\nAt the beginning of combat on your turn, you may pay {G}{U}. When you do, put a +1/+1 counter on another target creature you control, and that creature gains flying until end of turn.

@@ -1,0 +1,9 @@
+Name:Blade of the Swarm
+ManaCost:3 B
+Types:Creature Insect Assassin
+PT:3/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounters,DBBottom
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on this creature.
+SVar:DBBottom:DB$ ChangeZone | ValidTgts$ Card.withWarp | TgtZone$ Exile | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | SpellDescription$ Put target exiled card with warp on the bottom of its owner's library.
+Oracle:When this creature enters, choose one —\n• Put two +1/+1 counters on this creature.\n• Put target exiled card with warp on the bottom of its owner's library.

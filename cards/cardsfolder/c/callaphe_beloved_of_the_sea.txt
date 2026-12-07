@@ -1,0 +1,9 @@
+Name:Callaphe, Beloved of the Sea
+ManaCost:1 U U
+Types:Legendary Enchantment Creature Demigod
+PT:*/3
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Callaphe's power is equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)
+SVar:X:Count$Devotion.Blue
+S:Mode$ Continuous | Affected$ Creature.YouCtrl,Enchantment.YouCtrl | AddStaticAbility$ STTax | Description$ Creatures and enchantments you control have "Spells your opponents cast that target this permanent cost {1} more to cast."
+SVar:STTax:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Activator$ Player.Opponent | Amount$ 1 | ValidTarget$ Card.Self | Description$ Spells your opponents cast that target this permanent cost {1} more to cast.
+Oracle:Callaphe's power is equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)\nCreatures and enchantments you control have "Spells your opponents cast that target this permanent cost {1} more to cast."

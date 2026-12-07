@@ -1,0 +1,9 @@
+Name:Battlefield Thaumaturge
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:2/1
+S:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ X | Description$ Each instant and sorcery spell you cast costs {1} less to cast for each creature it targets.
+SVar:X:AllTargeted$Valid Creature
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigHexproof | TriggerDescription$ Heroic — Whenever you cast a spell that targets this creature, this creature gains hexproof until end of turn.
+SVar:TrigHexproof:DB$ Pump | Defined$ Self | KW$ Hexproof
+Oracle:Each instant and sorcery spell you cast costs {1} less to cast for each creature it targets.\nHeroic — Whenever you cast a spell that targets this creature, this creature gains hexproof until end of turn.

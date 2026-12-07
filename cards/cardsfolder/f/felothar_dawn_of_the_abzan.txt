@@ -1,0 +1,10 @@
+Name:Felothar, Dawn of the Abzan
+ManaCost:W B G
+Types:Legendary Creature Human Warrior
+PT:3/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Felothar enters or attacks, you may sacrifice a nonland permanent. When you do, put a +1/+1 counter on each creature you control.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | Secondary$ True | TriggerDescription$ Whenever Felothar enters or attacks, you may sacrifice a nonland permanent. When you do, put a +1/+1 counter on each creature you control.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Permanent.nonLand/nonland permanent> | Execute$ TrigPut | TriggerDescription$ When you do, put a +1/+1 counter on each creature you control.
+SVar:TrigPut:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Trample\nWhenever Felothar enters or attacks, you may sacrifice a nonland permanent. When you do, put a +1/+1 counter on each creature you control.

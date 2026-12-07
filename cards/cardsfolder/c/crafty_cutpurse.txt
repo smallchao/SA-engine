@@ -1,0 +1,10 @@
+Name:Crafty Cutpurse
+ManaCost:3 U
+Types:Creature Human Pirate
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEff | TriggerDescription$ When this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.
+SVar:TrigEff:DB$ Effect | ReplacementEffects$ RepTok
+SVar:RepTok:Event$ CreateToken | ActiveZones$ Command | ValidPlayer$ Player.Opponent | ReplaceWith$ TokYou | Layer$ Control
+SVar:TokYou:DB$ ReplaceToken | Type$ ReplaceController | NewController$ You
+Oracle:Flash\nWhen this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.

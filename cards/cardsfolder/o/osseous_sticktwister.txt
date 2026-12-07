@@ -1,0 +1,14 @@
+Name:Osseous Sticktwister
+ManaCost:1 B
+Types:Artifact Creature Scarecrow
+PT:2/2
+K:Lifelink
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Delirium | SVarCompare$ GE4 | Execute$ TrigRepeat | TriggerDescription$ Delirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBDmg,DBSac,DBDisc
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ Pow | SpellDescription$ Take damage equal to this creature's power.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent.nonLand | Amount$ 1 | SpellDescription$ Sacrifice a nonland permanent.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+SVar:Delirium:Count$ValidGraveyard Card.YouOwn$CardTypes
+SVar:Pow:Count$CardPower
+Oracle:Lifelink\nDelirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way.

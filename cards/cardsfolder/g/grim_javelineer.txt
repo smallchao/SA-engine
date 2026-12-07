@@ -1,0 +1,9 @@
+Name:Grim Javelineer
+ManaCost:2 B
+Types:Creature Human Warrior
+PT:3/2
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you attack, target attacking creature gets +1/+0 until end of turn. When that creature dies this turn, surveil 1.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.attacking | NumAtt$ +1 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigSurveil | TriggerDescription$ When that creature dies this turn, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+Oracle:Whenever you attack, target attacking creature gets +1/+0 until end of turn. When that creature dies this turn, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)

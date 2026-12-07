@@ -1,0 +1,10 @@
+Name:Call of the Death-Dweller
+ManaCost:2 B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | MaxTotalTargetCMC$ 3 | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBChoose1 | SpellDescription$ Return up to two target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a deathtouch counter on either of them. Then put a menace counter on either of them.
+SVar:DBChoose1:DB$ ChooseCard | Defined$ You | Choices$ Creature.IsRemembered | Amount$ 1 | SubAbility$ DBDeath
+SVar:DBDeath:DB$ PutCounter | Defined$ ChosenCard | CounterType$ DEATHTOUCH | CounterNum$ 1 | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChooseCard | Defined$ You | Choices$ Creature.IsRemembered | Amount$ 1 | SubAbility$ DBMenace
+SVar:DBMenace:DB$ PutCounter | Defined$ ChosenCard | CounterType$ MENACE | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:Return up to two target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a deathtouch counter on either of them. Then put a menace counter on either of them.

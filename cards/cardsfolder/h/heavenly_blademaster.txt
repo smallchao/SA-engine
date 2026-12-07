@@ -1,0 +1,11 @@
+Name:Heavenly Blademaster
+ManaCost:5 W
+Types:Creature Angel
+PT:3/6
+K:Flying
+K:Double Strike
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this creature enters, you may attach any number of Auras and Equipment you control to it.
+SVar:TrigAttach:DB$ Attach | Defined$ Self | Object$ Valid Aura.YouCtrl,Equipment.YouCtrl | Optional$ True
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+Other | AddPower$ X | AddToughness$ X | Description$ Other creatures you control get +1/+1 for each Aura and Equipment attached to this creature.
+SVar:X:Count$Valid Aura.Attached,Equipment.Attached
+Oracle:Flying, double strike\nWhen this creature enters, you may attach any number of Auras and Equipment you control to it.\nOther creatures you control get +1/+1 for each Aura and Equipment attached to this creature.

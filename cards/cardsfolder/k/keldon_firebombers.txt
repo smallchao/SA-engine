@@ -1,0 +1,9 @@
+Name:Keldon Firebombers
+ManaCost:3 R R
+Types:Creature Human Soldier
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, each player sacrifices all lands they control except for three.
+SVar:TrigSac:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSacOne
+SVar:DBSacOne:DB$ Sacrifice | Defined$ Remembered | SacValid$ Land | Amount$ X
+SVar:X:Count$Valid Land.RememberedPlayerCtrl/Minus.3
+Oracle:When this creature enters, each player sacrifices all lands they control except for three.

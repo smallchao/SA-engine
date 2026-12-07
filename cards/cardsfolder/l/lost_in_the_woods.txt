@@ -1,0 +1,9 @@
+Name:Lost in the Woods
+ManaCost:3 G G
+Types:Enchantment
+T:Mode$ Attacks | ValidCard$ Creature | Attacked$ You,Planeswalker.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ Whenever a creature attacks you or a planeswalker you control, reveal the top card of your library. If it's a Forest card, remove that creature from combat. Then put the revealed card on the bottom of your library.
+SVar:TrigReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ TriggeredAttacker | ConditionDefined$ Remembered | ConditionPresent$ Card.Forest | ConditionCompare$ GE1 | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a creature attacks you or a planeswalker you control, reveal the top card of your library. If it's a Forest card, remove that creature from combat. Then put the revealed card on the bottom of your library.

@@ -1,0 +1,10 @@
+Name:Urza's Command
+ManaCost:2 U U
+Types:Instant
+A:SP$ Charm | CharmNum$ 2 | MinCharmNum$ 2 | Choices$ DBShrink,DBPowerstone,DBConstruct,DBScry | SpellDescription$ Choose two —
+SVar:DBShrink:DB$ PumpAll | ValidCards$ Creature.OppCtrl | NumAtt$ -2 | SpellDescription$ Creatures you don't control get -2/-0 until end of turn.
+SVar:DBPowerstone:DB$ Token | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create a tapped Powerstone token.
+SVar:DBConstruct:DB$ Token | TokenScript$ c_0_0_a_construct_artifact_count | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create a tapped 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+SVar:DBScry:DB$ Scry | ScryNum$ 1 | SubAbility$ DBDraw | SpellDescription$ Scry 1, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Choose two —\n• Creatures you don't control get -2/-0 until end of turn.\n• Create a tapped Powerstone token.\n• Create a tapped 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."\n• Scry 1, then draw a card.

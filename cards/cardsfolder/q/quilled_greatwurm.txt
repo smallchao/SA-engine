@@ -1,0 +1,10 @@
+Name:Quilled Greatwurm
+ManaCost:4 G G
+Types:Creature Wurm
+PT:7/7
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | CombatDamage$ True | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever a creature you control deals combat damage during your turn, put that many +1/+1 counters on it. (It must survive to get the counters.)
+SVar:TrigCounters:DB$ PutCounter | Defined$ TriggeredSource | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+S:Mode$ Continuous | Affected$ Card.Self | MayPlay$ True | AffectedZone$ Graveyard | EffectZone$ Graveyard | RaiseCost$ RemoveAnyCounter<6/Any/Creature.YouCtrl/creatures you control> | Description$ You may cast this card from your graveyard by removing six counters from among creatures you control in addition to paying its other costs.
+Oracle:Trample\nWhenever a creature you control deals combat damage during your turn, put that many +1/+1 counters on it. (It must survive to get the counters.)\nYou may cast this card from your graveyard by removing six counters from among creatures you control in addition to paying its other costs.

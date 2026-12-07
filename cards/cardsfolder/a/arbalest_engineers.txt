@@ -1,0 +1,11 @@
+Name:Arbalest Engineers
+ManaCost:1 R G
+Types:Creature Human Artificer
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDamage,DBCounter,DBPowerstone
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to any target.
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump | SpellDescription$ Put a +1/+1 counter on target creature. It gains trample and haste until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Trample & Haste
+SVar:DBPowerstone:DB$ Token | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create a tapped Powerstone token.
+Oracle:When this creature enters, choose one —\n• This creature deals 1 damage to any target.\n• Put a +1/+1 counter on target creature. It gains trample and haste until end of turn.\n• Create a tapped Powerstone token. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")

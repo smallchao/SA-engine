@@ -1,0 +1,8 @@
+Name:Final Fortune
+ManaCost:R R
+Types:Instant
+A:SP$ AddTurn | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DelayedStart | ExtraTurnDelayedTriggerExecute$ TrigStart | SpellDescription$ Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.
+SVar:DelayedStart:Mode$ Phase | Phase$ Upkeep | ThisTurn$ True | TriggerDescription$ At the beginning of that turn's end step, you lose the game.
+SVar:TrigStart:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ThisTurn$ True | Execute$ TrigLose | TriggerDescription$ At the beginning of that turn's end step, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+Oracle:Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.

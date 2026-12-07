@@ -1,0 +1,26 @@
+Name:Ashling, Rekindled
+ManaCost:1 R
+Types:Legendary Creature Elemental Sorcerer
+PT:1/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | OptionalDecider$ You | TriggerDescription$ Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigLoot | OptionalDecider$ You | Secondary$ True | TriggerDescription$ Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
+SVar:TrigLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | OptionalDecider$ You | TriggerDescription$ At the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.
+SVar:TrigFlip:AB$ SetState | Cost$ U | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.\nAt the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.
+ALTERNATE
+Name:Ashling, Rimebound
+ManaCost:no cost
+Types:Legendary Creature Elemental Wizard
+Colors:blue
+PT:1/3
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigMana | TriggerDescription$ Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | Secondary$ True | TriggerDescription$ Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
+SVar:TrigMana:DB$ ChooseColor | Defined$ You | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ Chosen | Amount$ 2 | RestrictValid$ Spell.cmcGE4
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | OptionalDecider$ You | Secondary$ True | TriggerDescription$ At the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.
+SVar:TrigFlip:AB$ SetState | Cost$ R | Defined$ Self | Mode$ Transform
+Oracle:Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.

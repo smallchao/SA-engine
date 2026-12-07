@@ -1,0 +1,11 @@
+Name:Force Bubble
+ManaCost:2 W W
+Types:Enchantment
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$ DBPut | Description$ If damage would be dealt to you, put that many depletion counters on this enchantment instead.
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ X
+SVar:X:ReplaceCount$DamageAmount
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE4_DEPLETION | Execute$ TrigSac | TriggerDescription$ When there are four or more depletion counters on this enchantment, sacrifice it.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of each end step, remove all depletion counters from this enchantment.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ All
+Oracle:If damage would be dealt to you, put that many depletion counters on this enchantment instead.\nWhen there are four or more depletion counters on this enchantment, sacrifice it.\nAt the beginning of each end step, remove all depletion counters from this enchantment.

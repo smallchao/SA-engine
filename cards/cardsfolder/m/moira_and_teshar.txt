@@ -1,0 +1,15 @@
+Name:Moira and Teshar
+ManaCost:3 W B
+Types:Legendary Creature Phyrexian Spirit Bird
+PT:4/5
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card.Historic | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever you cast a historic spell, return target nonland permanent card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+YouOwn | TgtPrompt$ Select target nonland permanent card in your graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Haste | Duration$ Permanent | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RExile | Duration$ Permanent | ForgetOnMoved$ Battlefield | SubAbility$ DBDelay
+SVar:RExile:Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExileIt | Description$ If it would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigExile | TriggerDescription$ Exile it at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigExile:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever you cast a historic spell, return target nonland permanent card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. (Artifacts, legendaries, and Sagas are historic.)

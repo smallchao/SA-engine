@@ -1,0 +1,11 @@
+Name:Sculpted Sunburst
+ManaCost:3 W W
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBOpps | SpellDescription$ Choose a creature you control, then each opponent chooses a creature they control with equal or lesser power. If you chose a creature this way, exile each creature not chosen by any player this way.
+SVar:DBOpps:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBOppChoose | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBExile
+SVar:C:Count$RememberedSize
+SVar:DBOppChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.powerLEX | ControlledByPlayer$ Chooser | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True
+SVar:X:Remembered$CardPower
+SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Creature.!IsRemembered | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a creature you control, then each opponent chooses a creature they control with equal or lesser power. If you chose a creature this way, exile each creature not chosen by any player this way.

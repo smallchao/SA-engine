@@ -1,0 +1,10 @@
+Name:Omen Machine
+ManaCost:6
+Types:Artifact
+S:Mode$ CantDraw | ValidPlayer$ Player | Description$ Players can't draw cards.
+T:Mode$ Phase | Phase$ Draw | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of each player's draw step, that player exiles the top card of their library. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.
+SVar:TrigExile:DB$ Dig | Defined$ TriggeredPlayer | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ TriggeredPlayer | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ GE1 | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Remembered | ValidSA$ Spell | WithoutManaCost$ True | Controller$ TriggeredPlayer | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Players can't draw cards.\nAt the beginning of each player's draw step, that player exiles the top card of their library. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.

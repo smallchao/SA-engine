@@ -1,0 +1,8 @@
+Name:Lashknife Barrier
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this enchantment enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Creature.YouCtrl | ReplaceWith$ DBReduce | Description$ If a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature instead.
+SVar:DBReduce:DB$ ReplaceDamage | Amount$ 1
+Oracle:When this enchantment enters, draw a card.\nIf a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature instead.

@@ -1,0 +1,9 @@
+Name:Market Gnome
+ManaCost:W
+Types:Artifact Creature Gnome
+PT:0/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature dies, you gain 1 life and draw a card.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Exiled | ValidCard$ Card.Self | Origin$ Battlefield | WhileKeyword$ Ability.Craft | Execute$ TrigGain | TriggerDescription$ When this creature is exiled from the battlefield while you're activating a craft ability, you gain 1 life and draw a card.
+Oracle:When this creature dies, you gain 1 life and draw a card.\nWhen this creature is exiled from the battlefield while you're activating a craft ability, you gain 1 life and draw a card.

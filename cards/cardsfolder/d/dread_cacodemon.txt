@@ -1,0 +1,8 @@
+Name:Dread Cacodemon
+ManaCost:7 B B B
+Types:Creature Demon
+PT:8/8
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCastFromYourHand | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, if you cast it from your hand, destroy all creatures your opponents control, then tap all other creatures you control.
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Creature.OppCtrl | SubAbility$ DBTap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.YouCtrl+Other
+Oracle:When this creature enters, if you cast it from your hand, destroy all creatures your opponents control, then tap all other creatures you control.

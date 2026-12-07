@@ -1,0 +1,11 @@
+Name:Six
+ManaCost:2 G
+Types:Legendary Creature Treefolk
+PT:2/4
+K:Reach
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever Six attacks, mill three cards. You may put a land card from among them into your hand.
+SVar:TrigMill:DB$ Mill | NumCards$ 3 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Land.IsRemembered | ChangeNum$ 1 | Hidden$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ Continuous | Affected$ Permanent.nonLand+YouOwn | AffectedZone$ Graveyard | AddKeyword$ Retrace | Condition$ PlayerTurn | Description$ During your turn, nonland permanent cards in your graveyard have retrace.
+Oracle:Reach\nWhenever Six attacks, mill three cards. You may put a land card from among them into your hand.\nDuring your turn, nonland permanent cards in your graveyard have retrace. (You may cast permanent cards from your graveyard by discarding a land card in addition to paying their other costs.)

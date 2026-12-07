@@ -1,0 +1,12 @@
+Name:Reptilian Recruiter
+ManaCost:3 R R
+Types:Creature Lizard Warrior
+PT:4/2
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSteal | TriggerDescription$ When this creature enters, choose target creature. If that creature's power is 2 or less or if you control another Lizard, gain control of that creature until end of turn, untap it, and it gains haste until end of turn.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Creature | TgtPrompt$ Select target creature | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | ConditionCheckSVar$ Z | ConditionSVarCompare$ GE1
+SVar:Z:SVar$A/Plus.L
+SVar:P:Targeted$CardPower
+SVar:A:Count$Compare P LE2.1.0
+SVar:L:Count$Valid Lizard.Other+YouCtrl
+Oracle:Trample\nWhen this creature enters, choose target creature. If that creature's power is 2 or less or if you control another Lizard, gain control of that creature until end of turn, untap it, and it gains haste until end of turn.

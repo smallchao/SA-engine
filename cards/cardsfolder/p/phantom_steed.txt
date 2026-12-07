@@ -1,0 +1,10 @@
+Name:Phantom Steed
+ManaCost:3 U
+Types:Creature Horse Illusion
+PT:4/3
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile another target creature you control until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl+Other | TgtPrompt$ Select another target creature you control | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ Whenever this creature attacks, create a tapped and attacking token that's a copy of the exiled card, except it's an Illusion in addition to its other types. Sacrifice that token at end of combat.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ ExiledWithSource | AddTypes$ Illusion | TokenTapped$ True | TokenAttacking$ True | AtEOT$ SacrificeCombat
+Oracle:Flash\nWhen this creature enters, exile another target creature you control until this creature leaves the battlefield.\nWhenever this creature attacks, create a tapped and attacking token that's a copy of the exiled card, except it's an Illusion in addition to its other types. Sacrifice that token at end of combat.

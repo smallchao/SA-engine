@@ -1,0 +1,10 @@
+Name:Silverquill Command
+ManaCost:2 W B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBPump,DBReturn,DBDraw,DBSac | CharmNum$ 2
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +3 | NumDef$ +3 | KW$ Flying | SpellDescription$ Target creature gets +3/+3 and gains flying until end of turn.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE2 | TgtPrompt$ Select target creature card with mana value 2 or less in your graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ Target player draws a card and loses 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 1
+SVar:DBSac:DB$ Sacrifice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SacValid$ Creature | Defined$ Targeted | SpellDescription$ Target opponent sacrifices a creature of their choice.
+Oracle:Choose two —\n• Target creature gets +3/+3 and gains flying until end of turn.\n• Return target creature card with mana value 2 or less from your graveyard to the battlefield.\n• Target player draws a card and loses 1 life.\n• Target opponent sacrifices a creature of their choice.

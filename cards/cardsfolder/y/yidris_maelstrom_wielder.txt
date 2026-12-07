@@ -1,0 +1,9 @@
+Name:Yidris, Maelstrom Wielder
+ManaCost:U B R G
+Types:Legendary Creature Ogre Wizard
+PT:5/4
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCascade | TriggerDescription$ Whenever Yidris deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade.
+SVar:TrigCascade:DB$ Effect | StaticAbilities$ STCascade | Duration$ EndOfTurn
+SVar:STCascade:Mode$ Continuous | Affected$ Card.YouCtrl+wasCastFromYourHandByYou | AffectedZone$ Stack | AddKeyword$ Cascade | EffectZone$ Command | Description$ As you cast spells from your hand this turn, they gain cascade.
+Oracle:Trample\nWhenever Yidris deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)

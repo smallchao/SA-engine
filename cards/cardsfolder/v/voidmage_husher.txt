@@ -1,0 +1,10 @@
+Name:Voidmage Husher
+ManaCost:3 U
+Types:Creature Human Wizard
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, counter target activated ability.
+SVar:TrigCounter:DB$ Counter | TargetType$ Activated | ValidTgts$ Card | TgtPrompt$ Select target activated ability
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigBounce | TriggerDescription$ Whenever you cast a spell, you may return this creature to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+Oracle:Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, counter target activated ability. (Mana abilities can't be targeted.)\nWhenever you cast a spell, you may return this creature to its owner's hand.

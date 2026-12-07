@@ -1,0 +1,13 @@
+Name:Ms. Marvel, Kamala Khan
+ManaCost:2 U
+Types:Legendary Creature Mutant Inhuman Hero
+PT:1/4
+K:Vigilance
+K:Reach
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size.
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Embiggen Fist — Whenever you cast a spell that targets a creature you control, draw a card. Until end of turn, Ms. Marvel gains "Ms. Marvel's base power is equal to the number of cards in your hand."
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STPower | Duration$ UntilEndOfTurn
+SVar:STPower:Mode$ Continuous | Affected$ Card.IsRemembered | SetPower$ H | EffectZone$ Command | Description$ Ms. Marvel's base power is equal to the number of cards in your hand.
+SVar:H:Count$CardsInYourHand
+Oracle:Vigilance, reach\nYou have no maximum hand size.\nEmbiggen Fist — Whenever you cast a spell that targets a creature you control, draw a card. Until end of turn, Ms. Marvel gains "Ms. Marvel's base power is equal to the number of cards in your hand."

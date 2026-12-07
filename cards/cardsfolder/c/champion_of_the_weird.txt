@@ -1,0 +1,9 @@
+Name:Champion of the Weird
+ManaCost:3 B
+Types:Creature Goblin Berserker
+PT:5/5
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ BeholdExile<1/Goblin/Goblin> | Description$ As an additional cost to cast this spell, behold a Goblin and exile it.
+A:AB$ Blight | Cost$ PayLife<1> Blight<2> | ValidTgts$ Opponent | Num$ 2 | SorcerySpeed$ True | SpellDescription$ Target opponent blights 2. Activate only as a sorcery.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature leaves the battlefield, return the exiled card to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand
+Oracle:As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control or a Goblin card from your hand.)\nPay 1 life, Blight 2: Target opponent blights 2. Activate only as a sorcery.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.

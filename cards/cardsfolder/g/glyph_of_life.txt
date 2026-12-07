@@ -1,0 +1,8 @@
+Name:Glyph of Life
+ManaCost:W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Wall.Creature | TgtPrompt$ Select target Wall creature | RememberObjects$ Targeted | Triggers$ TrigDmg | SpellDescription$ Choose target Wall creature. Whenever that creature is dealt damage by an attacking creature this turn, you gain that much life.
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Creature.attacking | ValidTarget$ Card.IsRemembered | Execute$ DBGain | TriggerZones$ Command | TriggerDescription$ Whenever that creature is dealt damage by an attacking creature this turn, you gain that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Choose target Wall creature. Whenever that creature is dealt damage by an attacking creature this turn, you gain that much life.

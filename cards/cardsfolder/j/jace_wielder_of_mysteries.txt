@@ -1,0 +1,12 @@
+Name:Jace, Wielder of Mysteries
+ManaCost:1 U U U
+Types:Legendary Planeswalker Jace
+Loyalty:4
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ LibEmpty | SVarCompare$ EQ0 | ReplaceWith$ DBWin | Description$ If you would draw a card while your library has no cards in it, you win the game instead.
+SVar:DBWin:DB$ WinsGame | Defined$ You
+SVar:LibEmpty:Count$ValidLibrary Card.YouOwn
+A:AB$ Mill | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 2 | SubAbility$ DBDraw | SpellDescription$ Target player mills two cards. Draw a card.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+A:AB$ Draw | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | NumCards$ 7 | SubAbility$ DBWin2 | SpellDescription$ Draw seven cards. Then if your library has no cards in it, you win the game.
+SVar:DBWin2:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ LibEmpty | ConditionSVarCompare$ EQ0
+Oracle:If you would draw a card while your library has no cards in it, you win the game instead.\n[+1]: Target player mills two cards. Draw a card.\n[−8]: Draw seven cards. Then if your library has no cards in it, you win the game.

@@ -1,0 +1,18 @@
+Name:Flamescroll Celebrant
+ManaCost:1 R
+Types:Creature Human Shaman
+PT:2/1
+T:Mode$ AbilityCast | ValidSA$ Activated.!ManaAbility | ValidActivatingPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever an opponent activates an ability that isn't a mana ability, this creature deals 1 damage to that player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredActivator | NumDmg$ 1
+A:AB$ Pump | Cost$ 1 R | Defined$ Self | NumAtt$ +2 | SpellDescription$ This creature gets +2/+0 until end of turn.
+AlternateMode:Modal
+Oracle:Whenever an opponent activates an ability that isn't a mana ability, this creature deals 1 damage to that player.\n{1}{R}: This creature gets +2/+0 until end of turn.
+ALTERNATE
+Name:Revel in Silence
+ManaCost:W W
+Types:Instant
+A:SP$ Effect | StaticAbilities$ STNoCast,STNoLoyalty | SubAbility$ DBExile | SpellDescription$ Your opponents can't cast spells or activate planeswalkers' loyalty abilities this turn. Exile Revel in Silence.
+SVar:STNoCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player.Opponent | EffectZone$ Command | Description$ Your opponents can't cast spells this turn.
+SVar:STNoLoyalty:Mode$ CantBeActivated | ValidSA$ Activated.Loyalty | Activator$ Player.Opponent | EffectZone$ Command | Description$ Your opponents can't activate planeswalkers' loyalty abilities this turn.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile Revel in Silence.
+Oracle:Your opponents can't cast spells or activate planeswalkers' loyalty abilities this turn.\nExile Revel in Silence.

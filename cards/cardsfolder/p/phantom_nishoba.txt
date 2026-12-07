@@ -1,0 +1,12 @@
+Name:Phantom Nishoba
+ManaCost:5 G W
+Types:Creature Cat Beast Spirit
+PT:0/0
+K:Trample
+K:etbCounter:P1P1:7:no Condition:This creature enters with seven +1/+1 counters on it.
+T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | Execute$ TrigGain | TriggerDescription$ Whenever this creature deals damage, you gain that much life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | ReplaceWith$ DBRemoveCounter | PreventionEffect$ True | Description$ If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.
+SVar:DBRemoveCounter:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Trample\nThis creature enters with seven +1/+1 counters on it.\nWhenever this creature deals damage, you gain that much life.\nIf damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from this creature.

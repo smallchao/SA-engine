@@ -1,0 +1,9 @@
+Name:Tolarian Contempt
+ManaCost:3 U U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCount | TriggerDescription$ When this enchantment enters, put a rejection counter on each creature your opponents control.
+SVar:TrigCount:DB$ PutCounterAll | ValidCards$ Creature.OppCtrl | CounterType$ REJECTION | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTuck | TriggerDescription$ At the beginning of your end step, for each opponent, choose up to one target creature they control with a rejection counter on it. That creature's owner puts it on their choice of the top or bottom of their library.
+SVar:TrigTuck:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl+counters_GE1_REJECTION | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target creature per opponent with a rejection counter on it | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | DestinationAlternative$ Library | LibraryPositionAlternative$ -1 | AlternativeDecider$ TargetedOwner
+SVar:X:PlayerCountOpponents$Amount
+Oracle:When this enchantment enters, put a rejection counter on each creature your opponents control.\nAt the beginning of your end step, for each opponent, choose up to one target creature they control with a rejection counter on it. That creature's owner puts it on their choice of the top or bottom of their library.

@@ -1,0 +1,9 @@
+Name:Wellspring
+ManaCost:1 G W
+Types:Enchantment Aura
+K:Enchant:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this Aura enters, gain control of enchanted land until end of turn.
+SVar:TrigGain:DB$ GainControl | Defined$ Enchanted | LoseControl$ EOT
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ At the beginning of your upkeep, untap enchanted land. You gain control of that land until end of turn.
+SVar:TrigUntap:DB$ Untap | Defined$ Enchanted | SubAbility$ TrigGain
+Oracle:Enchant land\nWhen this Aura enters, gain control of enchanted land until end of turn.\nAt the beginning of your upkeep, untap enchanted land. You gain control of that land until end of turn.

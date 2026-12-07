@@ -1,0 +1,10 @@
+Name:Glamdring
+ManaCost:2
+Types:Legendary Artifact Equipment
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddPower$ X | AddKeyword$ First Strike | Description$ Equipped creature has first strike and gets +1/+0 for each instant and sorcery card in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+T:Mode$ DamageDone | ValidSource$ Card.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPlay | TriggerDescription$ Whenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.
+SVar:TrigPlay:DB$ Play | ValidZone$ Hand | Valid$ Instant.cmcLEY,Sorcery.cmcLEY | Amount$ 1 | WithoutManaCost$ True | Optional$ True
+SVar:Y:TriggerCount$DamageAmount
+K:Equip:3
+Oracle:Equipped creature has first strike and gets +1/+0 for each instant and sorcery card in your graveyard.\nWhenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.\nEquip {3}

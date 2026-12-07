@@ -1,0 +1,11 @@
+Name:General Traag, Heart of Stone
+ManaCost:3 R R
+Types:Legendary Artifact Creature Elemental Soldier
+PT:4/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When General Traag enters, you may sacrifice another artifact. When you do, General Traag deals 4 damage to target creature.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Artifact.Other | Defined$ You | Optional$ True | RememberSacrificed$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ TrigDmg | SubAbility$ DBClean | TriggerDescription$ When you do, General Traag deals 4 damage to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 4
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen General Traag enters, you may sacrifice another artifact. When you do, General Traag deals 4 damage to target creature.

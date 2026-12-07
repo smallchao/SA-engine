@@ -1,0 +1,12 @@
+Name:Eye for an Eye
+ManaCost:W W
+Types:Instant
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and Eye for an Eye deals that much damage to that source's controller.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RDamage | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:RDamage:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBDeal | Description$ The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and Eye for an Eye deals that much damage to that source's controller.
+SVar:DBDeal:DB$ DealDamage | DamageSource$ ReplacedSource | Defined$ You | NumDmg$ X | SubAbility$ DBDeal2
+SVar:DBDeal2:DB$ DealDamage | Defined$ ReplacedSourceController | NumDmg$ X | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:X:ReplaceCount$DamageAmount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and Eye for an Eye deals that much damage to that source's controller.

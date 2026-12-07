@@ -1,0 +1,9 @@
+Name:Spellbook Vendor
+ManaCost:1 W
+Types:Creature Human Peasant
+PT:2/2
+K:Vigilance
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {1}. When you do, create a Sorcerer Role token attached to target creature you control.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigRole | TriggerDescription$ When you do, create a Sorcerer Role token attached to target creature you control.
+SVar:TrigRole:DB$ Token | TokenAmount$ 1 | TokenScript$ sorcerer_role | TokenOwner$ You | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | AttachedTo$ Targeted
+Oracle:Vigilance\nAt the beginning of combat on your turn, you may pay {1}. When you do, create a Sorcerer Role token attached to target creature you control. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has "Whenever this creature attacks, scry 1.")

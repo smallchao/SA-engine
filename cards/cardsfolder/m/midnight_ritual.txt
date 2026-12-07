@@ -1,0 +1,9 @@
+Name:Midnight Ritual
+ManaCost:X 2 B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select X target creature cards in your graveyard | TargetMin$ X | TargetMax$ X | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBToken | SpellDescription$ Exile X target creature cards from your graveyard. For each creature card exiled this way, create a 2/2 black Zombie creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ Y | TokenScript$ b_2_2_zombie | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:Remembered$Amount
+Oracle:Exile X target creature cards from your graveyard. For each creature card exiled this way, create a 2/2 black Zombie creature token.

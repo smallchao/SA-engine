@@ -1,0 +1,10 @@
+Name:Ral Zarek, Guest Lecturer
+ManaCost:1 B B
+Types:Legendary Planeswalker Ral
+Loyalty:3
+A:AB$ Surveil | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Amount$ 2 | SpellDescription$ Surveil 2.
+A:AB$ Discard | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 99 | TgtPrompt$ Select any number of target players | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Any number of target players each discard a card.
+A:AB$ ChangeZone | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouOwn+cmcLE3 | TgtPrompt$ Select target creature card with mana value 3 or less in your graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+A:AB$ FlipCoin | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NoCall$ True | Amount$ 5 | HeadsSubAbility$ DBSkip | SpellDescription$ Flip five coins. Target opponent skips their next X turns, where X is the number of coins that came up heads.
+SVar:DBSkip:DB$ SkipTurn | Defined$ Targeted | NumTurns$ X
+Oracle:[+1]: Surveil 2.\n[−1]: Any number of target players each discard a card.\n[−2]: Return target creature card with mana value 3 or less from your graveyard to the battlefield.\n[−7]: Flip five coins. Target opponent skips their next X turns, where X is the number of coins that came up heads.

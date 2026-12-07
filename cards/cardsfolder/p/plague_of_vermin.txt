@@ -1,0 +1,7 @@
+Name:Plague of Vermin
+ManaCost:6 B
+Types:Sorcery
+A:SP$ Repeat | RepeatSubAbility$ DBPay | RepeatCheckSVar$ Paid | RepeatSVarCompare$ GE1 | SubAbility$ DBRats | SpellDescription$ Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way.
+SVar:DBPay:DB$ StoreSVar | SVar$ Paid | Type$ AdditiveForEach | Expression$ Count$LifePaidAmount
+SVar:DBRats:DB$ Token | TokenScript$ b_1_1_rat | TokenAmount$ LifePaidAmount | TokenOwner$ Player
+Oracle:Starting with you, each player may pay any amount of life. Repeat this process until no one pays life. Each player creates a 1/1 black Rat creature token for each 1 life they paid this way.

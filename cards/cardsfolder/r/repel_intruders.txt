@@ -1,0 +1,8 @@
+Name:Repel Intruders
+ManaCost:3 WU
+Types:Instant
+A:SP$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_kithkin_soldier | TokenOwner$ You | ConditionCheckSVar$ WSpent | ConditionSVarCompare$ GE1 | SubAbility$ DBCounter | SpellDescription$ Create two 1/1 white Kithkin Soldier creature tokens if {W} was spent to cast this spell. Counter up to one target creature spell if {U} was spent to cast this spell.
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card.Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature spell | ConditionCheckSVar$ USpent | ConditionSVarCompare$ GE1
+SVar:WSpent:Count$Adamant_1.White.1.0
+SVar:USpent:Count$Adamant_1.Blue.1.0
+Oracle:Create two 1/1 white Kithkin Soldier creature tokens if {W} was spent to cast this spell. Counter up to one target creature spell if {U} was spent to cast this spell. (Do both if {W}{U} was spent.)

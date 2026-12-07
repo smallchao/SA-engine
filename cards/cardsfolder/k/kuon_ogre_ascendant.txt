@@ -1,0 +1,17 @@
+Name:Kuon, Ogre Ascendant
+ManaCost:B B B
+Types:Legendary Creature Ogre Monk
+PT:2/4
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigFlip | TriggerDescription$ At the beginning of the end step, if three or more creatures died this turn, flip Kuon.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Flip
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+AlternateMode:Flip
+Oracle:At the beginning of the end step, if three or more creatures died this turn, flip Kuon.
+ALTERNATE
+Name:Kuon's Essence
+ManaCost:no cost
+Types:Legendary Enchantment
+Colors:black
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of each player's upkeep, that player sacrifices a creature of their choice.
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredPlayer | SacValid$ Creature
+Oracle:At the beginning of each player's upkeep, that player sacrifices a creature of their choice.

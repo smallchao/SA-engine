@@ -1,0 +1,8 @@
+Name:Mogg Infestation
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ DestroyAll | ValidTgts$ Player | ValidCards$ Creature.TargetedPlayerCtrl | RememberDestroyed$ True | SubAbility$ DBToken | SpellDescription$ Destroy all creatures target player controls. For each creature that died this way, that player creates two 1/1 red Goblin creature tokens.
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_goblin | TokenOwner$ Targeted | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy all creatures target player controls. For each creature that died this way, that player creates two 1/1 red Goblin creature tokens.

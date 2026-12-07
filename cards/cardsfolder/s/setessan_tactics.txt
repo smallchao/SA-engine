@@ -1,0 +1,9 @@
+Name:Setessan Tactics
+ManaCost:1 G
+Types:Instant
+K:Strive:G
+A:SP$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ MaxTgts | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBGrant | SpellDescription$ Until end of turn, any number of target creatures each get +1/+1 and gain "{T}: This creature fights another target creature."
+SVar:DBGrant:DB$ Animate | Defined$ Targeted | Abilities$ ABFight | Duration$ UntilEndOfTurn
+SVar:ABFight:AB$ Fight | Cost$ T | Defined$ Self | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | SpellDescription$ This creature fights another target creature.
+SVar:MaxTgts:Count$Valid Creature
+Oracle:Strive — This spell costs {G} more to cast for each target beyond the first.\nUntil end of turn, any number of target creatures each get +1/+1 and gain "{T}: This creature fights another target creature."

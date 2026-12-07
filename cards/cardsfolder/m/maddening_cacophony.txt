@@ -1,0 +1,10 @@
+Name:Maddening Cacophony
+ManaCost:1 U
+Types:Sorcery
+K:Kicker:3 U
+A:SP$ Mill | Defined$ Player.Opponent | NumCards$ 8 | ConditionCheckSVar$ K | ConditionSVarCompare$ EQ0 | SubAbility$ DBRepeat | SpellDescription$ Each opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBMill | ConditionCheckSVar$ K | ConditionSVarCompare$ GE1
+SVar:DBMill:DB$ Mill | Defined$ Remembered | NumCards$ Y
+SVar:K:Count$Kicked.1.0
+SVar:Y:PlayerCountRemembered$CardsInLibrary/HalfUp
+Oracle:Kicker {3}{U}\nEach opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up.

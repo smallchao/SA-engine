@@ -1,0 +1,10 @@
+Name:Seven of Nine, Tertiary Adjunct
+ManaCost:2 U
+Types:Legendary Artifact Creature Borg
+PT:1/4
+A:AB$ Draw | Cost$ T | SubAbility$ DBDiscard | PrecostDesc$ That Is Irrelevant — | SpellDescription$ Draw a card, then discard a card. When you discard a nonland card this way, put two charge counters on up to one target artifact.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBImmediate
+SVar:DBImmediate:DB$ ImmediateTrigger | Execute$ TrigCharge | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | TriggerDescription$ When you discard a nonland card this way, put two charge counters on up to one target artifact. | SubAbility$ DBCleanup
+SVar:TrigCharge:DB$ PutCounter | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact | CounterType$ CHARGE | CounterNum$ 2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:That Is Irrelevant — {T}: Draw a card, then discard a card. When you discard a nonland card this way, put two charge counters on up to one target artifact.

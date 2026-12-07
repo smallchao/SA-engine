@@ -1,0 +1,15 @@
+Name:Chalice of Life
+ManaCost:3
+Types:Artifact
+A:AB$ GainLife | Cost$ T | LifeAmount$ 1 | SubAbility$ DBTransform | SpellDescription$ You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ D | ConditionSVarCompare$ GE10
+SVar:D:Count$YourLifeTotal/Minus.S
+SVar:S:Count$YourStartingLife
+AlternateMode:DoubleFaced
+Oracle:{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.
+ALTERNATE
+Name:Chalice of Death
+ManaCost:no cost
+Types:Artifact
+A:AB$ LoseLife | Cost$ T | ValidTgts$ Player | LifeAmount$ 5 | SpellDescription$ Target player loses 5 life.
+Oracle:{T}: Target player loses 5 life.

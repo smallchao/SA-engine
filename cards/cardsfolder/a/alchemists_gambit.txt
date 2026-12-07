@@ -1,0 +1,14 @@
+Name:Alchemist's Gambit
+ManaCost:1 R R
+Types:Sorcery
+A:SP$ AddTurn | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DelayedStart | ExtraTurnDelayedTriggerExecute$ TrigStart | SubAbility$ DBExile | SpellDescription$ Take an extra turn after this one. During that turn, damage can't be prevented. At the beginning of that turn's end step, you lose the game.
+SVar:DelayedStart:Mode$ Phase | Phase$ Upkeep | ThisTurn$ True | TriggerDescription$ During that turn, damage can't be prevented. At the beginning of that turn's end step, you lose the game.
+SVar:TrigStart:DB$ Effect | StaticAbilities$ STNoPrevent | Duration$ EndOfTurn | SubAbility$ DBLoseDelay
+SVar:STNoPrevent:Mode$ CantPreventDamage | Description$ Damage can't be prevented.
+SVar:DBLoseDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | ThisTurn$ True | Execute$ TrigLose | TriggerDescription$ At the beginning of that turn's end step, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile Alchemist's Gambit.
+A:SP$ AddTurn | PrecostDesc$ Cleave | Cost$ 4 U U R | NumTurns$ 1 | ExtraTurnDelayedTrigger$ DelayedStart2 | ExtraTurnDelayedTriggerExecute$ TrigStart2 | SubAbility$ DBExile | SpellDescription$ Take an extra turn after this one. During that turn, damage can't be prevented. Exile Alchemist's Gambit.
+SVar:DelayedStart2:Mode$ Phase | Phase$ Upkeep | ThisTurn$ True | TriggerDescription$ During that turn, damage can't be prevented.
+SVar:TrigStart2:DB$ Effect | StaticAbilities$ STNoPrevent | Duration$ EndOfTurn
+Oracle:Cleave {4}{U}{U}{R} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nTake an extra turn after this one. During that turn, damage can't be prevented. [At the beginning of that turn's end step, you lose the game.]\nExile Alchemist's Gambit.

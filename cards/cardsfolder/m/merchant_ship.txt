@@ -1,0 +1,10 @@
+Name:Merchant Ship
+ManaCost:U
+Types:Creature Human
+PT:0/2
+S:Mode$ CantAttack | ValidCard$ Card.Self | UnlessDefender$ controlsIsland | Description$ This creature can't attack unless defending player controls an Island.
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ Whenever this creature attacks and isn't blocked, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Island.YouCtrl | PresentCompare$ EQ0 | Execute$ TrigSac | TriggerDescription$ When you control no Islands, sacrifice this creature.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+Oracle:This creature can't attack unless defending player controls an Island.\nWhenever this creature attacks and isn't blocked, you gain 2 life.\nWhen you control no Islands, sacrifice this creature.

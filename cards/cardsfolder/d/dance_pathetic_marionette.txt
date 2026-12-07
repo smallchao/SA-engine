@@ -1,0 +1,10 @@
+Name:Dance, Pathetic Marionette
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigRepeat | TriggerDescription$ When you set this scheme in motion, each opponent reveals cards from the top of their library until they reveal a creature card. Choose one of the revealed creature cards and put it onto the battlefield under your control. Put all other cards revealed this way into their owners' graveyards.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBDig | SubAbility$ DBChoose
+SVar:DBDig:DB$ DigUntil | Defined$ Remembered | Valid$ Creature | RememberFound$ True | FoundDestination$ Exile | RevealedDestination$ Graveyard
+SVar:DBChoose:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | GainControl$ True | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, each opponent reveals cards from the top of their library until they reveal a creature card. Choose one of the revealed creature cards and put it onto the battlefield under your control. Put all other cards revealed this way into their owners' graveyards.

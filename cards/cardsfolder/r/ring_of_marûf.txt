@@ -1,0 +1,8 @@
+Name:Ring of Ma'rûf
+ManaCost:5
+Types:Artifact
+A:AB$ Effect | Cost$ 5 T Exile<1/CARDNAME> | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, instead put a card you own from outside the game into your hand.
+SVar:RDraw:Event$ Draw | ValidPlayer$ You | ReplaceWith$ DBWish | Description$ The next time you would draw a card this turn, instead put a card you own from outside the game into your hand.
+SVar:DBWish:DB$ ChangeZone | Origin$ Sideboard | Destination$ Hand | ChangeType$ Card.YouOwn | ChangeNum$ 1 | SubAbility$ DBExpire
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{5}, {T}, Exile this artifact: The next time you would draw a card this turn, instead put a card you own from outside the game into your hand.

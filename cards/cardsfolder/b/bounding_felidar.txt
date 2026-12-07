@@ -1,0 +1,11 @@
+Name:Bounding Felidar
+ManaCost:5 W
+Types:Creature Cat Beast Mount
+PT:4/7
+K:Saddle:2
+T:Mode$ Attacks | ValidCard$ Card.Self+IsSaddled | Execute$ TrigCounters | TriggerDescription$ Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Creature.Other+YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | RememberPut$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures.\nSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)

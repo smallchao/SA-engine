@@ -1,0 +1,11 @@
+Name:Breathkeeper Seraph
+ManaCost:4 W W
+Types:Creature Angel
+PT:4/4
+K:Flying
+K:Soulbond
+S:Mode$ Continuous | Affected$ Card.Self+Paired,Creature.PairedWith | AddTrigger$ TrigDies | Description$ As long as CARDNAME is paired with another creature, each of those creatures has "When this creature dies, you may return it to the battlefield under its owner's control at the beginning of your next upkeep."
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBDelayed | TriggerDescription$ When this creature dies, you may return it to the battlefield under its owner's control at the beginning of your next upkeep.
+SVar:DBDelayed:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | RememberObjects$ TriggeredNewCardLKICopy | Execute$ DBReturn | TriggerDescription$ Return it to the battlefield under its owner's control at the beginning of your next upkeep.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield
+Oracle:Flying, soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Breathkeeper Seraph is paired with another creature, each of those creatures has "When this creature dies, you may return it to the battlefield under its owner's control at the beginning of your next upkeep."

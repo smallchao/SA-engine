@@ -1,0 +1,11 @@
+Name:Arcane Proxy
+ManaCost:7
+Types:Artifact Creature Wizard
+PT:4/3
+K:Prototype:1 U U:2:1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigCopy | TriggerDescription$ When this creature enters, if you cast it, exile target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard. Copy that card. You may cast the copy without paying its mana cost.
+SVar:Y:Count$CardPower
+SVar:TrigCopy:DB$ ChangeZone | ValidTgts$ Instant.YouOwn+cmcLEY,Sorcery.YouOwn+cmcLEY | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card from your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prototype {1}{U}{U} — 2/1 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nWhen this creature enters, if you cast it, exile target instant or sorcery card with mana value less than or equal to this creature's power from your graveyard. Copy that card. You may cast the copy without paying its mana cost.

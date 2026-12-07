@@ -1,0 +1,9 @@
+Name:Lord Skitter's Blessing
+ManaCost:1 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRole | TriggerDescription$ When this enchantment enters, create a Wicked Role token attached to target creature you control.
+SVar:TrigRole:DB$ Token | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | TokenAmount$ 1 | TokenScript$ wicked_role | TokenOwner$ You | AttachedTo$ Targeted
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.YouCtrl+enchanted | Execute$ TrigDraw | TriggerDescription$ At the beginning of your draw step, if you control an enchanted creature, you lose 1 life and you draw an additional card.
+SVar:TrigDraw:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:When this enchantment enters, create a Wicked Role token attached to target creature you control. (Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life.)\nAt the beginning of your draw step, if you control an enchanted creature, you lose 1 life and you draw an additional card.

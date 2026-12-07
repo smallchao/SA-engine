@@ -1,0 +1,11 @@
+Name:Divine Purge
+ManaCost:1 W W
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Artifact.cmcLE3,Creature.cmcLE3 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile all artifacts and creatures with mana value 3 or less. They perpetually gain "This spell costs {2} more to cast" and "This permanent enters the battlefield tapped." For as long as each of them remain exiled, its owner may play it.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCost,STPlay | ReplacementEffects$ RETBTapped | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STCost:Mode$ RaiseCost | ValidCard$ Card.IsRemembered | Type$ Spell | Amount$ 2 | EffectZone$ Command | Description$ This spell costs {2} more to cast.
+SVar:RETBTapped:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ DBTap | ReplacementResult$ Updated | ActiveZones$ Command | Description$ This permanent enters the battlefield tapped.
+SVar:DBTap:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ CardOwner | EffectZone$ Command | Description$ For as long as each of them remain exiled, its owner may play it.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all artifacts and creatures with mana value 3 or less. They perpetually gain "This spell costs {2} more to cast" and "This permanent enters the battlefield tapped." For as long as each of them remain exiled, its owner may play it.

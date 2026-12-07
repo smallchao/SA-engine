@@ -1,0 +1,9 @@
+Name:Three Dog, Galaxy News DJ
+ManaCost:1 R W
+Types:Legendary Creature Human Bard
+PT:1/5
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you attack, you may pay {2} and sacrifice an Aura attached to CARDNAME. When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura attached to that creature.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 2 Sac<1/Aura.AttachedTo Self/Aura attached to CARDNAME> | RememberObjects$ SacrificedLKI | Execute$ TrigEach | TriggerDescription$ When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura attached to that creature.
+SVar:TrigEach:DB$ RepeatEach | RepeatCards$ Creature.attacking+YouCtrl+Other | UseImprinted$ True | RepeatSubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | AttachedTo$ Imprinted
+Oracle:Whenever you attack, you may pay {2} and sacrifice an Aura attached to Three Dog. When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura attached to that creature.

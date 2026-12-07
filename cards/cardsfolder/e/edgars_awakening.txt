@@ -1,0 +1,8 @@
+Name:Edgar's Awakening
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card from your graveyard to the battlefield.
+T:Mode$ Discarded | ValidCard$ Card.Self | TriggerZones$ Graveyard | Execute$ TrigPay | TriggerDescription$ When you discard this card, you may pay {B}. When you do, return target creature card from your graveyard to your hand.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ B | Execute$ TrigReturn | TriggerDescription$ When you do, return target creature card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:Return target creature card from your graveyard to the battlefield.\nWhen you discard this card, you may pay {B}. When you do, return target creature card from your graveyard to your hand.

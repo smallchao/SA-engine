@@ -1,0 +1,11 @@
+Name:Bullseye, Death Dealer
+ManaCost:2 BR
+Types:Legendary Creature Human Assassin Villain
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When Bullseye enters, you may sacrifice an artifact or discard a nonland card. When you do, Bullseye deals 2 damage to any target.
+SVar:TrigChoice:DB$ Charm | Optional$ True | Choices$ DBSac,DBDisc
+SVar:DBSac:AB$ DealDamage | Cost$ Sac<1/Artifact> | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ Sacrifice an artifact: Bullseye deals 2 damage to any target.
+SVar:DBDisc:AB$ DealDamage | Cost$ Discard<1/Card.nonLand> | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ Discard a nonland card: Bullseye deals 2 damage to any target.
+A:AB$ DealDamage | Cost$ 3 T Sac<1/Artifact> | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ Bullseye deals 2 damage to any target.
+A:AB$ DealDamage | Cost$ 3 T Discard<1/Card.nonLand> | ValidTgts$ Any | NumDmg$ 2 | SpellDescription$ Bullseye deals 2 damage to any target.
+Oracle:When Bullseye enters, you may sacrifice an artifact or discard a nonland card. When you do, Bullseye deals 2 damage to any target.\n{3}, {T}, Sacrifice an artifact or discard a nonland card: Bullseye deals 2 damage to any target.

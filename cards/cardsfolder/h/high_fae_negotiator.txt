@@ -1,0 +1,10 @@
+Name:High Fae Negotiator
+ManaCost:3 B B
+Types:Creature Faerie Warlock
+PT:3/5
+K:Bargain
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Card.Self+bargained | Execute$ TrigDrain | TriggerDescription$ When this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+Oracle:Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nFlying\nWhen this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life.

@@ -1,0 +1,22 @@
+Name:Goldbug, Humanity's Ally
+ManaCost:1 W U
+Types:Legendary Artifact Creature Robot
+PT:3/3
+K:More Than Meets the Eye:W U
+R:Event$ DamageDone | ValidTarget$ Human.attacking+YouCtrl | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage that would be dealt to attacking Humans you control.
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigConvert | TriggerDescription$ Whenever you cast your second spell each turn, convert Goldbug.
+SVar:TrigConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:More Than Meets the Eye {W}{U} (You may cast this card converted for {W}{U}.)\nPrevent all combat damage that would be dealt to attacking Humans you control.\nWhenever you cast your second spell each turn, convert Goldbug.
+ALTERNATE
+Name:Goldbug, Scrappy Scout
+ManaCost:no cost
+Types:Legendary Artifact Vehicle
+Colors:white,blue
+PT:1/3
+K:Living metal
+R:Event$ Counter | ValidSA$ Spell.Human+YouCtrl | Layer$ CantHappen | Description$ Human spells you control can't be countered.
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Human.attacking+YouCtrl | Execute$ TrigDraw | TriggerDescription$ Whenever Goldbug and at least one Human attack, draw a card and convert Goldbug.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBConvert
+SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nHuman spells you control can't be countered.\nWhenever Goldbug and at least one Human attack, draw a card and convert Goldbug.

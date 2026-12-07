@@ -1,0 +1,8 @@
+Name:Trophy Hunter
+ManaCost:2 G
+Types:Creature Human Archer
+PT:2/3
+A:AB$ DealDamage | Cost$ 1 G | ValidTgts$ Creature.withFlying | TgtPrompt$ Select target creature with flying | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to target creature with flying.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.withFlying+DamagedBy Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature with flying dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:{1}{G}: This creature deals 1 damage to target creature with flying.\nWhenever a creature with flying dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.

@@ -1,0 +1,10 @@
+Name:Ruhan of the Fomori
+ManaCost:1 U R W
+Types:Legendary Creature Giant Warrior
+PT:7/7
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of combat on your turn, choose an opponent at random. Ruhan attacks that player this combat if able.
+SVar:TrigChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | Random$ True | RememberChosen$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STAttack | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.EffectSource | MustAttack$ Remembered | EffectZone$ Command | Description$ Ruhan attacks that player this combat if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of combat on your turn, choose an opponent at random. Ruhan attacks that player this combat if able.

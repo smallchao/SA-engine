@@ -1,0 +1,24 @@
+Name:Casal, Lurkwood Pathfinder
+ManaCost:3 G
+Types:Legendary Creature Tiefling Druid
+PT:3/3
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Casal enters, search your library for a Forest card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Forest | ChangeNum$ 1 | Tapped$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigTransform | TriggerDescription$ Whenever Casal attacks, you may pay {1}{G}. If you do, transform her.
+SVar:TrigTransform:AB$ SetState | Cost$ 1 G | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Vigilance\nWhen Casal enters, search your library for a Forest card, put it onto the battlefield tapped, then shuffle.\nWhenever Casal attacks, you may pay {1}{G}. If you do, transform her.
+ALTERNATE
+Name:Casal, Pathbreaker Owlbear
+ManaCost:no cost
+Types:Legendary Creature Bird Bear
+Colors:green
+PT:6/6
+K:Vigilance
+K:Trample
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature transforms into Casal, Pathbreaker Owlbear, other legendary creatures you control get +2/+2 and gain trample until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Legendary+Other+YouCtrl | NumAtt$ +2 | NumDef$ +2 | KW$ Trample
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigTransform | TriggerDescription$ At the beginning of your upkeep, transform Casal.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:Vigilance, trample\nWhen this creature transforms into Casal, Pathbreaker Owlbear, other legendary creatures you control get +2/+2 and gain trample until end of turn.\nAt the beginning of your upkeep, transform Casal.

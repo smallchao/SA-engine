@@ -1,0 +1,9 @@
+Name:Gelatinous Cube
+ManaCost:2 B B
+Types:Creature Ooze
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Engulf — When this creature enters, exile target non-Ooze creature an opponent controls until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.nonOoze+OppCtrl | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+A:AB$ ChangeZone | Cost$ X B | ValidTgts$ Creature.ExiledWithSource+cmcEQX | TgtZone$ Exile | Origin$ Exile | Destination$ Graveyard | SpellDescription$ Dissolve — Put target creature card with mana value X exiled with this creature into its owner's graveyard.
+SVar:X:Count$xPaid
+Oracle:Engulf — When this creature enters, exile target non-Ooze creature an opponent controls until this creature leaves the battlefield.\nDissolve — {X}{B}: Put target creature card with mana value X exiled with this creature into its owner's graveyard.

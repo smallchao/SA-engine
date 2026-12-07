@@ -1,0 +1,12 @@
+Name:Terminal Velocity
+ManaCost:4 R R
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Artifact,Creature | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBGrant | SpellDescription$ You may put an artifact or creature card from your hand onto the battlefield. That permanent gains haste, "When this permanent leaves the battlefield, it deals damage equal to its mana value to each creature," and "At the beginning of your end step, sacrifice this permanent."
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Keywords$ Haste | Triggers$ TrigLeave,TrigSac | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigLeave:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBDmg | TriggerDescription$ When this permanent leaves the battlefield, it deals damage equal to its mana value to each creature.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature | NumDmg$ X | DamageSource$ TriggeredCardLKICopy
+SVar:X:TriggeredCard$CardManaCost
+SVar:TrigSac:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, sacrifice this permanent.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may put an artifact or creature card from your hand onto the battlefield. That permanent gains haste, "When this permanent leaves the battlefield, it deals damage equal to its mana value to each creature," and "At the beginning of your end step, sacrifice this permanent."

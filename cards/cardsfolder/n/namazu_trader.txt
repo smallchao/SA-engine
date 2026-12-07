@@ -1,0 +1,10 @@
+Name:Namazu Trader
+ManaCost:3 B
+Types:Creature Fish Citizen
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature enters, you lose 1 life and create a Treasure token.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice another creature or artifact. If you do, surveil 2.
+SVar:TrigSac:DB$ Surveil | Amount$ 2 | UnlessCost$ Sac<1/Creature.Other;Artifact.Other/another creature or artifact> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:When this creature enters, you lose 1 life and create a Treasure token.\nWhenever this creature attacks, you may sacrifice another creature or artifact. If you do, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)

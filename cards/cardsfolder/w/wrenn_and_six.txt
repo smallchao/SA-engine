@@ -1,0 +1,9 @@
+Name:Wrenn and Six
+ManaCost:R G
+Types:Legendary Planeswalker Wrenn
+Loyalty:3
+A:AB$ ChangeZone | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Land.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target land card in your graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return up to one target land card from your graveyard to your hand.
+A:AB$ DealDamage | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | NumDmg$ 1 | SpellDescription$ Wrenn and Six deals 1 damage to any target.
+A:AB$ Effect | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Wrenn and Six | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Instant and sorcery cards in your graveyard have retrace."
+SVar:STEmblem:Mode$ Continuous | Affected$ Instant.YouOwn,Sorcery.YouOwn | AffectedZone$ Graveyard | AddKeyword$ Retrace | EffectZone$ Command | Description$ Instant and sorcery cards in your graveyard have retrace.
+Oracle:[+1]: Return up to one target land card from your graveyard to your hand.\n[−1]: Wrenn and Six deals 1 damage to any target.\n[−7]: You get an emblem with "Instant and sorcery cards in your graveyard have retrace." (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)

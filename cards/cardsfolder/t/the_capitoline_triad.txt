@@ -1,0 +1,9 @@
+Name:The Capitoline Triad
+ManaCost:10
+Types:Legendary Creature God Artificer
+PT:7/7
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ Those Who Came Before — This spell costs {1} less to cast for each historic card in your graveyard. (Artifacts, legendaries, and Sagas are historic.)
+SVar:X:Count$ValidGraveyard Card.Historic+YouOwn
+A:AB$ Effect | Cost$ ExileFromGrave<1+/Card.Historic+withTotalCMCGE30> | Name$ Emblem — The Capitoline Triad | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Creatures you control have base power and toughness 9/9."
+SVar:STEmblem:Mode$ Continuous | Affected$ Creature.YouCtrl | SetPower$ 9 | SetToughness$ 9 | EffectZone$ Command | Description$ Creatures you control have base power and toughness 9/9.
+Oracle:Those Who Came Before — This spell costs {1} less to cast for each historic card in your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nExile any number of historic cards from your graveyard with total mana value 30 or greater: You get an emblem with "Creatures you control have base power and toughness 9/9."

@@ -1,0 +1,10 @@
+Name:Blademane Baku
+ManaCost:1 R
+Types:Creature Spirit
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Spirit,Arcane | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ KI | CounterNum$ 1
+A:AB$ Pump | Cost$ 1 SubCounter<X/KI> | Defined$ Self | NumAtt$ Y | SpellDescription$ For each counter removed, this creature gets +2/+0 until end of turn.
+SVar:X:Count$xPaid
+SVar:Y:SVar$X/Twice
+Oracle:Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\n{1}, Remove X ki counters from this creature: For each counter removed, this creature gets +2/+0 until end of turn.

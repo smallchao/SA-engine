@@ -1,0 +1,9 @@
+Name:Sandstone Needle
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTappedCounters | Description$ This land enters tapped with two depletion counters on it.
+SVar:ETBTappedCounters:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ DEPLETION | CounterNum$ 2
+A:AB$ Mana | Cost$ T SubCounter<1/DEPLETION> | Produced$ R R | SubAbility$ DBSac | SpellDescription$ Add {R}{R}. If there are no depletion counters on this land, sacrifice it.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_DEPLETION | ConditionCompare$ GE1
+Oracle:This land enters tapped with two depletion counters on it.\n{T}, Remove a depletion counter from this land: Add {R}{R}. If there are no depletion counters on this land, sacrifice it.

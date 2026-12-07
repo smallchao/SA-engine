@@ -1,0 +1,8 @@
+Name:Rite of Renewal
+ManaCost:3 G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target permanent cards in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBShuffle | SpellDescription$ Return up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards from their graveyard into their library. Exile Rite of Renewal.
+SVar:DBShuffle:DB$ Shuffle | ValidTgts$ Player | TgtPrompt$ Select target player | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | ValidTgts$ Card.TargetedPlayerOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TgtPrompt$ Select up to four target cards from that player's graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Return up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards from their graveyard into their library. Exile Rite of Renewal.

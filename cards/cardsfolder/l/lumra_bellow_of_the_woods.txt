@@ -1,0 +1,12 @@
+Name:Lumra, Bellow of the Woods
+ManaCost:4 G G
+Types:Legendary Creature Elemental Bear
+PT:*/*
+K:Vigilance
+K:Reach
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Lumra's power and toughness are each equal to the number of lands you control.
+SVar:X:Count$Valid Land.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Land.YouOwn | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Vigilance, reach\nLumra's power and toughness are each equal to the number of lands you control.\nWhen Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.

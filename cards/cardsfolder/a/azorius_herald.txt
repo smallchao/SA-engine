@@ -1,0 +1,10 @@
+Name:Azorius Herald
+ManaCost:2 W
+Types:Creature Spirit
+PT:2/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ CARDNAME can't be blocked.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 4 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, sacrifice it unless {U} was spent to cast it.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | ConditionManaNotSpent$ U
+Oracle:This creature can't be blocked.\nWhen this creature enters, you gain 4 life.\nWhen this creature enters, sacrifice it unless {U} was spent to cast it.

@@ -1,0 +1,9 @@
+Name:Titan Hunter
+ManaCost:4 B
+Types:Creature Human Warrior
+PT:4/5
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ0 | Execute$ TrigDmg | TriggerDescription$ At the beginning of each player's end step, if no creatures died this turn, this creature deals 4 damage to that player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ 4
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+A:AB$ GainLife | Cost$ 1 B Sac<1/Creature> | LifeAmount$ 4 | SpellDescription$ You gain 4 life.
+Oracle:At the beginning of each player's end step, if no creatures died this turn, this creature deals 4 damage to that player.\n{1}{B}, Sacrifice a creature: You gain 4 life.

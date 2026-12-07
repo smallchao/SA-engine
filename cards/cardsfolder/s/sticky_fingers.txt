@@ -1,0 +1,10 @@
+Name:Sticky Fingers
+ManaCost:R
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Menace | AddTrigger$ TrigTreasure | Description$ Enchanted creature has menace and "Whenever this creature deals combat damage to a player, create a Treasure token."
+SVar:TrigTreasure:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBTreasure | TriggerDescription$ Whenever this creature deals combat damage to a player, create a Treasure token.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ When enchanted creature dies, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Enchant creature\nEnchanted creature has menace and "Whenever this creature deals combat damage to a player, create a Treasure token." (It can't be blocked except by two or more creatures. The token is an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nWhen enchanted creature dies, draw a card.

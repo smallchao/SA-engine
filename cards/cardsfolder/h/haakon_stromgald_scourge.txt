@@ -1,0 +1,10 @@
+Name:Haakon, Stromgald Scourge
+ManaCost:1 B B
+Types:Legendary Creature Zombie Knight
+PT:3/3
+S:Mode$ Continuous | Affected$ Card.Self | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Graveyard | Description$ You may cast this card from your graveyard, but not from anywhere else.
+S:Mode$ CantBeCast | ValidCard$ Card.Self+!inZoneGraveyard | Caster$ You | EffectZone$ All | Secondary$ True | Description$ You may cast this card from your graveyard, but not from anywhere else.
+S:Mode$ Continuous | Affected$ Knight.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Description$ As long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When Haakon dies, you lose 2 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+Oracle:You may cast this card from your graveyard, but not from anywhere else.\nAs long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.\nWhen Haakon dies, you lose 2 life.

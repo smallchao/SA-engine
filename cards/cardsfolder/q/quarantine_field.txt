@@ -1,0 +1,9 @@
+Name:Quarantine Field
+ManaCost:X X W W
+Types:Enchantment
+K:etbCounter:ISOLATION:X:no Condition:This enchantment enters with X isolation counters on it.
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, for each isolation counter on it, exile up to one target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select up to one target nonland permanent for each isolation counter | TargetMin$ 0 | TargetMax$ Y | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+SVar:Y:Count$CardCounters.ISOLATION
+Oracle:This enchantment enters with X isolation counters on it.\nWhen this enchantment enters, for each isolation counter on it, exile up to one target nonland permanent an opponent controls until this enchantment leaves the battlefield.

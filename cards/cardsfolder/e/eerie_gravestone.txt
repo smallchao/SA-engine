@@ -1,0 +1,9 @@
+Name:Eerie Gravestone
+ManaCost:2
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When CARDNAME enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ Mill | Cost$ 1 B Sac<1/CARDNAME> | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill four cards. You may put a creature card from among them into your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this artifact enters, draw a card.\n{1}{B}, Sacrifice this artifact: Mill four cards. You may put a creature card from among them into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)

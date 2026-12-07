@@ -1,0 +1,9 @@
+Name:Persistent Constrictor
+ManaCost:4 B
+Types:Creature Zombie Snake
+PT:5/3
+K:Persist
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of each opponent's upkeep, they lose 1 life and you put a -1/-1 counter on up to one target creature they control.
+SVar:TrigLose:DB$ LoseLife | Defined$ ActivePlayer | LifeAmount$ 1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.ActivePlayerCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature they control | CounterType$ M1M1 | CounterNum$ 1
+Oracle:At the beginning of each opponent's upkeep, they lose 1 life and you put a -1/-1 counter on up to one target creature they control.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)

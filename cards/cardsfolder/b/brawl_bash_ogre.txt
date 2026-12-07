@@ -1,0 +1,10 @@
+Name:Brawl-Bash Ogre
+ManaCost:2 B R
+Types:Creature Ogre Warrior
+PT:3/3
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice another creature. If you do, this creature gets +2/+2 until end of turn.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other | Optional$ True | RememberSacrificed$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +2 | NumDef$ +2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks, you may sacrifice another creature. If you do, this creature gets +2/+2 until end of turn.

@@ -1,0 +1,10 @@
+Name:Watcher for Tomorrow
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:2/1
+K:Hideaway:4
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | Description$ This creature enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature leaves the battlefield, put the exiled card into its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ ExiledWithSource | Origin$ Exile | Destination$ Hand
+Oracle:Hideaway 4 (When this creature enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis creature enters tapped.\nWhen this creature leaves the battlefield, put the exiled card into its owner's hand.

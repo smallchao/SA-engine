@@ -1,0 +1,14 @@
+Name:Victor, Valgavoth's Seneschal
+ManaCost:1 W B
+Types:Legendary Creature Human Warlock
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigEerie | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, each opponent discards a card. If it's the third time, put a creature card from a graveyard onto the battlefield under your control.
+T:Mode$ FullyUnlock | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEerie | Secondary$ True | TriggerDescription$ Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, each opponent discards a card. If it's the third time, put a creature card from a graveyard onto the battlefield under your control.
+SVar:TrigEerie:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ DBSurveil | FalseSubAbility$ DBCheck2
+SVar:DBCheck2:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQ2 | TrueSubAbility$ DBDiscard | FalseSubAbility$ DBCheck3
+SVar:DBCheck3:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQ3 | TrueSubAbility$ DBReanimate
+SVar:DBSurveil:DB$ Surveil | Amount$ 2
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose
+SVar:DBReanimate:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1
+SVar:X:Count$ResolvedThisTurn
+Oracle:Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, each opponent discards a card. If it's the third time, put a creature card from a graveyard onto the battlefield under your control.

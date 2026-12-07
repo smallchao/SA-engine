@@ -1,0 +1,9 @@
+Name:Power Fist
+ManaCost:1 G
+Types:Artifact Equipment
+K:Equip:2
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Trample | AddTrigger$ TrigCounters | Description$ Equipped creature has trample and "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it."
+SVar:TrigCounters:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBPut | TriggerDescription$ Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Equipped creature has trample and "Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it."\nEquip {2}

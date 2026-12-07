@@ -1,0 +1,11 @@
+Name:Prowling Geistcatcher
+ManaCost:3 B
+Types:Creature Human Rogue
+PT:2/4
+T:Mode$ Sacrificed | ValidCard$ Creature.Other+YouCtrl+nonToken | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever you sacrifice another creature, exile it. If that creature was a token, put a +1/+1 counter on this creature.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Exile
+T:Mode$ Sacrificed | ValidCard$ Creature.Other+YouCtrl+token | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Whenever you sacrifice another creature, exile it. If that creature was a token, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature leaves the battlefield, return each card exiled with it to the battlefield under your control.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Battlefield | GainControl$ True
+Oracle:Whenever you sacrifice another creature, exile it. If that creature was a token, put a +1/+1 counter on this creature.\nWhen this creature leaves the battlefield, return each card exiled with it to the battlefield under your control.

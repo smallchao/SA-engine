@@ -1,0 +1,10 @@
+Name:Karametra, God of Harvests
+ManaCost:3 G W
+Types:Legendary Enchantment Creature God
+PT:6/7
+K:Indestructible
+S:Mode$ Continuous | Affected$ Card.Self | RemoveType$ Creature | CheckSVar$ DevGW | SVarCompare$ LT7 | Description$ As long as your devotion to green and white is less than seven, Karametra isn't a creature.
+SVar:DevGW:Count$DevotionDual.Green.White
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSearch | TriggerDescription$ Whenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Forest,Plains | ChangeNum$ 1 | Tapped$ True | Hidden$ True | Optional$ True | Shuffle$ True
+Oracle:Indestructible\nAs long as your devotion to green and white is less than seven, Karametra isn't a creature.\nWhenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the battlefield tapped, then shuffle.

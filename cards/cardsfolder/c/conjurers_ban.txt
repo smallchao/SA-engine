@@ -1,0 +1,9 @@
+Name:Conjurer's Ban
+ManaCost:W B
+Types:Sorcery
+A:SP$ NameCard | Defined$ You | ValidCards$ Card | SubAbility$ DBEffect | SpellDescription$ Choose a card name. Until your next turn, spells with the chosen name can't be cast and lands with the chosen name can't be played.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STCantCast,STCantPlay | Duration$ UntilYourNextTurn | SubAbility$ DBDraw
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card.NamedCard | EffectZone$ Command | Description$ Spells with the chosen name can't be cast.
+SVar:STCantPlay:Mode$ CantPlayLand | ValidCard$ Land.NamedCard | EffectZone$ Command | Description$ Lands with the chosen name can't be played.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Choose a card name. Until your next turn, spells with the chosen name can't be cast and lands with the chosen name can't be played.\nDraw a card.

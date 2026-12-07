@@ -1,0 +1,11 @@
+Name:Court of Cunning
+ManaCost:1 U U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When this enchantment enters, you become the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ P | TgtPrompt$ Select any number of target players | NumCards$ 2 | ConditionCheckSVar$ M | ConditionSVarCompare$ EQ0 | SubAbility$ DBMillMore
+SVar:DBMillMore:DB$ Mill | Defined$ Targeted | NumCards$ 10 | ConditionCheckSVar$ M | ConditionSVarCompare$ GE1
+SVar:P:PlayerCountPlayers$Amount
+SVar:M:Count$Monarch.1.0
+Oracle:When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead. (To mill a card, a player puts the top card of their library into their graveyard.)

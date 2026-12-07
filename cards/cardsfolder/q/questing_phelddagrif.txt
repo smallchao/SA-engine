@@ -1,0 +1,11 @@
+Name:Questing Phelddagrif
+ManaCost:1 G W U
+Types:Creature Phelddagrif
+PT:4/4
+A:AB$ Pump | Cost$ G | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBHippo | SpellDescription$ This creature gets +1/+1 until end of turn. Target opponent creates a 1/1 green Hippo creature token.
+SVar:DBHippo:DB$ Token | ValidTgts$ Opponent | TokenAmount$ 1 | TokenScript$ g_1_1_hippo | TokenOwner$ Targeted
+A:AB$ Pump | Cost$ W | Defined$ Self | KW$ Protection from black & Protection from red | SubAbility$ DBGain | SpellDescription$ This creature gains protection from black and from red until end of turn. Target opponent gains 2 life.
+SVar:DBGain:DB$ GainLife | ValidTgts$ Opponent | Defined$ Targeted | LifeAmount$ 2
+A:AB$ Pump | Cost$ U | Defined$ Self | KW$ Flying | SubAbility$ DBDraw | SpellDescription$ This creature gains flying until end of turn. Target opponent may draw a card.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | Defined$ Targeted | NumCards$ 1 | OptionalDecider$ Targeted
+Oracle:{G}: This creature gets +1/+1 until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: This creature gains protection from black and from red until end of turn. Target opponent gains 2 life.\n{U}: This creature gains flying until end of turn. Target opponent may draw a card.

@@ -1,0 +1,8 @@
+Name:Lowland Basilisk
+ManaCost:2 G
+Types:Creature Basilisk
+PT:1/3
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | Execute$ TrigDelay | TriggerDescription$ Whenever this creature deals damage to a creature, destroy that creature at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredTargetLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
+Oracle:Whenever this creature deals damage to a creature, destroy that creature at end of combat.

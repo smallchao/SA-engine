@@ -1,0 +1,10 @@
+Name:Night of the Sweets' Revenge
+ManaCost:3 G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When this enchantment enters, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Food.YouCtrl | AddAbility$ ABMana | Description$ Foods you control have "{T}: Add {G}."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+A:AB$ PumpAll | Cost$ 5 G G Sac<1/CARDNAME> | ValidCards$ Creature.YouCtrl | NumAtt$ +Y | NumDef$ +Y | SorcerySpeed$ True | SpellDescription$ Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. Activate only as a sorcery.
+SVar:Y:Count$Valid Food.YouCtrl
+Oracle:When this enchantment enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nFoods you control have "{T}: Add {G}."\n{5}{G}{G}, Sacrifice this enchantment: Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. Activate only as a sorcery.

@@ -1,0 +1,10 @@
+Name:Pitiless Carnage
+ManaCost:3 B
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ You | Choices$ Permanent.YouCtrl | ChoiceZone$ Battlefield | Amount$ 99 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBSac | SpellDescription$ Sacrifice any number of permanents you control, then draw that many cards.
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+K:Plot:1 B B
+Oracle:Sacrifice any number of permanents you control, then draw that many cards.\nPlot {1}{B}{B} (You may pay {1}{B}{B} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)

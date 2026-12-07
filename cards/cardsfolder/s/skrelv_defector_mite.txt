@@ -1,0 +1,11 @@
+Name:Skrelv, Defector Mite
+ManaCost:W
+Types:Legendary Artifact Creature Phyrexian Mite
+PT:1/1
+K:Toxic:1
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ Skrelv can't block.
+A:AB$ ChooseColor | Cost$ WP T | ValidTgts$ Creature.YouCtrl+Other | TgtPrompt$ Select another target creature you control | SubAbility$ DBPump | SpellDescription$ Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn.
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Toxic:1 & Hexproof:ChosenColor | DefinedKW$ ChosenColor | SubAbility$ DBBlock
+SVar:DBBlock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STUnblock | Duration$ EndOfTurn | ForgetOnMoved$ Battlefield
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.AnyChosenColor | Description$ It can't be blocked by creatures of that color this turn.
+Oracle:Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nSkrelv can't block.\n{W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It can't be blocked by creatures of that color this turn. ({W/P} can be paid with either {W} or 2 life.)

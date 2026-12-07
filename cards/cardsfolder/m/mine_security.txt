@@ -1,0 +1,12 @@
+Name:Mine Security
+ManaCost:1 R
+Types:Creature Kavu Soldier
+PT:3/1
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When this creature enters, conjure a card named Flametongue Kavu into the top eight cards of your library at random. It perpetually gains "You may pay {0} rather than pay this spell's mana cost."
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Flametongue Kavu | Zone$ Library | LibraryPosition$ Y | RememberMade$ True | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | staticAbilities$ STFree | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:STFree:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 0 | Description$ You may pay {0} rather than pay this spell's mana cost.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$Random.0.7
+Oracle:Trample\nWhen this creature enters, conjure a card named Flametongue Kavu into the top eight cards of your library at random. It perpetually gains "You may pay {0} rather than pay this spell's mana cost."

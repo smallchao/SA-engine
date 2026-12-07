@@ -1,0 +1,11 @@
+Name:Setzer, Wandering Gambler
+ManaCost:1 B R
+Types:Legendary Creature Human Rogue Pilot
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Setzer enters, create The Blackjack, a legendary 3/3 colorless Vehicle artifact token with flying and crew 2.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_3_3_a_vehicle_the_blackjack_flying | TokenOwner$ You
+T:Mode$ DamageDone | ValidSource$ Vehicle.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever a Vehicle you control deals combat damage to a player, flip a coin.
+SVar:TrigFlip:DB$ FlipCoin
+T:Mode$ FlippedCoin | ValidPlayer$ You | ValidResult$ Win | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever you win a coin flip, create two tapped Treasure tokens.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenTapped$ True | TokenOwner$ You
+Oracle:When Setzer enters, create The Blackjack, a legendary 3/3 colorless Vehicle artifact token with flying and crew 2.\nWhenever a Vehicle you control deals combat damage to a player, flip a coin.\nWhenever you win a coin flip, create two tapped Treasure tokens.

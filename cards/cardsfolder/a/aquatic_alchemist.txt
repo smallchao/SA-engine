@@ -1,0 +1,15 @@
+Name:Aquatic Alchemist
+ManaCost:1 U
+Types:Creature Elemental
+PT:1/3
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | CheckSVar$ N | SVarCompare$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast your first instant or sorcery spell each turn, this creature gets +2/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +2
+SVar:N:Count$ThisTurnCast_Instant.YouCtrl,Sorcery.YouCtrl
+AlternateMode:Adventure
+Oracle:Whenever you cast your first instant or sorcery spell each turn, this creature gets +2/+0 until end of turn.
+ALTERNATE
+Name:Bubble Up
+ManaCost:2 U
+Types:Sorcery Adventure
+A:SP$ ChangeZone | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | SpellDescription$ Put target instant or sorcery card from your graveyard on top of your library.
+Oracle:Put target instant or sorcery card from your graveyard on top of your library. (Then exile this card. You may cast the creature later from exile.)

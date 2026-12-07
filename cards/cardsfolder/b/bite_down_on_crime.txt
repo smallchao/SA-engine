@@ -1,0 +1,8 @@
+Name:Bite Down on Crime
+ManaCost:3 G
+Types:Sorcery
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 1 G CollectEvidence<6> | Description$ As an additional cost to cast this spell, you may collect evidence 6. This spell costs {2} less to cast if evidence was collected.
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ 2 | NumDef$ 0 | SubAbility$ DBDeal | SpellDescription$ Target creature you control gets +2/+0 until end of turn. It deals damage equal to its power to target creature you don't control.
+SVar:DBDeal:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature you don't control | DamageSource$ ParentTarget | NumDmg$ X
+SVar:X:ParentTarget$CardPower
+Oracle:As an additional cost to cast this spell, you may collect evidence 6. This spell costs {2} less to cast if evidence was collected. (To collect evidence 6, exile cards with total mana value 6 or greater from your graveyard.)\nTarget creature you control gets +2/+0 until end of turn. It deals damage equal to its power to target creature you don't control.

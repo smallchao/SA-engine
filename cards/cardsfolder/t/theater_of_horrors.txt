@@ -1,0 +1,8 @@
+Name:Theater of Horrors
+ManaCost:1 B R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top card of your library.
+SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile
+S:Mode$ Continuous | MayPlay$ True | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | Condition$ PlayerTurn | IsPresent$ Player.Opponent+LostLifeThisTurn | PresentCompare$ GE1 | Description$ During your turn, if an opponent lost life this turn, you may play lands and cast spells from among cards exiled with this enchantment.
+A:AB$ DealDamage | Cost$ 3 R | ValidTgts$ Opponent,Planeswalker | NumDmg$ 1 | SpellDescription$ This enchantment deals 1 damage to target opponent or planeswalker.
+Oracle:At the beginning of your upkeep, exile the top card of your library.\nDuring your turn, if an opponent lost life this turn, you may play lands and cast spells from among cards exiled with this enchantment.\n{3}{R}: This enchantment deals 1 damage to target opponent or planeswalker.

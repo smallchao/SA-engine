@@ -1,0 +1,9 @@
+Name:Cephalid Vandal
+ManaCost:1 U
+Types:Creature Octopus Rogue
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a shred counter on this creature. Then mill a card for each shred counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SHRED | CounterNum$ 1 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ X
+SVar:X:Count$CardCounters.SHRED
+Oracle:At the beginning of your upkeep, put a shred counter on this creature. Then mill a card for each shred counter on this creature.

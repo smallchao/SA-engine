@@ -1,0 +1,9 @@
+Name:Endless Evil
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ At the beginning of your upkeep, create a token that's a copy of enchanted creature, except the token is 1/1.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Enchanted | SetPower$ 1 | SetToughness$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Horror.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ When enchanted creature dies, if that creature was a Horror, return this card to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Enchant creature you control\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature, except the token is 1/1.\nWhen enchanted creature dies, if that creature was a Horror, return this card to its owner's hand.

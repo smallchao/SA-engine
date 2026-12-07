@@ -1,0 +1,11 @@
+Name:Thornplate Intimidator
+ManaCost:3 B
+Types:Creature Rat Rogue
+PT:4/3
+K:Offspring:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When this creature enters, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBSac,DBDisc,DBLose
+SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent.nonLand | SpellDescription$ Sacrifice a nonland permanent of your choice.
+SVar:DBDisc:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 3 | SpellDescription$ Lose 3 life.
+Oracle:Offspring {3} (You may pay an additional {3} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\nWhen this creature enters, target opponent loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.

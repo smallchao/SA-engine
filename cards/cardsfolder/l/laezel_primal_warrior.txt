@@ -1,0 +1,10 @@
+Name:Lae'zel, Primal Warrior
+ManaCost:3 G W
+Types:Legendary Creature Gith Warrior
+PT:3/6
+K:Double Strike
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters or specializes, other creatures you control and creature cards in your hand perpetually get +1/+1.
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigPump | Secondary$ True | TriggerDescription$ When this creature enters or specializes, other creatures you control and creature cards in your hand perpetually get +1/+1.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl+Other | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | SubAbility$ DBHand
+SVar:DBHand:DB$ PumpAll | ValidCards$ Creature.YouOwn | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Hand
+Oracle:Double strike\nWhen this creature enters or specializes, other creatures you control and creature cards in your hand perpetually get +1/+1.

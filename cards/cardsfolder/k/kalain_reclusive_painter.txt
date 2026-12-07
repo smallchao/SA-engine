@@ -1,0 +1,10 @@
+Name:Kalain, Reclusive Painter
+ManaCost:B R
+Types:Legendary Creature Human Elf Bard
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTreasure | TriggerDescription$ When Kalain enters, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+R:Event$ Moved | ValidCard$ Creature.Other+YouCtrl | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBCounters | Description$ Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.
+SVar:DBCounters:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ X
+SVar:X:ReplacedCard$CastTotalManaSpent Treasure
+Oracle:When Kalain enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nOther creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.

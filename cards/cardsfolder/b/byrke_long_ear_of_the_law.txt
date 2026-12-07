@@ -1,0 +1,10 @@
+Name:Byrke, Long Ear of the Law
+ManaCost:4 G W
+Types:Legendary Creature Rabbit Soldier
+PT:4/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When Byrke enters, put a +1/+1 counter on each of up to two target creatures.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl+counters_GE1_P1P1 | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ Whenever a creature you control with a +1/+1 counter on it attacks, double the number of +1/+1 counters on it.
+SVar:TrigDouble:DB$ MultiplyCounter | Defined$ TriggeredAttacker | CounterType$ P1P1 | Multiplier$ 2
+Oracle:Vigilance\nWhen Byrke enters, put a +1/+1 counter on each of up to two target creatures.\nWhenever a creature you control with a +1/+1 counter on it attacks, double the number of +1/+1 counters on it.

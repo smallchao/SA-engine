@@ -1,0 +1,13 @@
+Name:Rampant Frogantua
+ManaCost:2 G
+Types:Creature Frog
+PT:3/3
+K:Trample
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +10/+10 for each player who has lost the game.
+SVar:X:PlayerCountHasLost$Amount/Times.10
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigMill | OptionalDecider$ You | TriggerDescription$ Whenever this creature deals combat damage to a player, you may mill that many cards. Put any number of land cards from among them onto the battlefield tapped.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ Y | RememberMilled$ True | SubAbility$ DBLands
+SVar:DBLands:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Land.IsRemembered | ChangeNum$ 99 | Hidden$ True | Chooser$ You | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:TriggerCount$DamageAmount
+Oracle:Trample\nThis creature gets +10/+10 for each player who has lost the game.\nWhenever this creature deals combat damage to a player, you may mill that many cards. Put any number of land cards from among them onto the battlefield tapped.

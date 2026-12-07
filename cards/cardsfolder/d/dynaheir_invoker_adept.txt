@@ -1,0 +1,9 @@
+Name:Dynaheir, Invoker Adept
+ManaCost:1 U R W
+Types:Legendary Creature Human Wizard
+PT:4/4
+K:Haste
+S:Mode$ ActivateAbilityAsIfHaste | ValidCard$ Creature.Other+YouCtrl | Description$ You may activate abilities of other creatures you control as though those creatures had haste.
+A:AB$ DelayedTrigger | Cost$ T | Mode$ SpellAbilityCast | ValidSA$ Activated.!ManaAbility+ManaSpent GE4 | ValidActivatingPlayer$ You | ThisTurn$ True | Execute$ TrigCopy | TriggerDescription$ When you next activate an ability that isn't a mana ability this turn by spending four or more mana to activate it, copy that ability. You may choose new targets for the copy. | SpellDescription$ When you next activate an ability that isn't a mana ability this turn by spending four or more mana to activate it, copy that ability. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Haste\nYou may activate abilities of other creatures you control as though those creatures had haste.\n{T}: When you next activate an ability that isn't a mana ability this turn by spending four or more mana to activate it, copy that ability. You may choose new targets for the copy.

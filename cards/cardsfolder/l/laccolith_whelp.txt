@@ -1,0 +1,11 @@
+Name:Laccolith Whelp
+ManaCost:R
+Types:Creature Beast
+PT:1/1
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBNoDmg
+SVar:X:Count$CardPower
+SVar:DBNoDmg:DB$ Effect | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | StaticAbilities$ STNoDmg | SubAbility$ DBCleanup
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.

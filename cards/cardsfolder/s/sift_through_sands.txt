@@ -1,0 +1,9 @@
+Name:Sift Through Sands
+ManaCost:1 U U
+Types:Instant Arcane
+A:SP$ Draw | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard a card.
+SVar:DBDiscard:DB$ Discard | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBSearch
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Card.namedThe_Unspeakable | ChangeNum$ 1 | Hidden$ True | Shuffle$ True | ConditionCheckSVar$ Z | ConditionSVarCompare$ GE2 | StackDescription$ None | SpellDescription$ If you've cast a spell named Peer Through Depths and a spell named Reach Through Mists this turn, you may search your library for a card named The Unspeakable, put it onto the battlefield, then shuffle.
+SVar:Z:Count$ThisTurnCast_Card.namedPeer_Through_Depths+YouCtrl/LimitMax.1/Plus.W
+SVar:W:Count$ThisTurnCast_Card.namedReach_Through_Mists+YouCtrl/LimitMax.1
+Oracle:Draw two cards, then discard a card.\nIf you've cast a spell named Peer Through Depths and a spell named Reach Through Mists this turn, you may search your library for a card named The Unspeakable, put it onto the battlefield, then shuffle.

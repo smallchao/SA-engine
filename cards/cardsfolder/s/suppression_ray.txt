@@ -1,0 +1,21 @@
+Name:Suppression Ray
+ManaCost:3 WU WU
+Types:Sorcery
+A:SP$ TapAll | ValidTgts$ Player | TgtPrompt$ Select target player | ValidCards$ Creature.TargetedPlayerCtrl | RememberTapped$ True | SubAbility$ DBChooseNum | SpellDescription$ Tap all creatures target player controls. You may pay any amount of {E}. If you do, choose up to that many creatures tapped this way. Put a stun counter on each of them.
+SVar:DBChooseNum:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ E | SubAbility$ DBPay
+SVar:DBPay:DB$ RemoveCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ N | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | DefinedCards$ Remembered | Choices$ Creature | ChoiceZone$ Battlefield | Amount$ N | MinAmount$ 0 | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ ChosenCard | CounterType$ Stun | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+SVar:E:Count$YourCountersENERGY
+SVar:N:Count$ChosenNumber
+AlternateMode:Modal
+Oracle:Tap all creatures target player controls. You may pay any amount of {E}. If you do, choose up to that many creatures tapped this way. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+ALTERNATE
+Name:Orderly Plaza
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ Combo W U | SpellDescription$ Add {W} or {U}.
+Oracle:This land enters tapped.\n{T}: Add {W} or {U}.

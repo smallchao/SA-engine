@@ -1,0 +1,10 @@
+Name:Zegana, Utopian Speaker
+ManaCost:2 G U
+Types:Legendary Creature Merfolk Wizard
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ When Zegana enters, if you control another creature with a +1/+1 counter on it, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:Count$Valid Creature.Other+YouCtrl+counters_GE1_P1P1
+A:AB$ PutCounter | Cost$ 4 G U | Defined$ Self | CounterType$ P1P1 | CounterNum$ 4 | ConditionPresent$ Card.Self+counters_EQ0_P1P1 | SpellDescription$ {4}{G}{U}: Adapt 4.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+counters_GE1_P1P1 | AddKeyword$ Trample | Description$ Each creature you control with a +1/+1 counter on it has trample.
+Oracle:When Zegana enters, if you control another creature with a +1/+1 counter on it, draw a card.\n{4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has trample.

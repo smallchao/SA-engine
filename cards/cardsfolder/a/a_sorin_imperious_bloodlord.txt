@@ -1,0 +1,13 @@
+Name:A-Sorin, Imperious Bloodlord
+ManaCost:2 B
+Types:Legendary Planeswalker Sorin
+Loyalty:4
+A:AB$ Pump | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.YouCtrl | KW$ Deathtouch & Lifelink | SubAbility$ DBCounter | SpellDescription$ Target creature you control gains deathtouch and lifelink until end of turn. If it's a Vampire, put a +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.Vampire | ConditionCompare$ GE1
+A:AB$ Sacrifice | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | SacValid$ Vampire | Defined$ You | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm | SpellDescription$ You may sacrifice a Vampire. When you do, Sorin deals 3 damage to any target and you gain 3 life.
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDmg3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigDmg3:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBGain3 | SpellDescription$ Sorin deals 3 damage to any target and you gain 3 life.
+SVar:DBGain3:DB$ GainLife | Defined$ You | LifeAmount$ 3
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.Vampire+cmcLE6+YouOwn | ChangeNum$ 1 | Optional$ True | SpellDescription$ You may put a Vampire creature card with mana value 6 or less from your hand onto the battlefield.
+Oracle:[+1]: Target creature you control gains deathtouch and lifelink until end of turn. If it's a Vampire, put a +1/+1 counter on it.\n[+1]: You may sacrifice a Vampire. When you do, Sorin deals 3 damage to any target and you gain 3 life.\n[−3]: You may put a Vampire creature card with mana value 6 or less from your hand onto the battlefield.

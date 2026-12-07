@@ -1,0 +1,7 @@
+Name:Forge of Heroes
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ PutCounter | Cost$ T | ValidTgts$ Permanent.IsCommander+ThisTurnEntered | TgtPrompt$ Select target commander that entered this turn | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Creature | ConditionCompare$ GE1 | SubAbility$ DBLoyalty | SpellDescription$ Choose target commander that entered this turn. Put a +1/+1 counter on it if it's a creature and a loyalty counter on it if it's a planeswalker.
+SVar:DBLoyalty:DB$ PutCounter | Defined$ Targeted | CounterType$ LOYALTY | CounterNum$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Planeswalker | ConditionCompare$ GE1
+Oracle:{T}: Add {C}.\n{T}: Choose target commander that entered this turn. Put a +1/+1 counter on it if it's a creature and a loyalty counter on it if it's a planeswalker.

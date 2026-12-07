@@ -1,0 +1,12 @@
+Name:Ulalek, Fused Atrocity
+ManaCost:CW CU CB CR CG
+Types:Legendary Creature Eldrazi
+Colors:colorless
+PT:2/5
+K:Devoid
+T:Mode$ SpellCast | ValidCard$ Eldrazi | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, copy all spells you control, then copy all other activated and triggered abilities you control. You may choose new targets for the copies.
+SVar:TrigCopy:DB$ RepeatEach | RepeatSpellAbilities$ Spell.YouCtrl | RepeatSubAbility$ DBCopySpell | UnlessCost$ C C | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBRepeatAb
+SVar:DBCopySpell:DB$ CopySpellAbility | Defined$ Remembered | MayChooseTarget$ True
+SVar:DBRepeatAb:DB$ RepeatEach | RepeatSpellAbilities$ Activated.YouCtrl,Triggered.YouCtrl+!Self | RepeatSubAbility$ DBCopyAb
+SVar:DBCopyAb:DB$ CopySpellAbility | Defined$ Remembered | MayChooseTarget$ True
+Oracle:Devoid (This card has no color.)\nWhenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, copy all spells you control, then copy all other activated and triggered abilities you control. You may choose new targets for the copies. (Mana abilities can't be copied.)

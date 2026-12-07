@@ -1,0 +1,8 @@
+Name:Dragon's Hoard
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Dragon.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a Dragon you control enters, put a gold counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ GOLD | CounterNum$ 1
+A:AB$ Draw | Cost$ T SubCounter<1/GOLD> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:Whenever a Dragon you control enters, put a gold counter on this artifact.\n{T}, Remove a gold counter from this artifact: Draw a card.\n{T}: Add one mana of any color.

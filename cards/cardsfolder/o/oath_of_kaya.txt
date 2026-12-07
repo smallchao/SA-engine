@@ -1,0 +1,10 @@
+Name:Oath of Kaya
+ManaCost:1 W B
+Types:Legendary Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Oath of Kaya enters, it deals 3 damage to any target and you gain 3 life.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+T:Mode$ AttackersDeclared | AttackingPlayer$ Player.Opponent | AttackedTarget$ Planeswalker.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg2 | TriggerDescription$ Whenever an opponent attacks a planeswalker you control with one or more creatures, Oath of Kaya deals 2 damage to that player and you gain 2 life.
+SVar:TrigDmg2:DB$ DealDamage | Defined$ TriggeredAttackingPlayer | NumDmg$ 2 | SubAbility$ DBGain2
+SVar:DBGain2:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:When Oath of Kaya enters, it deals 3 damage to any target and you gain 3 life.\nWhenever an opponent attacks a planeswalker you control with one or more creatures, Oath of Kaya deals 2 damage to that player and you gain 2 life.

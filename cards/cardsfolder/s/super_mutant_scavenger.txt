@@ -1,0 +1,9 @@
+Name:Super Mutant Scavenger
+ManaCost:4 G
+Types:Creature Mutant Warrior
+PT:5/5
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters or dies, return up to one target Aura or Equipment card from your graveyard to your hand.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When this creature enters or dies, return up to one target Aura or Equipment card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Card.Aura+YouOwn,Card.Equipment+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to one target Aura or Equipment card in your graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand
+Oracle:Trample\nWhen this creature enters or dies, return up to one target Aura or Equipment card from your graveyard to your hand.

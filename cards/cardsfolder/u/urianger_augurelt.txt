@@ -1,0 +1,12 @@
+Name:Urianger Augurelt
+ManaCost:W U
+Types:Legendary Creature Elf Advisor
+PT:1/3
+T:Mode$ LandPlayed | ValidCard$ Land.YouCtrl | Origin$ Exile | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you play a land from exile or cast a spell from exile, you gain 2 life.
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromExile | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | Secondary$ True | TriggerDescription$ Whenever you play a land from exile or cast a spell from exile, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+A:AB$ Dig | Cost$ T | DigNum$ 1 | ChangeNum$ 1 | Optional$ True | DestinationZone$ Exile | ExileFaceDown$ True | PrecostDesc$ Draw Arcanum — | SpellDescription$ Look at the top card of your library. You may exile it face down.
+A:AB$ Effect | Cost$ T | StaticAbilities$ STPlay,STReduce | PrecostDesc$ Play Arcanum — | SpellDescription$ Until end of turn, you may play cards exiled with CARDNAME. Spells you cast this way cost {2} less to cast.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command | Description$ Until end of turn, you may play cards exiled with CARDNAME.
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.ExiledWithSource | Type$ Spell | Activator$ You | Amount$ 2 | EffectZone$ Command | Description$ Spells you cast this way cost {2} less to cast.
+Oracle:Whenever you play a land from exile or cast a spell from exile, you gain 2 life.\nDraw Arcanum — {T}: Look at the top card of your library. You may exile it face down.\nPlay Arcanum — {T}: Until end of turn, you may play cards exiled with Urianger Augurelt. Spells you cast this way cost {2} less to cast.

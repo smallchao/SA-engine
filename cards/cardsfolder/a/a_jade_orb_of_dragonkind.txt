@@ -1,0 +1,10 @@
+Name:A-Jade Orb of Dragonkind
+ManaCost:2 G
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ Any | TriggersWhenSpent$ TrigDragon | SpellDescription$ Add one mana of any color. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn.
+SVar:TrigDragon:Mode$ SpellCast | ValidCard$ Dragon.Creature | Execute$ DBEffect | TriggerDescription$ When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn.
+SVar:DBEffect:DB$ Effect | Duration$ UntilYourNextTurn | RememberObjects$ TriggeredCard | ReplacementEffects$ RECounter | StaticAbilities$ STHex
+SVar:RECounter:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBPut | Description$ It enters with an additional +1/+1 counter on it.
+SVar:DBPut:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+SVar:STHex:Mode$ Continuous | Affected$ Card.IsRemembered | AddKeyword$ Hexproof | Description$ It gains hexproof until your next turn.
+Oracle:{T}: Add one mana of any color. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn.

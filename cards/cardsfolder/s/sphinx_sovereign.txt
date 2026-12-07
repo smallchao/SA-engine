@@ -1,0 +1,10 @@
+Name:Sphinx Sovereign
+ManaCost:4 W U U B
+Types:Artifact Creature Sphinx
+PT:6/6
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | IsPresent$ Card.Self+untapped | TriggerDescription$ At the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDrain | IsPresent$ Card.Self+tapped | TriggerDescription$ At the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3
+Oracle:Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.

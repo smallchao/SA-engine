@@ -1,0 +1,12 @@
+Name:Kratos, Stoic Father
+ManaCost:2 R W
+Types:Legendary Creature God Warrior
+PT:4/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ God | TriggerZones$ Battlefield | Execute$ TrigExp | TriggerDescription$ Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ God | TriggerZones$ Battlefield | Execute$ TrigExp | Secondary$ True | TriggerDescription$ Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.
+SVar:TrigExp:DB$ PutCounter | Defined$ You | CounterType$ Experience | CounterNum$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ At the beginning of your end step, put a number of +1/+1 counters on target creature equal to the number of experience counters you have.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$YourCountersExperience
+K:Partner:Father & son
+Oracle:Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.\nAt the beginning of your end step, put a number of +1/+1 counters on target creature equal to the number of experience counters you have.\nPartner—Father & son (You can have two commanders if both have this ability.)

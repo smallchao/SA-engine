@@ -1,0 +1,9 @@
+Name:Cephalid Coliseum
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ U | SubAbility$ DBPain | SpellDescription$ Add {U}. This land deals 1 damage to you.
+SVar:DBPain:DB$ DealDamage | Defined$ You | NumDmg$ 1
+A:AB$ Draw | Cost$ U T Sac<1/CARDNAME> | ValidTgts$ Player | NumCards$ 3 | CheckSVar$ Y | SVarCompare$ GE7 | SubAbility$ DBDiscard | PrecostDesc$ Threshold — | SpellDescription$ Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 3 | Mode$ TgtChoose
+SVar:Y:Count$ValidGraveyard Card.YouOwn
+Oracle:{T}: Add {U}. This land deals 1 damage to you.\nThreshold — {U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard.

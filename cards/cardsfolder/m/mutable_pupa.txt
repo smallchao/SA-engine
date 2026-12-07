@@ -1,0 +1,19 @@
+Name:Mutable Pupa
+ManaCost:G
+Types:Creature Insect
+PT:1/1
+K:Evolve
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigFlying | TriggerDescription$ Whenever another creature you control enters, this creature perpetually gains flying if that creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.
+SVar:TrigFlying:DB$ Pump | Defined$ Self | KW$ Flying | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withFlying | SubAbility$ DBFirst
+SVar:DBFirst:DB$ Pump | Defined$ Self | KW$ First Strike | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withFirst Strike | SubAbility$ DBDouble
+SVar:DBDouble:DB$ Pump | Defined$ Self | KW$ Double Strike | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withDouble Strike | SubAbility$ DBDeath
+SVar:DBDeath:DB$ Pump | Defined$ Self | KW$ Deathtouch | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withDeathtouch | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Self | KW$ Haste | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withHaste | SubAbility$ DBHex
+SVar:DBHex:DB$ Pump | Defined$ Self | KW$ Hexproof | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withHexproof | SubAbility$ DBIndestructible
+SVar:DBIndestructible:DB$ Pump | Defined$ Self | KW$ Indestructible | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withIndestructible | SubAbility$ DBLifelink
+SVar:DBLifelink:DB$ Pump | Defined$ Self | KW$ Lifelink | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withLifelink | SubAbility$ DBMenace
+SVar:DBMenace:DB$ Pump | Defined$ Self | KW$ Menace | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withMenace | SubAbility$ DBReach
+SVar:DBReach:DB$ Pump | Defined$ Self | KW$ Reach | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withReach | SubAbility$ DBTrample
+SVar:DBTrample:DB$ Pump | Defined$ Self | KW$ Trample | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withTrample | SubAbility$ DBVigilance
+SVar:DBVigilance:DB$ Pump | Defined$ Self | KW$ Vigilance | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.withVigilance
+Oracle:Evolve\nWhenever another creature you control enters, this creature perpetually gains flying if that creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.

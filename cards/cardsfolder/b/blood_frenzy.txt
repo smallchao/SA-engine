@@ -1,0 +1,7 @@
+Name:Blood Frenzy
+ManaCost:1 R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumAtt$ +4 | ActivationPhases$ Upkeep->First Strike Damage | SubAbility$ DBDelayed | SpellDescription$ Target attacking or blocking creature gets +4/+0 until end of turn. Destroy that creature at the beginning of the next end step.
+SVar:DBDelayed:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigDestroy | RememberObjects$ Targeted | TriggerDescription$ Destroy that creature at the beginning of the next end step.
+SVar:TrigDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+Oracle:Cast this spell only before the combat damage step.\nTarget attacking or blocking creature gets +4/+0 until end of turn. Destroy that creature at the beginning of the next end step.

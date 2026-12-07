@@ -1,0 +1,12 @@
+Name:Martha Jones
+ManaCost:2 U
+Types:Legendary Creature Human Cleric
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInvestigate | TriggerDescription$ Woman Who Walked the Earth — When Martha Jones enters, investigate.
+SVar:TrigInvestigate:DB$ Investigate
+T:Mode$ Sacrificed | ValidPlayer$ You | ValidCard$ Clue | TriggerZones$ Battlefield | Execute$ TrigUnblock | TriggerDescription$ Whenever you sacrifice a Clue, Martha Jones and up to one other target creature can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature | RememberObjects$ Targeted | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn | SubAbility$ DBSelf
+SVar:DBSelf:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ Martha Jones and up to one other target creature can't be blocked this turn.
+K:Doctor's companion
+Oracle:Woman Who Walked the Earth — When Martha Jones enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\nWhenever you sacrifice a Clue, Martha Jones and up to one other target creature can't be blocked this turn.\nDoctor's companion (You can have two commanders if the other is the Doctor.)

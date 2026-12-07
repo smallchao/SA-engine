@@ -1,0 +1,10 @@
+Name:Choice of Fortunes
+ManaCost:2 U
+Types:Sorcery
+A:SP$ Seek | Num$ 2 | RememberFound$ True | SubAbility$ DBShuffle | SpellDescription$ Seek two cards. You may shuffle them into your library. If you do, seek two cards.
+SVar:DBShuffle:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Library | Shuffle$ True | Optional$ True | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Num$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBForget
+SVar:DBForget:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | StaticAbilities$ NoMax | EffectOwner$ You
+SVar:NoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | EffectZone$ Command | Description$ You have no maximum hand size for the rest of the game.
+Oracle:Seek two cards. You may shuffle them into your library. If you do, seek two cards.\nYou have no maximum hand size for the rest of the game.

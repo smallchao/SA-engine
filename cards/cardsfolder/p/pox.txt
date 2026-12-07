@@ -1,0 +1,16 @@
+Name:Pox
+ManaCost:B B B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose | SubAbility$ DBRepDiscard | SpellDescription$ Each player loses a third of their life, then discards a third of the cards in their hand, then sacrifices a third of the creatures they control of their choice, then sacrifices a third of the lands they control of their choice. Round up each time.
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ XLife
+SVar:XLife:PlayerCountRemembered$LifeTotal/DivideEvenlyUp.3
+SVar:DBRepDiscard:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard | SubAbility$ DBRepCreature
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ XHand | Mode$ TgtChoose
+SVar:XHand:PlayerCountRemembered$CardsInHand/DivideEvenlyUp.3
+SVar:DBRepCreature:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSacCreature | SubAbility$ DBRepLand
+SVar:DBSacCreature:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ XCreature
+SVar:XCreature:Count$Valid Creature.RememberedPlayerCtrl/DivideEvenlyUp.3
+SVar:DBRepLand:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSacLand
+SVar:DBSacLand:DB$ Sacrifice | Defined$ Remembered | SacValid$ Land | Amount$ XLand
+SVar:XLand:Count$Valid Land.RememberedPlayerCtrl/DivideEvenlyUp.3
+Oracle:Each player loses a third of their life, then discards a third of the cards in their hand, then sacrifices a third of the creatures they control of their choice, then sacrifices a third of the lands they control of their choice. Round up each time.

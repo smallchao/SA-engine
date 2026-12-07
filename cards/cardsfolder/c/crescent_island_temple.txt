@@ -1,0 +1,9 @@
+Name:Crescent Island Temple
+ManaCost:3 R
+Types:Legendary Enchantment Shrine
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonk | TriggerDescription$ When Crescent Island Temple enters, for each Shrine you control, create a 1/1 red Monk creature token with prowess.
+SVar:TrigMonk:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_monk_prowess | TokenOwner$ You
+SVar:X:Count$Valid Shrine.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Shrine.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMonk2 | TriggerDescription$ Whenever another Shrine you control enters, create a 1/1 red Monk creature token with prowess.
+SVar:TrigMonk2:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_monk_prowess | TokenOwner$ You
+Oracle:When Crescent Island Temple enters, for each Shrine you control, create a 1/1 red Monk creature token with prowess. (Whenever you cast a noncreature spell, it gets +1/+1 until end of turn.)\nWhenever another Shrine you control enters, create a 1/1 red Monk creature token with prowess.

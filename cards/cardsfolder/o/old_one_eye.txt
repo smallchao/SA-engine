@@ -1,0 +1,13 @@
+Name:Old One Eye
+ManaCost:5 G
+Types:Legendary Creature Tyranid
+PT:6/6
+K:Trample
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+Other | AddKeyword$ Trample | Description$ Other creatures you control have trample.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Old One Eye enters, create a 5/5 green Tyranid creature token.
+SVar:TrigToken:DB$ Token | TokenScript$ g_5_5_tyranid | TokenOwner$ You
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Graveyard | OptionalDecider$ You | Execute$ TrigHeal | TriggerDescription$ Fast Healing — At the beginning of your first main phase, you may discard two cards. If you do, return this card from your graveyard to your hand.
+SVar:TrigHeal:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nOther creatures you control have trample.\nWhen Old One Eye enters, create a 5/5 green Tyranid creature token.\nFast Healing — At the beginning of your first main phase, you may discard two cards. If you do, return this card from your graveyard to your hand.

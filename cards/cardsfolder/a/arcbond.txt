@@ -1,0 +1,8 @@
+Name:Arcbond
+ManaCost:2 R
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | Triggers$ TrigDamaged | Duration$ UntilEndOfTurn | SpellDescription$ Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.
+SVar:TrigDamaged:Mode$ DamageDone | ValidTarget$ Card.IsRemembered | Execute$ DBEachCreature | TriggerZones$ Command | TriggerDescription$ Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.
+SVar:DBEachCreature:DB$ DamageAll | ValidCards$ Creature.!IsRemembered | ValidPlayers$ Player | NumDmg$ Y | DamageSource$ Remembered
+SVar:Y:TriggerCount$DamageAmount
+Oracle:Choose target creature. Whenever that creature is dealt damage this turn, it deals that much damage to each other creature and each player.

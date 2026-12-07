@@ -1,0 +1,11 @@
+Name:Crackling Spellslinger
+ManaCost:3 R R
+Types:Creature Human Wizard
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigEff | TriggerDescription$ When this creature enters, if you cast it, the next instant or sorcery spell you cast this turn has storm.
+SVar:TrigEff:DB$ Effect | StaticAbilities$ STStorm | Triggers$ TrigEnd | Duration$ EndOfTurn
+SVar:STStorm:Mode$ Continuous | Affected$ Instant.YouCtrl,Sorcery.YouCtrl | AffectedZone$ Stack | AddKeyword$ Storm | EffectZone$ Command | Description$ The next instant or sorcery spell you cast this turn has storm.
+SVar:TrigEnd:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Flash\nWhen this creature enters, if you cast it, the next instant or sorcery spell you cast this turn has storm. (When you cast that spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)

@@ -1,0 +1,13 @@
+Name:Tilonalli's Summoner
+ManaCost:1 R
+Types:Creature Human Shaman
+PT:1/1
+K:Ascend
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever this creature attacks, you may pay {X}{R}. If you do, create X 1/1 red Elemental creature tokens that are tapped and attacking. At the beginning of the next end step, exile those tokens unless you have the city's blessing.
+SVar:TrigPay:AB$ Token | Cost$ X R | TokenAmount$ X | TokenScript$ r_1_1_elemental | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ True | RememberTokens$ True | SubAbility$ DBDelay
+SVar:X:Count$xPaid
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigExile | SubAbility$ DBCleanup | TriggerDescription$ Exile those tokens unless you have the city's blessing.
+SVar:TrigExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ B | ConditionSVarCompare$ EQ1
+SVar:B:Count$Blessing.0.1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nWhenever this creature attacks, you may pay {X}{R}. If you do, create X 1/1 red Elemental creature tokens that are tapped and attacking. At the beginning of the next end step, exile those tokens unless you have the city's blessing.

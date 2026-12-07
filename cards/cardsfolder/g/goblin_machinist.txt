@@ -1,0 +1,9 @@
+Name:Goblin Machinist
+ManaCost:4 R
+Types:Creature Goblin
+PT:0/5
+A:AB$ DigUntil | Cost$ 2 R | Valid$ Card.nonLand | FoundDestination$ Library | FoundLibraryPosition$ -1 | RevealedDestination$ Library | RememberFound$ True | SubAbility$ DBPump | SpellDescription$ Reveal cards from the top of your library until you reveal a nonland card. This creature gets +X/+0 until end of turn, where X is that card's mana value. Put the revealed cards on the bottom of your library in any order.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+Oracle:{2}{R}: Reveal cards from the top of your library until you reveal a nonland card. This creature gets +X/+0 until end of turn, where X is that card's mana value. Put the revealed cards on the bottom of your library in any order.

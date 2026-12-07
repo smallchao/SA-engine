@@ -1,0 +1,12 @@
+Name:Silverwing Squadron
+ManaCost:5 W
+Types:Creature Human Knight
+PT:*/*
+K:Flying
+K:Vigilance
+S:Mode$ Continuous | CharacteristicDefining$ True | Affected$ Card.Self | SetPower$ X | SetToughness$ X | Description$ Silverwing Squadron's power and toughness are each equal to the number of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you have.
+SVar:TrigToken:DB$ Token | TokenAmount$ Y | TokenScript$ w_2_2_knight_vigilance | TokenOwner$ You
+SVar:Y:PlayerCountOpponents$Amount
+Oracle:Flying, vigilance\nSilverwing Squadron's power and toughness are each equal to the number of creatures you control.\nWhenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you have.

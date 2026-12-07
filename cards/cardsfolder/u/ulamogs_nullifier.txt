@@ -1,0 +1,13 @@
+Name:Ulamog's Nullifier
+ManaCost:2 U B
+Types:Creature Eldrazi Processor
+Colors:colorless
+PT:2/3
+K:Devoid
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigProcess | TriggerDescription$ When this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, counter target spell.
+SVar:TrigProcess:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 2 | Optional$ True | RememberChanged$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ Counter | ValidTgts$ Card | TargetType$ Spell | TgtPrompt$ Select target spell | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\nFlash\nFlying\nWhen this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, counter target spell.

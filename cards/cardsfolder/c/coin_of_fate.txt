@@ -1,0 +1,11 @@
+Name:Coin of Fate
+ManaCost:1 W
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSurveil | TriggerDescription$ When this artifact enters, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+A:AB$ ChooseCard | Cost$ 3 W T ExileFromGrave<2/Creature> Sac<1/CARDNAME> | Defined$ Player.Opponent | Choices$ Card.ExiledWithSource | ChoiceZone$ Exile | Amount$ 1 | Mandatory$ True | SubAbility$ DBBottom | SpellDescription$ An opponent chooses one of the exiled cards. You put that card on the bottom of your library and return the other to the battlefield tapped. You become the monarch.
+SVar:DBBottom:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Battlefield | Tapped$ True | SubAbility$ DBMonarch
+SVar:DBMonarch:DB$ BecomeMonarch | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:When this artifact enters, surveil 1.\n{3}{W}, {T}, Exile two creature cards from your graveyard, Sacrifice this artifact: An opponent chooses one of the exiled cards. You put that card on the bottom of your library and return the other to the battlefield tapped. You become the monarch.

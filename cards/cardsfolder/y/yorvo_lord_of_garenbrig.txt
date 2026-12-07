@@ -1,0 +1,12 @@
+Name:Yorvo, Lord of Garenbrig
+ManaCost:G G G
+Types:Legendary Creature Giant Noble
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBCounters | Description$ Yorvo enters with four +1/+1 counters on it.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 4 | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Green+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another green creature you control enters, put a +1/+1 counter on Yorvo. Then if that creature's power is greater than Yorvo's power, put another +1/+1 counter on Yorvo.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBExtra
+SVar:DBExtra:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GTY
+SVar:X:TriggeredCard$CardPower
+SVar:Y:Count$CardPower
+Oracle:Yorvo enters with four +1/+1 counters on it.\nWhenever another green creature you control enters, put a +1/+1 counter on Yorvo. Then if that creature's power is greater than Yorvo's power, put another +1/+1 counter on Yorvo.

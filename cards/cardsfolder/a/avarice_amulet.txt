@@ -1,0 +1,10 @@
+Name:Avarice Amulet
+ManaCost:4
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddKeyword$ Vigilance | AddTrigger$ AmuletUpkeep | Description$ Equipped creature gets +2/+0 and has vigilance and "At the beginning of your upkeep, draw a card."
+SVar:AmuletUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ AmuletDraw | TriggerDescription$ At the beginning of your upkeep, draw a card.
+SVar:AmuletDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever equipped creature dies, target opponent gains control of this Equipment.
+SVar:TrigControl:DB$ GainControl | Defined$ Self | ValidTgts$ Opponent | NewController$ Targeted
+K:Equip:2
+Oracle:Equipped creature gets +2/+0 and has vigilance and "At the beginning of your upkeep, draw a card."\nWhenever equipped creature dies, target opponent gains control of this Equipment.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

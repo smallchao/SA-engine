@@ -1,0 +1,9 @@
+Name:Efteekay, Flame of the Kav
+ManaCost:4 R G
+Types:Legendary Creature Kavu Soldier
+PT:4/2
+S:Mode$ ReduceCost | ValidCard$ Kavu.Other | Type$ Spell | Activator$ You | Amount$ 1 | EffectZone$ Command,Battlefield | Description$ Eminence — As long as Efteekay is in the command zone or on the battlefield, other Kavu spells you cast cost {1} less to cast.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Kavu.Other+YouCtrl | Execute$ TrigDmg | TriggerDescription$ Whenever Efteekay or another Kavu you control enters, it deals damage equal to its power to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | DamageSource$ TriggeredCardLKICopy | NumDmg$ X
+SVar:X:TriggeredCard$CardPower
+Oracle:Eminence — As long as Efteekay is in the command zone or on the battlefield, other Kavu spells you cast cost {1} less to cast.\nWhenever Efteekay or another Kavu you control enters, it deals damage equal to its power to target creature.

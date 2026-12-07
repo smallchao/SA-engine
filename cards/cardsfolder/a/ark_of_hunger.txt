@@ -1,0 +1,11 @@
+Name:Ark of Hunger
+ManaCost:2 R W
+Types:Artifact
+T:Mode$ ChangesZoneAll | ValidCards$ Card.YouOwn | Origin$ Graveyard | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and you gain 1 life.
+SVar:TrigDrain:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ Mill | Cost$ T | NumCards$ 1 | RememberMilled$ True | SubAbility$ DBPlay | SpellDescription$ Mill a card. You may play that card this turn.
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ PlayMilled | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:PlayMilled:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | Description$ You may play that card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and you gain 1 life.\n{T}: Mill a card. You may play that card this turn.

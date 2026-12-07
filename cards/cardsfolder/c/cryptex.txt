@@ -1,0 +1,9 @@
+Name:Cryptex
+ManaCost:2
+Types:Artifact
+A:AB$ Mana | Cost$ T CollectEvidence<3> | Produced$ Any | SubAbility$ DBCounter | SpellDescription$ Add one mana of any color. Put an unlock counter on this artifact.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ UNLOCK | CounterNum$ 1
+A:AB$ Surveil | Cost$ Sac<1/CARDNAME> | Amount$ 3 | CheckSVar$ U | SVarCompare$ GE5 | SubAbility$ DBDraw | SpellDescription$ Surveil 3, then draw three cards. Activate only if this artifact has five or more unlock counters on it.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3
+SVar:U:Count$CardCounters.UNLOCK
+Oracle:{T}, Collect evidence 3: Add one mana of any color. Put an unlock counter on this artifact. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)\nSacrifice this artifact: Surveil 3, then draw three cards. Activate only if this artifact has five or more unlock counters on it.

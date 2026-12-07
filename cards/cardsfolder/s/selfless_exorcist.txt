@@ -1,0 +1,9 @@
+Name:Selfless Exorcist
+ManaCost:3 W W
+Types:Creature Human Cleric
+PT:3/4
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDamage | SpellDescription$ Exile target creature card from a graveyard. That card deals damage equal to its power to this creature.
+SVar:DBDamage:DB$ DealDamage | Defined$ Self | DamageSource$ Remembered | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:RememberedLKI$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Exile target creature card from a graveyard. That card deals damage equal to its power to this creature.

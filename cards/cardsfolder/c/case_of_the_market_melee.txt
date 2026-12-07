@@ -1,0 +1,13 @@
+Name:Case of the Market Melee
+ManaCost:1 R
+Types:Enchantment Case
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this Case enters, it deals 1 damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1
+S:Mode$ NoCleanupDamage | ValidCard$ Creature | Description$ Damage isn't removed from creatures during cleanup steps.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsSolved | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigSolve | TriggerDescription$ To solve — Three or more creatures are damaged. (If unsolved, solve at the beginning of your end step.)
+SVar:TrigSolve:DB$ AlterAttribute | Defined$ Self | Attributes$ Solved
+SVar:X:Count$Valid Creature.Damaged
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature | TriggerZones$ Battlefield | IsPresent$ Card.Self+IsSolved | Execute$ TrigAttackDmg | TriggerDescription$ Solved — Whenever you attack with one or more creatures, this Case deals that much damage divided as you choose among any number of targets.
+SVar:TrigAttackDmg:DB$ DealDamage | ValidTgts$ Any | TargetMin$ 1 | TargetMax$ Y | NumDmg$ Y | DividedAsYouChoose$ Y
+SVar:Y:TriggeredAttackers$Valid Creature
+Oracle:When this Case enters, it deals 1 damage to any target.\nDamage isn't removed from creatures during cleanup steps.\nTo solve — Three or more creatures are damaged.\nSolved — Whenever you attack with one or more creatures, this Case deals that much damage divided as you choose among any number of targets.

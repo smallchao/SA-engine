@@ -1,0 +1,10 @@
+Name:Secure Detention
+ManaCost:3 W
+Types:Enchantment Aura
+K:Enchant:Artifact,Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this Aura enters, create a 1/1 white Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_soldier | TokenOwner$ You
+S:Mode$ CantAttack | ValidCard$ Permanent.EnchantedBy | Description$ Enchanted permanent can't attack or block, and its activated abilities can't be activated.
+S:Mode$ CantBlock | ValidCard$ Permanent.EnchantedBy | Secondary$ True
+S:Mode$ CantBeActivated | ValidCard$ Permanent.EnchantedBy | ValidSA$ Activated | Secondary$ True
+Oracle:Enchant artifact or creature\nWhen this Aura enters, create a 1/1 white Soldier creature token.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated.

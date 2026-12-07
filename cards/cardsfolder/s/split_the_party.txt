@@ -1,0 +1,7 @@
+Name:Split the Party
+ManaCost:3 U U
+Types:Sorcery
+A:SP$ ChooseCard | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ You | Choices$ Creature.TargetedPlayerCtrl | Amount$ X | Mandatory$ True | SubAbility$ DBBounce | SpellDescription$ Choose target player. Return half the creatures they control to their owner's hand, rounded up.
+SVar:DBBounce:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Battlefield | Destination$ Hand
+SVar:X:Count$Valid Creature.TargetedPlayerCtrl/HalfUp
+Oracle:Choose target player. Return half the creatures they control to their owner's hand, rounded up.

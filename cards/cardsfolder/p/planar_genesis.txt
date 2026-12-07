@@ -1,0 +1,10 @@
+Name:Planar Genesis
+ManaCost:G U
+Types:Instant
+A:SP$ Dig | DigNum$ 4 | ChangeNum$ 1 | ChangeValid$ Land | DestinationZone$ Battlefield | Tapped$ True | Optional$ True | RememberChanged$ True | DestinationZone2$ Library | LibraryPosition2$ 0 | SubAbility$ DBCheck | SpellDescription$ Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.
+SVar:DBCheck:DB$ Branch | BranchConditionSVar$ PutLand | BranchConditionSVarCompare$ EQ1 | TrueSubAbility$ DBBottom3 | FalseSubAbility$ DBHand4
+SVar:PutLand:Count$RememberedSize
+SVar:DBBottom3:DB$ Dig | DigNum$ 3 | ChangeNum$ 0 | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBHand4:DB$ Dig | DigNum$ 4 | ChangeNum$ 1 | DestinationZone$ Hand | Optional$ False | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.

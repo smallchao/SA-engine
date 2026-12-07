@@ -1,0 +1,8 @@
+Name:Key to the City
+ManaCost:2
+Types:Artifact
+A:AB$ Effect | Cost$ T Discard<1/Card> | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ Up to one target creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Up to one target creature can't be blocked this turn.
+T:Mode$ Untaps | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ Whenever this artifact becomes untapped, you may pay {2}. If you do, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:{T}, Discard a card: Up to one target creature can't be blocked this turn.\nWhenever this artifact becomes untapped, you may pay {2}. If you do, draw a card.

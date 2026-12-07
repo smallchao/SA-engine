@@ -1,0 +1,12 @@
+Name:Celestine Cave Witch
+ManaCost:3 B
+Types:Creature Human Warlock
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInsects | TriggerDescription$ When Celestine Cave Witch enters, create two 1/1 black Insect creature tokens.
+SVar:TrigInsects:DB$ Token | TokenAmount$ 2 | TokenScript$ b_1_1_insect
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever Celestine Cave Witch attacks, you may sacrifice an Insect. When you do, curse defending player.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Insect | Amount$ 1 | Optional$ True | RememberSacrificed$ True | SubAbility$ DBRefl
+SVar:DBRefl:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBCurse | SubAbility$ DBCleanup | TriggerDescription$ When you do, curse defending player.
+SVar:DBCurse:DB$ Token | TokenScript$ b_e_curse_aura | AttachedTo$ TriggeredDefendingPlayer
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Celestine Cave Witch enters, create two 1/1 black Insect creature tokens.\nWhenever Celestine Cave Witch attacks, you may sacrifice an Insect. When you do, curse defending player. (Create a black Aura Curse enchantment token that's attached to that player. It has enchant player and "At the beginning of your upkeep, you lose 1 life.")

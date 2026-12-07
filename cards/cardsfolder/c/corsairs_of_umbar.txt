@@ -1,0 +1,9 @@
+Name:Corsairs of Umbar
+ManaCost:3 U
+Types:Creature Human Pirate
+PT:3/3
+A:AB$ Effect | Cost$ 2 U | ValidTgts$ Goblin,Orc,Pirate | TgtPrompt$ Select target Goblin, Orc, or Pirate | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ Target Goblin, Orc, or Pirate can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target Goblin, Orc, or Pirate can't be blocked this turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigAmass | TriggerDescription$ Whenever this creature deals combat damage to a player, amass Orcs 3.
+SVar:TrigAmass:DB$ Amass | Type$ Orc | Num$ 3
+Oracle:{2}{U}: Target Goblin, Orc, or Pirate can't be blocked this turn.\nWhenever this creature deals combat damage to a player, amass Orcs 3. (Put three +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)

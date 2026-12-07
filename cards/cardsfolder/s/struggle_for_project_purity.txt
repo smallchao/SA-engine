@@ -1,0 +1,16 @@
+Name:Struggle for Project Purity
+ManaCost:3 U
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Brotherhood,Enclave | SpellDescription$ As this enchantment enters, choose Brotherhood or Enclave.
+SVar:Brotherhood:DB$ Pump | Defined$ Self | SpellDescription$ Brotherhood -- At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way.
+SVar:Enclave:DB$ Pump | Defined$ Self | SpellDescription$ Enclave -- Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeBrotherhood | Execute$ TrigDraw | TriggerDescription$ Brotherhood -- At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way.
+SVar:TrigDraw:DB$ Draw | Defined$ Player.Opponent | NumCards$ 1 | RememberDrawn$ True | SubAbility$ DBDrawYou
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ Z | SubAbility$ DBCleanup
+SVar:Z:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ AttackersDeclared | AttackedTarget$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeEnclave | Execute$ TrigRad | TriggerDescription$ Enclave -- Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters.
+SVar:TrigRad:DB$ Radiation | Defined$ TriggeredAttackingPlayer | Num$ N
+SVar:N:TriggeredAttackers$Amount/Twice
+Oracle:As this enchantment enters, choose Brotherhood or Enclave.\n• Brotherhood — At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way.\n• Enclave — Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters.

@@ -1,0 +1,11 @@
+Name:Ignite the Future
+ManaCost:3 R
+Types:Sorcery
+A:SP$ Dig | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffectFree | SpellDescription$ Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.
+SVar:DBEffectFree:DB$ Effect | StaticAbilities$ STFree | RememberObjects$ Remembered | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | ConditionDefined$ Self | ConditionPresent$ Card.wasCastFromYourGraveyard | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay | RememberObjects$ Remembered | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | ConditionDefined$ Self | ConditionPresent$ Card.!wasCastFromYourGraveyard | SubAbility$ DBCleanup
+SVar:STFree:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the end of your next turn, you may play those cards without paying their mana costs.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the end of your next turn, you may play those cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Flashback:7 R
+Oracle:Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.\nFlashback {7}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

@@ -1,0 +1,11 @@
+Name:Whippoorwill
+ManaCost:G
+Types:Creature Bird
+PT:1/1
+A:AB$ Effect | Cost$ G G T | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STNoRegen,STNoPrev,STNoRedir | Triggers$ TrigDie | SpellDescription$ Target creature can't be regenerated this turn. Damage that would be dealt to that creature this turn can't be prevented or dealt instead to another permanent or player. When the creature dies this turn, exile the creature.
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Card.IsRemembered
+SVar:STNoPrev:Mode$ CantPreventDamage | Affected$ Card.IsRemembered
+SVar:STNoRedir:Mode$ Continuous | Affected$ Card.IsRemembered | AddKeyword$ Damage that would be dealt to CARDNAME can't be redirected.
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile
+Oracle:{G}{G}, {T}: Target creature can't be regenerated this turn. Damage that would be dealt to that creature this turn can't be prevented or dealt instead to another permanent or player. When the creature dies this turn, exile the creature.

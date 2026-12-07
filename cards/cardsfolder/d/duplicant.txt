@@ -1,0 +1,10 @@
+Name:Duplicant
+ManaCost:6
+Types:Artifact Creature Shapeshifter
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Imprint — When this creature enters, you may exile target nontoken creature.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.nonToken | TgtPrompt$ Select target nontoken creature | Origin$ Battlefield | Destination$ Exile | Imprint$ True
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | SetToughness$ Y | AddType$ ImprintedCreatureType | IsPresent$ Creature.IsImprinted | PresentZone$ Exile | Description$ As long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it. It's still a Shapeshifter.
+SVar:X:Imprinted$CardPower
+SVar:Y:Imprinted$CardToughness
+Oracle:Imprint — When this creature enters, you may exile target nontoken creature.\nAs long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it. It's still a Shapeshifter.

@@ -1,0 +1,9 @@
+Name:Callous Oppressor
+ManaCost:1 U U
+Types:Creature Octopus
+PT:1/2
+K:You may choose not to untap CARDNAME during your untap step.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseCT | Description$ As this creature enters, an opponent chooses a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ Player.Opponent | Type$ Creature
+A:AB$ GainControl | Cost$ T | ValidTgts$ Creature.IsNotChosenType | TgtPrompt$ Select target creature that isn't of the chosen type | LoseControl$ Untap,LeavesPlay | SpellDescription$ Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped.
+Oracle:You may choose not to untap this creature during your untap step.\nAs this creature enters, an opponent chooses a creature type.\n{T}: Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped.

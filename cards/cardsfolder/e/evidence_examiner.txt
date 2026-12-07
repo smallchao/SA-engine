@@ -1,0 +1,10 @@
+Name:Evidence Examiner
+ManaCost:G U
+Types:Creature Merfolk Detective
+PT:2/2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCollect | TriggerDescription$ At the beginning of combat on your turn, you may collect evidence 4.
+SVar:TrigCollect:AB$ ImmediateTrigger | Cost$ CollectEvidence<4> | Execute$ DBNone
+SVar:DBNone:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ CollectEvidence | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigInvestigate | TriggerDescription$ Whenever you collect evidence, investigate.
+SVar:TrigInvestigate:DB$ Investigate
+Oracle:At the beginning of combat on your turn, you may collect evidence 4. (Exile cards with total mana value 4 or greater from your graveyard.)\nWhenever you collect evidence, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")

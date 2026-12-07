@@ -1,0 +1,11 @@
+Name:Paladin of Atonement
+ManaCost:1 W
+Types:Creature Vampire Knight
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ At the beginning of each upkeep, if you lost life last turn, put a +1/+1 counter on this creature.
+SVar:X:PlayerCountPropertyYou$LifeLostLastTurn
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature dies, you gain life equal to its toughness.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:Y:TriggeredCard$CardToughness
+Oracle:At the beginning of each upkeep, if you lost life last turn, put a +1/+1 counter on this creature.\nWhen this creature dies, you gain life equal to its toughness.

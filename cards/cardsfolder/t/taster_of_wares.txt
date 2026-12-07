@@ -1,0 +1,12 @@
+Name:Taster of Wares
+ManaCost:2 B
+Types:Creature Goblin Warlock
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, target opponent reveals X cards from their hand, where X is the number of Goblins you control. You choose one of those cards. That player exiles it. If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell.
+SVar:TrigChoose:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ Targeted | Choices$ Card.OwnedBy Targeted | ChoiceZone$ Hand | Amount$ X | RememberChosen$ True | SubAbility$ DBExile
+SVar:X:Count$Valid Goblin.YouCtrl
+SVar:DBExile:DB$ ChooseCard | Defined$ You | DefinedCards$ Remembered | ChoiceZone$ Hand | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBDoExile
+SVar:DBDoExile:DB$ ChangeZone | Defined$ Imprinted | Origin$ Hand | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ Continuous | Affected$ Instant.IsImprinted,Sorcery.IsImprinted | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreType$ True | Description$ If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell.
+Oracle:When this creature enters, target opponent reveals X cards from their hand, where X is the number of Goblins you control. You choose one of those cards. That player exiles it. If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell.

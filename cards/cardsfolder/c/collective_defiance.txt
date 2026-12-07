@@ -1,0 +1,12 @@
+Name:Collective Defiance
+ManaCost:1 R R
+Types:Sorcery
+K:Escalate:1
+A:SP$ Charm | Choices$ DBDiscard,DBDamage,DBBurn | CharmNum$ 3 | MinCharmNum$ 1
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Player | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Target player discards all the cards in their hand, then draws that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 4 | SpellDescription$ CARDNAME deals 4 damage to target creature.
+SVar:DBBurn:DB$ DealDamage | ValidTgts$ Opponent,Planeswalker | TgtPrompt$ Select target opponent or planeswalker | NumDmg$ 3 | SpellDescription$ CARDNAME deals 3 damage to target opponent or planeswalker.
+Oracle:Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player discards all the cards in their hand, then draws that many cards.\n• Collective Defiance deals 4 damage to target creature.\n• Collective Defiance deals 3 damage to target opponent or planeswalker.

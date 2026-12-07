@@ -1,0 +1,13 @@
+Name:Overencumbered
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Player.Opponent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigClue | TriggerDescription$ When this Aura enters, enchanted opponent creates a Clue token, a Food token, and a Junk token.
+SVar:TrigClue:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_clue_draw | TokenOwner$ EnchantedPlayer | SubAbility$ DBFood
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ EnchantedPlayer | SubAbility$ DBJunk
+SVar:DBJunk:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_junk | TokenOwner$ EnchantedPlayer
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigTax | TriggerDescription$ At the beginning of combat on enchanted opponent's turn, that player may pay {1} for each artifact they control. If they don't, creatures can't attack this combat.
+SVar:TrigTax:DB$ Effect | StaticAbilities$ STNoAttack | Duration$ UntilEndOfCombat | UnlessCost$ X | UnlessPayer$ TriggeredPlayer
+SVar:STNoAttack:Mode$ CantAttack | ValidCard$ Creature | EffectZone$ Command | Description$ Creatures can't attack this combat.
+SVar:X:Count$Valid Artifact.EnchantedPlayerCtrl
+Oracle:Enchant opponent\nWhen this Aura enters, enchanted opponent creates a Clue token, a Food token, and a Junk token.\nAt the beginning of combat on enchanted opponent's turn, that player may pay {1} for each artifact they control. If they don't, creatures can't attack this combat.

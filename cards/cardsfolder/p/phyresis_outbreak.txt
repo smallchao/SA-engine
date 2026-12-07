@@ -1,0 +1,8 @@
+Name:Phyresis Outbreak
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Poison | Defined$ Player.Opponent | Num$ 1 | SubAbility$ DBRepeat | SpellDescription$ Each opponent gets a poison counter. Then each creature your opponents control gets -1/-1 until end of turn for each poison counter its controller has.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.RememberedPlayerCtrl | NumAtt$ -X | NumDef$ -X
+SVar:X:PlayerCountRemembered$Counters.POISON
+Oracle:Each opponent gets a poison counter. Then each creature your opponents control gets -1/-1 until end of turn for each poison counter its controller has.

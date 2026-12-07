@@ -1,0 +1,10 @@
+Name:A-Precipitous Drop
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigVenture | TriggerDescription$ When this Aura enters, venture into the dungeon.
+SVar:TrigVenture:DB$ Venture
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ -2 | AddToughness$ -2 | CheckSVar$ Done | SVarCompare$ EQ0 | Description$ Enchanted creature gets -2/-2. It gets -5/-5 instead as long as you've completed a dungeon.
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ -5 | AddToughness$ -5 | CheckSVar$ Done | SVarCompare$ GE1 | Description$ It gets -5/-5 instead as long as you've completed a dungeon.
+SVar:Done:DungeonsCompleted$Amount
+Oracle:Enchant creature\nWhen Precipitous Drop enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nEnchanted creature gets -2/-2. It gets -5/-5 instead as long as you've completed a dungeon.

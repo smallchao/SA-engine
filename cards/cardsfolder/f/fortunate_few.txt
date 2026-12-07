@@ -1,0 +1,8 @@
+Name:Fortunate Few
+ManaCost:3 W W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBChoose | SubAbility$ DBDestroy | SpellDescription$ Choose a nonland permanent you don't control, then each other player chooses a nonland permanent they don't control that hasn't been chosen this way. Destroy all other nonland permanents.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Permanent.nonLand+!RememberedPlayerCtrl+!IsImprinted | ChoiceZone$ Battlefield | ImprintChosen$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Permanent.nonLand+!IsImprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Choose a nonland permanent you don't control, then each other player chooses a nonland permanent they don't control that hasn't been chosen this way. Destroy all other nonland permanents.

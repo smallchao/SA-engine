@@ -1,0 +1,9 @@
+Name:Shield Dancer
+ManaCost:2 W
+Types:Creature Human Rebel
+PT:1/3
+A:AB$ Effect | Cost$ 2 W | ValidTgts$ Creature.attacking | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Card.OriginalHost | IsCombat$ True | ReplaceWith$ DBRedirect | Description$ The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ ReplacedSource | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{2}{W}: The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.

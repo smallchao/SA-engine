@@ -1,0 +1,8 @@
+Name:Electropotence
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever a creature you control enters, you may pay {2}{R}. If you do, that creature deals damage equal to its power to any target.
+SVar:TrigDamage:AB$ ImmediateTrigger | Cost$ 2 R | Execute$ DBDamage | TriggerDescription$ When you do, that creature deals damage equal to its power to any target.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | DamageSource$ TriggeredCard | NumDmg$ X
+SVar:X:TriggeredCard$CardPower
+Oracle:Whenever a creature you control enters, you may pay {2}{R}. If you do, that creature deals damage equal to its power to any target.

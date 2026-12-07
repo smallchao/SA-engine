@@ -1,0 +1,11 @@
+Name:Assembled Alphas
+ManaCost:5 R
+Types:Creature Wolf
+PT:5/5
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | TriggerZones$ Battlefield | Execute$ TrigDmgA | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature and 3 damage to that creature's controller.
+SVar:TrigDmgA:DB$ DealDamage | Defined$ TriggeredAttacker | NumDmg$ 3 | SubAbility$ DBDmgAC
+SVar:DBDmgAC:DB$ DealDamage | Defined$ TriggeredAttackerController | NumDmg$ 3
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDmgB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature and 3 damage to that creature's controller.
+SVar:TrigDmgB:DB$ DealDamage | Defined$ TriggeredBlocker | NumDmg$ 3 | SubAbility$ DBDmgBC
+SVar:DBDmgBC:DB$ DealDamage | Defined$ TriggeredBlockerController | NumDmg$ 3
+Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature and 3 damage to that creature's controller.

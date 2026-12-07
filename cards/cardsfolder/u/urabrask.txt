@@ -1,0 +1,29 @@
+Name:Urabrask
+ManaCost:2 R R
+Types:Legendary Creature Phyrexian Praetor
+PT:4/4
+K:First Strike
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you cast an instant or sorcery spell, CARDNAME deals 1 damage to target opponent. Add {R}.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumDmg$ 1 | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ R
+A:AB$ ChangeZone | Cost$ R | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SorcerySpeed$ True | CheckSVar$ X | SVarCompare$ GE3 | SubAbility$ DBReturn | SpellDescription$ Exile CARDNAME, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or sorcery spells this turn.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+SVar:X:Count$ThisTurnCast_Instant,Sorcery+YouCtrl
+AlternateMode:DoubleFaced
+Oracle:First strike\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target opponent. Add {R}.\n{R}: Exile Urabrask, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or sorcery spells this turn.
+ALTERNATE
+Name:The Great Work
+ManaCost:no cost
+Types:Enchantment Saga
+Colors:red
+K:Chapter:3:DBDmg,DBTreasure,DBCast
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumDmg$ 3 | SubAbility$ DBDmgAll | SpellDescription$ This Saga deals 3 damage to target opponent and each creature they control.
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.ControlledBy Targeted | NumDmg$ 3
+SVar:DBTreasure:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create three Treasure tokens.
+SVar:DBCast:DB$ Effect | StaticAbilities$ STCast | ReplacementEffects$ REExile | SubAbility$ DBExileSelf | SpellDescription$ Until end of turn, you may cast instant and sorcery spells from any graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this Saga, then return it to the battlefield (front face up).
+SVar:STCast:Mode$ Continuous | Affected$ Instant,Sorcery | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Command | Description$ Until end of turn, you may cast instant and sorcery spells from any graveyard.
+SVar:REExile:Event$ Moved | ValidCard$ Instant.wasCastFromGraveyardByYou,Sorcery.wasCastFromGraveyardByYou | Destination$ Graveyard | ReplaceWith$ DBExileSpell | EffectZone$ Command | Description$ If a spell cast this way would be put into a graveyard, exile it instead.
+SVar:DBExileSpell:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturnFront
+SVar:DBReturnFront:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — This Saga deals 3 damage to target opponent and each creature they control.\nII — Create three Treasure tokens.\nIII — Until end of turn, you may cast instant and sorcery spells from any graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this Saga, then return it to the battlefield (front face up).

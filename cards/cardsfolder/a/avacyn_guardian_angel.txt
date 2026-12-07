@@ -1,0 +1,13 @@
+Name:Avacyn, Guardian Angel
+ManaCost:2 W W W
+Types:Legendary Creature Angel
+PT:5/4
+K:Flying
+K:Vigilance
+A:AB$ ChooseColor | Cost$ 1 W | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | SubAbility$ DBEffect1 | SpellDescription$ Prevent all damage that would be dealt to another target creature this turn by sources of the color of your choice.
+SVar:DBEffect1:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrevent1
+SVar:RPrevent1:Event$ DamageDone | ValidTarget$ Card.IsRemembered | ValidSource$ Card.AnyChosenColor | Prevent$ True | Description$ Prevent all damage that would be dealt to another target creature this turn by sources of the color of your choice.
+A:AB$ ChooseColor | Cost$ 5 W W | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | SubAbility$ DBEffect2 | SpellDescription$ Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice.
+SVar:DBEffect2:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrevent2
+SVar:RPrevent2:Event$ DamageDone | ValidTarget$ Card.IsRemembered,Player.IsRemembered | ValidSource$ Card.AnyChosenColor | Prevent$ True | Description$ Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice.
+Oracle:Flying, vigilance\n{1}{W}: Prevent all damage that would be dealt to another target creature this turn by sources of the color of your choice.\n{5}{W}{W}: Prevent all damage that would be dealt to target player or planeswalker this turn by sources of the color of your choice.

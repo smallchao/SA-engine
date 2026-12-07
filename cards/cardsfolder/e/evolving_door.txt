@@ -1,0 +1,8 @@
+Name:Evolving Door
+ManaCost:2 G
+Types:Artifact
+A:AB$ ChangeZone | Cost$ 1 T Sac<1/Creature> | SorcerySpeed$ True | Origin$ Library | Destination$ Exile | ChangeType$ Creature.numColorsEQX | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Count the colors of the sacrificed creature, then search your library for a creature card that's exactly that many colors plus one. Exile that card, then shuffle. You may cast the exiled card. Activate only as a sorcery.
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:SacrificedLKI$CardNumColors/Plus.1
+Oracle:{1}, {T}, Sacrifice a creature: Count the colors of the sacrificed creature, then search your library for a creature card that's exactly that many colors plus one. Exile that card, then shuffle. You may cast the exiled card. Activate only as a sorcery.

@@ -1,0 +1,11 @@
+Name:Mjölnir, Hammer of Thor
+ManaCost:3 R
+Types:Legendary Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Mjölnir enters, it deals 4 damage to up to one target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ 4
+R:Event$ DamageDone | ValidSource$ Creature.EquippedBy | ReplaceWith$ DBDouble | ActiveZones$ Battlefield | Description$ Double all damage equipped creature would deal.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+K:Equip:1:Creature.Worthy:worthy creature
+A:AB$ DamageAll | Cost$ 2 R Discard<1/CARDNAME> | ActivationZone$ Hand | ValidCards$ Creature | NumDmg$ 2 | SpellDescription$ It deals 2 damage to each creature.
+Oracle:When Mjölnir enters, it deals 4 damage to up to one target creature.\nDouble all damage equipped creature would deal.\nEquip worthy {1} (A creature is worthy if it's a legendary non-Villain that's red and/or white.)\n{2}{R}, Discard this card: It deals 2 damage to each creature.

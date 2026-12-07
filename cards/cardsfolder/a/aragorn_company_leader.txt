@@ -1,0 +1,9 @@
+Name:Aragorn, Company Leader
+ManaCost:1 G W
+Types:Legendary Creature Human Ranger
+PT:3/3
+T:Mode$ RingTemptsYou | ValidCard$ Card.Other | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever the Ring tempts you, if you chose a creature other than Aragorn as your Ring-bearer, put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on Aragorn.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ First Strike,Vigilance,Deathtouch,Lifelink | CounterNum$ 1
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | ValidSource$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you put one or more counters on Aragorn, put one of each of those kinds of counters on up to one other target creature.
+SVar:TrigCopy:DB$ PutCounter | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TriggeredCounterMap$ True | CounterMapValues$ 1
+Oracle:Whenever the Ring tempts you, if you chose a creature other than Aragorn as your Ring-bearer, put your choice of a counter from among first strike, vigilance, deathtouch, and lifelink on Aragorn.\nWhenever you put one or more counters on Aragorn, put one of each of those kinds of counters on up to one other target creature.

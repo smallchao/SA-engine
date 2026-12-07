@@ -1,0 +1,9 @@
+Name:Mistmoon Griffin
+ManaCost:3 W
+Types:Creature Griffin
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile it, then return the top creature card of your graveyard to the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.TopGraveyardCreature+YouOwn | ChangeNum$ 1
+Oracle:Flying\nWhen this creature dies, exile it, then return the top creature card of your graveyard to the battlefield.

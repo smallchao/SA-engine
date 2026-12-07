@@ -1,0 +1,13 @@
+Name:Lost Mine of Phandelver
+ManaCost:no cost
+Types:Dungeon
+K:Dungeon:CaveEntrance,GoblinLair,MineTunnels,Storeroom,DarkPool,FungiCavern,TempleOfDumathoin
+SVar:CaveEntrance:DB$ Scry | RoomName$ Cave Entrance | ScryNum$ 1 | NextRoom$ GoblinLair,MineTunnels
+SVar:GoblinLair:DB$ Token | RoomName$ Goblin Lair | TokenScript$ r_1_1_goblin | NextRoom$ Storeroom,DarkPool
+SVar:MineTunnels:DB$ Token | RoomName$ Mine Tunnels | TokenScript$ c_a_treasure_sac | NextRoom$ DarkPool,FungiCavern
+SVar:Storeroom:DB$ PutCounter | RoomName$ Storeroom | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1 | NextRoom$ TempleOfDumathoin
+SVar:DarkPool:DB$ LoseLife | RoomName$ Dark Pool | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBDarkPoolGain | NextRoom$ TempleOfDumathoin
+SVar:DBDarkPoolGain:DB$ GainLife | LifeAmount$ 1
+SVar:FungiCavern:DB$ Pump | RoomName$ Fungi Cavern | ValidTgts$ Creature | NumAtt$ -4 | Duration$ UntilYourNextTurn | NextRoom$ TempleOfDumathoin
+SVar:TempleOfDumathoin:DB$ Draw | RoomName$ Temple of Dumathoin | NumCards$ 1
+Oracle:

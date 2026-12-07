@@ -1,0 +1,10 @@
+Name:Zealot il-Vec
+ManaCost:2 W
+Types:Creature Human Rebel
+PT:1/1
+K:Shadow
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may have it deal 1 damage to target creature. If you do, prevent all combat damage this creature would deal this turn.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 1 | SubAbility$ DBPrev
+SVar:DBPrev:DB$ Effect | RememberObjects$ Self | ReplacementEffects$ RPrev | Duration$ UntilEndOfTurn
+SVar:RPrev:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage this creature would deal this turn.
+Oracle:Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks and isn't blocked, you may have it deal 1 damage to target creature. If you do, prevent all combat damage this creature would deal this turn.

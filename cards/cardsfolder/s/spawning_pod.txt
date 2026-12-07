@@ -1,0 +1,9 @@
+Name:Spawning Pod
+ManaCost:2 G
+Types:Artifact
+A:AB$ Seek | Cost$ 1 T Sac<1/Creature> | Type$ Creature.cmcEQX | Num$ 1 | RememberFound$ True | SorcerySpeed$ True | SubAbility$ DBPut | SpellDescription$ Seek a creature card with mana value equal to 1 plus the sacrificed creature's mana value and put that card onto the battlefield. That creature is a Phyrexian in addition to its other types. Activate only as a sorcery.
+SVar:X:Sacrificed$CardManaCost/Plus.1
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBPhyr
+SVar:DBPhyr:DB$ Animate | Defined$ Remembered | Types$ Phyrexian | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}, {T}, Sacrifice a creature: Seek a creature card with mana value equal to 1 plus the sacrificed creature's mana value and put that card onto the battlefield. That creature is a Phyrexian in addition to its other types. Activate only as a sorcery.

@@ -1,0 +1,17 @@
+Name:Caves of Chaos Adventurer
+ManaCost:3 R
+Types:Creature Human Barbarian
+PT:5/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever this creature attacks, exile the top card of your library. If you've completed a dungeon, you may play that card this turn without paying its mana cost. Otherwise, you may play that card this turn.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | Optional$ False | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ Done | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBPlayFree | FalseSubAbility$ DBPlayNormal
+SVar:Done:DungeonsCompleted$Amount
+SVar:DBPlayFree:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STFree | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STFree:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayWithoutManaCost$ True | EffectZone$ Command
+SVar:DBPlayNormal:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STNorm | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STNorm:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen this creature enters, you take the initiative.\nWhenever this creature attacks, exile the top card of your library. If you've completed a dungeon, you may play that card this turn without paying its mana cost. Otherwise, you may play that card this turn.

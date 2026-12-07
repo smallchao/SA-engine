@@ -1,0 +1,11 @@
+Name:Harnessed Lightning
+ManaCost:1 R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBEnergy | SpellDescription$ Choose target creature. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. CARDNAME deals that much damage to that creature.
+SVar:DBEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 3 | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ E | SubAbility$ DBPay
+SVar:DBPay:DB$ RemoveCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ N | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ ParentTarget | NumDmg$ N
+SVar:E:Count$YourCountersENERGY
+SVar:N:Count$ChosenNumber
+Oracle:Choose target creature. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Harnessed Lightning deals that much damage to that creature.

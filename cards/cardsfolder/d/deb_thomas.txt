@@ -1,0 +1,10 @@
+Name:Deb Thomas
+ManaCost:3 R
+Types:Legendary Planeswalker Deb
+Loyalty:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Employee+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLoyalty | TriggerDescription$ Whenever an Employee enters under your control, put a loyalty counter on Deb Thomas.
+SVar:TrigLoyalty:DB$ PutCounter | Defined$ Self | CounterType$ LOYALTY | CounterNum$ 1
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ r_1_1_employee | TokenOwner$ You | SpellDescription$ Create a 1/1 red Employee creature token.
+A:AB$ PumpAll | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidCards$ Creature.Employee+YouCtrl,Creature.Dog+YouCtrl | NumAtt$ +X | SpellDescription$ Employees and Dogs you control get +X/+0 until end of turn.
+SVar:X:Count$xPaid
+Oracle:Whenever an Employee enters under your control, put a loyalty counter on Deb Thomas.\n[+1]: Create a 1/1 red Employee creature token.\n[−X]: Employees and Dogs you control get +X/+0 until end of turn.

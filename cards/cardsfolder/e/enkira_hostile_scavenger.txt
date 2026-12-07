@@ -1,0 +1,10 @@
+Name:Enkira, Hostile Scavenger
+ManaCost:3 B G
+Types:Legendary Creature Human Warrior
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Enkira, Hostile Scavenger enters, create two Walker tokens. (They're 2/2 black Zombie creatures.)
+SVar:TrigToken:DB$ Token | TokenAmount$ 2 | TokenScript$ b_2_2_zombie_walker | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ CARDNAME must be blocked if able. | IsPresent$ Card.Self+equipped | Description$ As long as Enkira is equipped, it must be blocked if able.
+T:Mode$ AttackersDeclared | ValidAttackers$ Card.Self | AttackingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Zombie.attacking | PresentCompare$ GE2 | Execute$ TrigIndestructible | TriggerDescription$ Whenever Enkira and at least two Zombies attack, Enkira gains indestructible until end of turn.
+SVar:TrigIndestructible:DB$ Pump | Defined$ Self | KW$ Indestructible
+Oracle:When Enkira, Hostile Scavenger enters, create two Walker tokens. (They're 2/2 black Zombie creatures.)\nAs long as Enkira is equipped, it must be blocked if able.\nWhenever Enkira and at least two Zombies attack, Enkira gains indestructible until end of turn.

@@ -1,0 +1,12 @@
+Name:Giggling Skitterspike
+ManaCost:4
+Types:Artifact Creature Toy
+PT:1/1
+K:Indestructible
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDmg | Secondary$ True | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Spell | Execute$ TrigDmg | Secondary$ True | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:Count$CardPower
+A:AB$ PutCounter | Cost$ 5 | Monstrosity$ 5 | SpellDescription$ Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)
+Oracle:Indestructible\nWhenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.\n{5}: Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)

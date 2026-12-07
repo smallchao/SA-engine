@@ -1,0 +1,10 @@
+Name:Shadowheart, Cleric of Order
+ManaCost:1 W B
+Types:Legendary Creature Human Elf Cleric
+PT:4/4
+K:Deathtouch
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPing | TriggerDescription$ At the beginning of your end step, Shadowheart, Cleric of Order deals 1 damage to each player.
+SVar:TrigPing:DB$ DealDamage | Defined$ Player | NumDmg$ 1
+T:Mode$ LifeLost | ValidPlayer$ You | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigKnight | TriggerDescription$ Whenever you lose life during your turn, create a 2/2 white Knight creature token.
+SVar:TrigKnight:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_knight | TokenOwner$ You
+Oracle:Deathtouch\nAt the beginning of your end step, Shadowheart, Cleric of Order deals 1 damage to each player.\nWhenever you lose life during your turn, create a 2/2 white Knight creature token.

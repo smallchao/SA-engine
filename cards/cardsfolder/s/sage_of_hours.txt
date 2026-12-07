@@ -1,0 +1,9 @@
+Name:Sage of Hours
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:1/1
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ AddTurn | Cost$ SubCounter<All/P1P1> | NumTurns$ X | SpellDescription$ For each five counters removed this way, take an extra turn after this one.
+SVar:X:Count$xPaid/DivideEvenlyDown.5
+Oracle:Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.\nRemove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one.

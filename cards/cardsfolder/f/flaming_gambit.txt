@@ -1,0 +1,10 @@
+Name:Flaming Gambit
+ManaCost:X R
+Types:Instant
+A:SP$ ChooseCard | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | Defined$ TargetedOrController | Choices$ Creature.ControlledBy TargetedOrController | ChoiceZone$ Battlefield | SubAbility$ DBHitCreature | SpellDescription$ CARDNAME deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have CARDNAME deal that damage to it instead.
+SVar:DBHitCreature:DB$ DealDamage | Defined$ ChosenCard | NumDmg$ X | ConditionDefined$ ChosenCard | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBHitTarget
+SVar:DBHitTarget:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | ConditionDefined$ ChosenCard | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearChosenCard$ True
+SVar:X:Count$xPaid
+K:Flashback:X R R
+Oracle:Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead.\nFlashback {X}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

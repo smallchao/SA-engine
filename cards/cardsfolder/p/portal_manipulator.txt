@@ -1,0 +1,10 @@
+Name:Portal Manipulator
+ManaCost:2 WU WU
+Types:Creature Human Wizard
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Phase$ Declare Attackers | Execute$ TrigPlayer | TriggerDescription$ When this creature enters during the declare attackers step, choose target player and any number of target attacking creatures their opponents control. Those creatures are now attacking that player.
+SVar:TrigPlayer:DB$ Pump | ValidTgts$ Player | TgtPrompt$ Select target player | SubAbility$ DBChange
+SVar:Tgts:Count$Valid Creature.attacking
+SVar:DBChange:DB$ ChangeCombatants | ValidTgts$ Creature.attacking+ControlledBy Player.OpponentOf Targeted | TargetMin$ 0 | TargetMax$ Tgts | Attacking$ Targeted | TgtPrompt$ Select any number of target attacking creatures
+Oracle:Flash\nWhen this creature enters during the declare attackers step, choose target player and any number of target attacking creatures their opponents control. Those creatures are now attacking that player.

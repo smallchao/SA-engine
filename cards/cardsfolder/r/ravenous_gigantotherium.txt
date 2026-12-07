@@ -1,0 +1,11 @@
+Name:Ravenous Gigantotherium
+ManaCost:5 G G
+Types:Creature Beast
+PT:3/3
+K:Devour:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select up to X target creatures | TargetMin$ 0 | TargetMax$ X | NumDmg$ X | DividedAsYouChoose$ X | SubAbility$ DBBack
+SVar:DBBack:DB$ EachDamage | DefinedDamagers$ ParentTarget | Defined$ Self | NumDmg$ Y
+SVar:X:Count$CardPower
+SVar:Y:Count$CardPower
+Oracle:Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.)\nWhen this creature enters, it deals X damage divided as you choose among up to X target creatures, where X is its power. Each of those creatures deals damage equal to its power to this creature.

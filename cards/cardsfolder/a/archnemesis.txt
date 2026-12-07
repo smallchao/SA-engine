@@ -1,0 +1,11 @@
+Name:Archnemesis
+ManaCost:1 U B
+Types:Enchantment Aura
+K:Enchant:Player.Opponent
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | AttackedTarget$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigAttack | TriggerDescription$ Whenever you attack enchanted player, that player loses 2 life. You draw a card and gain 2 life.
+SVar:TrigAttack:DB$ LoseLife | Defined$ EnchantedPlayer | LifeAmount$ 2 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ AttackersDeclared | AttackingPlayer$ Opponent | AttackedTarget$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigMove | TriggerDescription$ Whenever a player attacks you, you may attach this Aura to that player.
+SVar:TrigMove:DB$ Attach | Object$ Self | Defined$ TriggeredAttackingPlayer
+Oracle:Enchant opponent\nWhenever you attack enchanted player, that player loses 2 life. You draw a card and gain 2 life.\nWhenever a player attacks you, you may attach this Aura to that player.

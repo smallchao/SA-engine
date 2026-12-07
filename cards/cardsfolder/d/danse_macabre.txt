@@ -1,0 +1,10 @@
+Name:Danse Macabre
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ Player | SacValid$ Creature.nonToken | RememberSacrificed$ True | SubAbility$ DBRoll | SpellDescription$ Each player sacrifices a nontoken creature of their choice. Roll a d20 and add the toughness of the creature you sacrificed this way.
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | Modifier$ X | ResultSubAbilities$ 1-14:DBOne,15-100:DBTwo | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Creature.YouCtrl$CardToughness
+SVar:DBOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | GainControl$ You | SpellDescription$ 1-14 | Return a creature card put into a graveyard this way to the battlefield under your control.
+SVar:DBTwo:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered | ChangeNum$ 2 | Optional$ True | GainControl$ You | SpellDescription$ 15+ | Return up to two creature cards put into graveyards this way to the battlefield under your control.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player sacrifices a nontoken creature of their choice. Roll a d20 and add the toughness of the creature you sacrificed this way.\n1—14 | Return a creature card put into a graveyard this way to the battlefield under your control.\n15+ | Return up to two creature cards put into graveyards this way to the battlefield under your control.

@@ -1,0 +1,10 @@
+Name:Prophetic Titan
+ManaCost:4 U R
+Types:Creature Giant Wizard
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Delirium — When this creature enters, choose one. If there are four or more card types among cards in your graveyard, choose both instead.
+SVar:TrigCharm:DB$ Charm | Choices$ DBDamage,DBDig | CharmNum$ X | MinCharmNum$ 1
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 4 | SpellDescription$ This creature deals 4 damage to any target.
+SVar:DBDig:DB$ Dig | DigNum$ 4 | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SpellDescription$ Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.
+SVar:X:Count$Delirium.2.1
+Oracle:Delirium — When this creature enters, choose one. If there are four or more card types among cards in your graveyard, choose both instead.\n• This creature deals 4 damage to any target.\n• Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.

@@ -1,0 +1,11 @@
+Name:Jarsyl, Dark Age Scion
+ManaCost:1 R G
+Types:Legendary Creature Human Wizard
+PT:3/3
+K:Starting intensity:1
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPlay | TriggerDescription$ At the beginning of combat on your turn, you may cast a spell with mana value equal to Jarsyl, Dark Age Scion's intensity from your graveyard without paying its mana cost. If you do, Jarsyl intensifies by 1.
+SVar:TrigPlay:DB$ Play | ValidZone$ Graveyard | Valid$ Card.cmcEQX+YouOwn | ValidSA$ Spell | Amount$ 1 | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBIntensify
+SVar:DBIntensify:DB$ Intensify | Defined$ Self | Amount$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Intensity
+Oracle:Starting intensity 1\nAt the beginning of combat on your turn, you may cast a spell with mana value equal to Jarsyl, Dark Age Scion's intensity from your graveyard without paying its mana cost. If you do, Jarsyl intensifies by 1.

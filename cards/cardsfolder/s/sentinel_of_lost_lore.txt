@@ -1,0 +1,10 @@
+Name:Sentinel of Lost Lore
+ManaCost:1 G G
+Types:Creature Elf Knight
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one or more —
+SVar:TrigCharm:DB$ Charm | Choices$ DBReturn,DBBottom,DBExile | CharmNum$ 3 | MinCharmNum$ 1
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Card.YouOwn+AdventureCard | TgtZone$ Exile | Origin$ Exile | Destination$ Hand | TgtPrompt$ Select target card you own in exile that has an Adventure | SpellDescription$ Return target card you own in exile that has an Adventure to your hand.
+SVar:DBBottom:DB$ ChangeZone | ValidTgts$ Card.YouDontOwn+AdventureCard | TgtZone$ Exile | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | TgtPrompt$ Select target card you don't own in exile that has an Adventure | SpellDescription$ Put target card you don't own in exile that has an Adventure on the bottom of its owner's library.
+SVar:DBExile:DB$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card.TargetedPlayerOwn | Origin$ Graveyard | Destination$ Exile | SpellDescription$ Exile target player's graveyard.
+Oracle:When this creature enters, choose one or more —\n• Return target card you own in exile that has an Adventure to your hand.\n• Put target card you don't own in exile that has an Adventure on the bottom of its owner's library.\n• Exile target player's graveyard.

@@ -1,0 +1,11 @@
+Name:Durnan of the Yawning Portal
+ManaCost:3 G
+Types:Legendary Creature Human Warrior
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ Whenever Durnan attacks, look at the top four cards of your library. You may exile a creature card from among them. Put the rest on the bottom of your library in any order. For as long as that card remains exiled, you may cast it. That spell has undaunted.
+SVar:TrigDig:DB$ Dig | DigNum$ 4 | ChangeNum$ 1 | ChangeValid$ Creature | Optional$ True | DestinationZone$ Exile | RememberChanged$ True | DestinationZone2$ Library | LibraryPosition2$ -1 | SubAbility$ DBMayPlay
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | AddKeyword$ Undaunted | Description$ For as long as that card remains exiled, you may cast it. That spell has undaunted.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Choose a Background
+Oracle:Whenever Durnan attacks, look at the top four cards of your library. You may exile a creature card from among them. Put the rest on the bottom of your library in any order. For as long as that card remains exiled, you may cast it. That spell has undaunted. (It costs {1} less to cast for each opponent.)\nChoose a Background (You can have a Background as a second commander.)

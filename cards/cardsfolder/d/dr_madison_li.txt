@@ -1,0 +1,10 @@
+Name:Dr. Madison Li
+ManaCost:U R W
+Types:Legendary Creature Human Scientist
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Artifact | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEnergy | TriggerDescription$ Whenever you cast an artifact spell, you get {E} (an energy counter).
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 1
+A:AB$ Pump | Cost$ T PayEnergy<1> | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +1 | KW$ Trample & Haste | SpellDescription$ Target creature gets +1/+0 and gains trample and haste until end of turn.
+A:AB$ Draw | Cost$ T PayEnergy<3> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+A:AB$ ChangeZone | Cost$ T PayEnergy<5> | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | SpellDescription$ Return target artifact card from your graveyard to the battlefield tapped.
+Oracle:Whenever you cast an artifact spell, you get {E} (an energy counter).\n{T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.\n{T}, Pay {E}{E}{E}: Draw a card.\n{T}, Pay {E}{E}{E}{E}{E}: Return target artifact card from your graveyard to the battlefield tapped.

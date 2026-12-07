@@ -1,0 +1,9 @@
+Name:Current Curriculum
+ManaCost:1 W
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Merfolk.YouCtrl | AffectedZone$ Stack | AddKeyword$ Convoke | CheckSVar$ CastCnt | SVarCompare$ EQ0 | Description$ The first Merfolk spell you cast each turn has convoke.
+SVar:CastCnt:Count$ThisTurnCast_Merfolk.YouCtrl
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE2 | Execute$ TrigConjure | TriggerDescription$ At the beginning of your end step, if you control two or more tapped creatures, conjure a card named Stonybrook Schoolmaster onto the battlefield tapped.
+SVar:X:Count$Valid Creature.YouCtrl+tapped
+SVar:TrigConjure:DB$ MakeCard | Name$ Stonybrook Schoolmaster | Zone$ Battlefield | Tapped$ True | Conjure$ True
+Oracle:The first Merfolk spell you cast each turn has convoke.\nAt the beginning of your end step, if you control two or more tapped creatures, conjure a card named Stonybrook Schoolmaster onto the battlefield tapped.

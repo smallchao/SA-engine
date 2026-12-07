@@ -1,0 +1,9 @@
+Name:Goblin Lyre
+ManaCost:3
+Types:Artifact
+A:AB$ FlipCoin | Cost$ Sac<1/CARDNAME> | ValidTgts$ Opponent,Planeswalker | TgtPrompt$ Select target opponent or planeswalker | WinSubAbility$ DBWin | LoseSubAbility$ DBLose | SpellDescription$ Flip a coin. If you win the flip, this artifact deals damage to target opponent or planeswalker equal to the number of creatures you control. If you lose the flip, this artifact deals damage to you equal to the number of creatures that opponent or that planeswalker's controller controls.
+SVar:DBWin:DB$ DealDamage | Defined$ Targeted | NumDmg$ X
+SVar:DBLose:DB$ DealDamage | Defined$ You | NumDmg$ Y
+SVar:X:Count$Valid Creature.YouCtrl
+SVar:Y:Count$Valid Creature.ControlledBy TargetedOrController
+Oracle:Sacrifice this artifact: Flip a coin. If you win the flip, this artifact deals damage to target opponent or planeswalker equal to the number of creatures you control. If you lose the flip, this artifact deals damage to you equal to the number of creatures that opponent or that planeswalker's controller controls.

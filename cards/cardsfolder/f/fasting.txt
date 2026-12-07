@@ -1,0 +1,11 @@
+Name:Fasting
+ManaCost:W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five or more hunger counters on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ HUNGER | CounterNum$ 1 | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE5_HUNGER
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Layer$ Other | Optional$ True | OptionalDecider$ You | ReplaceWith$ DBSkipDraw | Description$ If you would begin your draw step, you may skip that step instead. If you do, you gain 2 life.
+SVar:DBSkipDraw:DB$ GainLife | Defined$ You | LifeAmount$ 2
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ When you draw a card, destroy this enchantment.
+SVar:TrigDestroy:DB$ Destroy | Defined$ Self
+Oracle:At the beginning of your upkeep, put a hunger counter on this enchantment. Then destroy this enchantment if it has five or more hunger counters on it.\nIf you would begin your draw step, you may skip that step instead. If you do, you gain 2 life.\nWhen you draw a card, destroy this enchantment.

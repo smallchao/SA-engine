@@ -1,0 +1,10 @@
+Name:Will of the Temur
+ManaCost:5 U
+Types:Sorcery
+A:SP$ Charm | Choices$ DBCopy,DBDraw | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:DBCopy:DB$ CopyPermanent | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | SetPower$ 4 | SetToughness$ 4 | AddTypes$ Creature & Dragon | AddKeywords$ Flying | SpellDescription$ Create a token that's a copy of target permanent, except it's a 4/4 Dragon creature with flying in addition to its other types.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ Z | SpellDescription$ Target player draws cards equal to the greatest mana value among permanents you control.
+SVar:Z:Count$Valid Permanent.YouCtrl$GreatestCardManaCost
+SVar:X:Count$Compare Y GE1.2.1
+SVar:Y:Count$Valid Card.IsCommander+YouCtrl
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Create a token that's a copy of target permanent, except it's a 4/4 Dragon creature with flying in addition to its other types.\n• Target player draws cards equal to the greatest mana value among permanents you control.

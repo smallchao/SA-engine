@@ -1,0 +1,11 @@
+Name:Sakashima's Will
+ManaCost:3 U
+Types:Sorcery
+A:SP$ Charm | Choices$ DBSteal,DBCopy | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:X:Count$Valid Permanent.IsCommander+YouCtrl/LimitMax.1/Plus.1
+SVar:DBSteal:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ Targeted | Choices$ Creature.ControlledBy Targeted | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBGain | SpellDescription$ Target opponent chooses a creature they control. You gain control of it.
+SVar:DBGain:DB$ GainControl | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCopy:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBBecome | SpellDescription$ Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn.
+SVar:DBBecome:DB$ Clone | Defined$ Remembered | CloneTarget$ Valid Creature.YouCtrl+!IsRemembered | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Target opponent chooses a creature they control. You gain control of it.\n• Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn.

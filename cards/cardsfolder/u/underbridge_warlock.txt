@@ -1,0 +1,16 @@
+Name:Underbridge Warlock
+ManaCost:3 B B
+Types:Creature Ogre Warlock
+PT:5/4
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBBoon | TriggerDescription$ When Underbridge Warlock enters, you get a one-time boon with "At the beginning of your end step, if three or more creatures died this turn, each opponent loses 5 life and you gain 5 life."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | BoonAmount$ 1 | CheckSVar$ X | SVarCompare$ GE3 | Execute$ DBDrain | TriggerDescription$ At the beginning of your end step, if three or more creatures died this turn, each opponent loses 5 life and you gain 5 life.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 5 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 5
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Boon.YouCtrl | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, if you have a boon, you mill three cards, draw a card, and lose 2 life.
+SVar:TrigEnd:DB$ Mill | Defined$ You | NumCards$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+Oracle:Deathtouch\nWhen Underbridge Warlock enters, you get a one-time boon with "At the beginning of your end step, if three or more creatures died this turn, each opponent loses 5 life and you gain 5 life."\nAt the beginning of your end step, if you have a boon, you mill three cards, draw a card, and lose 2 life.

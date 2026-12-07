@@ -1,0 +1,9 @@
+Name:Oltec Archaeologists
+ManaCost:4 W
+Types:Creature Human Artificer Scout
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBReturn,DBScry
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | TgtPrompt$ Select target artifact card in your graveyard | SpellDescription$ Return target artifact card from your graveyard to your hand.
+SVar:DBScry:DB$ Scry | ScryNum$ 3 | SpellDescription$ Scry 3.
+Oracle:When this creature enters, choose one —\n• Return target artifact card from your graveyard to your hand.\n• Scry 3. (Look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)

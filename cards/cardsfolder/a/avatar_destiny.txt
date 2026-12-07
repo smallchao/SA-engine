@@ -1,0 +1,13 @@
+Name:Avatar Destiny
+ManaCost:2 G G
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ X | AddToughness$ X | AddType$ Avatar | Description$ Enchanted creature gets +1/+1 for each creature card in your graveyard and is an Avatar in addition to its other types.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ When enchanted creature dies, mill cards equal to its power. Return this card to its owner's hand and up to one creature card milled this way to the battlefield under your control.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ P | RememberMilled$ True | SubAbility$ DBReturn
+SVar:P:TriggeredCard$CardPower
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield,Graveyard | Destination$ Hand | SubAbility$ DBReanimate
+SVar:DBReanimate:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | GainControl$ True | SelectPrompt$ Select up to one creature card milled this way | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature you control\nEnchanted creature gets +1/+1 for each creature card in your graveyard and is an Avatar in addition to its other types.\nWhen enchanted creature dies, mill cards equal to its power. Return this card to its owner's hand and up to one creature card milled this way to the battlefield under your control.

@@ -1,0 +1,11 @@
+Name:Legolas, Master Archer
+ManaCost:1 G G
+Types:Legendary Creature Elf Archer
+PT:1/4
+K:Reach
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell that targets Legolas, put a +1/+1 counter on Legolas.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Creature.YouDontCtrl | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you cast a spell that targets a creature you don't control, Legolas deals damage equal to its power to up to one target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ X
+SVar:X:Count$CardPower
+Oracle:Reach\nWhenever you cast a spell that targets Legolas, put a +1/+1 counter on Legolas.\nWhenever you cast a spell that targets a creature you don't control, Legolas deals damage equal to its power to up to one target creature.

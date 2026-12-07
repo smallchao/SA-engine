@@ -1,0 +1,9 @@
+Name:Shapeshifter's Marrow
+ManaCost:2 U U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ At the beginning of each opponent's upkeep, that player reveals the top card of their library. If it's a creature card, the player puts the card into their graveyard and this enchantment becomes a copy of that card. (If it does, it loses this ability.)
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ TriggeredPlayer | PeekAmount$ 1 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBMove
+SVar:DBMove:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Graveyard | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | ConditionCompare$ GE1 | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Choices$ Card.IsRemembered | ChoiceZone$ Graveyard | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of each opponent's upkeep, that player reveals the top card of their library. If it's a creature card, the player puts the card into their graveyard and this enchantment becomes a copy of that card. (If it does, it loses this ability.)

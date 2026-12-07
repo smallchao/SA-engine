@@ -1,0 +1,11 @@
+Name:Immovable Rod
+ManaCost:W
+Types:Artifact
+K:You may choose not to untap CARDNAME during your untap step.
+T:Mode$ Untaps | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigVenture | TriggerDescription$ Whenever this artifact becomes untapped, venture into the dungeon.
+SVar:TrigVenture:DB$ Venture | Defined$ You
+A:AB$ Effect | Cost$ 3 W T | ValidTgts$ Permanent.Other | TgtPrompt$ Select another target permanent | RememberObjects$ Targeted | StaticAbilities$ STLock,STNoAtk,STNoBlk | Duration$ UntilUntaps | SpellDescription$ For as long as this artifact remains tapped, another target permanent loses all abilities and can't attack or block.
+SVar:STLock:Mode$ Continuous | Affected$ Card.IsRemembered | RemoveAllAbilities$ True
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Card.IsRemembered
+SVar:STNoBlk:Mode$ CantBlock | ValidCard$ Card.IsRemembered
+Oracle:You may choose not to untap this artifact during your untap step.\nWhenever this artifact becomes untapped, venture into the dungeon.\n{3}{W}, {T}: For as long as this artifact remains tapped, another target permanent loses all abilities and can't attack or block.

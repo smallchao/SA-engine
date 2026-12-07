@@ -1,0 +1,14 @@
+Name:Cramped Vents
+ManaCost:3 B
+Types:Enchantment Room
+T:Mode$ UnlockDoor | ValidPlayer$ You | ThisDoor$ True | Execute$ TrigDmg | TriggerDescription$ When you unlock this door, this Room deals 6 damage to target creature an opponent controls. You gain life equal to the excess damage dealt this way.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | NumDmg$ 6 | ExcessSVar$ Excess | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ Excess
+AlternateMode:Split
+Oracle:When you unlock this door, this Room deals 6 damage to target creature an opponent controls. You gain life equal to the excess damage dealt this way.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+ALTERNATE
+Name:Access Maze
+ManaCost:5 B B
+Types:Enchantment Room
+S:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | MayPlayAltManaCost$ PayLife<ConvertedManaCost> | Affected$ Card.nonLand+YouOwn | AffectedZone$ Hand | ValidSA$ Spell | PlayerTurn$ True | Description$ Once during each of your turns, you may cast a spell from your hand by paying life equal to its mana value rather than paying its mana cost.
+Oracle:Once during each of your turns, you may cast a spell from your hand by paying life equal to its mana value rather than paying its mana cost.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

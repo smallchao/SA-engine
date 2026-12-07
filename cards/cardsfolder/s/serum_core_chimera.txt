@@ -1,0 +1,13 @@
+Name:Serum-Core Chimera
+ManaCost:2 U R
+Types:Creature Phyrexian Chimera
+PT:2/4
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOil | TriggerDescription$ Whenever you cast a noncreature spell, put an oil counter on this creature.
+SVar:TrigOil:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+A:AB$ Draw | Cost$ SubCounter<3/OIL> | NumCards$ 1 | SorcerySpeed$ True | SubAbility$ DBDisc | SpellDescription$ Draw a card. Then you may discard a nonland card. When you discard a card this way, this creature deals 3 damage to target creature or planeswalker. Activate only as a sorcery.
+SVar:DBDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.nonLand | Optional$ True | RememberDiscarded$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBDmg | TriggerDescription$ When you discard a card this way, this creature deals 3 damage to target creature or planeswalker. | SubAbility$ DBClean
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ 3
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever you cast a noncreature spell, put an oil counter on this creature.\nRemove three oil counters from this creature: Draw a card. Then you may discard a nonland card. When you discard a card this way, this creature deals 3 damage to target creature or planeswalker. Activate only as a sorcery.

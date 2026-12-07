@@ -1,0 +1,10 @@
+Name:The Water Crystal
+ManaCost:2 U U
+Types:Legendary Artifact
+S:Mode$ ReduceCost | ValidCard$ Card.Blue | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Blue spells you cast cost {1} less to cast.
+R:Event$ Mill | ActiveZones$ Battlefield | ValidPlayer$ Player.Opponent | ReplaceWith$ MillMore | Description$ If an opponent would mill one or more cards, they mill that many cards plus four instead.
+SVar:MillMore:DB$ ReplaceEffect | VarName$ Number | VarValue$ Y
+SVar:Y:ReplaceCount$Number/Plus.4
+A:AB$ Mill | Cost$ 4 U U T | Defined$ Player.Opponent | NumCards$ X | SpellDescription$ Each opponent mills cards equal to the number of cards in your hand.
+SVar:X:Count$CardsInYourHand
+Oracle:Blue spells you cast cost {1} less to cast.\nIf an opponent would mill one or more cards, they mill that many cards plus four instead.\n{4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.

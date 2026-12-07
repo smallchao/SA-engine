@@ -1,0 +1,10 @@
+Name:Giant Inheritance
+ManaCost:4 G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 5 | AddToughness$ 5 | AddTrigger$ TrigRole | Description$ Enchanted creature gets +5/+5 and has "Whenever this creature attacks, create a Monster Role token attached to up to one target attacking creature."
+SVar:TrigRole:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBRole | TriggerDescription$ Whenever this creature attacks, create a Monster Role token attached to up to one target attacking creature.
+SVar:DBRole:DB$ Token | TokenScript$ c_role_monster | TokenAmount$ 1 | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.attacking | TargetMin$ 0 | TargetMax$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Enchant creature\nEnchanted creature gets +5/+5 and has "Whenever this creature attacks, create a Monster Role token attached to up to one target attacking creature." (Enchanted creature gets +1/+1 and has trample.)\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.

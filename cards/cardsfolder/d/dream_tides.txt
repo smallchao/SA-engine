@@ -1,0 +1,9 @@
+Name:Dream Tides
+ManaCost:2 U U
+Types:Enchantment
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Creatures don't untap during their controllers' untap steps.
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of each player's upkeep, that player may choose any number of tapped nongreen creatures they control and pay {2} for each creature chosen this way. If the player does, untap those creatures.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ ActivePlayer | Choices$ Creature.tapped+nonGreen | ControlledByPlayer$ Chooser | Amount$ 99 | MinAmount$ 0 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ ChosenCard | UnlessCost$ X | UnlessPayer$ ActivePlayer | UnlessSwitched$ True
+SVar:X:Count$ChosenSize/Twice
+Oracle:Creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped nongreen creatures they control and pay {2} for each creature chosen this way. If the player does, untap those creatures.

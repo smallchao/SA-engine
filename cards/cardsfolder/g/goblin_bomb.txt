@@ -1,0 +1,9 @@
+Name:Goblin Bomb
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigFlip | TriggerDescription$ At the beginning of your upkeep, you may flip a coin. If you win the flip, put a fuse counter on this enchantment. If you lose the flip, remove a fuse counter from this enchantment.
+SVar:TrigFlip:DB$ FlipCoin | WinSubAbility$ DBAdd | LoseSubAbility$ DBRemove
+SVar:DBAdd:DB$ PutCounter | Defined$ Self | CounterType$ FUSE | CounterNum$ 1
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ FUSE | CounterNum$ 1
+A:AB$ DealDamage | Cost$ SubCounter<5/FUSE> Sac<1/CARDNAME> | ValidTgts$ Player,Planeswalker | NumDmg$ 20 | SpellDescription$ It deals 20 damage to target player or planeswalker.
+Oracle:At the beginning of your upkeep, you may flip a coin. If you win the flip, put a fuse counter on this enchantment. If you lose the flip, remove a fuse counter from this enchantment.\nRemove five fuse counters from this enchantment and sacrifice it: It deals 20 damage to target player or planeswalker.

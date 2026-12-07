@@ -1,0 +1,9 @@
+Name:Sporoloth Ancient
+ManaCost:3 G G
+Types:Creature Fungus
+PT:4/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a spore counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SPORE | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddAbility$ ABSaproling | Description$ Creatures you control have "Remove two spore counters from this creature: Create a 1/1 green Saproling creature token."
+SVar:ABSaproling:AB$ Token | Cost$ SubCounter<2/SPORE> | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You | SpellDescription$ Create a 1/1 green Saproling creature token.
+Oracle:At the beginning of your upkeep, put a spore counter on this creature.\nCreatures you control have "Remove two spore counters from this creature: Create a 1/1 green Saproling creature token."

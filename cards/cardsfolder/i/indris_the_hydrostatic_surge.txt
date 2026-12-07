@@ -1,0 +1,12 @@
+Name:Indris, the Hydrostatic Surge
+ManaCost:4 U R
+Types:Legendary Creature Otter Incarnation
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Indris, the Hydrostatic Surge enters, conjure four cards named Lightning Bolt into your library. They perpetually gain storm. Then shuffle.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Lightning Bolt | Amount$ 4 | Zone$ Library | RememberMade$ True | SubAbility$ DBStorm
+SVar:DBStorm:DB$ Pump | Defined$ Remembered | KW$ Storm | Duration$ Perpetual | PumpZone$ Library | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast an instant or sorcery spell, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:When Indris, the Hydrostatic Surge enters, conjure four cards named Lightning Bolt into your library. They perpetually gain storm. Then shuffle.\nWhenever you cast an instant or sorcery spell, draw a card.

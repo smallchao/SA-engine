@@ -1,0 +1,11 @@
+Name:March of Burgeoning Life
+ManaCost:X G
+Types:Instant
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ ExileFromHand<Exiled/Card.Green> | Description$ As an additional cost to cast this spell, you may exile any number of green cards from your hand. This spell costs {2} less to cast for each card exiled this way.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Amount$ TwiceExiled | Relative$ True | Description$ This spell costs {2} less to cast for each card exiled this way.
+A:SP$ BlankLine | Announce$ Exiled | ValidTgts$ Creature.cmcLTX | TgtPrompt$ Select target creature with mana value less than X | SubAbility$ DBSearch | SpellDescription$ Choose target creature with mana value less than X. Search your library for a creature card with the same name as that creature, put it onto the battlefield tapped, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Creature.sharesNameWith Targeted
+SVar:X:Count$xPaid
+SVar:Exiled:Number$0
+SVar:TwiceExiled:Number$0/Plus.Exiled/Twice
+Oracle:As an additional cost to cast this spell, you may exile any number of green cards from your hand. This spell costs {2} less to cast for each card exiled this way.\nChoose target creature with mana value less than X. Search your library for a creature card with the same name as that creature, put it onto the battlefield tapped, then shuffle.

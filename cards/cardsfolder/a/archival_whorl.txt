@@ -1,0 +1,11 @@
+Name:Archival Whorl
+ManaCost:3 U U
+Types:Sorcery
+K:Gift
+SVar:GiftAbility:DB$ Token | TokenAmount$ 1 | TokenScript$ u_rhystic_study | TokenOwner$ Promised
+A:SP$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand,Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDrawYou | SpellDescription$ Shuffle your hand and graveyard into your library, then draw seven cards. If the gift wasn't promised, each other player also shuffles their hand and graveyard into their library, then draws seven cards.
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBOthers
+SVar:DBOthers:DB$ RepeatEach | RepeatPlayers$ Player.Other | RepeatSubAbility$ DBShuffleOther | Condition$ GiftNotPromised
+SVar:DBShuffleOther:DB$ ChangeZoneAll | ChangeType$ Card.OwnedBy Remembered | Origin$ Hand,Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDrawOther
+SVar:DBDrawOther:DB$ Draw | Defined$ Remembered | NumCards$ 7
+Oracle:Gift a Rhystic Study\nShuffle your hand and graveyard into your library, then draw seven cards. If the gift wasn't promised, each other player also shuffles their hand and graveyard into their library, then draws seven cards.

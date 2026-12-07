@@ -1,0 +1,10 @@
+Name:Disturbing Mirth
+ManaCost:B R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this enchantment enters, you may sacrifice another enchantment or creature. If you do, draw two cards.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Enchantment.Other,Creature.Other | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Sacrificed | ValidCard$ Card.Self | ValidPlayer$ You | Execute$ TrigDread | TriggerDescription$ When you sacrifice this enchantment, manifest dread.
+SVar:TrigDread:DB$ ManifestDread
+Oracle:When this enchantment enters, you may sacrifice another enchantment or creature. If you do, draw two cards.\nWhen you sacrifice this enchantment, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)

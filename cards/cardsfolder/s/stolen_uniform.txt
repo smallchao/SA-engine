@@ -1,0 +1,9 @@
+Name:Stolen Uniform
+ManaCost:U
+Types:Instant
+A:SP$ GainControl | ValidTgts$ Equipment | TgtPrompt$ Select target Equipment | LoseControl$ EOT | SubAbility$ DBAttach | SpellDescription$ Choose target creature you control and target Equipment. Gain control of that Equipment until end of turn. Attach it to the chosen creature. When you lose control of that Equipment this turn, if it's attached to a creature you control, unattach it.
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Object$ ParentTarget | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ ParentTarget | Triggers$ TrigLose | Duration$ UntilEndOfTurn
+SVar:TrigLose:Mode$ ChangesController | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBUnattach | TriggerDescription$ When you lose control of that Equipment this turn, if it's attached to a creature you control, unattach it.
+SVar:DBUnattach:DB$ Unattach | Defined$ TriggeredCard | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.AttachedTo Creature.YouCtrl | ConditionCompare$ GE1
+Oracle:Choose target creature you control and target Equipment. Gain control of that Equipment until end of turn. Attach it to the chosen creature. When you lose control of that Equipment this turn, if it's attached to a creature you control, unattach it.

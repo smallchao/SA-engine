@@ -1,0 +1,9 @@
+Name:Momentum Rumbler
+ManaCost:3 R
+Types:Creature Dinosaur
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+withoutFirst Strike | Execute$ TrigCounter | TriggerDescription$ Whenever this creature attacks, if it doesn't have first strike, put a first strike counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ First Strike | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+withFirst Strike | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, if it has first strike, it gains double strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | KW$ Double Strike
+Oracle:Whenever this creature attacks, if it doesn't have first strike, put a first strike counter on it.\nWhenever this creature attacks, if it has first strike, it gains double strike until end of turn.

@@ -1,0 +1,10 @@
+Name:Stone-Tongue Basilisk
+ManaCost:4 G G G
+Types:Creature Basilisk
+PT:4/5
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredTargetLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ All creatures able to block CARDNAME do so. | CheckSVar$ X | SVarCompare$ GE7 | Description$ Threshold — As long as there are seven or more cards in your graveyard, all creatures able to block this creature do so.
+SVar:X:Count$ValidGraveyard Card.YouOwn
+Oracle:Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.\nThreshold — As long as there are seven or more cards in your graveyard, all creatures able to block this creature do so.

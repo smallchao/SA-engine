@@ -1,0 +1,8 @@
+Name:Hidden Stag
+ManaCost:1 G
+Types:Enchantment
+T:Mode$ LandPlayed | ValidCard$ Land | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | IsPresent$ Card.Self+Enchantment | Execute$ TrigAnimate | TriggerDescription$ Whenever an opponent plays a land, if this permanent is an enchantment, it becomes a 3/2 Elk Beast creature.
+SVar:TrigAnimate:DB$ Animate | Defined$ Self | Types$ Creature,Elk,Beast | Power$ 3 | Toughness$ 2 | RemoveCardTypes$ True | RemoveSubTypes$ True | Duration$ Permanent
+T:Mode$ LandPlayed | ValidCard$ Land | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+Creature | Execute$ TrigRevert | TriggerDescription$ Whenever you play a land, if this permanent is a creature, it becomes an enchantment.
+SVar:TrigRevert:DB$ Animate | Defined$ Self | Types$ Enchantment | RemoveCardTypes$ True | RemoveSubTypes$ True | Duration$ Permanent
+Oracle:Whenever an opponent plays a land, if this permanent is an enchantment, it becomes a 3/2 Elk Beast creature.\nWhenever you play a land, if this permanent is a creature, it becomes an enchantment.

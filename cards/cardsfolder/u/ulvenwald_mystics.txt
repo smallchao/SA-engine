@@ -1,0 +1,18 @@
+Name:Ulvenwald Mystics
+ManaCost:2 G G
+Types:Creature Human Shaman Werewolf
+PT:3/3
+T:Mode$ Phase | Phase$ Upkeep | WerewolfTransformCondition$ True | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+ALTERNATE
+Name:Ulvenwald Primordials
+ManaCost:no cost
+Types:Creature Werewolf
+Colors:green
+PT:5/5
+A:AB$ Regenerate | Cost$ G | Defined$ Self | SpellDescription$ Regenerate this creature.
+T:Mode$ Phase | Phase$ Upkeep | WerewolfUntransformCondition$ True | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:{G}: Regenerate this creature.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.

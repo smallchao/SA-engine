@@ -1,0 +1,9 @@
+Name:Killer Service
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When this enchantment enters, create a number of Food tokens equal to the number of opponents you have.
+SVar:TrigFood:DB$ Token | TokenAmount$ X | TokenScript$ c_a_food_sac | TokenOwner$ You
+SVar:X:PlayerCountOpponents$Amount
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRhino | TriggerDescription$ At the beginning of your end step, you may pay {2} and sacrifice a token. If you do, create a 4/4 green Rhino Warrior creature token.
+SVar:TrigRhino:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_rhino_warrior | TokenOwner$ You | UnlessCost$ 2 Sac<1/Card.token/token> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:When this enchantment enters, create a number of Food tokens equal to the number of opponents you have. (They're artifacts with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nAt the beginning of your end step, you may pay {2} and sacrifice a token. If you do, create a 4/4 green Rhino Warrior creature token.

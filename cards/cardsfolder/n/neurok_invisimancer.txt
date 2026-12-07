@@ -1,0 +1,9 @@
+Name:Neurok Invisimancer
+ManaCost:1 U U
+Types:Creature Human Wizard
+PT:2/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ This creature can't be blocked.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigUnblockable | TriggerDescription$ When this creature enters, target creature can't be blocked this turn.
+SVar:TrigUnblockable:DB$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | StaticAbilities$ Unblockable
+SVar:Unblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+Oracle:This creature can't be blocked.\nWhen this creature enters, target creature can't be blocked this turn.

@@ -1,0 +1,21 @@
+Name:Dennick, Pious Apprentice
+ManaCost:W U
+Types:Legendary Creature Human Soldier
+PT:2/3
+K:Lifelink
+S:Mode$ CantTarget | AffectedZone$ Graveyard | Description$ Cards in graveyards can't be the targets of spells or abilities.
+K:Disturb:2 W U
+AlternateMode:DoubleFaced
+Oracle:Lifelink\nCards in graveyards can't be the targets of spells or abilities.\nDisturb {2}{W}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:Dennick, Pious Apparition
+ManaCost:no cost
+Types:Legendary Creature Spirit Soldier
+Colors:white,blue
+PT:3/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigInvestigate | TriggerDescription$ Whenever one or more creature cards are put into graveyards from anywhere, investigate. This ability triggers only once each turn.
+SVar:TrigInvestigate:DB$ Investigate
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If Dennick would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Flying\nWhenever one or more creature cards are put into graveyards from anywhere, investigate. This ability triggers only once each turn. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\nIf Dennick would be put into a graveyard from anywhere, exile it instead.

@@ -1,0 +1,12 @@
+Name:Isu the Abominable
+ManaCost:3 U U
+Types:Legendary Snow Creature Yeti
+PT:5/5
+S:Mode$ Continuous | Affected$ Card.TopLibrary+YouCtrl | AffectedZone$ Library | MayLookAt$ You | Description$ You may look at the top card of your library any time.
+S:Mode$ Continuous | Affected$ Land.Snow+TopLibrary+YouCtrl,Card.Snow+nonLand+TopLibrary+YouCtrl | AffectedZone$ Library | MayPlay$ True | Description$ You may play snow lands and cast snow spells from the top of your library.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Permanent.Snow+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ Whenever another snow permanent you control enters, you may pay {G}, {W}, or {U}. If you do, put a +1/+1 counter on Isu the Abominable.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ You | Choices$ DBPayG,DBPayW,DBPayU
+SVar:DBPayG:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | UnlessCost$ G | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Pay {G}
+SVar:DBPayW:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | UnlessCost$ W | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Pay {W}
+SVar:DBPayU:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | UnlessCost$ U | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Pay {U}
+Oracle:You may look at the top card of your library any time.\nYou may play snow lands and cast snow spells from the top of your library.\nWhenever another snow permanent you control enters, you may pay {G}, {W}, or {U}. If you do, put a +1/+1 counter on Isu.

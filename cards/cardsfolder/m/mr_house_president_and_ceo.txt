@@ -1,0 +1,11 @@
+Name:Mr. House, President and CEO
+ManaCost:R W B
+Types:Legendary Artifact Creature Human
+PT:0/4
+T:Mode$ RolledDie | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Roll | SVarCompare$ GE4 | Execute$ TrigRoll | TriggerDescription$ Whenever you roll a 4 or higher, create a 3/3 colorless Robot artifact creature token. If you rolled 6 or higher, instead create that token and a Treasure token.
+SVar:Roll:TriggerCount$Result
+SVar:TrigRoll:DB$ Token | TokenAmount$ 1 | TokenScript$ c_3_3_a_robot | TokenOwner$ You | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ Roll | ConditionSVarCompare$ GE6
+A:AB$ RollDice | Cost$ 4 T | Sides$ 6 | Amount$ DiceNum | SpellDescription$ Roll a six-sided die plus an additional six-sided die for each mana from Treasures spent to activate this ability.
+SVar:DiceNum:Count$TotalManaSpent Treasure/Plus.1
+Oracle:Whenever you roll a 4 or higher, create a 3/3 colorless Robot artifact creature token. If you rolled 6 or higher, instead create that token and a Treasure token.\n{4}, {T}: Roll a six-sided die plus an additional six-sided die for each mana from Treasures spent to activate this ability.

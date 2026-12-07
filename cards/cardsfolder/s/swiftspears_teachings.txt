@@ -1,0 +1,10 @@
+Name:Swiftspear's Teachings
+ManaCost:R
+Types:Sorcery
+A:SP$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent | SubAbility$ DBDraw | SpellDescription$ You get a one-time boon with "When you cast a creature spell, it gains your choice of prowess or haste."
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBChoose | TriggerDescription$ When you cast a creature spell, it gains your choice of prowess or haste.
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBProwess,DBHaste
+SVar:DBProwess:DB$ Pump | Defined$ TriggeredCard | KW$ Prowess | Duration$ Perpetual | PumpZone$ Stack | SpellDescription$ Prowess
+SVar:DBHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste | Duration$ Perpetual | PumpZone$ Stack | SpellDescription$ Haste
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:You get a one-time boon with "When you cast a creature spell, it gains your choice of prowess or haste."\nDraw a card.

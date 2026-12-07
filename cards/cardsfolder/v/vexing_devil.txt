@@ -1,0 +1,11 @@
+Name:Vexing Devil
+ManaCost:R
+Types:Creature Devil
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOpt | TriggerDescription$ When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature.
+SVar:TrigOpt:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBOpt | SubAbility$ DBSac
+SVar:DBOpt:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ 4 | Optional$ True | OptionalDecider$ RememberedPlayer | RememberAmount$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
+Oracle:When this creature enters, any opponent may have it deal 4 damage to them. If a player does, sacrifice this creature.

@@ -1,0 +1,11 @@
+Name:Barret, Avalanche Leader
+ManaCost:2 R G
+Types:Legendary Creature Human Rebel
+PT:4/4
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Equipment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Avalanche! — Whenever an Equipment you control enters, create a 2/2 red Rebel creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_2_2_rebel | TokenOwner$ You
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEquip | TriggerDescription$ At the beginning of combat on your turn, attach up to one target Equipment you control to target Rebel you control.
+SVar:TrigEquip:DB$ Pump | ValidTgts$ Equipment.YouCtrl | TgtPrompt$ Select up to one target Equipment you control | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature.Rebel+YouCtrl | TgtPrompt$ Select target Rebel you control | Object$ ParentTarget
+Oracle:Reach\nAvalanche! — Whenever an Equipment you control enters, create a 2/2 red Rebel creature token.\nAt the beginning of combat on your turn, attach up to one target Equipment you control to target Rebel you control.

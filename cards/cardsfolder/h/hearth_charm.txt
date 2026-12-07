@@ -1,0 +1,9 @@
+Name:Hearth Charm
+ManaCost:R
+Types:Instant
+A:SP$ Charm | Choices$ DBDestroy,DBPump,DBUnblock
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact.Creature | SpellDescription$ Destroy target artifact creature.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.attacking | NumAtt$ +1 | SpellDescription$ Attacking creatures get +1/+0 until end of turn.
+SVar:DBUnblock:DB$ Effect | ValidTgts$ Creature.powerLE2 | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | SpellDescription$ Target creature with power 2 or less can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature with power 2 or less can't be blocked this turn.
+Oracle:Choose one —\n• Destroy target artifact creature.\n• Attacking creatures get +1/+0 until end of turn.\n• Target creature with power 2 or less can't be blocked this turn.

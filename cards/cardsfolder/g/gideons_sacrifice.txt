@@ -1,0 +1,9 @@
+Name:Gideon's Sacrifice
+ManaCost:W
+Types:Instant
+A:SP$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl,Planeswalker.YouCtrl | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RRedirect | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ You,Permanent.YouCtrl+!IsRemembered | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).

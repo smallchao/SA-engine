@@ -1,0 +1,14 @@
+Name:Alexios, Deimos of Kosmos
+ManaCost:3 R
+Types:Legendary Creature Human Berserker
+PT:4/4
+K:Trample
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ Alexios attacks each combat if able, can't be sacrificed, and can't attack its owner.
+S:Mode$ CantSacrifice | ValidCard$ Card.Self | Description$ Alexios attacks each combat if able, can't be sacrificed, and can't attack its owner.
+S:Mode$ CantAttack | ValidCard$ Card.Self | Target$ CardOwner | Description$ Alexios attacks each combat if able, can't be sacrificed, and can't attack its owner.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn.
+SVar:TrigGain:DB$ GainControl | Defined$ Self | NewController$ TriggeredPlayer | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Self | KW$ Haste
+Oracle:Trample\nAlexios attacks each combat if able, can't be sacrificed, and can't attack its owner.\nAt the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn.

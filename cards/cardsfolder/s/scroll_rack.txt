@@ -1,0 +1,11 @@
+Name:Scroll Rack
+ManaCost:2
+Types:Artifact
+A:AB$ ChangeZone | Cost$ 1 T | Origin$ Hand | Destination$ Exile | ChangeType$ Card | ChangeNum$ X | Hidden$ True | ExileFaceDown$ True | RememberChanged$ True | SubAbility$ DBDig | SpellDescription$ Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.
+SVar:DBDig:DB$ Dig | Defined$ You | DigNum$ Y | ChangeNum$ All | DestinationZone$ Hand | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Library | LibraryPosition$ 0 | SubAbility$ DBArrange
+SVar:DBArrange:DB$ RearrangeTopOfLibrary | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidHand Card.YouOwn
+SVar:Y:Remembered$Amount
+Oracle:{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.

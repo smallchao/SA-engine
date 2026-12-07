@@ -1,0 +1,10 @@
+Name:Ogre Geargrabber
+ManaCost:4 R R
+Types:Creature Ogre Warrior
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSteal | TriggerDescription$ Whenever this creature attacks, gain control of target Equipment an opponent controls until end of turn. Attach it to this creature. When you lose control of that Equipment, unattach it.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Artifact.Equipment+OppCtrl | TgtPrompt$ Select target Equipment an opponent controls | LoseControl$ EOT | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Targeted | Defined$ Self | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesController | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | Execute$ DBUnattach | TriggerDescription$ When you lose control of that Equipment, unattach it.
+SVar:DBUnattach:DB$ Unattach | Defined$ DelayTriggerRemembered
+Oracle:Whenever this creature attacks, gain control of target Equipment an opponent controls until end of turn. Attach it to this creature. When you lose control of that Equipment, unattach it.

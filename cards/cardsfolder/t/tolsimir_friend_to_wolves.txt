@@ -1,0 +1,10 @@
+Name:Tolsimir, Friend to Wolves
+ManaCost:2 G G W
+Types:Legendary Creature Elf Scout
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Tolsimir enters, create Voja, Friend to Elves, a legendary 3/3 green and white Wolf creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gw_3_3_wolf_legendary_voja_friend_to_elves | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Wolf.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever a Wolf you control enters, you gain 3 life and that creature fights up to one target creature you don't control.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 3 | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ TriggeredCard | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
+Oracle:When Tolsimir enters, create Voja, Friend to Elves, a legendary 3/3 green and white Wolf creature token.\nWhenever a Wolf you control enters, you gain 3 life and that creature fights up to one target creature you don't control.

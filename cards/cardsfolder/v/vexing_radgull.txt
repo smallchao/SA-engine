@@ -1,0 +1,11 @@
+Name:Vexing Radgull
+ManaCost:1 U
+Types:Creature Bird Mutant
+PT:1/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigBranch | TriggerDescription$ Whenever this creature deals combat damage to a player, that player gets two rad counters if they don't have any rad counters. Otherwise, proliferate.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQ0 | TrueSubAbility$ DBRad | FalseSubAbility$ DBProlif
+SVar:X:TriggeredTarget$Counters.RAD
+SVar:DBRad:DB$ Radiation | Defined$ TriggeredTarget | Num$ 2
+SVar:DBProlif:DB$ Proliferate
+Oracle:Flying\nWhenever this creature deals combat damage to a player, that player gets two rad counters if they don't have any rad counters. Otherwise, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)

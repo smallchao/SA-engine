@@ -1,0 +1,13 @@
+Name:Bruna, Light of Alabaster
+ManaCost:3 W W U
+Types:Legendary Creature Angel
+PT:5/5
+K:Flying
+K:Vigilance
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAura | TriggerDescription$ Whenever Bruna attacks or blocks, you may attach to it any number of Auras on the battlefield and you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard and/or hand.
+T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAura | Secondary$ True | TriggerDescription$ Whenever Bruna attacks or blocks, you may attach to it any number of Auras on the battlefield and you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard and/or hand.
+SVar:TrigAura:DB$ Attach | Defined$ Self | Object$ Valid Aura.CanBeEnchantedBy | Optional$ True | SubAbility$ DBGYHand
+SVar:DBGYHand:DB$ ChangeZone | Origin$ Graveyard,Hand | Destination$ Battlefield | ChangeType$ Aura.YouOwn+CanBeEnchantedBy | ChangeNum$ X | AttachedTo$ Self | Optional$ True
+SVar:X:Count$ValidGraveyard Aura.YouOwn/Plus.Y
+SVar:Y:Count$ValidHand Aura.YouOwn
+Oracle:Flying, vigilance\nWhenever Bruna attacks or blocks, you may attach to it any number of Auras on the battlefield and you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard and/or hand.

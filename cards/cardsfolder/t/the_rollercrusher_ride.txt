@@ -1,0 +1,10 @@
+Name:The Rollercrusher Ride
+ManaCost:X 2 R
+Types:Legendary Enchantment
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.YouCtrl | ValidTarget$ Permanent,Player | IsCombat$ False | CheckSVar$ D | SVarCompare$ GE4 | ReplaceWith$ DBDouble | Description$ Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Twice
+SVar:D:Count$ValidGraveyard Card.YouOwn$CardTypes
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When The Rollercrusher Ride enters, it deals X damage to each of up to X target creatures.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | NumDmg$ X
+SVar:X:Count$xPaid
+Oracle:Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead.\nWhen The Rollercrusher Ride enters, it deals X damage to each of up to X target creatures.

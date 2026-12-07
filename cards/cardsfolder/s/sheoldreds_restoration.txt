@@ -1,0 +1,12 @@
+Name:Sheoldred's Restoration
+ManaCost:3 B
+Types:Sorcery
+K:Kicker:2 W
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBGain | SpellDescription$ Return target creature card from your graveyard to the battlefield. If this spell was kicked, you gain life equal to that card's mana value. Otherwise, you lose that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ GE1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile Sheoldred's Restoration.
+SVar:X:Remembered$CardManaCost
+SVar:Kicked:Count$Kicked.1.0
+Oracle:Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nReturn target creature card from your graveyard to the battlefield. If this spell was kicked, you gain life equal to that card's mana value. Otherwise, you lose that much life.\nExile Sheoldred's Restoration.

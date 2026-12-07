@@ -1,0 +1,11 @@
+Name:Garza Zol, Plague Queen
+ManaCost:4 U B R
+Types:Legendary Creature Vampire Noble
+PT:5/5
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.DamagedBy Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever Garza Zol deals combat damage to a player, you may draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Flying, haste\nWhenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.\nWhenever Garza Zol deals combat damage to a player, you may draw a card.

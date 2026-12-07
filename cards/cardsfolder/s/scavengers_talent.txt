@@ -1,0 +1,14 @@
+Name:Scavenger's Talent
+ManaCost:B
+Types:Enchantment Class
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigFood | TriggerDescription$ Whenever one or more creatures you control die, create a Food token. This ability triggers only once each turn.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+K:Class:2:1 B:AddTrigger$ TrigMill
+SVar:TrigMill:Mode$ Sacrificed | ValidCard$ Permanent | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBMill | TriggerDescription$ Whenever you sacrifice a permanent, target player mills two cards.
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | NumCards$ 2
+K:Class:3:2 B:AddTrigger$ TrigEnd
+SVar:TrigEnd:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, you may sacrifice three other nonland permanents. If you do, return a creature card from your graveyard to the battlefield with a finality counter on it.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent.nonLand+Other | Amount$ 3 | Optional$ True | StrictAmount$ True | RememberSacrificed$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | WithCountersType$ FINALITY | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE3 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhenever one or more creatures you control die, create a Food token. This ability triggers only once each turn.\n{1}{B}: Level 2\nWhenever you sacrifice a permanent, target player mills two cards.\n{2}{B}: Level 3\nAt the beginning of your end step, you may sacrifice three other nonland permanents. If you do, return a creature card from your graveyard to the battlefield with a finality counter on it.

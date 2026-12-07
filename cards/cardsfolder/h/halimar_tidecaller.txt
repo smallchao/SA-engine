@@ -1,0 +1,8 @@
+Name:Halimar Tidecaller
+ManaCost:2 U
+Types:Creature Human Wizard Ally
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ When this creature enters, you may return target card with awaken from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Card.YouOwn+withAwaken | TgtZone$ Graveyard | TgtPrompt$ Select target card with awaken in your graveyard | Origin$ Graveyard | Destination$ Hand
+S:Mode$ Continuous | Affected$ Land.Creature+YouCtrl | AddKeyword$ Flying | Description$ Land creatures you control have flying.
+Oracle:When this creature enters, you may return target card with awaken from your graveyard to your hand.\nLand creatures you control have flying.

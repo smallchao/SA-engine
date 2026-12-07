@@ -1,0 +1,9 @@
+Name:Heart Wolf
+ManaCost:3 R
+Types:Creature Wolf
+PT:2/2
+K:First Strike
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature.Dwarf | NumAtt$ +2 | KW$ First Strike | SubAbility$ DBDelay | ActivationPhases$ BeginCombat->EndCombat | SpellDescription$ Target Dwarf creature gets +2/+0 and gains first strike until end of turn. When that creature leaves the battlefield this turn, sacrifice this creature. Activate only during combat.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | ValidCard$ Creature.IsRemembered | Origin$ Battlefield | Destination$ Any | Execute$ TrigSac | ThisTurn$ True | RememberObjects$ Targeted | TriggerDescription$ When that creature leaves the battlefield this turn, sacrifice this creature.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self
+Oracle:First strike\n{T}: Target Dwarf creature gets +2/+0 and gains first strike until end of turn. When that creature leaves the battlefield this turn, sacrifice this creature. Activate only during combat.

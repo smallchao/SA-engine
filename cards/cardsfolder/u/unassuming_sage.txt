@@ -1,0 +1,8 @@
+Name:Unassuming Sage
+ManaCost:1 W
+Types:Creature Human Peasant Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When this creature enters, you may pay {2}. If you do, create a Sorcerer Role token attached to it.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigRole | TriggerDescription$ You may pay {2}. If you do, create a Sorcerer Role token attached to it.
+SVar:TrigRole:DB$ Token | TokenAmount$ 1 | TokenScript$ sorcerer_role | TokenOwner$ You | AttachedTo$ Self
+Oracle:When this creature enters, you may pay {2}. If you do, create a Sorcerer Role token attached to it. (Enchanted creature gets +1/+1 and has "Whenever this creature attacks, scry 1.")

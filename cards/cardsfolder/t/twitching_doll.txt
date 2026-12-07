@@ -1,0 +1,9 @@
+Name:Twitching Doll
+ManaCost:1 G
+Types:Artifact Creature Spider Toy
+PT:2/2
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBCounter | SpellDescription$ Add one mana of any color. Put a nest counter on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ NEST | CounterNum$ 1
+A:AB$ Token | Cost$ T Sac<1/CARDNAME> | SorcerySpeed$ True | TokenAmount$ X | TokenScript$ g_2_2_spider_reach | TokenOwner$ You | SpellDescription$ Create a 2/2 green Spider creature token with reach for each counter on this creature.
+SVar:X:Sacrificed$CardCounters.NEST
+Oracle:{T}: Add one mana of any color. Put a nest counter on this creature.\n{T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.

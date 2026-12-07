@@ -1,0 +1,9 @@
+Name:Boneyard Parley
+ManaCost:5 B B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 5 | TgtPrompt$ Select up to five target creature cards in graveyards | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPiles | SpellDescription$ Exile up to five target creature cards from graveyards. An opponent separates those cards into two piles. Put all cards from the pile of your choice onto the battlefield under your control and the rest into their owners' graveyards.
+SVar:DBPiles:DB$ TwoPiles | Separator$ Opponent | Chooser$ You | DefinedCards$ Remembered | ChosenPile$ DBPutBf | UnchosenPile$ DBPutGrave | SubAbility$ DBCleanup
+SVar:DBPutBf:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ True
+SVar:DBPutGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile up to five target creature cards from graveyards. An opponent separates those cards into two piles. Put all cards from the pile of your choice onto the battlefield under your control and the rest into their owners' graveyards.

@@ -1,0 +1,10 @@
+Name:Roving Keep
+ManaCost:7
+Types:Artifact Creature Wall
+PT:5/7
+K:Defender
+A:AB$ Pump | Cost$ 7 | Defined$ Self | NumAtt$ +2 | KW$ Trample | SubAbility$ DBEffect | SpellDescription$ This creature gets +2/+0 and gains trample until end of turn. It can attack this turn as though it didn't have defender.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STAttack | SubAbility$ DBCleanup
+SVar:STAttack:Mode$ CanAttackDefender | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can attack this turn as though it didn't have defender.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Defender\n{7}: This creature gets +2/+0 and gains trample until end of turn. It can attack this turn as though it didn't have defender.

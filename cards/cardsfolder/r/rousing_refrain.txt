@@ -1,0 +1,10 @@
+Name:Rousing Refrain
+ManaCost:3 R R
+Types:Sorcery
+K:Suspend:3:1 R
+A:SP$ Mana | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Produced$ R | Amount$ X | SubAbility$ DBUnspent | SpellDescription$ Add {R} for each card in target opponent's hand. Until end of turn, you don't lose this mana as steps and phases end. Exile Rousing Refrain with three time counters on it.
+SVar:X:TargetedPlayer$CardsInHand
+SVar:DBUnspent:DB$ Effect | StaticAbilities$ STUnspent | Duration$ EndOfTurn | SubAbility$ DBExile
+SVar:STUnspent:Mode$ UnspentMana | ValidPlayer$ You | ManaType$ Red | EffectZone$ Command | Description$ You don't lose this mana as steps and phases end.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | WithCountersType$ TIME | WithCountersAmount$ 3
+Oracle:Add {R} for each card in target opponent's hand. Until end of turn, you don't lose this mana as steps and phases end. Exile Rousing Refrain with three time counters on it.\nSuspend 3—{1}{R} (Rather than cast this card from your hand, you may pay {1}{R} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)

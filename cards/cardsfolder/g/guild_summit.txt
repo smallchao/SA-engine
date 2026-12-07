@@ -1,0 +1,11 @@
+Name:Guild Summit
+ManaCost:2 U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this enchantment enters, you may tap any number of untapped Gates you control. Draw a card for each Gate tapped this way.
+SVar:TrigTap:DB$ Tap | CardChoices$ Gate.untapped+YouCtrl | AnyNumber$ True | RememberTapped$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Gate.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a Gate you control enters, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:When this enchantment enters, you may tap any number of untapped Gates you control. Draw a card for each Gate tapped this way.\nWhenever a Gate you control enters, draw a card.

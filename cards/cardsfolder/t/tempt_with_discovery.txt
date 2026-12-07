@@ -1,0 +1,12 @@
+Name:Tempt with Discovery
+ManaCost:3 G
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Shuffle$ False | SubAbility$ DBRepeat | SpellDescription$ Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOppSearch | SubAbility$ DBYouSearch
+SVar:DBOppSearch:DB$ ChangeZone | DefinedPlayer$ Remembered | Chooser$ Remembered | Origin$ Library | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Shuffle$ False | ImprintCards$ Remembered
+SVar:DBYouSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ X | Shuffle$ False | SubAbility$ DBShuffleYou
+SVar:DBShuffleYou:DB$ Shuffle | Defined$ You | SubAbility$ DBShuffleOpp
+SVar:DBShuffleOpp:DB$ Shuffle | Defined$ Imprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:X:Count$ImprintedSize
+Oracle:Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.

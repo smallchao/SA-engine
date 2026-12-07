@@ -1,0 +1,12 @@
+Name:No Quarter
+ManaCost:3 R
+Types:Enchantment
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Creature | TriggerZones$ Battlefield | CheckSVar$ BlockerPower | SVarCompare$ LTAttackerPower | Execute$ TrigDestroyBlocker | TriggerDescription$ Whenever a creature becomes blocked by a creature with lesser power, destroy the blocking creature.
+SVar:TrigDestroyBlocker:DB$ Destroy | Defined$ TriggeredBlocker
+T:Mode$ Blocks | ValidCard$ Creature | TriggerZones$ Battlefield | CheckSVar$ AttackerPower2 | SVarCompare$ LTBlockerPower2 | Execute$ TrigDestroyAttacker | TriggerDescription$ Whenever a creature blocks a creature with lesser power, destroy the attacking creature.
+SVar:TrigDestroyAttacker:DB$ Destroy | Defined$ TriggeredAttacker
+SVar:BlockerPower:TriggeredNewCardLKICopy$CardPower
+SVar:AttackerPower:TriggeredCard$CardPower
+SVar:AttackerPower2:TriggeredNewCardLKICopy$CardPower
+SVar:BlockerPower2:TriggeredCard$CardPower
+Oracle:Whenever a creature becomes blocked by a creature with lesser power, destroy the blocking creature.\nWhenever a creature blocks a creature with lesser power, destroy the attacking creature.

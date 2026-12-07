@@ -1,0 +1,10 @@
+Name:Rohgahh, Kher Keep Overlord
+ManaCost:3 B R
+Types:Legendary Creature Kobold Warrior
+PT:4/4
+S:Mode$ Continuous | Affected$ Kobold.Other+YouCtrl | AddPower$ 2 | AddToughness$ 2 | Description$ Other Kobolds you control get +2/+2.
+T:Mode$ SpellCast | ValidCard$ Kobold | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDragon | TriggerDescription$ Whenever you cast a Kobold spell, you may pay {2}. If you do, create a 4/4 red Dragon creature token with flying.
+SVar:TrigDragon:DB$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_flying | TokenOwner$ You | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True
+T:Mode$ SpellCast | ValidCard$ Dragon | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigKobold | TriggerDescription$ Whenever you cast a Dragon spell, create a 0/1 red Kobold creature token named Kobolds of Kher Keep.
+SVar:TrigKobold:DB$ Token | TokenAmount$ 1 | TokenScript$ r_0_1_kobolds_of_kher_keep | TokenOwner$ You
+Oracle:Other Kobolds you control get +2/+2.\nWhenever you cast a Kobold spell, you may pay {2}. If you do, create a 4/4 red Dragon creature token with flying.\nWhenever you cast a Dragon spell, create a 0/1 red Kobold creature token named Kobolds of Kher Keep.

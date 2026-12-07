@@ -1,0 +1,9 @@
+Name:Bumi, Eclectic Earthbender
+ManaCost:3 G G
+Types:Legendary Creature Human Noble Ally
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEarthbend | TriggerDescription$ When Bumi enters, earthbend 1.
+SVar:TrigEarthbend:DB$ Earthbend | Num$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever Bumi attacks, put two +1/+1 counters on each land creature you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Land.Creature+YouCtrl | CounterType$ P1P1 | CounterNum$ 2
+Oracle:When Bumi enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)\nWhenever Bumi attacks, put two +1/+1 counters on each land creature you control.

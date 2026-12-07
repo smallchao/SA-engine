@@ -1,0 +1,11 @@
+Name:Shadow Kin
+ManaCost:3 U
+Types:Creature Shapeshifter
+PT:2/2
+K:Flash
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, each player mills three cards. You may exile a creature card from among the cards milled this way. If you do, this creature becomes a copy of that card, except it has this ability.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 3 | RememberMilled$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | Optional$ True | Chooser$ You | Imprint$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Imprinted | GainThisAbility$ True | ConditionDefined$ Imprinted | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Flash\nAt the beginning of your upkeep, each player mills three cards. You may exile a creature card from among the cards milled this way. If you do, this creature becomes a copy of that card, except it has this ability.

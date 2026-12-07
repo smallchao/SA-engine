@@ -1,0 +1,10 @@
+Name:Reaper's Talisman
+ManaCost:B
+Types:Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Card.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDeath | TriggerDescription$ Whenever equipped creature attacks, it gains deathtouch until end of turn.
+SVar:TrigDeath:DB$ Pump | Defined$ TriggeredAttacker | KW$ Deathtouch
+T:Mode$ Attacks | ValidCard$ Card.EquippedBy | Alone$ True | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever equipped creature attacks alone, defending player loses 2 life and you gain 2 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ TriggeredDefendingPlayer | LifeAmount$ 2 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+K:Equip:2
+Oracle:Whenever equipped creature attacks, it gains deathtouch until end of turn.\nWhenever equipped creature attacks alone, defending player loses 2 life and you gain 2 life.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

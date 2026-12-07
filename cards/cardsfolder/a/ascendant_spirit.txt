@@ -1,0 +1,12 @@
+Name:Ascendant Spirit
+ManaCost:U
+Types:Snow Creature Spirit
+PT:1/1
+A:AB$ Animate | Cost$ S S | Defined$ Self | Power$ 2 | Toughness$ 3 | Types$ Warrior | Duration$ Permanent | SpellDescription$ This creature becomes a Spirit Warrior with base power and toughness 2/3.
+A:AB$ PutCounter | Cost$ S S S | Defined$ Self | CounterType$ Flying | CounterNum$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Warrior | ConditionCompare$ GE1 | SubAbility$ DBAngel | SpellDescription$ If this creature is a Warrior, put a flying counter on it and it becomes a Spirit Warrior Angel with base power and toughness 4/4.
+SVar:DBAngel:DB$ Animate | Defined$ Self | Power$ 4 | Toughness$ 4 | Types$ Angel | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.Warrior | ConditionCompare$ GE1
+A:AB$ PutCounter | Cost$ S S S S | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Self | ConditionPresent$ Card.Angel | ConditionCompare$ GE1 | SubAbility$ DBGrant | SpellDescription$ If this creature is an Angel, put two +1/+1 counters on it and it gains "Whenever this creature deals combat damage to a player, draw a card."
+SVar:DBGrant:DB$ Animate | Defined$ Self | Triggers$ TrigDrawG | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.Angel | ConditionCompare$ GE1
+SVar:TrigDrawG:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDrawG | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:DBDrawG:DB$ Draw | NumCards$ 1
+Oracle:{S}{S}: This creature becomes a Spirit Warrior with base power and toughness 2/3.\n{S}{S}{S}: If this creature is a Warrior, put a flying counter on it and it becomes a Spirit Warrior Angel with base power and toughness 4/4.\n{S}{S}{S}{S}: If this creature is an Angel, put two +1/+1 counters on it and it gains "Whenever this creature deals combat damage to a player, draw a card."

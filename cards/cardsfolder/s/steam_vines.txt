@@ -1,0 +1,9 @@
+Name:Steam Vines
+ManaCost:1 R R
+Types:Enchantment Aura
+K:Enchant:Land
+T:Mode$ Taps | ValidCard$ Land.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ When enchanted land becomes tapped, destroy it and this Aura deals 1 damage to that land's controller. That player attaches this Aura to a land of their choice.
+SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredCard | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ TriggeredCardController | NumDmg$ 1 | DamageSource$ Self | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Self | Choices$ Land | Chooser$ TriggeredCardController
+Oracle:Enchant land\nWhen enchanted land becomes tapped, destroy it and this Aura deals 1 damage to that land's controller. That player attaches this Aura to a land of their choice.

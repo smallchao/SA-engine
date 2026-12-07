@@ -1,0 +1,10 @@
+Name:Restless Vinestalk
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ Combo G U | SpellDescription$ Add {G} or {U}.
+A:AB$ Animate | Cost$ 3 G U | Defined$ Self | Power$ 5 | Toughness$ 5 | Types$ Creature,Plant | Colors$ Green,Blue | OverwriteColors$ True | Keywords$ Trample | SpellDescription$ Until end of turn, this land becomes a 5/5 creature. It's still a land.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBase | TriggerDescription$ Whenever this land attacks, up to one other target creature has base power and toughness 3/3 until end of turn.
+SVar:TrigBase:DB$ Animate | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | Power$ 3 | Toughness$ 3
+Oracle:This land enters tapped.\n{T}: Add {G} or {U}.\n{3}{G}{U}: Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land.\nWhenever this land attacks, up to one other target creature has base power and toughness 3/3 until end of turn.

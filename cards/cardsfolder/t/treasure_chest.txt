@@ -1,0 +1,12 @@
+Name:Treasure Chest
+ManaCost:3
+Types:Artifact
+A:AB$ RollDice | Cost$ 4 Sac<1/CARDNAME> | Sides$ 20 | ResultSubAbilities$ 1:DBLose,2-9:DBTreasure,10-19:DBGain,20:DBSearch | SpellDescription$ Roll a d20. 1 | Trapped! — You lose 3 life. 2—9 | Create five Treasure tokens. 10—19 | You gain 3 life and draw three cards. 20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+SVar:DBTreasure:DB$ Token | TokenAmount$ 5 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBPutArt
+SVar:DBPutArt:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Artifact | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{4}, Sacrifice this artifact: Roll a d20.\n1 | Trapped! — You lose 3 life.\n2—9 | Create five Treasure tokens.\n10—19 | You gain 3 life and draw three cards.\n20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.

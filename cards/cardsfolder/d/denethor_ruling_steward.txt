@@ -1,0 +1,10 @@
+Name:Denethor, Ruling Steward
+ManaCost:1 W B
+Types:Legendary Creature Human Noble
+PT:2/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Died | SVarCompare$ GE1 | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, if a creature died under your control this turn, create a 1/1 white Human Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenScript$ w_1_1_human_soldier | TokenOwner$ You
+SVar:Died:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.YouCtrl
+A:AB$ LoseLife | Cost$ 2 Sac<1/Creature.Other/another creature> | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 1 life and you gain 1 life.
+SVar:DBGain:DB$ GainLife | LifeAmount$ 1
+Oracle:At the beginning of your end step, if a creature died under your control this turn, create a 1/1 white Human Soldier creature token.\n{2}, Sacrifice another creature: Each opponent loses 1 life and you gain 1 life.

@@ -1,0 +1,15 @@
+Name:Breaking
+ManaCost:U B
+Types:Sorcery
+K:Fuse
+A:SP$ Mill | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 8 | SpellDescription$ Target player mills eight cards.
+AlternateMode:Split
+Oracle:Target player mills eight cards.\nFuse (You may cast one or both halves of this card from your hand.)
+ALTERNATE
+Name:Entering
+ManaCost:4 B R
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | Chooser$ You | GainControl$ True | RememberChanged$ True | SubAbility$ DBHaste | SpellDescription$ Put a creature card from a graveyard onto the battlefield under your control. It gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put a creature card from a graveyard onto the battlefield under your control. It gains haste until end of turn.\nFuse (You may cast one or both halves of this card from your hand.)

@@ -1,0 +1,9 @@
+Name:Maze of Shadows
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Untap | Cost$ T | ValidTgts$ Creature.attacking+withShadow | TgtPrompt$ Select target attacking creature with shadow | SubAbility$ DBPrevent | SpellDescription$ Untap target attacking creature with shadow. Prevent all combat damage that would be dealt to and dealt by that creature this turn.
+SVar:DBPrevent:DB$ Effect | ReplacementEffects$ RPreventTo,RPreventBy | RememberObjects$ Targeted | ExileOnMoved$ Battlefield
+SVar:RPreventTo:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt to that creature this turn.
+SVar:RPreventBy:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt by that creature this turn.
+Oracle:{T}: Add {C}.\n{T}: Untap target attacking creature with shadow. Prevent all combat damage that would be dealt to and dealt by that creature this turn.

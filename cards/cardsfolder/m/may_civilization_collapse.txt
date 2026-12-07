@@ -1,0 +1,8 @@
+Name:May Civilization Collapse
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player sacrifices two lands of their choice. If the player chooses others, each of your other opponents sacrifices a land of their choice.
+SVar:TrigChoose:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBSelf,DBOthers
+SVar:DBSelf:DB$ Sacrifice | Defined$ Targeted | SacValid$ Land | Amount$ 2 | SpellDescription$ Self — Sacrifice two lands of your choice.
+SVar:DBOthers:DB$ Sacrifice | Defined$ Valid Opponent.!targetedBy | SacValid$ Land | Amount$ 1 | SpellDescription$ Others — Each other opponent sacrifices a land of their choice.
+Oracle:When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player sacrifices two lands of their choice. If the player chooses others, each of your other opponents sacrifices a land of their choice.

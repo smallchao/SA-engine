@@ -1,0 +1,13 @@
+Name:Goldvein Hydra
+ManaCost:X G
+Types:Creature Hydra
+PT:0/0
+K:Vigilance
+K:Trample
+K:Haste
+K:etbCounter:P1P1:X
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigTreasure | TriggerDescription$ When this creature dies, create a number of tapped Treasure tokens equal to its power.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+SVar:Y:TriggeredCard$CardPower
+Oracle:Vigilance, trample, haste\nThis creature enters with X +1/+1 counters on it.\nWhen this creature dies, create a number of tapped Treasure tokens equal to its power.

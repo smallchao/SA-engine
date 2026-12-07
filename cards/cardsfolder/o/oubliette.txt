@@ -1,0 +1,9 @@
+Name:Oubliette
+ManaCost:1 B B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPhase | TriggerDescription$ When this enchantment enters, target creature phases out until this enchantment leaves the battlefield. Tap that creature as it phases in this way.
+SVar:TrigPhase:DB$ Phases | ValidTgts$ Creature | TgtPrompt$ Select target creature | WontPhaseInNormal$ True | RememberAffected$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigIn | TriggerDescription$ When this enchantment leaves the battlefield, the creature phases in tapped.
+SVar:TrigIn:DB$ Phases | Defined$ Remembered | PhaseInOrOut$ True | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this enchantment enters, target creature phases out until this enchantment leaves the battlefield. Tap that creature as it phases in this way. (Auras and Equipment phase out with it. While permanents are phased out, they're treated as though they don't exist.)

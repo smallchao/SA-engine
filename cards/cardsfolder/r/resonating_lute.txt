@@ -1,0 +1,8 @@
+Name:Resonating Lute
+ManaCost:2 U R
+Types:Artifact
+S:Mode$ Continuous | Affected$ Land.YouCtrl | AddAbility$ ABMana | Description$ Lands you control have "{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 2 | RestrictValid$ Spell.Instant,Spell.Sorcery | SpellDescription$ Add two mana of any one color. Spend this mana only to cast instant and sorcery spells.
+A:AB$ Draw | Cost$ T | NumCards$ 1 | CheckSVar$ HandSize | SVarCompare$ GE7 | SpellDescription$ Draw a card. Activate only if you have seven or more cards in your hand.
+SVar:HandSize:Count$ValidHand Card.YouOwn
+Oracle:Lands you control have "{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells."\n{T}: Draw a card. Activate only if you have seven or more cards in your hand.

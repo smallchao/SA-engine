@@ -1,0 +1,12 @@
+Name:Rysorian Badger
+ManaCost:2 G
+Types:Creature Badger
+PT:2/2
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may exile up to two target creature cards from defending player's graveyard. If you do, you gain 1 life for each card exiled this way and this creature assigns no combat damage this turn.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select up to two target creature cards in defending player's graveyard | TargetMin$ 0 | TargetMax$ 2 | TgtZone$ Graveyard | TargetsWithDefinedController$ TriggeredDefendingPlayer | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBNoDamage
+SVar:DBNoDamage:DB$ Effect | StaticAbilities$ STNoDmg | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+SVar:Y:Remembered$Amount
+Oracle:Whenever this creature attacks and isn't blocked, you may exile up to two target creature cards from defending player's graveyard. If you do, you gain 1 life for each card exiled this way and this creature assigns no combat damage this turn.

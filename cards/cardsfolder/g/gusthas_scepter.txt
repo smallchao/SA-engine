@@ -1,0 +1,9 @@
+Name:Gustha's Scepter
+ManaCost:0
+Types:Artifact
+A:AB$ ChangeZone | Cost$ T | Origin$ Hand | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | ExileFaceDown$ True | WithMayLook$ True | SpellDescription$ Exile a card from your hand face down. You may look at it for as long as it remains exiled.
+A:AB$ ChangeZone | Cost$ T | Origin$ Exile | Destination$ Hand | ChangeType$ Card.ExiledWithSource+YouOwn | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | SpellDescription$ Return a card you own exiled with this artifact to your hand.
+T:Mode$ ChangesController | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGrave | TriggerDescription$ When you lose control of this artifact, put all cards exiled with this artifact into their owner's graveyard.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigGrave | TriggerDescription$ When you lose control of this artifact, put all cards exiled with this artifact into their owner's graveyard.
+SVar:TrigGrave:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Graveyard
+Oracle:{T}: Exile a card from your hand face down. You may look at it for as long as it remains exiled.\n{T}: Return a card you own exiled with this artifact to your hand.\nWhen you lose control of this artifact, put all cards exiled with this artifact into their owner's graveyard.

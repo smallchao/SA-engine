@@ -1,0 +1,9 @@
+Name:Council's Deliberation
+ManaCost:1 U
+Types:Instant
+A:SP$ Draw | NumCards$ 1 | SpellDescription$ Draw a card.
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Graveyard | IsPresent$ Island.YouCtrl | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Draw a card.\nWhenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card.

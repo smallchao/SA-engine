@@ -1,0 +1,8 @@
+Name:Staff of Eden, Vault's Key
+ManaCost:6
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Staff of Eden enters, put target legendary permanent card not named Staff of Eden, Vault's Key from a graveyard onto the battlefield under your control.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.Legendary+!namedStaff of Eden; Vault's Key | TgtZone$ Graveyard | TgtPrompt$ Select target legendary permanent card from a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+A:AB$ Draw | Cost$ T | NumCards$ X | SpellDescription$ Draw a card for each permanent you control but don't own.
+SVar:X:Count$Valid Permanent.YouCtrl+YouDontOwn
+Oracle:When Staff of Eden enters, put target legendary permanent card not named Staff of Eden, Vault's Key from a graveyard onto the battlefield under your control.\n{T}: Draw a card for each permanent you control but don't own.

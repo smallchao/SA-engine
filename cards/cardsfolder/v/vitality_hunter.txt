@@ -1,0 +1,11 @@
+Name:Vitality Hunter
+ManaCost:3 W
+Types:Creature Nightmare
+PT:3/4
+K:Lifelink
+A:AB$ PutCounter | Cost$ X W W | Monstrosity$ X | SpellDescription$ Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
+SVar:X:Count$xPaid
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature becomes monstrous, put a lifelink counter on each of up to X target creatures.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ Y | CounterType$ LIFELINK | CounterNum$ 1
+SVar:Y:TriggerCount$Amount
+Oracle:Lifelink\n{X}{W}{W}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, put a lifelink counter on each of up to X target creatures.

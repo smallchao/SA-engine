@@ -1,0 +1,8 @@
+Name:Detective's Satchel
+ManaCost:2 U R
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInvestigate | TriggerDescription$ When this artifact enters, investigate twice.
+SVar:TrigInvestigate:DB$ Investigate | Num$ 2
+A:AB$ Token | Cost$ T | TokenAmount$ 1 | TokenScript$ c_1_1_a_thopter_flying | TokenOwner$ You | CheckSVar$ X | SVarCompare$ GE1 | SpellDescription$ Create a 1/1 colorless Thopter artifact creature token with flying. Activate only if you've sacrificed an artifact this turn.
+SVar:X:PlayerCountDefinedYou$SacrificedThisTurn Artifact
+Oracle:When this artifact enters, investigate twice. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\n{T}: Create a 1/1 colorless Thopter artifact creature token with flying. Activate only if you've sacrificed an artifact this turn.

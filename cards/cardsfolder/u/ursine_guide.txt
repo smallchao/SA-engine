@@ -1,0 +1,17 @@
+Name:Ursine Guide
+ManaCost:2 G
+Types:Creature Bear Druid
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ This creature enters prepared.
+T:Mode$ SpellCast | ValidCard$ Card.!fromStartingDeck | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ Whenever you cast a spell that isn't from your starting deck, conjure a card named Bear Cub onto the battlefield. This creature becomes prepared.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Bear Cub | Zone$ Battlefield | SubAbility$ TrigPrep
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:This creature enters prepared.\nWhenever you cast a spell that isn't from your starting deck, conjure a card named Bear Cub onto the battlefield. This creature becomes prepared.
+ALTERNATE
+Name:Ranger's Merit
+ManaCost:3 G G
+Types:Sorcery
+A:SP$ PutCounterAll | ValidCards$ Bear.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBPump | SpellDescription$ Put a +1/+1 counter on each Bear you control. They gain trample until end of turn.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Bear.YouCtrl | KW$ Trample
+Oracle:Put a +1/+1 counter on each Bear you control. They gain trample until end of turn.

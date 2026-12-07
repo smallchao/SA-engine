@@ -1,0 +1,8 @@
+Name:Verdant Rejuvenation
+ManaCost:6 G G
+Types:Sorcery
+A:SP$ Seek | Num$ X | Types$ Creature,Enchantment,Planeswalker | RememberFound$ True | SubAbility$ DBPut | SpellDescription$ Seek X creature, enchantment, and/or planeswalker cards, where X is the highest mana value among creatures you control. Put those cards onto the battlefield.
+SVar:X:Count$Valid Creature.YouCtrl$GreatestCardManaCost
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Seek X creature, enchantment, and/or planeswalker cards, where X is the highest mana value among creatures you control. Put those cards onto the battlefield.

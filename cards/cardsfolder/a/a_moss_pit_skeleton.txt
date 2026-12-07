@@ -1,0 +1,11 @@
+Name:A-Moss-Pit Skeleton
+ManaCost:B G
+Types:Creature Plant Skeleton
+PT:2/2
+K:Kicker:3
+K:etbCounter:P1P1:X:no Condition:If Moss-Pit Skeleton was kicked, it enters with three +1/+1 counters on it.
+SVar:X:Count$Kicked.3.0
+T:Mode$ CounterAddedOnce | ValidCard$ Creature.YouCtrl | CounterType$ P1P1 | TriggerZones$ Graveyard | Execute$ TrigDelay | TriggerDescription$ Whenever one or more +1/+1 counters are put on a creature you control, if Moss-Pit Skeleton is in your graveyard, return A-Moss-Pit Skeleton from your graveyard to your hand at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBReturn | TriggerDescription$ Return A-Moss-Pit Skeleton from your graveyard to your hand at the beginning of the next end step.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Kicker {3} (You may pay an additional {3} as you cast this spell.)\nIf Moss-Pit Skeleton was kicked, it enters with three +1/+1 counters on it.\nWhenever one or more +1/+1 counters are put on a creature you control, if Moss-Pit Skeleton is in your graveyard, return A-Moss-Pit Skeleton from your graveyard to your hand at the beginning of the next end step.

@@ -1,0 +1,10 @@
+Name:Bloodhill Bastion
+ManaCost:no cost
+Types:Plane Equilor
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever a creature enters, it gains double strike and haste until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredCard | KW$ Double Strike & Haste
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigBlink | TriggerDescription$ Whenever chaos ensues, exile target nontoken creature you control, then return it to the battlefield under your control.
+SVar:TrigBlink:DB$ ChangeZone | ValidTgts$ Creature.nonToken+YouCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a creature enters, it gains double strike and haste until end of turn.\nWhenever chaos ensues, exile target nontoken creature you control, then return it to the battlefield under your control.

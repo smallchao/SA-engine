@@ -1,0 +1,8 @@
+Name:Touch of Moonglove
+ManaCost:B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | NumAtt$ +1 | KW$ Deathtouch | SubAbility$ DBEffect | SpellDescription$ Target creature you control gets +1/+0 and gains deathtouch until end of turn. Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | Triggers$ TrigDies
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.DamagedBy Card.IsRemembered | Execute$ TrigLose | TriggerDescription$ Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredCardController | LifeAmount$ 2
+Oracle:Target creature you control gets +1/+0 and gains deathtouch until end of turn. Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)

@@ -1,0 +1,12 @@
+Name:Oona, Queen of the Fae
+ManaCost:3 UB UB UB
+Types:Legendary Creature Faerie Wizard
+PT:5/5
+K:Flying
+A:AB$ ChooseColor | Cost$ X UB | Defined$ You | SubAbility$ DBExile | SpellDescription$ Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.
+SVar:DBExile:DB$ Dig | ValidTgts$ Opponent | DigNum$ X | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ Y | TokenScript$ ub_1_1_faerie_rogue_flying | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenColor$ True
+SVar:X:Count$xPaid
+SVar:Y:Count$ValidExile Card.IsRemembered+ChosenColor
+Oracle:Flying\n{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.

@@ -1,0 +1,11 @@
+Name:Taigam, Master Opportunist
+ManaCost:1 U
+Types:Legendary Creature Human Monk
+PT:2/2
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | ValidCard$ Card | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Flurry — Whenever you cast your second spell each turn, copy it, then exile the spell you cast with four time counters on it. If it doesn't have suspend, it gains suspend.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Stack | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ 4 | SubAbility$ DBSuspend
+SVar:DBSuspend:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flurry — Whenever you cast your second spell each turn, copy it, then exile the spell you cast with four time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it without paying its mana cost. If it's a creature, it has haste.)

@@ -1,0 +1,9 @@
+Name:Spiked Pit Trap
+ManaCost:1
+Types:Artifact
+K:Flash
+A:AB$ RollDice | Cost$ 5 T Sac<1/CARDNAME> | ValidTgts$ Creature | TgtPrompt$ Select target creature | Sides$ 20 | ResultSubAbilities$ 1-9:DBDmg,10-20:DBDmgTreasure | SpellDescription$ Choose target creature, then roll a d20.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ 5 | SpellDescription$ 1-9 | This artifact deals 5 damage to that creature.
+SVar:DBDmgTreasure:DB$ DealDamage | Defined$ Targeted | NumDmg$ 5 | SubAbility$ DBTreasure | SpellDescription$ 10-20 | This artifact deals 5 damage to that creature. Create a Treasure token.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Flash\n{5}, {T}, Sacrifice this artifact: Choose target creature, then roll a d20.\n1—9 | This artifact deals 5 damage to that creature.\n10—20 | This artifact deals 5 damage to that creature. Create a Treasure token.

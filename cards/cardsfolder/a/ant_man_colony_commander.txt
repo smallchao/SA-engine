@@ -1,0 +1,10 @@
+Name:Ant-Man, Colony Commander
+ManaCost:1 G U
+Types:Legendary Creature Human Rogue Hero
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever Ant-Man attacks, you may pay {1}. When you do, put a +1/+1 counter on target creature.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ 1 | Execute$ TrigCounter | TriggerDescription$ When you do, put a +1/+1 counter on target creature.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ CounterAdded | ValidCard$ Creature | CounterType$ P1P1 | ValidSource$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigInsect | TriggerDescription$ Whenever you put a +1/+1 counter on a creature, create a 1/1 green Insect creature token. This ability triggers only once each turn.
+SVar:TrigInsect:DB$ Token | TokenScript$ g_1_1_insect
+Oracle:Whenever Ant-Man attacks, you may pay {1}. When you do, put a +1/+1 counter on target creature.\nWhenever you put a +1/+1 counter on a creature, create a 1/1 green Insect creature token. This ability triggers only once each turn.

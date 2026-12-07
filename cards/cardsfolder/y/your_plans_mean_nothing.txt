@@ -1,0 +1,11 @@
+Name:Your Plans Mean Nothing
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigDiscard | TriggerDescription$ When you set this scheme in motion, any number of target players each discard their hands. Each opponent draws cards equal to the number of cards that player discarded minus one. Then if you discarded a card this way, draw seven cards.
+SVar:TrigDiscard:DB$ RepeatEach | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 99 | RepeatPlayers$ Targeted | RepeatSubAbility$ DBDisc | SubAbility$ DBDrawYou
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDrawOpp
+SVar:DBDrawOpp:DB$ Draw | Defined$ Remembered | NumCards$ X | ConditionDefined$ Remembered | ConditionPresent$ Player.Opponent
+SVar:X:Count$RememberedSize/Minus.1
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 7 | ConditionDefined$ Remembered | ConditionPresent$ Card.YouOwn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, any number of target players each discard their hands. Each opponent draws cards equal to the number of cards that player discarded minus one. Then if you discarded a card this way, draw seven cards.

@@ -1,0 +1,22 @@
+Name:Vincent Valentine
+ManaCost:2 B B
+Types:Legendary Creature Assassin
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.OppCtrl | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggeredCardLKI$CardPower
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigTransform | TriggerDescription$ Whenever Vincent Valentine attacks, you may transform it.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.\nWhenever Vincent Valentine attacks, you may transform it.
+ALTERNATE
+Name:Galian Beast
+ManaCost:no cost
+Types:Legendary Creature Werewolf Beast
+Colors:black
+PT:3/2
+K:Trample
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Galian Beast dies, return it to the battlefield tapped (front face up).
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Trample, lifelink\nWhen Galian Beast dies, return it to the battlefield tapped (front face up).

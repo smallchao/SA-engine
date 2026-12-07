@@ -1,0 +1,9 @@
+Name:Draconic Intervention
+ManaCost:2 R R
+Types:Sorcery
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ ExileFromGrave<1/Instant,Sorcery> | Description$ As an additional cost to cast this spell, exile an instant or sorcery card from your graveyard.
+A:SP$ DamageAll | ValidCards$ Creature.nonDragon | NumDmg$ X | RememberDamaged$ True | ReplaceDyingDefined$ Remembered | SubAbility$ DBExileSelf | SpellDescription$ CARDNAME deals X damage to each non-Dragon creature, where X is the exiled card's mana value. If a creature dealt damage this way would die this turn, exile it instead. Exile CARDNAME.
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Exiled$CardManaCost
+Oracle:As an additional cost to cast this spell, exile an instant or sorcery card from your graveyard.\nDraconic Intervention deals X damage to each non-Dragon creature, where X is the exiled card's mana value. If a creature dealt damage this way would die this turn, exile it instead.\nExile Draconic Intervention.

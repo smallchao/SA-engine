@@ -1,0 +1,7 @@
+Name:Thermokarst
+ManaCost:1 G G
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Land | RememberDestroyed$ True | SubAbility$ DBGain | SpellDescription$ Destroy target land. If that land was a snow land, you gain 1 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.Snow | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy target land. If that land was a snow land, you gain 1 life.

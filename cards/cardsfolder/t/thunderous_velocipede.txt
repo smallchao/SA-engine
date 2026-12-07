@@ -1,0 +1,11 @@
+Name:Thunderous Velocipede
+ManaCost:1 G G
+Types:Artifact Vehicle
+PT:5/5
+K:Trample
+R:Event$ Moved | ValidCard$ Vehicle.Other+YouCtrl+cmcLE4,Creature.Other+YouCtrl+cmcLE4 | Destination$ Battlefield | ActiveZones$ Battlefield | ReplaceWith$ DBCounter1 | ReplacementResult$ Updated | Description$ Each other Vehicle and creature you control enters with an additional +1/+1 counter on it if its mana value is 4 or less.
+SVar:DBCounter1:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1 | ETB$ True
+R:Event$ Moved | ValidCard$ Vehicle.Other+YouCtrl+cmcGE5,Creature.Other+YouCtrl+cmcGE5 | Destination$ Battlefield | ActiveZones$ Battlefield | ReplaceWith$ DBCounter3 | ReplacementResult$ Updated | Description$ Otherwise, it enters with three additional +1/+1 counters on it.
+SVar:DBCounter3:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 3 | ETB$ True
+K:Crew:3
+Oracle:Trample\nEach other Vehicle and creature you control enters with an additional +1/+1 counter on it if its mana value is 4 or less. Otherwise, it enters with three additional +1/+1 counters on it.\nCrew 3

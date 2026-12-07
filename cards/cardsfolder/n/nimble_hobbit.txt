@@ -1,0 +1,10 @@
+Name:Nimble Hobbit
+ManaCost:1 W
+Types:Creature Halfling Peasant
+PT:1/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ Whenever this creature attacks, you may sacrifice a Food or pay {2}{W}. When you do, tap target creature an opponent controls.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ You | Choices$ DBSac,DBPay
+SVar:DBSac:DB$ ImmediateTrigger | Execute$ TrigTap | UnlessCost$ Sac<1/Food> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Sacrifice a Food. | TriggerDescription$ When you do, tap target creature an opponent controls.
+SVar:DBPay:DB$ ImmediateTrigger | Execute$ TrigTap | UnlessCost$ 2 W | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Pay {2}{W}. | TriggerDescription$ When you do, tap target creature an opponent controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+Oracle:Whenever this creature attacks, you may sacrifice a Food or pay {2}{W}. When you do, tap target creature an opponent controls.

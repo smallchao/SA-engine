@@ -1,0 +1,10 @@
+Name:Propagator Primordium
+ManaCost:1 G
+Types:Creature Fungus
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Propagator Primordium enters, conjure two cards named Propagator Primordium into your graveyard.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Propagator Primordium | Zone$ Graveyard | Amount$ 2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a spore counter on Propagator Primordium.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SPORE | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ SubCounter<3/SPORE> | ValidTgts$ Creature.Fungus+YouOwn | TgtPrompt$ Select target Fungus creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target Fungus creature card from your graveyard to the battlefield.
+Oracle:When Propagator Primordium enters, conjure two cards named Propagator Primordium into your graveyard.\nAt the beginning of your upkeep, put a spore counter on Propagator Primordium.\nRemove three spore counters from Propagator Primordium: Return target Fungus creature card from your graveyard to the battlefield.

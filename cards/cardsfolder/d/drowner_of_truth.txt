@@ -1,0 +1,19 @@
+Name:Drowner of Truth
+ManaCost:5 GU GU
+Types:Creature Eldrazi
+Colors:colorless
+PT:7/6
+K:Devoid
+T:Mode$ SpellCast | ValidCard$ Card.Self | CheckSVar$ SpentC | SVarCompare$ GE1 | Execute$ TrigSpawn | TriggerDescription$ When you cast this spell, if {C} was spent to cast it, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+SVar:SpentC:Count$EachSpentToCast.C
+SVar:TrigSpawn:DB$ Token | TokenAmount$ 2 | TokenScript$ c_0_1_eldrazi_spawn_sac | TokenOwner$ You
+AlternateMode:Modal
+Oracle:Devoid (This card has no color.)\nWhen you cast this spell, if {C} was spent to cast it, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+ALTERNATE
+Name:Drowned Jungle
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ Combo G U | SpellDescription$ Add {G} or {U}.
+Oracle:This land enters tapped.\n{T}: Add {G} or {U}.

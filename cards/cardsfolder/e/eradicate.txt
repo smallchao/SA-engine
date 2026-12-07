@@ -1,0 +1,8 @@
+Name:Eradicate
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.nonBlack | TgtPrompt$ Select target nonblack creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBAll | SpellDescription$ Exile target nonblack creature. Search its controller's graveyard, hand, and library for all cards with the same name as that creature and exile them. Then that player shuffles.
+SVar:DBAll:DB$ ChangeZoneAll | Defined$ TargetedController | ChangeType$ Card.sharesNameWith Remembered | Origin$ Graveyard,Hand,Library | Destination$ Exile | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedController | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target nonblack creature. Search its controller's graveyard, hand, and library for all cards with the same name as that creature and exile them. Then that player shuffles.

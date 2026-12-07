@@ -1,0 +1,11 @@
+Name:Sharpshooter Elf
+ManaCost:2 G
+Types:Creature Elf Ranger
+PT:*/2
+K:Reach
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Sharpshooter Elf's power is equal to the number of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.withFlying+OppCtrl | NumDmg$ Y
+SVar:Y:Count$CardPower
+Oracle:Reach\nSharpshooter Elf's power is equal to the number of creatures you control.\nWhen this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.

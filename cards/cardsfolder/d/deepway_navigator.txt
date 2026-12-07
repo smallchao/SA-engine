@@ -1,0 +1,10 @@
+Name:Deepway Navigator
+ManaCost:W U
+Types:Creature Merfolk Wizard
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigUntap | TriggerDescription$ When this creature enters, untap each other Merfolk you control.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Merfolk.Other+YouCtrl
+S:Mode$ Continuous | Affected$ Merfolk.YouCtrl | AddPower$ 1 | CheckSVar$ X | SVarCompare$ GE3 | Description$ As long as you attacked with three or more Merfolk this turn, Merfolk you control get +1/+0.
+SVar:X:Count$CreaturesAttackedThisTurn Merfolk
+Oracle:Flash\nWhen this creature enters, untap each other Merfolk you control.\nAs long as you attacked with three or more Merfolk this turn, Merfolk you control get +1/+0.

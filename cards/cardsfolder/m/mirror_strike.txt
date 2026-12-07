@@ -1,0 +1,7 @@
+Name:Mirror Strike
+ManaCost:3 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature.unblocked | TgtPrompt$ Select target unblocked creature | RememberObjects$ Targeted | ReplacementEffects$ RedirectDmg | SpellDescription$ All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.
+SVar:RedirectDmg:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | ValidTarget$ You | IsCombat$ True | ReplaceWith$ DmgRedirect | Description$ All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.
+SVar:DmgRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ ReplacedSourceController
+Oracle:All combat damage that would be dealt to you this turn by target unblocked creature is dealt to its controller instead.

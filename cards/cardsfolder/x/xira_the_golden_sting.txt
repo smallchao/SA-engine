@@ -1,0 +1,12 @@
+Name:Xira, the Golden Sting
+ManaCost:1 B R G
+Types:Legendary Creature Insect Assassin
+PT:3/3
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigEgg | TriggerDescription$ Whenever Xira attacks, put an egg counter on another target creature without an egg counter on it. When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black Insect creature token with flying.
+SVar:TrigEgg:DB$ PutCounter | ValidTgts$ Creature.Other+counters_EQ0_EGG | TgtPrompt$ Select another target creature without an egg counter on it | CounterType$ EGG | CounterNum$ 1 | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered+counters_GE1_EGG | RememberObjects$ Targeted | Execute$ DBDraw | TriggerDescription$ When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black Insect creature token with flying.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_insect_flying | TokenOwner$ You
+Oracle:Flying, haste\nWhenever Xira attacks, put an egg counter on another target creature without an egg counter on it. When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black Insect creature token with flying.

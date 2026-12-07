@@ -1,0 +1,10 @@
+Name:Byway Barterer
+ManaCost:2 R
+Types:Creature Raccoon Rogue
+PT:3/3
+K:Menace
+T:Mode$ ManaExpend | Player$ You | Amount$ 4 | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever you expend 4, you may discard your hand. If you do, draw two cards.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | Optional$ True | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\nWhenever you expend 4, you may discard your hand. If you do, draw two cards. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)

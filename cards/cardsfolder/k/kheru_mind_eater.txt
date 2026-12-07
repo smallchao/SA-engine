@@ -1,0 +1,9 @@
+Name:Kheru Mind-Eater
+ManaCost:2 B
+Types:Creature Vampire
+PT:1/3
+K:Menace
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigExile | TriggerDescription$ Whenever this creature deals combat damage to a player, that player exiles a card from their hand face down.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ TriggeredTarget | Chooser$ TriggeredTarget | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True | Hidden$ True | ExileFaceDown$ True | WithMayLook$ True
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource | MayPlay$ True | AffectedZone$ Exile | Description$ You may look at cards exiled with this creature, and you may play lands and cast spells from among those cards.
+Oracle:Menace\nWhenever this creature deals combat damage to a player, that player exiles a card from their hand face down.\nYou may look at cards exiled with this creature, and you may play lands and cast spells from among those cards.

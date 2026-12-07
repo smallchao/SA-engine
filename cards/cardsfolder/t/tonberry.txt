@@ -1,0 +1,9 @@
+Name:Tonberry
+ManaCost:B
+Types:Creature Salamander Horror
+PT:2/1
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped with a stun counter on it.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ ETBStun
+SVar:ETBStun:DB$ PutCounter | Defined$ Self | CounterType$ Stun | CounterNum$ 1 | ETB$ True
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ First Strike & Deathtouch | Condition$ PlayerTurn | Description$ Chef's Knife — During your turn, this creature has first strike and deathtouch.
+Oracle:This creature enters tapped with a stun counter on it. (If it would become untapped, remove a stun counter from it instead.)\nChef's Knife — During your turn, this creature has first strike and deathtouch.

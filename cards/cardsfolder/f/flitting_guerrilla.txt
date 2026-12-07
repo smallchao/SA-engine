@@ -1,0 +1,10 @@
+Name:Flitting Guerrilla
+ManaCost:2 B
+Types:Creature Faerie Rogue
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature dies, each player mills two cards. Then you may exile this card. When you do, put target creature or battle card from your graveyard on top of your library.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 2 | SubAbility$ DBExile
+SVar:DBExile:AB$ ImmediateTrigger | Cost$ ExileFromGrave<1/CARDNAME> | Execute$ DBPut | TriggerDescription$ When you do, put target creature or battle card from your graveyard on top of your library.
+SVar:DBPut:DB$ ChangeZone | ValidTgts$ Creature.YouOwn,Battle.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature or battle card in your graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0
+Oracle:Flying\nWhen this creature dies, each player mills two cards. Then you may exile this card. When you do, put target creature or battle card from your graveyard on top of your library. (To mill two cards, a player puts the top two cards of their library into their graveyard.)

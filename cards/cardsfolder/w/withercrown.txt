@@ -1,0 +1,8 @@
+Name:Withercrown
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | SetPower$ 0 | AddTrigger$ TrigUpkeep | Description$ Enchanted creature has base power 0 and has "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature."
+SVar:TrigUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBLose | TriggerDescription$ At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | UnlessCost$ Sac<1/CARDNAME> | UnlessPayer$ You
+Oracle:Enchant creature\nEnchanted creature has base power 0 and has "At the beginning of your upkeep, you lose 1 life unless you sacrifice this creature."

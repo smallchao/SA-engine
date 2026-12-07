@@ -1,0 +1,9 @@
+Name:Bob the Claymore
+ManaCost:3
+Types:Legendary Artifact Equipment
+K:Equip:3
+T:Mode$ AttackerBlocked | ValidCard$ Card.EquippedBy | Execute$ TrigPump | TriggerDescription$ Whenever equipped creature becomes blocked, each creature blocking it gets -5/-5 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.blockingEquipped | NumAtt$ -5 | NumDef$ -5
+T:Mode$ DamageDone | ValidSource$ Card.EquippedBy | ValidTarget$ Opponent | CombatDamage$ True | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ Whenever equipped creature deals combat damage to an opponent, you may search your library for a Praetor card, reveal it, and put it into your hand. Then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Praetor | ChangeNum$ 1
+Oracle:Whenever equipped creature becomes blocked, each creature blocking it gets -5/-5 until end of turn.\nWhenever equipped creature deals combat damage to an opponent, you may search your library for a Praetor card, reveal it, and put it into your hand. Then shuffle.\nEquip {3}

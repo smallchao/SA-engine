@@ -1,0 +1,11 @@
+Name:Undermountain Adventurer
+ManaCost:3 G
+Types:Creature Giant Warrior
+PT:3/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative
+A:AB$ Mana | Cost$ T | Produced$ G | Amount$ 2 | CheckSVar$ X | SVarCompare$ EQ0 | SpellDescription$ Add {G}{G}. If you've completed a dungeon, add six {G} instead.
+A:AB$ Mana | Cost$ T | Produced$ G | Amount$ 6 | CheckSVar$ X | SVarCompare$ GE1 | SpellDescription$ Add {G}{G}. If you've completed a dungeon, add six {G} instead.
+SVar:X:DungeonsCompleted$Amount
+Oracle:Vigilance\nWhen this creature enters, you take the initiative.\n{T}: Add {G}{G}. If you've completed a dungeon, add six {G} instead.

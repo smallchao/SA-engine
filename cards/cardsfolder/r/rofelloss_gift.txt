@@ -1,0 +1,8 @@
+Name:Rofellos's Gift
+ManaCost:G
+Types:Sorcery
+A:SP$ Reveal | RevealValid$ Card.Green | AnyNumber$ True | RememberRevealed$ True | SubAbility$ DBReturn | SpellDescription$ Reveal any number of green cards in your hand. Return an enchantment card from your graveyard to your hand for each card revealed this way.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Enchantment.YouOwn | ChangeNum$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal any number of green cards in your hand. Return an enchantment card from your graveyard to your hand for each card revealed this way.

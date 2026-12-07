@@ -1,0 +1,11 @@
+Name:Ingenious Prodigy
+ManaCost:X U
+Types:Creature Human Wizard
+PT:0/1
+K:Skulk
+K:etbCounter:P1P1:X:no Condition:This creature enters with X +1/+1 counters on it.
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_P1P1 | OptionalDecider$ You | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Skulk (This creature can't be blocked by creatures with greater power.)\nThis creature enters with X +1/+1 counters on it.\nAt the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card.

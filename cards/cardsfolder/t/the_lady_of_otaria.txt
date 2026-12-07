@@ -1,0 +1,9 @@
+Name:The Lady of Otaria
+ManaCost:3 R G
+Types:Legendary Creature Avatar
+PT:5/5
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ tapXType<3/Dwarf.untapped/untapped Dwarf you control> | Description$ You may tap three untapped Dwarves you control rather than pay this spell's mana cost.
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDig | TriggerDescription$ At the beginning of each end step, if a land you controlled was put into a graveyard from the battlefield this turn, reveal the top four cards of your library. You may put any number of Dwarf cards from among them into your hand. Put the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ Dig | DigNum$ 4 | Reveal$ True | AnyNumber$ True | ChangeValid$ Dwarf | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Land.YouCtrl
+Oracle:You may tap three untapped Dwarves you control rather than pay this spell's mana cost.\nAt the beginning of each end step, if a land you controlled was put into a graveyard from the battlefield this turn, reveal the top four cards of your library. You may put any number of Dwarf cards from among them into your hand. Put the rest on the bottom of your library in a random order.

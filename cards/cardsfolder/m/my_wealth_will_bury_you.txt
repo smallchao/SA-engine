@@ -1,0 +1,8 @@
+Name:My Wealth Will Bury You
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigTreasure | TriggerDescription$ When you set this scheme in motion, create a number of Treasure tokens equal to the number of artifacts and enchantments your opponents control. If they control fewer than four artifacts and enchantments, create four Treasure tokens instead.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ CountAE | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ CountAE | ConditionSVarCompare$ GE4 | SubAbility$ DBFour
+SVar:DBFour:DB$ Token | TokenAmount$ 4 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ CountAE | ConditionSVarCompare$ LT4
+SVar:CountAE:Count$Valid Artifact.OppCtrl,Enchantment.OppCtrl
+Oracle:When you set this scheme in motion, create a number of Treasure tokens equal to the number of artifacts and enchantments your opponents control. If they control fewer than four artifacts and enchantments, create four Treasure tokens instead. (Treasure tokens are artifacts with "{T}, Sacrifice this token: Add one mana of any color.")

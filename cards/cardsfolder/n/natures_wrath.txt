@@ -1,0 +1,10 @@
+Name:Nature's Wrath
+ManaCost:4 G G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you pay {G}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ G | UnlessPayer$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Island,Permanent.Blue | TriggerZones$ Battlefield | Execute$ TrigBlue | TriggerDescription$ Whenever a player puts an Island or blue permanent onto the battlefield, that player sacrifices an Island or blue permanent of their choice.
+SVar:TrigBlue:DB$ Sacrifice | Defined$ TriggeredCardController | SacValid$ Island,Permanent.Blue | Amount$ 1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Swamp,Permanent.Black | TriggerZones$ Battlefield | Execute$ TrigBlack | TriggerDescription$ Whenever a player puts a Swamp or black permanent onto the battlefield, that player sacrifices a Swamp or black permanent of their choice.
+SVar:TrigBlack:DB$ Sacrifice | Defined$ TriggeredCardController | SacValid$ Swamp,Permanent.Black | Amount$ 1
+Oracle:At the beginning of your upkeep, sacrifice this enchantment unless you pay {G}.\nWhenever a player puts an Island or blue permanent onto the battlefield, that player sacrifices an Island or blue permanent of their choice.\nWhenever a player puts a Swamp or black permanent onto the battlefield, that player sacrifices a Swamp or black permanent of their choice.

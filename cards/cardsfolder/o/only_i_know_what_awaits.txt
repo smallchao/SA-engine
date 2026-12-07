@@ -1,0 +1,11 @@
+Name:Only I Know What Awaits
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ DBArt | TriggerDescription$ When you set this scheme in motion, for each card type among permanents your opponents control, you may put a permanent card of that type from your hand onto the battlefield.
+SVar:DBArt:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Artifact | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Artifact.OppCtrl | SubAbility$ DBBat
+SVar:DBBat:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Battle | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Battle.OppCtrl | SubAbility$ DBCre
+SVar:DBCre:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Creature.OppCtrl | SubAbility$ DBEnc
+SVar:DBEnc:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Enchantment | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Enchantment.OppCtrl | SubAbility$ DBLnd
+SVar:DBLnd:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Land.OppCtrl | SubAbility$ DBPw
+SVar:DBPw:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Planeswalker | ChangeNum$ 1 | Optional$ True | ConditionPresent$ Planeswalker.OppCtrl
+Oracle:When you set this scheme in motion, for each card type among permanents your opponents control, you may put a permanent card of that type from your hand onto the battlefield.

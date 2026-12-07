@@ -1,0 +1,12 @@
+Name:Freyalise, Skyshroud Partisan
+ManaCost:1 G G
+Types:Legendary Planeswalker Freyalise
+Loyalty:4
+A:AB$ Untap | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Elf | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Elf | SubAbility$ DBPumpElf | SpellDescription$ Untap up to one target Elf. That Elf and a random Elf creature card in your hand perpetually get +1/+1.
+SVar:DBPumpElf:DB$ Pump | Defined$ Targeted | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Battlefield | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.Elf+YouOwn | ChoiceZone$ Hand | ControlledByPlayer$ Chooser | AtRandom$ True | SubAbility$ DBPumpHand
+SVar:DBPumpHand:DB$ Pump | Defined$ ChosenCard | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Hand | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearChosenCard$ True
+A:AB$ Seek | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | Type$ Card.Elf | SpellDescription$ Seek an Elf card.
+A:AB$ MakeCard | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Conjure$ True | Name$ Regal Force | Zone$ Battlefield | SpellDescription$ Conjure a card named Regal Force onto the battlefield.
+Oracle:[+1]: Untap up to one target Elf. That Elf and a random Elf creature card in your hand perpetually get +1/+1.\n[−1]: Seek an Elf card.\n[−6]: Conjure a card named Regal Force onto the battlefield.

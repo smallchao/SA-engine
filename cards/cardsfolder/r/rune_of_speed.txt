@@ -1,0 +1,10 @@
+Name:Rune of Speed
+ManaCost:1 R
+Types:Enchantment Aura Rune
+K:Enchant:Permanent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddKeyword$ Haste | Description$ As long as enchanted permanent is a creature, it gets +1/+0 and has haste.
+S:Mode$ Continuous | Affected$ Equipment.EnchantedBy | AddStaticAbility$ STEquip | Description$ As long as enchanted permanent is an Equipment, it has "Equipped creature gets +1/+0 and has haste."
+SVar:STEquip:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddKeyword$ Haste | Description$ Equipped creature gets +1/+0 and has haste.
+Oracle:Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it gets +1/+0 and has haste.\nAs long as enchanted permanent is an Equipment, it has "Equipped creature gets +1/+0 and has haste."

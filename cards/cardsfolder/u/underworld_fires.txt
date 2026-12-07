@@ -1,0 +1,9 @@
+Name:Underworld Fires
+ManaCost:1 R
+Types:Sorcery
+A:SP$ DamageAll | ValidCards$ Creature,Planeswalker | NumDmg$ 1 | RememberDamaged$ True | SubAbility$ DBExileRep | SpellDescription$ Underworld Fires deals 1 damage to each creature and each planeswalker. If a permanent dealt damage this way would die this turn, exile it instead.
+SVar:DBExileRep:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RExile | SubAbility$ DBCleanup
+SVar:RExile:Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If a permanent dealt damage this way would die this turn, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Underworld Fires deals 1 damage to each creature and each planeswalker. If a permanent dealt damage this way would die this turn, exile it instead.

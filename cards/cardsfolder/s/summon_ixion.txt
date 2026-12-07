@@ -1,0 +1,10 @@
+Name:Summon: Ixion
+ManaCost:2 W
+Types:Enchantment Creature Saga Unicorn
+PT:3/3
+K:Chapter:3:DBAerospark,DBCounters,DBCounters
+K:First Strike
+SVar:DBAerospark:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay | SpellDescription$ Exile target creature an opponent controls until this Saga leaves the battlefield.
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select up to two target creatures you control | TargetMin$ 0 | TargetMax$ 2 | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBGain | SpellDescription$ Put a +1/+1 counter on each of up to two target creatures you control. You gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Aerospark — Exile target creature an opponent controls until this Saga leaves the battlefield.\nII, III — Put a +1/+1 counter on each of up to two target creatures you control. You gain 2 life.\nFirst strike

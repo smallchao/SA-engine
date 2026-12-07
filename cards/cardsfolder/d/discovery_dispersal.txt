@@ -1,0 +1,15 @@
+Name:Discovery
+ManaCost:1 UB
+Types:Sorcery
+A:SP$ Surveil | Amount$ 2 | SubAbility$ DBDraw | SpellDescription$ Surveil 2, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+AlternateMode:Split
+Oracle:Surveil 2, then draw a card. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+ALTERNATE
+Name:Dispersal
+ManaCost:3 U B
+Types:Instant
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBBounce | SubAbility$ DBDiscard | SpellDescription$ Each opponent returns a nonland permanent they control with the greatest mana value among permanents they control to its owner's hand, then discards a card.
+SVar:DBBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Permanent.nonLand+ControlledBy Player.IsRemembered+greatestCMC_NonLandPermanentControlledByRemembered | Chooser$ Remembered | Hidden$ True | ChangeNum$ 1 | Mandatory$ True
+SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Each opponent returns a nonland permanent they control with the greatest mana value among permanents they control to its owner's hand, then discards a card.

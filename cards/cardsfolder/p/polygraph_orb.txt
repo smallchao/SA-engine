@@ -1,0 +1,12 @@
+Name:Polygraph Orb
+ManaCost:4 B
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When this artifact enters, look at the top four cards of your library. Put two of them into your hand and the rest into your graveyard. You lose 2 life.
+SVar:TrigDig:DB$ Dig | DigNum$ 4 | ChangeNum$ 2 | DestinationZone$ Hand | DestinationZone2$ Graveyard | SubAbility$ DBLose2
+SVar:DBLose2:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+A:AB$ RepeatEach | Cost$ 2 T CollectEvidence<3> | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoice | SpellDescription$ Each opponent loses 3 life unless they discard a card or sacrifice a creature.
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBLose3,DBDisc,DBSac
+SVar:DBLose3:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 3 | SpellDescription$ Lose 3 life.
+SVar:DBDisc:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ 1 | SpellDescription$ Sacrifice a creature.
+Oracle:When this artifact enters, look at the top four cards of your library. Put two of them into your hand and the rest into your graveyard. You lose 2 life.\n{2}, {T}, Collect evidence 3: Each opponent loses 3 life unless they discard a card or sacrifice a creature. (To collect evidence 3, exile cards with total mana value 3 or greater from your graveyard.)

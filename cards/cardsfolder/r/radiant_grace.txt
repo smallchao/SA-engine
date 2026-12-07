@@ -1,0 +1,18 @@
+Name:Radiant Grace
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddKeyword$ Vigilance | Description$ Enchanted creature gets +1/+0 and has vigilance.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ When enchanted creature dies, return this card to the battlefield transformed under your control attached to target opponent.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ You | AttachedTo$ Targeted | ValidTgts$ Opponent
+AlternateMode:DoubleFaced
+Oracle:Enchant creature\nEnchanted creature gets +1/+0 and has vigilance.\nWhen enchanted creature dies, return this card to the battlefield transformed under your control attached to target opponent.
+ALTERNATE
+Name:Radiant Restraints
+ManaCost:no cost
+Types:Enchantment Aura Curse
+Colors:white
+K:Enchant:Player
+R:Event$ Moved | ValidCard$ Creature.EnchantedPlayerCtrl | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Creatures enchanted player controls enter tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+Oracle:Enchant player\nCreatures enchanted player controls enter tapped.

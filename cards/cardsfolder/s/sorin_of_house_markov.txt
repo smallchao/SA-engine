@@ -1,0 +1,28 @@
+Name:Sorin of House Markov
+ManaCost:1 B
+Types:Legendary Creature Human Noble
+PT:1/4
+K:Lifelink
+K:Extort
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | CheckSVar$ LifeG | SVarCompare$ GE3 | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.
+SVar:LifeG:Count$LifeYouGainedThisTurn
+SVar:TrigTransform:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:Lifelink\nExtort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nAt the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.
+ALTERNATE
+Name:Sorin, Ravenous Neonate
+ManaCost:no cost
+Types:Legendary Planeswalker Sorin
+Colors:white,black
+Loyalty:3
+K:Extort
+A:AB$ Token | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SpellDescription$ Create a Food token.
+A:AB$ DealDamage | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | NumDmg$ LG | SpellDescription$ CARDNAME deals damage equal to the amount of life you gained this turn to any target.
+SVar:LG:Count$LifeYouGainedThisTurn
+A:AB$ GainControl | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | NewController$ You | SubAbility$ DBVamp | SpellDescription$ Gain control of target creature. It becomes a Vampire in addition to its other types. Put a lifelink counter on it if you control a white permanent other than that creature or CARDNAME.
+SVar:DBVamp:DB$ Animate | Defined$ Targeted | Types$ Vampire | Duration$ Permanent | SubAbility$ DBLL
+SVar:DBLL:DB$ PutCounter | Defined$ Targeted | CounterType$ Lifelink | CounterNum$ 1 | ConditionCheckSVar$ WP | ConditionSVarCompare$ GE1
+SVar:WP:Count$Valid Permanent.White+YouCtrl+Other+NotDefinedTargeted
+Oracle:Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\n[+2]: Create a Food token.\n[−1]: Sorin deals damage equal to the amount of life you gained this turn to any target.\n[−6]: Gain control of target creature. It becomes a Vampire in addition to its other types. Put a lifelink counter on it if you control a white permanent other than that creature or Sorin.

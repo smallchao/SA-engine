@@ -1,0 +1,11 @@
+Name:Jaheira, Stirring Harper
+ManaCost:1 R G
+Types:Legendary Creature Human Elf Druid
+PT:3/4
+K:Hexproof:Artifact,Enchantment:Hexproof from artifacts and enchantments
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this creature specializes, destroy up to one target artifact or enchantment. You get a one-time boon with "When you cast a creature spell, it perpetually gets +1/+0 and gains haste."
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact or enchantment | SubAbility$ DBBoon
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ When you cast a creature spell, it perpetually gets +1/+0 and gains haste.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +1 | KW$ Haste | Duration$ Perpetual | PumpZone$ Stack
+Oracle:Hexproof from artifacts and enchantments\nWhen this creature specializes, destroy up to one target artifact or enchantment. You get a one-time boon with "When you cast a creature spell, it perpetually gets +1/+0 and gains haste."

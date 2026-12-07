@@ -1,0 +1,11 @@
+Name:Damia, Sage of Stone
+ManaCost:4 B G U
+Types:Legendary Creature Gorgon Wizard
+PT:4/4
+K:Deathtouch
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ LT7 | Execute$ TrigDraw | TriggerDescription$ At the beginning of your upkeep, if you have fewer than seven cards in hand, draw cards equal to the difference.
+SVar:TrigDraw:DB$ Draw | NumCards$ X
+SVar:Y:Count$CardsInYourHand
+SVar:X:Number$7/Minus.Y
+Oracle:Deathtouch\nSkip your draw step.\nAt the beginning of your upkeep, if you have fewer than seven cards in hand, draw cards equal to the difference.

@@ -1,0 +1,14 @@
+Name:Midnight Crusader Shuttle
+ManaCost:4
+Types:Artifact Vehicle
+PT:3/4
+K:Crew:2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigVillain | TriggerDescription$ Midnight Entity — Whenever this Vehicle attacks, defending player faces a villainous choice — That player sacrifices a creature of their choice, or you gain control of a creature of your choice that player controls until end of turn. If you gain control of a creature this way, tap it, and it's attacking that player.
+SVar:TrigVillain:DB$ VillainousChoice | Defined$ TriggeredDefendingPlayer | Choices$ DBSac,DBSteal
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | SpellDescription$ That player sacrifices a creature of their choice.
+SVar:DBSteal:DB$ ChooseCard | Defined$ You | Choices$ Creature.ControlledBy Remembered | Amount$ 1 | RememberChosen$ True | SubAbility$ DBGain | SpellDescription$ You gain control of a creature of your choice that player controls until end of turn. If you gain control of a creature this way, tap it, and it's attacking that player.
+SVar:DBGain:DB$ GainControl | Defined$ Remembered | NewController$ You | LoseControl$ EOT | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Remembered | SubAbility$ DBAttack
+SVar:DBAttack:DB$ ChangeCombatants | Defined$ Remembered | Attacking$ TriggeredDefendingPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Midnight Entity — Whenever this Vehicle attacks, defending player faces a villainous choice — That player sacrifices a creature of their choice, or you gain control of a creature of your choice that player controls until end of turn. If you gain control of a creature this way, tap it, and it's attacking that player.\nCrew 2

@@ -1,0 +1,7 @@
+Name:Retrieve
+ManaCost:2 G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBReturn2 | SpellDescription$ Return up to one target creature card and up to one target noncreature permanent card from your graveyard to your hand. Exile CARDNAME.
+SVar:DBReturn2:DB$ ChangeZone | ValidTgts$ Permanent.nonCreature+YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Return up to one target creature card and up to one target noncreature permanent card from your graveyard to your hand. Exile Retrieve.

@@ -1,0 +1,10 @@
+Name:Leaf-Leap Guide
+ManaCost:G U
+Types:Creature Frog Scout
+PT:1/1
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever another creature you control enters, Leaf-Leap Guide and that creature perpetually get +1/+1.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | SubAbility$ DBPump2
+SVar:DBPump2:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual
+A:AB$ ChangeZone | Cost$ 1 T | ValidTgts$ Creature.Other+YouCtrl | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return another target creature you control to its owner's hand.
+Oracle:Vigilance\nWhenever another creature you control enters, Leaf-Leap Guide and that creature perpetually get +1/+1.\n{1}, {T}: Return another target creature you control to its owner's hand.

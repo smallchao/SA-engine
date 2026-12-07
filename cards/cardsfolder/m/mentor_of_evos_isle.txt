@@ -1,0 +1,10 @@
+Name:Mentor of Evos Isle
+ManaCost:2 U
+Types:Creature Bird Wizard
+PT:2/1
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, choose a creature card in your hand. It perpetually gains flying.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | KW$ Flying | Duration$ Perpetual | PumpZone$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Flying\nWhen this creature enters, choose a creature card in your hand. It perpetually gains flying.

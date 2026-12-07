@@ -1,0 +1,9 @@
+Name:Bow to My Command
+ManaCost:no cost
+Types:Ongoing Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ As you set this scheme in motion, choose an opponent.
+SVar:TrigChoose:DB$ ChoosePlayer | Choices$ Opponent | Defined$ You
+S:Mode$ CantAttack | ValidCard$ Creature.ControlledBy ChosenPlayer | Target$ You,Planeswalker.YouCtrl | EffectZone$ Command | Description$ Creatures the chosen player controls can't attack you or planeswalkers you control.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Opponent | TriggerZones$ Command | Execute$ TrigAbandon | TriggerDescription$ At the beginning of your opponents' end step, they may tap any number of untapped creatures they control with total power 8 or greater. If they do, abandon this scheme.
+SVar:TrigAbandon:DB$ Abandon | UnlessCost$ tapXType<Any/Creature.untapped+YouCtrl+withTotalPowerGE8> | UnlessPayer$ TriggeredPlayer | UnlessSwitched$ True
+Oracle:(An ongoing scheme remains face up until it's abandoned.)\nAs you set this scheme in motion, choose an opponent.\nCreatures the chosen player controls can't attack you or planeswalkers you control.\nAt the beginning of your opponents' end step, they may tap any number of untapped creatures they control with total power 8 or greater. If they do, abandon this scheme.

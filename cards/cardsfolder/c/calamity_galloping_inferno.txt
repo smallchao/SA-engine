@@ -1,0 +1,13 @@
+Name:Calamity, Galloping Inferno
+ManaCost:4 R R
+Types:Legendary Creature Horse Mount
+PT:4/6
+K:Haste
+K:Saddle:1
+T:Mode$ Attacks | ValidCard$ Card.Self+IsSaddled | TriggerZones$ Battlefield | Execute$ TrigCopy1 | TriggerDescription$ Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the beginning of the next end step. Repeat this process once.
+SVar:TrigCopy1:DB$ ChooseCard | Defined$ You | Choices$ Creature.nonLegendary+SaddledThisTurn | Amount$ 1 | SubAbility$ DBCopy1
+SVar:DBCopy1:DB$ CopyPermanent | Defined$ ChosenCard | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Sacrifice | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChooseCard | Defined$ You | Choices$ Creature.nonLegendary+SaddledThisTurn | Amount$ 1 | SubAbility$ DBCopy2
+SVar:DBCopy2:DB$ CopyPermanent | Defined$ ChosenCard | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Sacrifice | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Haste\nWhenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the beginning of the next end step. Repeat this process once.\nSaddle 1

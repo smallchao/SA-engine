@@ -1,0 +1,10 @@
+Name:Korvold and the Noble Thief
+ManaCost:3 R
+Types:Enchantment Saga
+K:Chapter:3:DBTreasure,DBTreasure,DBExile
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBExile:DB$ Dig | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top three cards of target opponent's library. You may play those cards this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ You may play those cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nIII — Exile the top three cards of target opponent's library. You may play those cards this turn.

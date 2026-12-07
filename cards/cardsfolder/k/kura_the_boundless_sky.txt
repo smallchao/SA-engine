@@ -1,0 +1,12 @@
+Name:Kura, the Boundless Sky
+ManaCost:3 G G
+Types:Legendary Creature Dragon Spirit
+PT:4/4
+K:Flying
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Kura dies, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBSearch,DBToken
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land | ChangeNum$ 3 | SpellDescription$ Search your library for up to three land cards, reveal them, put them into your hand, then shuffle.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_x_x_spirit | TokenPower$ X | TokenToughness$ X | TokenOwner$ You | SpellDescription$ Create an X/X green Spirit creature token, where X is the number of lands you control.
+SVar:X:Count$Valid Land.YouCtrl
+Oracle:Flying, deathtouch\nWhen Kura dies, choose one —\n• Search your library for up to three land cards, reveal them, put them into your hand, then shuffle.\n• Create an X/X green Spirit creature token, where X is the number of lands you control.

@@ -1,0 +1,10 @@
+Name:Myojin of Seeing Winds
+ManaCost:7 U U U
+Types:Legendary Creature Spirit
+PT:3/3
+R:Event$ Moved | ValidCard$ Card.Self+wasCastFromYourHand | Destination$ Battlefield | ReplaceWith$ ETBCounter | ReplacementResult$ Updated | Description$ Myojin of Seeing Winds enters with a divinity counter on it if you cast it from your hand.
+SVar:ETBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ DIVINITY | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Card.Self+counters_GE1_DIVINITY | Description$ Myojin of Seeing Winds has indestructible as long as it has a divinity counter on it.
+A:AB$ Draw | Cost$ SubCounter<1/DIVINITY> | NumCards$ X | SpellDescription$ Draw a card for each permanent you control.
+SVar:X:Count$Valid Permanent.YouCtrl
+Oracle:Myojin of Seeing Winds enters with a divinity counter on it if you cast it from your hand.\nMyojin of Seeing Winds has indestructible as long as it has a divinity counter on it.\nRemove a divinity counter from Myojin of Seeing Winds: Draw a card for each permanent you control.

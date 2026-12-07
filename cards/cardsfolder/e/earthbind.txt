@@ -1,0 +1,9 @@
+Name:Earthbind
+ManaCost:R
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Creature.EnchantedBy+withFlying | Execute$ TrigDmg | TriggerDescription$ When this Aura enters, if enchanted creature has flying, this Aura deals 2 damage to that creature and this Aura gains "Enchanted creature loses flying."
+SVar:TrigDmg:DB$ DealDamage | Defined$ Enchanted | NumDmg$ 2 | DamageSource$ Self | SubAbility$ DBLose
+SVar:DBLose:DB$ Animate | Defined$ Self | staticAbilities$ STLose | Duration$ Permanent
+SVar:STLose:Mode$ Continuous | Affected$ Creature.EnchantedBy | RemoveKeyword$ Flying | Description$ Enchanted creature loses flying.
+Oracle:Enchant creature\nWhen this Aura enters, if enchanted creature has flying, this Aura deals 2 damage to that creature and this Aura gains "Enchanted creature loses flying."

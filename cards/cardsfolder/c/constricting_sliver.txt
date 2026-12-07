@@ -1,0 +1,8 @@
+Name:Constricting Sliver
+ManaCost:5 W
+Types:Creature Sliver
+PT:3/3
+S:Mode$ Continuous | Affected$ Sliver.Creature+YouCtrl | AddTrigger$ TrigExile | Description$ Sliver creatures you control have "When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield."
+SVar:TrigExile:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBExile | TriggerDescription$ When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+Oracle:Sliver creatures you control have "When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield."

@@ -1,0 +1,12 @@
+Name:Doran, Besieged by Time
+ManaCost:1 W B G
+Types:Legendary Creature Treefolk Druid
+PT:0/5
+S:Mode$ ReduceCost | ValidCard$ Creature.powerLTtoughness | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Each creature spell you cast with toughness greater than its power costs {1} less to cast.
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPumpA | TriggerDescription$ Whenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness.
+SVar:TrigPumpA:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +X | NumDef$ +X
+T:Mode$ Blocks | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPumpB | Secondary$ True | TriggerDescription$ Whenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness.
+SVar:TrigPumpB:DB$ Pump | Defined$ TriggeredBlocker | NumAtt$ +X | NumDef$ +X
+SVar:X:TriggeredCard$CardPower/Minus.Y/Abs
+SVar:Y:TriggeredCard$CardToughness
+Oracle:Each creature spell you cast with toughness greater than its power costs {1} less to cast.\nWhenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness.

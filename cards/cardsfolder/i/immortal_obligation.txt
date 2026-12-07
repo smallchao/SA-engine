@@ -1,0 +1,11 @@
+Name:Immortal Obligation
+ManaCost:1 W
+Types:Instant
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in an opponent's graveyard | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ Return target creature card from an opponent's graveyard to the battlefield under their control with a duty counter on it. For as long as that creature has a duty counter on it, it is goaded, can't attack you or a permanent you control, and can't block creatures you control.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ DUTY | CounterNum$ 1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STGoad,STNoAtk,STNoBlk | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STGoad:Mode$ Continuous | Affected$ Card.IsRemembered+counters_GE1_DUTY | Goad$ True
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Card.IsRemembered+counters_GE1_DUTY | Target$ You,Permanent.YouCtrl
+SVar:STNoBlk:Mode$ CantBlockBy | ValidAttacker$ Creature.YouCtrl | ValidBlocker$ Card.IsRemembered+counters_GE1_DUTY
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Return target creature card from an opponent's graveyard to the battlefield under their control with a duty counter on it. For as long as that creature has a duty counter on it, it is goaded, can't attack you or a permanent you control, and can't block creatures you control.

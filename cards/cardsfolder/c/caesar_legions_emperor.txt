@@ -1,0 +1,13 @@
+Name:Caesar, Legion's Emperor
+ManaCost:1 R W B
+Types:Legendary Creature Human Soldier
+PT:4/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever you attack, you may sacrifice another creature. When you do, choose two —
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Creature.Other/another creature> | Execute$ TrigCharm | TriggerDescription$ When you do, choose two —
+SVar:TrigCharm:DB$ Charm | Choices$ DBToken,DBDraw,DBDmg | CharmNum$ 2
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ rw_1_1_soldier_haste | TokenOwner$ You | TokenTapped$ True | TokenAttacking$ True | SpellDescription$ Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumDmg$ X | SpellDescription$ CARDNAME deals damage equal to the number of creature tokens you control to target opponent.
+SVar:X:Count$Valid Creature.token+YouCtrl
+Oracle:Whenever you attack, you may sacrifice another creature. When you do, choose two —\n• Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.\n• You draw a card and you lose 1 life.\n• Caesar deals damage equal to the number of creature tokens you control to target opponent.

@@ -1,0 +1,10 @@
+Name:Mythos of Illuna
+ManaCost:2 U U
+Types:Sorcery
+A:SP$ CopyPermanent | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | ConditionCheckSVar$ Z | ConditionSVarCompare$ EQ0 | SubAbility$ DBCopyFight | SpellDescription$ Create a token that's a copy of target permanent. If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has "When this token enters, if it's a creature, it fights up to one target creature you don't control."
+SVar:DBCopyFight:DB$ CopyPermanent | Defined$ Targeted | AddTriggers$ TrigFight | ConditionManaSpent$ R G
+SVar:TrigFight:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+Creature | Execute$ DBFight | TriggerDescription$ When this token enters, if it's a creature, it fights up to one target creature you don't control.
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
+SVar:Z:Count$EachSpentToCast.R/Times.Y
+SVar:Y:Count$EachSpentToCast.G
+Oracle:Create a token that's a copy of target permanent. If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has "When this token enters, if it's a creature, it fights up to one target creature you don't control."

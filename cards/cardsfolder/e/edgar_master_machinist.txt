@@ -1,0 +1,11 @@
+Name:Edgar, Master Machinist
+ManaCost:2 R W
+Types:Legendary Creature Human Artificer Noble
+PT:2/4
+S:Mode$ Continuous | Affected$ Artifact.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | MayPlayLimit$ 1 | PlayerTurn$ True | Description$ Once during each of your turns, you may cast an artifact spell from your graveyard.
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Artifact.YouCtrl+CastSa Spell.MayPlaySource | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ If you cast a spell this way, that artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTools | TriggerDescription$ Tools — Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.
+SVar:TrigTools:DB$ Pump | Defined$ Self | NumAtt$ +X
+SVar:X:Count$Valid Artifact.YouCtrl$GreatestCardManaCost
+Oracle:Once during each of your turns, you may cast an artifact spell from your graveyard. If you cast a spell this way, that artifact enters tapped.\nTools — Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.

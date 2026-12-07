@@ -1,0 +1,10 @@
+Name:Pitchstone Wall
+ManaCost:2 R
+Types:Creature Wall
+PT:2/5
+K:Defender
+T:Mode$ Discarded | ValidPlayer$ You | ValidCard$ Card | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSac | TriggerDescription$ Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Defender (This creature can't attack.)\nWhenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.

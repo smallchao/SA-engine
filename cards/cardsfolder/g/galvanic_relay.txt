@@ -1,0 +1,10 @@
+Name:Galvanic Relay
+ManaCost:2 R
+Types:Sorcery
+K:Storm
+A:SP$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Exile the top card of your library. During your next turn, you may play that card.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigEffect | RememberObjects$ Remembered | TriggerDescription$ During your next turn, you may play that card. | SubAbility$ DBCleanup
+SVar:TrigEffect:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ During your next turn, you may play that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile the top card of your library. During your next turn, you may play that card.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)

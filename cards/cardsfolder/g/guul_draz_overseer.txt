@@ -1,0 +1,10 @@
+Name:Guul Draz Overseer
+ManaCost:4 B B
+Types:Creature Vampire
+PT:3/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl+nonSwamp | TriggerZones$ Battlefield | Execute$ TrigPump1 | TriggerDescription$ Landfall — Whenever a land you control enters, other creatures you control get +1/+0 until end of turn. If that land is a Swamp, those creatures get +2/+0 until end of turn instead.
+SVar:TrigPump1:DB$ PumpAll | ValidCards$ Creature.YouCtrl+Other | NumAtt$ +1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Swamp.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump2 | Secondary$ True | TriggerDescription$ Landfall — Whenever a land you control enters, other creatures you control get +1/+0 until end of turn. If that land is a Swamp, those creatures get +2/+0 until end of turn instead.
+SVar:TrigPump2:DB$ PumpAll | ValidCards$ Creature.YouCtrl+Other | NumAtt$ +2
+Oracle:Flying\nLandfall — Whenever a land you control enters, other creatures you control get +1/+0 until end of turn. If that land is a Swamp, those creatures get +2/+0 until end of turn instead.

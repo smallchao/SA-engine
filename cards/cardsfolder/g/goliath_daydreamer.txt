@@ -1,0 +1,15 @@
+Name:Goliath Daydreamer
+ManaCost:2 R R
+Types:Creature Giant Wizard
+PT:4/4
+T:Mode$ SpellCast | ValidCard$ Instant.wasCastFromYourHandByYou,Sorcery.wasCastFromYourHandByYou | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEff | TriggerDescription$ Whenever you cast an instant or sorcery spell from your hand, exile that card with a dream counter on it instead of putting it into your graveyard as it resolves.
+SVar:TrigEff:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RExile | Duration$ UntilEndOfTurn
+SVar:RExile:Event$ Moved | Origin$ Stack | Destination$ Graveyard | ValidCard$ Card.IsRemembered | ReplaceWith$ DBExile | Description$ Exile that card with a dream counter on it instead of putting it into your graveyard as it resolves.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ DREAM | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPlay | TriggerDescription$ Whenever this creature attacks, you may cast a spell from among cards you own in exile with dream counters on them without paying its mana cost.
+SVar:TrigPlay:DB$ ChooseCard | ChoiceZone$ Exile | Choices$ Card.YouOwn+counters_GE1_DREAM | Optional$ True | RememberChosen$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you cast an instant or sorcery spell from your hand, exile that card with a dream counter on it instead of putting it into your graveyard as it resolves.\nWhenever this creature attacks, you may cast a spell from among cards you own in exile with dream counters on them without paying its mana cost.

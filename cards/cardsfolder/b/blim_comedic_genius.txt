@@ -1,0 +1,12 @@
+Name:Blim, Comedic Genius
+ManaCost:2 B R
+Types:Legendary Creature Imp
+PT:4/3
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigGive | TriggerDescription$ Whenever Blim deals combat damage to a player, that player gains control of target permanent you control. Then each player loses life and discards cards equal to the number of permanents they control but don't own.
+SVar:TrigGive:DB$ GainControl | ValidTgts$ Permanent.YouCtrl | NewController$ TriggeredTarget | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLoss
+SVar:DBLoss:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ X | Mode$ TgtChoose
+SVar:X:Count$Valid Permanent.RememberedPlayerCtrl+!RememberedPlayerOwn
+Oracle:Flying\nWhenever Blim deals combat damage to a player, that player gains control of target permanent you control. Then each player loses life and discards cards equal to the number of permanents they control but don't own.

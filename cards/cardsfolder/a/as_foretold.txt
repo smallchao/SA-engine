@@ -1,0 +1,8 @@
+Name:As Foretold
+ManaCost:2 U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a time counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.YouOwn+cmcLEX | MayPlay$ True | ValidSA$ Spell | MayPlayAltManaCost$ 0 | MayPlayDontGrantZonePermissions$ True | MayPlayLimit$ 1 | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.
+SVar:X:Count$CardCounters.TIME
+Oracle:At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.

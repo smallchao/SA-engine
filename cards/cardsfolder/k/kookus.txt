@@ -1,0 +1,11 @@
+Name:Kookus
+ManaCost:3 R R
+Types:Creature Djinn
+PT:3/5
+K:Trample
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.namedKeeper_of_Kookus+YouCtrl | PresentCompare$ EQ0 | Execute$ TrigDmg | TriggerDescription$ At the beginning of your upkeep, if you don't control a creature named Keeper of Kookus, this creature deals 3 damage to you and attacks this turn if able.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 3 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STAttack
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ This creature attacks this turn if able.
+A:AB$ Pump | Cost$ R | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+Oracle:Trample\nAt the beginning of your upkeep, if you don't control a creature named Keeper of Kookus, this creature deals 3 damage to you and attacks this turn if able.\n{R}: This creature gets +1/+0 until end of turn.

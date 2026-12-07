@@ -1,0 +1,9 @@
+Name:Keeper of Tresserhorn
+ManaCost:5 B
+Types:Creature Avatar
+PT:6/6
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ Whenever this creature attacks and isn't blocked, it assigns no combat damage this turn and defending player loses 2 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredDefendingPlayer | LifeAmount$ 2 | SubAbility$ DBNoDmg
+SVar:DBNoDmg:DB$ Effect | StaticAbilities$ STNoDmg
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+Oracle:Whenever this creature attacks and isn't blocked, it assigns no combat damage this turn and defending player loses 2 life.

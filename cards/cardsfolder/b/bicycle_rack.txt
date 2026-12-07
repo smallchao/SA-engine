@@ -1,0 +1,9 @@
+Name:Bicycle Rack
+ManaCost:no cost
+Types:Plane Amsterdam
+S:Mode$ Continuous | Affected$ Card | AffectedZone$ Hand | EffectZone$ Command | AddKeyword$ Cycling:2 | Description$ Cards in each player's hand have cycling {2}.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ Chaos: Until end of turn, creatures you control have "This creature gets +1/+1 for each card you've discarded this turn."
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STPump | Duration$ EndOfTurn
+SVar:STPump:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ X | AddToughness$ X | EffectZone$ Command | Description$ This creature gets +1/+1 for each card you've discarded this turn.
+SVar:X:PlayerCountYou$CardsDiscardedThisTurn
+Oracle:Cards in each player's hand have cycling {2}.\nChaos: Until end of turn, creatures you control have "This creature gets +1/+1 for each card you've discarded this turn."

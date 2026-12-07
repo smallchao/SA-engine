@@ -1,0 +1,12 @@
+Name:Shattered Seraph
+ManaCost:4 W U B
+Types:Creature Angel Rogue
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 3
+A:AB$ Effect | ActivationZone$ Hand | Cost$ 2 ExileFromHand<1/CARDNAME> | ValidTgts$ Land | RememberObjects$ Targeted | StaticAbilities$ STMana,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {W}, {U}, or {B}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
+SVar:STMana:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.OriginalHost+inZoneExile | PresentZone$ Exile
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo W U B | SpellDescription$ Add {W}, {U}, or {B}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.OriginalHost | AffectedZone$ Exile | MayPlay$ True
+Oracle:Flying\nWhen this creature enters, you gain 3 life.\n{2}, Exile this card from your hand: Target land gains "{T}: Add {W}, {U}, or {B}" until this card is cast from exile. You may cast this card for as long as it remains exiled.

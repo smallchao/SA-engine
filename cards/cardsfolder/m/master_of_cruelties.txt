@@ -1,0 +1,12 @@
+Name:Master of Cruelties
+ManaCost:3 B R
+Types:Creature Demon
+PT:1/4
+K:First Strike
+K:Deathtouch
+S:Mode$ Continuous | Affected$ Card.Self | AddHiddenKeyword$ CARDNAME can only attack alone. | Description$ This creature can only attack alone.
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLife | TriggerDescription$ Whenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.
+SVar:TrigLife:DB$ SetLife | Defined$ TriggeredDefendingPlayer | LifeAmount$ 1 | SubAbility$ DBNoDmg
+SVar:DBNoDmg:DB$ Effect | Duration$ UntilEndOfCombat | RememberObjects$ Self | StaticAbilities$ STNoDmg
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | Description$ This creature assigns no combat damage this combat.
+Oracle:First strike, deathtouch\nThis creature can only attack alone.\nWhenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.

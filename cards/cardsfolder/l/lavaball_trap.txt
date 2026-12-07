@@ -1,0 +1,8 @@
+Name:Lavaball Trap
+ManaCost:6 R R
+Types:Instant Trap
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 3 R R | CheckSVar$ X | SVarCompare$ GE2 | Description$ If an opponent had two or more lands enter the battlefield under their control this turn, you may pay {3}{R}{R} rather than pay this spell's mana cost.
+SVar:X:Count$ThisTurnEntered_Battlefield_Land.OppCtrl
+A:SP$ Destroy | ValidTgts$ Land | TargetMin$ 2 | TargetMax$ 2 | SubAbility$ DBDamage | SpellDescription$ Destroy two target lands. CARDNAME deals 4 damage to each creature.
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 4
+Oracle:If an opponent had two or more lands enter the battlefield under their control this turn, you may pay {3}{R}{R} rather than pay this spell's mana cost.\nDestroy two target lands. Lavaball Trap deals 4 damage to each creature.

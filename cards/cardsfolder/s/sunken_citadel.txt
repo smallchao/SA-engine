@@ -1,0 +1,9 @@
+Name:Sunken Citadel
+ManaCost:no cost
+Types:Land Cave
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ This land enters tapped. As it enters, choose a color.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseColor | Defined$ You
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of the chosen color.
+A:AB$ Mana | Cost$ T | Produced$ Chosen | Amount$ 2 | RestrictValid$ Activated.Land | SpellDescription$ Add two mana of the chosen color. Spend this mana only to activate abilities of land sources.
+Oracle:This land enters tapped. As it enters, choose a color.\n{T}: Add one mana of the chosen color.\n{T}: Add two mana of the chosen color. Spend this mana only to activate abilities of land sources.

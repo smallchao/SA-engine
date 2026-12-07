@@ -1,0 +1,12 @@
+Name:Kamiz, Obscura Oculus
+ManaCost:1 W U B
+Types:Legendary Creature Octopus Rogue
+PT:2/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMain | TriggerDescription$ Whenever you attack, target attacking creature can't be blocked this turn. It connives. Then choose another attacking creature with lesser power. That creature gains double strike until end of turn.
+SVar:TrigMain:DB$ Effect | ValidTgts$ Creature.attacking | RememberObjects$ Targeted | StaticAbilities$ STUnblock | ExileOnMoved$ Battlefield | SubAbility$ DBConnive
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target attacking creature can't be blocked this turn.
+SVar:DBConnive:DB$ Connive | Defined$ Targeted | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.attacking+powerLTX | Amount$ 1 | SubAbility$ DBDouble
+SVar:DBDouble:DB$ Pump | Defined$ ChosenCard | KW$ Double Strike
+SVar:X:Targeted$CardPower
+Oracle:Whenever you attack, target attacking creature can't be blocked this turn. It connives. Then choose another attacking creature with lesser power. That creature gains double strike until end of turn. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)

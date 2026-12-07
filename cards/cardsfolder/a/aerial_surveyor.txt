@@ -1,0 +1,11 @@
+Name:Aerial Surveyor
+ManaCost:2 W
+Types:Artifact Vehicle
+PT:3/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ Y | SVarCompare$ GTX | Execute$ TrigSearch | TriggerDescription$ Whenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic+Plains | ChangeNum$ 1
+SVar:X:Count$Valid Land.YouCtrl
+SVar:Y:TriggeredDefendingPlayer$ValidBattlefield Land.YouCtrl
+K:Crew:2
+Oracle:Flying\nWhenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.\nCrew 2

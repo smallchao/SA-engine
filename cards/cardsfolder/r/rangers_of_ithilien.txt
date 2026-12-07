@@ -1,0 +1,10 @@
+Name:Rangers of Ithilien
+ManaCost:2 U U
+Types:Creature Human Ranger
+PT:3/3
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When this creature enters, gain control of up to one target creature with lesser power for as long as you control this creature. Then the Ring tempts you.
+SVar:TrigControl:DB$ GainControl | ValidTgts$ Creature.powerLTX | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature with lesser power | LoseControl$ LeavesPlay,LoseControl | SubAbility$ DBRing
+SVar:DBRing:DB$ RingTemptsYou
+SVar:X:Count$CardPower
+Oracle:Vigilance\nWhen this creature enters, gain control of up to one target creature with lesser power for as long as you control this creature. Then the Ring tempts you.

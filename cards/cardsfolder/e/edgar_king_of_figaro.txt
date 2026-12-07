@@ -1,0 +1,10 @@
+Name:Edgar, King of Figaro
+ManaCost:4 U U
+Types:Legendary Creature Human Artificer Noble
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Edgar enters, draw a card for each artifact you control.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Artifact.YouCtrl
+S:Mode$ FlipCoinMod | ValidPlayer$ You | Result$ True | CheckSVar$ Y | SVarCompare$ EQ0 | Description$ Two-Headed Coin — The first time you flip one or more coins each turn, those coins come up heads and you win those flips.
+SVar:Y:Count$YouFlipThisTurn
+Oracle:When Edgar enters, draw a card for each artifact you control.\nTwo-Headed Coin — The first time you flip one or more coins each turn, those coins come up heads and you win those flips.

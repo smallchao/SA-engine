@@ -1,0 +1,12 @@
+Name:Twilight Diviner
+ManaCost:2 B
+Types:Creature Elf Cleric
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSurveil | TriggerDescription$ When this creature enters, surveil 2.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 2
+T:Mode$ ChangesZoneAll | Origin$ Graveyard | Destination$ Battlefield | ValidCards$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigCopy | TriggerDescription$ Whenever one or more other creatures you control enter, if they entered or were cast from a graveyard, create a token that's a copy of one of them. This ability triggers only once each turn.
+T:Mode$ ChangesZoneAll | Origin$ Stack | Destination$ Battlefield | ValidCards$ Creature.Other+YouCtrl+wasCastFromGraveyard | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigCopy | Secondary$ True
+SVar:TrigCopy:DB$ ChooseCard | Defined$ You | DefinedCards$ TriggeredCards | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nWhenever one or more other creatures you control enter, if they entered or were cast from a graveyard, create a token that's a copy of one of them. This ability triggers only once each turn.

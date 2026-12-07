@@ -1,0 +1,15 @@
+Name:Lavabrink Floodgates
+ManaCost:3 R
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ R R | SpellDescription$ Add {R}{R}.
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ At the beginning of each player's upkeep, that player may put a doom counter on this artifact or remove a doom counter from it. Then if it has three or more doom counters on it, sacrifice this artifact. When you do, it deals 6 damage to each creature.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ TriggeredPlayer | Choices$ DBPut,DBRemove,DBNothing | SubAbility$ DBSac
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ DOOM | CounterNum$ 1 | SpellDescription$ Put a doom counter on this artifact.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ DOOM | CounterNum$ 1 | SpellDescription$ Remove a doom counter from this artifact.
+SVar:DBNothing:DB$ Cleanup | ClearRemembered$ True | SpellDescription$ Do nothing.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ X | ConditionSVarCompare$ GE3 | RememberSacrificed$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBDamage | TriggerDescription$ When you do, it deals 6 damage to each creature. | SubAbility$ DBCleanup
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature | NumDmg$ 6
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardCounters.DOOM
+Oracle:{T}: Add {R}{R}.\nAt the beginning of each player's upkeep, that player may put a doom counter on this artifact or remove a doom counter from it. Then if it has three or more doom counters on it, sacrifice this artifact. When you do, it deals 6 damage to each creature.

@@ -1,0 +1,10 @@
+Name:Traumatic Prank
+ManaCost:2 R
+Types:Sorcery
+A:SP$ GainControl | ValidTgts$ Creature | LoseControl$ EOT | SubAbility$ DBUntap | SpellDescription$ Gain control of target creature until end of turn. Untap that creature. It perpetually gains haste, "This creature can't block," and "At the beginning of your upkeep, this creature deals 1 damage to you."
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Keywords$ Haste | staticAbilities$ STCantBlock | Triggers$ TrigDmg | Duration$ Perpetual
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
+SVar:TrigDmg:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBDmg | TriggerDescription$ At the beginning of your upkeep, this creature deals 1 damage to you.
+SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ 1
+Oracle:Gain control of target creature until end of turn. Untap that creature. It perpetually gains haste, "This creature can't block," and "At the beginning of your upkeep, this creature deals 1 damage to you."

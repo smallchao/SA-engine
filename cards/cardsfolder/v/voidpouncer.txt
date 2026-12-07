@@ -1,0 +1,12 @@
+Name:Voidpouncer
+ManaCost:1 R
+Types:Creature Eldrazi
+Colors:colorless
+PT:3/1
+K:Devoid
+K:Kicker:2 C
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBKicked | ReplacementResult$ Updated | Description$ If this creature was kicked, it enters with two +1/+1 counters and a trample counter on it and with haste.
+SVar:DBKicked:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ 2 | Condition$ Kicked | SubAbility$ DBTrample
+SVar:DBTrample:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ TRAMPLE | CounterNum$ 1 | Condition$ Kicked | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Self | KW$ Haste | Duration$ Permanent | Condition$ Kicked
+Oracle:Devoid (This card has no color.)\nKicker {2}{C} (You may pay an additional {2}{C} as you cast this spell.)\nIf this creature was kicked, it enters with two +1/+1 counters and a trample counter on it and with haste.

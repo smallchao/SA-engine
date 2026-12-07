@@ -1,0 +1,12 @@
+Name:Commodore Guff
+ManaCost:1 U R W
+Types:Legendary Planeswalker Guff
+Loyalty:5
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLoyalty | TriggerDescription$ At the beginning of your end step, put a loyalty counter on another target planeswalker you control.
+SVar:TrigLoyalty:DB$ PutCounter | ValidTgts$ Planeswalker.YouCtrl+Other | TgtPrompt$ Select another target planeswalker you control | CounterType$ LOYALTY | CounterNum$ 1
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ r_1_1_wizard_planeswalker_mana | TokenOwner$ You | SpellDescription$ Create a 1/1 red Wizard creature token with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell."
+A:AB$ Draw | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | NumCards$ X | SubAbility$ DBDamage | SpellDescription$ You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.
+SVar:DBDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:Count$Valid Planeswalker.YouCtrl
+K:CARDNAME can be your commander.
+Oracle:At the beginning of your end step, put a loyalty counter on another target planeswalker you control.\n[+1]: Create a 1/1 red Wizard creature token with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell."\n[−3]: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.\nCommodore Guff can be your commander.

@@ -1,0 +1,9 @@
+Name:Shield Mare
+ManaCost:1 W W
+Types:Creature Horse
+PT:2/3
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.Red | Description$ This creature can't be blocked by red creatures.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters or becomes the target of a spell or ability an opponent controls, you gain 3 life.
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ SpellAbility.OppCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | Secondary$ True | TriggerDescription$ When this creature enters or becomes the target of a spell or ability an opponent controls, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+Oracle:This creature can't be blocked by red creatures.\nWhen this creature enters or becomes the target of a spell or ability an opponent controls, you gain 3 life.

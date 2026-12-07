@@ -1,0 +1,9 @@
+Name:Razing Snidd
+ManaCost:4 B R
+Types:Creature Beast
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return a black or red creature you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | Hidden$ True | ChangeType$ Creature.YouCtrl+Black,Creature.YouCtrl+Red | ChangeNum$ 1 | Chooser$ You | Mandatory$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, each player sacrifices a land of their choice.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Player | SacValid$ Land | Amount$ 1
+Oracle:When this creature enters, return a black or red creature you control to its owner's hand.\nWhen this creature enters, each player sacrifices a land of their choice.

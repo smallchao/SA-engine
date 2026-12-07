@@ -1,0 +1,8 @@
+Name:Crop Sigil
+ManaCost:G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, you may mill a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1 | Optional$ True
+A:AB$ ChangeZone | Cost$ 2 G Sac<1/CARDNAME> | Delirium$ True | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBLand | SpellDescription$ Delirium — Return up to one target creature card and up to one target land card from your graveyard to your hand. Activate only if there are four or more card types among cards in your graveyard.
+SVar:DBLand:DB$ ChangeZone | ValidTgts$ Land.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand
+Oracle:At the beginning of your upkeep, you may mill a card.\nDelirium — {2}{G}, Sacrifice this enchantment: Return up to one target creature card and up to one target land card from your graveyard to your hand. Activate only if there are four or more card types among cards in your graveyard.

@@ -1,0 +1,8 @@
+Name:Time Reversal
+ManaCost:3 U U
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | SubAbility$ DBShuffle | SpellDescription$ Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile CARDNAME.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Time Reversal.

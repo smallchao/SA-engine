@@ -1,0 +1,8 @@
+Name:Pyrewild Shaman
+ManaCost:2 R
+Types:Creature Goblin Shaman
+PT:3/1
+A:AB$ Pump | Cost$ 1 R Discard<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumAtt$ +3 | NumDef$ +1 | PrecostDesc$ Bloodrush — | CostDesc$ {1}{R}, Discard this card: | SpellDescription$ Target attacking creature gets +3/+1 until end of turn.
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, if this card is in your graveyard, you may pay {3}. If you do, return this card to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ Self | UnlessCost$ 3 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Bloodrush — {1}{R}, Discard this card: Target attacking creature gets +3/+1 until end of turn.\nWhenever one or more creatures you control deal combat damage to a player, if this card is in your graveyard, you may pay {3}. If you do, return this card to your hand.

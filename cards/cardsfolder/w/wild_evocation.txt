@@ -1,0 +1,11 @@
+Name:Wild Evocation
+ManaCost:5 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.
+SVar:TrigReveal:DB$ Reveal | Defined$ TriggeredPlayer | Random$ True | RememberRevealed$ True | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ IsLand | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBLand | FalseSubAbility$ DBCast
+SVar:IsLand:Count$ValidHand Card.Land+IsRemembered
+SVar:DBLand:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCast:DB$ Play | Defined$ Remembered | Controller$ TriggeredPlayer | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.

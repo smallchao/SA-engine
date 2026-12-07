@@ -1,0 +1,13 @@
+Name:Advanced Floral Invocations
+ManaCost:BG
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Landfall — Whenever a land you control enters, mill two cards.
+SVar:TrigMill:DB$ Mill | NumCards$ 2 | Defined$ You
+K:Class:2:BG:AddTrigger$ TrigPerp
+SVar:TrigPerp:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ DBPump | TriggerDescription$ Whenever a land you control enters, creature cards in your graveyard perpetually get +1/+1.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouOwn | NumAtt$ +1 | NumDef$ +1 | Duration$ Perpetual | PumpZone$ Graveyard
+K:Class:3:4 BG BG:AddStaticAbility$ STPlay | AddReplacementEffect$ REFinal
+SVar:STPlay:Mode$ Continuous | Affected$ Land.YouOwn,Creature.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play lands and cast creature spells from your graveyard.
+SVar:REFinal:Event$ Moved | ValidCard$ Creature.wasCastFromYourGraveyardByYou | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBFinality | Description$ If you cast a spell this way, that creature enters with a finality counter on it.
+SVar:DBFinality:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1
+Oracle:Landfall — Whenever a land you control enters, mill two cards.\n{B/G}: Level 2\nWhenever a land you control enters, creature cards in your graveyard perpetually get +1/+1.\n{4}{B/G}{B/G}: Level 3\nYou may play lands and cast creature spells from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it.

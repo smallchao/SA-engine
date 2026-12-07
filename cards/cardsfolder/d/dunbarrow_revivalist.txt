@@ -1,0 +1,12 @@
+Name:Dunbarrow Revivalist
+ManaCost:1 B
+Types:Creature Human Warlock
+PT:3/1
+K:Bargain
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBoon | TriggerDescription$ When CARDNAME enters, you get a one-time boon with "When one or more creatures enter under your control, create a Wicked Role token attached to one of them." Then if CARDNAME was bargained, return a creature card from your graveyard to your hand.
+SVar:TrigBoon:DB$ Effect | Boon$ True | Triggers$ TrigRole | Duration$ Permanent | SubAbility$ DBReturn
+SVar:TrigRole:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl | Origin$ Any | Destination$ Battlefield | Execute$ DBChoose | TriggerDescription$ When one or more creatures enter under your control, create a Wicked Role token attached to one of them.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | DefinedCards$ TriggeredCards | Amount$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ wicked_role | TokenOwner$ You | AttachedTo$ ChosenCard
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | Condition$ Bargained
+Oracle:Bargain\nWhen Dunbarrow Revivalist enters, you get a one-time boon with "When one or more creatures enter under your control, create a Wicked Role token attached to one of them." Then if Dunbarrow Revivalist was bargained, return a creature card from your graveyard to your hand.

@@ -1,0 +1,8 @@
+Name:Hallowed Moonlight
+ManaCost:1 W
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RExile | SubAbility$ DBDraw | SpellDescription$ Until end of turn, if a creature would enter and it wasn't cast, exile it instead.
+SVar:RExile:Event$ Moved | ActiveZones$ Command | ValidCard$ Creature.!wasCast | Destination$ Battlefield | ReplaceWith$ DBExile | Description$ Until end of turn, if a creature would enter and it wasn't cast, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Until end of turn, if a creature would enter and it wasn't cast, exile it instead.\nDraw a card.

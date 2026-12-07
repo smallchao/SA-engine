@@ -1,0 +1,8 @@
+Name:Decode Transmissions
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBLoseSelf | SpellDescription$ You draw two cards and lose 2 life. Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, instead you draw two cards and each opponent loses 2 life.
+SVar:DBLoseSelf:DB$ LoseLife | Defined$ You | LifeAmount$ 2 | ConditionCheckSVar$ V | ConditionSVarCompare$ EQ0 | SubAbility$ DBLoseOpp
+SVar:DBLoseOpp:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | ConditionCheckSVar$ V | ConditionSVarCompare$ GE1
+SVar:V:Count$Void.1.0
+Oracle:You draw two cards and lose 2 life.\nVoid — If a nonland permanent left the battlefield this turn or a spell was warped this turn, instead you draw two cards and each opponent loses 2 life.

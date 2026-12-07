@@ -1,0 +1,10 @@
+Name:Necra Sanctuary
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Permanent.Green+YouCtrl,Permanent.White+YouCtrl | Execute$ TrigLose | TriggerDescription$ At the beginning of your upkeep, if you control a green or white permanent, target player loses 1 life. If you control a green permanent and a white permanent, that player loses 3 life instead.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Player | LifeAmount$ Z
+SVar:G:Count$Valid Permanent.Green+YouCtrl
+SVar:W:Count$Valid Permanent.White+YouCtrl
+SVar:H:SVar$G/Times.W
+SVar:Z:Count$Compare H GE1.3.1
+Oracle:At the beginning of your upkeep, if you control a green or white permanent, target player loses 1 life. If you control a green permanent and a white permanent, that player loses 3 life instead.

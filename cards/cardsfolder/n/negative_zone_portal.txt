@@ -1,0 +1,11 @@
+Name:Negative Zone Portal
+ManaCost:2
+Types:Artifact
+A:AB$ ChangeZone | Cost$ 2 T | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card from an opponent's graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDraw | SpellDescription$ Exile target card from an opponent's graveyard. If it's a creature card, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.ExiledWithSource | PresentCompare$ GE4 | PresentZone$ Exile | Execute$ TrigFlip | TriggerDescription$ At the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.
+SVar:TrigFlip:DB$ FlipCoin | NoCall$ True | LoseSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Hidden$ True | Origin$ Exile | Destination$ Hand | ChangeType$ Card.ExiledWithSource | ChangeNum$ 1 | AtRandom$ True | Mandatory$ True
+Oracle:{2}, {T}: Exile target card from an opponent's graveyard. If it's a creature card, draw a card.\nAt the beginning of your upkeep, if there are four or more creature cards exiled with this artifact, flip a coin. If you lose the flip, sacrifice this artifact and return a card exiled with it at random to its owner's hand.

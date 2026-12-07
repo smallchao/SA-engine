@@ -1,0 +1,9 @@
+Name:Hymn of the Faller
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Surveil | Amount$ 1 | SubAbility$ DBDraw | SpellDescription$ Surveil 1, then you draw a card and lose 1 life.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBVoid
+SVar:DBVoid:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ V | ConditionSVarCompare$ GE1 | SpellDescription$ Void — If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card.
+SVar:V:Count$Void.1.0
+Oracle:Surveil 1, then you draw a card and lose 1 life. (To surveil 1, look at the top card of your library. You may put it into your graveyard.)\nVoid — If a nonland permanent left the battlefield this turn or a spell was warped this turn, draw another card.

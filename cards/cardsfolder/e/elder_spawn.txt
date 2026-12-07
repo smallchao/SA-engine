@@ -1,0 +1,9 @@
+Name:Elder Spawn
+ManaCost:4 U U U
+Types:Creature Spawn
+PT:6/6
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ Sac<1/Island> | UnlessPayer$ You | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 6
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | ValidBlocker$ Creature.Red | Description$ This creature can't be blocked by red creatures.
+Oracle:At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you.\nThis creature can't be blocked by red creatures.

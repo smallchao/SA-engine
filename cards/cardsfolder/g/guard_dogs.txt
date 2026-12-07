@@ -1,0 +1,8 @@
+Name:Guard Dogs
+ManaCost:3 W
+Types:Creature Dog
+PT:2/2
+A:AB$ ChooseCard | Cost$ 2 W T | Defined$ You | Choices$ Permanent.YouCtrl | ChoiceZone$ Battlefield | Mandatory$ True | SubAbility$ DBEffect | SpellDescription$ Choose a permanent you control. Prevent all combat damage target creature would deal this turn if it shares a color with that permanent.
+SVar:DBEffect:DB$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | ImprintCards$ ChosenCard | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered+SharesColorWith Imprinted | Prevent$ True | Description$ Prevent all combat damage target creature would deal this turn if it shares a color with that permanent.
+Oracle:{2}{W}, {T}: Choose a permanent you control. Prevent all combat damage target creature would deal this turn if it shares a color with that permanent.

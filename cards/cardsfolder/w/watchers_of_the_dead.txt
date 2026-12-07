@@ -1,0 +1,9 @@
+Name:Watchers of the Dead
+ManaCost:2
+Types:Artifact Creature Cat
+PT:2/2
+A:AB$ RepeatEach | Cost$ Exile<1/CARDNAME> | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose | SpellDescription$ Each opponent chooses two cards in their graveyard and exiles the rest.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Card.OwnedBy Remembered | ChoiceZone$ Graveyard | Amount$ 2 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Card.OwnedBy Remembered+!IsChosenCard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Exile this creature: Each opponent chooses two cards in their graveyard and exiles the rest.

@@ -1,0 +1,12 @@
+Name:Contract Hero
+ManaCost:2 R
+Types:Creature Human Mercenary Hero
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ Whenever this creature attacks, you may sacrifice an artifact or discard a card. If you do, this creature gets +2/+0 until end of turn.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ You | Choices$ DBSac,DBDiscard,DBDecline
+SVar:DBSac:AB$ Pump | Cost$ Sac<1/Artifact> | Defined$ Self | NumAtt$ +2 | SpellDescription$ Sacrifice an artifact.
+SVar:DBDiscard:AB$ Pump | Cost$ Discard<1/Card> | Defined$ Self | NumAtt$ +2 | SpellDescription$ Discard a card.
+SVar:DBDecline:DB$ Cleanup | SpellDescription$ Do neither.
+Oracle:When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\nWhenever this creature attacks, you may sacrifice an artifact or discard a card. If you do, this creature gets +2/+0 until end of turn.

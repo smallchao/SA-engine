@@ -1,0 +1,22 @@
+Name:Paleontologist's Pick-Axe
+ManaCost:2
+Types:Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever equipped creature attacks, draw a card, then discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDisc
+SVar:DBDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+K:Equip:1
+K:Craft:5:Creature:1:1+
+AlternateMode:DoubleFaced
+Oracle:Whenever equipped creature attacks, draw a card, then discard a card.\nEquip {1}\nCraft with one or more creatures {5} ({5}, Exile this artifact, Exile one or more creatures you control and/or creature cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Dinosaur Headdress
+ManaCost:no cost
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl
+T:Mode$ Attached | ValidSource$ Card.Self | Execute$ TrigPick | TriggerDescription$ As this Equipment becomes attached to a creature, choose an exiled creature card used to craft this Equipment.
+SVar:TrigPick:DB$ ChooseCard | Defined$ You | Choices$ Creature.ExiledWithSource | Amount$ 1 | RememberChosen$ True | SubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Equipped | Duration$ UntilUnattached | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+K:Equip:2
+Oracle:When this Equipment enters, attach it to target creature you control.\nAs this Equipment becomes attached to a creature, choose an exiled creature card used to craft this Equipment.\nEquipped creature is a copy of the last chosen card.\nEquip {2}

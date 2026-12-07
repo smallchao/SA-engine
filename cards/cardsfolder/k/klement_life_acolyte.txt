@@ -1,0 +1,12 @@
+Name:Klement, Life Acolyte
+ManaCost:1 W W
+Types:Legendary Creature Tiefling Cleric
+PT:3/3
+K:Lifelink
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ DBBoon | TriggerDescription$ When this creature specializes, you get a one-time boon with "When you cast a creature spell, that creature enters with a lifelink counter on it."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBEnter | TriggerDescription$ When you cast a creature spell, that creature enters with a lifelink counter on it.
+SVar:DBEnter:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RAddCounters | Duration$ Permanent | ExileOnMoved$ Stack
+SVar:RAddCounters:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ DBAddLifelink | Description$ That creature enters with a lifelink counter on it.
+SVar:DBAddLifelink:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ Lifelink | CounterNum$ 1
+Oracle:Lifelink\nWhen this creature specializes, you get a one-time boon with "When you cast a creature spell, that creature enters with a lifelink counter on it."

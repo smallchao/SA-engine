@@ -1,0 +1,10 @@
+Name:Vision, Synthezoid Avenger
+ManaCost:4
+Types:Legendary Artifact Creature Robot Hero
+PT:3/3
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Player.NonActive | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever a player casts a spell, if it isn't that player's turn, choose one — • Put a +1/+1 counter on Vision. • Vision phases out.
+SVar:TrigCharm:DB$ Charm | Choices$ DBPut,DBPhase
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on Vision.
+SVar:DBPhase:DB$ Phases | Defined$ Self | SpellDescription$ Vision phases out.
+Oracle:Flying\nWhenever a player casts a spell, if it isn't that player's turn, choose one —\n• Put a +1/+1 counter on Vision.\n• Vision phases out. (Treat him and anything attached to him as though they don't exist until your next turn.)

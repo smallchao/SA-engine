@@ -1,0 +1,8 @@
+Name:Tariff
+ManaCost:1 W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ Each player sacrifices the creature they control with the greatest mana value unless they pay that creature's mana cost. If two or more creatures a player controls are tied for greatest, that player chooses one.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.ControlledBy Remembered+greatestCMC_Creature | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Card.IsRemembered | Amount$ 1 | UnlessCost$ CardManaCost | UnlessPayer$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Each player sacrifices the creature they control with the greatest mana value unless they pay that creature's mana cost. If two or more creatures a player controls are tied for greatest, that player chooses one.

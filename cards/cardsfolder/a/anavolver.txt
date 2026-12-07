@@ -1,0 +1,12 @@
+Name:Anavolver
+ManaCost:3 G
+Types:Creature Volver
+PT:3/3
+K:Kicker:1 U:B
+K:etbCounter:P1P1:2:ValidCard$ Card.Self+kicked 1:If this creature was kicked with its {1}{U} kicker, it enters with two +1/+1 counters on it and with flying.
+K:etbCounter:P1P1:1:ValidCard$ Card.Self+kicked 2:If this creature was kicked with its {B} kicker, it enters with a +1/+1 counter on it and with "Pay 3 life: Regenerate this creature."
+K:ETBReplacement:Other:DBFly
+SVar:DBFly:DB$ Animate | Defined$ Self | Keywords$ Flying | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.kicked 1 | SubAbility$ DBRegen
+SVar:DBRegen:DB$ Animate | Defined$ Self | Abilities$ ABRegen | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.kicked 2
+SVar:ABRegen:AB$ Regenerate | Cost$ PayLife<3> | Defined$ Self | SpellDescription$ Regenerate this creature.
+Oracle:Kicker {1}{U} and/or {B} (You may pay an additional {1}{U} and/or {B} as you cast this spell.)\nIf this creature was kicked with its {1}{U} kicker, it enters with two +1/+1 counters on it and with flying.\nIf this creature was kicked with its {B} kicker, it enters with a +1/+1 counter on it and with "Pay 3 life: Regenerate this creature."

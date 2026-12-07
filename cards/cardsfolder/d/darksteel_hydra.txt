@@ -1,0 +1,13 @@
+Name:Darksteel Hydra
+ManaCost:X W B G
+Types:Artifact Creature Phyrexian Hydra
+PT:*/*
+K:Indestructible
+K:etbCounter:OIL:X:no Condition:Darksteel Hydra enters with X oil counters on it.
+SVar:X:Count$xPaid
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ Y | SetToughness$ Y | Description$ Darksteel Hydra's power and toughness are each equal to twice the number of oil counters on it.
+SVar:Y:Count$CardCounters.OIL/Twice
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Darksteel Hydra enters, conjure a card named Darksteel Ingot and a card named Darksteel Plate into your hand.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Darksteel Ingot | Zone$ Hand | SubAbility$ DBConjure2
+SVar:DBConjure2:DB$ MakeCard | Conjure$ True | Name$ Darksteel Plate | Zone$ Hand
+Oracle:Indestructible\nDarksteel Hydra enters with X oil counters on it.\nDarksteel Hydra's power and toughness are each equal to twice the number of oil counters on it.\nWhen Darksteel Hydra enters, conjure a card named Darksteel Ingot and a card named Darksteel Plate into your hand.

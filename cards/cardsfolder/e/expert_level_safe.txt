@@ -1,0 +1,11 @@
+Name:Expert-Level Safe
+ManaCost:2
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this artifact enters, exile the top two cards of your library face down.
+SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True
+A:AB$ Pump | Cost$ 1 T | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBChoose | SpellDescription$ You and target opponent each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, sacrifice this artifact and put all cards exiled with it into their owners' hands. Otherwise, exile the top card of your library face down.
+SVar:DBChoose:DB$ ChooseNumber | Defined$ TargetedAndYou | Min$ 1 | Max$ 3 | Secretly$ True | MatchedAbility$ DBMatch | UnmatchedAbility$ DBNoMatch
+SVar:DBMatch:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Hand | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self
+SVar:DBNoMatch:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True
+Oracle:When this artifact enters, exile the top two cards of your library face down.\n{1}, {T}: You and target opponent each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, sacrifice this artifact and put all cards exiled with it into their owners' hands. Otherwise, exile the top card of your library face down.

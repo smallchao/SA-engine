@@ -1,0 +1,9 @@
+Name:Trailblazer's Torch
+ManaCost:4
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this Equipment enters, you take the initiative.
+SVar:TrigInit:DB$ TakeInitiative
+T:Mode$ AttackerBlocked | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever equipped creature becomes blocked, it deals 2 damage to each creature blocking it.
+SVar:TrigDamage:DB$ DealDamage | Defined$ TriggeredBlocker | DamageSource$ TriggeredAttacker | NumDmg$ 2
+K:Equip:1
+Oracle:When this Equipment enters, you take the initiative.\nWhenever equipped creature becomes blocked, it deals 2 damage to each creature blocking it.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

@@ -1,0 +1,9 @@
+Name:Moldgraf Monstrosity
+ManaCost:4 G G G
+Types:Creature Insect
+PT:8/8
+K:Trample
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile it, then return two creature cards at random from your graveyard to the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 2 | AtRandom$ True | Hidden$ True
+Oracle:Trample\nWhen this creature dies, exile it, then return two creature cards at random from your graveyard to the battlefield.

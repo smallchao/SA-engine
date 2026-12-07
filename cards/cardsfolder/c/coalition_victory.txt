@@ -1,0 +1,17 @@
+Name:Coalition Victory
+ManaCost:3 W U B R G
+Types:Sorcery
+A:SP$ WinsGame | Defined$ You | ConditionCheckSVar$ Win | ConditionSVarCompare$ GE1 | SpellDescription$ You win the game if you control a land of each basic land type and a creature of each color.
+SVar:Land:Count$Domain
+SVar:CW:Count$Valid Creature.YouCtrl+White
+SVar:CU:Count$Valid Creature.YouCtrl+Blue
+SVar:CB:Count$Valid Creature.YouCtrl+Black
+SVar:CR:Count$Valid Creature.YouCtrl+Red
+SVar:CG:Count$Valid Creature.YouCtrl+Green
+SVar:Chk5:Count$Compare CG GE1.1.0
+SVar:Chk4:Count$Compare CR GE1.Chk5.0
+SVar:Chk3:Count$Compare CB GE1.Chk4.0
+SVar:Chk2:Count$Compare CU GE1.Chk3.0
+SVar:Chk1:Count$Compare CW GE1.Chk2.0
+SVar:Win:Count$Compare Land GE5.Chk1.0
+Oracle:You win the game if you control a land of each basic land type and a creature of each color.

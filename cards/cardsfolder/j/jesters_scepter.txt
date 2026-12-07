@@ -1,0 +1,7 @@
+Name:Jester's Scepter
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this artifact enters, exile the top five cards of target player's library face down. You may look at those cards for as long as they remain exiled.
+SVar:TrigExile:DB$ Dig | ValidTgts$ Player | DigNum$ 5 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | WithMayLook$ True
+A:AB$ Counter | Cost$ 2 T ExiledMoveToGrave<1/Card.ExiledWithSource> | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | ConditionDefined$ Targeted | ConditionPresent$ Card.sharesNameWith MovedToGrave | ConditionCompare$ GE1 | SpellDescription$ Counter target spell if it has the same name as that card.
+Oracle:When this artifact enters, exile the top five cards of target player's library face down. You may look at those cards for as long as they remain exiled.\n{2}, {T}, Put a card exiled with this artifact into its owner's graveyard: Counter target spell if it has the same name as that card.

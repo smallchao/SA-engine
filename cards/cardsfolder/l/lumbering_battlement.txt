@@ -1,0 +1,11 @@
+Name:Lumbering Battlement
+ManaCost:4 W
+Types:Creature Beast
+PT:4/5
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile any number of other nontoken creatures you control until it leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.nonToken+YouCtrl+Other | ChangeNum$ Y | AnyNumber$ True | Hidden$ True | Chooser$ You | Duration$ UntilHostLeavesPlay
+SVar:Y:Count$Valid Creature.nonToken+YouCtrl+Other
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +2/+2 for each card exiled with it.
+SVar:X:Count$Valid Card.ExiledWithSource/Times.2
+Oracle:Vigilance\nWhen this creature enters, exile any number of other nontoken creatures you control until it leaves the battlefield.\nThis creature gets +2/+2 for each card exiled with it.

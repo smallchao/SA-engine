@@ -1,0 +1,12 @@
+Name:Gorbag of Minas Morgul
+ManaCost:1 B
+Types:Legendary Creature Orc Soldier
+PT:2/2
+T:Mode$ DamageDone | ValidSource$ Goblin.YouCtrl,Orc.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever a Goblin or Orc you control deals combat damage to a player, you may sacrifice it. When you do, choose one —
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredSource | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ TrigCharm | TriggerDescription$ When you do, choose one — | SubAbility$ DBCleanup
+SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBTreasure
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a Goblin or Orc you control deals combat damage to a player, you may sacrifice it. When you do, choose one —\n• Draw a card.\n• Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")

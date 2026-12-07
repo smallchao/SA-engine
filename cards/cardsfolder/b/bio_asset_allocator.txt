@@ -1,0 +1,9 @@
+Name:Bio-Asset Allocator
+ManaCost:3 B B
+Types:Artifact Creature Borg
+PT:3/4
+S:Mode$ Continuous | Affected$ Creature.Artifact+YouCtrl | AddTrigger$ TrigBioAtk | Description$ Artifact creatures you control have "Whenever this creature attacks, each opponent loses 1 life and you gain 1 life."
+SVar:TrigBioAtk:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBioDrain | TriggerDescription$ Whenever this creature attacks, each opponent loses 1 life and you gain 1 life.
+SVar:TrigBioDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBBioGain
+SVar:DBBioGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:Artifact creatures you control have "Whenever this creature attacks, each opponent loses 1 life and you gain 1 life."

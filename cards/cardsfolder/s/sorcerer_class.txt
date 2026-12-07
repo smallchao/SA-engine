@@ -1,0 +1,14 @@
+Name:Sorcerer Class
+ManaCost:U R
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ When this Class enters, draw two cards, then discard two cards.
+SVar:TrigLoot:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose
+K:Class:2:U R:AddStaticAbility$ ClassTwo
+SVar:ClassTwo:Mode$ Continuous | Affected$ Creature.YouCtrl | AddAbility$ ABClassMana | Description$ Creatures you control have "{T}: Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level."
+SVar:ABClassMana:AB$ Mana | Cost$ T | Produced$ Combo U R | RestrictValid$ Spell.Instant,Spell.Sorcery,Activated.ClassLevelUp | SpellDescription$ Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level.
+K:Class:3:3 U R:AddTrigger$ ClassThree
+SVar:ClassThree:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | Execute$ TrigClassDmg | TriggerZones$ Battlefield | TriggerDescription$ Whenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn.
+SVar:TrigClassDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ Y | DamageSource$ TriggeredCard
+SVar:Y:Count$ThisTurnCast_Instant.YouCtrl,Sorcery.YouCtrl
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, draw two cards, then discard two cards.\n{U}{R}: Level 2\nCreatures you control have "{T}: Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level."\n{3}{U}{R}: Level 3\nWhenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn.

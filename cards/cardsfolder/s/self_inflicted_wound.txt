@@ -1,0 +1,7 @@
+Name:Self-Inflicted Wound
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SacValid$ Creature.Green,Creature.White | RememberSacrificed$ True | SubAbility$ DBLose | SpellDescription$ Target opponent sacrifices a green or white creature of their choice. If that player does, they lose 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent sacrifices a green or white creature of their choice. If that player does, they lose 2 life.

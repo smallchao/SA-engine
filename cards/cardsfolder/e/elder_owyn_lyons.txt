@@ -1,0 +1,9 @@
+Name:Elder Owyn Lyons
+ManaCost:2 W U
+Types:Legendary Creature Human Knight
+PT:3/3
+S:Mode$ Continuous | Affected$ Artifact.YouCtrl | AddKeyword$ Ward:1 | Description$ Artifacts you control have ward {1}.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Elder Owyn Lyons enters or dies, return target artifact card from your graveyard to your hand.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When Elder Owyn Lyons enters or dies, return target artifact card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Artifact.YouOwn | TgtPrompt$ Select target artifact card in your graveyard
+Oracle:Artifacts you control have ward {1}. (Whenever an artifact you control becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nWhen Elder Owyn Lyons enters or dies, return target artifact card from your graveyard to your hand.

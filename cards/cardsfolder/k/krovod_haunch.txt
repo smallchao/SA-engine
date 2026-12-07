@@ -1,0 +1,9 @@
+Name:Krovod Haunch
+ManaCost:W
+Types:Artifact Food Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | Description$ Equipped creature gets +2/+0.
+A:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDogs | TriggerDescription$ When this Equipment is put into a graveyard from the battlefield, you may pay {1}{W}. If you do, create two 1/1 white Dog creature tokens.
+SVar:TrigDogs:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_dog | TokenOwner$ You | UnlessCost$ 1 W | UnlessPayer$ You | UnlessSwitched$ True
+K:Equip:2
+Oracle:Equipped creature gets +2/+0.\n{2}, {T}, Sacrifice this Equipment: You gain 3 life.\nWhen this Equipment is put into a graveyard from the battlefield, you may pay {1}{W}. If you do, create two 1/1 white Dog creature tokens.\nEquip {2}

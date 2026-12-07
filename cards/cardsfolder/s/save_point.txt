@@ -1,0 +1,10 @@
+Name:Save Point
+ManaCost:1 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this enchantment enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ RepeatEach | Cost$ Sac<1/CARDNAME> | RepeatCards$ Creature.attacking,Creature.blocking | RepeatSubAbility$ DBRem | ActivationPhases$ BeginCombat,Declare Attackers,Declare Blockers | SubAbility$ DBUntap | SpellDescription$ Remove each creature from combat and untap each creature that attacked this turn. There is an additional combat phase after this one. Activate only during combat before combat damage has been dealt.
+SVar:DBRem:DB$ RemoveFromCombat | Defined$ Remembered
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.attackedThisTurn | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+Oracle:When this enchantment enters, draw a card.\nSacrifice this enchantment: Remove each creature from combat and untap each creature that attacked this turn. There is an additional combat phase after this one. Activate only during combat before combat damage has been dealt.

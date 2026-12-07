@@ -1,0 +1,10 @@
+Name:The Revelations of Ezio
+ManaCost:2 B
+Types:Enchantment Saga
+K:Chapter:3:DBDestroy,DBEffect,DBReturn
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.tapped+OppCtrl | SpellDescription$ Destroy target tapped creature an opponent controls.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigCounter | SpellDescription$ Whenever an Assassin you control attacks this turn, put a +1/+1 counter on it.
+SVar:TrigCounter:Mode$ Attacks | ValidCard$ Assassin.YouCtrl | Execute$ DBCounter | TriggerDescription$ Whenever an Assassin you control attacks this turn, put a +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Assassin.Creature+YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ P1P1 | WithCountersAmount$ 1 | SpellDescription$ Return target Assassin creature card from your graveyard to the battlefield with an additional +1/+1 counter on it.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy target tapped creature an opponent controls.\nII — Whenever an Assassin you control attacks this turn, put a +1/+1 counter on it.\nIII — Return target Assassin creature card from your graveyard to the battlefield with an additional +1/+1 counter on it.

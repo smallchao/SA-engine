@@ -1,0 +1,9 @@
+Name:Channel Harm
+ManaCost:5 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | SpellDescription$ Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control. If damage is prevented this way, you may have CARDNAME deal that much damage to target creature.
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.YouDontCtrl | ValidTarget$ You,Permanent.YouCtrl | ReplaceWith$ DBPrevent | Description$ Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control.
+SVar:DBPrevent:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ X
+SVar:X:ReplaceCount$DamageAmount
+Oracle:Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control. If damage is prevented this way, you may have Channel Harm deal that much damage to target creature.

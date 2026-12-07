@@ -1,0 +1,9 @@
+Name:Approach My Molten Realm
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ When you set this scheme in motion, until your next turn, if a source would deal damage, it deals double that damage instead.
+SVar:TrigEffect:DB$ Effect | ReplacementEffects$ RDouble | Duration$ UntilYourNextTurn
+SVar:RDouble:Event$ DamageDone | ValidSource$ Card | ValidTarget$ Any | ReplaceWith$ DBDouble | Description$ If a source would deal damage, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+Oracle:When you set this scheme in motion, until your next turn, if a source would deal damage, it deals double that damage instead.

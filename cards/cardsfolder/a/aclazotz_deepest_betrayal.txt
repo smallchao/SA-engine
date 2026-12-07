@@ -1,0 +1,26 @@
+Name:Aclazotz, Deepest Betrayal
+ManaCost:3 B B
+Types:Legendary Creature Bat God
+PT:4/4
+K:Flying
+K:Lifelink
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever Aclazotz attacks, each opponent discards a card. For each opponent who can't, you draw a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | RememberDiscardingPlayers$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:PlayerCountOpponents$Amount/Minus.Y
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Discarded | ValidPlayer$ Player.Opponent | ValidCard$ Land | TriggerZones$ Battlefield | Execute$ TrigBat | TriggerDescription$ Whenever an opponent discards a land card, create a 1/1 black Bat creature token with flying.
+SVar:TrigBat:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_bat_flying | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Aclazotz dies, return it to the battlefield tapped and transformed under its owner's control.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:Flying, lifelink\nWhenever Aclazotz attacks, each opponent discards a card. For each opponent who can't, you draw a card.\nWhenever an opponent discards a land card, create a 1/1 black Bat creature token with flying.\nWhen Aclazotz dies, return it to the battlefield tapped and transformed under its owner's control.
+ALTERNATE
+Name:Temple of the Dead
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+A:AB$ SetState | Cost$ 2 B T | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | CheckSVar$ X | SVarCompare$ LE1 | SpellDescription$ Transform this land. Activate only if a player has one or fewer cards in hand and only as a sorcery.
+SVar:X:PlayerCountPlayers$LowestCardsInHand
+Oracle:(Transforms from Aclazotz, Deepest Betrayal.)\n{T}: Add {B}.\n{2}{B}, {T}: Transform this land. Activate only if a player has one or fewer cards in hand and only as a sorcery.

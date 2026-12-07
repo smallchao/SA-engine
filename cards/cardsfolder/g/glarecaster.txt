@@ -1,0 +1,10 @@
+Name:Glarecaster
+ManaCost:4 W W
+Types:Creature Bird Cleric
+PT:3/3
+K:Flying
+A:AB$ Effect | Cost$ 5 W | ValidTgts$ Any | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ The next time damage would be dealt to this creature and/or you this turn, that damage is dealt to any target instead.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ Card.EffectSource,You | ReplaceWith$ DBRedirect | Description$ The next time damage would be dealt to this creature and/or you this turn, that damage is dealt to any target instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Flying\n{5}{W}: The next time damage would be dealt to this creature and/or you this turn, that damage is dealt to any target instead.

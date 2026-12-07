@@ -1,0 +1,17 @@
+Name:Horned Loch-Whale
+ManaCost:4 U U
+Types:Creature Whale
+PT:6/6
+K:Flash
+K:Ward:2
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | PlayerTurn$ False | ReplaceWith$ ETBTapped | Description$ This creature enters tapped unless it's your turn.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+AlternateMode:Adventure
+Oracle:Flash\nWard {2}\nThis creature enters tapped unless it's your turn.
+ALTERNATE
+Name:Lagoon Breach
+ManaCost:1 U
+Types:Instant Adventure
+A:SP$ ChangeZone | ValidTgts$ Creature.attacking+YouDontCtrl | TgtPrompt$ Select target attacking creature you don't control | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | Optional$ True | SubAbility$ DBBottom | SpellDescription$ The owner of target attacking creature you don't control puts it on their choice of the top or bottom of their library.
+SVar:DBBottom:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ -1
+Oracle:The owner of target attacking creature you don't control puts it on their choice of the top or bottom of their library.

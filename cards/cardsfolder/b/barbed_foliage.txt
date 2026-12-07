@@ -1,0 +1,8 @@
+Name:Barbed Foliage
+ManaCost:2 G G
+Types:Enchantment
+T:Mode$ Attacks | ValidCard$ Creature | Attacked$ You | TriggerZones$ Battlefield | Execute$ TrigFlanking | TriggerDescription$ Whenever a creature attacks you, it loses flanking until end of turn.
+SVar:TrigFlanking:DB$ Animate | Defined$ TriggeredAttackerLKICopy | RemoveKeywords$ Flanking
+T:Mode$ Attacks | ValidCard$ Creature.withoutFlying | Attacked$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a creature without flying attacks you, this enchantment deals 1 damage to it.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredAttackerLKICopy | NumDmg$ 1
+Oracle:Whenever a creature attacks you, it loses flanking until end of turn.\nWhenever a creature without flying attacks you, this enchantment deals 1 damage to it.

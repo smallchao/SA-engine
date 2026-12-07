@@ -1,0 +1,10 @@
+Name:Kukemssa Pirates
+ManaCost:3 U
+Types:Creature Human Pirate
+PT:2/2
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSteal | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may gain control of target artifact defending player controls. If you do, this creature assigns no combat damage this turn.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Artifact.DefenderCtrl | TgtPrompt$ Select target artifact defending player controls | NewController$ You | RememberControlled$ True | SubAbility$ DBNoDmg
+SVar:DBNoDmg:DB$ Effect | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | StaticAbilities$ STNoDmg | SubAbility$ DBCleanup
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks and isn't blocked, you may gain control of target artifact defending player controls. If you do, this creature assigns no combat damage this turn.

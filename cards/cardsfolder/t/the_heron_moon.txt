@@ -1,0 +1,13 @@
+Name:The Heron Moon
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Dig | Cost$ 1 T | ValidTgts$ Opponent | Defined$ Targeted | DigNum$ 1 | FromBottom$ True | ChangeNum$ All | DestinationZone$ Exile | SpellDescription$ Exile the bottom card of target opponent's library.
+T:Mode$ ChangesZoneAll | ValidCards$ Card.OppOwn | Origin$ Any | Destination$ Exile | TriggerZones$ Battlefield | Execute$ TrigRel | TriggerDescription$ Whenever one or more cards an opponent owns are put into exile, put a release counter on The Heron Moon. Then if it has thirteen or more release counters on it, sacrifice it and create a copy of Emrakul, the Promised End. Cast it without paying its mana cost.
+SVar:TrigRel:DB$ PutCounter | Defined$ Self | CounterType$ RELEASE | CounterNum$ 1 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ R | ConditionSVarCompare$ GE13 | SubAbility$ DBMake
+SVar:DBMake:DB$ MakeCard | Name$ Emrakul, the Promised End | Zone$ None | RememberMade$ True | ConditionCheckSVar$ R | ConditionSVarCompare$ GE13 | SubAbility$ DBCast
+SVar:DBCast:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | ConditionCheckSVar$ R | ConditionSVarCompare$ GE13 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:R:Count$CardCounters.RELEASE
+Oracle:{T}: Add {C}.\n{1}, {T}: Exile the bottom card of target opponent's library.\nWhenever one or more cards an opponent owns are put into exile, put a release counter on The Heron Moon. Then if it has thirteen or more release counters on it, sacrifice it and create a copy of Emrakul, the Promised End. Cast it without paying its mana cost.

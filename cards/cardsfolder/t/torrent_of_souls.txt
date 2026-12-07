@@ -1,0 +1,8 @@
+Name:Torrent of Souls
+ManaCost:4 BR
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Battlefield | ConditionCheckSVar$ B | ConditionSVarCompare$ GE1 | SubAbility$ DBPump | SpellDescription$ Return up to one target creature card from your graveyard to the battlefield if {B} was spent to cast this spell. Creatures target player controls get +2/+0 and gain haste until end of turn if {R} was spent to cast this spell. (Do both if {B}{R} was spent.)
+SVar:DBPump:DB$ PumpAll | ValidTgts$ Player | ValidCards$ Creature.TargetedPlayerCtrl | NumAtt$ +2 | KW$ Haste | ConditionCheckSVar$ R | ConditionSVarCompare$ GE1
+SVar:B:Count$EachSpentToCast.B
+SVar:R:Count$EachSpentToCast.R
+Oracle:Return up to one target creature card from your graveyard to the battlefield if {B} was spent to cast this spell. Creatures target player controls get +2/+0 and gain haste until end of turn if {R} was spent to cast this spell. (Do both if {B}{R} was spent.)

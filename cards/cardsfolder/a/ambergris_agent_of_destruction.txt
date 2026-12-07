@@ -1,0 +1,11 @@
+Name:Ambergris, Agent of Destruction
+ManaCost:2 R R
+Types:Legendary Creature Dwarf Cleric
+PT:4/3
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLoot | TriggerDescription$ Whenever Ambergris, Agent of Destruction attacks, you may discard your hand and draw two cards. If you do, Ambergris deals X damage to each opponent, where X is the number of cards you've discarded this turn.
+SVar:TrigLoot:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:PlayerCountPropertyYou$CardsDiscardedThisTurn
+Oracle:Haste\nWhenever Ambergris, Agent of Destruction attacks, you may discard your hand and draw two cards. If you do, Ambergris deals X damage to each opponent, where X is the number of cards you've discarded this turn.

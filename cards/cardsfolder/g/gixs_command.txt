@@ -1,0 +1,10 @@
+Name:Gix's Command
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ Charm | CharmNum$ 2 | Choices$ DBCounters,DBDestroy,DBReturn,DBSac
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBLife | SpellDescription$ Put two +1/+1 counters on up to one creature. It gains lifelink until end of turn.
+SVar:DBLife:DB$ Pump | Defined$ Targeted | KW$ Lifelink
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.powerLE2 | SpellDescription$ Destroy each creature with power 2 or less.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return up to two creature cards from your graveyard to your hand.
+SVar:DBSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature.greatestPower | SpellDescription$ Each opponent sacrifices a creature with the greatest power among creatures they control.
+Oracle:Choose two —\n• Put two +1/+1 counters on up to one creature. It gains lifelink until end of turn.\n• Destroy each creature with power 2 or less.\n• Return up to two creature cards from your graveyard to your hand.\n• Each opponent sacrifices a creature with the greatest power among creatures they control.

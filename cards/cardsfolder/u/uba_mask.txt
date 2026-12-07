@@ -1,0 +1,9 @@
+Name:Uba Mask
+ManaCost:4
+Types:Artifact
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | ReplaceWith$ DBExile | Description$ If a player would draw a card, that player exiles that card face up instead.
+SVar:DBExile:DB$ Dig | Defined$ ReplacedPlayer | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ CardOwner | Description$ Each player may play lands and cast spells from among cards they exiled with this artifact this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:If a player would draw a card, that player exiles that card face up instead.\nEach player may play lands and cast spells from among cards they exiled with this artifact this turn.

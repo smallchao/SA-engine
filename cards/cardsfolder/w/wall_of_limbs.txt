@@ -1,0 +1,10 @@
+Name:Wall of Limbs
+ManaCost:2 B
+Types:Creature Zombie Wall
+PT:0/3
+K:Defender
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you gain life, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ LoseLife | Cost$ 5 B B Sac<1/CARDNAME> | ValidTgts$ Player | LifeAmount$ X | SpellDescription$ Target player loses X life, where X is this creature's power.
+SVar:X:Count$CardPower
+Oracle:Defender (This creature can't attack.)\nWhenever you gain life, put a +1/+1 counter on this creature.\n{5}{B}{B}, Sacrifice this creature: Target player loses X life, where X is this creature's power.

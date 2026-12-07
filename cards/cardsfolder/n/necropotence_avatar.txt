@@ -1,0 +1,11 @@
+Name:Necropotence Avatar
+ManaCost:no cost
+Types:Vanguard
+R:Event$ BeginPhase | ActiveZones$ Command | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | CheckSVar$ TurnNum | SVarCompare$ GT1 | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, if it's not the first turn of the game, put a death counter on Necropotence Avatar. You draw X cards and you lose X life, where X is the number of death counters on Necropotence Avatar.
+SVar:TrigEnd:DB$ PutCounter | Defined$ Self | CounterType$ DEATH | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$CardCounters.DEATH
+SVar:TurnNum:Count$TotalTurns
+Oracle:Skip your draw step.\nAt the beginning of your end step, if it's not the first turn of the game, put a death counter on Necropotence Avatar. You draw X cards and you lose X life, where X is the number of death counters on Necropotence Avatar.

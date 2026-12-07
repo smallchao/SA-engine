@@ -1,0 +1,9 @@
+Name:Candletrap
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Defender | Description$ Enchanted creature has defender.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Creature.EnchantedBy | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage that would be dealt by enchanted creature.
+A:AB$ ChangeZone | Cost$ 2 W Sac<1/CARDNAME> | Defined$ Enchanted | Origin$ Battlefield | Destination$ Exile | CheckSVar$ D | SVarCompare$ GE3 | PrecostDesc$ Coven — | SpellDescription$ Exile enchanted creature. Activate only if you control three or more creatures with different powers.
+SVar:D:Count$Valid Creature.YouCtrl$DifferentCardPower
+Oracle:Enchant creature\nEnchanted creature has defender.\nPrevent all combat damage that would be dealt by enchanted creature.\nCoven — {2}{W}, Sacrifice this Aura: Exile enchanted creature. Activate only if you control three or more creatures with different powers.

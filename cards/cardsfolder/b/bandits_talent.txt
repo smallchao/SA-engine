@@ -1,0 +1,14 @@
+Name:Bandit's Talent
+ManaCost:1 B
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When this Class enters, each opponent discards two cards unless they discard a nonland card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 2 | Mode$ TgtChoose | UnlessType$ Card.nonLand
+K:Class:2:B:AddTrigger$ TrigLose
+K:Class:3:3 B:AddTrigger$ TrigDraw
+SVar:TrigLose:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | CheckSVar$ XHand | SVarCompare$ LE1 | Execute$ DBLose | TriggerDescription$ At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.
+SVar:XHand:TriggeredPlayer$CardsInHand
+SVar:DBLose:DB$ LoseLife | Defined$ TriggeredPlayer | LifeAmount$ 2
+SVar:TrigDraw:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBDraw | TriggerDescription$ At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ XDraw
+SVar:XDraw:PlayerCountOpponents$HasPropertyHasCardsInHand_Card_LE1
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, each opponent discards two cards unless they discard a nonland card.\n{B}: Level 2\nAt the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.\n{3}{B}: Level 3\nAt the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.

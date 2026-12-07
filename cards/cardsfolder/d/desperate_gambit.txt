@@ -1,0 +1,14 @@
+Name:Desperate Gambit
+ManaCost:R
+Types:Instant
+A:SP$ ChooseSource | Choices$ Card.YouCtrl | RememberChosen$ True | SubAbility$ DBFlip | SpellDescription$ Choose a source you control and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage.
+SVar:DBFlip:DB$ FlipCoin | WinSubAbility$ DBWin | LoseSubAbility$ DBLose | SubAbility$ DBCleanup
+SVar:DBWin:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RDouble
+SVar:RDouble:Event$ DamageDone | ValidSource$ Card.IsRemembered | ReplaceWith$ DBDouble | Description$ The next time that source would deal damage this turn, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X | SubAbility$ DBExile
+SVar:X:ReplaceCount$DamageAmount/Twice
+SVar:DBLose:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | Prevent$ True | ReplaceWith$ DBExile | Description$ The next time it would deal damage this turn, prevent that damage.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a source you control and flip a coin. If you win the flip, the next time that source would deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it would deal damage this turn, prevent that damage.

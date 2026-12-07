@@ -1,0 +1,9 @@
+Name:Spider-Man, Hometown Hero
+ManaCost:4 R
+Types:Legendary Creature Spider Human Hero
+PT:5/4
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigUnblock | TriggerDescription$ When Spider-Man enters, target creature with power 2 or less can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | ValidTgts$ Creature.powerLE2 | TgtPrompt$ Select target creature with power 2 or less | RememberObjects$ Targeted | StaticAbilities$ STUnblockable
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature with power 2 or less can't be blocked this turn.
+Oracle:Reach (This creature can block creatures with flying.)\nWhen Spider-Man enters, target creature with power 2 or less can't be blocked this turn.

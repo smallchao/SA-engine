@@ -1,0 +1,9 @@
+Name:Lumengrid Augur
+ManaCost:3 U
+Types:Creature Vedalken Wizard
+PT:2/2
+A:AB$ Draw | Cost$ 1 T | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Target player draws a card, then discards a card. If that player discards an artifact card this way, untap this creature.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card.Artifact | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}, {T}: Target player draws a card, then discards a card. If that player discards an artifact card this way, untap this creature.

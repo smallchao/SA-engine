@@ -1,0 +1,12 @@
+Name:Archdruid's Charm
+ManaCost:G G G
+Types:Instant
+A:SP$ Charm | Choices$ DBSearch,DBBite,DBExile | SpellDescription$ Choose one —
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Creature,Land | ChangeNum$ 1 | Reveal$ True | RememberChanged$ True | SubAbility$ DBPutLand | SpellDescription$ Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.
+SVar:DBPutLand:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | ConditionPresent$ Land.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBBite:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDeal | SpellDescription$ Put a +1/+1 counter on target creature you control. It deals damage equal to its power to target creature you don't control.
+SVar:DBDeal:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature you don't control | DamageSource$ ParentTarget | NumDmg$ X
+SVar:X:ParentTarget$CardPower
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Artifact,Enchantment | TgtPrompt$ Select target artifact or enchantment | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target artifact or enchantment.
+Oracle:Choose one —\n• Search your library for a creature or land card and reveal it. Put it onto the battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.\n• Put a +1/+1 counter on target creature you control. It deals damage equal to its power to target creature you don't control.\n• Exile target artifact or enchantment.

@@ -1,0 +1,9 @@
+Name:General's Enforcer
+ManaCost:W B
+Types:Creature Human Soldier
+PT:2/3
+S:Mode$ Continuous | Affected$ Human.Legendary+YouCtrl | AddKeyword$ Indestructible | Description$ Legendary Humans you control have indestructible.
+A:AB$ ChangeZone | Cost$ 2 W B | ValidTgts$ Card | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBToken | SpellDescription$ Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_human_soldier | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Creature | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Legendary Humans you control have indestructible.\n{2}{W}{B}: Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.

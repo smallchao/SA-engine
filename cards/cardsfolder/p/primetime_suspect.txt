@@ -1,0 +1,8 @@
+Name:Primetime Suspect
+ManaCost:1 G
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ Whenever enchanted creature attacks, you may search your library for a land card, put that card onto the battlefield tapped, then shuffle. If enchanted creature is suspected, you search for two lands instead.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land | ChangeNum$ X
+SVar:X:Count$Valid Creature.EnchantedBy+IsSuspected/Plus.1
+Oracle:Enchant creature\nWhenever enchanted creature attacks, you may search your library for a land card, put that card onto the battlefield tapped, then shuffle. If enchanted creature is suspected, you search for two lands instead.

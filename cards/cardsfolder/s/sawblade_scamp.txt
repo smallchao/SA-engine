@@ -1,0 +1,9 @@
+Name:Sawblade Scamp
+ManaCost:R
+Types:Creature Phyrexian Beast
+PT:1/1
+K:Haste
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOil | TriggerDescription$ Whenever you cast a noncreature spell, put an oil counter on this creature.
+SVar:TrigOil:DB$ PutCounter | Defined$ Self | CounterType$ OIL | CounterNum$ 1
+A:AB$ DealDamage | Cost$ T SubCounter<1/OIL> | Defined$ Player.Opponent | NumDmg$ 1 | SpellDescription$ It deals 1 damage to each opponent.
+Oracle:Haste\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{T}, Remove an oil counter from this creature: It deals 1 damage to each opponent.

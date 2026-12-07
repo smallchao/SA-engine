@@ -1,0 +1,9 @@
+Name:Grave Sifter
+ManaCost:5 G
+Types:Creature Elemental Beast
+PT:5/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseType | Defined$ Remembered | Type$ Creature | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | DefinedPlayer$ Remembered | Chooser$ Remembered | ChangeType$ Card.ChosenType | ChangeNum$ 99 | AnyNumber$ True | Hidden$ True
+Oracle:When this creature enters, each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand.

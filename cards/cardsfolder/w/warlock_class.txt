@@ -1,0 +1,15 @@
+Name:Warlock Class
+ManaCost:B
+Types:Enchantment Class
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ M | SVarCompare$ GE1 | Execute$ TrigLose1 | TriggerDescription$ At the beginning of your end step, if a creature died this turn, each opponent loses 1 life.
+SVar:TrigLose1:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+SVar:M:Count$Morbid.1.0
+K:Class:2:1 B:
+T:Mode$ ClassLevelGained | ClassLevel$ 2 | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When this Class becomes level 2, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.
+SVar:TrigDig:DB$ Dig | DigNum$ 3 | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Graveyard
+K:Class:3:6 B:AddTrigger$ TrigLevel3
+SVar:TrigLevel3:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBRepeat | TriggerDescription$ At the beginning of your end step, each opponent loses life equal to the life they lost this turn.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBLoseX
+SVar:DBLoseX:DB$ LoseLife | Defined$ RememberedPlayer | LifeAmount$ L
+SVar:L:RememberedPlayer$LifeLostThisTurn
+Oracle:(Gain the next level as a sorcery to add its ability.)\nAt the beginning of your end step, if a creature died this turn, each opponent loses 1 life.\n{1}{B}: Level 2\nWhen this Class becomes level 2, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.\n{6}{B}: Level 3\nAt the beginning of your end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)

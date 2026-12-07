@@ -1,0 +1,10 @@
+Name:Outrageous Robbery
+ManaCost:X B B
+Types:Instant
+A:SP$ Dig | ValidTgts$ Opponent | Defined$ Targeted | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Target opponent exiles the top X cards of their library face down. You may look at and play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any type to cast it.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay,STMana | RememberObjects$ Remembered | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | MayLookAt$ You | AffectedZone$ Exile | EffectZone$ Command | Description$ You may look at and play those cards for as long as they remain exiled.
+SVar:STMana:Mode$ ManaConvert | ValidPlayer$ You | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ManaConversion$ AnyType->AnyType | AffectedZone$ Exile | EffectZone$ Command | Description$ If you cast a spell this way, you may spend mana as though it were mana of any type to cast it.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Target opponent exiles the top X cards of their library face down. You may look at and play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any type to cast it.

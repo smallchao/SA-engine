@@ -1,0 +1,12 @@
+Name:The Wise Mothman
+ManaCost:1 B G U
+Types:Legendary Creature Insect Mutant
+PT:3/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRad | TriggerDescription$ Whenever The Wise Mothman enters or attacks, each player gets a rad counter.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigRad | Secondary$ True | TriggerDescription$ Whenever The Wise Mothman enters or attacks, each player gets a rad counter.
+SVar:TrigRad:DB$ PutCounter | Defined$ Player | CounterType$ RAD | CounterNum$ 1
+T:Mode$ MilledAll | ValidCard$ Card.nonLand | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target creatures | CounterType$ P1P1 | CounterNum$ 1
+SVar:X:TriggerCount$Amount
+Oracle:Flying\nWhenever The Wise Mothman enters or attacks, each player gets a rad counter.\nWhenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.

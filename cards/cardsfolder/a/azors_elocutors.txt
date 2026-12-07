@@ -1,0 +1,10 @@
+Name:Azor's Elocutors
+ManaCost:3 WU WU
+Types:Creature Human Advisor
+PT:3/5
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a filibuster counter on this creature. Then if this creature has five or more filibuster counters on it, you win the game.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ FILIBUSTER | CounterNum$ 1 | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE5_FILIBUSTER
+T:Mode$ DamageDone | ValidSource$ Card | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever a source deals damage to you, remove a filibuster counter from this creature.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ FILIBUSTER | CounterNum$ 1
+Oracle:At the beginning of your upkeep, put a filibuster counter on this creature. Then if this creature has five or more filibuster counters on it, you win the game.\nWhenever a source deals damage to you, remove a filibuster counter from this creature.

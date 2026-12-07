@@ -1,0 +1,14 @@
+Name:Captain Marvel, Shooting Star
+ManaCost:5 W W
+Types:Legendary Creature Human Kree Hero
+PT:6/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever Captain Marvel enters or attacks, exile up to one target creature. That creature's controller gains life equal to its power.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigExile | Secondary$ True | TriggerDescription$ Whenever Captain Marvel enters or attacks, exile up to one target creature. That creature's controller gains life equal to its power.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select up to one target creature | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ TargetedController | LifeAmount$ X
+SVar:X:TargetedLKICopy$CardPower
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Exile | ValidCard$ Creature.Other | Execute$ TrigGain | TriggerDescription$ Whenever a creature other than Captain Marvel is exiled from the battlefield, you gain life equal to its power.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:Y:TriggeredCard$CardPower
+Oracle:Flying\nWhenever Captain Marvel enters or attacks, exile up to one target creature. That creature's controller gains life equal to its power.\nWhenever a creature other than Captain Marvel is exiled from the battlefield, you gain life equal to its power.

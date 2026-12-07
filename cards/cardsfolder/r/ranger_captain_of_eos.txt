@@ -1,0 +1,9 @@
+Name:Ranger-Captain of Eos
+ManaCost:1 W W
+Types:Creature Human Soldier Ranger
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Creature.cmcLE1 | ChangeNum$ 1 | Optional$ True | Reveal$ True
+A:AB$ Effect | Cost$ Sac<1/CARDNAME> | StaticAbilities$ STCant | Duration$ EndOfTurn | SpellDescription$ Your opponents can't cast noncreature spells this turn.
+SVar:STCant:Mode$ CantBeCast | ValidCard$ Card.nonCreature | Caster$ Opponent | EffectZone$ Command | Description$ Your opponents can't cast noncreature spells this turn.
+Oracle:When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.\nSacrifice this creature: Your opponents can't cast noncreature spells this turn.

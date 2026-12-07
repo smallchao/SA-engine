@@ -1,0 +1,11 @@
+Name:Opportunistic Dragon
+ManaCost:2 R R
+Types:Creature Dragon
+PT:4/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When this creature enters, choose target Human or artifact an opponent controls. For as long as this creature remains on the battlefield, gain control of that permanent, it loses all abilities, and it can't attack or block.
+SVar:TrigControl:DB$ GainControl | ValidTgts$ Human.OppCtrl,Artifact.OppCtrl | TgtPrompt$ Select target Human or artifact an opponent controls | LoseControl$ LeavesPlay | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | RemoveAllAbilities$ True | Duration$ UntilHostLeavesPlay | SubAbility$ DBCant
+SVar:DBCant:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCant | Duration$ UntilHostLeavesPlay | ForgetOnMoved$ Battlefield
+SVar:STCant:Mode$ CantAttack,CantBlock | ValidCard$ Card.IsRemembered | Description$ It can't attack or block.
+Oracle:Flying\nWhen this creature enters, choose target Human or artifact an opponent controls. For as long as this creature remains on the battlefield, gain control of that permanent, it loses all abilities, and it can't attack or block.

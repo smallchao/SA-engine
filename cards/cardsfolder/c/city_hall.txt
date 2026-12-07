@@ -1,0 +1,12 @@
+Name:City Hall
+ManaCost:no cost
+Types:Plane Chicago
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigMonarch | TriggerDescription$ When you planeswalk here, you become the Monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | Defined$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever Chaos ensues, each player may create two tapped treasure tokens. Each player who does can't attack you during their next turn.
+SVar:TrigChaos:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBTreas
+SVar:DBTreas:DB$ Token | TokenOwner$ Remembered | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenTapped$ True | Optional$ True | RememberTokens$ True | SubAbility$ DBNoAtk
+SVar:DBNoAtk:DB$ Effect | StaticAbilities$ STNoAtk | Duration$ UntilYourNextTurn | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Creature.RememberedPlayerCtrl | Target$ You | EffectZone$ Command | Description$ That player can't attack you during their next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you planeswalk here, you become the Monarch.\nWhenever Chaos ensues, each player may create two tapped treasure tokens. Each player who does can't attack you during their next turn.

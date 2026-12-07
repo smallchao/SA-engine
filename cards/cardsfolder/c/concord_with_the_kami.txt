@@ -1,0 +1,9 @@
+Name:Concord with the Kami
+ManaCost:3 G
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your end step, choose one or more —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounter,DBDraw,DBToken | CharmNum$ 3 | MinCharmNum$ 1
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.HasCounters | TgtPrompt$ Select target creature with a counter on it | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature with a counter on it.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionPresent$ Creature.YouCtrl+enchanted | ConditionCompare$ GE1 | SpellDescription$ Draw a card if you control an enchanted creature.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_spirit | TokenOwner$ You | ConditionPresent$ Creature.YouCtrl+equipped | ConditionCompare$ GE1 | SpellDescription$ Create a 1/1 colorless Spirit creature token if you control an equipped creature.
+Oracle:At the beginning of your end step, choose one or more —\n• Put a +1/+1 counter on target creature with a counter on it.\n• Draw a card if you control an enchanted creature.\n• Create a 1/1 colorless Spirit creature token if you control an equipped creature.

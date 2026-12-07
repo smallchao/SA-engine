@@ -1,0 +1,11 @@
+Name:Lorehold Command
+ManaCost:3 R W
+Types:Instant
+A:SP$ Charm | CharmNum$ 2 | Choices$ DBToken,DBPump,DBDmg,DBSac
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ rw_3_2_spirit | TokenOwner$ You | SpellDescription$ Create a 3/2 red and white Spirit creature token.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | KW$ Indestructible & Haste | SpellDescription$ Creatures you control get +1/+0 and gain indestructible and haste until end of turn.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBGain | SpellDescription$ CARDNAME deals 3 damage to any target. Target player gains 3 life.
+SVar:DBGain:DB$ GainLife | ValidTgts$ Player | LifeAmount$ 3
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent | SubAbility$ DBDraw | SpellDescription$ Sacrifice a permanent, then draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+Oracle:Choose two —\n• Create a 3/2 red and white Spirit creature token.\n• Creatures you control get +1/+0 and gain indestructible and haste until end of turn.\n• Lorehold Command deals 3 damage to any target. Target player gains 3 life.\n• Sacrifice a permanent, then draw two cards.

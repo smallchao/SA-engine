@@ -1,0 +1,9 @@
+Name:Grave Choice
+ManaCost:2 B
+Types:Instant
+A:SP$ Sacrifice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SacValid$ Creature.nonToken | RememberSacrificed$ True | SubAbility$ DBConjure | SpellDescription$ Target opponent sacrifices a nontoken creature. If that creature had mana value 2 or less, conjure a duplicate of it into your hand. That duplicate perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Remembered | Zone$ Hand | RememberMade$ True | ConditionDefined$ Remembered | ConditionPresent$ Card.cmcLE2 | ConditionCompare$ GE1 | SubAbility$ DBPerp
+SVar:DBPerp:DB$ AnimateAll | ValidCards$ Card.IsRemembered+inZoneHand | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STAnyColor | SubAbility$ DBCleanup
+SVar:STAnyColor:Mode$ ManaConvert | ValidPlayer$ You | ValidCard$ Card.Self | ValidSA$ Spell | ManaConversion$ AnyType->AnyColor | Description$ You may spend mana as though it were mana of any color to cast this spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent sacrifices a nontoken creature. If that creature had mana value 2 or less, conjure a duplicate of it into your hand. That duplicate perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

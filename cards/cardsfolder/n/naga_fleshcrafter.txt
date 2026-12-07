@@ -1,0 +1,9 @@
+Name:Naga Fleshcrafter
+ManaCost:3 U
+Types:Creature Snake Shapeshifter
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBClone | Description$ You may have this creature enter as a copy of any creature on the battlefield.
+SVar:DBClone:DB$ Clone | Choices$ Creature | Optional$ True
+A:AB$ PutCounter | Cost$ 2 U ExileFromGrave<1/CARDNAME> | ValidTgts$ Creature.nonLegendary+YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | ActivationZone$ Graveyard | SorcerySpeed$ True | SubAbility$ DBCopy | SpellDescription$ Renew — Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.
+SVar:DBCopy:DB$ Clone | Defined$ Targeted | CloneTarget$ Valid Creature.Other+YouCtrl | Duration$ UntilEndOfTurn
+Oracle:You may have this creature enter as a copy of any creature on the battlefield.\nRenew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.

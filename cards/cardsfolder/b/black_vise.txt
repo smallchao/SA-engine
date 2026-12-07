@@ -1,0 +1,9 @@
+Name:Black Vise
+ManaCost:1
+Types:Artifact
+K:ETBReplacement:Other:ChooseOpp
+SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SpellDescription$ As this artifact enters, choose an opponent.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Chosen | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4.
+SVar:TrigDmg:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ X
+SVar:X:Count$ValidHand Card.ChosenCtrl/Minus.4
+Oracle:As this artifact enters, choose an opponent.\nAt the beginning of the chosen player's upkeep, this artifact deals X damage to that player, where X is the number of cards in their hand minus 4.

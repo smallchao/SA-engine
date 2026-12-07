@@ -1,0 +1,10 @@
+Name:Commissar Severina Raine
+ManaCost:1 W B
+Types:Legendary Creature Human Soldier
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X
+SVar:X:Count$Valid Creature.attacking+Other
+A:AB$ GainLife | Cost$ 2 Sac<1/Creature.Other/another creature> | LifeAmount$ 2 | SubAbility$ DBDraw | PrecostDesc$ Summary Execution — | SpellDescription$ You gain 2 life and draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.\nSummary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.

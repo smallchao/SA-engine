@@ -1,0 +1,10 @@
+Name:Jocasta, Automaton Avenger
+ManaCost:3
+Types:Legendary Artifact Creature Robot Hero
+PT:2/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.IsCommander+YouOwn | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever your commander deals combat damage to a player, put a +1/+1 counter on Jocasta.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Card.IsCommander+YouOwn | TriggerZones$ Graveyard | Execute$ TrigReturn | OptionalDecider$ You | TriggerDescription$ Whenever you attack with your commander, if this card is in your graveyard, you may return it to the battlefield tapped and attacking.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Attacking$ True
+Oracle:Flying\nWhenever your commander deals combat damage to a player, put a +1/+1 counter on Jocasta.\nWhenever you attack with your commander, if this card is in your graveyard, you may return it to the battlefield tapped and attacking.

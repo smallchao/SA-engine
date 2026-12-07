@@ -1,0 +1,19 @@
+Name:Largepox
+ManaCost:B B B B
+Types:Sorcery
+A:SP$ Discard | Defined$ Player | Mode$ TgtChoose | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ Each player discards a card, then loses 1 life, then sacrifices an artifact, a creature, an enchantment, a land, a planeswalker, and a tribal permanent, then exiles a card from their graveyard, then puts the top card of their library into their graveyard, then removes a counter from a permanent they control, then gets a poison counter.
+SVar:DBLose:DB$ LoseLife | Defined$ Player | LifeAmount$ 1 | SubAbility$ DBSacArt
+SVar:DBSacArt:DB$ Sacrifice | Defined$ Player | SacValid$ Artifact | Amount$ 1 | SubAbility$ DBSacCre
+SVar:DBSacCre:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | Amount$ 1 | SubAbility$ DBSacEnc
+SVar:DBSacEnc:DB$ Sacrifice | Defined$ Player | SacValid$ Enchantment | Amount$ 1 | SubAbility$ DBSacLand
+SVar:DBSacLand:DB$ Sacrifice | Defined$ Player | SacValid$ Land | Amount$ 1 | SubAbility$ DBSacPW
+SVar:DBSacPW:DB$ Sacrifice | Defined$ Player | SacValid$ Planeswalker | Amount$ 1 | SubAbility$ DBSacTribal
+SVar:DBSacTribal:DB$ Sacrifice | Defined$ Player | SacValid$ Kindred | Amount$ 1 | SubAbility$ DBExileGY
+SVar:DBExileGY:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExileOne | SubAbility$ DBMill
+SVar:DBExileOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.OwnedBy Player.IsRemembered | ChangeNum$ 1 | Chooser$ Remembered | Hidden$ True
+SVar:DBMill:DB$ Mill | Defined$ Player | NumCards$ 1 | SubAbility$ DBRemCtr
+SVar:DBRemCtr:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBRemOne | SubAbility$ DBPoison
+SVar:DBRemOne:DB$ ChooseCard | Defined$ Remembered | Choices$ Permanent.ControlledBy Player.IsRemembered+HasCounters | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | ForgetOtherRemembered$ True | SubAbility$ DBRemActual
+SVar:DBRemActual:DB$ RemoveCounter | Defined$ Remembered | CounterType$ Any | CounterNum$ 1
+SVar:DBPoison:DB$ Poison | Defined$ Player | Num$ 1
+Oracle:Each player discards a card, then loses 1 life, then sacrifices an artifact, a creature, an enchantment, a land, a planeswalker, and a tribal permanent, then exiles a card from their graveyard, then puts the top card of their library into their graveyard, then removes a counter from a permanent they control, then gets a poison counter.

@@ -1,0 +1,11 @@
+Name:Chong and Lily, Nomads
+ManaCost:3 R
+Types:Legendary Creature Human Bard Ally
+PT:3/3
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature.Bard+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever one or more Bards you control attack, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBLore,DBPump
+SVar:DBLore:DB$ PutCounter | ValidTgts$ Saga.YouCtrl | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target Sagas you control | CounterType$ LORE | CounterNum$ 1 | SpellDescription$ Put a lore counter on each of any number of target Sagas you control.
+SVar:Y:Count$Valid Saga.YouCtrl
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ X | SpellDescription$ Creatures you control get +1/+0 until end of turn for each lore counter among Sagas you control.
+SVar:X:Count$Valid Saga.YouCtrl$CardCounters.LORE
+Oracle:Whenever one or more Bards you control attack, choose one —\n• Put a lore counter on each of any number of target Sagas you control.\n• Creatures you control get +1/+0 until end of turn for each lore counter among Sagas you control.

@@ -1,0 +1,10 @@
+Name:Zimone, Infinite Analyst
+ManaCost:1 G U
+Types:Legendary Creature Human Wizard
+PT:0/4
+S:Mode$ ReduceCost | ValidCard$ Card.hasXCost | Type$ Spell | Activator$ You | Amount$ X | CheckSVar$ CastX | SVarCompare$ EQ0 | Description$ The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for each +1/+1 counter on Zimone.
+SVar:X:Count$CardCounters.P1P1
+SVar:CastX:Count$ThisTurnCast_Card.hasXCost+YouCtrl
+T:Mode$ SpellCast | ValidCard$ Card.hasXCost | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on Zimone.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2
+Oracle:The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for each +1/+1 counter on Zimone.\nWhenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1 counters on Zimone.

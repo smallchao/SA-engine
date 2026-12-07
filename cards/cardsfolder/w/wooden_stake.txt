@@ -1,0 +1,10 @@
+Name:Wooden Stake
+ManaCost:2
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | Description$ Equipped creature gets +1/+0.
+T:Mode$ Blocks | ValidCard$ Creature.EquippedBy | ValidBlocked$ Vampire | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ Whenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated.
+T:Mode$ AttackerBlocked | ValidCard$ Creature.EquippedBy | ValidBlocker$ Vampire | TriggerZones$ Battlefield | Execute$ TrigDestroyB | Secondary$ True | TriggerDescription$ Whenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated.
+SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredAttacker | NoRegen$ True
+SVar:TrigDestroyB:DB$ Destroy | Defined$ TriggeredBlocker | NoRegen$ True
+K:Equip:1
+Oracle:Equipped creature gets +1/+0.\nWhenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

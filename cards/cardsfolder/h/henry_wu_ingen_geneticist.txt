@@ -1,0 +1,9 @@
+Name:Henry Wu, InGen Geneticist
+ManaCost:B G U
+Types:Legendary Creature Human Scientist
+PT:1/4
+S:Mode$ Continuous | Affected$ Creature.Human+YouCtrl | AddKeyword$ Exploit | Description$ Henry Wu and other Human creatures you control have exploit.
+T:Mode$ Exploited | ValidSource$ Creature.YouCtrl | ValidCard$ Creature.nonHuman | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a creature you control exploits a non-Human creature, draw a card. If the exploited creature had power 3 or greater, create a Treasure token.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.powerGE3 | ConditionCompare$ GE1
+Oracle:Henry Wu and other Human creatures you control have exploit. (When a creature with exploit enters, you may sacrifice a creature.)\nWhenever a creature you control exploits a non-Human creature, draw a card. If the exploited creature had power 3 or greater, create a Treasure token.

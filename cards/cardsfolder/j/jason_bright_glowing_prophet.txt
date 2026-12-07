@@ -1,0 +1,11 @@
+Name:Jason Bright, Glowing Prophet
+ManaCost:2 U
+Types:Legendary Creature Zombie Mutant Advisor
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Zombie.YouCtrl,Mutant.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a Zombie or Mutant you control dies, if its power was different from its base power, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ NE0
+SVar:X:TriggeredCardLKICopy$CardPower/Minus.Y
+SVar:Y:TriggeredCardLKICopy$CardBasePower
+A:AB$ PutCounter | Cost$ 2 Sac<1/Creature/creature> | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBFly | PrecostDesc$ Come Fly With Me — | SpellDescription$ Put a +1/+1 counter on target creature you control. It gains flying until end of turn.
+SVar:DBFly:DB$ Pump | Defined$ Targeted | KW$ Flying
+Oracle:Whenever a Zombie or Mutant you control dies, if its power was different from its base power, draw a card.\nCome Fly With Me — {2}, Sacrifice a creature: Put a +1/+1 counter on target creature you control. It gains flying until end of turn.

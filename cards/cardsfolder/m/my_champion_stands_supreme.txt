@@ -1,0 +1,9 @@
+Name:My Champion Stands Supreme
+ManaCost:no cost
+Types:Ongoing Scheme
+S:Mode$ Continuous | Affected$ Card.IsCommander+YouCtrl | AddKeyword$ Ward:2 | EffectZone$ Command | Description$ Your commander has ward {2}.
+T:Mode$ Attacks | ValidCard$ Card.IsCommander+YouCtrl | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever your commander attacks, put two +1/+1 counters on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ TriggeredCard | CounterType$ P1P1 | CounterNum$ 2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsCommander+YouOwn | TriggerZones$ Command | Execute$ DBAbandon | TriggerDescription$ When your commander leaves the battlefield, abandon this scheme.
+SVar:DBAbandon:DB$ Abandon
+Oracle:(An ongoing scheme remains face up until it's abandoned.)\nYour commander has ward {2}.\nWhenever your commander attacks, put two +1/+1 counters on it.\nWhen your commander leaves the battlefield, abandon this scheme.

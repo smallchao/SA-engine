@@ -1,0 +1,9 @@
+Name:Wake the Dead
+ManaCost:X B B
+Types:Instant
+A:SP$ ChangeZone | ActivationPhases$ BeginCombat->EndCombat | OpponentTurn$ True | ValidTgts$ Creature.YouCtrl | TgtZone$ Graveyard | TargetMin$ X | TargetMax$ X | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Cast this spell only during combat on an opponent's turn. Return X target creature cards from your graveyard to the battlefield. Sacrifice those creatures at the beginning of the next end step.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigSac | TriggerDescription$ Sacrifice those creatures at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Cast this spell only during combat on an opponent's turn.\nReturn X target creature cards from your graveyard to the battlefield. Sacrifice those creatures at the beginning of the next end step.

@@ -1,0 +1,9 @@
+Name:Consuming Aberration
+ManaCost:3 U B
+Types:Creature Horror
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.
+SVar:X:Count$ValidGraveyard Card.OppOwn
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.
+SVar:TrigMill:DB$ DigUntil | Defined$ Player.Opponent | Valid$ Land | FoundDestination$ Graveyard | RevealedDestination$ Graveyard
+Oracle:Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.\nWhenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.

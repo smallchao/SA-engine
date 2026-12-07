@@ -1,0 +1,13 @@
+Name:Vhal, Scholar of Elements
+ManaCost:2 U R
+Types:Legendary Creature Human Wizard
+PT:4/4
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSpec | TriggerDescription$ When this creature specializes, remove all study counters from it. When you do, Vhal, Scholar of Elements deals that much damage to target creature or planeswalker an opponent controls.
+SVar:TrigSpec:DB$ RemoveCounter | Defined$ Self | CounterType$ STUDY | CounterNum$ All | RememberAmount$ True | SubAbility$ DBTrig
+SVar:DBTrig:DB$ DelayedTrigger | Mode$ Always | Execute$ DBDmg | TriggerDescription$ When you do, Vhal, Scholar of Elements deals that much damage to target creature or planeswalker an opponent controls.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl,Planeswalker.OppCtrl | NumDmg$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
+A:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:When this creature specializes, remove all study counters from it. When you do, Vhal, Scholar of Elements deals that much damage to target creature or planeswalker an opponent controls.\n{T}: Draw a card, then discard a card.

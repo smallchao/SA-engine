@@ -1,0 +1,8 @@
+Name:Ice Floe
+ManaCost:no cost
+Types:Land
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Tap | Cost$ T | ValidTgts$ Creature.withoutFlying+attackingYou | TgtPrompt$ Select target creature without flying that's attacking you | SubAbility$ DBLock | SpellDescription$ Tap target creature without flying that's attacking you. It doesn't untap during its controller's untap step for as long as this land remains tapped.
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ UntilUntaps | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ It doesn't untap during its controller's untap step for as long as this land remains tapped.
+Oracle:You may choose not to untap this land during your untap step.\n{T}: Tap target creature without flying that's attacking you. It doesn't untap during its controller's untap step for as long as this land remains tapped.

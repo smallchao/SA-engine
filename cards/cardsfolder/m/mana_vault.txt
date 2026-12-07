@@ -1,0 +1,10 @@
+Name:Mana Vault
+ManaCost:1
+Types:Artifact
+R:Event$ Untap | ValidCard$ Card.Self | ValidStepTurnToController$ You | Layer$ CantHappen | ActiveZones$ Battlefield | Description$ This artifact doesn't untap during your untap step.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ At the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.
+SVar:TrigUntap:DB$ Untap | Defined$ Self | UnlessCost$ 4 | UnlessPayer$ You | UnlessSwitched$ True
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | IsPresent$ Card.Self+tapped | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 1
+A:AB$ Mana | Cost$ T | Produced$ C C C | SpellDescription$ Add {C}{C}{C}.
+Oracle:This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.

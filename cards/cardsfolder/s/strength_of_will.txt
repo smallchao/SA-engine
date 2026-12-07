@@ -1,0 +1,8 @@
+Name:Strength of Will
+ManaCost:1 G
+Types:Instant
+A:SP$ Animate | ValidTgts$ Creature.YouCtrl | Keywords$ Indestructible | Triggers$ TrigDamage | Duration$ EndOfTurn | TgtPrompt$ Select target creature you control | SpellDescription$ Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."
+SVar:TrigDamage:Mode$ DamageDone | ValidTarget$ Card.Self | Execute$ DBCounter | TriggerDescription$ Whenever this creature is dealt damage, put that many +1/+1 counters on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."

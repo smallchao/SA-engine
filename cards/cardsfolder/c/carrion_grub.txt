@@ -1,0 +1,9 @@
+Name:Carrion Grub
+ManaCost:3 B
+Types:Creature Insect
+PT:0/5
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | Description$ This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.
+SVar:X:Count$ValidGraveyard Creature.YouOwn$GreatestCardPower
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, mill four cards.
+SVar:TrigMill:DB$ Mill | NumCards$ 4 | Defined$ You
+Oracle:This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.\nWhen this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)

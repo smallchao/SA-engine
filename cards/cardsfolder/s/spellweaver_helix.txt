@@ -1,0 +1,8 @@
+Name:Spellweaver Helix
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigImprint | TriggerDescription$ Imprint — When this artifact enters, you may exile two target sorcery cards from a single graveyard.
+SVar:TrigImprint:DB$ ChangeZone | ValidTgts$ Sorcery | TgtZone$ Graveyard | TgtPrompt$ Select two target sorcery cards from a single graveyard | TargetMin$ 2 | TargetMax$ 2 | TargetsWithSameController$ True | Origin$ Graveyard | Destination$ Exile | Imprint$ True
+T:Mode$ SpellCast | ValidCard$ Card.sharesNameWith Imprinted | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever a player casts a card, if it has the same name as one of the cards exiled with this artifact, you may copy the other. If you do, you may cast the copy without paying its mana cost.
+SVar:TrigCopy:DB$ Play | Defined$ Imprinted.doesNotShareNameWith TriggeredCard | CopyCard$ True | WithoutManaCost$ True | Optional$ True
+Oracle:Imprint — When this artifact enters, you may exile two target sorcery cards from a single graveyard.\nWhenever a player casts a card, if it has the same name as one of the cards exiled with this artifact, you may copy the other. If you do, you may cast the copy without paying its mana cost.

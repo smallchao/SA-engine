@@ -1,0 +1,12 @@
+Name:Clockwork Vorrac
+ManaCost:5
+Types:Artifact Creature Boar Beast
+PT:0/0
+K:Trample
+K:etbCounter:P1P1:4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ Whenever this creature attacks or blocks, remove a +1/+1 counter from it at end of combat.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ Whenever this creature attacks or blocks, remove a +1/+1 counter from it at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Self | Execute$ TrigRemove | TriggerDescription$ Remove a +1/+1 counter from it at end of combat.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ DelayTriggerRemembered | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ PutCounter | Cost$ T | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on this creature.
+Oracle:Trample\nThis creature enters with four +1/+1 counters on it.\nWhenever this creature attacks or blocks, remove a +1/+1 counter from it at end of combat.\n{T}: Put a +1/+1 counter on this creature.

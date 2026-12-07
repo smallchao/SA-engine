@@ -1,0 +1,9 @@
+Name:Clandestine Meddler
+ManaCost:2 B
+Types:Creature Vampire Rogue
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSuspect | TriggerDescription$ When this creature enters, suspect up to one other target creature you control.
+SVar:TrigSuspect:DB$ AlterAttribute | Attributes$ Suspected | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature you control
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature.IsSuspected+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ Whenever one or more suspected creatures you control attack, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+Oracle:When this creature enters, suspect up to one other target creature you control. (A suspected creature has menace and can't block.)\nWhenever one or more suspected creatures you control attack, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)

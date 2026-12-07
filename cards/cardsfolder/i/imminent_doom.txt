@@ -1,0 +1,9 @@
+Name:Imminent Doom
+ManaCost:2 R
+Types:Enchantment
+K:etbCounter:DOOM:1:no Condition:This enchantment enters with a doom counter on it.
+T:Mode$ SpellCast | ValidCard$ Card.cmcEQX | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever you cast a spell with mana value equal to the number of doom counters on this enchantment, this enchantment deals that much damage to any target. Then put a doom counter on this enchantment.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ DOOM | CounterNum$ 1
+SVar:X:Count$CardCounters.DOOM
+Oracle:This enchantment enters with a doom counter on it.\nWhenever you cast a spell with mana value equal to the number of doom counters on this enchantment, this enchantment deals that much damage to any target. Then put a doom counter on this enchantment.

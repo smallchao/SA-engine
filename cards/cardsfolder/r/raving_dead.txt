@@ -1,0 +1,14 @@
+Name:Raving Dead
+ManaCost:4 B
+Types:Creature Zombie
+PT:2/6
+K:Deathtouch
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of combat on your turn, choose an opponent at random. This creature attacks that player this combat if able.
+SVar:TrigChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | Random$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ ChosenPlayer | StaticAbilities$ STAttack | SubAbility$ DBCleanup
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.EffectSource | MustAttack$ Remembered | Description$ This creature attacks that player this combat if able.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenPlayer$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigLose | TriggerDescription$ Whenever this creature deals combat damage to a player, that player loses half their life, rounded down.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredTarget | LifeAmount$ Z
+SVar:Z:TriggeredTarget$LifeTotal/HalfDown
+Oracle:Deathtouch\nAt the beginning of combat on your turn, choose an opponent at random. This creature attacks that player this combat if able.\nWhenever this creature deals combat damage to a player, that player loses half their life, rounded down.

@@ -1,0 +1,13 @@
+Name:Karlach, Tiefling Zealot
+ManaCost:1 R W
+Types:Legendary Creature Tiefling Barbarian
+PT:4/4
+K:First Strike
+K:Haste
+T:Mode$ Specializes | ValidCard$ Card.Self | IsPresent$ Card.Self | PresentZone$ Graveyard | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ When this card specializes from your graveyard, return it from your graveyard to the battlefield. It perpetually gains "This creature can't block."
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Pump | Defined$ Self | KW$ HIDDEN CARDNAME can't block. | Duration$ Perpetual
+T:Mode$ Specializes | ValidCard$ Card.Self | TriggerZones$ Battlefield,Graveyard | Execute$ TrigToken | TriggerDescription$ When this card specializes from any zone, create a 2/2 white Knight creature token. Creatures you control get +1/+1 and gain haste until end of turn.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_knight | TokenOwner$ You | SubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | NumDef$ +1 | KW$ Haste
+Oracle:First strike, haste\nWhen this card specializes from your graveyard, return it from your graveyard to the battlefield. It perpetually gains "This creature can't block."\nWhen this card specializes from any zone, create a 2/2 white Knight creature token. Creatures you control get +1/+1 and gain haste until end of turn.

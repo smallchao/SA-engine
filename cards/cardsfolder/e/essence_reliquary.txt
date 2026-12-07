@@ -1,0 +1,7 @@
+Name:Essence Reliquary
+ManaCost:2 W
+Types:Artifact
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Permanent.YouCtrl+Other | TgtPrompt$ Select another target permanent you control | Origin$ Battlefield | Destination$ Hand | RememberTargets$ True | PlayerTurn$ True | SubAbility$ DBAuras | SpellDescription$ Return another target permanent you control and all Auras you control attached to it to their owner's hand. Activate only during your turn.
+SVar:DBAuras:DB$ ChangeZoneAll | ChangeType$ Aura.YouCtrl+AttachedTo Remembered | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Return another target permanent you control and all Auras you control attached to it to their owner's hand. Activate only during your turn.

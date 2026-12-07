@@ -1,0 +1,10 @@
+Name:Super-Soldier Serum
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness$ 2 | AddKeyword$ First Strike & Vigilance | AddType$ Legendary & Soldier | Description$ Enchanted creature gets +2/+2, has first strike and vigilance, and is a legendary Soldier in addition to its other types.
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigAttach | TriggerDescription$ Whenever enchanted creature attacks or blocks, attach any number of target Equipment you control to it.
+T:Mode$ Blocks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigAttach | Secondary$ True | TriggerDescription$ Whenever enchanted creature attacks or blocks, attach any number of target Equipment you control to it.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Equipment.YouCtrl | TargetMin$ 0 | TargetMax$ X | Object$ Targeted | Defined$ Enchanted
+SVar:X:Count$Valid Equipment.YouCtrl
+Oracle:Enchant creature\nEnchanted creature gets +2/+2, has first strike and vigilance, and is a legendary Soldier in addition to its other types.\nWhenever enchanted creature attacks or blocks, attach any number of target Equipment you control to it.

@@ -1,0 +1,10 @@
+Name:Thancred Waters
+ManaCost:4 W
+Types:Legendary Creature Human Warrior
+PT:3/5
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Royal Guard — When Thancred Waters enters, another target legendary permanent you control gains indestructible for as long as you control Thancred Waters.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Permanent.Legendary+YouCtrl+Other | TgtPrompt$ Select another target legendary permanent you control | KW$ Indestructible | Duration$ UntilLoseControlOfHost
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSelf | TriggerDescription$ Whenever you cast a noncreature spell, Thancred Waters gains indestructible until end of turn.
+SVar:TrigSelf:DB$ Pump | Defined$ Self | KW$ Indestructible
+Oracle:Flash\nRoyal Guard — When Thancred Waters enters, another target legendary permanent you control gains indestructible for as long as you control Thancred Waters.\nWhenever you cast a noncreature spell, Thancred Waters gains indestructible until end of turn.

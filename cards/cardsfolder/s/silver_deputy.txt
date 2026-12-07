@@ -1,0 +1,8 @@
+Name:Silver Deputy
+ManaCost:2
+Types:Artifact Creature Mercenary
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ When this creature enters, you may search your library for a basic land card or a Desert card, reveal it, then shuffle and put it on top.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Land.Basic,Land.Desert | ChangeNum$ 1 | Reveal$ True | Shuffle$ True
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | SorcerySpeed$ True | SpellDescription$ Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.
+Oracle:When this creature enters, you may search your library for a basic land card or a Desert card, reveal it, then shuffle and put it on top.\n{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.

@@ -1,0 +1,21 @@
+Name:Cryptolith Fragment
+ManaCost:3
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ Any | SubAbility$ DBLose | SpellDescription$ Add one mana of any color. Each player loses 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player | LifeAmount$ 1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Player.lifeGE11 | PresentCompare$ EQ0 | Execute$ TrigTransform | TriggerDescription$ At the beginning of your upkeep, if each player has 10 or less life, transform this artifact.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:This artifact enters tapped.\n{T}: Add one mana of any color. Each player loses 1 life.\nAt the beginning of your upkeep, if each player has 10 or less life, transform this artifact.
+ALTERNATE
+Name:Aurora of Emrakul
+ManaCost:no cost
+Types:Creature Eldrazi Reflection
+PT:1/4
+K:Flying
+K:Deathtouch
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ Whenever this creature attacks, each opponent loses 3 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3
+Oracle:Flying, deathtouch\nWhenever this creature attacks, each opponent loses 3 life.

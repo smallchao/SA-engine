@@ -1,0 +1,23 @@
+Name:Unstable Glyphbridge
+ManaCost:3 W W
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigWipe | TriggerDescription$ When this artifact enters, if you cast it, for each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures chosen this way.
+SVar:TrigWipe:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBDestroy
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.powerLE2+ControlledBy RememberedPlayer | ChoiceZone$ Battlefield | ChoiceTitle$ Choose a creature with power 2 or less | RememberChosen$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.!IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Craft:3 W W ExileCtrlOrGrave<1/Artifact.Other/artifact>
+AlternateMode:DoubleFaced
+Oracle:When this artifact enters, if you cast it, for each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures chosen this way.\nCraft with artifact {3}{W}{W} ({3}{W}{W}, Exile this artifact, Exile another artifact you control or an artifact card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Sandswirl Wanderglyph
+ManaCost:no cost
+Types:Artifact Creature Golem
+Colors:white
+PT:5/3
+K:Flying
+T:Mode$ SpellCast | ValidActivatingPlayer$ Opponent+ActivePlayer | TriggerZones$ Battlefield | Execute$ TrigLock | TriggerDescription$ Whenever an opponent casts a spell during their turn, they can't attack you or planeswalkers you control this turn.
+SVar:TrigLock:DB$ Effect | RememberObjects$ TriggeredActivator | StaticAbilities$ STNoAttack
+SVar:STNoAttack:Mode$ CantAttack | ValidCard$ Creature.ControlledBy RememberedPlayer | Target$ You,Planeswalker.YouCtrl | EffectZone$ Command | Description$ They can't attack you or planeswalkers you control this turn.
+S:Mode$ CantBeCast | ValidCard$ Card | Caster$ Opponent.attackedYouTheirCurrentTurn,Opponent.attackedYouCtrlTheirCurrentTurn_Planeswalker | Description$ Each opponent who attacked you or a planeswalker you control this turn can't cast spells.
+Oracle:Flying\nWhenever an opponent casts a spell during their turn, they can't attack you or planeswalkers you control this turn.\nEach opponent who attacked you or a planeswalker you control this turn can't cast spells.

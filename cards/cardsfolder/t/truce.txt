@@ -1,0 +1,10 @@
+Name:Truce
+ManaCost:2 W
+Types:Instant
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.
+SVar:DBChoose:DB$ GenericChoice | Defined$ Remembered | Choices$ DBZero,DBOne,DBTwo
+SVar:DBZero:DB$ GainLife | Defined$ Remembered | LifeAmount$ 4 | SpellDescription$ Draw 0 cards, gain 4 life.
+SVar:DBOne:DB$ Draw | Defined$ Remembered | NumCards$ 1 | SubAbility$ DBGain2 | SpellDescription$ Draw 1 card, gain 2 life.
+SVar:DBGain2:DB$ GainLife | Defined$ Remembered | LifeAmount$ 2
+SVar:DBTwo:DB$ Draw | Defined$ Remembered | NumCards$ 2 | SpellDescription$ Draw 2 cards.
+Oracle:Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.

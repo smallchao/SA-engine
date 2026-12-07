@@ -1,0 +1,10 @@
+Name:Mardu Skullhunter
+ManaCost:1 B
+Types:Creature Human Warrior
+PT:2/1
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Raid | SVarCompare$ GE1 | Execute$ TrigDiscard | TriggerDescription$ Raid — When this creature enters, if you attacked this turn, target opponent discards a card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 1 | Mode$ TgtChoose
+SVar:Raid:Count$AttackersDeclared
+Oracle:This creature enters tapped.\nRaid — When this creature enters, if you attacked this turn, target opponent discards a card.

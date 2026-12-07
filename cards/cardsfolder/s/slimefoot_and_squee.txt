@@ -1,0 +1,10 @@
+Name:Slimefoot and Squee
+ManaCost:B R G
+Types:Legendary Creature Fungus Goblin
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever Slimefoot and Squee enters or attacks, create a 1/1 green Saproling creature token.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | Secondary$ True | TriggerDescription$ Whenever Slimefoot and Squee enters or attacks, create a 1/1 green Saproling creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You
+A:AB$ ChangeZone | Cost$ 1 B R G Sac<1/Saproling> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBOther | SpellDescription$ Return this card and up to one other target creature card from your graveyard to the battlefield. Activate only as a sorcery.
+SVar:DBOther:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+Other | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+Oracle:Whenever Slimefoot and Squee enters or attacks, create a 1/1 green Saproling creature token.\n{1}{B}{R}{G}, Sacrifice a Saproling: Return this card and up to one other target creature card from your graveyard to the battlefield. Activate only as a sorcery.

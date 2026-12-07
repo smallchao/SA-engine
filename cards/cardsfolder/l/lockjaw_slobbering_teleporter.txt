@@ -1,0 +1,12 @@
+Name:Lockjaw, Slobbering Teleporter
+ManaCost:1 U
+Types:Legendary Creature Inhuman Dog Hero
+PT:1/1
+K:Vigilance
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ At the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1 counter on Lockjaw. When you do, Lockjaw and up to one other target creature you control can't be blocked this turn.
+SVar:Y:Count$ThisTurnCast_Card.nonCreature+YouCtrl
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigEffect | TriggerDescription$ When you do, Lockjaw and up to one other target creature you control can't be blocked this turn.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature you control | StaticAbilities$ STUnblockable | RememberObjects$ Targeted&Self
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Lockjaw and up to one other target creature you control can't be blocked this turn.
+Oracle:Vigilance\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, put a +1/+1 counter on Lockjaw. When you do, Lockjaw and up to one other target creature you control can't be blocked this turn.

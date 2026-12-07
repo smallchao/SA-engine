@@ -1,0 +1,12 @@
+Name:Summon: Brynhildr
+ManaCost:1 R
+Types:Enchantment Creature Saga Knight
+PT:2/1
+K:Chapter:3:SVar1,SVar2,SVar2
+SVar:SVar1:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect1 | SpellDescription$ Chain — Exile the top card of your library. During any turn you put a lore counter on this Saga, you may play that card.
+SVar:DBEffect1:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay1 | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup1
+SVar:STPlay1:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True
+SVar:DBCleanup1:DB$ Cleanup | ClearRemembered$ True
+SVar:SVar2:DB$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | ThisTurn$ True | Execute$ DBHaste | SpellDescription$ Gestalt Mode — When you next cast a creature spell this turn, it gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Chain — Exile the top card of your library. During any turn you put a lore counter on this Saga, you may play that card.\nII, III — Gestalt Mode — When you next cast a creature spell this turn, it gains haste until end of turn.

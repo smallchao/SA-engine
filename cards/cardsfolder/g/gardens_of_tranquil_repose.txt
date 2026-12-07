@@ -1,0 +1,10 @@
+Name:Gardens of Tranquil Repose
+ManaCost:no cost
+Types:Plane Necros
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigExile | TriggerDescription$ Suspended Animation — Whenever a creature dies, exile it. Its controller scries 1.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | Defined$ TriggeredCardController | ScryNum$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigToken | TriggerDescription$ Whenever chaos ensues, create X 3/3 black Dalek artifact creature tokens with menace, where X is one plus the number of cards exiled with Gardens of Tranquil Repose.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ b_3_3_a_dalek_menace | TokenOwner$ You
+SVar:X:Count$ValidExile Card.ExiledWithSource/Plus.1
+Oracle:Suspended Animation — Whenever a creature dies, exile it. Its controller scries 1.\nWhenever chaos ensues, create X 3/3 black Dalek artifact creature tokens with menace, where X is one plus the number of cards exiled with Gardens of Tranquil Repose.

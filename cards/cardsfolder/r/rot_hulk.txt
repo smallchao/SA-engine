@@ -1,0 +1,9 @@
+Name:Rot Hulk
+ManaCost:5 B B
+Types:Creature Zombie
+PT:5/5
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Zombie.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select up to X target Zombie cards in your graveyard | TargetMin$ 0 | TargetMax$ X
+SVar:X:PlayerCountOpponents$Amount
+Oracle:Menace\nWhen this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.

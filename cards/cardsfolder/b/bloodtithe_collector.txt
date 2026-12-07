@@ -1,0 +1,9 @@
+Name:Bloodtithe Collector
+ManaCost:4 B
+Types:Creature Vampire Noble
+PT:3/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, if an opponent lost life this turn, each opponent discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose
+SVar:X:PlayerCountOpponents$HighestLifeLostThisTurn
+Oracle:Flying\nWhen this creature enters, if an opponent lost life this turn, each opponent discards a card.

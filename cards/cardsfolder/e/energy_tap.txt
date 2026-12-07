@@ -1,0 +1,8 @@
+Name:Energy Tap
+ManaCost:U
+Types:Sorcery
+A:SP$ Tap | ValidTgts$ Creature.untapped+YouCtrl | RememberTapped$ True | SubAbility$ DBMana | SpellDescription$ Tap target untapped creature you control. If you do, add an amount of {C} equal to that creature's mana value.
+SVar:DBMana:DB$ Mana | Produced$ C | Amount$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Tap target untapped creature you control. If you do, add an amount of {C} equal to that creature's mana value.

@@ -1,0 +1,12 @@
+Name:Ruthless Technomancer
+ManaCost:3 B
+Types:Creature Human Wizard
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another creature you control. If you do, create a number of Treasure tokens equal to that creature's power.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other+YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:RememberedLKI$CardPower
+A:AB$ ChangeZone | Cost$ 2 B Sac<X/Artifact> XMin1 | ValidTgts$ Creature.YouOwn+powerLEX | TgtPrompt$ Select target creature card with power X or less in your graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.
+SVar:X:Count$xPaid
+Oracle:When this creature enters, you may sacrifice another creature you control. If you do, create a number of Treasure tokens equal to that creature's power.\n{2}{B}, Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.

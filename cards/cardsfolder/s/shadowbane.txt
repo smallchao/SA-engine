@@ -1,0 +1,11 @@
+Name:Shadowbane
+ManaCost:1 W
+Types:Instant
+A:SP$ ChooseSource | Defined$ You | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a black source is prevented this way, you gain that much life.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You,Creature.YouCtrl | PreventionEffect$ True | ReplaceWith$ DBGain | Description$ The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a black source is prevented this way, you gain that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionDefined$ ReplacedSource | ConditionPresent$ Card.Black | SubAbility$ DBExile
+SVar:X:ReplaceCount$DamageAmount
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a black source is prevented this way, you gain that much life.

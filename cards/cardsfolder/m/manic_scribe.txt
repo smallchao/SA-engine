@@ -1,0 +1,9 @@
+Name:Manic Scribe
+ManaCost:1 U
+Types:Creature Human Wizard
+PT:0/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, each opponent mills three cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player.Opponent | NumCards$ 3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Delirium$ True | Execute$ TrigMill2 | TriggerDescription$ Delirium — At the beginning of each opponent's upkeep, if there are four or more card types among cards in your graveyard, that player mills three cards.
+SVar:TrigMill2:DB$ Mill | Defined$ TriggeredPlayer | NumCards$ 3
+Oracle:When this creature enters, each opponent mills three cards.\nDelirium — At the beginning of each opponent's upkeep, if there are four or more card types among cards in your graveyard, that player mills three cards.

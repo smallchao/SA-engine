@@ -1,0 +1,10 @@
+Name:Lucky the Pizza Dog
+ManaCost:1 G
+Types:Legendary Creature Dog
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Card.Cat,Card.Dog,Card.Hero | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFood | TriggerDescription$ Whenever you cast a Cat, Dog, or Hero spell, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ At the beginning of each end step, if you gained life this turn, put a +1/+1 counter on Lucky.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+SVar:X:Count$LifeYouGainedThisTurn
+Oracle:Whenever you cast a Cat, Dog, or Hero spell, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nAt the beginning of each end step, if you gained life this turn, put a +1/+1 counter on Lucky.

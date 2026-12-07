@@ -1,0 +1,9 @@
+Name:Stall for Time
+ManaCost:2 W
+Types:Instant
+K:Kicker:1 U
+A:SP$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | SubAbility$ DBStun | SpellDescription$ Tap up to two target creatures. If this spell was kicked, put a stun counter on each of those creatures. Draw a card.
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ 1 | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ GE1 | SubAbility$ DBDraw
+SVar:Kicked:Count$Kicked.1.0
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\nTap up to two target creatures. If this spell was kicked, put a stun counter on each of those creatures. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nDraw a card.

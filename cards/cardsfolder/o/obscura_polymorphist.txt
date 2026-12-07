@@ -1,0 +1,8 @@
+Name:Obscura Polymorphist
+ManaCost:1 W U
+Types:Creature Octopus Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters the battlefield, exile target creature. Its controller seeks a creature card.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Defined$ TargetedController | Type$ Card.Creature | Num$ 1
+Oracle:When this creature enters the battlefield, exile target creature. Its controller seeks a creature card.

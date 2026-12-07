@@ -1,0 +1,9 @@
+Name:Solitary Confinement
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment unless you discard a card.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ Discard<1/Card> | UnlessPayer$ You
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+S:Mode$ Continuous | Affected$ You | AddKeyword$ Shroud | Description$ You have shroud.
+R:Event$ DamageDone | Prevent$ True | ActiveZones$ Battlefield | ValidTarget$ You | Description$ Prevent all damage that would be dealt to you.
+Oracle:At the beginning of your upkeep, sacrifice this enchantment unless you discard a card.\nSkip your draw step.\nYou have shroud. (You can't be the target of spells or abilities.)\nPrevent all damage that would be dealt to you.

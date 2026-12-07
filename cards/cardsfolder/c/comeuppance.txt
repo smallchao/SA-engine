@@ -1,0 +1,10 @@
+Name:Comeuppance
+ManaCost:3 W
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RPreventCreature,RPreventOther | SpellDescription$ Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.
+SVar:RPreventCreature:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Creature.YouDontCtrl | ValidTarget$ You,Planeswalker.YouCtrl | ReplaceWith$ DBHitCreature | PreventionEffect$ True | Description$ Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature.
+SVar:DBHitCreature:DB$ DealDamage | Defined$ ReplacedSource | NumDmg$ X
+SVar:RPreventOther:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.nonCreature+YouDontCtrl | ValidTarget$ You,Planeswalker.YouCtrl | ReplaceWith$ DBHitController | PreventionEffect$ True | Description$ If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.
+SVar:DBHitController:DB$ DealDamage | Defined$ ReplacedSourceController | NumDmg$ X
+SVar:X:ReplaceCount$DamageAmount
+Oracle:Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.

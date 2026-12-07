@@ -1,0 +1,11 @@
+Name:Dream Fighter
+ManaCost:2 U
+Types:Creature Human Soldier
+PT:1/1
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigPhase | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature and that creature phase out.
+SVar:TrigPhase:DB$ Phases | Defined$ Self | SubAbility$ DBPh1
+SVar:DBPh1:DB$ Phases | Defined$ TriggeredAttacker
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ TrigPhase2 | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature and that creature phase out.
+SVar:TrigPhase2:DB$ Phases | Defined$ Self | SubAbility$ DBPh2
+SVar:DBPh2:DB$ Phases | Defined$ TriggeredBlocker
+Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature and that creature phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)

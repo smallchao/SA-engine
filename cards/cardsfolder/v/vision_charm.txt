@@ -1,0 +1,10 @@
+Name:Vision Charm
+ManaCost:U
+Types:Instant
+A:SP$ Charm | Choices$ DBMill,DBLand,DBPhase | SpellDescription$ Choose one —
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 4 | SpellDescription$ Target player mills four cards.
+SVar:DBLand:DB$ ChooseType | Defined$ You | Type$ Land | SubAbility$ DBBasic | SpellDescription$ Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn.
+SVar:DBBasic:DB$ ChooseType | Defined$ You | Type$ Basic Land | SubAbility$ DBAnim
+SVar:DBAnim:DB$ AnimateAll | ValidCards$ Land.ChosenType | Types$ ChosenType2 | RemoveLandTypes$ True
+SVar:DBPhase:DB$ Phases | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Target artifact phases out.
+Oracle:Choose one —\n• Target player mills four cards.\n• Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn.\n• Target artifact phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)

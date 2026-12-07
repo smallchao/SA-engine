@@ -1,0 +1,13 @@
+Name:Ilharg, the Raze-Boar
+ManaCost:3 R R
+Types:Legendary Creature Boar God
+PT:6/6
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ Whenever Ilharg attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.
+SVar:TrigPut:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.YouOwn | ChangeNum$ 1 | Tapped$ True | Attacking$ True | RememberChanged$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigBack | RememberObjects$ Remembered | TriggerDescription$ Return that creature to your hand at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigBack:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard,Exile | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLib | TriggerDescription$ When Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+SVar:TrigLib:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard,Exile | Destination$ Library | LibraryPosition$ 2
+Oracle:Trample\nWhenever Ilharg attacks, you may put a creature card from your hand onto the battlefield tapped and attacking. Return that creature to your hand at the beginning of the next end step.\nWhen Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.

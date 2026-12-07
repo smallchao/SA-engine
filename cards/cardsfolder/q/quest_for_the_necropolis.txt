@@ -1,0 +1,9 @@
+Name:Quest for the Necropolis
+ManaCost:B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Landfall — Whenever a land you control enters, put a quest counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ 5 B Sac<1/CARDNAME> | ValidTgts$ Creature | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | SorcerySpeed$ True | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control. This ability costs {1} less to activate for each quest counter on this enchantment. Activate only as a sorcery.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | Amount$ X | EffectZone$ Battlefield | Description$ This ability costs {1} less to activate for each quest counter on this enchantment.
+SVar:X:Count$CardCounters.QUEST
+Oracle:Landfall — Whenever a land you control enters, put a quest counter on this enchantment.\n{5}{B}, Sacrifice this enchantment: Put target creature card from a graveyard onto the battlefield under your control. This ability costs {1} less to activate for each quest counter on this enchantment. Activate only as a sorcery.

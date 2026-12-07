@@ -1,0 +1,11 @@
+Name:Salvage Drone
+ManaCost:U
+Types:Creature Eldrazi Drone
+Colors:colorless
+PT:1/1
+K:Devoid
+K:Ingest
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLoot | TriggerDescription$ When this creature dies, you may draw a card. If you do, discard a card.
+SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)\nWhen this creature dies, you may draw a card. If you do, discard a card.

@@ -1,0 +1,11 @@
+Name:Wardens of the Cycle
+ManaCost:1 B G G
+Types:Creature Elf Warlock
+PT:3/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ M | SVarCompare$ GE1 | Execute$ TrigCharm | TriggerDescription$ Morbid — At the beginning of your end step, if a creature died this turn, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBGain,DBDraw
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SpellDescription$ You gain 2 life.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:M:Count$Morbid.1.0
+Oracle:Morbid — At the beginning of your end step, if a creature died this turn, choose one —\n• You gain 2 life.\n• You draw a card and you lose 1 life.

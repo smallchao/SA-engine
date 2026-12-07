@@ -1,0 +1,10 @@
+Name:The Western Cloud
+ManaCost:no cost
+Types:Plane Gobakhan
+R:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Creature.YouCtrl,Planeswalker.YouCtrl | Prevent$ True | Description$ Prevent all damage that would be dealt to creatures and planeswalkers you control.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigTreasure | TriggerDescription$ Whenever chaos ensues, create three tapped Treasure tokens. They each deal 1 damage to each creature and each planeswalker.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_treasure_sac | TokenTapped$ True | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | DefinedCards$ Remembered | RepeatSubAbility$ DBDmg | SubAbility$ DBCleanup
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature,Planeswalker | NumDmg$ 1 | DamageSource$ Remembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prevent all damage that would be dealt to creatures and planeswalkers you control.\nWhenever chaos ensues, create three tapped Treasure tokens. They each deal 1 damage to each creature and each planeswalker.

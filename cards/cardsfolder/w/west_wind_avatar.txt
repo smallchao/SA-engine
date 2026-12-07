@@ -1,0 +1,11 @@
+Name:West Wind Avatar
+ManaCost:5 G G
+Types:Creature Cat Spirit Avatar
+PT:7/7
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ Whenever this creature enters or attacks, you may sacrifice a token or a land. If you do, you gain 3 life.
+T:Mode$ Attacks | ValidCard$ Card.Self | Secondary$ True | Execute$ TrigGain | TriggerDescription$ Whenever this creature enters or attacks, you may sacrifice a token or a land. If you do, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | UnlessCost$ Sac<1/Card.token;Land/a token or a land> | UnlessPayer$ You | UnlessSwitched$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Condition$ Revolt | Execute$ TrigDraw | TriggerDescription$ Disappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Trample\nWhenever this creature enters or attacks, you may sacrifice a token or a land. If you do, you gain 3 life.\nDisappear — At the beginning of your end step, if a permanent left the battlefield under your control this turn, draw a card.

@@ -1,0 +1,9 @@
+Name:Cursed Wombat
+ManaCost:B G
+Types:Creature Nightmare Wombat
+PT:2/3
+A:AB$ PutCounter | Cost$ 2 B G | Adapt$ 2 | SpellDescription$ Adapt 2.
+S:Mode$ Continuous | Affected$ Permanent.YouCtrl | AddTrigger$ TrigExtra | Description$ Permanents you control have "Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn."
+SVar:TrigExtra:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ P1P1 | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ DBPut | TriggerDescription$ Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn.
+SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:{2}{B}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nPermanents you control have "Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn."

@@ -1,0 +1,8 @@
+Name:Dimir Doppelganger
+ManaCost:1 U B
+Types:Creature Shapeshifter
+PT:0/2
+A:AB$ ChangeZone | Cost$ 1 U B | ValidTgts$ Creature.inZoneGraveyard | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBClone | SpellDescription$ Exile target creature card from a graveyard. This creature becomes a copy of that card, except it has this ability.
+SVar:DBClone:DB$ Clone | Defined$ Remembered | GainThisAbility$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}{U}{B}: Exile target creature card from a graveyard. This creature becomes a copy of that card, except it has this ability.

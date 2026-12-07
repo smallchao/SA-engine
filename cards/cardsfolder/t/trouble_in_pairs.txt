@@ -1,0 +1,9 @@
+Name:Trouble in Pairs
+ManaCost:2 W W
+Types:Enchantment
+R:Event$ BeginTurn | ExtraTurn$ True | Skip$ True | ValidPlayer$ Opponent | Description$ If an opponent would begin an extra turn, that player skips that turn instead.
+T:Mode$ AttackersDeclaredOneTarget | AttackingPlayer$ Opponent | AttackedTarget$ You | ValidAttackers$ Creature | ValidAttackersAmount$ GE2 | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Drawn | ValidCard$ Card.OppOwn | Number$ 2 | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.
+T:Mode$ SpellCast | ValidActivatingPlayer$ Opponent | ValidCard$ Card | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.
+Oracle:If an opponent would begin an extra turn, that player skips that turn instead.\nWhenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.

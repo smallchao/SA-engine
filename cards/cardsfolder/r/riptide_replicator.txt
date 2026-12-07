@@ -1,0 +1,11 @@
+Name:Riptide Replicator
+ManaCost:X 4
+Types:Artifact
+K:ETBReplacement:Other:ChooseColor
+SVar:ChooseColor:DB$ ChooseColor | Defined$ You | SubAbility$ ChooseCT | SpellDescription$ As this artifact enters, choose a color and a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature
+K:etbCounter:CHARGE:X
+SVar:X:Count$xPaid
+A:AB$ Token | Cost$ 4 T | TokenAmount$ 1 | TokenScript$ c_0_0_chosen_creature | TokenPower$ Y | TokenToughness$ Y | TokenColors$ ChosenColor | TokenTypes$ ChosenType | TokenOwner$ You | SpellDescription$ Create an X/X creature token of the chosen color and type, where X is the number of charge counters on this artifact.
+SVar:Y:Count$CardCounters.CHARGE
+Oracle:As this artifact enters, choose a color and a creature type.\nThis artifact enters with X charge counters on it.\n{4}, {T}: Create an X/X creature token of the chosen color and type, where X is the number of charge counters on this artifact.

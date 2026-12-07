@@ -1,0 +1,12 @@
+Name:Nemata, Primeval Warden
+ManaCost:2 B G
+Types:Legendary Creature Treefolk
+PT:3/4
+K:Reach
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile | RememberChanged$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ g_1_1_saproling | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Pump | Cost$ G Sac<1/Saproling> | Defined$ Self | NumAtt$ +2 | NumDef$ +2 | SpellDescription$ Nemata gets +2/+2 until end of turn.
+A:AB$ Draw | Cost$ 1 B Sac<2/Saproling> | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Reach\nIf a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.\n{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.\n{1}{B}, Sacrifice two Saprolings: Draw a card.

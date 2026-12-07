@@ -1,0 +1,8 @@
+Name:Quest for Renewal
+ManaCost:1 G
+Types:Enchantment
+T:Mode$ Taps | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigQuest | TriggerDescription$ Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.
+SVar:TrigQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+S:Mode$ UntapOtherPlayer | ValidCard$ Creature.YouCtrl | CheckSVar$ Q | SVarCompare$ GE4 | Description$ As long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.
+SVar:Q:Count$CardCounters.QUEST
+Oracle:Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.\nAs long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.

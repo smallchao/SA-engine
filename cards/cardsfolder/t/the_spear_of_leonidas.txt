@@ -1,0 +1,11 @@
+Name:The Spear of Leonidas
+ManaCost:2 R
+Types:Legendary Artifact Equipment
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever equipped creature attacks, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDouble,DBHorse,DBLoot
+SVar:DBDouble:DB$ Pump | Defined$ TriggeredAttacker | KW$ Double Strike | SpellDescription$ Bull Rush — It gains double strike until end of turn.
+SVar:DBHorse:DB$ Token | TokenAmount$ 1 | TokenScript$ r_3_2_horse_phobos | TokenOwner$ You | SpellDescription$ Summon — Create Phobos, a legendary 3/2 red Horse creature token.
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose | SubAbility$ DBDraw | SpellDescription$ Revelation — Discard two cards, then draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+K:Equip:2
+Oracle:Whenever equipped creature attacks, choose one —\n• Bull Rush — It gains double strike until end of turn.\n• Summon — Create Phobos, a legendary 3/2 red Horse creature token.\n• Revelation — Discard two cards, then draw two cards.\nEquip {2}

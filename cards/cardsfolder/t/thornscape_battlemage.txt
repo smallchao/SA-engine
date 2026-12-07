@@ -1,0 +1,10 @@
+Name:Thornscape Battlemage
+ManaCost:2 G
+Types:Creature Elf Wizard
+PT:2/2
+K:Kicker:R:W
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Condition$ Kicked 1 | Execute$ TrigDamage | TriggerDescription$ When this creature enters, if it was kicked with its {R} kicker, it deals 2 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Condition$ Kicked 2 | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, if it was kicked with its {W} kicker, destroy target artifact.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact
+Oracle:Kicker {R} and/or {W} (You may pay an additional {R} and/or {W} as you cast this spell.)\nWhen this creature enters, if it was kicked with its {R} kicker, it deals 2 damage to any target.\nWhen this creature enters, if it was kicked with its {W} kicker, destroy target artifact.

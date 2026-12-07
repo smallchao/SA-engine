@@ -1,0 +1,10 @@
+Name:Rotted Ones, Lay Siege
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigRepeat | TriggerDescription$ When you set this scheme in motion, for each opponent, create a 2/2 black Zombie creature token that attacks that player each combat if able.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMustAttack | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Player.IsRemembered | Description$ This creature attacks that player each combat if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, for each opponent, create a 2/2 black Zombie creature token that attacks that player each combat if able.

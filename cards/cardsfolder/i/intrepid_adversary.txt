@@ -1,0 +1,12 @@
+Name:Intrepid Adversary
+ManaCost:1 W
+Types:Creature Human Scout
+PT:3/1
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When this creature enters, you may pay {1}{W} any number of times. When you pay this cost one or more times, put that many valor counters on this creature.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ Mana<1 W\NumTimes> | Announce$ NumTimes | Execute$ TrigCounters | TriggerDescription$ When you pay this cost one or more times, put that many valor counters on this creature.
+SVar:NumTimes:Number$0
+SVar:TrigCounters:DB$ PutCounter | Defined$ Self | CounterType$ VALOR | CounterNum$ NumTimes
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ X | AddToughness$ X | Description$ Creatures you control get +1/+1 for each valor counter on this creature.
+SVar:X:Count$CardCounters.VALOR
+Oracle:Lifelink\nWhen this creature enters, you may pay {1}{W} any number of times. When you pay this cost one or more times, put that many valor counters on this creature.\nCreatures you control get +1/+1 for each valor counter on this creature.

@@ -1,0 +1,7 @@
+Name:Heroism
+ManaCost:2 W
+Types:Enchantment
+A:AB$ RepeatEach | Cost$ Sac<1/Creature.White> | RepeatCards$ Creature.Red+attacking | RepeatSubAbility$ DBPrevent | SpellDescription$ For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {2}{R}.
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ SPrevent | Duration$ EndOfTurn | UnlessCost$ 2 R | UnlessPayer$ RememberedController
+SVar:SPrevent:Mode$ Continuous | Affected$ Card.IsRemembered | AddKeyword$ Prevent all combat damage that would be dealt by CARDNAME.
+Oracle:Sacrifice a white creature: For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {2}{R}.

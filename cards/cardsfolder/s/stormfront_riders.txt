@@ -1,0 +1,10 @@
+Name:Stormfront Riders
+ManaCost:4 W
+Types:Creature Human Soldier
+PT:4/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return two creatures you control to their owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.YouCtrl | ChangeNum$ 2 | Mandatory$ True | Chooser$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Hand | ValidCard$ Creature.YouOwn | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature or another creature is returned to your hand from the battlefield, create a 1/1 white Soldier creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_soldier | TokenOwner$ You
+Oracle:Flying\nWhen this creature enters, return two creatures you control to their owner's hand.\nWhenever this creature or another creature is returned to your hand from the battlefield, create a 1/1 white Soldier creature token.

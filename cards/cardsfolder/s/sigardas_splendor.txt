@@ -1,0 +1,13 @@
+Name:Sigarda's Splendor
+ManaCost:2 W W
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBNote | Description$ As this enchantment enters, note your life total.
+SVar:DBNote:DB$ Pump | NoteNumber$ L
+SVar:L:Count$YourLifeTotal
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ L | ConditionSVarCompare$ GEN | SubAbility$ DBNote2
+SVar:DBNote2:DB$ Pump | NoteNumber$ L
+SVar:N:Count$NotedNumber
+T:Mode$ SpellCast | ValidCard$ Card.White | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you cast a white spell, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:As this enchantment enters, note your life total.\nAt the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total.\nWhenever you cast a white spell, you gain 1 life.

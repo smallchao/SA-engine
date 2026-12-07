@@ -1,0 +1,12 @@
+Name:Serendib Djinn
+ManaCost:2 U U
+Types:Creature Djinn
+PT:5/6
+K:Flying
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice a land. If you sacrifice an Island this way, this creature deals 3 damage to you.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Land | RememberSacrificed$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Island | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Land.YouCtrl | PresentCompare$ EQ0 | Execute$ TrigSelf | TriggerDescription$ When you control no lands, sacrifice this creature.
+SVar:TrigSelf:DB$ Sacrifice | Defined$ Self
+Oracle:Flying\nAt the beginning of your upkeep, sacrifice a land. If you sacrifice an Island this way, this creature deals 3 damage to you.\nWhen you control no lands, sacrifice this creature.

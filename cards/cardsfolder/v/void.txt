@@ -1,0 +1,7 @@
+Name:Void
+ManaCost:3 B R
+Types:Sorcery
+A:SP$ ChooseNumber | Defined$ You | Min$ 0 | SubAbility$ DBDestroy | SpellDescription$ Choose a number. Destroy all artifacts and creatures with mana value equal to that number. Then target player reveals their hand and discards all nonland cards with mana value equal to the number.
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Artifact.cmcEQChosen,Creature.cmcEQChosen | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Player | Mode$ RevealDiscardAll | DiscardValid$ Card.nonLand+cmcEQChosen
+Oracle:Choose a number. Destroy all artifacts and creatures with mana value equal to that number. Then target player reveals their hand and discards all nonland cards with mana value equal to the number.

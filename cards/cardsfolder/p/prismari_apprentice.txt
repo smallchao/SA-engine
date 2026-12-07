@@ -1,0 +1,10 @@
+Name:Prismari Apprentice
+ManaCost:U R
+Types:Creature Human Shaman
+PT:2/2
+T:Mode$ SpellCastOrCopy | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUnblockable | TriggerDescription$ Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can't be blocked this turn. If that spell has mana value 5 or greater, put a +1/+1 counter on this creature.
+SVar:TrigUnblockable:DB$ Effect | StaticAbilities$ STUnblockable | RememberObjects$ Self | SubAbility$ DBCounter
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can't be blocked this turn.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE5
+SVar:X:TriggeredCard$CardManaCost
+Oracle:Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can't be blocked this turn. If that spell has mana value 5 or greater, put a +1/+1 counter on this creature.

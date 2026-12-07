@@ -1,0 +1,12 @@
+Name:Green Goblin, Back for More
+ManaCost:3 B B
+Types:Legendary Creature Goblin Human Villain
+PT:4/4
+K:Flying
+K:Menace
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ At the beginning of combat on your turn, you may discard a card. If you do, each opponent discards a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Optional$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBOpp
+SVar:DBOpp:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Mayhem:3 B B
+Oracle:Flying, menace\nAt the beginning of combat on your turn, you may discard a card. If you do, each opponent discards a card.\nMayhem {3}{B}{B} (You may cast this card from your graveyard for {3}{B}{B} if you discarded it this turn. Timing rules still apply.)

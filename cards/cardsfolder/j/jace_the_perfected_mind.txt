@@ -1,0 +1,14 @@
+Name:Jace, the Perfected Mind
+ManaCost:2 U UP
+Types:Legendary Planeswalker Jace
+Loyalty:5
+K:Compleated
+A:AB$ Pump | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumAtt$ -3 | IsCurse$ True | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, up to one target creature gets -3/-0.
+A:AB$ Mill | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 3 | SubAbility$ DBDraw3 | SpellDescription$ Target player mills three cards. Then if a graveyard has twenty or more cards in it, you draw three cards. Otherwise, you draw a card.
+SVar:DBDraw3:DB$ Draw | NumCards$ 3 | ConditionCheckSVar$ G | ConditionSVarCompare$ GE20 | SubAbility$ DBDraw1
+SVar:DBDraw1:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ G | ConditionSVarCompare$ LT20
+SVar:G:PlayerCountPlayers$HighestCardsInGraveyard
+A:AB$ Mill | Cost$ SubCounter<X/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ Y | SpellDescription$ Target player mills three times X cards.
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Times.3
+Oracle:Compleated ({U/P} can be paid with {U} or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n[+1]: Until your next turn, up to one target creature gets -3/-0.\n[−2]: Target player mills three cards. Then if a graveyard has twenty or more cards in it, you draw three cards. Otherwise, you draw a card.\n[−X]: Target player mills three times X cards.

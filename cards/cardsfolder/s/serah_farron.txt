@@ -1,0 +1,17 @@
+Name:Serah Farron
+ManaCost:1 G W
+Types:Legendary Creature Human Citizen
+PT:2/2
+S:Mode$ ReduceCost | ValidCard$ Creature.Legendary | Type$ Spell | Activator$ You | Amount$ 2 | OnlyFirstSpell$ True | Description$ The first legendary creature spell you cast each turn costs {2} less to cast.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.Legendary+Other+YouCtrl | PresentCompare$ GE2 | OptionalDecider$ You | Execute$ TrigTransform | TriggerDescription$ At the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:The first legendary creature spell you cast each turn costs {2} less to cast.\nAt the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+ALTERNATE
+Name:Crystallized Serah
+ManaCost:no cost
+Types:Legendary Artifact
+Colors:white,green
+S:Mode$ ReduceCost | ValidCard$ Creature.Legendary | Type$ Spell | Activator$ You | Amount$ 2 | OnlyFirstSpell$ True | Description$ The first legendary creature spell you cast each turn costs {2} less to cast.
+S:Mode$ Continuous | Affected$ Creature.Legendary+YouCtrl | AddPower$ 2 | AddToughness$ 2 | Description$ Legendary creatures you control get +2/+2.
+Oracle:The first legendary creature spell you cast each turn costs {2} less to cast.\nLegendary creatures you control get +2/+2.

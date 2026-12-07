@@ -1,0 +1,11 @@
+Name:Sleep-Cursed Faerie
+ManaCost:U
+Types:Creature Faerie Wizard
+PT:3/3
+K:Flying
+K:Ward:2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTappedStun | Description$ This creature enters tapped with three stun counters on it.
+SVar:ETBTappedStun:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ Self | CounterType$ STUN | CounterNum$ 3 | ETB$ True
+A:AB$ Untap | Cost$ 1 U | Defined$ Self | SpellDescription$ Untap this creature.
+Oracle:Flying, ward {2}\nThis creature enters tapped with three stun counters on it. (If it would become untapped, remove a stun counter from it instead.)\n{1}{U}: Untap this creature.

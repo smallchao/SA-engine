@@ -1,0 +1,9 @@
+Name:Overblaze
+ManaCost:3 R
+Types:Instant Arcane
+A:SP$ Effect | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | RememberObjects$ Targeted | ReplacementEffects$ RDouble | SpellDescription$ Each time target permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.
+SVar:RDouble:Event$ DamageDone | ValidSource$ Card.IsRemembered | ActiveZones$ Command | ReplaceWith$ DBDouble | Description$ Each time target permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+K:Splice:Arcane:2 R R
+Oracle:Each time target permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)

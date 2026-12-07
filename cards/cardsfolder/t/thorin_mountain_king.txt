@@ -1,0 +1,14 @@
+Name:Thorin, Mountain-king
+ManaCost:3 R
+Types:Legendary Creature Dwarf Noble
+PT:3/4
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When Thorin enters, attach any number of target Equipment you control to target creature you control. When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Equipment.YouCtrl | TargetMin$ 0 | TargetMax$ MaxEquip | TgtPrompt$ Select any number of target Equipment you control | RememberAttached$ True | SubAbility$ DBAttach2
+SVar:DBAttach2:DB$ Attach | Object$ ParentTarget | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Equipment | ConditionCompare$ GE1 | Execute$ DBDmg | TriggerDescription$ When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature. | SubAbility$ DBCleanup
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | DamageSource$ Targeted | NumDmg$ X
+SVar:X:Targeted$CardPower
+SVar:MaxEquip:Count$Valid Equipment.YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen Thorin enters, attach any number of target Equipment you control to target creature you control. When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.

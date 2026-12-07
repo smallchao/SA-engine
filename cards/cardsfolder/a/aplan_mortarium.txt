@@ -1,0 +1,10 @@
+Name:Aplan Mortarium
+ManaCost:no cost
+Types:Plane Alfava Metraxis
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigExpose | TriggerDescription$ Byzantium Radiation — At the beginning of your upkeep, put an exposure counter on Aplan Mortarium. Then you lose life equal to the number of exposure counters on it.
+SVar:TrigExpose:DB$ PutCounter | Defined$ Self | CounterType$ EXPOSURE | CounterNum$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$CardCounters.EXPOSURE
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, create two 2/2 black Alien Angel artifact creature tokens with first strike, vigilance, and "Whenever an opponent casts a creature spell, this token isn't a creature until end of turn."
+SVar:TrigChaos:DB$ Token | TokenScript$ b_2_2_a_alien_angel_fs_vigil_hide | TokenAmount$ 2
+Oracle:Byzantium Radiation — At the beginning of your upkeep, put an exposure counter on Aplan Mortarium. Then you lose life equal to the number of exposure counters on it.\nWhenever chaos ensues, create two 2/2 black Alien Angel artifact creature tokens with first strike, vigilance, and "Whenever an opponent casts a creature spell, this token isn't a creature until end of turn."

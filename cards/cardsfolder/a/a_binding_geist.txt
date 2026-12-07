@@ -1,0 +1,19 @@
+Name:A-Binding Geist
+ManaCost:1 U
+Types:Creature Spirit
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Whenever Binding Geist attacks, target creature an opponent controls gets -2/-0 until your next turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.OppCtrl | NumAtt$ -2 | Duration$ UntilYourNextTurn
+K:Disturb:U
+AlternateMode:DoubleFaced
+Oracle:Whenever Binding Geist attacks, target creature an opponent controls gets -2/-0 until your next turn.\nDisturb {U} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:A-Spectral Binding
+ManaCost:no cost
+Types:Enchantment Aura
+Colors:blue
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ -2 | Description$ Enchanted creature gets -2/-0.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExileIt | Description$ If Spectral Binding would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExileIt:DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Exile | Defined$ ReplacedCard
+Oracle:Enchant creature\nEnchanted creature gets -2/-0.\nIf Spectral Binding would be put into a graveyard from anywhere, exile it instead.

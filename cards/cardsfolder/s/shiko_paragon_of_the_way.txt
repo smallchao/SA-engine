@@ -1,0 +1,11 @@
+Name:Shiko, Paragon of the Way
+ManaCost:2 U R W
+Types:Legendary Creature Spirit Dragon
+PT:4/5
+K:Flying
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ When Shiko enters, exile target nonland card with mana value 3 or less from your graveyard. Copy it, then you may cast the copy without paying its mana cost.
+SVar:TrigCopy:DB$ ChangeZone | ValidTgts$ Card.nonLand+YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target nonland card with mana value 3 or less from your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Play | Defined$ Remembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, vigilance\nWhen Shiko enters, exile target nonland card with mana value 3 or less from your graveyard. Copy it, then you may cast the copy without paying its mana cost. (A copy of a permanent spell becomes a token.)

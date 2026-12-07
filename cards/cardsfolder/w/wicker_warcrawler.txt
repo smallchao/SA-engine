@@ -1,0 +1,9 @@
+Name:Wicker Warcrawler
+ManaCost:5
+Types:Artifact Creature Scarecrow
+PT:6/6
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ Whenever this creature attacks or blocks, put a -1/-1 counter on it at end of combat.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ Whenever this creature attacks or blocks, put a -1/-1 counter on it at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Self | Execute$ DBCounter | TriggerDescription$ Put a -1/-1 counter on it at end of combat.
+SVar:DBCounter:DB$ PutCounter | Defined$ DelayTriggerRemembered | CounterType$ M1M1 | CounterNum$ 1
+Oracle:Whenever this creature attacks or blocks, put a -1/-1 counter on it at end of combat.

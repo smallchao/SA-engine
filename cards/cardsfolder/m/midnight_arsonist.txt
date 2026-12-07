@@ -1,0 +1,8 @@
+Name:Midnight Arsonist
+ManaCost:3 R
+Types:Creature Vampire
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, destroy up to X target artifacts without mana abilities, where X is the number of Vampires you control.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Artifact.!hasManaAbility | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target artifacts without mana abilities
+SVar:X:Count$Valid Vampire.YouCtrl
+Oracle:When this creature enters, destroy up to X target artifacts without mana abilities, where X is the number of Vampires you control.

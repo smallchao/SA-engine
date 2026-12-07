@@ -1,0 +1,10 @@
+Name:Discerning Financier
+ManaCost:2 W
+Types:Creature Human Noble
+PT:2/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Player.Opponent+withMoreLandsThanYou | Execute$ TrigToken | TriggerDescription$ At the beginning of your upkeep, if an opponent controls more lands than you, create a Treasure token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+A:AB$ ChoosePlayer | Cost$ 2 W | Defined$ You | Choices$ Player.Other | SubAbility$ DBGive | SpellDescription$ Choose another player. That player gains control of target Treasure you control. You draw a card.
+SVar:DBGive:DB$ GainControl | ValidTgts$ Treasure.YouCtrl | NewController$ ChosenPlayer | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:At the beginning of your upkeep, if an opponent controls more lands than you, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\n{2}{W}: Choose another player. That player gains control of target Treasure you control. You draw a card.

@@ -1,0 +1,11 @@
+Name:Maddening Imp
+ManaCost:2 B
+Types:Creature Imp
+PT:1/1
+K:Flying
+A:AB$ RepeatEach | Cost$ T | RepeatCards$ Creature.nonWall+ActivePlayerCtrl | Zone$ Battlefield | RepeatSubAbility$ DBPumpOne | OpponentTurn$ True | ActivationPhases$ Upkeep->Main1 | SpellDescription$ Non-Wall creatures the active player controls attack this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn. Activate only during an opponent's turn and only before combat.
+SVar:DBPumpOne:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMustAttack | Duration$ UntilEndOfTurn | SubAbility$ DBDelay
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ This creature attacks this turn if able.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigDestroy | TriggerDescription$ At the beginning of the next end step, destroy each of those creatures that didn't attack this turn.
+SVar:TrigDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered | ConditionDefined$ DelayTriggerRemembered | ConditionPresent$ Card.!attackedThisTurn
+Oracle:Flying\n{T}: Non-Wall creatures the active player controls attack this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn. Activate only during an opponent's turn and only before combat.

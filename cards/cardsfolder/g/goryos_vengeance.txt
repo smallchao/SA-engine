@@ -1,0 +1,9 @@
+Name:Goryo's Vengeance
+ManaCost:1 B
+Types:Instant Arcane
+A:SP$ ChangeZone | ValidTgts$ Creature.Legendary+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target legendary creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBHaste | SpellDescription$ Return target legendary creature card from your graveyard to the battlefield. That creature gains haste. Exile it at the beginning of the next end step.
+SVar:DBHaste:DB$ Pump | Defined$ Targeted | KW$ Haste | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | Execute$ TrigExile | TriggerDescription$ Exile it at the beginning of the next end step.
+SVar:TrigExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+K:Splice:Arcane:2 B
+Oracle:Return target legendary creature card from your graveyard to the battlefield. That creature gains haste. Exile it at the beginning of the next end step.\nSplice onto Arcane {2}{B} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)

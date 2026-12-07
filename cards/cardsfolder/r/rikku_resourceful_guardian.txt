@@ -1,0 +1,10 @@
+Name:Rikku, Resourceful Guardian
+ManaCost:2 U
+Types:Legendary Creature Human Artificer
+PT:2/3
+T:Mode$ CounterAddedOnce | ValidCard$ Creature | ValidSource$ You | TriggerZones$ Battlefield | Execute$ TrigEvade | TriggerDescription$ Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.
+SVar:TrigEvade:DB$ Effect | RememberObjects$ TriggeredCard | StaticAbilities$ STEvade | ExileOnMoved$ Battlefield
+SVar:STEvade:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.OppCtrl | EffectZone$ Command | Description$ That creature can't be blocked by creatures your opponents control this turn.
+A:AB$ Pump | Cost$ 1 T | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SorcerySpeed$ True | SubAbility$ DBMove | SpellDescription$ Steal — Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.
+SVar:DBMove:DB$ MoveCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Source$ ParentTarget | CounterType$ Any | CounterNum$ 1
+Oracle:Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.\nSteal — {1}, {T}: Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.

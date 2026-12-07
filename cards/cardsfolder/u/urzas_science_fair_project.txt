@@ -1,0 +1,13 @@
+Name:Urza's Science Fair Project
+ManaCost:6
+Types:Artifact Creature Construct
+PT:4/4
+A:AB$ RollDice | Cost$ 2 | Sides$ 6 | ResultSubAbilities$ 1:DBShrink,2:DBPrevent,3:DBVig,4:DBFS,5:DBFly,6:DBGrow | SpellDescription$ Roll a six-sided die. This creature gets the indicated result.
+SVar:DBShrink:DB$ Pump | Defined$ Self | NumAtt$ -2 | NumDef$ -2
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Self | ReplacementEffects$ NoCombatDmg | Name$ Urza's Science Fair Project Effect
+SVar:NoCombatDmg:Event$ DamageDone | ValidSource$ Card.IsRemembered | IsCombat$ True | Prevent$ True
+SVar:DBVig:DB$ Pump | Defined$ Self | KW$ Vigilance
+SVar:DBFS:DB$ Pump | Defined$ Self | KW$ First Strike
+SVar:DBFly:DB$ Pump | Defined$ Self | KW$ Flying
+SVar:DBGrow:DB$ Pump | Defined$ Self | NumAtt$ +2 | NumDef$ +2
+Oracle:{2}: Roll a six-sided die. This creature gets the indicated result.\n1 — It gets -2/-2 until end of turn.\n2 — Prevent all combat damage it would deal this turn.\n3 — It gains vigilance until end of turn.\n4 — It gains first strike until end of turn.\n5 — It gains flying until end of turn.\n6 — It gets +2/+2 until end of turn.

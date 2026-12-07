@@ -1,0 +1,11 @@
+Name:Stalking Yeti
+ManaCost:2 R R
+Types:Snow Creature Yeti
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | NumDmg$ X | DamageSource$ Self | SubAbility$ DBBack
+SVar:DBBack:DB$ DealDamage | Defined$ Self | NumDmg$ Y | DamageSource$ Targeted
+SVar:X:Count$CardPower
+SVar:Y:Targeted$CardPower
+A:AB$ ChangeZone | Cost$ 2 S | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SorcerySpeed$ True | SpellDescription$ Return this creature to its owner's hand. Activate only as a sorcery.
+Oracle:When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.\n{2}{S}: Return this creature to its owner's hand. Activate only as a sorcery. ({S} can be paid with one mana from a snow source.)

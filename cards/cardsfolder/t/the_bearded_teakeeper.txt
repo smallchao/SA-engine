@@ -1,0 +1,10 @@
+Name:The Bearded Teakeeper
+ManaCost:2 R W
+Types:Legendary Creature Human Advisor
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ Whenever The Bearded Teakeeper enters or attacks, create a Food token.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFood | Secondary$ True | TriggerDescription$ Whenever The Bearded Teakeeper enters or attacks, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Food.YouCtrl | AddAbility$ ABScald | Description$ Foods you control have "Scald — {2}, {T}, Sacrifice this artifact: It deals 2 damage to target opponent."
+SVar:ABScald:AB$ DealDamage | Cost$ 2 T Sac<1/CARDNAME> | ValidTgts$ Opponent | NumDmg$ 2 | SpellDescription$ Scald — It deals 2 damage to target opponent.
+Oracle:Whenever The Bearded Teakeeper enters or attacks, create a Food token.\nFoods you control have "Scald — {2}, {T}, Sacrifice this artifact: It deals 2 damage to target opponent."

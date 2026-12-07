@@ -1,0 +1,12 @@
+Name:Duelist's Flame
+ManaCost:X R R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl+blocked | TgtPrompt$ Select target blocked creature you control | NumAtt$ +X | KW$ Trample | SubAbility$ DBAnimate | SpellDescription$ Until end of turn, target blocked creature you control gets +X/+0 and gains trample and "Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ TrigDmg | Duration$ EndOfTurn
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDig | TriggerDescription$ Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.
+SVar:TrigDig:DB$ Dig | DigNum$ Y | ChangeNum$ 1 | Optional$ True | ChangeValid$ Card.nonLand | DestinationZone$ Exile | RememberChanged$ True | RestRandomOrder$ True | LibraryPosition$ -1 | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:TriggerCount$DamageAmount
+Oracle:Until end of turn, target blocked creature you control gets +X/+0 and gains trample and "Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."

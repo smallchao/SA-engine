@@ -1,0 +1,11 @@
+Name:Squealing Devil
+ManaCost:1 R
+Types:Creature Devil
+PT:2/1
+K:Fear
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters, you may pay {X}. If you do, target creature gets +X/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +X | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, sacrifice it unless {B} was spent to cast it.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | ConditionManaNotSpent$ B
+Oracle:Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhen this creature enters, you may pay {X}. If you do, target creature gets +X/+0 until end of turn.\nWhen this creature enters, sacrifice it unless {B} was spent to cast it.

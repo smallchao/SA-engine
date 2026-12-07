@@ -1,0 +1,8 @@
+Name:Rise from the Grave
+ManaCost:4 B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Types$ Zombie | staticAbilities$ STBlack | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STBlack:Mode$ Continuous | Affected$ Card.Self | AddColor$ Black | Description$ This creature is black in addition to its other colors.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.

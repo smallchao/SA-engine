@@ -1,0 +1,8 @@
+Name:From the Rubble
+ManaCost:4 W W
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseCT | Description$ As this enchantment enters, choose a creature type.
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, return target creature card of the chosen type from your graveyard to the battlefield with a finality counter on it.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.ChosenType+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card of the chosen type in your graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ FINALITY
+Oracle:As this enchantment enters, choose a creature type.\nAt the beginning of your end step, return target creature card of the chosen type from your graveyard to the battlefield with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

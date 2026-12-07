@@ -1,0 +1,9 @@
+Name:Rona, Disciple of Gix
+ManaCost:1 U B
+Types:Legendary Creature Human Artificer
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ When Rona enters, you may exile target historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.Historic+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target historic card in your graveyard | Origin$ Graveyard | Destination$ Exile
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource+nonLand | AffectedZone$ Exile | MayPlay$ True | Description$ You may cast spells from among cards exiled with Rona.
+A:AB$ Dig | Cost$ 4 T | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | SpellDescription$ Exile the top card of your library.
+Oracle:When Rona enters, you may exile target historic card from your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nYou may cast spells from among cards exiled with Rona.\n{4}, {T}: Exile the top card of your library.

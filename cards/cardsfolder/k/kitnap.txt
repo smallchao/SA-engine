@@ -1,0 +1,11 @@
+Name:Kitnap
+ManaCost:2 U U
+Types:Enchantment Aura
+K:Gift
+SVar:GiftAbility:DB$ Draw | Defined$ Promised | NumCards$ 1 | GiftDescription$ a card
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, tap enchanted creature. If the gift wasn't promised, put three stun counters on it.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ Enchanted | CounterType$ STUN | CounterNum$ 3 | Condition$ GiftPromised | ConditionCompare$ EQ0
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | GainControl$ You | Description$ You control enchanted creature.
+Oracle:Gift a card (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they draw a card.)\nEnchant creature\nWhen this Aura enters, tap enchanted creature. If the gift wasn't promised, put three stun counters on it.\nYou control enchanted creature.

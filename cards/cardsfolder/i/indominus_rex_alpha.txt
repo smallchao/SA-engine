@@ -1,0 +1,23 @@
+Name:Indominus Rex, Alpha
+ManaCost:1 UB UB G G
+Types:Legendary Creature Dinosaur Mutant
+PT:6/6
+K:ETBReplacement:Other:DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ TgtChoose | DiscardValid$ Creature | AnyNumber$ True | RememberDiscarded$ True | SubAbility$ DBFly
+SVar:DBFly:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ FLYING | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withFlying | SubAbility$ DBFS
+SVar:DBFS:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ FIRSTSTRIKE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withFirst Strike | SubAbility$ DBDS
+SVar:DBDS:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ DOUBLESTRIKE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withDouble Strike | SubAbility$ DBDT
+SVar:DBDT:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ DEATHTOUCH | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withDeathtouch | SubAbility$ DBHex
+SVar:DBHex:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ HEXPROOF | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withHexproof | SubAbility$ DBHaste
+SVar:DBHaste:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ HASTE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withHaste | SubAbility$ DBInd
+SVar:DBInd:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ INDESTRUCTIBLE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withIndestructible | SubAbility$ DBLife
+SVar:DBLife:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ LIFELINK | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withLifelink | SubAbility$ DBMen
+SVar:DBMen:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ MENACE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withMenace | SubAbility$ DBReach
+SVar:DBReach:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ REACH | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withReach | SubAbility$ DBTramp
+SVar:DBTramp:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ TRAMPLE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withTrample | SubAbility$ DBVig
+SVar:DBVig:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ VIGILANCE | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.withVigilance | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Indominus Rex enters, draw a card for each counter on it.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$CardCounters.ALL
+Oracle:As Indominus Rex enters, discard any number of creature cards. It enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, hexproof, haste, indestructible, lifelink, menace, reach, trample, and vigilance.\nWhen Indominus Rex enters, draw a card for each counter on it.

@@ -1,0 +1,9 @@
+Name:Take the Bait
+ManaCost:2 R W
+Types:Instant
+A:SP$ Effect | ActivationPhases$ BeginCombat->EndCombat | OpponentTurn$ True | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn | SubAbility$ DBUntap | SpellDescription$ Cast this spell only during combat on an opponent's turn. Prevent all combat damage that would be dealt to you and planeswalkers you control this turn. Untap all attacking creatures and goad them. After this phase, there is an additional combat phase.
+SVar:RPrevent:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ You,Planeswalker.YouCtrl | ActiveZones$ Command | Description$ Prevent all combat damage that would be dealt to you and planeswalkers you control this turn.
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.attacking | SubAbility$ DBGoad
+SVar:DBGoad:DB$ Goad | Defined$ Valid Creature.attacking | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+Oracle:Cast this spell only during combat on an opponent's turn.\nPrevent all combat damage that would be dealt to you and planeswalkers you control this turn. Untap all attacking creatures and goad them. After this phase, there is an additional combat phase.

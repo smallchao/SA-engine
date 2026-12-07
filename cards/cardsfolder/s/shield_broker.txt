@@ -1,0 +1,9 @@
+Name:Shield Broker
+ManaCost:3 U U
+Types:Creature Octopus Advisor
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigShield | TriggerDescription$ When this creature enters, put a shield counter on target noncommander creature you don't control. You gain control of that creature for as long as it has a shield counter on it.
+SVar:TrigShield:DB$ PutCounter | ValidTgts$ Creature.OppCtrl+!IsCommander | CounterType$ SHIELD | CounterNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Targeted | LoseControl$ StaticCommandCheck | StaticCommandCheckSVar$ X | StaticCommandSVarCompare$ EQ0
+SVar:X:Count$CardCounters.SHIELD
+Oracle:When this creature enters, put a shield counter on target noncommander creature you don't control. You gain control of that creature for as long as it has a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

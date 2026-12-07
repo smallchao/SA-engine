@@ -1,0 +1,12 @@
+Name:Bontu the Glorified
+ManaCost:2 B
+Types:Legendary Creature God
+PT:4/6
+K:Menace
+K:Indestructible
+S:Mode$ CantAttack,CantBlock | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ EQ0 | Description$ Bontu can't attack or block unless a creature died under your control this turn.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.YouCtrl
+A:AB$ Scry | Cost$ 1 B Sac<1/Creature.Other/another creature> | ScryNum$ 1 | SubAbility$ DBLose | SpellDescription$ Scry 1. Each opponent loses 1 life and you gain 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:Menace, indestructible\nBontu can't attack or block unless a creature died under your control this turn.\n{1}{B}, Sacrifice another creature: Scry 1. Each opponent loses 1 life and you gain 1 life.

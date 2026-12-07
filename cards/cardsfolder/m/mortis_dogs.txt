@@ -1,0 +1,10 @@
+Name:Mortis Dogs
+ManaCost:3 B
+Types:Creature Phyrexian Dog
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, it gets +2/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature dies, target player loses life equal to its power.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Player | LifeAmount$ X
+SVar:X:TriggeredCardLKICopy$CardPower
+Oracle:Whenever this creature attacks, it gets +2/+0 until end of turn.\nWhen this creature dies, target player loses life equal to its power.

@@ -1,0 +1,10 @@
+Name:Ordeal of Erebos
+ManaCost:1 B
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Attacks | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Enchanted | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self | ConditionDefined$ Enchanted | ConditionPresent$ Card.counters_GE3_P1P1 | ConditionCompare$ GE1
+T:Mode$ Sacrificed | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When you sacrifice this Aura, target player discards two cards.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Player | NumCards$ 2 | Mode$ TgtChoose
+Oracle:Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, target player discards two cards.

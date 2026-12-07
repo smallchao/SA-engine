@@ -1,0 +1,12 @@
+Name:Mount Keralia
+ManaCost:no cost
+Types:Plane Regatha
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ At the beginning of your end step, put a pressure counter on Mount Keralia.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ PRESSURE | CounterNum$ 1
+T:Mode$ PlaneswalkedFrom | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigDmg | TriggerDescription$ When you planeswalk away from Mount Keralia, it deals damage equal to the number of pressure counters on it to each creature and each planeswalker.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature,Planeswalker | NumDmg$ X
+SVar:X:Count$CardCounters.PRESSURE
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigPrevent | TriggerDescription$ Whenever chaos ensues, prevent all damage that planes named Mount Keralia would deal this game to permanents you control.
+SVar:TrigPrevent:DB$ Effect | Duration$ Permanent | ReplacementEffects$ RPrevent
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Plane.namedMount Keralia | ValidTarget$ Permanent.YouCtrl | Prevent$ True | Description$ Prevent all damage that planes named Mount Keralia would deal this game to permanents you control.
+Oracle:At the beginning of your end step, put a pressure counter on Mount Keralia.\nWhen you planeswalk away from Mount Keralia, it deals damage equal to the number of pressure counters on it to each creature and each planeswalker.\nWhenever chaos ensues, prevent all damage that planes named Mount Keralia would deal this game to permanents you control.

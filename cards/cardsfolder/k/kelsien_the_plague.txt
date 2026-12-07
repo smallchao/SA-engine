@@ -1,0 +1,12 @@
+Name:Kelsien, the Plague
+ManaCost:R W B
+Types:Legendary Creature Human Assassin
+PT:2/2
+K:Vigilance
+K:Haste
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ Kelsien gets +1/+1 for each experience counter you have.
+SVar:X:Count$YourCountersExperience
+A:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | NumDmg$ 1 | SubAbility$ DBDelay | SpellDescription$ Kelsien deals 1 damage to target creature you don't control. When that creature dies this turn, you get an experience counter.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | RememberObjects$ Targeted | ThisTurn$ True | Execute$ TrigExp | TriggerDescription$ When that creature dies this turn, you get an experience counter.
+SVar:TrigExp:DB$ PutCounter | Defined$ You | CounterType$ Experience | CounterNum$ 1
+Oracle:Vigilance, haste\nKelsien gets +1/+1 for each experience counter you have.\n{T}: Kelsien deals 1 damage to target creature you don't control. When that creature dies this turn, you get an experience counter.

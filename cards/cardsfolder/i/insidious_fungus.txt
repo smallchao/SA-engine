@@ -1,0 +1,10 @@
+Name:Insidious Fungus
+ManaCost:G
+Types:Creature Fungus
+PT:1/2
+A:AB$ Charm | Cost$ 2 Sac<1/CARDNAME> | Choices$ DBArtifact,DBEnchantment,DBDraw | SpellDescription$ Choose one —
+SVar:DBArtifact:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Destroy target artifact.
+SVar:DBEnchantment:DB$ Destroy | ValidTgts$ Enchantment | TgtPrompt$ Select target enchantment | SpellDescription$ Destroy target enchantment.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBPut | SpellDescription$ Draw a card. Then you may put a land card from your hand onto the battlefield tapped.
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Tapped$ True | Optional$ True
+Oracle:{2}, Sacrifice this creature: Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Draw a card. Then you may put a land card from your hand onto the battlefield tapped.

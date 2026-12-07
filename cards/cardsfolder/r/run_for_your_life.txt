@@ -1,0 +1,8 @@
+Name:Run for Your Life
+ManaCost:U R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TargetMin$ 1 | TargetMax$ 2 | TgtPrompt$ Select one or two target creatures | KW$ Haste | SubAbility$ DBEffect | SpellDescription$ One or two target creatures each gain haste until end of turn. They can't be blocked this turn except by creatures with haste.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | StaticAbilities$ STBlock
+SVar:STBlock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.withoutHaste | Description$ They can't be blocked this turn except by creatures with haste.
+K:Escape:2 U R ExileFromGrave<4/Card.Other/other card>
+Oracle:One or two target creatures each gain haste until end of turn. They can't be blocked this turn except by creatures with haste.\nEscape—{2}{U}{R}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)

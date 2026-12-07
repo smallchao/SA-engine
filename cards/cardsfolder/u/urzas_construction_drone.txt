@@ -1,0 +1,13 @@
+Name:Urza's Construction Drone
+ManaCost:3
+Types:Artifact Creature Construct
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMine | TriggerDescription$ When CARDNAME enters, conjure cards named Urza's Mine, Urza's Power Plant, and Urza's Tower into your library, then shuffle.
+SVar:TrigMine:DB$ MakeCard | Conjure$ True | Name$ Urza's Mine | Zone$ Library | SubAbility$ DBPP
+SVar:DBPP:DB$ MakeCard | Conjure$ True | Name$ Urza's Power Plant | Zone$ Library | SubAbility$ DBTower
+SVar:DBTower:DB$ MakeCard | Conjure$ True | Name$ Urza's Tower | Zone$ Library | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ Whenever CARDNAME attacks or dies, seek an Urza's land card.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSeek | Secondary$ True | TriggerDescription$ Whenever CARDNAME attacks or dies, seek an Urza's land card.
+SVar:TrigSeek:DB$ Seek | Defined$ You | Num$ 1 | Type$ Land.Urza's
+Oracle:When Urza's Construction Drone enters, conjure cards named Urza's Mine, Urza's Power Plant, and Urza's Tower into your library, then shuffle.\nWhenever Urza's Construction Drone attacks or dies, seek an Urza's land card.

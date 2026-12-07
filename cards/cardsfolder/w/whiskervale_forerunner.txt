@@ -1,0 +1,8 @@
+Name:Whiskervale Forerunner
+ManaCost:3 W
+Types:Creature Mouse Bard
+PT:3/4
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ SpellAbility.YouCtrl | ActivationLimit$ 1 | TriggerZones$ Battlefield | Execute$ TrigDigBattlefield | TriggerDescription$ Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, look at the top five cards of your library. You may reveal a creature card with mana value 3 or less from among them. You may put it onto the battlefield if it's your turn. If you don't put it onto the battlefield, put it into your hand. Put the rest on the bottom of your library in a random order.
+SVar:TrigDigBattlefield:DB$ Dig | DigNum$ 5 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature.cmcLE3 | DestinationZone$ Battlefield | DestinationZone2$ Hand | Reveal$ True | RestRandomOrder$ True | ConditionPlayerTurn$ True | SubAbility$ DBDigHand
+SVar:DBDigHand:DB$ Dig | DigNum$ 5 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature.cmcLE3 | DestinationZone$ Hand | Reveal$ True | RestRandomOrder$ True | ConditionPlayerTurn$ False
+Oracle:Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, look at the top five cards of your library. You may reveal a creature card with mana value 3 or less from among them. You may put it onto the battlefield if it's your turn. If you don't put it onto the battlefield, put it into your hand. Put the rest on the bottom of your library in a random order.

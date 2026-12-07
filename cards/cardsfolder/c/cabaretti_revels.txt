@@ -1,0 +1,9 @@
+Name:Cabaretti Revels
+ManaCost:1 R G
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSeek | TriggerDescription$ Whenever you cast a creature spell, seek a creature card with lesser mana value, then put it onto the battlefield.
+SVar:TrigSeek:DB$ Seek | Type$ Creature.cmcLTX | Num$ 1 | RememberFound$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggeredCard$CardManaCost
+Oracle:Whenever you cast a creature spell, seek a creature card with lesser mana value, then put it onto the battlefield.

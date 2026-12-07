@@ -1,0 +1,12 @@
+Name:Rapid Augmenter
+ManaCost:1 U R
+Types:Creature Otter Artificer
+PT:1/3
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl+basePowerEQ1 | TriggerZones$ Battlefield | Execute$ TrigHaste | TriggerDescription$ Whenever another creature you control with base power 1 enters, it gains haste until end of turn.
+SVar:TrigHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste | Duration$ UntilEndOfTurn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl+!wasCast | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever another creature you control enters, if it wasn't cast, put a +1/+1 counter on this creature and this creature can't be blocked this turn.
+SVar:TrigPump:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUnblock
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Self | StaticAbilities$ Unblock | Duration$ UntilEndOfTurn
+SVar:Unblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered
+Oracle:Haste\nWhenever another creature you control with base power 1 enters, it gains haste until end of turn.\nWhenever another creature you control enters, if it wasn't cast, put a +1/+1 counter on this creature and this creature can't be blocked this turn.

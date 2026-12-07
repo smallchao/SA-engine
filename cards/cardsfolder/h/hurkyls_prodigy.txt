@@ -1,0 +1,11 @@
+Name:Hurkyl's Prodigy
+ManaCost:2 U
+Types:Creature Human Soldier
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Hurkyl's Prodigy enters, create a tapped Powerstone token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever Hurkyl's Prodigy attacks, you may pay {2}. If you do, Hurkyl's Prodigy can't be blocked this turn and it perpetually gets +2/+0.
+SVar:TrigPay:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblockable | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBPerp
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Hurkyl's Prodigy can't be blocked this turn.
+SVar:DBPerp:DB$ Pump | Defined$ Self | NumAtt$ +2 | Duration$ Perpetual
+Oracle:When Hurkyl's Prodigy enters, create a tapped Powerstone token.\nWhenever Hurkyl's Prodigy attacks, you may pay {2}. If you do, Hurkyl's Prodigy can't be blocked this turn and it perpetually gets +2/+0.

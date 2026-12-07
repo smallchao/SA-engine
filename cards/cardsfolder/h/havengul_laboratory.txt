@@ -1,0 +1,21 @@
+Name:Havengul Laboratory
+ManaCost:no cost
+Types:Legendary Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Investigate | Cost$ 4 T | SpellDescription$ Investigate.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigTransform | TriggerDescription$ At the beginning of your end step, if you sacrificed three or more Clues this turn, transform Havengul Laboratory.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:X:PlayerCountPropertyYou$SacrificedThisTurn Clue
+AlternateMode:DoubleFaced
+Oracle:{T}: Add {C}.\n{4}, {T}: Investigate. (Create a colorless Clue artifact token with "{2}, Sacrifice this artifact: Draw a card.")\nAt the beginning of your end step, if you sacrificed three or more Clues this turn, transform Havengul Laboratory.
+ALTERNATE
+Name:Havengul Mystery
+ManaCost:no cost
+Types:Legendary Land
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this land transforms into Havengul Mystery, return target creature card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigBack | TriggerDescription$ When the creature put onto the battlefield with Havengul Mystery leaves the battlefield, transform Havengul Mystery.
+SVar:TrigBack:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBForget
+SVar:DBForget:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Mana | Cost$ T PayLife<1> | Produced$ B | SpellDescription$ Add {B}.
+Oracle:When this land transforms into Havengul Mystery, return target creature card from your graveyard to the battlefield.\nWhen the creature put onto the battlefield with Havengul Mystery leaves the battlefield, transform Havengul Mystery.\n{T}, Pay 1 life: Add {B}.

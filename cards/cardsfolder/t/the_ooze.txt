@@ -1,0 +1,9 @@
+Name:The Ooze
+ManaCost:2
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.YouCtrl+counters_GE1_P1P1 | TriggerZones$ Battlefield | Execute$ TrigMutagen | TriggerDescription$ Whenever a creature you control with a +1/+1 counter on it leaves the battlefield, create a Mutagen token for each +1/+1 counter on it.
+SVar:TrigMutagen:DB$ Token | TokenAmount$ X | TokenScript$ c_a_mutagen | TokenOwner$ You
+SVar:X:TriggeredCard$CardCounters.P1P1
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Card | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBToken | SpellDescription$ Exile target card from a graveyard. Create a Mutagen token.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_mutagen | TokenOwner$ You
+Oracle:Whenever a creature you control with a +1/+1 counter on it leaves the battlefield, create a Mutagen token for each +1/+1 counter on it. (A Mutagen token is an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")\n{T}: Exile target card from a graveyard. Create a Mutagen token.

@@ -1,0 +1,8 @@
+Name:Ghirapur
+ManaCost:no cost
+Types:Plane Avishkar
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigAnimate | TriggerDescription$ At the beginning of combat on your turn, until end of turn, each noncreature, non-Vehicle artifact you control becomes a 5/3 Vehicle in addition to its other types and gains trample, haste, and crew 2.
+SVar:TrigAnimate:DB$ AnimateAll | ValidCards$ Artifact.nonCreature+nonVehicle+YouCtrl | Types$ Vehicle | Power$ 5 | Toughness$ 3 | Keywords$ Trample & Haste & Crew:2
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ Whenever chaos ensues, return target noncreature artifact card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Artifact.nonCreature+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target noncreature artifact card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:At the beginning of combat on your turn, until end of turn, each noncreature, non-Vehicle artifact you control becomes a 5/3 Vehicle in addition to its other types and gains trample, haste, and crew 2.\nWhenever chaos ensues, return target noncreature artifact card from your graveyard to your hand.

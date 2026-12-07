@@ -1,0 +1,28 @@
+[package]
+name = "mtg-engine"
+version = "0.1.0"
+edition = "2021"
+description = "原生 Rust 万智牌规则引擎：单线程纯状态机、确定性可回放，读 Forge 格式的牌脚本"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "mtg_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "card-coverage"
+path = "src/bin/card-coverage.rs"
+
+[[bin]]
+name = "card-index"
+path = "src/bin/card-index.rs"
+
+[[bin]]
+name = "scenario-run"
+path = "src/bin/scenario-run.rs"
+
+[dependencies]
+mtg-meter = { path = "../mtg-meter" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

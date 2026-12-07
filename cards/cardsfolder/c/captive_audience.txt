@@ -1,0 +1,12 @@
+Name:Captive Audience
+ManaCost:5 B R
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Description$ This enchantment enters under the control of an opponent of your choice.
+SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBEnter
+SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Battlefield | GainControl$ ChosenPlayer
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBLife,DBDiscard,DBZombies | ChoiceRestriction$ ThisGame
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 4 | SpellDescription$ Your life total becomes 4.
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SpellDescription$ Discard your hand.
+SVar:DBZombies:DB$ Token | TokenAmount$ 5 | TokenScript$ b_2_2_zombie | TokenOwner$ Opponent | SpellDescription$ Each opponent creates five 2/2 black Zombie creature tokens.
+Oracle:This enchantment enters under the control of an opponent of your choice.\nAt the beginning of your upkeep, choose one that hasn't been chosen —\n• Your life total becomes 4.\n• Discard your hand.\n• Each opponent creates five 2/2 black Zombie creature tokens.

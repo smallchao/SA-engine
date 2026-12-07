@@ -1,0 +1,11 @@
+Name:Tiger-Tribe Hunter
+ManaCost:3 R R
+Types:Creature Human Barbarian
+PT:4/4
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE6 | Execute$ TrigSac | TriggerDescription$ Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to target creature.
+SVar:X:Count$Valid Creature.attacking+YouCtrl$CardPower
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Creature.Other/another creature> | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals damage equal to the sacrificed creature's power to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ Y | DamageSource$ Self
+SVar:Y:Sacrificed$CardPower
+Oracle:Trample\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to target creature.

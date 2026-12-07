@@ -1,0 +1,12 @@
+Name:Kairi, the Swirling Sky
+ManaCost:4 U U
+Types:Legendary Creature Dragon Spirit
+PT:6/6
+K:Flying
+K:Ward:3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Kairi dies, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBBounce,DBMill
+SVar:DBBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 99 | MaxTotalTargetCMC$ 6 | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return any number of target nonland permanents with total mana value 6 or less to their owners' hands.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 6 | SubAbility$ DBReturn | SpellDescription$ Mill six cards, then return up to two instant and/or sorcery cards from your graveyard to your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Instant.YouOwn,Sorcery.YouOwn | ChangeNum$ 2 | Hidden$ True
+Oracle:Flying, ward {3}\nWhen Kairi dies, choose one —\n• Return any number of target nonland permanents with total mana value 6 or less to their owners' hands.\n• Mill six cards, then return up to two instant and/or sorcery cards from your graveyard to your hand.

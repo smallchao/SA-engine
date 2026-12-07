@@ -1,0 +1,8 @@
+Name:Curse of Opulence
+ManaCost:R
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ AttackersDeclaredOneTarget | AttackedTarget$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigGold | TriggerDescription$ Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.
+SVar:TrigGold:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_gold_sac | TokenOwner$ You | SubAbility$ DBGoldOpp
+SVar:DBGoldOpp:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_gold_sac | TokenOwner$ TriggeredAttackingPlayer | ConditionDefined$ TriggeredAttackingPlayer | ConditionPresent$ Player.Opponent | ConditionCompare$ GE1
+Oracle:Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with "Sacrifice this token: Add one mana of any color.")

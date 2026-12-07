@@ -1,0 +1,8 @@
+Name:Omenpath Journey
+ManaCost:3 G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this enchantment enters, search your library for up to five land cards that have different names, exile them, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Land | ChangeNum$ 5 | DifferentNames$ True | Shuffle$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of your end step, choose a card at random exiled with this enchantment and put it onto the battlefield tapped.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Exile | Destination$ Battlefield | ChangeType$ Card.ExiledWithSource | ChangeNum$ 1 | AtRandom$ True | Tapped$ True | Hidden$ True
+Oracle:When this enchantment enters, search your library for up to five land cards that have different names, exile them, then shuffle.\nAt the beginning of your end step, choose a card at random exiled with this enchantment and put it onto the battlefield tapped.

@@ -1,0 +1,10 @@
+Name:Surrakar Spellblade
+ManaCost:1 U U
+Types:Creature Surrakar
+PT:2/1
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever you cast an instant or sorcery spell, you may put a charge counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, you may draw X cards, where X is the number of charge counters on it.
+SVar:TrigDraw:DB$ Draw | NumCards$ X
+SVar:X:Count$CardCounters.CHARGE
+Oracle:Whenever you cast an instant or sorcery spell, you may put a charge counter on this creature.\nWhenever this creature deals combat damage to a player, you may draw X cards, where X is the number of charge counters on it.

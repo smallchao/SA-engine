@@ -1,0 +1,11 @@
+Name:Genju of the Fields
+ManaCost:W
+Types:Enchantment Aura
+K:Enchant:Plains
+A:AB$ Animate | Cost$ 2 | Defined$ Enchanted | Power$ 2 | Toughness$ 5 | Types$ Creature,Spirit | Colors$ White | Triggers$ TrigGain | SpellDescription$ Until end of turn, enchanted Plains becomes a 2/5 white Spirit creature with "Whenever this creature deals damage, its controller gains that much life." It's still a land.
+SVar:TrigGain:Mode$ DamageDone | ValidSource$ Card.Self | Execute$ DBGain | TriggerDescription$ Whenever this creature deals damage, its controller gains that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:Y:TriggerCount$DamageAmount
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Plains.EnchantedBy | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ When enchanted Plains is put into a graveyard, you may return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Enchant Plains\n{2}: Until end of turn, enchanted Plains becomes a 2/5 white Spirit creature with "Whenever this creature deals damage, its controller gains that much life." It's still a land.\nWhen enchanted Plains is put into a graveyard, you may return this card from your graveyard to your hand.

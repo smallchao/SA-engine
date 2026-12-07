@@ -1,0 +1,9 @@
+Name:Dionus, Elvish Archdruid
+ManaCost:3 G
+Types:Legendary Creature Elf Druid
+PT:3/3
+S:Mode$ Continuous | Affected$ Elf.YouCtrl | AddTrigger$ TrigTap | Description$ Elves you control have "Whenever this creature becomes tapped during your turn, untap it and put a +1/+1 counter on it. This ability triggers only once each turn."
+SVar:TrigTap:Mode$ Taps | ValidCard$ Card.Self | PlayerTurn$ True | ActivationLimit$ 1 | Execute$ TrigUntapCounter | TriggerDescription$ Whenever this creature becomes tapped during your turn, untap it and put a +1/+1 counter on it. This ability triggers only once each turn.
+SVar:TrigUntapCounter:DB$ Untap | Defined$ Self | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Elves you control have "Whenever this creature becomes tapped during your turn, untap it and put a +1/+1 counter on it. This ability triggers only once each turn."

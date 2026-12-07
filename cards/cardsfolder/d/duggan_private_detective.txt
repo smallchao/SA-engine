@@ -1,0 +1,12 @@
+Name:Duggan, Private Detective
+ManaCost:2 G U
+Types:Legendary Creature Human Detective
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Duggan's power and toughness are each equal to the number of cards in your hand.
+SVar:X:Count$CardsInYourHand
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInvestigate | TriggerDescription$ Whenever Duggan enters or attacks, investigate.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigInvestigate | Secondary$ True | TriggerDescription$ Whenever Duggan enters or attacks, investigate.
+SVar:TrigInvestigate:DB$ Investigate
+A:AB$ DealDamage | Cost$ 1 G T | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | NumDmg$ Y | GameActivationLimit$ 1 | PrecostDesc$ The Most Important Punch in History — | SpellDescription$ Duggan deals damage equal to twice its power to another target creature. Activate only once.
+SVar:Y:Count$CardPower/Twice
+Oracle:Duggan's power and toughness are each equal to the number of cards in your hand.\nWhenever Duggan enters or attacks, investigate.\nThe Most Important Punch in History — {1}{G}, {T}: Duggan deals damage equal to twice its power to another target creature. Activate only once.

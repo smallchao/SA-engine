@@ -1,0 +1,25 @@
+Name:Kessig Forgemaster
+ManaCost:1 R
+Types:Creature Human Shaman Werewolf
+PT:2/1
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDmgA | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
+SVar:TrigDmgA:DB$ DealDamage | Defined$ TriggeredAttacker | NumDmg$ 1
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | Execute$ TrigDmgB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
+SVar:TrigDmgB:DB$ DealDamage | Defined$ TriggeredBlocker | NumDmg$ 1
+T:Mode$ Phase | Phase$ Upkeep | WerewolfTransformCondition$ True | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+ALTERNATE
+Name:Flameheart Werewolf
+ManaCost:no cost
+Types:Creature Werewolf
+Colors:red
+PT:3/2
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDmgA | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 2 damage to that creature.
+SVar:TrigDmgA:DB$ DealDamage | Defined$ TriggeredAttacker | NumDmg$ 2
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | Execute$ TrigDmgB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 2 damage to that creature.
+SVar:TrigDmgB:DB$ DealDamage | Defined$ TriggeredBlocker | NumDmg$ 2
+T:Mode$ Phase | Phase$ Upkeep | WerewolfUntransformCondition$ True | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 2 damage to that creature.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.

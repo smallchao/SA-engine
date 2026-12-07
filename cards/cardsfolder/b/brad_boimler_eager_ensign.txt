@@ -1,0 +1,11 @@
+Name:Brad Boimler, Eager Ensign
+ManaCost:1 W
+Types:Legendary Creature Human Officer
+PT:2/2
+K:Lifelink
+T:Mode$ Taps | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ Whenever Brad Boimler becomes tapped, until end of turn, if one or more counters would be put on a permanent you control, that many plus one of each of those kinds of counters are put on it instead.
+SVar:TrigEffect:DB$ Effect | ReplacementEffects$ RPlusOne | Duration$ UntilEndOfTurn
+SVar:RPlusOne:Event$ AddCounter | ValidCard$ Permanent.YouCtrl | ReplaceWith$ DBPlusOne | EffectZone$ Command | Description$ If one or more counters would be put on a permanent you control, that many plus one of each of those kinds of counters are put on it instead.
+SVar:DBPlusOne:DB$ ReplaceCounter | Amount$ Y
+SVar:Y:ReplaceCount$CounterNum/Plus.1
+Oracle:Lifelink\nWhenever Brad Boimler becomes tapped, until end of turn, if one or more counters would be put on a permanent you control, that many plus one of each of those kinds of counters are put on that permanent instead.

@@ -1,0 +1,11 @@
+Name:Hunted Bonebrute
+ManaCost:2 B
+Types:Creature Skeleton Beast
+PT:6/2
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, target opponent creates two 1/1 white Dog creature tokens.
+SVar:TrigToken:DB$ Token | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TokenAmount$ 2 | TokenScript$ w_1_1_dog | TokenOwner$ Targeted
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this creature dies, each opponent loses 3 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3
+K:Disguise:1 B
+Oracle:Menace\nWhen this creature enters, target opponent creates two 1/1 white Dog creature tokens.\nWhen this creature dies, each opponent loses 3 life.\nDisguise {1}{B}

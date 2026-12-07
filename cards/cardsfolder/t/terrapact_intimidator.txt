@@ -1,0 +1,9 @@
+Name:Terrapact Intimidator
+ManaCost:1 R
+Types:Creature Kavu Scout
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When this creature enters, target opponent may have you create two Lander tokens. If they don't, put two +1/+1 counters on this creature.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBLander,DBCounters
+SVar:DBLander:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_lander_search | TokenOwner$ You | SpellDescription$ Have Terrapact Intimidator's controller create two Lander tokens.
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Do not have Terrapact Intimidator's controller create two Lander tokens. Put two +1/+1 counters on this creature.
+Oracle:When this creature enters, target opponent may have you create two Lander tokens. If they don't, put two +1/+1 counters on this creature. (A Lander token is an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")

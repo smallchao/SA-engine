@@ -1,0 +1,23 @@
+Name:Smoldering Egg
+ManaCost:1 R
+Types:Creature Dragon Egg
+PT:0/4
+K:Defender
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast an instant or sorcery spell, put a number of ember counters on this creature equal to the amount of mana spent to cast that spell. Then if this creature has seven or more ember counters on it, remove them and transform this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ EMBER | CounterNum$ X | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE7 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ EMBER | CounterNum$ All | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE7
+SVar:X:TriggeredCard$CastTotalManaSpent
+SVar:Y:Count$CardCounters.EMBER
+AlternateMode:DoubleFaced
+Oracle:Defender\nWhenever you cast an instant or sorcery spell, put a number of ember counters on this creature equal to the amount of mana spent to cast that spell. Then if this creature has seven or more ember counters on it, remove them and transform this creature.
+ALTERNATE
+Name:Ashmouth Dragon
+ManaCost:no cost
+Types:Creature Dragon
+Colors:red
+PT:4/4
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you cast an instant or sorcery spell, this creature deals 2 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2
+Oracle:Flying\nWhenever you cast an instant or sorcery spell, this creature deals 2 damage to any target.

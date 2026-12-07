@@ -1,0 +1,8 @@
+Name:Crawling Infestation
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, you may mill two cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | Optional$ True
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouOwn | Destination$ Graveyard | PlayerTurn$ True | ActivationLimit$ 1 | TriggerZones$ Battlefield | Execute$ TrigInsect | TriggerDescription$ Whenever one or more creature cards are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only once each turn.
+SVar:TrigInsect:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_insect | TokenOwner$ You
+Oracle:At the beginning of your upkeep, you may mill two cards. (You may put the top two cards of your library into your graveyard.)\nWhenever one or more creature cards are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only once each turn.

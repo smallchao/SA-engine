@@ -1,0 +1,9 @@
+Name:Broodlord
+ManaCost:X 3 G
+Types:Creature Tyranid
+PT:3/3
+K:Ravenous
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDist | TriggerDescription$ Brood Telepathy — When this creature enters, distribute X +1/+1 counters among any number of other target creatures you control.
+SVar:TrigDist:DB$ PutCounter | ValidTgts$ Creature.Other+YouCtrl | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$xPaid
+Oracle:Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nBrood Telepathy — When this creature enters, distribute X +1/+1 counters among any number of other target creatures you control.

@@ -1,0 +1,8 @@
+Name:Mirrormind Crown
+ManaCost:4
+Types:Artifact Equipment
+K:Equip:2
+R:Event$ CreateToken | ActiveZones$ Battlefield | ValidPlayer$ You | Optional$ True | IsPresent$ Creature.EquippedBy | CheckSVar$ TokensCreated | SVarCompare$ EQ0 | ReplaceWith$ DBReplace | Description$ As long as this Equipment is attached to a creature, the first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of equipped creature.
+SVar:DBReplace:DB$ ReplaceToken | Type$ ReplaceToken | TokenScript$ Chosen | ValidChoices$ Card.EquippedBy
+SVar:TokensCreated:Count$ThisTurnEntered_Battlefield_Card.token+YouCtrl
+Oracle:As long as this Equipment is attached to a creature, the first time you would create one or more tokens each turn, you may instead create that many tokens that are copies of equipped creature.\nEquip {2}

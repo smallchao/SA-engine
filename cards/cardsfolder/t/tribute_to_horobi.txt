@@ -1,0 +1,23 @@
+Name:Tribute to Horobi
+ManaCost:1 B
+Types:Enchantment Saga
+K:Chapter:3:DBToken,DBToken,DBFlip
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_rat_rogue | TokenOwner$ Opponent | SpellDescription$ Each opponent creates a 1/1 black Rat Rogue creature token.
+SVar:DBFlip:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Each opponent creates a 1/1 black Rat Rogue creature token.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Echo of Death's Wail
+ManaCost:no cost
+Types:Enchantment Creature Spirit
+Colors:black
+PT:3/3
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When this creature enters, gain control of all Rat tokens.
+SVar:TrigControl:DB$ GainControl | AllValid$ Rat.token | NewController$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card.
+SVar:TrigSac:DB$ Draw | Defined$ You | NumCards$ 1 | UnlessCost$ Sac<1/Creature.Other/another creature> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Flying, haste\nWhen this creature enters, gain control of all Rat tokens.\nWhenever this creature attacks, you may sacrifice another creature. If you do, draw a card.

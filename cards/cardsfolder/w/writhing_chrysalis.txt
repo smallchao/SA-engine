@@ -1,0 +1,12 @@
+Name:Writhing Chrysalis
+ManaCost:2 R G
+Types:Creature Eldrazi Drone
+Colors:colorless
+PT:2/3
+K:Devoid
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigTokens | TriggerDescription$ When you cast this spell, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+SVar:TrigTokens:DB$ Token | TokenAmount$ 2 | TokenScript$ c_0_1_eldrazi_spawn_sac | TokenOwner$ You
+K:Reach
+T:Mode$ Sacrificed | ValidCard$ Eldrazi.Other | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you sacrifice another Eldrazi, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Devoid (This card has no color.)\nWhen you cast this spell, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."\nReach\nWhenever you sacrifice another Eldrazi, put a +1/+1 counter on this creature.

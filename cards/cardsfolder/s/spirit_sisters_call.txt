@@ -1,0 +1,10 @@
+Name:Spirit-Sister's Call
+ManaCost:3 W B
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, choose target permanent card in your graveyard. You may sacrifice a permanent that shares a card type with the chosen card. If you do, return the chosen card from your graveyard to the battlefield and it gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | UnlessCost$ Sac<1/Permanent.sharesCardTypeWith Targeted/permanent that shares a card type with the chosen card> | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Replacements$ RExile | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library,Command | ReplaceWith$ ExileIt | Description$ If this permanent would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your end step, choose target permanent card in your graveyard. You may sacrifice a permanent that shares a card type with the chosen card. If you do, return the chosen card from your graveyard to the battlefield and it gains "If this permanent would leave the battlefield, exile it instead of putting it anywhere else."

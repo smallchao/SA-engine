@@ -1,0 +1,9 @@
+Name:Mournwillow
+ManaCost:1 B G
+Types:Creature Plant Skeleton
+PT:3/2
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Delirium$ True | Execute$ TrigCantBlock | TriggerDescription$ Delirium — When this creature enters, if there are four or more card types among cards in your graveyard, creatures with power 2 or less can't block this turn.
+SVar:TrigCantBlock:DB$ Effect | StaticAbilities$ STCantBlock | Duration$ UntilEndOfTurn
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Creature | ValidBlocker$ Creature.powerLE2 | EffectZone$ Command | Description$ Creatures with power 2 or less can't block this turn.
+Oracle:Haste\nDelirium — When this creature enters, if there are four or more card types among cards in your graveyard, creatures with power 2 or less can't block this turn.

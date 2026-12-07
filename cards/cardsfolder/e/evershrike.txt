@@ -1,0 +1,14 @@
+Name:Evershrike
+ManaCost:3 WB WB
+Types:Creature Elemental Spirit
+PT:2/2
+K:Flying
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +2/+2 for each Aura attached to it.
+SVar:X:Count$Valid Aura.AttachedTo Self/Times.2
+A:AB$ ChangeZone | Cost$ X WB WB | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | SubAbility$ DBAura | SpellDescription$ Return this card from your graveyard to the battlefield. You may put an Aura card with mana value X or less from your hand onto the battlefield attached to it. If you don't, exile this creature.
+SVar:DBAura:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Aura.cmcLEX | ChangeNum$ 1 | Optional$ True | AttachedTo$ Self | RememberChanged$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ Z | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:Z:Count$RememberedSize
+SVar:X:Count$xPaid
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nThis creature gets +2/+2 for each Aura attached to it.\n{X}{W/B}{W/B}: Return this card from your graveyard to the battlefield. You may put an Aura card with mana value X or less from your hand onto the battlefield attached to it. If you don't, exile this creature.

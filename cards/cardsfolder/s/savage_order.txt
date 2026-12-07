@@ -1,0 +1,8 @@
+Name:Savage Order
+ManaCost:2 G G
+Types:Sorcery
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ Sac<1/Creature.powerGE4/creature with power 4 or greater> | Description$ As an additional cost to cast this spell, sacrifice a creature with power 4 or greater.
+A:SP$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Creature.Dinosaur | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Shuffle$ True | RememberChanged$ True | SubAbility$ DBPump | SpellDescription$ Search your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn.
+SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Indestructible | Duration$ UntilYourNextTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As an additional cost to cast this spell, sacrifice a creature with power 4 or greater.\nSearch your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn.

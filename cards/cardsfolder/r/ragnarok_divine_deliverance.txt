@@ -1,0 +1,15 @@
+Name:Ragnarok, Divine Deliverance
+ManaCost:no cost
+Types:Legendary Creature Beast Avatar
+Colors:black,green
+PT:7/6
+K:Vigilance
+K:Menace
+K:Trample
+K:Reach
+K:Haste
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When Ragnarok dies, destroy target permanent and return target nonlegendary permanent card from your graveyard to the battlefield.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent | TgtPrompt$ Select target permanent | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Permanent.nonLegendary+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target nonlegendary permanent card in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+AlternateMode:Meld
+Oracle:Vigilance, menace, trample, reach, haste\nWhen Ragnarok dies, destroy target permanent and return target nonlegendary permanent card from your graveyard to the battlefield.

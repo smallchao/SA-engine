@@ -1,0 +1,12 @@
+Name:Spectral Adversary
+ManaCost:1 U
+Types:Creature Spirit
+PT:2/1
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When this creature enters, you may pay {1}{U} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many other target artifacts, creatures, and/or enchantments phase out.
+SVar:TrigPay:DB$ ImmediateTrigger | Cost$ Mana<1 U\NumTimes> | Announce$ NumTimes | Execute$ TrigCounter | TriggerDescription$ When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many other target artifacts, creatures, and/or enchantments phase out.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ NumTimes | SubAbility$ DBPhase
+SVar:NumTimes:Number$0
+SVar:DBPhase:DB$ Phases | ValidTgts$ Artifact.Other,Creature.Other,Enchantment.Other | TgtPrompt$ Select up to that many other target artifacts, creatures, and/or enchantments | TargetMin$ 0 | TargetMax$ NumTimes
+Oracle:Flash\nFlying\nWhen this creature enters, you may pay {1}{U} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then up to that many other target artifacts, creatures, and/or enchantments phase out.

@@ -1,0 +1,10 @@
+Name:Venomous Breath
+ManaCost:3 G
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | RememberObjects$ Targeted | Triggers$ TrigBlocked,TrigBlocks | SpellDescription$ Choose target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.
+SVar:TrigBlocked:Mode$ AttackerBlockedByCreature | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBDelayBlocked | TriggerDescription$ At this turn's next end of combat, destroy that creature.
+SVar:TrigBlocks:Mode$ Blocks | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBDelayBlocks | TriggerDescription$ At this turn's next end of combat, destroy that creature.
+SVar:DBDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredBlocker | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDelayBlocks:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredAttacker | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ Remembered
+Oracle:Choose target creature. At this turn's next end of combat, destroy all creatures that blocked or were blocked by it this turn.

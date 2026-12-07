@@ -1,0 +1,11 @@
+Name:Reflector Mage
+ManaCost:1 W U
+Types:Creature Human Wizard
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return target creature an opponent controls to its owner's hand. That creature's owner can't cast spells with the same name as that creature until your next turn.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBName
+SVar:DBName:DB$ NameCard | Defined$ You | ChooseFromDefinedCards$ Targeted | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ TargetedOwner | StaticAbilities$ STCantCast | Duration$ UntilYourNextTurn | SubAbility$ DBCleanup
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card.NamedCard | Caster$ Player.IsRemembered | EffectZone$ Command | Description$ That creature's owner can't cast spells with the same name as that creature until your next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, return target creature an opponent controls to its owner's hand. That creature's owner can't cast spells with the same name as that creature until your next turn.

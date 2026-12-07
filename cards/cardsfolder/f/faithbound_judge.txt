@@ -1,0 +1,26 @@
+Name:Faithbound Judge
+ManaCost:1 W W
+Types:Creature Spirit Soldier
+PT:4/4
+K:Defender
+K:Flying
+K:Vigilance
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_LE2_JUDGMENT | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, if this creature has two or fewer judgment counters on it, put a judgment counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ JUDGMENT | CounterNum$ 1
+S:Mode$ CanAttackDefender | ValidCard$ Card.Self+counters_GE3_JUDGMENT | Description$ As long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.
+K:Disturb:5 W W
+AlternateMode:DoubleFaced
+Oracle:Defender, flying, vigilance\nAt the beginning of your upkeep, if this creature has two or fewer judgment counters on it, put a judgment counter on it.\nAs long as this creature has three or more judgment counters on it, it can attack as though it didn't have defender.\nDisturb {5}{W}{W}
+ALTERNATE
+Name:Sinner's Judgment
+ManaCost:no cost
+Types:Enchantment Aura Curse
+Colors:white
+K:Enchant:Player
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a judgment counter on this Aura. Then if there are three or more judgment counters on it, enchanted player loses the game.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ JUDGMENT | CounterNum$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LosesGame | Defined$ Enchanted | ConditionCheckSVar$ X | ConditionSVarCompare$ GE3
+SVar:X:Count$CardCounters.JUDGMENT
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If Sinner's Judgment would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Enchant player\nAt the beginning of your upkeep, put a judgment counter on this Aura. Then if there are three or more judgment counters on it, enchanted player loses the game.\nIf Sinner's Judgment would be put into a graveyard from anywhere, exile it instead.

@@ -1,0 +1,9 @@
+Name:Izzet Steam Maze
+ManaCost:no cost
+Types:Plane Ravnica
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | TriggerZones$ Command | Execute$ TrigCopy | TriggerDescription$ Whenever a player casts an instant or sorcery spell, that player copies it. The player may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Controller$ TriggeredActivator | MayChooseTarget$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ RolledChaos | TriggerDescription$ Whenever chaos ensues, instant and sorcery spells you cast this turn cost {3} less to cast.
+SVar:RolledChaos:DB$ Effect | StaticAbilities$ STReduce
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ 3 | EffectZone$ Command | Description$ Instant and sorcery spells you cast this turn cost {3} less to cast.
+Oracle:Whenever a player casts an instant or sorcery spell, that player copies it. The player may choose new targets for the copy.\nWhenever chaos ensues, instant and sorcery spells you cast this turn cost {3} less to cast.

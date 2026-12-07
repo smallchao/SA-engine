@@ -1,0 +1,12 @@
+Name:A-The One Ring
+ManaCost:4
+Types:Legendary Artifact
+K:Indestructible
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigProtect | TriggerDescription$ When The One Ring enters, if you cast it, you gain protection from everything until your next turn.
+SVar:TrigProtect:DB$ Pump | Defined$ You | KW$ Protection from everything | Duration$ UntilYourNextTurn
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$CardCounters.BURDEN
+A:AB$ PutCounter | Cost$ 1 T | Defined$ Self | CounterType$ BURDEN | CounterNum$ 1 | SubAbility$ DBDraw | SpellDescription$ Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+Oracle:Indestructible\nWhen The One Ring enters, if you cast it, you gain protection from everything until your next turn.\nAt the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.\n{1}, {T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.

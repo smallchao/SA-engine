@@ -1,0 +1,9 @@
+Name:Tainted Specter
+ManaCost:3 B
+Types:Creature Specter
+PT:2/2
+K:Flying
+A:AB$ Discard | Cost$ 1 B B T | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ TgtChoose | UnlessCost$ PutCardToLibFromHand<1/0/Card> | UnlessPayer$ Targeted | RememberDiscarded$ True | SorcerySpeed$ True | SubAbility$ DBDamage | SpellDescription$ Target player discards a card unless they put a card from their hand on top of their library. If that player discards a card this way, this creature deals 1 damage to each creature and each player. Activate only as a sorcery.
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\n{1}{B}{B}, {T}: Target player discards a card unless they put a card from their hand on top of their library. If that player discards a card this way, this creature deals 1 damage to each creature and each player. Activate only as a sorcery.

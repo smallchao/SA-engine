@@ -1,0 +1,11 @@
+Name:Seifer, Balamb Rival
+ManaCost:2 B R
+Types:Legendary Creature Human Mercenary
+PT:4/3
+K:First Strike
+T:Mode$ AttackersDeclaredOneTarget | AttackingPlayer$ You | AttackedTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever you attack a player, goad target creature that player controls.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer
+T:Mode$ AttackerBlocked | ValidCard$ Creature.attacking Opponent | CheckSVar$ B | SVarCompare$ GE2 | TriggerZones$ Battlefield | Execute$ TrigDT | TriggerDescription$ Whenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking creature gains deathtouch until end of turn.
+SVar:B:Count$Valid Creature.blockingTriggeredAttacker
+SVar:TrigDT:DB$ Pump | Defined$ TriggeredAttacker | KW$ Deathtouch
+Oracle:First strike\nWhenever you attack a player, goad target creature that player controls.\nWhenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking creature gains deathtouch until end of turn.

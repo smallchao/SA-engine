@@ -1,0 +1,11 @@
+Name:Spelunking
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this enchantment enters, draw a card, then you may put a land card from your hand onto the battlefield. If you put a Cave onto the battlefield this way, you gain 4 life.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.YouOwn | ChangeNum$ 1 | Mandatory$ False | RememberChanged$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ 4 | ConditionDefined$ Remembered | ConditionPresent$ Cave | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Land.YouCtrl | ActiveZones$ Battlefield | ReplaceWith$ DBUntap | ReplacementResult$ Updated | Description$ Lands you control enter untapped.
+SVar:DBUntap:DB$ Untap | Defined$ ReplacedCard | ETB$ True
+Oracle:When this enchantment enters, draw a card, then you may put a land card from your hand onto the battlefield. If you put a Cave onto the battlefield this way, you gain 4 life.\nLands you control enter untapped.

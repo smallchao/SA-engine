@@ -1,0 +1,11 @@
+Name:Mirelurk Queen
+ManaCost:4 U
+Types:Creature Crab Mutant
+PT:4/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRad | TriggerDescription$ When this creature enters, target player gets two rad counters.
+SVar:TrigRad:DB$ PutCounter | ValidTgts$ Player | CounterType$ Rad | CounterNum$ 2
+T:Mode$ MilledOnce | ValidCard$ Card.nonLand | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Vigilance\nWhen this creature enters, target player gets two rad counters.\nWhenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.

@@ -1,0 +1,8 @@
+Name:Kor Chant
+ManaCost:2 W
+Types:Instant
+A:SP$ ChooseSource | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBTarget2 | SpellDescription$ All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead.
+SVar:DBTarget2:DB$ Effect | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | Duration$ EndOfTurn | RememberObjects$ ParentTarget | ReplacementEffects$ REDMG
+SVar:REDMG:Event$ DamageDone | ValidSource$ Card.ChosenCard | ValidTarget$ Card.IsRemembered | ReplaceWith$ DBRedir | Description$ All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead.
+SVar:DBRedir:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Targeted
+Oracle:All damage that would be dealt this turn to target creature you control by a source of your choice is dealt to another target creature instead.

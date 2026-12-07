@@ -1,0 +1,11 @@
+Name:Chainsaw
+ManaCost:1 R
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this Equipment enters, it deals 3 damage to up to one target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ 3
+T:Mode$ ChangesZoneAll | ValidCards$ Creature | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more creatures die, put a rev counter on this Equipment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ REV | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ X | Description$ Equipped creature gets +X/+0, where X is the number of rev counters on this Equipment.
+SVar:X:Count$CardCounters.REV
+K:Equip:3
+Oracle:When this Equipment enters, it deals 3 damage to up to one target creature.\nWhenever one or more creatures die, put a rev counter on this Equipment.\nEquipped creature gets +X/+0, where X is the number of rev counters on this Equipment.\nEquip {3}

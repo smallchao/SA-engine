@@ -1,0 +1,8 @@
+Name:Chaos Orb
+ManaCost:2
+Types:Artifact
+A:AB$ FlipOntoBattlefield | Cost$ 1 T | SubAbility$ DBDestroyAll | SpellDescription$ If this artifact is on the battlefield, flip it onto the battlefield from a height of at least one foot. If this artifact turns over completely at least once during the flip, destroy all nontoken permanents it touches. Then destroy this artifact.
+SVar:DBDestroyAll:DB$ DestroyAll | ValidCards$ Permanent.IsRemembered+nonToken | SubAbility$ DBDestroySelf
+SVar:DBDestroySelf:DB$ Destroy | Defined$ Self | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}, {T}: If this artifact is on the battlefield, flip it onto the battlefield from a height of at least one foot. If this artifact turns over completely at least once during the flip, destroy all nontoken permanents it touches. Then destroy this artifact.

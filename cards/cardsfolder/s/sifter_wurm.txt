@@ -1,0 +1,12 @@
+Name:Sifter Wurm
+ManaCost:5 G G
+Types:Creature Wurm
+PT:7/7
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When this creature enters, scry 3, then reveal the top card of your library. You gain life equal to that card's mana value.
+SVar:TrigScry:DB$ Scry | ScryNum$ 3 | SubAbility$ DBReveal
+SVar:DBReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen this creature enters, scry 3, then reveal the top card of your library. You gain life equal to that card's mana value.

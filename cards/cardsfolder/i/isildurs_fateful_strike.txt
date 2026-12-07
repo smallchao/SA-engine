@@ -1,0 +1,8 @@
+Name:Isildur's Fateful Strike
+ManaCost:2 B B
+Types:Legendary Instant
+S:Mode$ CantBeCast | ValidCard$ Card.Self | Caster$ You | EffectZone$ All | IsPresent$ Creature.Legendary+YouCtrl,Planeswalker.Legendary+YouCtrl | PresentCompare$ EQ0 | Description$ (You may cast a legendary instant only if you control a legendary creature or planeswalker.)
+A:SP$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBExile | SpellDescription$ Destroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference.
+SVar:DBExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ TargetedController | Chooser$ TargetedController | ChangeType$ Card | ChangeNum$ X | Hidden$ True | Mandatory$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:TargetedController$CardsInHand/Minus.4
+Oracle:(You may cast a legendary instant only if you control a legendary creature or planeswalker.)\nDestroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference.

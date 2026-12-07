@@ -1,0 +1,14 @@
+Name:Chandra, Spark Hunter
+ManaCost:3 R
+Types:Legendary Planeswalker Chandra
+Loyalty:4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigAnimate | TriggerDescription$ At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.
+SVar:TrigAnimate:DB$ Animate | ValidTgts$ Vehicle.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | Types$ Artifact,Creature | Keywords$ Haste
+A:AB$ GenericChoice | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ You | Choices$ DBSacDraw,DBDiscDraw | SpellDescription$ You may sacrifice an artifact or discard a card. If you do, draw a card.
+SVar:DBSacDraw:DB$ Draw | Defined$ You | NumCards$ 1 | UnlessCost$ Sac<1/Artifact> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Sacrifice an artifact. If you do, draw a card.
+SVar:DBDiscDraw:DB$ Draw | Defined$ You | NumCards$ 1 | UnlessCost$ Discard<1/Card> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Discard a card. If you do, draw a card.
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ c_3_2_a_vehicle | TokenOwner$ You | SpellDescription$ Create a 3/2 colorless Vehicle artifact token with crew 1.
+A:AB$ Effect | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Chandra, Spark Hunter | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever an artifact you control enters, this emblem deals 3 damage to any target."
+SVar:TrigEmblem:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Artifact.YouCtrl | TriggerZones$ Command | Execute$ TrigEmblemDmg | TriggerDescription$ Whenever an artifact you control enters, this emblem deals 3 damage to any target.
+SVar:TrigEmblemDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3
+Oracle:At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.\n[+2]: You may sacrifice an artifact or discard a card. If you do, draw a card.\n[0]: Create a 3/2 colorless Vehicle artifact token with crew 1.\n[−7]: You get an emblem with "Whenever an artifact you control enters, this emblem deals 3 damage to any target."

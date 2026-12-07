@@ -1,0 +1,12 @@
+Name:S.S. Botany Bay
+ManaCost:3
+Types:Legendary Artifact Spacecraft
+PT:3/5
+A:AB$ RepeatEach | Cost$ T | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBOppExile | SubAbility$ DBYouExile | SpellDescription$ Each opponent exiles a card from their graveyard. You may exile a card from your graveyard.
+SVar:DBOppExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | Hidden$ True | Mandatory$ True | DefinedPlayer$ Remembered | Chooser$ Remembered | ChangeType$ Card
+SVar:DBYouExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | Hidden$ True | Optional$ True | DefinedPlayer$ You | Chooser$ You | ChangeType$ Card.YouOwn
+K:Station:8
+S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Card.counters_GE8_CHARGE | AddType$ Creature | AddKeyword$ Flying | AddTrigger$ BotanyTrig | Description$ STATION 8+ Flying. Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.
+SVar:BotanyTrig:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ BotanyReturn | TriggerDescription$ Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.
+SVar:BotanyReturn:DB$ ChangeZoneAll | ChangeType$ Creature.ExiledWithSource+YouOwn | Origin$ Exile | Destination$ Battlefield
+Oracle:{T}: Each opponent exiles a card from their graveyard. You may exile a card from your graveyard.\nStation\nSTATION 8+\nFlying\nWhenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.

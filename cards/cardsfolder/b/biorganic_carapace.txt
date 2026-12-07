@@ -1,0 +1,11 @@
+Name:Biorganic Carapace
+ManaCost:2 W U
+Types:Artifact Equipment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ When this Equipment enters, attach it to target creature you control.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddToughness$ 2 | AddTrigger$ TrigCarDraw | Description$ Equipped creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, draw a card for each modified creature you control."
+SVar:TrigCarDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigCarDrawEff | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card for each modified creature you control.
+SVar:TrigCarDrawEff:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Creature.YouCtrl+modified
+K:Equip:2
+Oracle:When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, draw a card for each modified creature you control." (Equipment, Auras you control, and counters are modifications.)\nEquip {2}

@@ -1,0 +1,12 @@
+Name:Summon: Yojimbo
+ManaCost:3 W
+Types:Enchantment Creature Saga Samurai
+PT:5/5
+K:Chapter:4:DBExile,DBTax,DBTax,DBTreasure
+K:Vigilance
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Artifact.OppCtrl,Enchantment.OppCtrl,Creature.tapped+OppCtrl | TgtPrompt$ Select target artifact, enchantment, or tapped creature an opponent controls | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target artifact, enchantment, or tapped creature an opponent controls.
+SVar:DBTax:DB$ Effect | StaticAbilities$ STTax | Duration$ UntilYourNextTurn | SpellDescription$ Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.
+SVar:STTax:Mode$ CantAttackUnless | ValidCard$ Creature | Target$ You | Cost$ 2 | EffectZone$ Command | Description$ Creatures can't attack you unless their controller pays {2} for each of those creatures.
+SVar:DBTreasure:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater.
+SVar:Y:PlayerCountOpponents$HasPropertycontrolsCreature.powerGE4
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Exile target artifact, enchantment, or tapped creature an opponent controls.\nII, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.\nIV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater.\nVigilance

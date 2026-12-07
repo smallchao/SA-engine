@@ -1,0 +1,9 @@
+Name:Quandrix Command
+ManaCost:1 G U
+Types:Instant
+A:SP$ Charm | MinCharmNum$ 2 | CharmNum$ 2 | Choices$ DBBounce,DBCounter,DBPut,DBShuffle | SpellDescription$ Choose two — Return target creature or planeswalker to its owner's hand.; or counter target artifact or enchantment spell.; or put two +1/+1 counters on target creature.; or target player shuffles up to three target cards from their graveyard into their library.
+SVar:DBBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ValidTgts$ Creature,Planeswalker | SpellDescription$ Return target creature or planeswalker to its owner's hand.
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Artifact,Enchantment | SpellDescription$ Counter target artifact or enchantment spell.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target creature.
+SVar:DBShuffle:DB$ ChangeZone | Origin$ Graveyard | Destination$ Library | ValidTgts$ Card | TargetMin$ 0 | TargetMax$ 3 | TargetsWithSameController$ True | Shuffle$ True | SpellDescription$ Target player shuffles up to three target cards from their graveyard into their library.
+Oracle:Choose two —\n• Return target creature or planeswalker to its owner's hand.\n• Counter target artifact or enchantment spell.\n• Put two +1/+1 counters on target creature.\n• Target player shuffles up to three target cards from their graveyard into their library.

@@ -1,0 +1,14 @@
+Name:Mondo Gecko
+ManaCost:1 U U
+Types:Legendary Creature Lizard Mutant
+PT:2/3
+A:AB$ Charm | Cost$ 1 Discard<1/Card> | Choices$ DBWhite,DBBlue,DBBlack,DBRed,DBGreen | CharmNum$ 1 | SpellDescription$ Until end of turn, Mondo Gecko becomes the color of your choice and gains hexproof from that color.
+SVar:DBWhite:DB$ Animate | Defined$ Self | Colors$ White | OverwriteColors$ True | Keywords$ Hexproof:Card.White:Hexproof from white | Duration$ UntilEndOfTurn | SpellDescription$ White
+SVar:DBBlue:DB$ Animate | Defined$ Self | Colors$ Blue | OverwriteColors$ True | Keywords$ Hexproof:Card.Blue:Hexproof from blue | Duration$ UntilEndOfTurn | SpellDescription$ Blue
+SVar:DBBlack:DB$ Animate | Defined$ Self | Colors$ Black | OverwriteColors$ True | Keywords$ Hexproof:Card.Black:Hexproof from black | Duration$ UntilEndOfTurn | SpellDescription$ Black
+SVar:DBRed:DB$ Animate | Defined$ Self | Colors$ Red | OverwriteColors$ True | Keywords$ Hexproof:Card.Red:Hexproof from red | Duration$ UntilEndOfTurn | SpellDescription$ Red
+SVar:DBGreen:DB$ Animate | Defined$ Self | Colors$ Green | OverwriteColors$ True | Keywords$ Hexproof:Card.Green:Hexproof from green | Duration$ UntilEndOfTurn | SpellDescription$ Green
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDraw | TriggerDescription$ Whenever Mondo Gecko deals combat damage to a player, draw a card for each color among permanents you control.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Permanent.YouCtrl$Colors
+Oracle:{1}, Discard a card: Until end of turn, Mondo Gecko becomes the color of your choice and gains hexproof from that color.\nWhenever Mondo Gecko deals combat damage to a player, draw a card for each color among permanents you control.

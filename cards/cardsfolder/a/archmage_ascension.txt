@@ -1,0 +1,10 @@
+Name:Archmage Ascension
+ManaCost:2 U
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ Drew | SVarCompare$ GE2 | OptionalDecider$ You | Execute$ TrigQuest | TriggerDescription$ At the beginning of each end step, if you drew two or more cards this turn, you may put a quest counter on this enchantment.
+SVar:TrigQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+SVar:Drew:Count$YouDrewThisTurn
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ Quests | SVarCompare$ GE6 | ReplaceWith$ DBSearch | Optional$ True | Description$ As long as this enchantment has six or more quest counters on it, if you would draw a card, you may instead search your library for a card, put that card into your hand, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | Shuffle$ True
+SVar:Quests:Count$CardCounters.QUEST
+Oracle:At the beginning of each end step, if you drew two or more cards this turn, you may put a quest counter on this enchantment.\nAs long as this enchantment has six or more quest counters on it, if you would draw a card, you may instead search your library for a card, put that card into your hand, then shuffle.

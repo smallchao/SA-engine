@@ -1,0 +1,17 @@
+Name:Illithid Harvester
+ManaCost:4 U
+Types:Creature Horror
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFaceDown | TriggerDescription$ Ceremorphosis — When this creature enters, turn any number of target tapped nontoken creatures face down. They're 2/2 Horror creatures.
+SVar:TrigFaceDown:DB$ SetState | ValidTgts$ Creature.tapped+nonToken | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target tapped nontoken creatures | Mode$ TurnFaceDown | FaceDownSetType$ Creature & Horror | FaceDownPower$ 2 | FaceDownToughness$ 2
+SVar:X:Count$Valid Creature.tapped+nonToken
+AlternateMode:Adventure
+Oracle:Ceremorphosis — When this creature enters, turn any number of target tapped nontoken creatures face down. They're 2/2 Horror creatures.
+ALTERNATE
+Name:Plant Tadpoles
+ManaCost:X U U
+Types:Sorcery Adventure
+A:SP$ Tap | TargetMin$ X | TargetMax$ X | ValidTgts$ Creature | TgtPrompt$ Select X target creatures | SubAbility$ DBFreeze | SpellDescription$ Tap X target creatures. They don't untap during their controllers' next untap steps.
+SVar:DBFreeze:DB$ Pump | Defined$ Targeted | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+SVar:X:Count$xPaid
+Oracle:Tap X target creatures. They don't untap during their controllers' next untap steps. (Then exile this card. You may cast the creature later from exile.)

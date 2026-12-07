@@ -1,0 +1,11 @@
+Name:Márton Stromgald
+ManaCost:2 R R
+Types:Legendary Creature Human Knight
+PT:1/1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPumpAtk | TriggerDescription$ Whenever CARDNAME attacks, other attacking creatures get +1/+1 until end of turn for each attacking creature other than CARDNAME.
+SVar:TrigPumpAtk:DB$ PumpAll | ValidCards$ Creature.attacking+Other | NumAtt$ XA | NumDef$ XA
+SVar:XA:Count$Valid Creature.attacking+Other
+T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPumpBlk | TriggerDescription$ Whenever CARDNAME blocks, other blocking creatures get +1/+1 until end of turn for each blocking creature other than CARDNAME.
+SVar:TrigPumpBlk:DB$ PumpAll | ValidCards$ Creature.blocking+Other | NumAtt$ XB | NumDef$ XB
+SVar:XB:Count$Valid Creature.blocking+Other
+Oracle:Whenever Márton Stromgald attacks, other attacking creatures get +1/+1 until end of turn for each attacking creature other than Márton Stromgald.\nWhenever Márton Stromgald blocks, other blocking creatures get +1/+1 until end of turn for each blocking creature other than Márton Stromgald.

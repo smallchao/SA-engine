@@ -1,0 +1,8 @@
+Name:Rick Jones, Destined Sidekick
+ManaCost:G
+Types:Legendary Creature Human Advisor
+PT:0/3
+A:AB$ Mill | Cost$ 3 T | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBHand | SpellDescription$ Mill four cards. You may put a Hero or enchantment card from among those cards into your hand.
+SVar:DBHand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.Hero+IsRemembered,Card.Enchantment+IsRemembered | ChangeNum$ 1 | Hidden$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{3}, {T}: Mill four cards. You may put a Hero or enchantment card from among those cards into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)

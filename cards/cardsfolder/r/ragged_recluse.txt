@@ -1,0 +1,19 @@
+Name:Ragged Recluse
+ManaCost:1 B
+Types:Creature Human Peasant
+PT:2/1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigTransform | TriggerDescription$ At the beginning of your end step, if you discarded a card this turn, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:X:PlayerCountYou$CardsDiscardedThisTurn
+AlternateMode:DoubleFaced
+Oracle:At the beginning of your end step, if you discarded a card this turn, transform this creature.
+ALTERNATE
+Name:Odious Witch
+ManaCost:no cost
+Types:Creature Human Warlock
+Colors:black
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDrain | TriggerDescription$ Whenever this creature attacks, defending player loses 1 life and you gain 1 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ DefendingPlayer | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:Whenever this creature attacks, defending player loses 1 life and you gain 1 life.

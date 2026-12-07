@@ -1,0 +1,9 @@
+Name:Black Market
+ManaCost:3 B B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigCharge | TriggerDescription$ Whenever a creature dies, put a charge counter on this enchantment.
+SVar:TrigCharge:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ At the beginning of your first main phase, add {B} for each charge counter on this enchantment.
+SVar:TrigMana:DB$ Mana | Produced$ B | Amount$ X
+SVar:X:Count$CardCounters.CHARGE
+Oracle:Whenever a creature dies, put a charge counter on this enchantment.\nAt the beginning of your first main phase, add {B} for each charge counter on this enchantment.

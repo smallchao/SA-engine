@@ -1,0 +1,9 @@
+Name:Cavern Harpy
+ManaCost:U B
+Types:Creature Harpy Beast
+PT:2/1
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return a blue or black creature you control to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | Hidden$ True | ChangeType$ Creature.Blue+YouCtrl,Creature.Black+YouCtrl | ChangeNum$ 1 | Chooser$ You | Mandatory$ True
+A:AB$ ChangeZone | Cost$ PayLife<1> | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return this creature to its owner's hand.
+Oracle:Flying\nWhen this creature enters, return a blue or black creature you control to its owner's hand.\nPay 1 life: Return this creature to its owner's hand.

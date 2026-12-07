@@ -1,0 +1,13 @@
+Name:Steel Hellkite
+ManaCost:6
+Types:Artifact Creature Dragon
+PT:5/5
+K:Flying
+A:AB$ Pump | Cost$ 2 | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigRem | Static$ True
+SVar:TrigRem:DB$ Pump | Defined$ Self | NumAtt$ +0 | NumDef$ +0 | RememberObjects$ TriggeredTarget
+T:Mode$ Phase | Phase$ Cleanup | TriggerZones$ Battlefield | Execute$ TrigClear
+SVar:TrigClear:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DestroyAll | Cost$ X | ValidCards$ Permanent.nonLand+cmcEQX+RememberedPlayerCtrl | ActivationLimit$ 1 | SpellDescription$ Destroy each nonland permanent with mana value X whose controller was dealt combat damage by this creature this turn. Activate only once each turn.
+SVar:X:Count$xPaid
+Oracle:Flying\n{2}: This creature gets +1/+0 until end of turn.\n{X}: Destroy each nonland permanent with mana value X whose controller was dealt combat damage by this creature this turn. Activate only once each turn.

@@ -1,0 +1,9 @@
+Name:Ugin's Mastery
+ManaCost:4
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Creature.Colorless | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigManifest | TriggerDescription$ Whenever you cast a colorless creature spell, manifest the top card of your library.
+SVar:TrigManifest:DB$ Manifest | Defined$ TopOfLibrary
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE6 | Execute$ TrigFaceUp | TriggerDescription$ Whenever you attack with creatures with total power 6 or greater, you may turn a face-down creature you control face up.
+SVar:TrigFaceUp:DB$ SetState | Choices$ Creature.faceDown+YouCtrl | Mode$ TurnFaceUp | Optional$ True
+SVar:Y:Count$Valid Creature.attacking+YouCtrl$CardPower
+Oracle:Whenever you cast a colorless creature spell, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\nWhenever you attack with creatures with total power 6 or greater, you may turn a face-down creature you control face up.

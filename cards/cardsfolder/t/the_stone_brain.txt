@@ -1,0 +1,12 @@
+Name:The Stone Brain
+ManaCost:2
+Types:Legendary Artifact
+A:AB$ NameCard | Cost$ 2 T Exile<1/CARDNAME> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SorcerySpeed$ True | SubAbility$ DBExile | SpellDescription$ Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way. Activate only as a sorcery.
+SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 4 | Mandatory$ False | RememberChanged$ True | SubAbility$ DBRest
+SVar:DBRest:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ R | Mandatory$ False | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:R:Number$4/Minus.X
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}, Exile The Stone Brain: Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way. Activate only as a sorcery.

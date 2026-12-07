@@ -1,0 +1,9 @@
+Name:Light of Promise
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigGain | Description$ Enchanted creature has "Whenever you gain life, put that many +1/+1 counters on this creature."
+SVar:TrigGain:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBCounter | TriggerDescription$ Whenever you gain life, put that many +1/+1 counters on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggerCount$LifeAmount
+Oracle:Enchant creature\nEnchanted creature has "Whenever you gain life, put that many +1/+1 counters on this creature."

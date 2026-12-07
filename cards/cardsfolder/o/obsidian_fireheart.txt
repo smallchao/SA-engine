@@ -1,0 +1,9 @@
+Name:Obsidian Fireheart
+ManaCost:1 R R R
+Types:Creature Elemental
+PT:4/4
+A:AB$ PutCounter | Cost$ 1 R R | ValidTgts$ Land.counters_EQ0_BLAZE | TgtPrompt$ Select target land without a blaze counter on it | CounterType$ BLAZE | CounterNum$ 1 | SubAbility$ DBBurn | SpellDescription$ Put a blaze counter on target land without a blaze counter on it. For as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you." (The land continues to burn after this creature has left the battlefield.)
+SVar:DBBurn:DB$ Animate | Defined$ Targeted | Triggers$ TrigBurn | Duration$ Permanent
+SVar:TrigBurn:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_BLAZE | Execute$ DBDamage | TriggerDescription$ At the beginning of your upkeep, this land deals 1 damage to you.
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 1
+Oracle:{1}{R}{R}: Put a blaze counter on target land without a blaze counter on it. For as long as that land has a blaze counter on it, it has "At the beginning of your upkeep, this land deals 1 damage to you." (The land continues to burn after this creature has left the battlefield.)

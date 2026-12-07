@@ -1,0 +1,12 @@
+Name:Magus of the Chains
+ManaCost:1 B
+Types:Creature Human Wizard
+PT:2/2
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | NotFirstCardInDrawStep$ True | ReplaceWith$ DBChains | Description$ If a player would draw a card except the first one they draw in each of their draw steps, that player discards a card instead. If the player discards a card this way, they draw a card. If the player doesn't discard a card this way, they mill a card.
+SVar:DBChains:DB$ Discard | Defined$ ReplacedPlayer | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ Discarded | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBDraw | FalseSubAbility$ DBMill
+SVar:Discarded:Count$RememberedSize
+SVar:DBDraw:DB$ Draw | Defined$ ReplacedPlayer | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBMill:DB$ Mill | Defined$ ReplacedPlayer | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:If a player would draw a card except the first one they draw in each of their draw steps, that player discards a card instead. If the player discards a card this way, they draw a card. If the player doesn't discard a card this way, they mill a card.

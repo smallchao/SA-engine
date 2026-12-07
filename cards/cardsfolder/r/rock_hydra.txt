@@ -1,0 +1,14 @@
+Name:Rock Hydra
+ManaCost:X R R
+Types:Creature Hydra
+PT:0/0
+K:etbCounter:P1P1:X
+SVar:X:Count$xPaid
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self+counters_GE1_P1P1 | ReplaceWith$ DBPrevent | PreventionEffect$ True | Description$ For each 1 damage that would be dealt to this creature, if it has a +1/+1 counter on it, remove a +1/+1 counter from it and prevent that 1 damage.
+SVar:DBPrevent:DB$ ReplaceDamage | Amount$ Y | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:ReplaceCount$DamageAmount/LimitMax.Z
+SVar:Z:Count$CardCounters.P1P1
+A:AB$ PreventDamage | Cost$ R | Defined$ Self | Amount$ 1 | SpellDescription$ Prevent the next 1 damage that would be dealt to this creature this turn.
+A:AB$ PutCounter | Cost$ R R R | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ActivationPhases$ Upkeep | PlayerTurn$ True | SpellDescription$ Put a +1/+1 counter on this creature. Activate only during your upkeep.
+Oracle:This creature enters with X +1/+1 counters on it.\nFor each 1 damage that would be dealt to this creature, if it has a +1/+1 counter on it, remove a +1/+1 counter from it and prevent that 1 damage.\n{R}: Prevent the next 1 damage that would be dealt to this creature this turn.\n{R}{R}{R}: Put a +1/+1 counter on this creature. Activate only during your upkeep.

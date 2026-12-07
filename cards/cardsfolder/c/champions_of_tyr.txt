@@ -1,0 +1,16 @@
+Name:Champions of Tyr
+ManaCost:2 W W
+Types:Creature Angel Knight
+PT:4/3
+K:Flying
+K:Double team
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBBoon | TriggerDescription$ When this creature enters, you get a one-time boon with "When you cast a creature spell, that creature enters the battlefield with your choice of a +1/+1 counter, a flying counter, or a lifelink counter on it."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | BoonAmount$ 1 | TriggerZones$ Command | Execute$ DBEnter | TriggerDescription$ When you cast a creature spell, that creature enters the battlefield with your choice of a +1/+1 counter, a flying counter, or a lifelink counter on it.
+SVar:DBEnter:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RAddC | Duration$ Permanent | ExileOnMoved$ Stack
+SVar:RAddC:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ DBChooseC | ReplacementResult$ Updated
+SVar:DBChooseC:DB$ GenericChoice | Defined$ You | Choices$ DBP1,DBFly,DBLife
+SVar:DBP1:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ +1/+1 counter
+SVar:DBFly:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FLYING | CounterNum$ 1 | SpellDescription$ Flying counter
+SVar:DBLife:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ LIFELINK | CounterNum$ 1 | SpellDescription$ Lifelink counter
+Oracle:Flying\nDouble team\nWhen this creature enters, you get a one-time boon with "When you cast a creature spell, that creature enters the battlefield with your choice of a +1/+1 counter, a flying counter, or a lifelink counter on it."

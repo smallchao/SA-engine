@@ -1,0 +1,9 @@
+Name:Sorcerer's Wand
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddAbility$ ABWandPing | Description$ Equipped creature has "{T}: This creature deals 1 damage to target player or planeswalker. If this creature is a Wizard, it deals 2 damage instead."
+SVar:ABWandPing:AB$ DealDamage | Cost$ T | ValidTgts$ Player,Planeswalker | NumDmg$ W | SpellDescription$ This creature deals 1 damage to target player or planeswalker. If this creature is a Wizard, it deals 2 damage instead.
+SVar:W:Count$Compare Z GE1.2.1
+SVar:Z:Count$Valid Card.Self+Wizard
+K:Equip:3
+Oracle:Equipped creature has "{T}: This creature deals 1 damage to target player or planeswalker. If this creature is a Wizard, it deals 2 damage instead."\nEquip {3}

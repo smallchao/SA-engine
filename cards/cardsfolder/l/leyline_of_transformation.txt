@@ -1,0 +1,10 @@
+Name:Leyline of Transformation
+ManaCost:2 U U
+Types:Enchantment
+K:MayEffectFromOpeningHand:FromHand
+SVar:FromHand:DB$ ChangeZone | Defined$ Self | Origin$ Hand | Destination$ Battlefield | SpellDescription$ If this card is in your opening hand, you may begin the game with it on the battlefield.
+K:ETBReplacement:Other:ChooseCT
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature | SpellDescription$ As this enchantment enters, choose a creature type.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddType$ ChosenType | Description$ Creatures you control are the chosen type in addition to their other types.
+S:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Hand,Library,Graveyard,Exile,Stack,Command | AddType$ ChosenType | Description$ The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+Oracle:If this card is in your opening hand, you may begin the game with it on the battlefield.\nAs this enchantment enters, choose a creature type.\nCreatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.

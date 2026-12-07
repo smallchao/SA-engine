@@ -1,0 +1,9 @@
+Name:A-Akki Ronin
+ManaCost:R
+Types:Creature Goblin Samurai
+PT:1/2
+T:Mode$ Attacks | Alone$ True | ValidCard$ Samurai.YouCtrl,Warrior.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBottom | TriggerDescription$ Whenever a Samurai or Warrior you control attacks alone, you may put a card from your hand on the bottom of your library. If you do, draw a card.
+SVar:TrigBottom:DB$ ChangeZone | Origin$ Hand | Destination$ Library | LibraryPosition$ -1 | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a Samurai or Warrior you control attacks alone, you may put a card from your hand on the bottom of your library. If you do, draw a card.

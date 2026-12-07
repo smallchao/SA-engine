@@ -1,0 +1,8 @@
+Name:Fade from History
+ManaCost:2 G G
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBBear | SubAbility$ DBDestroy | SpellDescription$ Each player who controls an artifact or enchantment creates a 2/2 green Bear creature token. Then destroy all artifacts and enchantments.
+SVar:DBBear:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_bear | TokenOwner$ Remembered | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Valid Artifact.RememberedPlayerCtrl,Enchantment.RememberedPlayerCtrl
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Artifact,Enchantment
+Oracle:Each player who controls an artifact or enchantment creates a 2/2 green Bear creature token. Then destroy all artifacts and enchantments.

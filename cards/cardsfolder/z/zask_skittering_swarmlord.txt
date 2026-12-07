@@ -1,0 +1,10 @@
+Name:Zask, Skittering Swarmlord
+ManaCost:3 G G
+Types:Legendary Creature Insect
+PT:5/5
+S:Mode$ Continuous | Affected$ Land.YouOwn,Insect.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play lands and cast Insect spells from your graveyard.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Insect.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBot | TriggerDescription$ Whenever another Insect you control dies, put it on the bottom of its owner's library, then mill two cards.
+SVar:TrigBot:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ -1 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 2
+A:AB$ Pump | Cost$ 1 BG | ValidTgts$ Insect | NumAtt$ +1 | KW$ Deathtouch | SpellDescription$ {1}{B/G}: Target Insect gets +1/+0 and gains deathtouch until end of turn.
+Oracle:You may play lands and cast Insect spells from your graveyard.\nWhenever another Insect you control dies, put it on the bottom of its owner's library, then mill two cards. (Put the top two cards of your library into your graveyard.)\n{1}{B/G}: Target Insect gets +1/+0 and gains deathtouch until end of turn. ({B/G} can be paid with either {B} or {G}.)

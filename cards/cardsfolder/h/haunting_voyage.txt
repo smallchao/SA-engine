@@ -1,0 +1,9 @@
+Name:Haunting Voyage
+ManaCost:4 B B
+Types:Sorcery
+K:Foretell:5 B B
+A:SP$ ChooseType | Defined$ You | Type$ Creature | SubAbility$ DBTwo | SpellDescription$ Choose a creature type. Return up to two creature cards of that type from your graveyard to the battlefield. If this spell was foretold, return all creature cards of that type from your graveyard to the battlefield instead.
+SVar:DBTwo:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.ChosenType+YouOwn | ChangeNum$ 2 | Hidden$ True | ConditionCheckSVar$ F | ConditionSVarCompare$ EQ0 | SubAbility$ DBAll
+SVar:DBAll:DB$ ChangeZoneAll | ChangeType$ Creature.ChosenType+YouOwn | Origin$ Graveyard | Destination$ Battlefield | ConditionCheckSVar$ F | ConditionSVarCompare$ EQ1
+SVar:F:Count$Foretold.1.0
+Oracle:Choose a creature type. Return up to two creature cards of that type from your graveyard to the battlefield. If this spell was foretold, return all creature cards of that type from your graveyard to the battlefield instead.\nForetell {5}{B}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

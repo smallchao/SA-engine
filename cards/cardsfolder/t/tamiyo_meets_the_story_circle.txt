@@ -1,0 +1,13 @@
+Name:Tamiyo Meets the Story Circle
+ManaCost:1 U
+Types:Enchantment Saga
+K:Chapter:3:DBEffect,DBDiscard,DBShuffle
+SVar:DBEffect:DB$ Effect | Duration$ UntilYourNextTurn | Triggers$ TrigAttack | SpellDescription$ Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Creature | Attacked$ You,Planeswalker.YouCtrl | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ Whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ -2
+SVar:DBDiscard:DB$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBInvestigate | SpellDescription$ Discard any number of cards, then investigate twice for each card discarded this way.
+SVar:DBInvestigate:DB$ Investigate | Num$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBShuffle:DB$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 3 | TgtPrompt$ Select up to three target cards from your graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SpellDescription$ Shuffle up to three target cards from your graveyard into your library.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.\nII — Discard any number of cards, then investigate twice for each card discarded this way.\nIII — Shuffle up to three target cards from your graveyard into your library.

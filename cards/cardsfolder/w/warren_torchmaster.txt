@@ -1,0 +1,8 @@
+Name:Warren Torchmaster
+ManaCost:1 R
+Types:Creature Goblin Warrior
+PT:2/2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBlight | TriggerDescription$ At the beginning of combat on your turn, you may blight 1. When you do, target creature gains haste until end of turn.
+SVar:TrigBlight:DB$ ImmediateTrigger | UnlessCost$ Blight<1> | UnlessPayer$ You | UnlessSwitched$ True | Execute$ DBHaste | TriggerDescription$ When you do, target creature gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ Haste
+Oracle:At the beginning of combat on your turn, you may blight 1. When you do, target creature gains haste until end of turn. (To blight 1, put a -1/-1 counter on a creature you control.)

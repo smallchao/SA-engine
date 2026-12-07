@@ -1,0 +1,16 @@
+Name:Invoke Despair
+ManaCost:1 B B B B
+Types:Sorcery
+A:SP$ Sacrifice | ValidTgts$ Opponent | SacValid$ Creature | Defined$ Targeted | RememberSacrificed$ True | SubAbility$ DBLose1 | SpellDescription$ Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker.
+SVar:DBLose1:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBDraw1
+SVar:DBDraw1:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBClean1
+SVar:DBClean1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBSac2
+SVar:DBSac2:DB$ Sacrifice | Defined$ Targeted | SacValid$ Enchantment | RememberSacrificed$ True | SubAbility$ DBLose2
+SVar:DBLose2:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBDraw2
+SVar:DBDraw2:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBClean2
+SVar:DBClean2:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBSac3
+SVar:DBSac3:DB$ Sacrifice | Defined$ Targeted | SacValid$ Planeswalker | RememberSacrificed$ True | SubAbility$ DBLose3
+SVar:DBLose3:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBDraw3
+SVar:DBDraw3:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBClean3
+SVar:DBClean3:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker.

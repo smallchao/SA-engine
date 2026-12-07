@@ -1,0 +1,8 @@
+Name:Bullwhip
+ManaCost:4
+Types:Artifact
+A:AB$ DealDamage | Cost$ 2 T | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 1 | SubAbility$ DBEffect | SpellDescription$ This artifact deals 1 damage to target creature. That creature attacks this turn if able.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ MustAttack | SubAbility$ DBCleanup
+SVar:MustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | EffectZone$ Command | Description$ That creature attacks this turn if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}: This artifact deals 1 damage to target creature. That creature attacks this turn if able.

@@ -1,0 +1,12 @@
+Name:Ancient Cellarspawn
+ManaCost:1 B B
+Types:Enchantment Creature Horror
+PT:3/3
+S:Mode$ ReduceCost | ValidCard$ Card.Demon+YouCtrl,Card.Horror+YouCtrl,Card.Nightmare+YouCtrl | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less to cast.
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | CheckSVar$ Diff | SVarCompare$ GE1 | TriggerDescription$ Whenever you cast a spell, if the amount of mana spent to cast it was less than its mana value, target opponent loses life equal to the difference.
+SVar:TrigLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ Diff
+SVar:Diff:Count$Compare Spent LTMv.D.0
+SVar:Spent:TriggeredSpellAbility$CastTotalManaSpent
+SVar:Mv:TriggeredCard$CardManaCost
+SVar:D:SVar$Mv/Minus.Spent
+Oracle:Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less to cast.\nWhenever you cast a spell, if the amount of mana spent to cast it was less than its mana value, target opponent loses life equal to the difference.

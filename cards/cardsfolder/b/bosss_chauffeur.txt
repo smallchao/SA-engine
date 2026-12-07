@@ -1,0 +1,13 @@
+Name:Boss's Chauffeur
+ManaCost:4 W
+Types:Creature Elf Citizen
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | Description$ This creature enters with a number of +1/+1 counters on it equal to one plus the number of other creatures you control.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ETB$ True
+SVar:X:Count$Valid Creature.Other+YouCtrl/Plus.1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Alliance — Whenever another creature you control enters, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature dies, create a 1/1 green and white Citizen creature token for each +1/+1 counter on it.
+SVar:TrigToken:DB$ Token | TokenAmount$ Y | TokenScript$ gw_1_1_citizen | TokenOwner$ You
+SVar:Y:TriggeredCard$CardCounters.P1P1
+Oracle:This creature enters with a number of +1/+1 counters on it equal to one plus the number of other creatures you control.\nAlliance — Whenever another creature you control enters, put a +1/+1 counter on this creature.\nWhen this creature dies, create a 1/1 green and white Citizen creature token for each +1/+1 counter on it.

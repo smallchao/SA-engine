@@ -1,0 +1,8 @@
+Name:Precognitive Perception
+ManaCost:3 U U
+Types:Instant
+A:SP$ Draw | NumCards$ 3 | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBScry | SpellDescription$ Draw three cards. Addendum — If you cast this spell during your main phase, instead scry 3, then draw three cards.
+SVar:DBScry:DB$ Scry | ScryNum$ 3 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 3 | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$IfCastInOwnMainPhase.1.0
+Oracle:Draw three cards.\nAddendum — If you cast this spell during your main phase, instead scry 3, then draw three cards.

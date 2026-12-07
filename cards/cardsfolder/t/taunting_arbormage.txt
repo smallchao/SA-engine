@@ -1,0 +1,9 @@
+Name:Taunting Arbormage
+ManaCost:2 G
+Types:Creature Elf Wizard
+PT:2/3
+K:Kicker:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+kicked | Execute$ TrigBlock | TriggerDescription$ When this creature enters, if it was kicked, all creatures able to block target creature this turn do so.
+SVar:TrigBlock:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | StackDescription$ None | SubAbility$ DBMustBlock
+SVar:DBMustBlock:DB$ MustBlock | Defined$ Valid Creature | DefinedAttacker$ ParentTarget | BlockAllDefined$ True
+Oracle:Kicker {3} (You may pay an additional {3} as you cast this spell.)\nWhen this creature enters, if it was kicked, all creatures able to block target creature this turn do so.

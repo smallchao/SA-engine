@@ -1,0 +1,8 @@
+Name:Crypt Incursion
+ManaCost:2 B
+Types:Instant
+A:SP$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Creature.TargetedPlayerOwn | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBGain | SpellDescription$ Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Times.3
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.

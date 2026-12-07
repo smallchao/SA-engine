@@ -1,0 +1,10 @@
+Name:Cinnamon, Seasoned Steed
+ManaCost:1
+Types:Legendary Artifact Creature Food Horse
+PT:1/1
+S:Mode$ Continuous | Affected$ Creature.Food+Other+YouCtrl | AddKeyword$ Horsemanship | Description$ Other Food creatures you control have horsemanship.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ At the beginning of your combat step, you may put a +1/+1 counter on target noncreature Food you control. If you do, it becomes a 0/0 Knight creature in addition to its other types.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Food.nonCreature+YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Animate | Defined$ Targeted | Power$ 0 | Toughness$ 0 | Types$ Creature,Knight | Duration$ Permanent
+A:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | Defined$ You | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+Oracle:Other Food creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)\nAt the beginning of your combat step, you may put a +1/+1 counter on target noncreature Food you control. If you do, it becomes a 0/0 Knight creature in addition to its other types.\n{2}, {T}, Sacrifice Cinnamon, Seasoned Steed: You gain 3 life.

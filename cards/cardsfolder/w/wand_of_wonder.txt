@@ -1,0 +1,13 @@
+Name:Wand of Wonder
+ManaCost:3 R
+Types:Artifact
+A:AB$ RollDice | Cost$ 4 T | Sides$ 20 | ResultSubAbilities$ 1-9:DB1,10-19:DB2,20:DB3 | SpellDescription$ Roll a d20. Each opponent exiles cards from the top of their library until they exile an instant or sorcery card, then shuffles the rest into their library. You may cast up to X instant and/or sorcery spells from among cards exiled this way without paying their mana costs.
+SVar:DB1:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SubAbility$ DBPlay1
+SVar:DB2:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SubAbility$ DBPlay2
+SVar:DB3:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SubAbility$ DBPlay3
+SVar:DBExile:DB$ DigUntil | Defined$ RememberedPlayer | Valid$ Instant,Sorcery | FoundDestination$ Exile | RevealedDestination$ Library | Shuffle$ True | RememberFound$ True
+SVar:DBPlay1:DB$ Play | Defined$ Remembered | Amount$ 1 | Optional$ True | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBPlay2:DB$ Play | Defined$ Remembered | Amount$ 2 | Optional$ True | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBPlay3:DB$ Play | Defined$ Remembered | Amount$ 3 | Optional$ True | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{4}, {T}: Roll a d20. Each opponent exiles cards from the top of their library until they exile an instant or sorcery card, then shuffles the rest into their library. You may cast up to X instant and/or sorcery spells from among cards exiled this way without paying their mana costs.\n1—9 | X is one.\n10—19 | X is two.\n20 | X is three.

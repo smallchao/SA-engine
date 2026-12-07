@@ -1,0 +1,11 @@
+Name:Nadier, Agent of the Duskenel
+ManaCost:5 B
+Types:Legendary Creature Elf Warrior
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a token you control leaves the battlefield, put a +1/+1 counter on Nadier.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Nadier leaves the battlefield, create a number of 1/1 green Elf Warrior creature tokens equal to its power.
+SVar:TrigToken:DB$ Token | TokenAmount$ XP | TokenScript$ g_1_1_elf_warrior | TokenOwner$ You
+SVar:XP:TriggeredCard$CardPower
+K:Partner
+Oracle:Whenever a token you control leaves the battlefield, put a +1/+1 counter on Nadier.\nWhen Nadier leaves the battlefield, create a number of 1/1 green Elf Warrior creature tokens equal to its power.\nPartner (You can have two commanders if both have partner.)

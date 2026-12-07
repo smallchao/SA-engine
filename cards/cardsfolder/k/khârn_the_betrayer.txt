@@ -1,0 +1,13 @@
+Name:Khârn the Betrayer
+ManaCost:3 R
+Types:Legendary Creature Astartes Berserker
+PT:5/1
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ Berzerker — Khârn the Betrayer attacks or blocks each combat if able.
+S:Mode$ MustBlock | ValidCreature$ Card.Self | Description$ Berzerker — Khârn the Betrayer attacks or blocks each combat if able.
+T:Mode$ ChangesController | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Sigil of Corruption — When you lose control of Khârn the Betrayer, draw two cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | PreventionEffect$ True | ReplaceWith$ DBGive | Description$ The Betrayer — If damage would be dealt to Khârn the Betrayer, prevent that damage and an opponent of your choice gains control of it.
+SVar:DBGive:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | RememberChosen$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Self | NewController$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Berzerker — Khârn the Betrayer attacks or blocks each combat if able.\nSigil of Corruption — When you lose control of Khârn the Betrayer, draw two cards.\nThe Betrayer — If damage would be dealt to Khârn the Betrayer, prevent that damage and an opponent of your choice gains control of it.

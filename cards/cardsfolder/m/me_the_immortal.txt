@@ -1,0 +1,13 @@
+Name:Me, the Immortal
+ManaCost:2 G U R
+Types:Legendary Creature Human Rogue
+PT:3/3
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of combat on your turn, put your choice of a +1/+1, first strike, vigilance, or menace counter on Me.
+SVar:TrigCharm:DB$ Charm | Choices$ DBP1,DBFirst,DBVig,DBMenace
+SVar:DBP1:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on Me.
+SVar:DBFirst:DB$ PutCounter | Defined$ Self | CounterType$ First Strike | CounterNum$ 1 | SpellDescription$ Put a first strike counter on Me.
+SVar:DBVig:DB$ PutCounter | Defined$ Self | CounterType$ Vigilance | CounterNum$ 1 | SpellDescription$ Put a vigilance counter on Me.
+SVar:DBMenace:DB$ PutCounter | Defined$ Self | CounterType$ Menace | CounterNum$ 1 | SpellDescription$ Put a menace counter on Me.
+S:Mode$ CountersRemain | ValidCard$ Card.Self | Description$ Counters remain on Me as it moves to any zone other than a player's hand or library.
+S:Mode$ AlternativeCost | ValidCard$ Card.Self | ValidSA$ Spell | EffectZone$ Graveyard | Cost$ 2 G U R Discard<2/Card> | Description$ You may cast this card from your graveyard by discarding two cards in addition to paying its other costs.
+Oracle:At the beginning of combat on your turn, put your choice of a +1/+1, first strike, vigilance, or menace counter on Me.\nCounters remain on Me as it moves to any zone other than a player's hand or library.\nYou may cast this card from your graveyard by discarding two cards in addition to paying its other costs.

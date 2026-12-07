@@ -1,0 +1,11 @@
+Name:Surtland Flinger
+ManaCost:3 R R
+Types:Creature Giant Berserker
+PT:4/6
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Giant, this creature deals twice that much damage instead.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Creature.Other/another creature> | Execute$ TrigDmg | TriggerDescription$ When you do, this creature deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Giant, this creature deals twice that much damage instead.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ Z
+SVar:Z:SVar$X/Plus.Y
+SVar:X:SacrificedLKI$CardPower
+SVar:Y:SacrificedLKI$Valid Card.Giant$CardPower
+Oracle:Whenever this creature attacks, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Giant, this creature deals twice that much damage instead.

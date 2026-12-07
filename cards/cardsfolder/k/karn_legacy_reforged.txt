@@ -1,0 +1,10 @@
+Name:Karn, Legacy Reforged
+ManaCost:5
+Types:Legendary Artifact Creature Golem
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | SetToughness$ X | CharacteristicDefining$ True | Description$ Karn's power and toughness are each equal to the greatest mana value among artifacts you control.
+SVar:X:Count$Valid Artifact.YouCtrl$GreatestCardManaCost
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ At the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end.
+SVar:TrigMana:DB$ Mana | Produced$ C | Amount$ Y | RestrictValid$ CantCastNonArtifactSpells | PersistentMana$ True
+SVar:Y:Count$Valid Artifact.YouCtrl
+Oracle:Karn's power and toughness are each equal to the greatest mana value among artifacts you control.\nAt the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end.

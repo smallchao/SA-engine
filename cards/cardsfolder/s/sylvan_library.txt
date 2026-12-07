@@ -1,0 +1,9 @@
+Name:Sylvan Library
+ManaCost:1 G
+Types:Enchantment
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.YouOwn+DrawnThisTurn | ChoiceZone$ Hand | Amount$ 2 | Mandatory$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | DefinedCards$ ChosenCard | Zone$ Hand | RepeatSubAbility$ DBPay
+SVar:DBPay:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | UnlessCost$ PayLife<4> | UnlessPayer$ You | UnlessSwitched$ False
+Oracle:At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.

@@ -1,0 +1,11 @@
+Name:Frodo, Sauron's Bane
+ManaCost:W
+Types:Legendary Creature Halfling Citizen
+PT:1/2
+A:AB$ Animate | Cost$ WB WB | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.Citizen | ConditionCompare$ GE1 | Types$ Halfling,Scout | RemoveCreatureTypes$ True | Power$ 2 | Toughness$ 3 | Keywords$ Lifelink | Duration$ Permanent | SpellDescription$ If Frodo is a Citizen, it becomes a Halfling Scout with base power and toughness 2/3 and lifelink.
+A:AB$ Animate | Cost$ B B B | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.Scout | ConditionCompare$ GE1 | Types$ Halfling,Rogue | RemoveCreatureTypes$ True | Triggers$ TrigBane | Duration$ Permanent | SpellDescription$ If Frodo is a Scout, it becomes a Halfling Rogue with "Whenever this creature deals combat damage to a player, that player loses the game if the Ring has tempted you four or more times this game. Otherwise, the Ring tempts you."
+SVar:TrigBane:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBLose | TriggerDescription$ Whenever this creature deals combat damage to a player, that player loses the game if the Ring has tempted you four or more times this game. Otherwise, the Ring tempts you.
+SVar:DBLose:DB$ LosesGame | Defined$ TriggeredTarget | ConditionCheckSVar$ Tempted | ConditionSVarCompare$ GE4 | SubAbility$ DBRing
+SVar:DBRing:DB$ RingTemptsYou | ConditionCheckSVar$ Tempted | ConditionSVarCompare$ LT4
+SVar:Tempted:PlayerCountPropertyYou$RingTemptedYou
+Oracle:{W/B}{W/B}: If Frodo is a Citizen, it becomes a Halfling Scout with base power and toughness 2/3 and lifelink.\n{B}{B}{B}: If Frodo is a Scout, it becomes a Halfling Rogue with "Whenever this creature deals combat damage to a player, that player loses the game if the Ring has tempted you four or more times this game. Otherwise, the Ring tempts you."

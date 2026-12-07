@@ -1,0 +1,11 @@
+Name:Sewer Nemesis
+ManaCost:3 B
+Types:Creature Horror
+PT:*/*
+K:ETBReplacement:Other:DBChoose
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player | SpellDescription$ As this creature enters, choose a player.
+S:Mode$ Continuous | Affected$ Card.Self | SetPower$ X | SetToughness$ X | CharacteristicDefining$ True | Description$ Sewer Nemesis's power and toughness are each equal to the number of cards in the chosen player's graveyard.
+SVar:X:Count$ValidGraveyard Card.ChosenCtrl
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Player.Chosen | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever the chosen player casts a spell, that player mills a card.
+SVar:TrigMill:DB$ Mill | Defined$ TriggeredActivator | NumCards$ 1
+Oracle:As this creature enters, choose a player.\nSewer Nemesis's power and toughness are each equal to the number of cards in the chosen player's graveyard.\nWhenever the chosen player casts a spell, that player mills a card.

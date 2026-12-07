@@ -1,0 +1,11 @@
+Name:Grilka, Widowed Warrior
+ManaCost:5 R
+Types:Legendary Creature Klingon Warrior
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When Grilka enters, gain control of target creature an opponent controls until end of turn. Untap it. Until end of turn, it gains trample, haste, and "Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens."
+SVar:TrigControl:DB$ GainControl | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | LoseControl$ EOT | Untap$ True | AddKWs$ Trample & Haste | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ GrilkaDmg
+SVar:GrilkaDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ GrilkaTreasure | TriggerDescription$ Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens.
+SVar:GrilkaTreasure:DB$ Token | TokenAmount$ GrilkaX | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+SVar:GrilkaX:TriggerCount$DamageAmount
+Oracle:When Grilka enters, gain control of target creature an opponent controls until end of turn. Untap it. Until end of turn, it gains trample, haste, and "Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens."

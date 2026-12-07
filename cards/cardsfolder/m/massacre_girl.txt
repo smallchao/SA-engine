@@ -1,0 +1,11 @@
+Name:Massacre Girl
+ManaCost:3 B B
+Types:Legendary Creature Human Assassin
+PT:4/4
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.Other | NumAtt$ -1 | NumDef$ -1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Triggers$ TrigDies
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | Execute$ TrigPumpAll | TriggerDescription$ Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.
+SVar:TrigPumpAll:DB$ PumpAll | ValidCards$ Creature.!namedMassacre_Girl | NumAtt$ -1 | NumDef$ -1
+Oracle:Menace\nWhen Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.

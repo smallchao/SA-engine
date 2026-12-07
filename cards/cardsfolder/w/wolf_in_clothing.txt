@@ -1,0 +1,9 @@
+Name:Wolf in _____ Clothing
+ManaCost:3 B
+Types:Creature Wolf Guest
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSticker | TriggerDescription$ When this creature enters, you may put a name sticker on it. When you do, up to X target creatures each get -1/-1 until end of turn, where X is the number of unique vowels on that sticker.
+SVar:TrigSticker:DB$ PutSticker | Defined$ Self | Kind$ Name | Optional$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionCheckSVar$ StickersPlaced | ConditionSVarCompare$ GE1 | Execute$ DBPump | TriggerDescription$ When you do, up to X target creatures each get -1/-1 until end of turn, where X is the number of unique vowels on that sticker.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ StickerUniqueVowels | NumAtt$ -1 | NumDef$ -1
+Oracle:When this creature enters, you may put a name sticker on it. When you do, up to X target creatures each get -1/-1 until end of turn, where X is the number of unique vowels on that sticker. (The vowels are A, E, I, O, U, and Y.)

@@ -1,0 +1,12 @@
+Name:Icatian Moneychanger
+ManaCost:W
+Types:Creature Human
+PT:0/2
+K:etbCounter:CREDIT:3:no Condition:This creature enters with three credit counters on it.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals 3 damage to you.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a credit counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CREDIT | CounterNum$ 1
+A:AB$ GainLife | Cost$ Sac<1/CARDNAME> | LifeAmount$ X | ActivationPhases$ Upkeep | PlayerTurn$ True | SpellDescription$ You gain 1 life for each credit counter on this creature. Activate only during your upkeep.
+SVar:X:Count$CardCounters.CREDIT
+Oracle:This creature enters with three credit counters on it.\nWhen this creature enters, it deals 3 damage to you.\nAt the beginning of your upkeep, put a credit counter on this creature.\nSacrifice this creature: You gain 1 life for each credit counter on this creature. Activate only during your upkeep.

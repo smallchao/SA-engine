@@ -1,0 +1,12 @@
+Name:Moonstone Harbinger
+ManaCost:2 B
+Types:Creature Bat Warrior
+PT:1/3
+K:Flying
+K:Deathtouch
+T:Mode$ LifeGained | ValidPlayer$ You | PlayerTurn$ True | ActivationLimit$ 1 | CheckSVar$ Lost | SVarCompare$ EQ0 | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.
+T:Mode$ LifeLost | ValidPlayer$ You | PlayerTurn$ True | ActivationLimit$ 1 | CheckSVar$ Gained | SVarCompare$ EQ0 | TriggerZones$ Battlefield | Execute$ TrigPump | Secondary$ True | TriggerDescription$ Whenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Bat.YouCtrl | NumAtt$ +1 | KW$ Deathtouch
+SVar:Lost:Count$LifeYouLostThisTurn
+SVar:Gained:Count$LifeYouGainedThisTurn
+Oracle:Flying, deathtouch\nWhenever you gain or lose life during your turn, Bats you control get +1/+0 and gain deathtouch until end of turn. This ability triggers only once each turn.

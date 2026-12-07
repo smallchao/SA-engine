@@ -1,0 +1,9 @@
+Name:Chaos Is My Plaything
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigExile | TriggerDescription$ When you set this scheme in motion, for each opponent, exile target permanent that player controls. Then each player reveals cards from the top of their library until they reveal a permanent card, puts it onto the battlefield, and puts the rest on the bottom of their library in a random order.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.OppCtrl | TargetMin$ OppCount | TargetMax$ OppCount | TargetsWithDifferentControllers$ True | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBRepeat
+SVar:OppCount:PlayerCountOpponents$Amount
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ Remembered | Valid$ Permanent | FoundDestination$ Battlefield | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True
+Oracle:When you set this scheme in motion, for each opponent, exile target permanent that player controls. Then each player reveals cards from the top of their library until they reveal a permanent card, puts it onto the battlefield, and puts the rest on the bottom of their library in a random order.

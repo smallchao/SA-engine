@@ -1,0 +1,10 @@
+Name:Everybody Lives!
+ManaCost:1 W
+Types:Instant
+A:SP$ PumpAll | ValidCards$ Creature | KW$ Hexproof & Indestructible | SubAbility$ DBPlayers | SpellDescription$ All creatures gain hexproof and indestructible until end of turn. Players gain hexproof until end of turn. Players can't lose life this turn and players can't lose the game or win the game this turn.
+SVar:DBPlayers:DB$ Effect | StaticAbilities$ PlayerHexproof,NoLoseLife | ReplacementEffects$ RNoLose,RNoWin | Duration$ UntilEndOfTurn
+SVar:PlayerHexproof:Mode$ Continuous | Affected$ Player | AddKeyword$ Hexproof | Description$ Players have hexproof.
+SVar:NoLoseLife:Mode$ CantLoseLife | ValidPlayer$ Player | Description$ Players can't lose life.
+SVar:RNoLose:Event$ GameLoss | ValidPlayer$ Player | Layer$ CantHappen | Description$ Players can't lose the game.
+SVar:RNoWin:Event$ GameWin | ValidPlayer$ Player | Layer$ CantHappen | Description$ Players can't win the game.
+Oracle:All creatures gain hexproof and indestructible until end of turn. Players gain hexproof until end of turn. Players can't lose life this turn and players can't lose the game or win the game this turn.

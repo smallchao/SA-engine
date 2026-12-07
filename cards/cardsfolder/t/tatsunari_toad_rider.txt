@@ -1,0 +1,10 @@
+Name:Tatsunari, Toad Rider
+ManaCost:2 B
+Types:Legendary Creature Human Ninja
+PT:3/3
+T:Mode$ SpellCast | ValidCard$ Enchantment | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.YouCtrl+namedKeimi | PresentCompare$ EQ0 | Execute$ TrigToken | TriggerDescription$ Whenever you cast an enchantment spell, if you don't control a creature named Keimi, create Keimi, a legendary 3/3 black and green Frog creature token with "Whenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life."
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_3_3_frog_legendary_keimi | TokenOwner$ You
+A:AB$ Effect | Cost$ 1 G/U | ValidTgts$ Frog.YouCtrl | TgtPrompt$ Select target Frog you control | RememberObjects$ Targeted | StaticAbilities$ STEvade | SubAbility$ DBSelf | SpellDescription$ Tatsunari and target Frog you control can't be blocked this turn except by creatures with flying or reach.
+SVar:DBSelf:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STEvade
+SVar:STEvade:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.withoutFlying+withoutReach | EffectZone$ Command | Description$ Tatsunari and target Frog you control can't be blocked this turn except by creatures with flying or reach.
+Oracle:Whenever you cast an enchantment spell, if you don't control a creature named Keimi, create Keimi, a legendary 3/3 black and green Frog creature token with "Whenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life."\n{1}{G/U}: Tatsunari and target Frog you control can't be blocked this turn except by creatures with flying or reach.

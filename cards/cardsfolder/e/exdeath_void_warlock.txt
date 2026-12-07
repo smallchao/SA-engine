@@ -1,0 +1,21 @@
+Name:Exdeath, Void Warlock
+ManaCost:1 B G
+Types:Legendary Creature Spirit Warlock
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When Exdeath enters, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE6 | Execute$ TrigTransform | TriggerDescription$ At the beginning of your end step, if there are six or more permanent cards in your graveyard, transform Exdeath.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+SVar:X:Count$ValidGraveyard Permanent.YouOwn
+AlternateMode:DoubleFaced
+Oracle:When Exdeath enters, you gain 3 life.\nAt the beginning of your end step, if there are six or more permanent cards in your graveyard, transform Exdeath.
+ALTERNATE
+Name:Neo Exdeath, Dimension's End
+ManaCost:no cost
+Types:Legendary Creature Spirit Avatar
+Colors:black,green
+PT:*/3
+K:Trample
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Neo Exdeath's power is equal to the number of permanent cards in your graveyard.
+SVar:X:Count$ValidGraveyard Permanent.YouOwn
+Oracle:Trample\nNeo Exdeath's power is equal to the number of permanent cards in your graveyard.

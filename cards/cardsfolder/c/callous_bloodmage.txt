@@ -1,0 +1,11 @@
+Name:Callous Bloodmage
+ManaCost:2 B
+Types:Creature Vampire Warlock
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one — • Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life." • You draw a card and you lose 1 life. • Exile target player's graveyard.
+SVar:TrigCharm:DB$ Charm | Choices$ DBToken,DBDraw,DBExile
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_pest_dies_gain_life | TokenOwner$ You | SpellDescription$ Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:DBExile:DB$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | Defined$ Targeted | SpellDescription$ Exile target player's graveyard.
+Oracle:When this creature enters, choose one —\n• Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."\n• You draw a card and you lose 1 life.\n• Exile target player's graveyard.

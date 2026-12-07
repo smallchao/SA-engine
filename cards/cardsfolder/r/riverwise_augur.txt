@@ -1,0 +1,8 @@
+Name:Riverwise Augur
+ManaCost:3 U
+Types:Creature Merfolk Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.
+SVar:TrigDraw:DB$ Draw | NumCards$ 3 | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 2 | Hidden$ True | Chooser$ You | Mandatory$ True
+Oracle:When this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.

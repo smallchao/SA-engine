@@ -1,0 +1,14 @@
+Name:Depth Defiler
+ManaCost:3 U U
+Types:Creature Eldrazi
+Colors:colorless
+PT:3/5
+K:Devoid
+K:Kicker:C
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigCharm | TriggerDescription$ When you cast this spell, choose one. If it was kicked, choose both instead.
+SVar:TrigCharm:DB$ Charm | Choices$ DBBounce,DBDraw | CharmNum$ X | MinCharmNum$ X
+SVar:X:Count$Kicked.2.1
+SVar:DBBounce:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return target creature to its owner's hand.
+SVar:DBDraw:DB$ Draw | ValidTgts$ Player | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Target player draws two cards, then discards a card.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Devoid (This card has no color.)\nKicker {C} (You may pay an additional {C} as you cast this spell.)\nWhen you cast this spell, choose one. If it was kicked, choose both instead.\n• Return target creature to its owner's hand.\n• Target player draws two cards, then discards a card.

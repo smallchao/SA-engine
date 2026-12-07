@@ -1,0 +1,10 @@
+Name:Cabal Therapist
+ManaCost:B
+Types:Creature Horror
+PT:1/1
+K:Menace
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your first main phase, you may sacrifice a creature. When you do, choose a nonland card name, then target player reveals their hand and discards all cards with that name.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Creature> | Execute$ TrigName | TriggerDescription$ When you do, choose a nonland card name, then target player reveals their hand and discards all cards with that name.
+SVar:TrigName:DB$ NameCard | Defined$ You | ValidCards$ Card.nonLand | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | Mode$ RevealDiscardAll | DiscardValid$ Card.NamedCard
+Oracle:Menace\nAt the beginning of your first main phase, you may sacrifice a creature. When you do, choose a nonland card name, then target player reveals their hand and discards all cards with that name.

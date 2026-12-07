@@ -1,0 +1,15 @@
+Name:Gutmorn, Pactbound Servant
+ManaCost:2 B
+Types:Legendary Creature Demon
+PT:1/3
+K:Flying
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When Gutmorn, Pactbound Servant enters the battlefield, each player discards a nonland card.
+SVar:TrigDiscard:DB$ Discard | Defined$ Player | Mode$ TgtChoose | DiscardValid$ Card.nonLand | NumCards$ 1
+T:Mode$ Discarded | ValidCard$ Card | ValidPlayer$ Player | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever a player discards a card during your turn, they choose another player. That player conjures a duplicate of that card into their hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:TrigChoose:DB$ ChoosePlayer | Defined$ TriggeredPlayer | Choices$ Player.OpponentOf TriggeredPlayer | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ TriggeredCard | Defined$ ChosenPlayer | Zone$ Hand | RememberMade$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | staticAbilities$ STAnyColor | SubAbility$ DBCleanup
+SVar:STAnyColor:Mode$ Continuous | Affected$ Card.Self | AffectedZone$ Hand | MayPlay$ True | MayPlayIgnoreColor$ True | Description$ You may spend mana as though it were mana of any color to cast this spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, deathtouch\nWhen Gutmorn, Pactbound Servant enters the battlefield, each player discards a nonland card.\nWhenever a player discards a card during your turn, they choose another player. That player conjures a duplicate of that card into their hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

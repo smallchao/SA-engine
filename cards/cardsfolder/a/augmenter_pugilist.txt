@@ -1,0 +1,16 @@
+Name:Augmenter Pugilist
+ManaCost:1 G G
+Types:Creature Troll Druid
+PT:3/3
+K:Trample
+S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Land.YouCtrl | PresentCompare$ GE8 | AddPower$ 5 | AddToughness$ 5 | Description$ As long as you control eight or more lands, this creature gets +5/+5.
+AlternateMode:Modal
+Oracle:Trample\nAs long as you control eight or more lands, this creature gets +5/+5.
+ALTERNATE
+Name:Echoing Equation
+ManaCost:3 U U
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBRepeat | SpellDescription$ Choose target creature you control. Each other creature you control becomes a copy of it until end of turn, except those creatures aren't legendary.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Creature.YouCtrl+!targetedBy | RepeatSubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ ParentTarget | CloneTarget$ Remembered | NonLegendary$ True | Duration$ UntilEndOfTurn
+Oracle:Choose target creature you control. Each other creature you control becomes a copy of it until end of turn, except those creatures aren't legendary.

@@ -1,0 +1,9 @@
+Name:Matsu-Tribe Sniper
+ManaCost:1 G
+Types:Creature Snake Warrior Archer
+PT:1/1
+A:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.withFlying | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to target creature with flying.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever this creature deals damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.
+SVar:TrigTap:DB$ Tap | Defined$ TriggeredTarget | SubAbility$ DBFreeze
+SVar:DBFreeze:DB$ Pump | Defined$ TriggeredTarget | KW$ HIDDEN This card doesn't untap during your next untap step.
+Oracle:{T}: This creature deals 1 damage to target creature with flying.\nWhenever this creature deals damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.

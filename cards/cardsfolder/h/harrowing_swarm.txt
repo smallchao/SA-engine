@@ -1,0 +1,9 @@
+Name:Harrowing Swarm
+ManaCost:1 G
+Types:Sorcery
+A:SP$ ManifestDread | SubAbility$ DBAnimate | SpellDescription$ Manifest dread. Then each face-down creature you control gains "This permanent costs {2} less to turn face up" and "When this permanent is turned face up, if it's a creature, put a +1/+1 counter on it."
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Creature.faceDown+YouCtrl | staticAbilities$ STUnmorph | Triggers$ TrigUp | Duration$ Permanent
+SVar:STUnmorph:Mode$ ReduceCost | ValidCard$ Card.Self | ValidSpell$ Static.isTurnFaceUp | Amount$ 2 | Description$ This permanent costs {2} less to turn face up.
+SVar:TrigUp:Mode$ TurnFaceUp | ValidCard$ Card.Self | IsPresent$ Card.Self+Creature | Execute$ DBCounter | TriggerDescription$ When this permanent is turned face up, if it's a creature, put a +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Manifest dread. Then each face-down creature you control gains "This permanent costs {2} less to turn face up" and "When this permanent is turned face up, if it's a creature, put a +1/+1 counter on it."

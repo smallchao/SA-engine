@@ -1,0 +1,8 @@
+Name:Extract a Confession
+ManaCost:1 B
+Types:Sorcery
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ CollectEvidence<6> | Description$ As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)
+A:SP$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | Condition$ OptionalCost | ConditionOptionalPaid$ False | SubAbility$ DBEvidence | SpellDescription$ Each opponent sacrifices a creature of their choice. If evidence was collected, instead each opponent sacrifices a creature with the greatest power among creatures they control.
+SVar:DBEvidence:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSacGreatest | Condition$ OptionalCost | ConditionOptionalPaid$ True
+SVar:DBSacGreatest:DB$ Sacrifice | Defined$ Player.IsRemembered | SacValid$ Creature.greatestPowerControlledByRemembered
+Oracle:As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)\nEach opponent sacrifices a creature of their choice. If evidence was collected, instead each opponent sacrifices a creature with the greatest power among creatures they control.

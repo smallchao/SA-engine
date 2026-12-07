@@ -1,0 +1,10 @@
+Name:Fire Nation Salvagers
+ManaCost:3 B B
+Types:Creature Human Soldier
+PT:3/3
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put a +1/+1 counter on target creature or Vehicle you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl,Vehicle.YouCtrl | TgtPrompt$ Select target creature or Vehicle you control | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl+HasCounters | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigReanimate | TriggerDescription$ Whenever one or more creatures you control with counters on them deal combat damage to a player, put target creature or Vehicle card from that player's graveyard onto the battlefield under your control.
+SVar:TrigReanimate:DB$ ChangeZone | ValidTgts$ Creature.OwnedBy TriggeredTarget,Vehicle.OwnedBy TriggeredTarget | TgtPrompt$ Select target creature or Vehicle card in that player's graveyard | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+Oracle:Menace\nWhen this creature enters, put a +1/+1 counter on target creature or Vehicle you control.\nWhenever one or more creatures you control with counters on them deal combat damage to a player, put target creature or Vehicle card from that player's graveyard onto the battlefield under your control.

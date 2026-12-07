@@ -1,0 +1,10 @@
+Name:Ral Zarek
+ManaCost:2 U R
+Types:Legendary Planeswalker Ral
+Loyalty:4
+A:AB$ Tap | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent | TgtPrompt$ Select target permanent to tap | SubAbility$ DBUntap | SpellDescription$ Tap target permanent, then untap another target permanent.
+SVar:DBUntap:DB$ Untap | ValidTgts$ Permanent | TargetUnique$ True | TgtPrompt$ Select another target permanent to untap
+A:AB$ DealDamage | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 3 | SpellDescription$ CARDNAME deals 3 damage to any target.
+A:AB$ FlipCoin | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Ultimate$ True | NoCall$ True | Amount$ 5 | HeadsSubAbility$ DBTurn | SpellDescription$ Flip five coins. Take an extra turn after this one for each coin that comes up heads.
+SVar:DBTurn:DB$ AddTurn | NumTurns$ X
+Oracle:[+1]: Tap target permanent, then untap another target permanent.\n[−2]: Ral Zarek deals 3 damage to any target.\n[−7]: Flip five coins. Take an extra turn after this one for each coin that comes up heads.

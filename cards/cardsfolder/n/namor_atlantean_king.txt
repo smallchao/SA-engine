@@ -1,0 +1,10 @@
+Name:Namor, Atlantean King
+ManaCost:1 W U
+Types:Legendary Creature Mutant Merfolk Noble
+PT:2/2
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you cast a noncreature spell, create a 1/1 blue Merfolk creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_merfolk | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player.hasMoreLife | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever Namor attacks a player who has more life than you, other creatures you control attacking that player get +2/+0 until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl+Other+attacking Player.hasMoreLife | NumAtt$ +2
+Oracle:Flying\nWhenever you cast a noncreature spell, create a 1/1 blue Merfolk creature token.\nWhenever Namor attacks a player who has more life than you, other creatures you control attacking that player get +2/+0 until end of turn.

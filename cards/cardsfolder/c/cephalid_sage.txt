@@ -1,0 +1,10 @@
+Name:Cephalid Sage
+ManaCost:3 U
+Types:Creature Octopus
+PT:2/3
+S:Mode$ Continuous | Affected$ Card.Self | AddTrigger$ TrigDraw | CheckSVar$ Y | SVarCompare$ GE7 | Description$ Threshold — As long as there are seven or more cards in your graveyard, this creature has "When this creature enters, draw three cards, then discard two cards."
+SVar:TrigDraw:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature enters, draw three cards, then discard two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose
+SVar:Y:Count$ValidGraveyard Card.YouOwn
+Oracle:Threshold — As long as there are seven or more cards in your graveyard, this creature has "When this creature enters, draw three cards, then discard two cards."

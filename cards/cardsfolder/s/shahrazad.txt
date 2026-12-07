@@ -1,0 +1,10 @@
+Name:Shahrazad
+ManaCost:W W
+Types:Sorcery
+A:SP$ Subgame | RememberPlayers$ NotWin | SubAbility$ DBLose | SpellDescription$ Players play a Magic subgame, using their libraries as their decks. Each player who doesn't win the subgame loses half their life, rounded up.
+SVar:DBLose:DB$ RepeatEach | RepeatPlayers$ Remembered | RepeatSubAbility$ DBHalf | SubAbility$ DBClean
+SVar:DBHalf:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X
+SVar:X1:PlayerCountRemembered$LifeTotal
+SVar:X:SVar$X1/HalfUp
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Players play a Magic subgame, using their libraries as their decks. Each player who doesn't win the subgame loses half their life, rounded up.

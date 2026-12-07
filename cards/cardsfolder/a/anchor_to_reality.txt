@@ -1,0 +1,11 @@
+Name:Anchor to Reality
+ManaCost:2 U U
+Types:Sorcery
+S:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Spell | Cost$ Sac<1/Artifact;Creature/artifact or creature> | EffectZone$ All | Description$ As an additional cost to cast this spell, sacrifice an artifact or creature.
+A:SP$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Equipment,Vehicle | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBScry | SpellDescription$ Search your library for an Equipment or Vehicle card, put that card onto the battlefield, then shuffle. If it has mana value less than the sacrificed permanent's mana value, scry 2.
+SVar:DBScry:DB$ Scry | ScryNum$ 2 | ConditionCheckSVar$ Less | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Less:Count$Compare Got LTSac.1.0
+SVar:Got:RememberedLKI$CardManaCost
+SVar:Sac:SacrificedLKI$CardManaCost
+Oracle:As an additional cost to cast this spell, sacrifice an artifact or creature.\nSearch your library for an Equipment or Vehicle card, put that card onto the battlefield, then shuffle. If it has mana value less than the sacrificed permanent's mana value, scry 2.

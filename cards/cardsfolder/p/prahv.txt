@@ -1,0 +1,11 @@
+Name:Prahv
+ManaCost:no cost
+Types:Plane Ravnica
+S:Mode$ CantAttack | ValidCard$ Creature.YouCtrl | EffectZone$ Command | CheckSVar$ Cast | SVarCompare$ GE1 | Description$ If you cast a spell this turn, you can't attack with creatures.
+S:Mode$ CantBeCast | ValidCard$ Card | Caster$ You | EffectZone$ Command | CheckSVar$ Attacked | SVarCompare$ GE1 | Description$ If you attacked with creatures this turn, you can't cast spells.
+SVar:Cast:Count$ThisTurnCast_Card.YouCtrl
+SVar:Attacked:Count$CreaturesAttackedThisTurn Creature.YouCtrl
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ RolledChaos | TriggerDescription$ Whenever chaos ensues, you gain life equal to the number of cards in your hand.
+SVar:RolledChaos:DB$ GainLife | Defined$ You | LifeAmount$ Hand
+SVar:Hand:Count$ValidHand Card.YouOwn
+Oracle:If you cast a spell this turn, you can't attack with creatures.\nIf you attacked with creatures this turn, you can't cast spells.\nWhenever chaos ensues, you gain life equal to the number of cards in your hand.

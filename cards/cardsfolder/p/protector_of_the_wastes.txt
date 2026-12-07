@@ -1,0 +1,10 @@
+Name:Protector of the Wastes
+ManaCost:4 W W
+Types:Creature Dragon
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters or becomes monstrous, exile up to two target artifacts and/or enchantments controlled by different players.
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigExile | Secondary$ True | TriggerDescription$ When this creature enters or becomes monstrous, exile up to two target artifacts and/or enchantments controlled by different players.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Artifact,Enchantment | TargetMin$ 0 | TargetMax$ 2 | TargetsWithDifferentControllers$ True | TgtPrompt$ Select up to two target artifacts and/or enchantments controlled by different players | Origin$ Battlefield | Destination$ Exile
+A:AB$ PutCounter | Cost$ 4 W | Monstrosity$ 3 | SpellDescription$ Monstrosity 3.
+Oracle:Flying\nWhen this creature enters or becomes monstrous, exile up to two target artifacts and/or enchantments controlled by different players.\n{4}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)

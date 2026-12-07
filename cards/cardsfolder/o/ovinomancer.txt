@@ -1,0 +1,9 @@
+Name:Ovinomancer
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:0/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, sacrifice it unless you return three basic lands you control to their owner's hand.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | UnlessCost$ Return<3/Land.Basic> | UnlessPayer$ You
+A:AB$ Destroy | Cost$ T Return<1/CARDNAME> | ValidTgts$ Creature | TgtPrompt$ Select target creature | NoRegen$ True | SubAbility$ DBSheep | SpellDescription$ Destroy target creature. It can't be regenerated. That creature's controller creates a 0/1 green Sheep creature token.
+SVar:DBSheep:DB$ Token | TokenAmount$ 1 | TokenScript$ g_0_1_sheep | TokenOwner$ TargetedController
+Oracle:When this creature enters, sacrifice it unless you return three basic lands you control to their owner's hand.\n{T}, Return this creature to its owner's hand: Destroy target creature. It can't be regenerated. That creature's controller creates a 0/1 green Sheep creature token.

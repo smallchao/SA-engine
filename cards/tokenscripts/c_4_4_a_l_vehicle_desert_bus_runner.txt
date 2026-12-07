@@ -1,0 +1,12 @@
+Name:Desert Vehicle Token
+ManaCost:no cost
+Types:Artifact Land Vehicle Desert
+PT:4/4
+K:Crew:2
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+T:Mode$ Taps | ValidCard$ Card.Self,Gamer.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigHour | TriggerDescription$ Whenever this token or a Gamer you control becomes tapped, remove an hour counter from this token. Then if it has no hour counters on it, each opponent loses 1 life, you gain 1 life, and put eight hour counters on this token.
+SVar:TrigHour:DB$ RemoveCounter | Defined$ Self | CounterType$ HOUR | CounterNum$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | ConditionPresent$ Card.Self+counters_EQ0_HOUR | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | ConditionPresent$ Card.Self+counters_EQ0_HOUR | SubAbility$ DBRefill
+SVar:DBRefill:DB$ PutCounter | Defined$ Self | CounterType$ HOUR | CounterNum$ 8 | ConditionPresent$ Card.Self+counters_EQ0_HOUR
+Oracle:Crew 2\n{T}: Add {C}.\nWhenever this token or a Gamer you control becomes tapped, remove an hour counter from this token. Then if it has no hour counters on it, each opponent loses 1 life, you gain 1 life, and put eight hour counters on this token.

@@ -1,0 +1,12 @@
+Name:Bright-Palm, Soul Awakener
+ManaCost:1 R G W
+Types:Legendary Creature Fox Shaman
+PT:4/3
+K:Backup:1:DBGrant
+SVar:DBGrant:DB$ Animate | Triggers$ TrigGrant | Duration$ UntilEndOfTurn
+SVar:TrigGrant:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDouble | TriggerDescription$ Whenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ Whenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.
+SVar:TrigDouble:DB$ MultiplyCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | SubAbility$ DBUnblock
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCantBlock | Duration$ UntilEndOfTurn
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature.powerLE2 | Description$ That creature can't be blocked by creatures with power 2 or less this turn.
+Oracle:Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.

@@ -1,0 +1,10 @@
+Name:Quicksilver Behemoth
+ManaCost:6 U
+Types:Creature Beast
+PT:4/5
+K:Affinity:Artifact
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelay | Secondary$ True | TriggerDescription$ When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Self | Execute$ DBBounce | TriggerDescription$ Return it to its owner's hand at end of combat.
+SVar:DBBounce:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Hand
+Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)

@@ -1,0 +1,8 @@
+Name:Rise from the Wreck
+ManaCost:2 G
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBMount | SpellDescription$ Return up to one target creature card, up to one target Mount card, up to one target Vehicle card, and up to one target creature card with no abilities from your graveyard to your hand.
+SVar:DBMount:DB$ ChangeZone | ValidTgts$ Mount.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Mount card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBVehicle
+SVar:DBVehicle:DB$ ChangeZone | ValidTgts$ Vehicle.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Vehicle card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBBlank
+SVar:DBBlank:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+NoAbilities | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature card with no abilities in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:Return up to one target creature card, up to one target Mount card, up to one target Vehicle card, and up to one target creature card with no abilities from your graveyard to your hand.

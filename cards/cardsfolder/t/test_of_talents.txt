@@ -1,0 +1,11 @@
+Name:Test of Talents
+ManaCost:1 U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Instant,Sorcery | TgtPrompt$ Select target instant or sorcery spell | SubAbility$ DBHand | SpellDescription$ Counter target instant or sorcery spell. Search its controller's graveyard, hand, and library for any number of cards with the same name as that spell and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+SVar:DBHand:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | Hidden$ True | DefinedPlayer$ TargetedController | Chooser$ You | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ 99 | RememberChanged$ True | SubAbility$ DBOther
+SVar:DBOther:DB$ ChangeZone | Origin$ Graveyard,Library | Destination$ Exile | DefinedPlayer$ TargetedController | Chooser$ You | ChangeType$ Card.sharesNameWith Targeted | ChangeNum$ 99 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedController | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ TargetedController | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Counter target instant or sorcery spell. Search its controller's graveyard, hand, and library for any number of cards with the same name as that spell and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.

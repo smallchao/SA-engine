@@ -1,0 +1,10 @@
+Name:Exquisite Archangel
+ManaCost:5 W W
+Types:Creature Angel
+PT:5/5
+K:Flying
+R:Event$ GameLoss | ValidPlayer$ You | ReplaceWith$ ExileSelf | Description$ If you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.
+SVar:ExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$YourStartingLife
+Oracle:Flying\nIf you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.

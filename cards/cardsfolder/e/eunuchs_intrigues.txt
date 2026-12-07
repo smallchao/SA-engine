@@ -1,0 +1,7 @@
+Name:Eunuchs' Intrigues
+ManaCost:2 R
+Types:Sorcery
+A:SP$ ChooseCard | ValidTgts$ Opponent | Defined$ Targeted | Choices$ Creature | TargetControls$ True | ChoiceZone$ Battlefield | Mandatory$ True | SubAbility$ DBEffect | SpellDescription$ Target opponent chooses a creature they control. Other creatures they control can't block this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted & ChosenCard | StaticAbilities$ STCantBlock | Duration$ UntilEndOfTurn
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Creature.ControlledBy Player.IsRemembered+!IsRemembered | EffectZone$ Command | Description$ Other creatures they control can't block this turn.
+Oracle:Target opponent chooses a creature they control. Other creatures they control can't block this turn.

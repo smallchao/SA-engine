@@ -1,0 +1,8 @@
+Name:Wishing Well
+ManaCost:3 U
+Types:Artifact
+A:AB$ PutCounter | Cost$ T | Defined$ Self | CounterType$ COIN | CounterNum$ 1 | SorcerySpeed$ True | SubAbility$ DBImm | SpellDescription$ Put a coin counter on this artifact. When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery.
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigPlay | TriggerDescription$ When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+SVar:TrigPlay:DB$ Play | ValidTgts$ Instant.YouOwn+cmcEQX,Sorcery.YouOwn+cmcEQX | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card with mana value equal to the number of coin counters on this artifact in your graveyard | WithoutManaCost$ True | Optional$ True | ReplaceGraveyard$ Exile
+SVar:X:Count$CardCounters.COIN
+Oracle:{T}: Put a coin counter on this artifact. When you do, you may cast target instant or sorcery card with mana value equal to the number of coin counters on this artifact from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery.

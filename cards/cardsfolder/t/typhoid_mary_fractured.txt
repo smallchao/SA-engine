@@ -1,0 +1,12 @@
+Name:Typhoid Mary, Fractured
+ManaCost:1 B R
+Types:Legendary Creature Mutant Villain
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever Typhoid Mary attacks, choose one at random. If you discarded a card this turn, you choose one instead.
+SVar:TrigCharm:DB$ Charm | Choices$ DBTreasure,DBDraw,DBDrain | Random$ Compare | RandomCompareSVar$ X | RandomCompare$ EQ0
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Mary — Create a Treasure token.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Typhoid Mary — Draw a card.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain | SpellDescription$ Bloody Mary — Each opponent loses 2 life and you gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:X:PlayerCountPropertyYou$CardsDiscardedThisTurn
+Oracle:Whenever Typhoid Mary attacks, choose one at random. If you discarded a card this turn, you choose one instead.\n• Mary — Create a Treasure token.\n• Typhoid Mary — Draw a card.\n• Bloody Mary — Each opponent loses 2 life and you gain 2 life.

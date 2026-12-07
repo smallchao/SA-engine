@@ -1,0 +1,10 @@
+Name:Justice, Vance Astrovik
+ManaCost:2 U
+Types:Legendary Creature Mutant Hero
+PT:2/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+nonToken | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target nonland, nontoken permanent | Origin$ Battlefield | Destination$ Hand
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Hand | ValidCard$ Permanent.nonLand+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Flying\nWhen Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.\nWhenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.

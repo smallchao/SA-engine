@@ -1,0 +1,12 @@
+Name:Midnight Oil
+ManaCost:2 B B
+Types:Enchantment
+K:etbCounter:HOUR:7
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your draw step, draw an additional card and remove two hour counters from this enchantment.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ HOUR | CounterNum$ 2
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Y | Description$ Your maximum hand size is equal to the number of hour counters on this enchantment.
+SVar:Y:Count$CardCounters.HOUR
+T:Mode$ Discarded | ValidPlayer$ You | ValidCard$ Card | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever you discard a card, you lose 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:This enchantment enters with seven hour counters on it.\nAt the beginning of your draw step, draw an additional card and remove two hour counters from this enchantment.\nYour maximum hand size is equal to the number of hour counters on this enchantment.\nWhenever you discard a card, you lose 1 life.

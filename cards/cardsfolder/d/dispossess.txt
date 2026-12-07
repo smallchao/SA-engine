@@ -1,0 +1,7 @@
+Name:Dispossess
+ManaCost:2 B
+Types:Sorcery
+A:SP$ NameCard | Defined$ You | ValidCards$ Artifact | SubAbility$ DBSearch | SpellDescription$ Choose an artifact card name. Search target opponent's graveyard, hand, and library for any number of cards with the chosen name and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 99 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted
+Oracle:Choose an artifact card name. Search target opponent's graveyard, hand, and library for any number of cards with the chosen name and exile them. Then that player shuffles.

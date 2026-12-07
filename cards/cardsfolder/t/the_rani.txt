@@ -1,0 +1,10 @@
+Name:The Rani
+ManaCost:1 U B R
+Types:Legendary Creature Time Lord Scientist
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAura | TriggerDescription$ Whenever The Rani enters or attacks, create a red Aura enchantment token named Mark of the Rani attached to another target creature. That token has enchant creature and "Enchanted creature gets +2/+2 and is goaded."
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigAura | Secondary$ True | TriggerDescription$ Whenever The Rani enters or attacks, create a red Aura enchantment token named Mark of the Rani attached to another target creature. That token has enchant creature and "Enchanted creature gets +2/+2 and is goaded."
+SVar:TrigAura:DB$ Token | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | TokenAmount$ 1 | TokenScript$ r_aura_mark_of_the_rani_goad | TokenOwner$ You | AttachedTo$ Targeted
+T:Mode$ DamageDone | ValidSource$ Creature.IsGoaded | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigInvestigate | TriggerDescription$ Whenever a goaded creature deals combat damage to one of your opponents, investigate.
+SVar:TrigInvestigate:DB$ Investigate
+Oracle:Whenever The Rani enters or attacks, create a red Aura enchantment token named Mark of the Rani attached to another target creature. That token has enchant creature and "Enchanted creature gets +2/+2 and is goaded."\nWhenever a goaded creature deals combat damage to one of your opponents, investigate.

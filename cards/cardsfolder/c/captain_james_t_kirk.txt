@@ -1,0 +1,14 @@
+Name:Captain James T. Kirk
+ManaCost:2 R
+Types:Legendary Creature Human Officer
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever Captain Kirk enters or attacks, choose one. If you have no cards in hand, choose one or more instead.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCharm | Secondary$ True | TriggerDescription$ Whenever Captain Kirk enters or attacks, choose one. If you have no cards in hand, choose one or more instead.
+SVar:TrigCharm:DB$ Charm | Choices$ DBLoot,DBToken,DBPump | CharmNum$ X | MinCharmNum$ 1
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBDraw | SpellDescription$ Discard a card, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_officer | TokenOwner$ You | SpellDescription$ Create a 1/1 red Officer creature token.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | SpellDescription$ Creatures you control get +1/+0 until end of turn.
+SVar:X:Count$Compare Y EQ0.3.1
+SVar:Y:Count$ValidHand Card.YouOwn
+Oracle:Whenever Captain Kirk enters or attacks, choose one. If you have no cards in hand, choose one or more instead.\n• Discard a card, then draw a card.\n• Create a 1/1 red Officer creature token.\n• Creatures you control get +1/+0 until end of turn.

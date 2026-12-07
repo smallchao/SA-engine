@@ -1,0 +1,8 @@
+Name:Moonhold
+ManaCost:2 RW
+Types:Instant
+A:SP$ Effect | ValidTgts$ Player | RememberObjects$ Targeted | StaticAbilities$ STNoLand | ConditionManaSpent$ R | SubAbility$ DBCreatures | SpellDescription$ Target player can't play lands this turn if {R} was spent to cast this spell and can't cast creature spells this turn if {W} was spent to cast this spell. (Do both if {R}{W} was spent.)
+SVar:STNoLand:Mode$ CantPlayLand | Player$ Player.IsRemembered | Description$ Target player can't play lands this turn.
+SVar:DBCreatures:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STNoCreature | ConditionManaSpent$ W
+SVar:STNoCreature:Mode$ CantBeCast | ValidCard$ Creature | Caster$ Player.IsRemembered | Description$ Target player can't cast creature spells this turn.
+Oracle:Target player can't play lands this turn if {R} was spent to cast this spell and can't cast creature spells this turn if {W} was spent to cast this spell. (Do both if {R}{W} was spent.)

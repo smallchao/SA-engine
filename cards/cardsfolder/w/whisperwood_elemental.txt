@@ -1,0 +1,10 @@
+Name:Whisperwood Elemental
+ManaCost:3 G G
+Types:Creature Elemental
+PT:4/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigManifest | TriggerDescription$ At the beginning of your end step, manifest the top card of your library.
+SVar:TrigManifest:DB$ Manifest | Defined$ You | Amount$ 1
+A:AB$ Effect | Cost$ Sac<1/CARDNAME> | StaticAbilities$ STGrant | SpellDescription$ Until end of turn, face-up nontoken creatures you control gain "When this creature dies, manifest the top card of your library."
+SVar:STGrant:Mode$ Continuous | Affected$ Creature.YouCtrl+nonToken+faceUp | AddTrigger$ TrigDiesManifest | EffectZone$ Command | Description$ Face-up nontoken creatures you control gain "When this creature dies, manifest the top card of your library."
+SVar:TrigDiesManifest:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigManifest | TriggerDescription$ When this creature dies, manifest the top card of your library.
+Oracle:At the beginning of your end step, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\nSacrifice this creature: Until end of turn, face-up nontoken creatures you control gain "When this creature dies, manifest the top card of your library."

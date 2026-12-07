@@ -1,0 +1,12 @@
+Name:Teyo, Geometric Tactician
+ManaCost:2 W
+Types:Legendary Planeswalker Teyo
+Loyalty:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Teyo enters, create a 0/4 white Wall creature token with defender and flying.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_0_4_wall_defender_flying | TokenOwner$ You
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | NumCards$ 1 | SubAbility$ DBDrawYou | SpellDescription$ You and target opponent each draw a card.
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ ChooseDirection | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | SubAbility$ DBEffect | SpellDescription$ Choose left or right. Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STNear | Duration$ UntilYourNextTurn
+SVar:STNear:Mode$ CantAttack | DefenderNotNearestToYouInChosenDirection$ True | EffectZone$ Command | Description$ Each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.
+Oracle:When Teyo enters, create a 0/4 white Wall creature token with defender and flying.\n[+1]: You and target opponent each draw a card.\n[−2]: Choose left or right. Until your next turn, each player may attack only the nearest opponent in the last chosen direction and planeswalkers controlled by that opponent.

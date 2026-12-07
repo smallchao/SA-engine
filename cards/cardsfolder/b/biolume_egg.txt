@@ -1,0 +1,21 @@
+Name:Biolume Egg
+ManaCost:2 U
+Types:Creature Serpent Egg
+PT:0/4
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When this creature enters, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+T:Mode$ Sacrificed | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When you sacrifice this creature, return it to the battlefield transformed under its owner's control at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredNewCardLKICopy | Execute$ DBReturn | TriggerDescription$ Return it to the battlefield transformed under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:Defender\nWhen this creature enters, scry 2.\nWhen you sacrifice this creature, return it to the battlefield transformed under its owner's control at the beginning of the next end step.
+ALTERNATE
+Name:Biolume Serpent
+ManaCost:no cost
+Types:Creature Serpent
+Colors:blue
+PT:4/4
+A:AB$ Effect | Cost$ Sac<2/Island> | RememberObjects$ Self | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SpellDescription$ This creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+Oracle:Sacrifice two Islands: This creature can't be blocked this turn.

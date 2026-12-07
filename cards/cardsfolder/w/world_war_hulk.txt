@@ -1,0 +1,11 @@
+Name:World War Hulk
+ManaCost:3 G G
+Types:Enchantment Saga
+K:Chapter:3:Chap1,Chap2,Chap3
+SVar:Chap1:DB$ Effect | StaticAbilities$ STFreeRG | Duration$ EndOfTurn | SpellDescription$ The next red or green creature spell you cast this turn can be cast without paying its mana cost.
+SVar:STFreeRG:Mode$ Continuous | Affected$ Creature.Red+YouOwn,Creature.Green+YouOwn | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | MayPlayLimit$ 1 | EffectZone$ Command
+SVar:Chap2:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 3 | SpellDescription$ Put three +1/+1 counters on target creature you control.
+SVar:Chap3:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +X | NumDef$ +Y | KW$ Trample | SpellDescription$ Choose target creature you control. Until end of turn, double its power and toughness and it gains trample.
+SVar:X:Targeted$CardPower
+SVar:Y:Targeted$CardToughness
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The next red or green creature spell you cast this turn can be cast without paying its mana cost.\nII — Put three +1/+1 counters on target creature you control.\nIII — Choose target creature you control. Until end of turn, double its power and toughness and it gains trample.

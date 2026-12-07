@@ -1,0 +1,10 @@
+Name:Urza's Sylex
+ManaCost:3
+Types:Legendary Artifact
+A:AB$ RepeatEach | Cost$ 2 W W T Exile<1/CARDNAME> | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SorcerySpeed$ True | SubAbility$ DBDestroy | SpellDescription$ Each player chooses six lands they control. Destroy all other permanents. Activate only as a sorcery.
+SVar:DBChoose:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Land.ControlledBy RememberedPlayer | ChoiceZone$ Battlefield | Amount$ 6 | ChoiceTitle$ Choose six lands you control | RememberChosen$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Permanent.!IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Exile | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When CARDNAME is put into exile from the battlefield, you may pay {2}. If you do, search your library for a planeswalker card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Planeswalker | ChangeNum$ 1 | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:{2}{W}{W}, {T}, Exile Urza's Sylex: Each player chooses six lands they control. Destroy all other permanents. Activate only as a sorcery.\nWhen Urza's Sylex is put into exile from the battlefield, you may pay {2}. If you do, search your library for a planeswalker card, reveal it, put it into your hand, then shuffle.

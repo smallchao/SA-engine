@@ -1,0 +1,15 @@
+Name:The Pride of Hull Clade
+ManaCost:10 G
+Types:Legendary Creature Crocodile Elk Turtle
+PT:2/15
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ X | EffectZone$ All | Description$ This spell costs {X} less to cast, where X is the total toughness of creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl$CardToughness
+K:Defender
+A:AB$ Pump | Cost$ 2 U U | ValidTgts$ Creature.YouCtrl | NumAtt$ 1 | SubAbility$ DBAnimate | SpellDescription$ Until end of turn, target creature you control gets +1/+0, gains "Whenever this creature deals combat damage to a player, draw cards equal to its toughness," and can attack as though it didn't have defender.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Triggers$ TrigDraw | Duration$ UntilEndOfTurn | SubAbility$ DBEffect
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw cards equal to its toughness.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y
+SVar:Y:Count$CardToughness
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STAttack | Duration$ UntilEndOfTurn
+SVar:STAttack:Mode$ CanAttackDefender | ValidCard$ Card.IsRemembered | Description$ Target creature can attack as though it didn't have defender.
+Oracle:This spell costs {X} less to cast, where X is the total toughness of creatures you control.\nDefender\n{2}{U}{U}: Until end of turn, target creature you control gets +1/+0, gains "Whenever this creature deals combat damage to a player, draw cards equal to its toughness," and can attack as though it didn't have defender.

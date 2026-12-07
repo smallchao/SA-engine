@@ -1,0 +1,8 @@
+Name:Settle the Wreckage
+ManaCost:2 W W
+Types:Instant
+A:SP$ ChangeZoneAll | ValidTgts$ Player | ChangeType$ Creature.attacking+TargetedPlayerCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ X | DefinedPlayer$ Targeted | Chooser$ Targeted | Optional$ True | Shuffle$ True | SubAbility$ DBClean
+SVar:X:Remembered$Amount
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.

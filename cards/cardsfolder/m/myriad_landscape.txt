@@ -1,0 +1,12 @@
+Name:Myriad Landscape
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ ChangeZone | Cost$ 2 T Sac<1/CARDNAME> | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | ChangeNum$ 1 | Mandatory$ False | Tapped$ True | Shuffle$ False | RememberChanged$ True | SubAbility$ DBSearch2 | SpellDescription$ Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.
+SVar:DBSearch2:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic+sharesLandTypeWith Valid Remembered | ChangeNum$ 1 | Mandatory$ False | Tapped$ True | Shuffle$ False | ConditionCheckSVar$ Found1 | ConditionSVarCompare$ GE1 | SubAbility$ DBShuf
+SVar:DBShuf:DB$ Shuffle | Defined$ You | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:Found1:Count$RememberedSize
+Oracle:This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.

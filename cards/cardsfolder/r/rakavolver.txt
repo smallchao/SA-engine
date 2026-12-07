@@ -1,0 +1,14 @@
+Name:Rakavolver
+ManaCost:2 R
+Types:Creature Volver
+PT:2/2
+K:Kicker:1 W:U
+K:etbCounter:P1P1:2:ValidCard$ Card.Self+kicked 1:If this creature was kicked with its {1}{W} kicker, it enters with two +1/+1 counters on it and with "Whenever this creature deals damage, you gain that much life."
+K:etbCounter:P1P1:1:ValidCard$ Card.Self+kicked 2:If this creature was kicked with its {U} kicker, it enters with a +1/+1 counter on it and with flying.
+K:ETBReplacement:Other:DBLife
+SVar:DBLife:DB$ Animate | Defined$ Self | Triggers$ TrigGain | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.kicked 1 | SubAbility$ DBFly
+SVar:DBFly:DB$ Animate | Defined$ Self | Keywords$ Flying | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.kicked 2
+SVar:TrigGain:Mode$ DamageDone | ValidSource$ Card.Self | Execute$ DBGain | TriggerDescription$ Whenever this creature deals damage, you gain that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+Oracle:Kicker {1}{W} and/or {U} (You may pay an additional {1}{W} and/or {U} as you cast this spell.)\nIf this creature was kicked with its {1}{W} kicker, it enters with two +1/+1 counters on it and with "Whenever this creature deals damage, you gain that much life."\nIf this creature was kicked with its {U} kicker, it enters with a +1/+1 counter on it and with flying.

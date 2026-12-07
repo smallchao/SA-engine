@@ -1,0 +1,11 @@
+Name:Nine-Lives Familiar
+ManaCost:1 B B
+Types:Creature Cat
+PT:1/1
+R:Event$ Moved | ValidCard$ Card.Self+wasCast | Destination$ Battlefield | ReplaceWith$ DBCounters | ReplacementResult$ Updated | Description$ This creature enters with eight revival counters on it if you cast it.
+SVar:DBCounters:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ REVIVAL | CounterNum$ 8
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+counters_GE1_REVIVAL | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ When this creature dies, if it had a revival counter on it, return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ TriggeredNewCardLKICopy | Execute$ TrigReturn | TriggerDescription$ Return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ DelayTriggerRememberedLKI | WithCountersType$ REVIVAL | WithCountersAmount$ Y
+SVar:Y:DelayTriggerRememberedLKI$CardCounters.REVIVAL/Minus.1
+Oracle:This creature enters with eight revival counters on it if you cast it.\nWhen this creature dies, if it had a revival counter on it, return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.

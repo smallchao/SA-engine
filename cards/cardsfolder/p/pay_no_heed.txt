@@ -1,0 +1,8 @@
+Name:Pay No Heed
+ManaCost:W
+Types:Instant
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Prevent all damage a source of your choice would deal this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage a source of your choice would deal this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prevent all damage a source of your choice would deal this turn.

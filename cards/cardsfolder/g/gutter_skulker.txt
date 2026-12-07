@@ -1,0 +1,18 @@
+Name:Gutter Skulker
+ManaCost:3 U
+Types:Creature Spirit
+PT:3/3
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self+attackingAlone | Description$ This creature can't be blocked as long as it's attacking alone.
+K:Disturb:3 U
+AlternateMode:DoubleFaced
+Oracle:This creature can't be blocked as long as it's attacking alone.\nDisturb {3}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:Gutter Shortcut
+ManaCost:no cost
+Types:Enchantment Aura
+Colors:blue
+K:Enchant:Creature
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.EnchantedBy+attackingAlone | Description$ Enchanted creature can't be blocked as long as it's attacking alone.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If Gutter Shortcut would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Enchant creature\nEnchanted creature can't be blocked as long as it's attacking alone.\nIf Gutter Shortcut would be put into a graveyard from anywhere, exile it instead.

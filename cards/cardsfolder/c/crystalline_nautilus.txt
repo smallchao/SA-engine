@@ -1,0 +1,11 @@
+Name:Crystalline Nautilus
+ManaCost:2 U
+Types:Enchantment Creature Nautilus
+PT:4/4
+K:Bestow:3 U U
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When this permanent becomes the target of a spell or ability, sacrifice it.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 4 | AddToughness$ 4 | AddTrigger$ TrigEnchSac | Description$ Enchanted creature gets +4/+4 and has "When this creature becomes the target of a spell or ability, sacrifice it."
+SVar:TrigEnchSac:Mode$ BecomesTarget | ValidTarget$ Card.Self | Execute$ DBSac | TriggerDescription$ When this creature becomes the target of a spell or ability, sacrifice it.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:Bestow {3}{U}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nWhen this permanent becomes the target of a spell or ability, sacrifice it.\nEnchanted creature gets +4/+4 and has "When this creature becomes the target of a spell or ability, sacrifice it."

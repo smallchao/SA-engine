@@ -1,0 +1,11 @@
+Name:Serene Sleuth
+ManaCost:1 W
+Types:Creature Human Detective
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInv | TriggerDescription$ When this creature enters, investigate.
+SVar:TrigInv:DB$ Investigate
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigInvX | TriggerDescription$ At the beginning of combat on your turn, investigate for each goaded creature you control. Then each creature you control is no longer goaded.
+SVar:TrigInvX:DB$ Investigate | Num$ X | SubAbility$ DBUnGoad
+SVar:X:Count$Valid Creature.YouCtrl+IsGoaded
+SVar:DBUnGoad:DB$ Goad | Defined$ Valid Creature.YouCtrl | NoLonger$ True
+Oracle:When this creature enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")\nAt the beginning of combat on your turn, investigate for each goaded creature you control. Then each creature you control is no longer goaded.

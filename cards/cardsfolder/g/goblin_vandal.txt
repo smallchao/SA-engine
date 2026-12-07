@@ -1,0 +1,9 @@
+Name:Goblin Vandal
+ManaCost:R
+Types:Creature Goblin Rogue
+PT:1/1
+T:Mode$ AttackerUnblocked | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ Whenever this creature attacks and isn't blocked, you may pay {R}. If you do, destroy target artifact defending player controls and this creature assigns no combat damage this turn.
+SVar:TrigPay:DB$ Destroy | ValidTgts$ Artifact.DefenderCtrl | TgtPrompt$ Select target artifact defending player controls | UnlessCost$ R | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBNoDamage
+SVar:DBNoDamage:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STNoDamage
+SVar:STNoDamage:Mode$ AssignNoCombatDamage | ValidCard$ Card.IsRemembered | Description$ This creature assigns no combat damage this turn.
+Oracle:Whenever this creature attacks and isn't blocked, you may pay {R}. If you do, destroy target artifact defending player controls and this creature assigns no combat damage this turn.

@@ -1,0 +1,16 @@
+Name:Rankle and Torbran
+ManaCost:1 B B R R
+Types:Legendary Creature Faerie Dwarf
+PT:3/4
+K:Flying
+K:First Strike
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | Execute$ TrigCharm | TriggerDescription$ Whenever Rankle and Torbran deals combat damage to a player or battle, choose any number -
+SVar:TrigCharm:DB$ Charm | Choices$ DBTreasure,DBSac,DBPlus | CharmNum$ 3 | MinCharmNum$ 0
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ Player | SpellDescription$ Each player creates a Treasure token.
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | SpellDescription$ Each player sacrifices a creature of their choice.
+SVar:DBPlus:DB$ Effect | ReplacementEffects$ RepPlus | Duration$ EndOfTurn | SpellDescription$ If a source would deal damage to a player or battle this turn, it deals that much damage plus 2 instead.
+SVar:RepPlus:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Player,Battle | ReplaceWith$ DBPlusTwo | Description$ If a source would deal damage to a player or battle this turn, it deals that much damage plus 2 instead.
+SVar:DBPlusTwo:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ DmgPlus
+SVar:DmgPlus:ReplaceCount$DamageAmount/Plus.2
+Oracle:Flying, first strike, haste\nWhenever Rankle and Torbran deals combat damage to a player or battle, choose any number —\n• Each player creates a Treasure token.\n• Each player sacrifices a creature of their choice.\n• If a source would deal damage to a player or battle this turn, it deals that much damage plus 2 instead.

@@ -1,0 +1,8 @@
+Name:Curious Forager
+ManaCost:2 G
+Types:Creature Squirrel Druid
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigForage | TriggerDescription$ When this creature enters, you may forage. When you do, return target permanent card from your graveyard to your hand.
+SVar:TrigForage:AB$ ImmediateTrigger | Cost$ Forage | Execute$ DBReturn | TriggerDescription$ When you do, return target permanent card from your graveyard to your hand.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:When this creature enters, you may forage. When you do, return target permanent card from your graveyard to your hand. (To forage, exile three cards from your graveyard or sacrifice a Food.)

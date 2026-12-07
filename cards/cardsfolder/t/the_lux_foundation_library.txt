@@ -1,0 +1,9 @@
+Name:The Lux Foundation Library
+ManaCost:no cost
+Types:Plane The Library
+S:Mode$ Continuous | Affected$ Player | SetMaxHandSize$ Unlimited | EffectZone$ Command | Description$ Players have no maximum hand size.
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever a creature you control deals combat damage to a player, you may draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever chaos ensues, put a shadow counter on target creature.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ SHADOW | CounterNum$ 1
+Oracle:Players have no maximum hand size.\nWhenever a creature you control deals combat damage to a player, you may draw a card.\nWhenever chaos ensues, put a shadow counter on target creature. (A creature with shadow can block or be blocked by only creatures with shadow.)

@@ -1,0 +1,11 @@
+Name:Archpriest of Shadows
+ManaCost:3 B B
+Types:Creature Human Warlock
+PT:4/4
+K:Backup:1:DBGrant
+SVar:DBGrant:DB$ Animate | Keywords$ Deathtouch | Triggers$ TrigBack | Duration$ UntilEndOfTurn
+SVar:TrigBack:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | Execute$ DBReturn | TriggerDescription$ Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBReturn | TriggerDescription$ Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.
+Oracle:Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.)\nDeathtouch\nWhenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.

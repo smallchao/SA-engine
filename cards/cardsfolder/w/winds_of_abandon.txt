@@ -1,0 +1,9 @@
+Name:Winds of Abandon
+ManaCost:1 W
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.
+SVar:DBSearch:DB$ RepeatEach | DefinedCards$ Remembered | RepeatSubAbility$ DBSearchOne | SubAbility$ DBCleanup
+SVar:DBSearchOne:DB$ ChangeZone | DefinedPlayer$ RememberedController | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | ChangeNum$ 1 | Tapped$ True | Shuffle$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Overload:4 W W
+Oracle:Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle.\nOverload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")

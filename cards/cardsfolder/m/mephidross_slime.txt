@@ -1,0 +1,13 @@
+Name:Mephidross Slime
+ManaCost:1 B G
+Types:Creature Phyrexian Ooze
+PT:3/3
+K:Trample
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigConj | TriggerDescription$ When Mephidross Slime dies, conjure a card named Mephidross Slime into your graveyard. Perpetually double the power and toughness of Mephidross Slime and that card, then shuffle them into their owner's library.
+SVar:TrigConj:DB$ MakeCard | Conjure$ True | DefinedName$ Self | Zone$ Graveyard | RememberMade$ True | SubAbility$ DBPumpSelf
+SVar:DBPumpSelf:DB$ Pump | Defined$ Self | NumAtt$ Double | NumDef$ Double | Duration$ Perpetual | PumpZone$ Graveyard | SubAbility$ DBPumpNew
+SVar:DBPumpNew:DB$ Pump | Defined$ Remembered | NumAtt$ Double | NumDef$ Double | Duration$ Perpetual | PumpZone$ Graveyard | SubAbility$ DBShuffleSelf
+SVar:DBShuffleSelf:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBShuffleNew
+SVar:DBShuffleNew:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen Mephidross Slime dies, conjure a card named Mephidross Slime into your graveyard. Perpetually double the power and toughness of Mephidross Slime and that card, then shuffle them into their owner's library.

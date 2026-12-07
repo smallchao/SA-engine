@@ -1,0 +1,9 @@
+Name:Glen Elendra
+ManaCost:no cost
+Types:Plane Lorwyn
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigExch | TriggerDescription$ At end of combat, you may exchange control of target creature you control that dealt combat damage to a player this combat and target creature that player controls.
+SVar:TrigExch:DB$ Pump | ValidTgts$ Creature.YouCtrl+dealtCombatDamageThisCombat | TgtPrompt$ Select target creature you control that dealt combat damage to a player this combat | SubAbility$ DBExch2
+SVar:DBExch2:DB$ ExchangeControl | Defined$ ParentTarget | ValidTgts$ Creature.ControlledBy Player.wasDealtCombatDamageThisCombatBy ParentTarget | TgtPrompt$ Select target creature that player controls
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, gain control of target creature you own.
+SVar:TrigChaos:DB$ GainControl | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature you own
+Oracle:At end of combat, you may exchange control of target creature you control that dealt combat damage to a player this combat and target creature that player controls.\nWhenever chaos ensues, gain control of target creature you own.

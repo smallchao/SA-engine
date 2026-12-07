@@ -1,0 +1,9 @@
+Name:Soulhunter Rakshasa
+ManaCost:3 B B
+Types:Creature Demon
+PT:5/5
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCastFromHand | Execute$ TrigDamage | TriggerDescription$ When this creature enters, if you cast it from your hand, it deals 1 damage to target opponent for each Swamp you control.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Opponent | NumDmg$ X
+SVar:X:Count$Valid Swamp.YouCtrl
+Oracle:This creature can't block.\nWhen this creature enters, if you cast it from your hand, it deals 1 damage to target opponent for each Swamp you control.

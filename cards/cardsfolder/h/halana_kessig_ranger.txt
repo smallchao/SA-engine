@@ -1,0 +1,11 @@
+Name:Halana, Kessig Ranger
+ManaCost:3 G
+Types:Legendary Creature Human Archer Ranger
+PT:3/4
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever another creature you control enters, you may pay {2}. When you do, that creature deals damage equal to its power to target creature.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | RememberObjects$ TriggeredCard | Execute$ TrigDmg | TriggerDescription$ When you do, that creature deals damage equal to its power to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | DamageSource$ DelayTriggerRemembered
+SVar:X:DelayTriggerRememberedLKI$CardPower
+K:Partner
+Oracle:Reach\nWhenever another creature you control enters, you may pay {2}. When you do, that creature deals damage equal to its power to target creature.\nPartner (You can have two commanders if both have partner.)

@@ -1,0 +1,9 @@
+Name:Misfortune
+ManaCost:1 B R G
+Types:Sorcery
+A:SP$ Charm | Choices$ DBBoost,DBHurt | Chooser$ Opponent | SpellDescription$ An opponent chooses one
+SVar:DBBoost:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBGain | SpellDescription$ You put a +1/+1 counter on each creature you control and gain 4 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4
+SVar:DBHurt:DB$ PutCounterAll | ValidCards$ Creature.ControlledBy Player.IsRemembered | CounterType$ M1M1 | CounterNum$ 1 | SubAbility$ DBDmg | SpellDescription$ You put a -1/-1 counter on each creature that player controls and Misfortune deals 4 damage to that player.
+SVar:DBDmg:DB$ DealDamage | Defined$ ChoosingPlayer | NumDmg$ 4
+Oracle:An opponent chooses one —\n• You put a +1/+1 counter on each creature you control and gain 4 life.\n• You put a -1/-1 counter on each creature that player controls and Misfortune deals 4 damage to that player.

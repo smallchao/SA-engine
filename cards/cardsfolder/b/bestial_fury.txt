@@ -1,0 +1,10 @@
+Name:Bestial Fury
+ManaCost:2 R
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ AttackerBlocked | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever enchanted creature becomes blocked, it gets +4/+0 and gains trample until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Enchanted | NumAtt$ +4 | KW$ Trample
+Oracle:Enchant creature\nWhen this Aura enters, draw a card at the beginning of the next turn's upkeep.\nWhenever enchanted creature becomes blocked, it gets +4/+0 and gains trample until end of turn.

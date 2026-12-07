@@ -1,0 +1,9 @@
+Name:Study Hall
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mana | Cost$ 1 T | Produced$ Any | TriggersWhenSpent$ TrigScry | SpellDescription$ Add one mana of any color. When you spend this mana to cast your commander, scry X, where X is the number of times it's been cast from the command zone this game.
+SVar:TrigScry:Mode$ SpellCast | ValidCard$ Card.IsCommander+YouOwn | Execute$ DBScry | TriggerDescription$ When you spend this mana to cast your commander, scry X, where X is the number of times it's been cast from the command zone this game.
+SVar:DBScry:DB$ Scry | ScryNum$ X
+SVar:X:Count$TotalCommanderCastFromCommandZone
+Oracle:{T}: Add {C}.\n{1}, {T}: Add one mana of any color. When you spend this mana to cast your commander, scry X, where X is the number of times it's been cast from the command zone this game.

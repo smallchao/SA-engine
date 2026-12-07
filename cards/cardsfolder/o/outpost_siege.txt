@@ -1,0 +1,15 @@
+Name:Outpost Siege
+ManaCost:3 R
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Khans,Dragons | SpellDescription$ As this enchantment enters, choose Khans or Dragons.
+SVar:Khans:DB$ Pump | Defined$ Self | SpellDescription$ Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.
+SVar:Dragons:DB$ Pump | Defined$ Self | SpellDescription$ Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeKhans | Execute$ TrigDig | TriggerDescription$ Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.
+SVar:TrigDig:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | AffectedZone$ Exile | EffectZone$ Command | Description$ Until end of turn, you may play that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeDragons | Execute$ TrigDmg | TriggerDescription$ Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1
+Oracle:As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.\n• Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.

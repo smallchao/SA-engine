@@ -1,0 +1,9 @@
+Name:Metamorphic Alteration
+ManaCost:1 U
+Types:Enchantment Aura
+K:Enchant:Creature
+K:ETBReplacement:Other:ChooseCreature
+SVar:ChooseCreature:DB$ ChooseCard | Defined$ You | Choices$ Creature | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | SpellDescription$ As this Aura enters, choose a creature.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigClone | TriggerDescription$ Enchanted creature is a copy of the chosen creature.
+SVar:TrigClone:DB$ Clone | Defined$ ChosenCard | CloneTarget$ Enchanted | Duration$ UntilHostLeavesPlay
+Oracle:Enchant creature\nAs this Aura enters, choose a creature.\nEnchanted creature is a copy of the chosen creature.

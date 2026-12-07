@@ -1,0 +1,9 @@
+Name:Jaya, Venerated Firemage
+ManaCost:4 R
+Types:Legendary Planeswalker Jaya
+Loyalty:5
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.Red+YouCtrl+Other | ValidTarget$ Permanent,Player | ReplaceWith$ DBPlusOne | Description$ If another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.
+SVar:DBPlusOne:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ DmgPlus
+SVar:DmgPlus:ReplaceCount$DamageAmount/Plus.1
+A:AB$ DealDamage | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 2 | SpellDescription$ Jaya deals 2 damage to any target.
+Oracle:If another red source you control would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.\n[−2]: Jaya deals 2 damage to any target.

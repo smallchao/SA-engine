@@ -1,0 +1,10 @@
+Name:Gaze of Pain
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Effect | Triggers$ TrigUnblocked | SpellDescription$ Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to a target creature. If you do, it assigns no combat damage this turn.
+SVar:TrigUnblocked:Mode$ AttackerUnblocked | ValidCard$ Creature.YouCtrl | OptionalDecider$ You | Execute$ DBDmg | TriggerDescription$ Whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to a target creature. If you do, it assigns no combat damage this turn.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ DX | DamageSource$ TriggeredAttackerLKICopy | SubAbility$ DBNoCombat
+SVar:DX:TriggeredCard$CardPower
+SVar:DBNoCombat:DB$ Effect | RememberObjects$ TriggeredAttacker | ReplacementEffects$ RepNone
+SVar:RepNone:Event$ DamageDone | ValidSource$ Card.IsRemembered | IsCombat$ True | Prevent$ True | Description$ It assigns no combat damage this turn.
+Oracle:Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to a target creature. If you do, it assigns no combat damage this turn.

@@ -1,0 +1,10 @@
+Name:Mister Gutsy
+ManaCost:2
+Types:Artifact Creature Robot Soldier
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Card.Aura,Card.Equipment | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast an Aura or Equipment spell, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature dies, create X Junk tokens, where X is the number of +1/+1 counters on it.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ c_a_junk | TokenOwner$ You
+SVar:X:TriggeredCard$CardCounters.P1P1
+Oracle:Whenever you cast an Aura or Equipment spell, put a +1/+1 counter on this creature.\nWhen this creature dies, create X Junk tokens, where X is the number of +1/+1 counters on it. (They're artifacts with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")

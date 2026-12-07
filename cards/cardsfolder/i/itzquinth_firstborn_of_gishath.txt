@@ -1,0 +1,11 @@
+Name:Itzquinth, Firstborn of Gishath
+ManaCost:R G
+Types:Legendary Creature Dinosaur
+PT:2/3
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When Itzquinth enters, you may pay {2}. When you do, target Dinosaur you control deals damage equal to its power to another target creature.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigPump | TriggerDescription$ When you do, target Dinosaur you control deals damage equal to its power to another target creature.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Dinosaur.YouCtrl | TgtPrompt$ Select target Dinosaur you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select another target creature | TargetUnique$ True | NumDmg$ X | DamageSource$ ParentTarget
+SVar:X:ParentTargeted$CardPower
+Oracle:Haste\nWhen Itzquinth enters, you may pay {2}. When you do, target Dinosaur you control deals damage equal to its power to another target creature.

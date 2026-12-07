@@ -1,0 +1,12 @@
+Name:Venom, Deadly Devourer
+ManaCost:2 B G
+Types:Legendary Creature Symbiote Villain
+PT:4/4
+K:Vigilance
+K:Menace
+A:AB$ ChangeZone | Cost$ 3 | ValidTgts$ Creature | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBRef | SpellDescription$ Exile target creature card from a graveyard. When you do, put X +1/+1 counters on target Symbiote, where X is the exiled card's toughness.
+SVar:DBRef:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBPut | TriggerDescription$ When you do, put X +1/+1 counters on target Symbiote, where X is the exiled card's toughness.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature.Symbiote | TgtPrompt$ Select target Symbiote | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:RememberedLKI$CardToughness
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Vigilance, menace\n{3}: Exile target creature card from a graveyard. When you do, put X +1/+1 counters on target Symbiote, where X is the exiled card's toughness.

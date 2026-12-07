@@ -1,0 +1,9 @@
+Name:Lo and Li, Twin Tutors
+ManaCost:4 B
+Types:Legendary Creature Human Advisor
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Lo and Li enter, search your library for a Lesson or Noble card, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.Lesson,Card.Noble | ChangeNum$ 1 | Reveal$ True | Shuffle$ True
+S:Mode$ Continuous | Affected$ Creature.Noble+YouCtrl | AddKeyword$ Lifelink | Description$ Noble creatures you control and Lesson spells you control have lifelink.
+S:Mode$ Continuous | Affected$ Card.Lesson+YouCtrl | AffectedZone$ Stack | AddKeyword$ Lifelink | Secondary$ True
+Oracle:When Lo and Li enter, search your library for a Lesson or Noble card, reveal it, put it into your hand, then shuffle.\nNoble creatures you control and Lesson spells you control have lifelink.

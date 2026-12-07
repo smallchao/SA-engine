@@ -1,0 +1,8 @@
+Name:Goblin Researcher
+ManaCost:3 R
+Types:Creature Goblin Wizard
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile the top card of your library. During any turn you attacked with this creature, you may play that card.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ 1 | Optional$ False
+S:Mode$ Continuous | MayPlay$ True | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | IsPresent$ Card.Self+attackedThisTurn | Description$ During any turn you attacked with this creature, you may play that card.
+Oracle:When this creature enters, exile the top card of your library. During any turn you attacked with this creature, you may play that card.

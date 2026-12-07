@@ -1,0 +1,18 @@
+Name:Zanarkand, Ancient Metropolis
+ManaCost:no cost
+Types:Land Town
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ {T}: Add {G}.
+AlternateMode:Adventure
+Oracle:This land enters tapped.\n{T}: Add {G}.
+ALTERNATE
+Name:Lasting Fayth
+ManaCost:4 G G
+Types:Sorcery Adventure
+Colors:colorless
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_hero | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBPut | SpellDescription$ Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.
+SVar:DBPut:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:Count$Valid Land.YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control. (Then exile this card. You may play the land later from exile.)

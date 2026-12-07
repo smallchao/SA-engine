@@ -1,0 +1,19 @@
+Name:Devouring Sugarmaw
+ManaCost:2 B B
+Types:Creature Horror
+PT:6/6
+K:Menace
+K:Trample
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, you may sacrifice an artifact, enchantment, or token. If you don't, tap this creature.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Artifact,Enchantment,Permanent.token | Defined$ You | Optional$ True | RememberSacrificed$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:Adventure
+Oracle:Menace, trample\nAt the beginning of your upkeep, you may sacrifice an artifact, enchantment, or token. If you don't, tap this creature.
+ALTERNATE
+Name:Have for Dinner
+ManaCost:1 W
+Types:Instant Adventure
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_human | TokenOwner$ You | SubAbility$ DBFood | SpellDescription$ Create a 1/1 white Human creature token and a Food token.
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+Oracle:Create a 1/1 white Human creature token and a Food token. (Then exile this card. You may cast the creature later from exile.)

@@ -1,0 +1,50 @@
+Name:Kathril, Aspect Warper
+ManaCost:2 W B G
+Types:Legendary Creature Nightmare Insect
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ K0 | TriggerDescription$ When Kathril enters, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on Kathril for each counter put on a creature this way.
+SVar:K0:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Flying | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withFlying | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K1
+SVar:K1:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ First Strike | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withFirst Strike | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K2
+SVar:K2:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Double Strike | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withDouble Strike | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K3
+SVar:K3:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Deathtouch | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withDeathtouch | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K4
+SVar:K4:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Hexproof | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withHexproof | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K5
+SVar:K5:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Indestructible | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withIndestructible | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K6
+SVar:K6:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Lifelink | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withLifelink | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K7
+SVar:K7:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Menace | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withMenace | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K8
+SVar:K8:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Reach | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withReach | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K9
+SVar:K9:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Trample | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withTrample | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ K10
+SVar:K10:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Vigilance | CounterNum$ 1 | ConditionPresent$ Creature.YouOwn+withVigilance | ConditionZone$ Graveyard | ConditionCompare$ GE1 | SubAbility$ KFinal
+SVar:KFinal:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ XT
+SVar:V0:Count$ValidGraveyard Creature.YouOwn+withFlying
+SVar:C0:Count$Compare V0 GE1.1.0
+SVar:V1:Count$ValidGraveyard Creature.YouOwn+withFirst Strike
+SVar:C1:Count$Compare V1 GE1.1.0
+SVar:V2:Count$ValidGraveyard Creature.YouOwn+withDouble Strike
+SVar:C2:Count$Compare V2 GE1.1.0
+SVar:V3:Count$ValidGraveyard Creature.YouOwn+withDeathtouch
+SVar:C3:Count$Compare V3 GE1.1.0
+SVar:V4:Count$ValidGraveyard Creature.YouOwn+withHexproof
+SVar:C4:Count$Compare V4 GE1.1.0
+SVar:V5:Count$ValidGraveyard Creature.YouOwn+withIndestructible
+SVar:C5:Count$Compare V5 GE1.1.0
+SVar:V6:Count$ValidGraveyard Creature.YouOwn+withLifelink
+SVar:C6:Count$Compare V6 GE1.1.0
+SVar:V7:Count$ValidGraveyard Creature.YouOwn+withMenace
+SVar:C7:Count$Compare V7 GE1.1.0
+SVar:V8:Count$ValidGraveyard Creature.YouOwn+withReach
+SVar:C8:Count$Compare V8 GE1.1.0
+SVar:V9:Count$ValidGraveyard Creature.YouOwn+withTrample
+SVar:C9:Count$Compare V9 GE1.1.0
+SVar:V10:Count$ValidGraveyard Creature.YouOwn+withVigilance
+SVar:C10:Count$Compare V10 GE1.1.0
+SVar:A0:SVar$C0/Plus.C1
+SVar:A1:SVar$C2/Plus.C3
+SVar:A2:SVar$C4/Plus.C5
+SVar:A3:SVar$C6/Plus.C7
+SVar:A4:SVar$C8/Plus.C9
+SVar:B0:SVar$A0/Plus.A1
+SVar:B1:SVar$A2/Plus.A3
+SVar:B2:SVar$A4/Plus.C10
+SVar:D0:SVar$B0/Plus.B1
+SVar:XT:SVar$D0/Plus.B2
+Oracle:When Kathril enters, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on Kathril for each counter put on a creature this way.

@@ -1,0 +1,10 @@
+Name:Legolas, Counter of Kills
+ManaCost:2 G U
+Types:Legendary Creature Elf Archer
+PT:2/3
+K:Reach
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+tapped | ActivationLimit$ 1 | Execute$ TrigUntap | OptionalDecider$ You | TriggerDescription$ Whenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn.
+SVar:TrigUntap:DB$ Untap | Defined$ Self
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.OppCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature an opponent controls dies, put a +1/+1 counter on Legolas.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Reach\nWhenever you scry, if Legolas is tapped, you may untap it. Do this only once each turn.\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Legolas.

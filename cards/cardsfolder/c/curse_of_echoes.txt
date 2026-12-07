@@ -1,0 +1,8 @@
+Name:Curse of Echoes
+ManaCost:4 U
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.
+SVar:TrigCopy:DB$ RepeatEach | RepeatPlayers$ Player.Other | RepeatSubAbility$ DBCopy
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Controller$ Remembered | Optional$ True | MayChooseTarget$ True
+Oracle:Enchant player\nWhenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.

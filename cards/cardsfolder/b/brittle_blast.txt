@@ -1,0 +1,8 @@
+Name:Brittle Blast
+ManaCost:2 R
+Types:Instant
+A:SP$ AnimateAll | ValidCards$ Creature.OppCtrl,Planeswalker.OppCtrl | Duration$ Perpetual | Replacements$ ReplExile | SubAbility$ DBDmg | SpellDescription$ Creatures and planeswalkers your opponents control perpetually gain "If this permanent would die, exile it instead." CARDNAME deals 5 damage to target creature or planeswalker.
+SVar:ReplExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If this permanent would die, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ 5
+Oracle:Creatures and planeswalkers your opponents control perpetually gain "If this permanent would die, exile it instead." Brittle Blast deals 5 damage to target creature or planeswalker.

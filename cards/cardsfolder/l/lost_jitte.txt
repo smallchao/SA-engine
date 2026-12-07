@@ -1,0 +1,11 @@
+Name:Lost Jitte
+ManaCost:1
+Types:Legendary Artifact Equipment
+T:Mode$ DamageDoneOnce | ValidSource$ Card.EquippedBy | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+A:AB$ Charm | Cost$ SubCounter<1/CHARGE> | Choices$ DBUntap,DBNoBlock,DBPump | SpellDescription$ Choose one — • Untap target land. • Target creature can't block this turn. • Put a +1/+1 counter on equipped creature.
+SVar:DBUntap:DB$ Untap | ValidTgts$ Land | SpellDescription$ Untap target land.
+SVar:DBNoBlock:DB$ Pump | ValidTgts$ Creature | KW$ HIDDEN CARDNAME can't block. | IsCurse$ True | SpellDescription$ Target creature can't block this turn.
+SVar:DBPump:DB$ PutCounter | Defined$ Equipped | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on equipped creature.
+K:Equip:1
+Oracle:Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte.\nRemove a charge counter from Lost Jitte: Choose one —\n• Untap target land.\n• Target creature can't block this turn.\n• Put a +1/+1 counter on equipped creature.\nEquip {1}

@@ -1,0 +1,10 @@
+Name:Riptide Island
+ManaCost:no cost
+Types:Plane Dominaria
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | Execute$ TrigSliver | TriggerZones$ Command | TriggerDescription$ When you planeswalk to CARDNAME and at the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigSliver | Secondary$ True | TriggerDescription$ When you planeswalk to CARDNAME and at the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.
+SVar:TrigSliver:DB$ Token | TokenAmount$ 2 | TokenScript$ c_1_1_sliver | TokenOwner$ You
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever chaos ensues, Slivers you control gain haste and get +X/+X until end of turn, where X is the number of Slivers you control.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Sliver.YouCtrl | NumAtt$ X | NumDef$ X | KW$ Haste
+SVar:X:Count$Valid Sliver.YouCtrl
+Oracle:When you planeswalk to Riptide Island and at the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.\nWhenever chaos ensues, Slivers you control gain haste and get +X/+X until end of turn, where X is the number of Slivers you control.

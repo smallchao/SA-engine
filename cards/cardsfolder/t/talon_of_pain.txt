@@ -1,0 +1,8 @@
+Name:Talon of Pain
+ManaCost:4
+Types:Artifact
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl+Other | ValidTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a source you control other than this artifact deals damage to an opponent, put a charge counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1
+A:AB$ DealDamage | Cost$ X T SubCounter<X/CHARGE> | ValidTgts$ Any | NumDmg$ X | SpellDescription$ It deals X damage to any target.
+SVar:X:Count$xPaid
+Oracle:Whenever a source you control other than this artifact deals damage to an opponent, put a charge counter on this artifact.\n{X}, {T}, Remove X charge counters from this artifact: It deals X damage to any target.

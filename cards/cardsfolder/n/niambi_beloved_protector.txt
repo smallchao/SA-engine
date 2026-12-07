@@ -1,0 +1,12 @@
+Name:Niambi, Beloved Protector
+ManaCost:W U
+Types:Legendary Creature Human Cleric
+PT:2/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigReturn | TriggerDescription$ When Niambi, Beloved Protector enters, if you cast it, choose target nonlegendary creature card in your graveyard that was put there from the battlefield this turn. Return it to the battlefield. It perpetually gains "Whenever this creature becomes the target of a spell or ability, draw a card. This ability triggers only once each turn."
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.nonLegendary+YouOwn+ThisTurnEnteredFrom_Battlefield | TgtZone$ Graveyard | TgtPrompt$ Select target nonlegendary creature card in your graveyard that was put there from the battlefield this turn | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Triggers$ TrigDraw | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:TrigDraw:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ SpellAbility | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ DBDraw | TriggerDescription$ Whenever this creature becomes the target of a spell or ability, draw a card. This ability triggers only once each turn.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nWhen Niambi, Beloved Protector enters, if you cast it, choose target nonlegendary creature card in your graveyard that was put there from the battlefield this turn. Return it to the battlefield. It perpetually gains "Whenever this creature becomes the target of a spell or ability, draw a card. This ability triggers only once each turn."

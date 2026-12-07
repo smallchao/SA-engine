@@ -1,0 +1,8 @@
+Name:Hedonist's Trove
+ManaCost:5 B B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this enchantment enters, exile target opponent's graveyard.
+SVar:TrigExile:DB$ ChangeZoneAll | ValidTgts$ Opponent | Defined$ Targeted | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | ExiledWithEffectSource$ True
+S:Mode$ Continuous | MayPlay$ True | Affected$ Land.ExiledWithSource | AffectedZone$ Exile | Description$ You may play lands from among cards exiled with this enchantment.
+S:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Card.nonLand+ExiledWithSource | AffectedZone$ Exile | ValidSA$ Spell | Description$ You may cast spells from among cards exiled with this enchantment. You can't cast more than one spell this way each turn.
+Oracle:When this enchantment enters, exile target opponent's graveyard.\nYou may play lands from among cards exiled with this enchantment.\nYou may cast spells from among cards exiled with this enchantment. You can't cast more than one spell this way each turn.

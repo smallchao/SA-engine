@@ -1,0 +1,27 @@
+Name:Vorinclex
+ManaCost:3 G G
+Types:Legendary Creature Phyrexian Praetor
+PT:6/6
+K:Trample
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Vorinclex enters, search your library for up to two Forest cards, reveal them, put them into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Forest | ChangeNum$ 2 | Optional$ True
+A:AB$ ChangeZone | Cost$ 6 G G | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Vorinclex, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:Trample, reach\nWhen Vorinclex enters, search your library for up to two Forest cards, reveal them, put them into your hand, then shuffle.\n{6}{G}{G}: Exile Vorinclex, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+ALTERNATE
+Name:The Grand Evolution
+ManaCost:no cost
+Types:Enchantment Saga
+Colors:green
+K:Chapter:3:DBCh1,DBCh2,DBCh3
+SVar:DBCh1:DB$ Mill | NumCards$ 10 | RememberMilled$ True | SubAbility$ DBPut | SpellDescription$ Mill ten cards. Put up to two creature cards from among the milled cards onto the battlefield.
+SVar:DBPut:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered | ChangeNum$ 2 | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCh2:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select any number of target creatures you control | TargetMin$ 0 | TargetMax$ 7 | CounterType$ P1P1 | CounterNum$ 7 | DividedAsYouChoose$ 7 | SpellDescription$ Distribute seven +1/+1 counters among any number of target creatures you control.
+SVar:DBCh3:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Abilities$ ABFight | Duration$ EndOfTurn | SubAbility$ DBExile | SpellDescription$ Until end of turn, creatures you control gain "{1}: This creature fights target creature you don't control." Exile this Saga, then return it to the battlefield (front face up).
+SVar:ABFight:AB$ Fight | Cost$ 1 | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | SpellDescription$ This creature fights target creature you don't control.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBFront
+SVar:DBFront:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Mill ten cards. Put up to two creature cards from among the milled cards onto the battlefield.\nII — Distribute seven +1/+1 counters among any number of target creatures you control.\nIII — Until end of turn, creatures you control gain "{1}: This creature fights target creature you don't control." Exile this Saga, then return it to the battlefield (front face up).

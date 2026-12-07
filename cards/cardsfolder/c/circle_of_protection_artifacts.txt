@@ -1,0 +1,9 @@
+Name:Circle of Protection: Artifacts
+ManaCost:1 W
+Types:Enchantment
+A:AB$ ChooseSource | Cost$ 2 | Choices$ Card.Artifact | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time an artifact source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBExile | PreventionEffect$ True | Description$ The next time an artifact source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}: The next time an artifact source of your choice would deal damage to you this turn, prevent that damage.

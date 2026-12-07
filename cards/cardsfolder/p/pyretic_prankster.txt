@@ -1,0 +1,16 @@
+Name:Pyretic Prankster
+ManaCost:1 R
+Types:Creature Devil
+PT:2/1
+A:AB$ SetState | Cost$ 3 PB | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform this creature. Activate only as a sorcery.
+AlternateMode:DoubleFaced
+Oracle:{3}{B/P}: Transform this creature. Activate only as a sorcery. ({B/P} can be paid with either {B} or 2 life.)
+ALTERNATE
+Name:Glistening Goremonger
+ManaCost:no cost
+Types:Creature Phyrexian Devil
+Colors:black,red
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature dies, each opponent sacrifices an artifact or creature of their choice.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Artifact,Creature | SacMessage$ artifact or creature
+Oracle:When this creature dies, each opponent sacrifices an artifact or creature of their choice.

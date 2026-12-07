@@ -1,0 +1,12 @@
+Name:Razia, Boros Archangel
+ManaCost:4 R R W W
+Types:Legendary Creature Angel
+PT:6/3
+K:Flying
+K:Vigilance
+K:Haste
+A:AB$ Pump | Cost$ T | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBRedir | SpellDescription$ The next 3 damage that would be dealt to target creature you control this turn is dealt to another target creature instead.
+SVar:DBRedir:DB$ Effect | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | RememberObjects$ Targeted | ImprintCards$ ParentTarget | ReplacementEffects$ Redirect | Duration$ UntilEndOfTurn
+SVar:Redirect:Event$ DamageDone | ValidTarget$ Card.IsImprinted | ReplaceWith$ DBRedirect
+SVar:DBRedirect:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ 3
+Oracle:Flying, vigilance, haste\n{T}: The next 3 damage that would be dealt to target creature you control this turn is dealt to another target creature instead.

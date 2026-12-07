@@ -1,0 +1,9 @@
+Name:Moth Herb Elixir
+ManaCost:2
+Types:Artifact
+A:AB$ PutCounter | Cost$ T | Defined$ Self | CounterType$ ACQUIRED_TASTE | CounterNum$ 1 | SpellDescription$ Put an acquired taste counter on this artifact.
+A:AB$ Draw | Cost$ T Sac<1/CARDNAME> | Defined$ You | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ You draw two cards and lose 4 life. Then you gain 1 life for each acquired taste counter on this artifact.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 4 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$CardCounters.ACQUIRED_TASTE
+Oracle:{T}: Put an acquired taste counter on this artifact.\n{T}, Sacrifice this artifact: You draw two cards and lose 4 life. Then you gain 1 life for each acquired taste counter on this artifact.

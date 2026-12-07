@@ -1,0 +1,14 @@
+Name:Commander Liara Portyr
+ManaCost:3 R W
+Types:Legendary Creature Human Soldier
+PT:5/3
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReduce | TriggerDescription$ Whenever you attack, spells you cast from exile this turn cost {X} less to cast, where X is the number of players being attacked. Exile the top X cards of your library. Until end of turn, you may cast spells from among those exiled cards.
+SVar:TrigReduce:DB$ Effect | SetChosenNumber$ X | StaticAbilities$ STReduce | SubAbility$ DBDig
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.wasCastFromExile | Type$ Spell | Activator$ You | Amount$ Y | EffectZone$ Command | Description$ Spells you cast from exile this turn cost {X} less to cast, where X is the number of players being attacked.
+SVar:DBDig:DB$ Dig | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered+nonLand | AffectedZone$ Exile | EffectZone$ Command | Description$ Until end of turn, you may cast spells from among those exiled cards.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggeredPlayersDefenders$Amount
+SVar:Y:Count$ChosenNumber
+Oracle:Whenever you attack, spells you cast from exile this turn cost {X} less to cast, where X is the number of players being attacked. Exile the top X cards of your library. Until end of turn, you may cast spells from among those exiled cards.

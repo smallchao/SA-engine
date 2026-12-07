@@ -1,0 +1,25 @@
+Name:Invasion of Fiora
+ManaCost:4 B B
+Types:Battle Siege
+Defense:4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this Siege enters, choose one or both — Destroy all legendary creatures; or destroy all nonlegendary creatures.
+SVar:TrigCharm:DB$ Charm | CharmNum$ 2 | MinCharmNum$ 1 | Choices$ DBLeg,DBNonLeg
+SVar:DBLeg:DB$ DestroyAll | ValidCards$ Creature.Legendary | SpellDescription$ Destroy all legendary creatures.
+SVar:DBNonLeg:DB$ DestroyAll | ValidCards$ Creature.nonLegendary | SpellDescription$ Destroy all nonlegendary creatures.
+AlternateMode:DoubleFaced
+Oracle:(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, choose one or both —\n• Destroy all legendary creatures.\n• Destroy all nonlegendary creatures.
+ALTERNATE
+Name:Marchesa, Resolute Monarch
+ManaCost:no cost
+Types:Legendary Creature Human Noble
+Colors:black
+PT:3/6
+K:Menace
+K:Deathtouch
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever Marchesa attacks, remove all counters from up to one target permanent.
+SVar:TrigRemove:DB$ RemoveCounter | ValidTgts$ Permanent | TargetMin$ 0 | TargetMax$ 1 | CounterType$ Any | CounterNum$ All
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ0 | Execute$ TrigDraw | TriggerDescription$ At the beginning of your upkeep, if you haven't been dealt combat damage since your last turn, you draw a card and you lose 1 life.
+SVar:X:PlayerCountYou$BeenDealtCombatDamageSinceLastTurn
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:Menace, deathtouch\nWhenever Marchesa attacks, remove all counters from up to one target permanent.\nAt the beginning of your upkeep, if you haven't been dealt combat damage since your last turn, you draw a card and you lose 1 life.

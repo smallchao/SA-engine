@@ -1,0 +1,8 @@
+Name:Leyline Dowser
+ManaCost:2
+Types:Artifact
+A:AB$ Mill | Cost$ 1 T | NumCards$ 1 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill a card. You may put an instant or sorcery card milled this way into your hand.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Instant,Sorcery | ConditionCompare$ GE1 | Optional$ True | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Untap | Cost$ tapXType<1/Creature.Legendary> | Defined$ Self | SpellDescription$ Untap this artifact.
+Oracle:{1}, {T}: Mill a card. You may put an instant or sorcery card milled this way into your hand.\nTap an untapped legendary creature you control: Untap this artifact.

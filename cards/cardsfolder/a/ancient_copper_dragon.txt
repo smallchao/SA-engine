@@ -1,0 +1,9 @@
+Name:Ancient Copper Dragon
+ManaCost:4 R R
+Types:Creature Elder Dragon
+PT:6/5
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSVar$ Result | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ Result | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Flying\nWhenever this creature deals combat damage to a player, roll a d20. You create a number of Treasure tokens equal to the result.

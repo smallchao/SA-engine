@@ -1,0 +1,14 @@
+Name:Bumi, Unleashed
+ManaCost:3 R G
+Types:Legendary Creature Human Noble Ally
+PT:5/4
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEarthbend | TriggerDescription$ When Bumi enters, earthbend 4.
+SVar:TrigEarthbend:DB$ Earthbend | Num$ 4
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever Bumi deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Land.YouCtrl | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat | ExtraPhaseDelayedTrigger$ DBDelay | ExtraPhaseDelayedTriggerExecute$ DBRestrict
+SVar:DBDelay:Mode$ Phase | Phase$ BeginCombat | OneOff$ True
+SVar:DBRestrict:DB$ Effect | StaticAbilities$ STNoAttack | Duration$ UntilEndOfCombat
+SVar:STNoAttack:Mode$ CantAttack | ValidCard$ Creature.nonLand | EffectZone$ Command | Description$ Only land creatures can attack during that combat phase.
+Oracle:Trample\nWhen Bumi enters, earthbend 4.\nWhenever Bumi deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase.

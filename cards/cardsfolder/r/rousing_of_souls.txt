@@ -1,0 +1,8 @@
+Name:Rousing of Souls
+ManaCost:2 W
+Types:Sorcery
+A:SP$ PeekAndReveal | Defined$ Player | PeekAmount$ 1 | NoPeek$ True | SubAbility$ DBToken | SpellDescription$ Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 1/1 white Spirit creature token with flying. Then each player draws a card.
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ w_1_1_spirit_flying | TokenOwner$ You | SubAbility$ DBDraw
+SVar:X:Count$ValidLibrary Card.TopLibrary+nonLand
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 1
+Oracle:Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 1/1 white Spirit creature token with flying. Then each player draws a card.

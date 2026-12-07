@@ -1,0 +1,9 @@
+Name:Blood Scrivener
+ManaCost:1 B
+Types:Creature Zombie Wizard
+PT:2/1
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ X | SVarCompare$ EQ0 | ReplaceWith$ DBDraw | Description$ If you would draw a card while you have no cards in hand, instead you draw two cards and you lose 1 life.
+SVar:X:Count$ValidHand Card.YouOwn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:If you would draw a card while you have no cards in hand, instead you draw two cards and you lose 1 life.

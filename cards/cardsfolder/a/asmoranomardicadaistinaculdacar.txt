@@ -1,0 +1,11 @@
+Name:Asmoranomardicadaistinaculdacar
+ManaCost:no cost
+Types:Legendary Creature Human Wizard
+Colors:black,red
+PT:3/3
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ BR | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as you've discarded a card this turn, you may pay {B/R} to cast this spell.
+SVar:X:PlayerCountYou$CardsDiscardedThisTurn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | OptionalDecider$ You | TriggerDescription$ When CARDNAME enters, you may search your library for a card named The Underworld Cookbook, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.namedThe Underworld Cookbook | ChangeNum$ 1 | ShuffleNonMandatory$ True
+A:AB$ DealDamage | Cost$ Sac<2/Food/Foods> | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 6 | DamageSource$ Targeted | SpellDescription$ Target creature deals 6 damage to itself.
+Oracle:As long as you've discarded a card this turn, you may pay {B/R} to cast this spell.\nWhen Asmoranomardicadaistinaculdacar enters, you may search your library for a card named The Underworld Cookbook, reveal it, put it into your hand, then shuffle.\nSacrifice two Foods: Target creature deals 6 damage to itself.

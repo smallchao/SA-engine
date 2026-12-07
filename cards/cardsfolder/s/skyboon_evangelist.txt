@@ -1,0 +1,10 @@
+Name:Skyboon Evangelist
+ManaCost:4 W
+Types:Creature Bird Advisor
+PT:3/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSupport | TriggerDescription$ When this creature enters, support 6. (Put a +1/+1 counter on each of up to six other target creatures.)
+SVar:TrigSupport:DB$ PutCounter | Support$ 6
+T:Mode$ Attacks | ValidCard$ Creature.HasCounters | Attacked$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigFly | TriggerDescription$ Whenever a creature with a counter on it attacks one of your opponents, that creature gains flying until end of turn.
+SVar:TrigFly:DB$ Pump | Defined$ TriggeredAttacker | KW$ Flying
+Oracle:Flying\nWhen this creature enters, support 6. (Put a +1/+1 counter on each of up to six other target creatures.)\nWhenever a creature with a counter on it attacks one of your opponents, that creature gains flying until end of turn.

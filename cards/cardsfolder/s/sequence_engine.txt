@@ -1,0 +1,9 @@
+Name:Sequence Engine
+ManaCost:2 G
+Types:Artifact
+A:AB$ ChangeZone | Cost$ X T | ValidTgts$ Creature.cmcEQX | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | SorcerySpeed$ True | SubAbility$ DBToken | SpellDescription$ Exile target creature card with mana value X from a graveyard. Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it. Activate only as a sorcery.
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gu_0_0_fractal | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:{X}, {T}: Exile target creature card with mana value X from a graveyard. Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it. Activate only as a sorcery.

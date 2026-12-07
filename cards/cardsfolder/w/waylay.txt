@@ -1,0 +1,8 @@
+Name:Waylay
+ManaCost:2 W
+Types:Instant
+A:SP$ Token | TokenAmount$ 3 | TokenScript$ w_2_2_knight | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBDelay | SpellDescription$ Create three 2/2 white Knight creature tokens. Exile them at the beginning of the next cleanup step.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Cleanup | Execute$ DBExile | RememberObjects$ Remembered | TriggerDescription$ Exile them at the beginning of the next cleanup step. | SubAbility$ DBCleanup
+SVar:DBExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Create three 2/2 white Knight creature tokens. Exile them at the beginning of the next cleanup step.

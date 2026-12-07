@@ -1,0 +1,9 @@
+Name:Master Biomancer
+ManaCost:2 G U
+Types:Creature Elf Wizard
+PT:2/4
+R:Event$ Moved | ValidCard$ Creature.Other+YouCtrl | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | ActiveZones$ Battlefield | Description$ Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types.
+SVar:ETBCounters:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ ReplacedCard | Types$ Mutant | Duration$ Permanent
+SVar:X:Count$CardPower
+Oracle:Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types.

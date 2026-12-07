@@ -1,0 +1,7 @@
+Name:Ride Down
+ManaCost:R W
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature.blocking | TgtPrompt$ Select target blocking creature | RememberTargets$ True | SubAbility$ DBTrample | SpellDescription$ Destroy target blocking creature. Creatures that were blocked by that creature this combat gain trample until end of turn.
+SVar:DBTrample:DB$ PumpAll | ValidCards$ Creature.blockedByRemembered | KW$ Trample | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy target blocking creature. Creatures that were blocked by that creature this combat gain trample until end of turn.

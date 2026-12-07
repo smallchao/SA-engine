@@ -1,0 +1,10 @@
+Name:Azula, Cunning Usurper
+ManaCost:2 U B B
+Types:Legendary Creature Human Noble Rogue
+PT:4/4
+K:Firebending:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile1 | TriggerDescription$ When Azula enters, target opponent exiles a nontoken creature they control, then they exile a nonland card from their graveyard.
+SVar:TrigExile1:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Chooser$ Targeted | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.nonToken+ControlledBy Targeted | ChangeNum$ 1 | Imprint$ True | SubAbility$ DBExile2
+SVar:DBExile2:DB$ ChangeZone | Chooser$ Targeted | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.nonLand+OwnedBy Targeted | ChangeNum$ 1 | Imprint$ True
+S:Mode$ Continuous | Affected$ Card.IsImprinted | AffectedZone$ Exile | MayPlay$ True | MayPlayWithFlash$ True | MayPlayIgnoreType$ True | PlayerTurn$ True | Description$ During your turn, you may cast cards exiled with Azula and you may cast them as though they had flash. Mana of any type can be spent to cast those spells.
+Oracle:Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)\nWhen Azula enters, target opponent exiles a nontoken creature they control, then they exile a nonland card from their graveyard.\nDuring your turn, you may cast cards exiled with Azula and you may cast them as though they had flash. Mana of any type can be spent to cast those spells.

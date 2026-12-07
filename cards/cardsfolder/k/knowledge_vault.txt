@@ -1,0 +1,11 @@
+Name:Knowledge Vault
+ManaCost:4
+Types:Artifact
+A:AB$ Dig | Cost$ 2 T | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | SpellDescription$ Exile the top card of your library face down.
+A:AB$ Sacrifice | Cost$ 0 | Defined$ Self | SacValid$ Self | RememberSacrificed$ True | SubAbility$ DBDiscard | SpellDescription$ Sacrifice this artifact. If you do, discard your hand, then put all cards exiled with this artifact into their owner's hand.
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGrave | TriggerDescription$ When this artifact leaves the battlefield, put all cards exiled with it into their owner's graveyard.
+SVar:TrigGrave:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Graveyard
+Oracle:{2}, {T}: Exile the top card of your library face down.\n{0}: Sacrifice this artifact. If you do, discard your hand, then put all cards exiled with this artifact into their owner's hand.\nWhen this artifact leaves the battlefield, put all cards exiled with it into their owner's graveyard.

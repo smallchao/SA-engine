@@ -1,0 +1,9 @@
+Name:Sleeper Agent
+ManaCost:B
+Types:Creature Phyrexian Minion
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigControl | TriggerDescription$ When this creature enters, target opponent gains control of it.
+SVar:TrigControl:DB$ GainControl | Defined$ Self | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NewController$ Targeted
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your upkeep, this creature deals 2 damage to you.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 2
+Oracle:When this creature enters, target opponent gains control of it.\nAt the beginning of your upkeep, this creature deals 2 damage to you.

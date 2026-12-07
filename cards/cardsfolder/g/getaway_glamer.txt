@@ -1,0 +1,11 @@
+Name:Getaway Glamer
+ManaCost:W
+Types:Instant
+K:Spree
+A:SP$ Charm | Choices$ DBBlink,DBDestroy | MinCharmNum$ 1 | CharmNum$ 2
+SVar:DBBlink:DB$ ChangeZone | ModeCost$ 1 | ValidTgts$ Creature.nonToken | TgtPrompt$ Select target nontoken creature | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBDelay | SpellDescription$ Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ Targeted | TriggerDescription$ Return it to the battlefield under its owner's control at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBDestroy:DB$ Destroy | ModeCost$ 2 | ValidTgts$ Creature | TgtPrompt$ Select target creature | ConditionDefined$ Targeted | ConditionPresent$ Card.powerGEX | ConditionCompare$ GE1 | SpellDescription$ Destroy target creature if no other creature has greater power.
+SVar:X:Count$Valid Creature$GreatestCardPower
+Oracle:Spree (Choose one or more additional costs.)\n+ {1} — Exile target nontoken creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\n+ {2} — Destroy target creature if no other creature has greater power.

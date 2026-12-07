@@ -1,0 +1,9 @@
+Name:Sephiroth, Fallen Hero
+ManaCost:3 R W
+Types:Legendary Creature Human Avatar Soldier
+PT:7/5
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigCell | TriggerDescription$ Jenova Cells — Whenever Sephiroth attacks, you may put a cell counter on target creature. Until end of turn, each modified creature you control has base power and toughness 7/5.
+SVar:TrigCell:DB$ PutCounter | ValidTgts$ Creature | CounterType$ CELL | CounterNum$ 1 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Creature.YouCtrl+modified | Power$ 7 | Toughness$ 5 | Duration$ UntilEndOfTurn
+A:AB$ ChangeZone | Cost$ 3 Sac<1/Creature.modified/modified creature> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Defined$ Self | PrecostDesc$ The Reunion — | SpellDescription$ Return this card from your graveyard to the battlefield tapped.
+Oracle:Jenova Cells — Whenever Sephiroth attacks, you may put a cell counter on target creature. Until end of turn, each modified creature you control has base power and toughness 7/5. (Equipment, Auras you control, and counters are modifications.)\nThe Reunion — {3}, Sacrifice a modified creature: Return this card from your graveyard to the battlefield tapped.

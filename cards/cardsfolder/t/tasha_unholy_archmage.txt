@@ -1,0 +1,12 @@
+Name:Tasha, Unholy Archmage
+ManaCost:2 U B
+Types:Legendary Planeswalker Tasha
+Loyalty:4
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Duration$ UntilYourNextTurn | Triggers$ TrigAttack | SpellDescription$ Until your next turn, whenever a creature attacks you or Tasha, Unholy Archmage, put a -1/-1 counter on that creature.
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Creature | Attacked$ You,Card.EffectSource | TriggerZones$ Command | Execute$ DBCounter | TriggerDescription$ Whenever a creature attacks you or Tasha, Unholy Archmage, put a -1/-1 counter on that creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ M1M1 | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Origin$ Graveyard | Destination$ Battlefield | DefinedPlayer$ Targeted | Chooser$ Targeted | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | GainControl$ You | RememberChanged$ True | SubAbility$ DBWard | SpellDescription$ Target opponent puts a creature card of their choice from their graveyard onto the battlefield under your control. That creature gains ward {2}.
+SVar:DBWard:DB$ Animate | Defined$ Remembered | Keywords$ Ward:2 | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ DigUntil | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Valid$ Creature | Amount$ 3 | FoundDestination$ Battlefield | GainControl$ True | RevealedDestination$ Graveyard | SpellDescription$ Target opponent reveals cards from the top of their library until they reveal three creature cards. Put those cards onto the battlefield under your control. That player puts the rest into their graveyard.
+Oracle:[+1]: Until your next turn, whenever a creature attacks you or Tasha, Unholy Archmage, put a -1/-1 counter on that creature.\n[−2]: Target opponent puts a creature card of their choice from their graveyard onto the battlefield under your control. That creature gains ward {2}.\n[−6]: Target opponent reveals cards from the top of their library until they reveal three creature cards. Put those cards onto the battlefield under your control. That player puts the rest into their graveyard.

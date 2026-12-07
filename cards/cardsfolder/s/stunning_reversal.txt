@@ -1,0 +1,10 @@
+Name:Stunning Reversal
+ManaCost:3 B
+Types:Instant
+A:SP$ Effect | ReplacementEffects$ RLose | Duration$ UntilEndOfTurn | SubAbility$ DBExile | SpellDescription$ The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.
+SVar:RLose:Event$ GameLoss | ValidPlayer$ You | ReplaceWith$ DBDraw | Description$ The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile Stunning Reversal.
+Oracle:The next time you would lose the game this turn, instead draw seven cards and your life total becomes 1.\nExile Stunning Reversal.

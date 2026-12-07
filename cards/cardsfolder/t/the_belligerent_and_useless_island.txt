@@ -1,0 +1,11 @@
+Name:The Belligerent and Useless Island
+ManaCost:no cost
+Types:Legendary Artifact Land Vehicle Island
+PT:2/2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | Description$ The Belligerent and Useless Island enter the battlefield tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player,Battle | CombatDamage$ True | Execute$ TrigLoot | TriggerDescription$ When The Belligerent and Useless Island deal combat damage to a player or battle, draw a card, then discard a card.
+SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+K:Crew:2
+Oracle:({T}: Add {U}.)\nThe Belligerent and Useless Island enter the battlefield tapped.\nWhen The Belligerent and Useless Island deal combat damage to a player or battle, draw a card, then discard a card.\nCrew 2

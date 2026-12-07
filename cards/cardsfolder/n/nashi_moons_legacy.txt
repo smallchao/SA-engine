@@ -1,0 +1,11 @@
+Name:Nashi, Moon's Legacy
+ManaCost:B G U
+Types:Legendary Creature Rat Shaman
+PT:3/4
+K:Menace
+K:Ward:1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever Nashi attacks, exile up to one target legendary or Rat card from your graveyard and copy it. You may cast the copy.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.Legendary+YouOwn,Card.Rat+YouOwn | TargetMin$ 0 | TargetMax$ 1 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | CopyCard$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace, ward {1}\nWhenever Nashi attacks, exile up to one target legendary or Rat card from your graveyard and copy it. You may cast the copy. (You still pay its costs. A copy of a permanent spell becomes a token.)

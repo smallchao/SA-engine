@@ -1,0 +1,14 @@
+Name:The Deck of Many Things
+ManaCost:5
+Types:Legendary Artifact
+A:AB$ RollDice | Cost$ 2 T | Sides$ 20 | Modifier$ Y | ResultSubAbilities$ 1-9:DBReturn,10-19:DBDraw,20:DBReanimate,Else:DBDiscard | SpellDescription$ Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.
+SVar:Y:Count$ValidHand Card.YouOwn/Negative
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SpellDescription$ 0 or less | Discard your hand.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | AtRandom$ True | Hidden$ True | ChangeNum$ 1 | SpellDescription$ 1—9 | Return a card at random from your graveyard to your hand.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SpellDescription$ 10—19 | Draw two cards.
+SVar:DBReanimate:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | GainControl$ True | RememberChanged$ True | SubAbility$ DBCurse | SpellDescription$ 20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game.
+SVar:DBCurse:DB$ Animate | Defined$ Remembered | Triggers$ TrigLose | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigLose:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBLoseGame | TriggerDescription$ When that creature dies, its owner loses the game.
+SVar:DBLoseGame:DB$ LosesGame | Defined$ TriggeredCardOwner
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}: Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.\n1—9 | Return a card at random from your graveyard to your hand.\n10—19 | Draw two cards.\n20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game.

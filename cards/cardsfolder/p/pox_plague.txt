@@ -1,0 +1,13 @@
+Name:Pox Plague
+ManaCost:B B B B B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose | SubAbility$ DBRepDiscard | SpellDescription$ Each player loses half their life, then discards half the cards in their hand, then sacrifices half the permanents they control of their choice. Round down each time.
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ XLife
+SVar:XLife:PlayerCountRemembered$LifeTotal/DivideEvenlyDown.2
+SVar:DBRepDiscard:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard | SubAbility$ DBRepSac
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ XHand | Mode$ TgtChoose
+SVar:XHand:PlayerCountRemembered$CardsInHand/DivideEvenlyDown.2
+SVar:DBRepSac:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent | Amount$ XPerm
+SVar:XPerm:Count$Valid Permanent.RememberedPlayerCtrl/DivideEvenlyDown.2
+Oracle:Each player loses half their life, then discards half the cards in their hand, then sacrifices half the permanents they control of their choice. Round down each time.

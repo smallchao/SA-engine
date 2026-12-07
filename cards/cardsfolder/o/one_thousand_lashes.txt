@@ -1,0 +1,10 @@
+Name:One Thousand Lashes
+ManaCost:2 W B
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ CantAttack | ValidCard$ Card.EnchantedBy | Description$ Enchanted creature can't attack or block, and its activated abilities can't be activated.
+S:Mode$ CantBlock | ValidCard$ Card.EnchantedBy
+S:Mode$ CantBeActivated | ValidCard$ Card.EnchantedBy | ValidSA$ Activated
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedController | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, that player loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ EnchantedController | LifeAmount$ 1
+Oracle:Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.\nAt the beginning of the upkeep of enchanted creature's controller, that player loses 1 life.

@@ -1,0 +1,21 @@
+Name:Tergrid, God of Fright
+ManaCost:3 B B
+Types:Legendary Creature God
+PT:4/5
+K:Menace
+T:Mode$ Sacrificed | ValidPlayer$ Opponent | ValidCard$ Permanent.nonToken | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPutS | TriggerDescription$ Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.
+SVar:TrigPutS:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+T:Mode$ Discarded | ValidPlayer$ Opponent | ValidCard$ Card.nonInstant+nonSorcery | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPutD | Secondary$ True | TriggerDescription$ Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.
+SVar:TrigPutD:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+AlternateMode:Modal
+Oracle:Menace\nWhenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.
+ALTERNATE
+Name:Tergrid's Lantern
+ManaCost:3 B
+Types:Legendary Artifact
+A:AB$ GenericChoice | Cost$ T | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | Choices$ DBLose,DBSac,DBDiscard | SpellDescription$ Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 3 | SpellDescription$ Lose 3 life.
+SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent.nonLand | SpellDescription$ Sacrifice a nonland permanent.
+SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+A:AB$ Untap | Cost$ 3 B | Defined$ Self | SpellDescription$ Untap Tergrid's Lantern.
+Oracle:{T}: Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.\n{3}{B}: Untap Tergrid's Lantern.

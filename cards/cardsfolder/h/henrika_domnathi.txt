@@ -1,0 +1,24 @@
+Name:Henrika Domnathi
+ManaCost:2 B B
+Types:Legendary Creature Vampire
+PT:1/3
+K:Flying
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of combat on your turn, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBSac,DBDraw,DBTransform | CharmNum$ 1 | ChoiceRestriction$ ThisGame
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | SacMessage$ creature | SpellDescription$ Each player sacrifices a creature of their choice.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ You draw a card and you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | SpellDescription$ Transform Henrika.
+AlternateMode:DoubleFaced
+Oracle:Flying\nAt the beginning of combat on your turn, choose one that hasn't been chosen —\n• Each player sacrifices a creature of their choice.\n• You draw a card and you lose 1 life.\n• Transform Henrika.
+ALTERNATE
+Name:Henrika, Infernal Seer
+ManaCost:no cost
+Types:Legendary Creature Vampire
+Colors:black
+PT:3/4
+K:Flying
+K:Deathtouch
+K:Lifelink
+A:AB$ PumpAll | Cost$ 1 B B | ValidCards$ Creature.YouCtrl+withFlying,Creature.YouCtrl+withDeathtouch,Creature.YouCtrl+withLifelink | NumAtt$ +1 | SpellDescription$ Each creature you control with flying, deathtouch, and/or lifelink gets +1/+0 until end of turn.
+Oracle:Flying, deathtouch, lifelink\n{1}{B}{B}: Each creature you control with flying, deathtouch, and/or lifelink gets +1/+0 until end of turn.

@@ -1,0 +1,10 @@
+Name:Syr Elenora, the Discerning
+ManaCost:3 U U
+Types:Legendary Creature Human Knight
+PT:*/4
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | Description$ Syr Elenora's power is equal to the number of cards in your hand.
+SVar:X:Count$CardsInYourHand
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Syr Elenora enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Activator$ Player.Opponent | ValidTarget$ Card.Self | Amount$ 2 | Description$ Spells your opponents cast that target Syr Elenora cost {2} more to cast.
+Oracle:Syr Elenora's power is equal to the number of cards in your hand.\nWhen Syr Elenora enters, draw a card.\nSpells your opponents cast that target Syr Elenora cost {2} more to cast.

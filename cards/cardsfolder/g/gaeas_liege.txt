@@ -1,0 +1,10 @@
+Name:Gaea's Liege
+ManaCost:3 G G G
+Types:Creature Avatar
+PT:*/*
+S:Mode$ Continuous | Affected$ Card.Self+!attacking | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ As long as CARDNAME isn't attacking, its power and toughness are each equal to the number of Forests you control.
+S:Mode$ Continuous | Affected$ Card.Self+attacking | CharacteristicDefining$ True | SetPower$ Y | SetToughness$ Y | Description$ As long as CARDNAME is attacking, its power and toughness are each equal to the number of Forests defending player controls.
+SVar:X:Count$Valid Forest.YouCtrl
+SVar:Y:Count$Valid Forest.DefenderCtrl
+A:AB$ Animate | Cost$ T | ValidTgts$ Land | TgtPrompt$ Select target land | Types$ Forest | Duration$ UntilHostLeavesPlay | SpellDescription$ Target land becomes a Forest until this creature leaves the battlefield.
+Oracle:As long as Gaea's Liege isn't attacking, its power and toughness are each equal to the number of Forests you control. As long as Gaea's Liege is attacking, its power and toughness are each equal to the number of Forests defending player controls.\n{T}: Target land becomes a Forest until this creature leaves the battlefield.

@@ -1,0 +1,9 @@
+Name:Pack Leader
+ManaCost:1 W
+Types:Creature Dog
+PT:2/2
+S:Mode$ Continuous | Affected$ Dog.Other+YouCtrl | AddPower$ 1 | AddToughness$ 1 | Description$ Other Dogs you control get +1/+1.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPrevent | TriggerDescription$ Whenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.
+SVar:TrigPrevent:DB$ Effect | ReplacementEffects$ RPrevent
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Dog.YouCtrl | IsCombat$ True | Prevent$ True | Description$ Prevent all combat damage that would be dealt this turn to Dogs you control.
+Oracle:Other Dogs you control get +1/+1.\nWhenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.

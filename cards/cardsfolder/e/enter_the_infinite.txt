@@ -1,0 +1,9 @@
+Name:Enter the Infinite
+ManaCost:8 U U U U
+Types:Sorcery
+A:SP$ Draw | NumCards$ X | SubAbility$ DBPut | SpellDescription$ Draw cards equal to the number of cards in your library, then put a card from your hand on top of your library. You have no maximum hand size until your next turn.
+SVar:X:Count$ValidLibrary Card.YouOwn
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ NoMax | Duration$ UntilYourNextTurn
+SVar:NoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | EffectZone$ Command | Description$ You have no maximum hand size until your next turn.
+Oracle:Draw cards equal to the number of cards in your library, then put a card from your hand on top of your library. You have no maximum hand size until your next turn.

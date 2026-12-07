@@ -1,0 +1,18 @@
+Name:Stonehide Ancient
+ManaCost:3 G U R
+Types:Creature Dragon
+PT:6/6
+K:Flying
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBounce | TriggerDescription$ When this creature enters, return all non-Dragon creatures to their owners' hands.
+SVar:TrigBounce:DB$ ChangeZoneAll | ChangeType$ Creature.nonDragon | Origin$ Battlefield | Destination$ Hand
+AlternateMode:Omen
+Oracle:Flying, Vigilance\nWhen this creature enters, return all non-Dragon creatures to their owners' hands.
+ALTERNATE
+Name:Warning Tremor
+ManaCost:2 R
+Types:Sorcery Omen
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ 2 | SubAbility$ DBCost | SpellDescription$ CARDNAME deals 2 damage to any target. The next Dragon spell you cast costs {2} less to cast.
+SVar:DBCost:DB$ Effect | StaticAbilities$ STReduce | ForgetOnCast$ Dragon | Duration$ Permanent
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Dragon | Type$ Spell | Activator$ You | Amount$ 2 | EffectZone$ Command | Description$ The next Dragon spell you cast costs {2} less to cast.
+Oracle:Warning Tremor deals 2 damage to any target.\nThe next Dragon spell you cast costs {2} less to cast.

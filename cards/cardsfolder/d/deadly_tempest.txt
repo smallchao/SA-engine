@@ -1,0 +1,9 @@
+Name:Deadly Tempest
+ManaCost:4 B B
+Types:Sorcery
+A:SP$ DestroyAll | ValidCards$ Creature | RememberDestroyed$ True | SubAbility$ DBEach | SpellDescription$ Destroy all creatures. Each player loses life equal to the number of creatures they controlled that were destroyed this way.
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLose | SubAbility$ DBCleanup
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X
+SVar:X:Remembered$Valid Creature.RememberedPlayerCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy all creatures. Each player loses life equal to the number of creatures they controlled that were destroyed this way.

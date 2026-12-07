@@ -1,0 +1,11 @@
+Name:Skyway Robber
+ManaCost:3 U
+Types:Creature Bird Rogue
+PT:3/3
+K:Flying
+K:Escape:3 U ExileFromGrave<5/Card.Other>
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self+escaped | ReplaceWith$ DBGrant | ReplacementResult$ Updated | Description$ This creature escapes with "Whenever this creature deals combat damage to a player, you may cast an artifact, instant, or sorcery spell from among cards exiled with this creature without paying its mana cost."
+SVar:DBGrant:DB$ Animate | Defined$ Self | Triggers$ TrigCast | Duration$ Permanent
+SVar:TrigCast:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBPlay | TriggerDescription$ Whenever this creature deals combat damage to a player, you may cast an artifact, instant, or sorcery spell from among cards exiled with this creature without paying its mana cost.
+SVar:DBPlay:DB$ Play | Defined$ ExiledWith | ValidZone$ Exile | Valid$ Artifact,Instant,Sorcery | Amount$ 1 | WithoutManaCost$ True | Optional$ True
+Oracle:Flying\nEscape—{3}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with "Whenever this creature deals combat damage to a player, you may cast an artifact, instant, or sorcery spell from among cards exiled with this creature without paying its mana cost."

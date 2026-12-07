@@ -1,0 +1,9 @@
+Name:Anzrag, the Quake-Mole
+ManaCost:2 R G
+Types:Legendary Creature Mole God
+PT:8/4
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ TrigUntap | TriggerDescription$ Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Creature.YouCtrl | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat
+A:AB$ Pump | Cost$ 3 R R G G | Defined$ Self | KW$ CARDNAME must be blocked if able. | SpellDescription$ Anzrag must be blocked each combat this turn if able.
+Oracle:Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase.\n{3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able.

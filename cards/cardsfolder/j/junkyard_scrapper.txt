@@ -1,0 +1,11 @@
+Name:Junkyard Scrapper
+ManaCost:2 R
+Types:Creature Goblin Artificer
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Artifact.nonToken+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever a nontoken artifact you control enters, exile a random nonland artifact card with lesser mana value from your library. You may cast that card until the end of your next turn.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Artifact.nonLand+cmcLTX | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:X:TriggeredCard$CardManaCost
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | AffectedZone$ Exile | EffectZone$ Command | Description$ You may cast that card until the end of your next turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a nontoken artifact you control enters, exile a random nonland artifact card with lesser mana value from your library. You may cast that card until the end of your next turn.

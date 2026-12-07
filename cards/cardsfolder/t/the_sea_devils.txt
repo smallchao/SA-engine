@@ -1,0 +1,10 @@
+Name:The Sea Devils
+ManaCost:2 G
+Types:Enchantment Saga
+K:Chapter:3:DBToken,DBToken,DBEffect
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_alien_salamander_islandwalk | TokenOwner$ You | SpellDescription$ Create a 2/2 green Alien Salamander creature token with islandwalk. (It can't be blocked as long as defending player controls an Island.)
+SVar:DBEffect:DB$ Effect | Triggers$ TrigDmg | SpellDescription$ Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Salamander | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDmg | TriggerDescription$ Whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.ControlledBy TriggeredTarget | NumDmg$ X | DamageSource$ TriggeredSource
+SVar:X:TriggerCount$DamageAmount
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a 2/2 green Alien Salamander creature token with islandwalk. (It can't be blocked as long as defending player controls an Island.)\nIII — Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.

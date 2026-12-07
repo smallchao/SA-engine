@@ -1,0 +1,12 @@
+Name:Baloth Prime
+ManaCost:3 G
+Types:Creature Beast
+PT:10/10
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBStun | ReplacementResult$ Updated | Description$ This creature enters tapped with six stun counters on it.
+SVar:ETBStun:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBStunCounters
+SVar:DBStunCounters:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ Stun | CounterNum$ 6
+T:Mode$ Sacrificed | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.
+SVar:TrigToken:DB$ Token | TokenScript$ g_4_4_beast | TokenTapped$ True | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self
+A:AB$ GainLife | Cost$ 4 Sac<1/Land> | LifeAmount$ 2 | SpellDescription$ You gain 2 life.
+Oracle:This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.\n{4}, Sacrifice a land: You gain 2 life.

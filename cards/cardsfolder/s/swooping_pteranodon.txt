@@ -1,0 +1,11 @@
+Name:Swooping Pteranodon
+ManaCost:3 R W
+Types:Creature Dinosaur
+PT:3/3
+K:Flying
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Dinosaur.Other+YouCtrl+withFlying | TriggerZones$ Battlefield | Execute$ TrigSteal | TriggerDescription$ Whenever this creature or another Dinosaur you control with flying enters, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains flying and haste until end of turn. At the beginning of the next end step, target land deals 3 damage to that creature.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | LoseControl$ EOT | Untap$ True | AddKWs$ Flying & Haste | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | Execute$ DBBurn | TriggerDescription$ At the beginning of the next end step, target land deals 3 damage to that creature.
+SVar:DBBurn:DB$ DealDamage | ValidTgts$ Land | TgtPrompt$ Select target land | DamageSource$ Targeted | Defined$ DelayTriggerRemembered | NumDmg$ 3
+Oracle:Flying, haste\nWhenever this creature or another Dinosaur you control with flying enters, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains flying and haste until end of turn. At the beginning of the next end step, target land deals 3 damage to that creature.

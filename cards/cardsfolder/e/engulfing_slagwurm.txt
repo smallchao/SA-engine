@@ -1,0 +1,13 @@
+Name:Engulfing Slagwurm
+ManaCost:5 G G
+Types:Creature Wurm
+PT:7/7
+T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDestroyA | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDestroyB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.
+SVar:TrigDestroyA:DB$ Destroy | Defined$ TriggeredAttacker | SubAbility$ DBGainA
+SVar:DBGainA:DB$ GainLife | Defined$ You | LifeAmount$ XA
+SVar:XA:TriggeredAttacker$CardToughness
+SVar:TrigDestroyB:DB$ Destroy | Defined$ TriggeredBlocker | SubAbility$ DBGainB
+SVar:DBGainB:DB$ GainLife | Defined$ You | LifeAmount$ XB
+SVar:XB:TriggeredBlocker$CardToughness
+Oracle:Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness.

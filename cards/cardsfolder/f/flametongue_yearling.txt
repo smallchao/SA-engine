@@ -1,0 +1,11 @@
+Name:Flametongue Yearling
+ManaCost:R R
+Types:Creature Kavu
+PT:2/1
+K:Multikicker:2
+K:etbCounter:P1P1:X:no Condition:This creature enters with a +1/+1 counter on it for each time it was kicked.
+SVar:X:Count$TimesKicked
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals damage equal to its power to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ P
+SVar:P:Count$CardPower
+Oracle:Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nThis creature enters with a +1/+1 counter on it for each time it was kicked.\nWhen this creature enters, it deals damage equal to its power to target creature.

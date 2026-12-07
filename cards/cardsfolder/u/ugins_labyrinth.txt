@@ -1,0 +1,9 @@
+Name:Ugin's Labyrinth
+ManaCost:no cost
+Types:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigImprint | TriggerDescription$ Imprint — When this land enters, you may exile a colorless card with mana value 7 or greater from your hand.
+SVar:TrigImprint:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | ChangeType$ Card.Colorless+cmcGE7 | ChangeNum$ 1 | Imprint$ True
+A:AB$ Mana | Cost$ T | Produced$ C | Amount$ X | SpellDescription$ Add {C}. If a card is exiled with this land, add {C}{C} instead.
+SVar:X:Count$ValidExile Card.IsImprinted/Plus.1
+A:AB$ ChangeZone | Cost$ T | Defined$ Imprinted | Origin$ Exile | Destination$ Hand | SpellDescription$ Return the exiled card to its owner's hand.
+Oracle:Imprint — When this land enters, you may exile a colorless card with mana value 7 or greater from your hand.\n{T}: Add {C}. If a card is exiled with this land, add {C}{C} instead.\n{T}: Return the exiled card to its owner's hand.

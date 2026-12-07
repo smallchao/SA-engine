@@ -1,0 +1,12 @@
+Name:Sludge Titan
+ManaCost:4 BG BG
+Types:Creature Zombie Giant
+PT:6/6
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand.
+SVar:TrigMill:DB$ Mill | NumCards$ 5 | Defined$ You | RememberMilled$ True | SubAbility$ DBCreature
+SVar:DBCreature:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Optional$ True | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Land.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand.

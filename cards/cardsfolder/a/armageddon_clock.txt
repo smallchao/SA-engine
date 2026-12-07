@@ -1,0 +1,10 @@
+Name:Armageddon Clock
+ManaCost:6
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDoom | TriggerDescription$ At the beginning of your upkeep, put a doom counter on this artifact.
+SVar:TrigDoom:DB$ PutCounter | Defined$ Self | CounterType$ DOOM | CounterNum$ 1
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player | NumDmg$ X
+SVar:X:Count$CardCounters.DOOM
+A:AB$ RemoveCounter | Cost$ 4 | Defined$ Self | CounterType$ DOOM | CounterNum$ 1 | Activator$ Player | ActivationPhases$ Upkeep | SpellDescription$ Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step.
+Oracle:At the beginning of your upkeep, put a doom counter on this artifact.\nAt the beginning of your draw step, this artifact deals damage equal to the number of doom counters on it to each player.\n{4}: Remove a doom counter from this artifact. Any player may activate this ability but only during any upkeep step.

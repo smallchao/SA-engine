@@ -1,0 +1,10 @@
+Name:Krovikan Plague
+ManaCost:2 B
+Types:Enchantment Aura
+K:Enchant:Creature.nonWall+YouCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ DealDamage | Cost$ tapXType<1/Creature.EnchantedBy/enchanted creature> | ValidTgts$ Any | NumDmg$ 1 | SubAbility$ DBCounter | SpellDescription$ This Aura deals 1 damage to any target. Put a -0/-1 counter on enchanted creature. Activate only if enchanted creature is untapped.
+SVar:DBCounter:DB$ PutCounter | Defined$ Enchanted | CounterType$ M0M1 | CounterNum$ 1
+Oracle:Enchant non-Wall creature you control\nWhen this Aura enters, draw a card at the beginning of the next turn's upkeep.\nTap enchanted creature: This Aura deals 1 damage to any target. Put a -0/-1 counter on enchanted creature. Activate only if enchanted creature is untapped.

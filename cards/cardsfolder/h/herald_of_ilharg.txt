@@ -1,0 +1,10 @@
+Name:Herald of Ilharg
+ManaCost:2 R G
+Types:Creature Boar Beast
+PT:3/3
+K:Trample
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a creature spell, put two +1/+1 counters on this creature. If that spell has mana value 5 or greater, this creature deals damage equal to the number of counters on it to each opponent.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.cmcGE5 | ConditionCompare$ GE1
+SVar:X:Count$CardCounters.ALL
+Oracle:Trample\nWhenever you cast a creature spell, put two +1/+1 counters on this creature. If that spell has mana value 5 or greater, this creature deals damage equal to the number of counters on it to each opponent.

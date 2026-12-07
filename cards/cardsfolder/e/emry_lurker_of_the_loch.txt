@@ -1,0 +1,10 @@
+Name:Emry, Lurker of the Loch
+ManaCost:2 U
+Types:Legendary Creature Merfolk Wizard
+PT:1/2
+K:Affinity:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When Emry enters, mill four cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4
+A:AB$ Effect | Cost$ T | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | RememberObjects$ Targeted | StaticAbilities$ STPlay | ForgetOnMoved$ Graveyard | SpellDescription$ Choose target artifact card in your graveyard. You may cast that card this turn.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | ValidSA$ Spell | Description$ You may cast that card this turn.
+Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen Emry enters, mill four cards.\n{T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)

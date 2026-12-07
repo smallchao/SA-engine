@@ -1,0 +1,10 @@
+Name:Brokers' Safeguard
+ManaCost:W U
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Creature.nonArtifact+YouCtrl | TgtPrompt$ Select target nonartifact creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPerp | SpellDescription$ Exile target nonartifact creature you control. It perpetually gains "This creature enters with an additional shield counter on it." Then return that card to the battlefield under its owner's control.
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | Replacements$ ReplShield | SubAbility$ DBReturn
+SVar:ReplShield:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBShield | Description$ This creature enters with an additional shield counter on it.
+SVar:ETBShield:DB$ PutCounter | ETB$ True | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target nonartifact creature you control. It perpetually gains "This creature enters with an additional shield counter on it." Then return that card to the battlefield under its owner's control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

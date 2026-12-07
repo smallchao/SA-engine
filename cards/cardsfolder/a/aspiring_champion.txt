@@ -1,0 +1,12 @@
+Name:Aspiring Champion
+ManaCost:3 R
+Types:Creature Astartes Warrior
+PT:3/3
+K:Menace
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Ruinous Ascension — When this creature deals combat damage to a player, sacrifice it. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield, then shuffle the rest into your library. If that creature is a Demon, it deals damage equal to its power to each opponent.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ You | Valid$ Creature | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True | ImprintFound$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X | DamageSource$ Imprinted | ConditionDefined$ Imprinted | ConditionPresent$ Demon | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:X:Imprinted$CardPower
+Oracle:Menace\nRuinous Ascension — When this creature deals combat damage to a player, sacrifice it. If you do, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield, then shuffle the rest into your library. If that creature is a Demon, it deals damage equal to its power to each opponent.

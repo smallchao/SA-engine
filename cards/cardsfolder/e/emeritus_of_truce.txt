@@ -1,0 +1,19 @@
+Name:Emeritus of Truce
+ManaCost:1 W W
+Types:Creature Cat Cleric
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigToken:DB$ Token | ValidTgts$ Player | TgtPrompt$ Select target player | TokenAmount$ 1 | TokenScript$ wb_1_1_inkling_flying | TokenOwner$ Targeted | SubAbility$ DBPrep
+SVar:DBPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Valid Creature.OppCtrl/Minus.Y
+SVar:Y:Count$Valid Creature.YouCtrl
+AlternateMode:Prepare
+Oracle:When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Swords to Plowshares
+ManaCost:W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGain | SpellDescription$ Exile target creature. Its controller gains life equal to its power.
+SVar:DBGain:DB$ GainLife | Defined$ TargetedController | LifeAmount$ X
+SVar:X:TargetedLKICopy$CardPower
+Oracle:Exile target creature. Its controller gains life equal to its power.

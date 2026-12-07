@@ -1,0 +1,13 @@
+Name:Dragonborn Immolator
+ManaCost:3 R
+Types:Creature Dragon Shaman
+PT:2/4
+A:AB$ Pump | Cost$ 2 R | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+powerGE1 | Execute$ TrigBoon | TriggerDescription$ Gift of Tiamat — When this creature dies, if its power is greater than 0, note its power. You get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number."
+SVar:TrigBoon:DB$ Effect | SetChosenNumber$ P | Triggers$ TrigCast | Duration$ Permanent
+SVar:P:Count$CardPower
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number.
+SVar:DBPump:DB$ Pump | Defined$ TriggeredCard | NumAtt$ +N | Duration$ Perpetual | PumpZone$ Stack | SubAbility$ DBExile
+SVar:N:Count$ChosenNumber
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{2}{R}: This creature gets +1/+0 until end of turn.\nGift of Tiamat — When this creature dies, if its power is greater than 0, note its power. You get a one-time boon with "When you cast a creature spell, it perpetually gets +X/+0, where X is the noted number."

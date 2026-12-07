@@ -1,0 +1,11 @@
+Name:Sandstone Oracle
+ManaCost:7
+Types:Artifact Creature Sphinx
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
+SVar:TrigChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:PlayerCountDefinedChosenPlayer$CardsInHand/Minus.Y
+SVar:Y:Count$CardsInYourHand
+Oracle:Flying\nWhen this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.

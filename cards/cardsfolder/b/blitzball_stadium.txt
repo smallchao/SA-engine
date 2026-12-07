@@ -1,0 +1,13 @@
+Name:Blitzball Stadium
+ManaCost:X U
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSupport | TriggerDescription$ When this artifact enters, support X. (Put a +1/+1 counter on each of up to X target creatures.)
+SVar:TrigSupport:DB$ PutCounter | Support$ X
+SVar:X:Count$xPaid
+A:AB$ Animate | Cost$ 3 T | ValidTgts$ Creature | Triggers$ TrigDraw | Duration$ UntilEndOfTurn | SubAbility$ DBUnblock | PrecostDesc$ Go for the Goal! — | SpellDescription$ Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it" and it can't be blocked this turn.
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y
+SVar:Y:Count$DifferentCounterKinds_Card.Self
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | StaticAbilities$ Unblockable
+SVar:Unblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ It can't be blocked this turn.
+Oracle:When this artifact enters, support X. (Put a +1/+1 counter on each of up to X target creatures.)\nGo for the Goal! — {3}, {T}: Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it" and it can't be blocked this turn.

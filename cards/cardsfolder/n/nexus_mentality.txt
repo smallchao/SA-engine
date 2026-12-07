@@ -1,0 +1,12 @@
+Name:Nexus Mentality
+ManaCost:3 U
+Types:Instant
+A:SP$ Charm | Choices$ DBMove,DBRemove | CharmNum$ N | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control a commander as you cast this spell, you may choose both instead.
+SVar:N:Count$Compare Y GE1.2.1
+SVar:Y:Count$Valid Card.IsCommander+YouCtrl
+SVar:DBMove:DB$ MoveCounter | ValidTgts$ Permanent.nonLand+YouCtrl | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target nonland permanents you control | CounterType$ All | CounterNum$ All | SpellDescription$ Move all counters from target nonland permanent you control onto another target nonland permanent you control.
+SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Permanent.nonLand+YouCtrl | TgtPrompt$ Select target nonland permanent you control | CounterType$ All | CounterNum$ All | RememberAmount$ True | SubAbility$ DBDraw | SpellDescription$ Remove all counters from target nonland permanent you control. Draw a card for each counter removed this way.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
+Oracle:Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Move all counters from target nonland permanent you control onto another target nonland permanent you control.\n• Remove all counters from target nonland permanent you control. Draw a card for each counter removed this way.

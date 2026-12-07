@@ -1,0 +1,8 @@
+Name:Hourglass of the Lost
+ManaCost:2 W
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ W | SubAbility$ DBCounter | SpellDescription$ Add {W}. Put a time counter on this artifact.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+A:AB$ ChangeZoneAll | Cost$ T SubCounter<X/TIME> Exile<1/CARDNAME> | SorcerySpeed$ True | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.nonLand+cmcEQX+YouOwn | SpellDescription$ Return each nonland permanent card with mana value X from your graveyard to the battlefield. Activate only as a sorcery.
+SVar:X:Count$xPaid
+Oracle:{T}: Add {W}. Put a time counter on this artifact.\n{T}, Remove X time counters from this artifact and exile it: Return each nonland permanent card with mana value X from your graveyard to the battlefield. Activate only as a sorcery.

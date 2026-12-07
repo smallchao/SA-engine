@@ -1,0 +1,11 @@
+Name:Family's Favor
+ManaCost:2 G
+Types:Enchantment
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigShield | TriggerDescription$ Whenever you attack, put a shield counter on target attacking creature. Until end of turn, it gains "Whenever this creature deals combat damage to a player, remove a shield counter from it. If you do, draw a card."
+SVar:TrigShield:DB$ PutCounter | ValidTgts$ Creature.attacking | CounterType$ Shield | CounterNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ Animate | Defined$ Targeted | Triggers$ TrigDmg | Duration$ EndOfTurn
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBRemove | TriggerDescription$ Whenever this creature deals combat damage to a player, remove a shield counter from it. If you do, draw a card.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ Shield | CounterNum$ 1 | RememberRemoved$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever you attack, put a shield counter on target attacking creature. Until end of turn, it gains "Whenever this creature deals combat damage to a player, remove a shield counter from it. If you do, draw a card." (If a creature with a shield counter on it would be dealt damage or destroyed, remove a shield counter from it instead.)

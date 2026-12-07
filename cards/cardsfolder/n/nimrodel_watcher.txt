@@ -1,0 +1,9 @@
+Name:Nimrodel Watcher
+ManaCost:1 U
+Types:Creature Elf Scout
+PT:2/1
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigPump | TriggerDescription$ Whenever you scry, this creature gets +1/+0 until end of turn and can't be blocked this turn. This ability triggers only once each turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | SubAbility$ DBUnblock
+SVar:DBUnblock:DB$ Effect | StaticAbilities$ STUnblockable | RememberObjects$ Self | Duration$ UntilEndOfTurn
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can't be blocked this turn.
+Oracle:Whenever you scry, this creature gets +1/+0 until end of turn and can't be blocked this turn. This ability triggers only once each turn.

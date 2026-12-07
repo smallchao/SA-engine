@@ -1,0 +1,11 @@
+Name:Dismantle
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SubAbility$ DBChoose | SpellDescription$ Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on an artifact you control.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Artifact.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBKind
+SVar:DBKind:DB$ GenericChoice | Defined$ You | Choices$ DBP1P1,DBCharge | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBP1P1:DB$ PutCounter | Defined$ ChosenCard | CounterType$ P1P1 | CounterNum$ X | SpellDescription$ Put that many +1/+1 counters on an artifact you control.
+SVar:DBCharge:DB$ PutCounter | Defined$ ChosenCard | CounterType$ CHARGE | CounterNum$ X | SpellDescription$ Put that many charge counters on an artifact you control.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+SVar:X:TargetedLKICopy$CardCounters.ALL
+Oracle:Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on an artifact you control.

@@ -1,0 +1,22 @@
+Name:Fable of the Mirror-Breaker
+ManaCost:2 R
+Types:Enchantment Saga
+K:Chapter:3:DBToken,DBLoot,DBFlip
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_2_2_goblin_shaman_attack_treasure | TokenOwner$ You | SpellDescription$ Create a 2/2 red Goblin Shaman creature token with "Whenever this token attacks, create a Treasure token."
+SVar:DBLoot:DB$ Discard | Defined$ You | NumCards$ 2 | Optional$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ You may discard up to two cards. If you do, draw that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBFlip:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ You | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Create a 2/2 red Goblin Shaman creature token with "Whenever this token attacks, create a Treasure token."\nII — You may discard up to two cards. If you do, draw that many cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Reflection of Kiki-Jiki
+ManaCost:no cost
+Types:Enchantment Creature Goblin Shaman
+Colors:red
+PT:2/2
+A:AB$ CopyPermanent | Cost$ 1 T | ValidTgts$ Creature.nonLegendary+Other+YouCtrl | TgtPrompt$ Select another target nonlegendary creature you control | AddKeywords$ Haste | AtEOTTrig$ Sacrifice | SpellDescription$ Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.
+Oracle:{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.

@@ -1,0 +1,11 @@
+Name:Nadaar, Selfless Paladin
+ManaCost:2 W
+Types:Legendary Creature Dragon Knight
+PT:3/3
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigVenture | TriggerDescription$ Whenever Nadaar enters or attacks, venture into the dungeon.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigVenture | Secondary$ True | TriggerDescription$ Whenever Nadaar enters or attacks, venture into the dungeon.
+SVar:TrigVenture:DB$ Venture
+S:Mode$ Continuous | Affected$ Creature.Other+YouCtrl | AddPower$ 1 | AddToughness$ 1 | CheckSVar$ X | SVarCompare$ GE1 | Description$ Other creatures you control get +1/+1 as long as you've completed a dungeon.
+SVar:X:DungeonsCompleted$Amount
+Oracle:Vigilance\nWhenever Nadaar enters or attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\nOther creatures you control get +1/+1 as long as you've completed a dungeon.

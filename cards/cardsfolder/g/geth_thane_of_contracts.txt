@@ -1,0 +1,11 @@
+Name:Geth, Thane of Contracts
+ManaCost:1 B B
+Types:Legendary Creature Phyrexian Zombie
+PT:3/4
+S:Mode$ Continuous | Affected$ Creature.Other+YouCtrl | AddPower$ -1 | AddToughness$ -1 | Description$ Other creatures you control get -1/-1.
+A:AB$ ChangeZone | Cost$ 1 B B T | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SorcerySpeed$ True | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Return target creature card from your graveyard to the battlefield. It gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else." Activate only as a sorcery.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Replacements$ RExile | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library,Command | ReplaceWith$ ExileIt | Description$ If this creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Other creatures you control get -1/-1.\n{1}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else." Activate only as a sorcery.

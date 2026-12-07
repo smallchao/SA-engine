@@ -1,0 +1,11 @@
+Name:Sentinel Sarah Lyons
+ManaCost:3 R W
+Types:Legendary Creature Human Knight
+PT:4/4
+K:Haste
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 2 | AddToughness$ 2 | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as an artifact entered the battlefield under your control this turn, creatures you control get +2/+2.
+SVar:X:Count$ThisTurnEntered_Battlefield_Artifact.YouCtrl
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Creature.attacking+Other | PresentCompare$ GE2 | Execute$ TrigDmg | TriggerDescription$ Battalion — Whenever Sentinel Sarah Lyons and at least two other creatures attack, Sentinel Sarah Lyons deals damage equal to the number of artifacts you control to target player.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Player | NumDmg$ Y
+SVar:Y:Count$Valid Artifact.YouCtrl
+Oracle:Haste\nAs long as an artifact entered the battlefield under your control this turn, creatures you control get +2/+2.\nBattalion — Whenever Sentinel Sarah Lyons and at least two other creatures attack, Sentinel Sarah Lyons deals damage equal to the number of artifacts you control to target player.

@@ -1,0 +1,9 @@
+Name:Plaguecrafter's Familiar
+ManaCost:1 B
+Types:Creature Rat
+PT:1/1
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When Plaguecrafter's Familiar enters the battlefield, choose a creature card in your hand. It perpetually gains deathtouch.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Pump | Defined$ ChosenCard | PumpZone$ Hand | KW$ Deathtouch | Duration$ Perpetual
+Oracle:Deathtouch\nWhen Plaguecrafter's Familiar enters the battlefield, choose a creature card in your hand. It perpetually gains deathtouch.

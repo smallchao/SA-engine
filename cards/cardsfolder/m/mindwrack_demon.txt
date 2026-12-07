@@ -1,0 +1,12 @@
+Name:Mindwrack Demon
+ManaCost:2 B B
+Types:Creature Demon
+PT:4/5
+K:Flying
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, mill four cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Delirium — At the beginning of your upkeep, you lose 4 life unless there are four or more card types among cards in your graveyard.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 4 | ConditionCheckSVar$ Types | ConditionSVarCompare$ LT4
+SVar:Types:Count$Valid Card.YouOwn+inZoneGraveyard$CardTypes
+Oracle:Flying, trample\nWhen this creature enters, mill four cards.\nDelirium — At the beginning of your upkeep, you lose 4 life unless there are four or more card types among cards in your graveyard.

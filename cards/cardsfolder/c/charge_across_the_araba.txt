@@ -1,0 +1,9 @@
+Name:Charge Across the Araba
+ManaCost:4 W
+Types:Instant Arcane
+A:SP$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Plains.YouCtrl | ChangeNum$ X | AnyNumber$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBPumpAll | SpellDescription$ Sweep — Return any number of Plains you control to their owner's hand. Creatures you control get +1/+1 until end of turn for each Plains returned this way.
+SVar:DBPumpAll:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +Y | NumDef$ +Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:X:Count$Valid Plains.YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sweep — Return any number of Plains you control to their owner's hand. Creatures you control get +1/+1 until end of turn for each Plains returned this way.

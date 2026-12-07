@@ -1,0 +1,15 @@
+Name:Smog Smasher
+ManaCost:4 R
+Types:Creature Mutant Berserker
+PT:4/4
+K:Menace
+K:Start your engines
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, conjure a duplicate of target nontoken creature into exile.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | ValidTgts$ Creature.nonToken | TgtPrompt$ Select target nontoken creature | DefinedName$ Targeted | Zone$ Exile
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Condition$ MaxSpeed | Execute$ TrigPut | TriggerDescription$ Max speed — At the beginning of combat on your turn, put all cards exiled with this creature onto the battlefield. They gain haste. Sacrifice them at the beginning of the next end step.
+SVar:TrigPut:DB$ ChangeZoneAll | ChangeType$ Card.ExiledWithSource | Origin$ Exile | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBHaste
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Card.IsRemembered | KW$ Haste | Duration$ Permanent | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigSac | RememberObjects$ Remembered | TriggerDescription$ Sacrifice them at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigSac:DB$ SacrificeAll | Defined$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\nStart your engines!\nWhenever one or more creatures you control deal combat damage to a player, conjure a duplicate of target nontoken creature into exile.\nMax speed — At the beginning of combat on your turn, put all cards exiled with this creature onto the battlefield. They gain haste. Sacrifice them at the beginning of the next end step.

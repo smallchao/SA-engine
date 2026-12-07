@@ -1,0 +1,11 @@
+Name:Immersturm
+ManaCost:no cost
+Types:Plane Valla
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature | TriggerZones$ Command | OptionalDecider$ TriggeredCardController | Execute$ TrigDmg | TriggerDescription$ Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | DamageSource$ TriggeredCard | NumDmg$ X | TargetingPlayer$ TriggeredCardController
+SVar:X:TriggeredCard$CardPower
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigFlicker | TriggerDescription$ Whenever chaos ensues, exile target creature, then return it to the battlefield under its owner's control.
+SVar:TrigFlicker:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice.\nWhenever chaos ensues, exile target creature, then return it to the battlefield under its owner's control.

@@ -1,0 +1,13 @@
+Name:Zethi, Arcane Blademaster
+ManaCost:1 W U
+Types:Legendary Creature Human Soldier
+PT:3/3
+K:Multikicker:WU
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Zethi, Arcane Blademaster enters, exile up to X target instant cards from your graveyard, where X is the number of times Zethi was kicked. Put a kick counter on each of them.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Instant.YouOwn | TargetMin$ 0 | TargetMax$ X | RememberChanged$ True | SubAbility$ DBPut
+SVar:X:Count$TimesKicked
+SVar:DBPut:DB$ PutCounter | Defined$ Remembered | CounterType$ KICK | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever Zethi attacks, copy each exiled card you own with a kick counter on it. You may cast the copies.
+SVar:TrigCopy:DB$ Play | ValidZone$ Exile | Valid$ Card.YouOwn+counters_GE1_KICK | Amount$ All | CopyCard$ True | Optional$ True
+Oracle:Multikicker {W/U}\nWhen Zethi, Arcane Blademaster enters, exile up to X target instant cards from your graveyard, where X is the number of times Zethi was kicked. Put a kick counter on each of them.\nWhenever Zethi attacks, copy each exiled card you own with a kick counter on it. You may cast the copies.

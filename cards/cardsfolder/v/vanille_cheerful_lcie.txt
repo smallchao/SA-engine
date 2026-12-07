@@ -1,0 +1,11 @@
+Name:Vanille, Cheerful l'Cie
+ManaCost:3 G
+Types:Legendary Creature Human Cleric
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When Vanille enters, mill two cards, then return a permanent card from your graveyard to your hand.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Permanent.YouOwn | ChangeNum$ 1
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+YouOwn+YouCtrl | IsPresent2$ Creature.namedFang;_Fearless_l'Cie+YouOwn+YouCtrl | Execute$ TrigMeld | TriggerDescription$ At the beginning of your first main phase, if you both own and control Vanille and a creature named Fang, Fearless l'Cie, you may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance.
+SVar:TrigMeld:DB$ Meld | Name$ Ragnarok, Divine Deliverance | Primary$ Vanille, Cheerful l'Cie | Secondary$ Fang, Fearless l'Cie | UnlessCost$ 3 B G | UnlessPayer$ You | UnlessSwitched$ True
+AlternateMode:Meld
+Oracle:When Vanille enters, mill two cards, then return a permanent card from your graveyard to your hand.\nAt the beginning of your first main phase, if you both own and control Vanille and a creature named Fang, Fearless l'Cie, you may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance.

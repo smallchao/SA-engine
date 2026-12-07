@@ -1,0 +1,8 @@
+Name:Trial of Agony
+ManaCost:R
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.OppCtrl | TargetMin$ 2 | TargetMax$ 2 | TargetsWithSameController$ True | TgtPrompt$ Select two target creatures controlled by the same opponent | SubAbility$ DBChoose | SpellDescription$ Choose two target creatures controlled by the same opponent. That player chooses one of those creatures. CARDNAME deals 5 damage to that creature, and the other can't block this turn.
+SVar:DBChoose:DB$ ChooseCard | Defined$ TargetedController | DefinedCards$ Targeted | Choices$ Creature | ChoiceZone$ Battlefield | Amount$ 1 | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ ChosenCard | NumDmg$ 5 | SubAbility$ DBCant
+SVar:DBCant:DB$ PumpAll | ValidCards$ Creature.targetedBy+nonChosenCard | KW$ HIDDEN CARDNAME can't block.
+Oracle:Choose two target creatures controlled by the same opponent. That player chooses one of those creatures. Trial of Agony deals 5 damage to that creature, and the other can't block this turn.

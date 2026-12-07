@@ -1,0 +1,8 @@
+Name:Resourceful Defense
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Permanent.YouCtrl+HasCounters | TriggerZones$ Battlefield | Execute$ TrigMove | TriggerDescription$ Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.
+SVar:TrigMove:DB$ MoveCounter | Source$ TriggeredCardLKICopy | ValidTgts$ Permanent.YouCtrl | CounterType$ All | CounterNum$ All
+A:AB$ Pump | Cost$ 4 W | ValidTgts$ Permanent.YouCtrl | TgtPrompt$ Select target permanent you control | SubAbility$ DBMove | SpellDescription$ Move any number of counters from target permanent you control onto a second target permanent you control.
+SVar:DBMove:DB$ MoveCounter | Source$ ParentTarget | ValidTgts$ Permanent.YouCtrl | TgtPrompt$ Select a second target permanent you control | CounterType$ Any | CounterNum$ Any
+Oracle:Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.\n{4}{W}: Move any number of counters from target permanent you control onto a second target permanent you control.

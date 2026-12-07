@@ -1,0 +1,13 @@
+Name:The Great Juggernaut
+ManaCost:3 R
+Types:Legendary Artifact Creature Juggernaut
+PT:5/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of your upkeep, sacrifice The Great Juggernaut unless you discard a card.
+SVar:TrigUpkeep:DB$ Sacrifice | Defined$ Self | UnlessCost$ Discard<1/Card> | UnlessPayer$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigShuffle | TriggerDescription$ Whenever The Great Juggernaut attacks, shuffle your library then exile the top card of your library. You may play that card without paying its mana cost this turn.
+SVar:TrigShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ You | Origin$ Library | Destination$ Exile | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBMayPlay
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | SubAbility$ DBCleanup
+SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayWithoutManaCost$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your upkeep, sacrifice The Great Juggernaut unless you discard a card.\nWhenever The Great Juggernaut attacks, shuffle your library then exile the top card of your library. You may play that card without paying its mana cost this turn.

@@ -1,0 +1,9 @@
+Name:Death Cloud
+ManaCost:X B B B
+Types:Sorcery
+A:SP$ LoseLife | Defined$ Player | LifeAmount$ X | SubAbility$ DBDiscard | SpellDescription$ Each player loses X life, discards X cards, sacrifices X creatures of their choice, then sacrifices X lands of their choice.
+SVar:DBDiscard:DB$ Discard | Defined$ Player | NumCards$ X | Mode$ TgtChoose | SubAbility$ DBSacCreatures
+SVar:DBSacCreatures:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | Amount$ X | SubAbility$ DBSacLands
+SVar:DBSacLands:DB$ Sacrifice | Defined$ Player | SacValid$ Land | Amount$ X
+SVar:X:Count$xPaid
+Oracle:Each player loses X life, discards X cards, sacrifices X creatures of their choice, then sacrifices X lands of their choice.

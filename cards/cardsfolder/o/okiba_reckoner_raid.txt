@@ -1,0 +1,20 @@
+Name:Okiba Reckoner Raid
+ManaCost:B
+Types:Enchantment Saga
+K:Chapter:3:DBDrain,DBDrain,DBFlip
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 1 life and you gain 1 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+SVar:DBFlip:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Each opponent loses 1 life and you gain 1 life.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Nezumi Road Captain
+ManaCost:no cost
+Types:Enchantment Creature Rat Rogue
+Colors:black
+PT:2/2
+K:Menace
+S:Mode$ Continuous | Affected$ Vehicle.YouCtrl | AddKeyword$ Menace | Description$ Vehicles you control have menace.
+Oracle:Menace\nVehicles you control have menace. (They can't be blocked except by two or more creatures.)

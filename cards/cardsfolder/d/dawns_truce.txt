@@ -1,0 +1,10 @@
+Name:Dawn's Truce
+ManaCost:1 W
+Types:Instant
+K:Gift
+SVar:GiftAbility:DB$ Draw | Defined$ Promised | NumCards$ 1 | GiftDescription$ a card
+A:SP$ Effect | StaticAbilities$ STHexproof | Duration$ EndOfTurn | SubAbility$ DBPermHex | SpellDescription$ You and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.
+SVar:STHexproof:Mode$ Continuous | Affected$ You | AddKeyword$ Hexproof | EffectZone$ Command | Description$ You have hexproof.
+SVar:DBPermHex:DB$ PumpAll | ValidCards$ Permanent.YouCtrl | KW$ Hexproof | SubAbility$ DBPermInd
+SVar:DBPermInd:DB$ PumpAll | ValidCards$ Permanent.YouCtrl | KW$ Indestructible | Condition$ GiftPromised
+Oracle:Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nYou and permanents you control gain hexproof until end of turn. If the gift was promised, permanents you control also gain indestructible until end of turn.

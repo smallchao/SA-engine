@@ -1,0 +1,8 @@
+Name:Extraplanar Lens
+ManaCost:3
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigImprint | TriggerDescription$ Imprint — When this artifact enters, you may exile target land you control.
+SVar:TrigImprint:DB$ ChangeZone | ValidTgts$ Land.YouCtrl | Origin$ Battlefield | Destination$ Exile | Imprint$ True
+T:Mode$ TapsForMana | ValidCard$ Land.sharesNameWith Imprinted | Static$ True | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced.
+SVar:TrigMana:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ TriggeredCardController
+Oracle:Imprint — When this artifact enters, you may exile target land you control.\nWhenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of any type that land produced.

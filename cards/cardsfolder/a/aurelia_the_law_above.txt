@@ -1,0 +1,13 @@
+Name:Aurelia, the Law Above
+ManaCost:3 R W
+Types:Legendary Creature Angel
+PT:4/4
+K:Flying
+K:Vigilance
+K:Haste
+T:Mode$ AttackersDeclared | AttackingPlayer$ Player | ValidAttackers$ Creature | ValidAttackersAmount$ GE3 | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever a player attacks with three or more creatures, you draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ AttackersDeclared | AttackingPlayer$ Player | ValidAttackers$ Creature | ValidAttackersAmount$ GE5 | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.
+SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+Oracle:Flying, vigilance, haste\nWhenever a player attacks with three or more creatures, you draw a card.\nWhenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.

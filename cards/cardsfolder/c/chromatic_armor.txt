@@ -1,0 +1,12 @@
+Name:Chromatic Armor
+ManaCost:1 W U
+Types:Enchantment Aura
+K:Enchant:Creature
+K:ETBReplacement:Other:ChooseColor
+SVar:ChooseColor:DB$ ChooseColor | Defined$ You | SpellDescription$ As this Aura enters, choose a color.
+K:etbCounter:SLEIGHT:1
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Creature.EnchantedBy | ValidSource$ Card.ChosenColor | Prevent$ True | Description$ Prevent all damage that would be dealt to enchanted creature by sources of the last chosen color.
+A:AB$ PutCounter | Cost$ X | Defined$ Self | CounterType$ SLEIGHT | CounterNum$ 1 | SubAbility$ DBChoose | SpellDescription$ Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura.
+SVar:DBChoose:DB$ ChooseColor | Defined$ You
+SVar:X:Count$CardCounters.SLEIGHT
+Oracle:Enchant creature\nAs this Aura enters, choose a color.\nThis Aura enters with a sleight counter on it.\nPrevent all damage that would be dealt to enchanted creature by sources of the last chosen color.\n{X}: Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura.

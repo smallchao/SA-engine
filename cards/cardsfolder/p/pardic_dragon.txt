@@ -1,0 +1,10 @@
+Name:Pardic Dragon
+ManaCost:4 R R
+Types:Creature Dragon
+PT:4/4
+K:Flying
+A:AB$ Pump | Cost$ R | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+K:Suspend:2:R R
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Opponent | TriggerZones$ Exile | IsPresent$ Card.Self+suspended | PresentZone$ Exile | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent casts a spell, if this card is suspended, that player may put a time counter on this card.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1 | OptionalDecider$ TriggeredPlayer
+Oracle:Flying\n{R}: This creature gets +1/+0 until end of turn.\nSuspend 2—{R}{R}\nWhenever an opponent casts a spell, if this card is suspended, that player may put a time counter on this card.

@@ -1,0 +1,12 @@
+Name:Geyadrone Dihada
+ManaCost:1 U B R
+Types:Legendary Planeswalker Dihada
+Loyalty:4
+K:Protection:Permanent.counters_GE1_CORRUPTION:Protection from permanents with corruption counters on them
+A:AB$ LoseLife | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 2 life and you gain 2 life. Put a corruption counter on up to one other target creature or planeswalker.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBCorrupt
+SVar:DBCorrupt:DB$ PutCounter | ValidTgts$ Creature,Planeswalker.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature or planeswalker | CounterType$ CORRUPTION | CounterNum$ 1
+A:AB$ GainControl | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SubAbility$ DBCorrupt2 | SpellDescription$ Gain control of target creature or planeswalker until end of turn. Untap it and put a corruption counter on it. It gains haste until end of turn.
+SVar:DBCorrupt2:DB$ PutCounter | Defined$ Targeted | CounterType$ CORRUPTION | CounterNum$ 1
+A:AB$ GainControl | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | AllValid$ Permanent.counters_GE1_CORRUPTION | SpellDescription$ Gain control of each permanent with a corruption counter on it.
+Oracle:Protection from permanents with corruption counters on them\n[+1]: Each opponent loses 2 life and you gain 2 life. Put a corruption counter on up to one other target creature or planeswalker.\n[−3]: Gain control of target creature or planeswalker until end of turn. Untap it and put a corruption counter on it. It gains haste until end of turn.\n[−7]: Gain control of each permanent with a corruption counter on it.

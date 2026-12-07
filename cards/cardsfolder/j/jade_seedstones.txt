@@ -1,0 +1,18 @@
+Name:Jade Seedstones
+ManaCost:3 G
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ When this artifact enters, distribute three +1/+1 counters among one, two, or three target creatures you control.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select one, two, or three target creatures you control | TargetMin$ 1 | TargetMax$ 3 | CounterType$ P1P1 | CounterNum$ 3 | DividedAsYouChoose$ 3
+K:Craft:5 G G ExileCtrlOrGrave<1/Creature/creature>
+AlternateMode:DoubleFaced
+Oracle:When this artifact enters, distribute three +1/+1 counters among one, two, or three target creatures you control.\nCraft with creature {5}{G}{G} ({5}{G}{G}, Exile this artifact, Exile a creature you control or a creature card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Jadeheart Attendant
+ManaCost:no cost
+Types:Artifact Creature Golem
+Colors:green
+PT:7/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain life equal to the mana value of the exiled card used to craft it.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ X
+SVar:X:Count$ValidExile Card.ExiledWithSource$CardManaCost
+Oracle:When this creature enters, you gain life equal to the mana value of the exiled card used to craft it.

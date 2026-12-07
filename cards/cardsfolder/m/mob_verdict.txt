@@ -1,0 +1,11 @@
+Name:Mob Verdict
+ManaCost:2 R R
+Types:Sorcery
+A:SP$ Vote | Defined$ Player | VotePlayer$ Other | StoreVoteNum$ True | Secretly$ True | SubAbility$ DBRepeat | SpellDescription$ Secret council — Each player secretly votes for another player, then those votes are revealed. For each vote an opponent received, CARDNAME deals 2 damage to that player and each creature that player controls. For each vote you received, draw a card.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | AmountFromVotes$ True | RepeatSubAbility$ DBDmg | SubAbility$ DBRepeatYou
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ Y | SubAbility$ DBDmgAll
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.RememberedPlayerCtrl | NumDmg$ Y
+SVar:Y:SVar$Votes/Twice
+SVar:DBRepeatYou:DB$ RepeatEach | RepeatPlayers$ You | AmountFromVotes$ True | RepeatSubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Votes
+Oracle:Secret council — Each player secretly votes for another player, then those votes are revealed. For each vote an opponent received, Mob Verdict deals 2 damage to that player and each creature that player controls. For each vote you received, draw a card.

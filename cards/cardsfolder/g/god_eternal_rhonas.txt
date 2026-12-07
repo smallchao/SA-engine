@@ -1,0 +1,10 @@
+Name:God-Eternal Rhonas
+ManaCost:3 G G
+Types:Legendary Creature Zombie God
+PT:5/5
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Valid Creature.Other+YouCtrl | NumAtt$ Double | KW$ Vigilance
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard,Exile | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLib | TriggerDescription$ When God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+SVar:TrigLib:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard,Exile | Destination$ Library | LibraryPosition$ 2
+Oracle:Deathtouch\nWhen God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.\nWhen God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.

@@ -1,0 +1,10 @@
+Name:Eruth, Tormented Prophet
+ManaCost:1 U R
+Types:Legendary Creature Human Wizard
+PT:2/4
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ DBExile | Description$ If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn.
+SVar:DBExile:DB$ Dig | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play those cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn.

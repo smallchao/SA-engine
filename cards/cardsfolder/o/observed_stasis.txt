@@ -1,0 +1,13 @@
+Name:Observed Stasis
+ManaCost:3 U
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature.OppCtrl
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ When this Aura enters, remove enchanted creature from combat. Then draw a card for each tapped creature its controller controls.
+SVar:TrigRemove:DB$ RemoveFromCombat | Defined$ Enchanted | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Creature.tapped+sharesControllerWith Enchanted
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | RemoveAllAbilities$ True | Description$ Enchanted creature loses all abilities and can't attack or block.
+S:Mode$ CantAttack | ValidCard$ Creature.EnchantedBy | Description$ Enchanted creature can't attack.
+S:Mode$ CantBlockBy | ValidBlocker$ Creature.EnchantedBy | Description$ Enchanted creature can't block.
+Oracle:Flash\nEnchant creature an opponent controls\nWhen this Aura enters, remove enchanted creature from combat. Then draw a card for each tapped creature its controller controls.\nEnchanted creature loses all abilities and can't attack or block.

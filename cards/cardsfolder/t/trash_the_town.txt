@@ -1,0 +1,11 @@
+Name:Trash the Town
+ManaCost:G
+Types:Instant
+K:Spree
+A:SP$ Charm | Choices$ DBCounters,DBTrample,DBDraw | MinCharmNum$ 1 | CharmNum$ 3
+SVar:DBCounters:DB$ PutCounter | ModeCost$ 2 | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target creature.
+SVar:DBTrample:DB$ Pump | ModeCost$ 1 | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ Trample | SpellDescription$ Target creature gains trample until end of turn.
+SVar:DBDraw:DB$ Animate | ModeCost$ 1 | ValidTgts$ Creature | TgtPrompt$ Select target creature | Triggers$ TrigDraw | Duration$ EndOfTurn | SpellDescription$ Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, draw two cards."
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDrawEff | TriggerDescription$ Whenever this creature deals combat damage to a player, draw two cards.
+SVar:TrigDrawEff:DB$ Draw | Defined$ You | NumCards$ 2
+Oracle:Spree (Choose one or more additional costs.)\n+ {2} — Put two +1/+1 counters on target creature.\n+ {1} — Target creature gains trample until end of turn.\n+ {1} — Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, draw two cards."

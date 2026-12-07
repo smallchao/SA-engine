@@ -1,0 +1,9 @@
+Name:Thunderkin Awakener
+ManaCost:1 R
+Types:Creature Elemental Shaman
+PT:1/2
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever this creature attacks, choose target Elemental creature card in your graveyard with toughness less than this creature's toughness. Return that card to the battlefield tapped and attacking. Sacrifice it at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.Elemental+YouOwn+toughnessLTX | TgtZone$ Graveyard | TgtPrompt$ Select target Elemental creature card in your graveyard with toughness less than this creature's toughness | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | Attacking$ True | AtEOT$ Sacrifice
+SVar:X:Count$CardToughness
+Oracle:Haste\nWhenever this creature attacks, choose target Elemental creature card in your graveyard with toughness less than this creature's toughness. Return that card to the battlefield tapped and attacking. Sacrifice it at the beginning of the next end step.

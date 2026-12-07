@@ -1,0 +1,8 @@
+Name:Surrender Your Thoughts
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player discards four cards. If the player chooses others, each of your other opponents discards two cards.
+SVar:TrigChoose:DB$ GenericChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ DBSelf,DBOthers
+SVar:DBSelf:DB$ Discard | Defined$ Targeted | NumCards$ 4 | Mode$ TgtChoose | SpellDescription$ Self — Discard four cards.
+SVar:DBOthers:DB$ Discard | Defined$ Valid Opponent.!targetedBy | NumCards$ 2 | Mode$ TgtChoose | SpellDescription$ Others — Each other opponent discards two cards.
+Oracle:When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player discards four cards. If the player chooses others, each of your other opponents discards two cards.

@@ -1,0 +1,8 @@
+Name:Spy Network
+ManaCost:U
+Types:Instant
+A:SP$ RevealHand | ValidTgts$ Player | Look$ True | SubAbility$ DBPeek | SpellDescription$ Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.
+SVar:DBPeek:DB$ PeekAndReveal | Defined$ Targeted | PeekAmount$ 1 | NoReveal$ True | SubAbility$ DBLook
+SVar:DBLook:DB$ LookAt | Defined$ Valid Creature.faceDown+ControlledBy Targeted | SubAbility$ DBRearrange
+SVar:DBRearrange:DB$ RearrangeTopOfLibrary | Defined$ You | NumCards$ 4
+Oracle:Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.

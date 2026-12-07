@@ -1,0 +1,12 @@
+Name:Antique Collector
+ManaCost:1 G
+Types:Creature Human Rogue
+PT:2/2
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlockerRelative$ Creature.powerLE2 | Description$ This creature can't be blocked by creatures with power 2 or less.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAnimate | TriggerDescription$ When this creature enters, creatures you control perpetually gain "When this creature dies, you may shuffle it into its owner's library if it's in your graveyard. If you do, investigate."
+SVar:TrigAnimate:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Triggers$ TrigDies | Duration$ Perpetual
+SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigShuf | TriggerDescription$ When this creature dies, you may shuffle it into its owner's library if it's in your graveyard. If you do, investigate.
+SVar:TrigShuf:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | Shuffle$ True | ConditionDefined$ Self | ConditionPresent$ Card.YouOwn+inZoneGraveyard | ConditionCompare$ GE1 | RememberChanged$ True | SubAbility$ DBInv
+SVar:DBInv:DB$ Investigate | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:This creature can't be blocked by creatures with power 2 or less.\nWhen this creature enters, creatures you control perpetually gain "When this creature dies, you may shuffle it into its owner's library if it's in your graveyard. If you do, investigate." (Create a colorless Clue artifact token with "{2}, Sacrifice this artifact: Draw a card.")

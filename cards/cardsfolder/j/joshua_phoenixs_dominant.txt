@@ -1,0 +1,27 @@
+Name:Joshua, Phoenix's Dominant
+ManaCost:1 R W
+Types:Legendary Creature Human Noble Wizard
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ When Joshua enters, discard up to two cards, then draw that many cards.
+SVar:TrigLoot:DB$ Discard | Defined$ You | Mode$ TgtChoose | NumCards$ 2 | UpTo$ True | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ ChangeZone | Cost$ 3 R W T | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:When Joshua enters, discard up to two cards, then draw that many cards.\n{3}{R}{W}, {T}: Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+ALTERNATE
+Name:Phoenix, Warden of Fire
+ManaCost:no cost
+Types:Legendary Enchantment Creature Saga Phoenix
+Colors:white,red
+PT:4/4
+K:Flying
+K:Lifelink
+K:Chapter:3:DB1,DB1,DB3
+SVar:DB1:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SpellDescription$ Rising Flames — Phoenix deals 2 damage to each opponent.
+SVar:DB3:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 99 | MaxTotalTargetCMC$ 6 | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBExile | SpellDescription$ Flames of Rebirth — Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield. Exile Phoenix, then return it to the battlefield (front face up).
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Rising Flames — Phoenix deals 2 damage to each opponent.\nIII — Flames of Rebirth — Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield. Exile Phoenix, then return it to the battlefield (front face up).\nFlying, lifelink

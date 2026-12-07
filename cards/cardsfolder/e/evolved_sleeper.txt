@@ -1,0 +1,11 @@
+Name:Evolved Sleeper
+ManaCost:B
+Types:Creature Human
+PT:1/1
+A:AB$ Animate | Cost$ B | Defined$ Self | Types$ Human,Cleric | RemoveCreatureTypes$ True | Power$ 2 | Toughness$ 2 | Duration$ Permanent | SpellDescription$ This creature becomes a Human Cleric with base power and toughness 2/2.
+A:AB$ PutCounter | Cost$ 1 B | Defined$ Self | CounterType$ Deathtouch | CounterNum$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Cleric | ConditionCompare$ GE1 | SubAbility$ DBPhyrexian | SpellDescription$ If this creature is a Cleric, put a deathtouch counter on it and it becomes a Phyrexian Human Cleric with base power and toughness 3/3.
+SVar:DBPhyrexian:DB$ Animate | Defined$ Self | Types$ Phyrexian,Human,Cleric | RemoveCreatureTypes$ True | Power$ 3 | Toughness$ 3 | Duration$ Permanent | ConditionDefined$ Self | ConditionPresent$ Card.Cleric | ConditionCompare$ GE1
+A:AB$ PutCounter | Cost$ 1 B B | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Phyrexian | ConditionCompare$ GE1 | SubAbility$ DBDraw | SpellDescription$ If this creature is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Phyrexian | ConditionCompare$ GE1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.Phyrexian | ConditionCompare$ GE1
+Oracle:{B}: This creature becomes a Human Cleric with base power and toughness 2/2.\n{1}{B}: If this creature is a Cleric, put a deathtouch counter on it and it becomes a Phyrexian Human Cleric with base power and toughness 3/3.\n{1}{B}{B}: If this creature is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life.

@@ -1,0 +1,17 @@
+Name:Tlincalli Hunter
+ManaCost:5 G G
+Types:Creature Scorpion Scout
+PT:7/7
+K:Trample
+S:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Exile | MayPlay$ True | ValidSA$ Spell | MayPlayAltManaCost$ 0 | MayPlayDontGrantZonePermissions$ True | MayPlayLimit$ 1 | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.
+AlternateMode:Adventure
+Oracle:Trample\nOnce each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.
+ALTERNATE
+Name:Retrieve Prey
+ManaCost:1 G
+Types:Sorcery Adventure
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | ValidSA$ Spell | EffectZone$ Command | Description$ Until the end of your next turn, you may cast that card.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card. (Then exile this card. You may cast the creature later from exile.)

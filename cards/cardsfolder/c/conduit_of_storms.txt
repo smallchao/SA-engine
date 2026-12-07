@@ -1,0 +1,19 @@
+Name:Conduit of Storms
+ManaCost:2 R
+Types:Creature Werewolf Horror
+PT:2/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever this creature attacks, add {R} at the beginning of your next main phase this turn.
+SVar:TrigMana:DB$ DelayedTrigger | Mode$ Phase | Phase$ Main | ValidPlayer$ You | ThisTurn$ True | Execute$ DBMana | TriggerDescription$ Add {R}.
+SVar:DBMana:DB$ Mana | Produced$ R
+A:AB$ SetState | Cost$ 3 R R | Defined$ Self | Mode$ Transform | SpellDescription$ Transform this creature.
+AlternateMode:DoubleFaced
+Oracle:Whenever this creature attacks, add {R} at the beginning of your next main phase this turn.\n{3}{R}{R}: Transform this creature.
+ALTERNATE
+Name:Conduit of Emrakul
+ManaCost:no cost
+Types:Creature Eldrazi Werewolf
+PT:5/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever this creature attacks, add {C}{C} at the beginning of your next main phase this turn.
+SVar:TrigMana:DB$ DelayedTrigger | Mode$ Phase | Phase$ Main | ValidPlayer$ You | ThisTurn$ True | Execute$ DBMana | TriggerDescription$ Add {C}{C}.
+SVar:DBMana:DB$ Mana | Produced$ C | Amount$ 2
+Oracle:Whenever this creature attacks, add {C}{C} at the beginning of your next main phase this turn.

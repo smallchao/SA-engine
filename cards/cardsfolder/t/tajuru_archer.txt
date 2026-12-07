@@ -1,0 +1,8 @@
+Name:Tajuru Archer
+ManaCost:2 G
+Types:Creature Elf Archer Ally
+PT:1/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Ally.Other+YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever this creature or another Ally you control enters, you may have this creature deal damage to target creature with flying equal to the number of Allies you control.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.withFlying | TgtPrompt$ Select target creature with flying | DamageSource$ Self | NumDmg$ X
+SVar:X:Count$Valid Ally.YouCtrl
+Oracle:Whenever this creature or another Ally you control enters, you may have this creature deal damage to target creature with flying equal to the number of Allies you control.

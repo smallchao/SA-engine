@@ -1,0 +1,11 @@
+Name:Unnatural Moonrise
+ManaCost:R G
+Types:Sorcery
+A:SP$ DayTime | Value$ Night | SubAbility$ DBPump | SpellDescription$ It becomes night. Until end of turn, target creature gets +1/+0 and gains trample and "Whenever this creature deals combat damage to a player, draw a card."
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | NumAtt$ +1 | KW$ Trample | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STGrant
+SVar:STGrant:Mode$ Continuous | Affected$ Card.IsRemembered | AddTrigger$ TrigDraw | Description$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+K:Flashback:2 R G
+Oracle:It becomes night. Until end of turn, target creature gets +1/+0 and gains trample and "Whenever this creature deals combat damage to a player, draw a card."\nFlashback {2}{R}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

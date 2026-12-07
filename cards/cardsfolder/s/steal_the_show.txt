@@ -1,0 +1,11 @@
+Name:Steal the Show
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDiscard,DBDamage | CharmNum$ 2 | MinCharmNum$ 1
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Player | Mode$ TgtChoose | AnyNumber$ True | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Target player discards any number of cards, then draws that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ Z | SpellDescription$ CARDNAME deals damage equal to the number of instant and sorcery cards in your graveyard to target creature or planeswalker.
+SVar:Y:Remembered$Amount
+SVar:Z:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+Oracle:Choose one or both —\n• Target player discards any number of cards, then draws that many cards.\n• Steal the Show deals damage equal to the number of instant and sorcery cards in your graveyard to target creature or planeswalker.

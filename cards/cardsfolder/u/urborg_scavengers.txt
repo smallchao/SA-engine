@@ -1,0 +1,21 @@
+Name:Urborg Scavengers
+ManaCost:2 B
+Types:Creature Spirit
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever this creature enters or attacks, exile target card from a graveyard. Put a +1/+1 counter on this creature.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigExile | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, exile target card from a graveyard. Put a +1/+1 counter on this creature.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TgtPrompt$ Select target card from a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying | IsPresent$ Card.ExiledWithSource+withFlying | PresentZone$ Exile | Description$ This creature has flying as long as a card exiled with it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ First Strike | IsPresent$ Card.ExiledWithSource+withFirst Strike | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Double Strike | IsPresent$ Card.ExiledWithSource+withDouble Strike | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Deathtouch | IsPresent$ Card.ExiledWithSource+withDeathtouch | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Haste | IsPresent$ Card.ExiledWithSource+withHaste | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Hexproof | IsPresent$ Card.ExiledWithSource+withHexproof | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Card.ExiledWithSource+withIndestructible | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Lifelink | IsPresent$ Card.ExiledWithSource+withLifelink | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Menace | IsPresent$ Card.ExiledWithSource+withMenace | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Reach | IsPresent$ Card.ExiledWithSource+withReach | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Trample | IsPresent$ Card.ExiledWithSource+withTrample | PresentZone$ Exile
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Vigilance | IsPresent$ Card.ExiledWithSource+withVigilance | PresentZone$ Exile
+Oracle:Whenever this creature enters or attacks, exile target card from a graveyard. Put a +1/+1 counter on this creature.\nThis creature has flying as long as a card exiled with it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.

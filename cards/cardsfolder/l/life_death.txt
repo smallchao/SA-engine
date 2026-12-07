@@ -1,0 +1,14 @@
+Name:Life
+ManaCost:G
+Types:Sorcery
+A:SP$ AnimateAll | ValidCards$ Land.YouCtrl | Power$ 1 | Toughness$ 1 | Types$ Creature | Duration$ UntilEndOfTurn | SpellDescription$ All lands you control become 1/1 creatures until end of turn. They're still lands.
+AlternateMode:Split
+Oracle:All lands you control become 1/1 creatures until end of turn. They're still lands.
+ALTERNATE
+Name:Death
+ManaCost:1 B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBLose | SpellDescription$ Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:ParentTargeted$CardManaCost
+Oracle:Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value.

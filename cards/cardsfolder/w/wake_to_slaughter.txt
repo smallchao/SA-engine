@@ -1,0 +1,13 @@
+Name:Wake to Slaughter
+ManaCost:3 B R
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | Origin$ Graveyard | Destination$ Graveyard | RememberTargets$ True | SubAbility$ DBChoose | SpellDescription$ Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Player.Opponent | Choices$ Card.IsRemembered | Amount$ 1 | Mandatory$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBBattlefield
+SVar:DBBattlefield:DB$ ChangeZone | Defined$ Remembered.nonChosenCard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigExile | TriggerDescription$ Exile it at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+K:Flashback:4 B R
+Oracle:Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step.\nFlashback {4}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

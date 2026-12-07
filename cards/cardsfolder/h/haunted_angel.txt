@@ -1,0 +1,9 @@
+Name:Haunted Angel
+ManaCost:2 W
+Types:Creature Angel
+PT:3/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile it and each other player creates a 3/3 black Angel creature token with flying.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_angel_flying | TokenOwner$ Opponent
+Oracle:Flying\nWhen this creature dies, exile it and each other player creates a 3/3 black Angel creature token with flying.

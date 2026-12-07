@@ -1,0 +1,10 @@
+Name:Chorale of the Void
+ManaCost:3 B
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl
+T:Mode$ Attacks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever enchanted creature attacks, put target creature card from defending player's graveyard onto the battlefield under your control tapped and attacking.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TargetsWithDefinedController$ TriggeredDefendingPlayer | TgtPrompt$ Select target creature card in defending player's graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | Tapped$ True | Attacking$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ V | SVarCompare$ EQ0 | Execute$ TrigSac | TriggerDescription$ Void — At the beginning of your end step, sacrifice this Aura unless a nonland permanent left the battlefield this turn or a spell was warped this turn.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+SVar:V:Count$Void.1.0
+Oracle:Enchant creature you control\nWhenever enchanted creature attacks, put target creature card from defending player's graveyard onto the battlefield under your control tapped and attacking.\nVoid — At the beginning of your end step, sacrifice this Aura unless a nonland permanent left the battlefield this turn or a spell was warped this turn.

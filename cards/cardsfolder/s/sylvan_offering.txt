@@ -1,0 +1,11 @@
+Name:Sylvan Offering
+ManaCost:X G
+Types:Sorcery
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBTreeYou | SpellDescription$ Choose an opponent. You and that player each create an X/X green Treefolk creature token.
+SVar:DBTreeYou:DB$ Token | TokenAmount$ 1 | TokenScript$ g_x_x_treefolk | TokenPower$ X | TokenToughness$ X | TokenOwner$ You | SubAbility$ DBTreeOpp
+SVar:DBTreeOpp:DB$ Token | TokenAmount$ 1 | TokenScript$ g_x_x_treefolk | TokenPower$ X | TokenToughness$ X | TokenOwner$ ChosenPlayer | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBElfYou | SpellDescription$ Choose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens.
+SVar:DBElfYou:DB$ Token | TokenAmount$ X | TokenScript$ g_1_1_elf_warrior | TokenOwner$ You | SubAbility$ DBElfOpp
+SVar:DBElfOpp:DB$ Token | TokenAmount$ X | TokenScript$ g_1_1_elf_warrior | TokenOwner$ ChosenPlayer
+SVar:X:Count$xPaid
+Oracle:Choose an opponent. You and that player each create an X/X green Treefolk creature token.\nChoose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens.

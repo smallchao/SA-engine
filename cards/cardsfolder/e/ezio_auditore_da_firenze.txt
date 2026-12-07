@@ -1,0 +1,10 @@
+Name:Ezio Auditore da Firenze
+ManaCost:1 B
+Types:Legendary Creature Human Assassin
+PT:3/2
+K:Menace
+S:Mode$ Continuous | Affected$ Assassin.nonLand+YouOwn | AffectedZone$ Hand,Library,Graveyard,Exile,Command | AddKeyword$ Freerunning:B B | Description$ Assassin spells you cast have freerunning {B}{B}. (You may cast a spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever Ezio deals combat damage to a player, you may pay {W}{U}{B}{R}{G} if that player has 10 or less life. When you do, that player loses the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ TriggeredTarget | UnlessCost$ W U B R G | UnlessPayer$ You | UnlessSwitched$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ LE10
+SVar:X:TriggeredTarget$LifeTotal
+Oracle:Menace\nAssassin spells you cast have freerunning {B}{B}. (You may cast a spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nWhenever Ezio deals combat damage to a player, you may pay {W}{U}{B}{R}{G} if that player has 10 or less life. When you do, that player loses the game.

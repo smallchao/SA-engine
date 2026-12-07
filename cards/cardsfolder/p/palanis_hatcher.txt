@@ -1,0 +1,11 @@
+Name:Palani's Hatcher
+ManaCost:3 R G
+Types:Creature Dinosaur
+PT:5/3
+S:Mode$ Continuous | Affected$ Dinosaur.Other+YouCtrl | AddKeyword$ Haste | Description$ Other Dinosaurs you control have haste.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create two 0/1 green Dinosaur Egg creature tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ 2 | TokenScript$ g_0_1_dinosaur_egg | TokenOwner$ You
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Egg.YouCtrl | Execute$ TrigSac | TriggerDescription$ At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Egg | Defined$ You | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_3_3_dinosaur | TokenOwner$ You
+Oracle:Other Dinosaurs you control have haste.\nWhen this creature enters, create two 0/1 green Dinosaur Egg creature tokens.\nAt the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.

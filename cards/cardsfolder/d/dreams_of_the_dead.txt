@@ -1,0 +1,9 @@
+Name:Dreams of the Dead
+ManaCost:3 U
+Types:Enchantment
+A:AB$ ChangeZone | Cost$ 1 U | ValidTgts$ Creature.White+YouOwn,Creature.Black+YouOwn | TgtPrompt$ Select target white or black creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Return target white or black creature card from your graveyard to the battlefield. That creature gains "Cumulative upkeep {2}." If the creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Keywords$ Cumulative upkeep:2 | Replacements$ REExile | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:REExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExile | Description$ If the creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}{U}: Return target white or black creature card from your graveyard to the battlefield. That creature gains "Cumulative upkeep {2}." If the creature would leave the battlefield, exile it instead of putting it anywhere else. (At the beginning of its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay its upkeep cost for each age counter on it.)

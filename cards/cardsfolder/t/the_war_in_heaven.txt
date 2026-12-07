@@ -1,0 +1,12 @@
+Name:The War in Heaven
+ManaCost:3 B B B
+Types:Enchantment Saga
+K:Chapter:3:DBDraw,DBMill,DBReturn
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBLose | SpellDescription$ You draw three cards and you lose 3 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 3 | SpellDescription$ Mill three cards.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 3 | MaxTotalTargetCMC$ 8 | TgtPrompt$ Select up to three target creature cards with total mana value 8 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBNecro | SpellDescription$ Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.
+SVar:DBNecro:DB$ PutCounter | Defined$ Remembered | CounterType$ NECRODERMIS | CounterNum$ 1 | SubAbility$ DBArt
+SVar:DBArt:DB$ Animate | Defined$ Remembered | Types$ Artifact | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You draw three cards and you lose 3 life.\nII — Mill three cards.\nIII — Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.

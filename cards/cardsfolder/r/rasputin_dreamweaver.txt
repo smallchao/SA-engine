@@ -1,0 +1,14 @@
+Name:Rasputin Dreamweaver
+ManaCost:4 W U
+Types:Legendary Creature Human Wizard
+PT:4/1
+K:etbCounter:DREAM:7
+A:AB$ Mana | Cost$ SubCounter<1/DREAM> | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ PreventDamage | Cost$ SubCounter<1/DREAM> | Defined$ Self | Amount$ 1 | SpellDescription$ Prevent the next 1 damage that would be dealt to Rasputin this turn.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+startedTheTurnUntapped | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, if Rasputin started the turn untapped, put a dream counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ DREAM | CounterNum$ 1
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidCard$ Card.Self | ValidCounterType$ DREAM | ReplaceWith$ DBLimit | Description$ Rasputin can't have more than seven dream counters on it.
+SVar:DBLimit:DB$ ReplaceCounter | Amount$ X
+SVar:X:ReplaceCount$CounterNum/LimitMax.Y
+SVar:Y:Count$CardCounters.DREAM/NMinus.7
+Oracle:Rasputin enters with seven dream counters on it.\nRemove a dream counter from Rasputin: Add {C}.\nRemove a dream counter from Rasputin: Prevent the next 1 damage that would be dealt to Rasputin this turn.\nAt the beginning of your upkeep, if Rasputin started the turn untapped, put a dream counter on it.\nRasputin can't have more than seven dream counters on it.

@@ -1,0 +1,9 @@
+Name:Moku, Meandering Drummer
+ManaCost:1 R
+Types:Legendary Creature Human Bard Ally
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever you cast a noncreature spell, you may pay {1}. If you do, Moku gets +2/+1 and creatures you control gain haste until end of turn.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | Execute$ DBPump | TriggerDescription$ If you do, Moku gets +2/+1 and creatures you control gain haste until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +2 | NumDef$ +1 | SubAbility$ DBHaste
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Haste
+Oracle:Whenever you cast a noncreature spell, you may pay {1}. If you do, Moku gets +2/+1 and creatures you control gain haste until end of turn.

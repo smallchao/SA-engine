@@ -1,0 +1,9 @@
+Name:Akki Ronin
+ManaCost:1 R
+Types:Creature Goblin Samurai
+PT:1/3
+T:Mode$ Attacks | Alone$ True | ValidCard$ Samurai.YouCtrl,Warrior.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | Optional$ True | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever a Samurai or Warrior you control attacks alone, you may discard a card. If you do, draw a card.

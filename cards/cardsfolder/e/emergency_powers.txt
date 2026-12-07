@@ -1,0 +1,10 @@
+Name:Emergency Powers
+ManaCost:5 W U
+Types:Instant
+A:SP$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | SubAbility$ DBShuffle | SpellDescription$ Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Emergency Powers.
+SVar:DBShuffle:DB$ Shuffle | Defined$ Player | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Permanent.cmcLE7 | ChangeNum$ 1 | Hidden$ True | Optional$ True | SelectPrompt$ You may select a permanent card with mana value 7 or less | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SpellDescription$ Addendum — If you cast this spell during your main phase, you may put a permanent card with mana value 7 or less from your hand onto the battlefield.
+SVar:X:Count$IfCastInOwnMainPhase.1.0
+Oracle:Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Emergency Powers.\nAddendum — If you cast this spell during your main phase, you may put a permanent card with mana value 7 or less from your hand onto the battlefield.

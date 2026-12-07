@@ -1,0 +1,12 @@
+Name:Goblin Flotilla
+ManaCost:2 R
+Types:Creature Goblin
+PT:2/2
+K:Landwalk:Island
+T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ At the beginning of each combat, unless you pay {R}, whenever this creature blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn.
+SVar:TrigEffect:DB$ Effect | Triggers$ TBlocks,TBlocked | UnlessCost$ R | UnlessPayer$ You | Duration$ UntilEndOfCombat | RememberObjects$ Self
+SVar:TBlocks:Mode$ Blocks | ValidCard$ Card.IsRemembered | ValidBlocked$ Creature | Execute$ TrigPump | TriggerZones$ Command | TriggerDescription$ Whenever this creature blocks a creature, that creature gains first strike until end of turn.
+SVar:TBlocked:Mode$ AttackerBlocked | ValidCard$ Card.IsRemembered | ValidBlocker$ Creature | Execute$ TrigPump2 | TriggerZones$ Command | TriggerDescription$ Whenever this creature becomes blocked by a creature, that creature gains first strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttacker | KW$ First Strike
+SVar:TrigPump2:DB$ Pump | Defined$ TriggeredBlocker | KW$ First Strike
+Oracle:Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nAt the beginning of each combat, unless you pay {R}, whenever this creature blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn.

@@ -1,0 +1,11 @@
+Name:Relentless Dead
+ManaCost:B B
+Types:Creature Zombie
+PT:2/2
+K:Menace
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigHand | TriggerDescription$ When this creature dies, you may pay {B}. If you do, return it to its owner's hand.
+SVar:TrigHand:AB$ ChangeZone | Cost$ B | Origin$ Graveyard | Destination$ Hand | Defined$ Self
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigZombie | TriggerDescription$ When this creature dies, you may pay {X}. If you do, return another target Zombie creature card with mana value X from your graveyard to the battlefield.
+SVar:TrigZombie:AB$ ChangeZone | Cost$ X | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.Zombie+Other+YouOwn+cmcEQX
+SVar:X:Count$xPaid
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature dies, you may pay {B}. If you do, return it to its owner's hand.\nWhen this creature dies, you may pay {X}. If you do, return another target Zombie creature card with mana value X from your graveyard to the battlefield.

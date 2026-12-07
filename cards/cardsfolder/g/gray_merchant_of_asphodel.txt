@@ -1,0 +1,9 @@
+Name:Gray Merchant of Asphodel
+ManaCost:3 B B
+Types:Creature Zombie
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDrain | TriggerDescription$ When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ AFLifeLost
+SVar:X:Count$Devotion.Black
+Oracle:When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)

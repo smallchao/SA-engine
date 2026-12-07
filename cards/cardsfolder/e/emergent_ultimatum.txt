@@ -1,0 +1,11 @@
+Name:Emergent Ultimatum
+ManaCost:B B G G G U U
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card.MonoColor | ChangeNum$ 3 | DifferentNames$ True | RememberChanged$ True | SubAbility$ DBPlayer | SpellDescription$ Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.
+SVar:DBPlayer:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ ChosenPlayer | Choices$ Card.IsRemembered | ChoiceZone$ Exile | Mandatory$ True | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Exile | Destination$ Library | Shuffle$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Valid$ Card.IsRemembered | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Amount$ 2 | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenPlayer$ True | ClearChosenCard$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.

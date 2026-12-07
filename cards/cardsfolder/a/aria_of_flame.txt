@@ -1,0 +1,10 @@
+Name:Aria of Flame
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this enchantment enters, each opponent gains 10 life.
+SVar:TrigGain:DB$ GainLife | Defined$ Player.Opponent | LifeAmount$ 10
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigVerse | TriggerDescription$ Whenever you cast an instant or sorcery spell, put a verse counter on this enchantment, then it deals damage equal to the number of verse counters on it to target player or planeswalker.
+SVar:TrigVerse:DB$ PutCounter | Defined$ Self | CounterType$ VERSE | CounterNum$ 1 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Player,Planeswalker | NumDmg$ V
+SVar:V:Count$CardCounters.VERSE
+Oracle:When this enchantment enters, each opponent gains 10 life.\nWhenever you cast an instant or sorcery spell, put a verse counter on this enchantment, then it deals damage equal to the number of verse counters on it to target player or planeswalker.

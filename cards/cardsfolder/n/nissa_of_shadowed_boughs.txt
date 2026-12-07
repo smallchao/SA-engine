@@ -1,0 +1,11 @@
+Name:Nissa of Shadowed Boughs
+ManaCost:2 B G
+Types:Legendary Planeswalker Nissa
+Loyalty:4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLoyalty | TriggerDescription$ Landfall — Whenever a land you control enters, put a loyalty counter on Nissa.
+SVar:TrigLoyalty:DB$ PutCounter | Defined$ Self | CounterType$ LOYALTY | CounterNum$ 1
+A:AB$ Untap | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | SubAbility$ DBAnimate | SpellDescription$ Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ 3 | Toughness$ 3 | Types$ Creature,Elemental | Keywords$ Haste & Menace | Duration$ UntilEndOfTurn | Optional$ True
+A:AB$ ChangeZone | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | Ultimate$ True | Origin$ Hand,Graveyard | Destination$ Battlefield | ChangeType$ Creature.cmcLEX | ChangeNum$ 1 | Hidden$ True | WithCountersType$ P1P1 | WithCountersAmount$ 2 | SpellDescription$ You may put a creature card with mana value less than or equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it.
+SVar:X:Count$Valid Land.YouCtrl
+Oracle:Landfall — Whenever a land you control enters, put a loyalty counter on Nissa.\n[+1]: Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.\n[−5]: You may put a creature card with mana value less than or equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it.

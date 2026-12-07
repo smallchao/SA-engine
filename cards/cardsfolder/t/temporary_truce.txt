@@ -1,0 +1,10 @@
+Name:Temporary Truce
+ManaCost:1 W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.
+SVar:DBChoose:DB$ GenericChoice | Defined$ Remembered | Choices$ DBDraw2,DBDraw1,DBDraw0
+SVar:DBDraw2:DB$ Draw | Defined$ Remembered | NumCards$ 2 | SpellDescription$ Draw two cards
+SVar:DBDraw1:DB$ Draw | Defined$ Remembered | NumCards$ 1 | SubAbility$ DBGain2 | SpellDescription$ Draw one card and gain 2 life
+SVar:DBGain2:DB$ GainLife | Defined$ Remembered | LifeAmount$ 2
+SVar:DBDraw0:DB$ GainLife | Defined$ Remembered | LifeAmount$ 4 | SpellDescription$ Draw no cards and gain 4 life
+Oracle:Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life.

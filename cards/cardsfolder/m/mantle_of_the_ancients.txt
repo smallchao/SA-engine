@@ -1,0 +1,9 @@
+Name:Mantle of the Ancients
+ManaCost:3 W W
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl:creature you control
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Aura.YouOwn,Equipment.YouOwn | TgtPrompt$ Select any number of target Aura and/or Equipment cards in your graveyard | TargetMin$ 0 | TargetMax$ 99 | AttachedTo$ Enchanted
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ X | AddToughness$ X | Description$ Enchanted creature gets +1/+1 for each Aura and Equipment attached to it.
+SVar:X:Count$Valid Aura.AttachedTo Enchanted,Equipment.AttachedTo Enchanted
+Oracle:Enchant creature you control\nWhen this Aura enters, return any number of target Aura and/or Equipment cards from your graveyard to the battlefield attached to enchanted creature.\nEnchanted creature gets +1/+1 for each Aura and Equipment attached to it.

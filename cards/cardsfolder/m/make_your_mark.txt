@@ -1,0 +1,7 @@
+Name:Make Your Mark
+ManaCost:RW
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +1 | SubAbility$ DBDelayed | SpellDescription$ Target creature gets +1/+0 until end of turn. When that creature dies this turn, create a 3/2 red and white Spirit creature token.
+SVar:DBDelayed:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | RememberObjects$ Targeted | Execute$ TrigToken | ThisTurn$ True | TriggerDescription$ When that creature dies this turn, create a 3/2 red and white Spirit creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ rw_3_2_spirit | TokenOwner$ You
+Oracle:Target creature gets +1/+0 until end of turn. When that creature dies this turn, create a 3/2 red and white Spirit creature token.

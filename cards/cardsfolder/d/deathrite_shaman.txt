@@ -1,0 +1,11 @@
+Name:Deathrite Shaman
+ManaCost:BG
+Types:Creature Elf Shaman
+PT:1/2
+A:AB$ ChangeZone | Cost$ T | ValidTgts$ Land | TgtZone$ Graveyard | TgtPrompt$ Select target land card in a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBMana | SpellDescription$ Exile target land card from a graveyard. Add one mana of any color.
+SVar:DBMana:DB$ Mana | Produced$ Any
+A:AB$ ChangeZone | Cost$ B T | ValidTgts$ Instant,Sorcery | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBLose | SpellDescription$ Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2
+A:AB$ ChangeZone | Cost$ G T | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBGain | SpellDescription$ Exile target creature card from a graveyard. You gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:{T}: Exile target land card from a graveyard. Add one mana of any color.\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.

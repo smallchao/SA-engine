@@ -1,0 +1,10 @@
+Name:Reins of Power
+ManaCost:2 U U
+Types:Instant
+A:SP$ UntapAll | ValidTgts$ Opponent | ValidCards$ Creature.YouCtrl,Creature.TargetedPlayerCtrl | SubAbility$ DBMem1 | SpellDescription$ Untap all creatures you control and all creatures target opponent controls. You and that opponent each gain control of all creatures the other controls until end of turn. Those creatures gain haste until end of turn.
+SVar:DBMem1:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Haste | RememberPumped$ True | SubAbility$ DBGain1
+SVar:DBGain1:DB$ GainControl | AllValid$ Creature.TargetedPlayerCtrl | NewController$ You | LoseControl$ EOT | SubAbility$ DBHaste2
+SVar:DBHaste2:DB$ PumpAll | ValidCards$ Creature.YouCtrl+!IsRemembered | KW$ Haste | SubAbility$ DBGain2
+SVar:DBGain2:DB$ GainControl | Defined$ Remembered | NewController$ Targeted | LoseControl$ EOT | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Untap all creatures you control and all creatures target opponent controls. You and that opponent each gain control of all creatures the other controls until end of turn. Those creatures gain haste until end of turn.

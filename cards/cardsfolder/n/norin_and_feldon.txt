@@ -1,0 +1,9 @@
+Name:Norin and Feldon
+ManaCost:1 R
+Types:Legendary Creature Human Warrior Artificer
+PT:2/2
+A:AB$ CopyPermanent | Cost$ 2 R T | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | SorcerySpeed$ True | AddTypes$ Artifact | AddKeywords$ Haste | AddTriggers$ TrigSpell,TrigAtk | SpellDescription$ Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types, gains haste, and has "Whenever a player casts a spell or a creature attacks, exile this token." Activate only as a sorcery.
+SVar:TrigSpell:Mode$ SpellCast | TriggerZones$ Battlefield | Execute$ DBExileSelf | TriggerDescription$ Whenever a player casts a spell or a creature attacks, exile this token.
+SVar:TrigAtk:Mode$ Attacks | ValidCard$ Creature | TriggerZones$ Battlefield | Secondary$ True | Execute$ DBExileSelf | TriggerDescription$ Whenever a player casts a spell or a creature attacks, exile this token.
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile
+Oracle:{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types, gains haste, and has "Whenever a player casts a spell or a creature attacks, exile this token." Activate only as a sorcery.

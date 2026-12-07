@@ -1,0 +1,8 @@
+Name:Dead Before Sunrise
+ManaCost:3 R
+Types:Instant
+A:SP$ PumpAll | ValidCards$ Creature.Outlaw+YouCtrl | NumAtt$ +1 | SubAbility$ DBAnimate | SpellDescription$ Until end of turn, outlaw creatures you control get +1/+0 and gain "{T}: This creature deals damage equal to its power to target creature."
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Creature.Outlaw+YouCtrl | Abilities$ ABDmg | Duration$ UntilEndOfTurn
+SVar:ABDmg:AB$ DealDamage | Cost$ T | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ Y | SpellDescription$ This creature deals damage equal to its power to target creature.
+SVar:Y:Count$CardPower
+Oracle:Until end of turn, outlaw creatures you control get +1/+0 and gain "{T}: This creature deals damage equal to its power to target creature." (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)

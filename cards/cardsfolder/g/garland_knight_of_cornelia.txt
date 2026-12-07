@@ -1,0 +1,19 @@
+Name:Garland, Knight of Cornelia
+ManaCost:B R
+Types:Legendary Creature Human Knight
+PT:3/2
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ Whenever you cast a noncreature spell, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+A:AB$ ChangeZone | Cost$ 3 B B R R | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | Defined$ Self | Transformed$ True | SorcerySpeed$ True | SpellDescription$ Return this card from your graveyard to the battlefield transformed. Activate only as a sorcery.
+AlternateMode:DoubleFaced
+Oracle:Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{3}{B}{B}{R}{R}: Return this card from your graveyard to the battlefield transformed. Activate only as a sorcery.
+ALTERNATE
+Name:Chaos, the Endless
+ManaCost:no cost
+Types:Legendary Creature Demon
+Colors:black,red
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigBottom | TriggerDescription$ When Chaos dies, put it on the bottom of its owner's library.
+SVar:TrigBottom:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Library | LibraryPosition$ -1
+Oracle:Flying\nWhen Chaos dies, put it on the bottom of its owner's library.

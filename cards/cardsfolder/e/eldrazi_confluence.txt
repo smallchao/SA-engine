@@ -1,0 +1,10 @@
+Name:Eldrazi Confluence
+ManaCost:2 C C
+Types:Instant
+A:SP$ Charm | Choices$ DBPump,DBBlink,DBToken | CharmNum$ 3 | CanRepeatModes$ True
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +3 | NumDef$ -3 | SpellDescription$ Target creature gets +3/-3 until end of turn.
+SVar:DBBlink:DB$ ChangeZone | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack | SpellDescription$ Exile target nonland permanent, then return it to the battlefield tapped under its owner's control.
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_eldrazi_scion | TokenOwner$ You | SpellDescription$ Create a 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}."
+Oracle:Choose three. You may choose the same mode more than once.\n• Target creature gets +3/-3 until end of turn.\n• Exile target nonland permanent, then return it to the battlefield tapped under its owner's control.\n• Create a 1/1 colorless Eldrazi Scion creature token with "Sacrifice this token: Add {C}."

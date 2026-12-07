@@ -1,0 +1,11 @@
+Name:Ogre Chitterlord
+ManaCost:4 R R
+Types:Creature Ogre Warrior
+PT:6/5
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRats | TriggerDescription$ Whenever this creature enters or attacks, create two 1/1 black Rat creature tokens with "This token can't block." Then if you control five or more Rats, each Rat you control gets +2/+0 until end of turn.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRats | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, create two 1/1 black Rat creature tokens with "This token can't block." Then if you control five or more Rats, each Rat you control gets +2/+0 until end of turn.
+SVar:TrigRats:DB$ Token | TokenScript$ b_1_1_rat_noblock | TokenAmount$ 2 | TokenOwner$ You | SubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Rat.YouCtrl | NumAtt$ +2 | ConditionCheckSVar$ RatCount | ConditionSVarCompare$ GE5
+SVar:RatCount:Count$Valid Rat.YouCtrl
+Oracle:Menace\nWhenever this creature enters or attacks, create two 1/1 black Rat creature tokens with "This token can't block." Then if you control five or more Rats, each Rat you control gets +2/+0 until end of turn.

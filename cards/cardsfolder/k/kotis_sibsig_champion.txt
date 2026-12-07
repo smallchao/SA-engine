@@ -1,0 +1,9 @@
+Name:Kotis, Sibsig Champion
+ManaCost:B G U
+Types:Legendary Creature Zombie Warrior
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | MayPlayLimit$ 1 | RaiseCost$ ExileFromGrave<3/Card.Other> | Condition$ PlayerTurn | Description$ Once during each of your turns, you may cast a creature spell from your graveyard by exiling three other cards from your graveyard in addition to paying its other costs.
+T:Mode$ ChangesZoneAll | Origin$ Graveyard | Destination$ Battlefield | ValidCards$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put two +1/+1 counters on Kotis.
+T:Mode$ ChangesZoneAll | Origin$ Stack | Destination$ Battlefield | ValidCards$ Creature.YouCtrl+wasCastFromYourGraveyard | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Whenever one or more creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put two +1/+1 counters on Kotis.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2
+Oracle:Once during each of your turns, you may cast a creature spell from your graveyard by exiling three other cards from your graveyard in addition to paying its other costs.\nWhenever one or more creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put two +1/+1 counters on Kotis.

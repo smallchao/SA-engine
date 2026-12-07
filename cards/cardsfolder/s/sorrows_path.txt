@@ -1,0 +1,8 @@
+Name:Sorrow's Path
+ManaCost:no cost
+Types:Land
+A:AB$ SwitchBlock | Cost$ T | ValidTgts$ Creature.blocking+OppCtrl | TargetMin$ 2 | TargetMax$ 2 | TargetsWithSameController$ True | TgtPrompt$ Select two target blocking creatures controlled by the same opponent | DefinedBlocker$ Targeted | RemoveFromCombat$ True | SpellDescription$ Choose two target blocking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove both of them from combat. Each one then blocks all creatures the other was blocking.
+T:Mode$ Taps | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ Whenever this land becomes tapped, it deals 2 damage to you and each creature you control.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 2 | SubAbility$ DBDmgAll
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.YouCtrl | NumDmg$ 2
+Oracle:{T}: Choose two target blocking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove both of them from combat. Each one then blocks all creatures the other was blocking.\nWhenever this land becomes tapped, it deals 2 damage to you and each creature you control.

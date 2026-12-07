@@ -1,0 +1,9 @@
+Name:Plumb the Forbidden
+ManaCost:1 B
+Types:Instant
+A:SP$ Draw | Cost$ 1 B Sac<X/Creature> | Defined$ You | NumCards$ 1 | SubAbility$ DBLose | SpellDescription$ As an additional cost to cast this spell, you may sacrifice one or more creatures. When you do, copy this spell for each creature sacrificed this way. You draw a card and lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+T:Mode$ SpellCast | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCopy | TriggerDescription$ When you do, copy this spell for each creature sacrificed this way.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ X
+SVar:X:Count$xPaid
+Oracle:As an additional cost to cast this spell, you may sacrifice one or more creatures. When you do, copy this spell for each creature sacrificed this way.\nYou draw a card and lose 1 life.

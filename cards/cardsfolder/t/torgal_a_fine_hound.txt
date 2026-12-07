@@ -1,0 +1,12 @@
+Name:Torgal, A Fine Hound
+ManaCost:1 G
+Types:Legendary Creature Wolf
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Creature.Human | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Casts | SVarCompare$ EQ1 | Execute$ TrigEnter | TriggerDescription$ Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.
+SVar:Casts:Count$ThisTurnCast_Creature.Human+YouCtrl
+SVar:TrigEnter:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RAddCounters | Duration$ Permanent | ExileOnMoved$ Stack
+SVar:RAddCounters:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ DBAddCounters | Description$ That creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.
+SVar:DBAddCounters:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$Valid Dog.YouCtrl,Wolf.YouCtrl
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.\n{T}: Add one mana of any color.

@@ -1,0 +1,17 @@
+Name:Malakir Rebirth
+ManaCost:B
+Types:Instant
+A:SP$ Animate | ValidTgts$ Creature | Triggers$ TrigReturn | Duration$ EndOfTurn | SubAbility$ DBLose | SpellDescription$ Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:TrigReturn:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBReturn | TriggerDescription$ When this creature dies, return it to the battlefield tapped under its owner's control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+AlternateMode:Modal
+Oracle:Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+ALTERNATE
+Name:Malakir Mire
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
+Oracle:This land enters tapped.\n{T}: Add {B}.

@@ -1,0 +1,9 @@
+Name:Sosuke, Son of Seshiro
+ManaCost:2 G G
+Types:Legendary Creature Snake Warrior
+PT:3/4
+S:Mode$ Continuous | Affected$ Snake.Other+YouCtrl | AddPower$ 1 | Description$ Other Snake creatures you control get +1/+0.
+T:Mode$ DamageDone | ValidSource$ Warrior.YouCtrl | ValidTarget$ Creature | CombatDamage$ True | Execute$ TrigDelay | TriggerZones$ Battlefield | TriggerDescription$ Whenever a Warrior you control deals combat damage to a creature, destroy that creature at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredTarget | ThisTurn$ True | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+Oracle:Other Snake creatures you control get +1/+0.\nWhenever a Warrior you control deals combat damage to a creature, destroy that creature at end of combat.

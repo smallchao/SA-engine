@@ -1,0 +1,10 @@
+Name:Chaos Lord
+ManaCost:4 R R R
+Types:Creature Human
+PT:7/7
+K:First Strike
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, target opponent gains control of this creature if the number of permanents is even.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Opponent | Defined$ Self | NewController$ Targeted | ConditionCheckSVar$ Parity | ConditionSVarCompare$ EQ0
+SVar:Parity:Count$Valid Permanent/Mod.2
+S:Mode$ CanAttackIfHaste | ValidCard$ Card.Self+!ThisTurnEntered | Description$ This creature can attack as though it had haste unless it entered this turn.
+Oracle:First strike\nAt the beginning of your upkeep, target opponent gains control of this creature if the number of permanents is even.\nThis creature can attack as though it had haste unless it entered this turn.

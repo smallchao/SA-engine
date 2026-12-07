@@ -1,0 +1,13 @@
+Name:God-Eternal Bontu
+ManaCost:3 B B
+Types:Legendary Creature Zombie God
+PT:5/6
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When God-Eternal Bontu enters, sacrifice any number of other permanents, then draw that many cards.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Permanent.Other | Amount$ 99 | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard,Exile | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLib | TriggerDescription$ When God-Eternal Bontu dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+SVar:TrigLib:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard,Exile | Destination$ Library | LibraryPosition$ 2
+Oracle:Menace\nWhen God-Eternal Bontu enters, sacrifice any number of other permanents, then draw that many cards.\nWhen God-Eternal Bontu dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.

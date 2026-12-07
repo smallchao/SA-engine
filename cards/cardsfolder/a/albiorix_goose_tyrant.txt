@@ -1,0 +1,19 @@
+Name:Albiorix, Goose Tyrant
+ManaCost:1 G U
+Types:Legendary Creature Bird
+PT:3/3
+K:Flying
+K:Trample
+K:Ward:1
+T:Mode$ Sacrificed | ValidCard$ Card.token | ValidPlayer$ You | TriggerZones$ Battlefield,Exile | Execute$ TrigPump | TriggerDescription$ Whenever you sacrifice a token, Albiorix perpetually gets +1/+1. This ability also triggers if Albiorix is in exile.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ 1 | NumDef$ 1 | Duration$ Perpetual | PumpZone$ Battlefield,Exile
+AlternateMode:Adventure
+Oracle:Flying, Trample, Ward {1}\nWhenever you sacrifice a token, Albiorix perpetually gets +1/+1. This ability also triggers if Albiorix is in exile.
+ALTERNATE
+Name:Wild Goose Chase
+ManaCost:G U
+Types:Instant Adventure
+A:SP$ Draw | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard two cards. Create a Food token.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose | SubAbility$ DBFood
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+Oracle:Draw two cards, then discard two cards. Create a Food token.

@@ -1,0 +1,8 @@
+Name:The Fallen
+ManaCost:1 B B B
+Types:Creature Zombie
+PT:2/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDmgOpp | TriggerDescription$ At the beginning of your upkeep, this creature deals 1 damage to each opponent and planeswalker it has dealt damage to this game.
+SVar:TrigDmgOpp:DB$ DealDamage | Defined$ Player.Opponent+wasDealtDamageByThisGame | NumDmg$ 1 | SubAbility$ DBDmgPW
+SVar:DBDmgPW:DB$ DamageAll | ValidCards$ Planeswalker.wasDealtDamageByThisGame | NumDmg$ 1
+Oracle:At the beginning of your upkeep, this creature deals 1 damage to each opponent and planeswalker it has dealt damage to this game.

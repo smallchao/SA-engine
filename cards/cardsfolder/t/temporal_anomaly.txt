@@ -1,0 +1,9 @@
+Name:Temporal Anomaly
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mill | Cost$ 3 G T Sac<1/CARDNAME> | NumCards$ 4 | Defined$ You | Imprint$ True | SubAbility$ DBChangeZone | SpellDescription$ Mill four cards. You may put a permanent card from among them into your hand. Create a tapped Planet land token named New Planet with "{T}: Add one mana of any color."
+SVar:DBChangeZone:DB$ ChangeZone | Origin$ Graveyard,Exile | Destination$ Hand | ChangeType$ Permanent.YouOwn+IsImprinted | Hidden$ True | Optional$ True | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearImprinted$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ new_planet | TokenOwner$ You | TokenTapped$ True
+Oracle:{T}: Add {C}.\n{3}{G}, {T}, Sacrifice this land: Mill four cards. You may put a permanent card from among them into your hand. Create a tapped Planet land token named New Planet with "{T}: Add one mana of any color."

@@ -1,0 +1,10 @@
+Name:Firemane Avenger
+ManaCost:2 R W
+Types:Creature Angel
+PT:3/3
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE3 | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Battalion -- Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+SVar:X:Count$Valid Creature.attacking
+Oracle:Flying\nBattalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.

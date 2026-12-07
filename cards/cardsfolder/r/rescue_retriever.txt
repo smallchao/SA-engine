@@ -1,0 +1,9 @@
+Name:Rescue Retriever
+ManaCost:3 W W
+Types:Creature Dog Soldier
+PT:3/3
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ When this creature enters, put a +1/+1 counter on each other Soldier you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Soldier.Other+YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+R:Event$ DamageDone | Prevent$ True | ActiveZones$ Battlefield | ValidTarget$ Soldier.Other+attacking+YouCtrl | Description$ Prevent all damage that would be dealt to other attacking Soldiers you control.
+Oracle:Flash\nWhen this creature enters, put a +1/+1 counter on each other Soldier you control.\nPrevent all damage that would be dealt to other attacking Soldiers you control.

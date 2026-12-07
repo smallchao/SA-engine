@@ -1,0 +1,12 @@
+Name:Malik, Grim Manipulator
+ManaCost:2 R W B
+Types:Legendary Creature Human Rogue
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBChoose1 | TriggerDescription$ When Malik, Grim Manipulator enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures.
+SVar:DBChoose1:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ You | Choices$ Creature.TargetedPlayerCtrl | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChooseCard | Defined$ Targeted | Choices$ Creature.TargetedPlayerCtrl | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Sacrificed | ValidCard$ Creature | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigTreas | TriggerDescription$ Whenever an opponent sacrifices a creature, you create a Treasure token.
+SVar:TrigTreas:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac
+Oracle:When Malik, Grim Manipulator enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures.\nWhenever an opponent sacrifices a creature, you create a Treasure token.

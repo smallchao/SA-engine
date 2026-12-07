@@ -1,0 +1,9 @@
+Name:Bear Umbra
+ManaCost:2 G G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness$ 2 | AddTrigger$ TrigUntap | Description$ Enchanted creature gets +2/+2 and has "Whenever this creature attacks, untap all lands you control."
+SVar:TrigUntap:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBUntapAll | TriggerDescription$ Whenever this creature attacks, untap all lands you control.
+SVar:DBUntapAll:DB$ UntapAll | ValidCards$ Land.YouCtrl
+K:Umbra armor
+Oracle:Enchant creature\nEnchanted creature gets +2/+2 and has "Whenever this creature attacks, untap all lands you control."\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)

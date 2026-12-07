@@ -1,0 +1,14 @@
+Name:Ensign Pavel Chekov
+ManaCost:3 U
+Types:Legendary Creature Human Pilot
+PT:1/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Ensign Chekov enters, each opponent exiles the top X cards of their library, where X is the number of differently named lands you control. For each opponent, choose a land card that player owns exiled this way. You may play the chosen cards for as long as they remain exiled.
+SVar:TrigExile:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDig | SubAbility$ DBCleanup
+SVar:DBDig:DB$ Dig | Defined$ Remembered | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Land.IsImprinted | ChoiceZone$ Exile | Amount$ 1 | Mandatory$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ ChosenCard | StaticAbilities$ ChekovPlay | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBClear
+SVar:ChekovPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ You may play the chosen card for as long as it remains exiled.
+SVar:DBClear:DB$ Cleanup | ClearImprinted$ True | ClearChosenCard$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Land.YouCtrl$DifferentCardNames
+Oracle:Strange new worlds — When Ensign Chekov enters, each opponent exiles the top X cards of their library, where X is the number of differently named lands you control. For each opponent, choose a land card that player owns exiled this way. You may play the chosen cards for as long as they remain exiled.

@@ -1,0 +1,11 @@
+Name:Nature Demands an Offering
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigCreature | TriggerDescription$ When you set this scheme in motion, target opponent chooses a creature you don't control and puts it on top of its owner's library, then repeats this process for an artifact, an enchantment, and a land. Then the owner of each permanent chosen this way shuffles.
+SVar:TrigCreature:DB$ ChangeZone | ValidTgts$ Opponent | Chooser$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Creature.!YouCtrl | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBArtifact
+SVar:DBArtifact:DB$ ChangeZone | Chooser$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Artifact.!YouCtrl | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBEnchantment
+SVar:DBEnchantment:DB$ ChangeZone | Chooser$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Enchantment.!YouCtrl | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Chooser$ Targeted | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Land.!YouCtrl | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ RememberedOwner | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, target opponent chooses a creature you don't control and puts it on top of its owner's library, then repeats this process for an artifact, an enchantment, and a land. Then the owner of each permanent chosen this way shuffles.

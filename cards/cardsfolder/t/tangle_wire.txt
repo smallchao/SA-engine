@@ -1,0 +1,10 @@
+Name:Tangle Wire
+ManaCost:3
+Types:Artifact
+K:Fading:4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ At the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.
+SVar:TrigTap:DB$ ChooseCard | Defined$ TriggeredPlayer | Choices$ Artifact.untapped,Creature.untapped,Land.untapped | ControlledByPlayer$ Chooser | ChoiceZone$ Battlefield | Amount$ X | MinAmount$ X | Mandatory$ True | RememberChosen$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardCounters.FADE
+Oracle:Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nAt the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.

@@ -1,0 +1,14 @@
+Name:Kamachal, Ship's Mascot
+ManaCost:2 R
+Types:Legendary Creature Dinosaur Pirate
+PT:2/2
+K:Menace
+A:AB$ Pump | Cost$ R | Defined$ Self | NumAtt$ +1 | SpellDescription$ Kamachal, Ship's Mascot gets +1/+0 until end of turn.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigTreasure | TriggerDescription$ Whenever Kamachal deals combat damage to a player, create a Treasure token. Then exile from that player's library a random card with mana value equal to the damage dealt. You may cast that card this turn.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | ChangeType$ Card.cmcEQX | ChangeNum$ 1 | Hidden$ True | AtRandom$ True | Mandatory$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:X:TriggerCount$DamageAmount
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | ValidSA$ Spell | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ You may cast that card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\n{R}: Kamachal, Ship's Mascot gets +1/+0 until end of turn.\nWhenever Kamachal deals combat damage to a player, create a Treasure token. Then exile from that player's library a random card with mana value equal to the damage dealt. You may cast that card this turn.

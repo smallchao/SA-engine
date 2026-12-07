@@ -1,0 +1,9 @@
+Name:Stardew Valley
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Token | Cost$ 2 T tapXType<1/Creature> | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SpellDescription$ Create a Food token.
+A:AB$ Draw | Cost$ 3 T | ValidTgts$ Permanent.YouCtrl | NumCards$ 1 | SorcerySpeed$ True | SubAbility$ DBGive | SpellDescription$ Choose target permanent you control. Draw a card, then another player of your choice may gain control of that permanent. Activate only as a sorcery.
+SVar:DBGive:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Other | SubAbility$ DBGain
+SVar:DBGain:DB$ GainControl | Defined$ Targeted | NewController$ ChosenPlayer | OptionalDecider$ ChosenPlayer
+Oracle:{T}: Add {C}.\n{2}, {T}, Tap an untapped creature you control: Create a Food token.\n{3}, {T}: Choose target permanent you control. Draw a card, then another player of your choice may gain control of that permanent. Activate only as a sorcery.

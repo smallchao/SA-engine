@@ -1,0 +1,9 @@
+Name:Obstinate Baloth
+ManaCost:2 G G
+Types:Creature Beast
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature enters, you gain 4 life.
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 4
+R:Event$ Moved | ValidCard$ Card.Self | Origin$ Hand | Destination$ Graveyard | Discard$ True | ValidCause$ SpellAbility.OppCtrl | ReplaceWith$ DBBattlefield | Description$ If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.
+SVar:DBBattlefield:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Hand | Destination$ Battlefield
+Oracle:When this creature enters, you gain 4 life.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.

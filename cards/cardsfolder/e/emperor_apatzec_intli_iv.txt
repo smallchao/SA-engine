@@ -1,0 +1,9 @@
+Name:Emperor Apatzec Intli IV
+ManaCost:R G W
+Types:Legendary Creature Human Noble
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigHaste | TriggerDescription$ Whenever another creature enters under your control, that creature perpetually gains haste if its power is 4 or greater. If its toughness is 4 or greater, you gain 4 life. If its mana value is 4 or greater, seek a creature card.
+SVar:TrigHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste | Duration$ Perpetual | PumpZone$ Battlefield | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.powerGE4 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.toughnessGE4 | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Defined$ You | Num$ 1 | Type$ Card.Creature | ConditionDefined$ TriggeredCard | ConditionPresent$ Card.cmcGE4
+Oracle:Whenever another creature enters under your control, that creature perpetually gains haste if its power is 4 or greater. If its toughness is 4 or greater, you gain 4 life. If its mana value is 4 or greater, seek a creature card.

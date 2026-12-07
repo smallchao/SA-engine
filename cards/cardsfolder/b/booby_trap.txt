@@ -1,0 +1,13 @@
+Name:Booby Trap
+ManaCost:6
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ChooseAll | Description$ As this artifact enters, choose an opponent and a card name other than a basic land card name.
+SVar:ChooseAll:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBName
+SVar:DBName:DB$ NameCard | Defined$ You | ValidCards$ Card.nonBasic
+T:Mode$ Drawn | ValidCard$ Card.OwnedBy ChosenPlayer | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ The chosen player reveals each card they draw.
+SVar:TrigReveal:DB$ Reveal | Defined$ ChosenPlayer | RevealDefined$ TriggeredCard
+T:Mode$ Drawn | ValidCard$ Card.OwnedBy ChosenPlayer+NamedCard | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ When the chosen player draws a card with the chosen name, sacrifice this artifact. If you do, this artifact deals 10 damage to that player.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ 10 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As this artifact enters, choose an opponent and a card name other than a basic land card name.\nThe chosen player reveals each card they draw.\nWhen the chosen player draws a card with the chosen name, sacrifice this artifact. If you do, this artifact deals 10 damage to that player.

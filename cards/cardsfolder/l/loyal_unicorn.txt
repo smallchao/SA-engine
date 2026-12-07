@@ -1,0 +1,10 @@
+Name:Loyal Unicorn
+ManaCost:3 W
+Types:Creature Unicorn
+PT:3/4
+K:Vigilance
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.IsCommander+YouCtrl+YouOwn | Execute$ TrigFog | TriggerDescription$ Lieutenant — At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn.
+SVar:TrigFog:DB$ Effect | ReplacementEffects$ RPrevent | SubAbility$ DBPump
+SVar:RPrevent:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ Creature.YouCtrl | Description$ Prevent all combat damage that would be dealt to creatures you control this turn.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.Other+YouCtrl | KW$ Vigilance
+Oracle:Vigilance\nLieutenant — At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn.

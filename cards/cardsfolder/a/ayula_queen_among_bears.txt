@@ -1,0 +1,10 @@
+Name:Ayula, Queen Among Bears
+ManaCost:1 G
+Types:Legendary Creature Bear
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Bear.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever another Bear you control enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBPut,DBFight
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Bear | TgtPrompt$ Select target Bear | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on target Bear.
+SVar:DBFight:DB$ Pump | ValidTgts$ Bear.YouCtrl | TgtPrompt$ Select target Bear you control | SubAbility$ DBFight2 | SpellDescription$ Target Bear you control fights target creature you don't control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control
+Oracle:Whenever another Bear you control enters, choose one —\n• Put two +1/+1 counters on target Bear.\n• Target Bear you control fights target creature you don't control.

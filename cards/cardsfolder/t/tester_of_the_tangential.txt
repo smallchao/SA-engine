@@ -1,0 +1,10 @@
+Name:Tester of the Tangential
+ManaCost:1 U
+Types:Creature Djinn Wizard
+PT:1/1
+K:Increment
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ Mana<1\NumTimes> | Announce$ NumTimes | Execute$ TrigMove | TriggerDescription$ When you do, move X +1/+1 counters from this creature onto another target creature.
+SVar:NumTimes:Number$0
+SVar:TrigMove:DB$ MoveCounter | Source$ Self | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | CounterType$ P1P1 | CounterNum$ NumTimes
+Oracle:Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nAt the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.

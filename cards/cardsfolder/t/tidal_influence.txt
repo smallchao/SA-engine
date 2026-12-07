@@ -1,0 +1,13 @@
+Name:Tidal Influence
+ManaCost:2 U
+Types:Enchantment
+S:Mode$ CantBeCast | ValidCard$ Card.Self | Caster$ You | IsPresent$ Permanent.namedTidal_Influence | EffectZone$ All | Description$ Cast this spell only if no permanents named Tidal Influence are on the battlefield.
+K:etbCounter:TIDE:1:no Condition:This enchantment enters with a tide counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTide | TriggerDescription$ At the beginning of your upkeep, put a tide counter on this enchantment.
+SVar:TrigTide:DB$ PutCounter | Defined$ Self | CounterType$ TIDE | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.Blue | AddPower$ -2 | CheckSVar$ X | SVarCompare$ EQ1 | Description$ As long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.
+S:Mode$ Continuous | Affected$ Creature.Blue | AddPower$ 2 | CheckSVar$ X | SVarCompare$ EQ3 | Description$ As long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.
+T:Mode$ Always | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE4 | Execute$ TrigRemove | TriggerDescription$ Whenever there are four or more tide counters on this enchantment, remove all tide counters from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ TIDE | CounterNum$ All
+SVar:X:Count$CardCounters.TIDE
+Oracle:Cast this spell only if no permanents named Tidal Influence are on the battlefield.\nThis enchantment enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this enchantment.\nAs long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.\nAs long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.\nWhenever there are four or more tide counters on this enchantment, remove all tide counters from it.

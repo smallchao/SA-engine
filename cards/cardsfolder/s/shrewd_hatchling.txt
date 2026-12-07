@@ -1,0 +1,11 @@
+Name:Shrewd Hatchling
+ManaCost:3 UR
+Types:Creature Elemental
+PT:6/6
+K:etbCounter:M1M1:4
+A:AB$ Effect | Cost$ UR | ValidTgts$ Creature | RememberObjects$ Targeted | StaticAbilities$ STCantBlock | SpellDescription$ Target creature can't block this creature this turn.
+SVar:STCantBlock:Mode$ CantBlockBy | ValidAttacker$ Card.EffectSource | ValidBlocker$ Card.IsRemembered | Description$ Target creature can't block this creature this turn.
+T:Mode$ SpellCast | ValidCard$ Card.Blue | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever you cast a blue spell, remove a -1/-1 counter from this creature.
+T:Mode$ SpellCast | ValidCard$ Card.Red | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever you cast a red spell, remove a -1/-1 counter from this creature.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1
+Oracle:This creature enters with four -1/-1 counters on it.\n{U/R}: Target creature can't block this creature this turn.\nWhenever you cast a blue spell, remove a -1/-1 counter from this creature.\nWhenever you cast a red spell, remove a -1/-1 counter from this creature.

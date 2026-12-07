@@ -1,0 +1,12 @@
+Name:Treacherous Vampire
+ManaCost:4 B
+Types:Creature Vampire
+PT:4/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks or blocks, sacrifice it unless you exile a card from your graveyard.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigSac | Secondary$ True
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | UnlessCost$ ExileFromGrave<1/Card> | UnlessPayer$ You
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddToughness$ 2 | AddTrigger$ TrigLose | Condition$ Threshold | Description$ Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has "When this creature dies, you lose 6 life."
+SVar:TrigLose:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBLose | TriggerDescription$ When this creature dies, you lose 6 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 6
+Oracle:Flying\nWhenever this creature attacks or blocks, sacrifice it unless you exile a card from your graveyard.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has "When this creature dies, you lose 6 life."

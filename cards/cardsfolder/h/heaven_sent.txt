@@ -1,0 +1,13 @@
+Name:Heaven Sent
+ManaCost:U R
+Types:Enchantment Saga
+K:Chapter:3:DBInvestigate,DBInvestigate,DBDmg
+SVar:DBInvestigate:DB$ Investigate | SpellDescription$ Investigate.
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | SubAbility$ DBDraw | SpellDescription$ This Saga deals 1 damage to each opponent.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7 | ConditionCheckSVar$ Low | ConditionSVarCompare$ LE0 | SubAbility$ DBExile | SpellDescription$ Then if an opponent has 0 or less life, draw seven cards.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | ConditionCheckSVar$ Low | ConditionSVarCompare$ GT0 | SubAbility$ DBEffect | SpellDescription$ Otherwise, exile this Saga and you may cast it this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may cast this Saga this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Low:PlayerCountOpponents$LowestLifeTotal
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Investigate.\nIII — This Saga deals 1 damage to each opponent. Then if an opponent has 0 or less life, draw seven cards. Otherwise, exile this Saga and you may cast it this turn.

@@ -1,0 +1,9 @@
+Name:Hazoret's Undying Fury
+ManaCost:4 R R
+Types:Sorcery
+A:SP$ Shuffle | Defined$ You | SubAbility$ DBDig | SpellDescription$ Shuffle your library, then exile the top four cards. You may cast any number of spells with mana value 5 or less from among them without paying their mana costs. Lands you control don't untap during your next untap step.
+SVar:DBDig:DB$ Dig | DigNum$ 4 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | ValidSA$ Spell.cmcLE5 | Amount$ All | WithoutManaCost$ True | Optional$ True | SubAbility$ DBNoUntap
+SVar:DBNoUntap:DB$ PumpAll | ValidCards$ Land.YouCtrl | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Shuffle your library, then exile the top four cards. You may cast any number of spells with mana value 5 or less from among them without paying their mana costs. Lands you control don't untap during your next untap step.

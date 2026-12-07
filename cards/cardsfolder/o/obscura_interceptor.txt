@@ -1,0 +1,11 @@
+Name:Obscura Interceptor
+ManaCost:1 W U B
+Types:Creature Octopus Wizard
+PT:3/1
+K:Flash
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConnive | TriggerDescription$ When this creature enters, it connives. When it connives this way, return up to one target spell to its owner's hand.
+SVar:TrigConnive:DB$ Connive | Defined$ Self | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ DBBounce | TriggerDescription$ When it connives this way, return up to one target spell to its owner's hand.
+SVar:DBBounce:DB$ ChangeZone | ValidTgts$ Card | TargetType$ Spell | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target spell | Origin$ Stack | Destination$ Hand
+Oracle:Flash\nLifelink\nWhen this creature enters, it connives. When it connives this way, return up to one target spell to its owner's hand. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)

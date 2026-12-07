@@ -1,0 +1,10 @@
+Name:Kibo's Bananamobile
+ManaCost:5
+Types:Legendary Artifact Vehicle
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBanana | TriggerDescription$ When this Vehicle enters, create three colorless artifact tokens named Banana with "{T}, Sacrifice this token: Add {R} or {G}. You gain 2 life."
+SVar:TrigBanana:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_banana_mana_gain
+T:Mode$ Sacrificed | ValidCard$ Card.namedBanana | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever you sacrifice a Banana, you may have it deal 2 damage to target attacking creature.
+SVar:TrigDmg:DB$ DealDamage | DamageSource$ TriggeredCard | ValidTgts$ Creature.attacking | NumDmg$ 2
+K:Crew:1
+Oracle:When this Vehicle enters, create three colorless artifact tokens named Banana with "{T}, Sacrifice this token: Add {R} or {G}. You gain 2 life."\nWhenever you sacrifice a Banana, you may have it deal 2 damage to target attacking creature.\nCrew 1

@@ -1,0 +1,8 @@
+Name:Shuriken
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddAbility$ ABThrow | Description$ Equipped creature has "{T}, Unattach Shuriken: Shuriken deals 2 damage to target creature. That creature's controller gains control of Shuriken unless it was unattached from a Ninja."
+SVar:ABThrow:AB$ DealDamage | Cost$ T Unattach<OriginalHost/Shuriken> | ValidTgts$ Creature | NumDmg$ 2 | DamageSource$ OriginalHost | SubAbility$ DBGive | SpellDescription$ Shuriken deals 2 damage to target creature. That creature's controller gains control of Shuriken unless it was unattached from a Ninja.
+SVar:DBGive:DB$ GainControl | Defined$ OriginalHost | NewController$ TargetedController | ConditionPresent$ Card.Self+!Ninja
+K:Equip:2
+Oracle:Equipped creature has "{T}, Unattach Shuriken: Shuriken deals 2 damage to target creature. That creature's controller gains control of Shuriken unless it was unattached from a Ninja."\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)

@@ -1,0 +1,10 @@
+Name:Knollspine Dragon
+ManaCost:5 R R
+Types:Creature Dragon
+PT:7/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ You | NumCards$ X
+SVar:X:TargetedPlayer$DamageThisTurn
+Oracle:Flying\nWhen this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.

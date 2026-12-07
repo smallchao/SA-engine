@@ -1,0 +1,9 @@
+Name:Once and Future
+ManaCost:3 G
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | TgtPrompt$ Select target card in your graveyard | SubAbility$ DBTop | SpellDescription$ Return target card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile Once and Future. Adamant — If at least three green mana was spent to cast this spell, instead return those cards to your hand and exile Once and Future.
+SVar:DBTop:DB$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TargetUnique$ True | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | TgtPrompt$ Select up to one other target card in your graveyard | ConditionCheckSVar$ Adamant | ConditionSVarCompare$ EQ0 | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Hand | ConditionCheckSVar$ Adamant | ConditionSVarCompare$ EQ1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+SVar:Adamant:Count$Adamant.Green.1.0
+Oracle:Return target card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile Once and Future.\nAdamant — If at least three green mana was spent to cast this spell, instead return those cards to your hand and exile Once and Future.

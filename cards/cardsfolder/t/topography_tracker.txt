@@ -1,0 +1,10 @@
+Name:Topography Tracker
+ManaCost:2 G
+Types:Creature Merfolk Scout
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMap | TriggerDescription$ When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+SVar:TrigMap:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_map_explore | TokenOwner$ You
+R:Event$ Explore | ActiveZones$ Battlefield | ValidExplorer$ Creature.YouCtrl | ReplaceWith$ DBExplore | Description$ If a creature you control would explore, instead it explores, then it explores again.
+SVar:DBExplore:DB$ Explore | Defined$ ReplacedCard | SubAbility$ DBExplore2
+SVar:DBExplore2:DB$ Explore | Defined$ ReplacedCard
+Oracle:When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")\nIf a creature you control would explore, instead it explores, then it explores again.

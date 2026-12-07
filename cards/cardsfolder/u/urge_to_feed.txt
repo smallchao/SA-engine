@@ -1,0 +1,10 @@
+Name:Urge to Feed
+ManaCost:B B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -3 | NumDef$ -3 | SubAbility$ DBChoose | SpellDescription$ Target creature gets -3/-3 until end of turn. You may tap any number of untapped Vampire creatures you control. If you do, put a +1/+1 counter on each of those Vampires.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.Vampire+untapped+YouCtrl | ChoiceZone$ Battlefield | ChoiceTitle$ Tap any number of untapped Vampire creatures you control | MinAmount$ 0 | Amount$ X | RememberChosen$ True | SubAbility$ DBTap
+SVar:X:Count$Valid Creature.Vampire+untapped+YouCtrl
+SVar:DBTap:DB$ Tap | Defined$ Remembered | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target creature gets -3/-3 until end of turn. You may tap any number of untapped Vampire creatures you control. If you do, put a +1/+1 counter on each of those Vampires.

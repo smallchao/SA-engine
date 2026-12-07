@@ -1,0 +1,10 @@
+Name:Rattleback Apothecary
+ManaCost:2 B
+Types:Creature Gorgon Warlock
+PT:3/2
+K:Deathtouch
+T:Mode$ CommitCrime | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ Whenever you commit a crime, target creature you control gains your choice of menace or lifelink until end of turn.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Defined$ You | Choices$ DBMenace,DBLifelink
+SVar:DBMenace:DB$ Pump | Defined$ Targeted | KW$ Menace | SpellDescription$ Menace
+SVar:DBLifelink:DB$ Pump | Defined$ Targeted | KW$ Lifelink | SpellDescription$ Lifelink
+Oracle:Deathtouch\nWhenever you commit a crime, target creature you control gains your choice of menace or lifelink until end of turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)

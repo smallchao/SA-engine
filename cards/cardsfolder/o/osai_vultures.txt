@@ -1,0 +1,10 @@
+Name:Osai Vultures
+ManaCost:1 W
+Types:Creature Bird
+PT:1/1
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCounter | TriggerDescription$ At the beginning of each end step, if a creature died this turn, put a carrion counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ CARRION | CounterNum$ 1
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
+A:AB$ Pump | Cost$ SubCounter<2/CARRION> | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | SpellDescription$ This creature gets +1/+1 until end of turn.
+Oracle:Flying\nAt the beginning of each end step, if a creature died this turn, put a carrion counter on this creature.\nRemove two carrion counters from this creature: This creature gets +1/+1 until end of turn.

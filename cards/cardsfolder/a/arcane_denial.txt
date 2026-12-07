@@ -1,0 +1,9 @@
+Name:Arcane Denial
+ManaCost:1 U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | SubAbility$ DBDelayOpp | SpellDescription$ Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.
+SVar:DBDelayOpp:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDrawOpp | RememberObjects$ TargetedController | SubAbility$ DBDelayYou | TriggerDescription$ Its controller may draw up to two cards at the beginning of the next turn's upkeep.
+SVar:TrigDrawOpp:DB$ Draw | Defined$ DelayTriggerRemembered | NumCards$ 2 | Upto$ True
+SVar:DBDelayYou:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigDrawYou | TriggerDescription$ You draw a card at the beginning of the next turn's upkeep.
+SVar:TrigDrawYou:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.

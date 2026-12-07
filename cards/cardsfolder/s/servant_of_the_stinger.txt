@@ -1,0 +1,9 @@
+Name:Servant of the Stinger
+ManaCost:1 B
+Types:Creature Human Warlock
+PT:1/3
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | CheckSVar$ Crime | SVarCompare$ GE1 | Execute$ TrigSearch | OptionalDecider$ You | TriggerDescription$ Whenever this creature deals combat damage to a player, if you've committed a crime this turn, you may sacrifice this creature. If you do, search your library for a card, put it into your hand, then shuffle.
+SVar:Crime:Count$CommittedCrimeThisTurn.1.0
+SVar:TrigSearch:AB$ ChangeZone | Cost$ Sac<1/CARDNAME> | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1
+Oracle:Deathtouch\nWhenever this creature deals combat damage to a player, if you've committed a crime this turn, you may sacrifice this creature. If you do, search your library for a card, put it into your hand, then shuffle. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)

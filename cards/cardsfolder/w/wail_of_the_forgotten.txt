@@ -1,0 +1,10 @@
+Name:Wail of the Forgotten
+ManaCost:U B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBBounce,DBDiscard,DBDig | MinCharmNum$ 1 | CharmNum$ X | SpellDescription$ Descend 8 — Choose one. If there are eight or more permanent cards in your graveyard as you cast this spell, choose one or more instead.
+SVar:X:Count$Compare Y GE8.3.1
+SVar:Y:Count$ValidGraveyard Permanent.YouOwn
+SVar:DBBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return target nonland permanent to its owner's hand.
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Opponent | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Target opponent discards a card.
+SVar:DBDig:DB$ Dig | DigNum$ 3 | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Graveyard | SpellDescription$ Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.
+Oracle:Descend 8 — Choose one. If there are eight or more permanent cards in your graveyard as you cast this spell, choose one or more instead.\n• Return target nonland permanent to its owner's hand.\n• Target opponent discards a card.\n• Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.

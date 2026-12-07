@@ -1,0 +1,9 @@
+Name:Battery Bearer
+ManaCost:2 G U
+Types:Creature Human Artificer
+PT:3/4
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddAbility$ BatteryMana | AddSVar$ BatteryMana | Description$ Creatures you control have "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."
+SVar:BatteryMana:AB$ Mana | Cost$ T | Produced$ C | RestrictValid$ Spell.Artifact,Activated | SpellDescription$ Add {C}. This mana can't be spent to cast a nonartifact spell.
+T:Mode$ SpellCast | ValidCard$ Artifact.cmcGE6 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast an artifact spell with mana value 6 or greater, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Creatures you control have "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."\nWhenever you cast an artifact spell with mana value 6 or greater, draw a card.

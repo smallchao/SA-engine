@@ -1,0 +1,9 @@
+Name:So Shiny
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Card.token+YouCtrl | Execute$ TrigTap | TriggerDescription$ When this Aura enters, if you control a token, tap enchanted creature, then scry 2.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | ScryNum$ 2
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Enchanted creature doesn't untap during its controller's untap step.
+Oracle:Enchant creature\nWhen this Aura enters, if you control a token, tap enchanted creature, then scry 2.\nEnchanted creature doesn't untap during its controller's untap step.

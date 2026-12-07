@@ -1,0 +1,9 @@
+Name:Hired Claw
+ManaCost:R
+Types:Creature Lizard Mercenary
+PT:1/2
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Lizard.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you attack with one or more Lizards, this creature deals 1 damage to target opponent.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Opponent | NumDmg$ 1
+A:AB$ PutCounter | Cost$ 1 R | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ActivationLimit$ 1 | CheckSVar$ X | SVarCompare$ GE1 | SpellDescription$ Put a +1/+1 counter on this creature. Activate only if an opponent lost life this turn and only once each turn.
+SVar:X:PlayerCountOpponents$LifeLostThisTurn
+Oracle:Whenever you attack with one or more Lizards, this creature deals 1 damage to target opponent.\n{1}{R}: Put a +1/+1 counter on this creature. Activate only if an opponent lost life this turn and only once each turn.

@@ -1,0 +1,12 @@
+Name:Deceit
+ManaCost:4 UB UB
+Types:Creature Elemental Incarnation
+PT:5/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ XU | SVarCompare$ GE2 | Execute$ TrigBounce | TriggerDescription$ When this creature enters, if {U}{U} was spent to cast it, return up to one other target nonland permanent to its owner's hand.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target nonland permanent | Origin$ Battlefield | Destination$ Hand
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ XB | SVarCompare$ GE2 | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, if {B}{B} was spent to cast it, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Mode$ RevealYouChoose | DiscardValid$ Card.nonLand | NumCards$ 1
+SVar:XU:Count$EachSpentToCast.U
+SVar:XB:Count$EachSpentToCast.B
+K:Evoke:UB UB
+Oracle:When this creature enters, if {U}{U} was spent to cast it, return up to one other target nonland permanent to its owner's hand.\nWhen this creature enters, if {B}{B} was spent to cast it, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.\nEvoke {U/B}{U/B}

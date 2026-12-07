@@ -1,0 +1,12 @@
+Name:Venarian Gold
+ManaCost:X U U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this Aura enters, tap enchanted creature and put X sleep counters on it.
+SVar:TrigTap:DB$ Tap | Defined$ Enchanted | SubAbility$ DBPut
+SVar:DBPut:DB$ PutCounter | Defined$ Enchanted | CounterType$ SLEEP | CounterNum$ X
+SVar:X:Count$xPaid
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy+counters_GE1_SLEEP | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Enchanted creature doesn't untap during its controller's untap step if it has a sleep counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ EnchantedController | TriggerZones$ Battlefield | Execute$ TrigRem | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, remove a sleep counter from that creature.
+SVar:TrigRem:DB$ RemoveCounter | Defined$ Enchanted | CounterType$ SLEEP | CounterNum$ 1
+Oracle:Enchant creature\nWhen this Aura enters, tap enchanted creature and put X sleep counters on it.\nEnchanted creature doesn't untap during its controller's untap step if it has a sleep counter on it.\nAt the beginning of the upkeep of enchanted creature's controller, remove a sleep counter from that creature.

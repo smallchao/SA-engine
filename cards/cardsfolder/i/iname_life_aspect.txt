@@ -1,0 +1,10 @@
+Name:Iname, Life Aspect
+ManaCost:4 G G
+Types:Legendary Creature Spirit
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | OptionalDecider$ You | TriggerDescription$ When Iname dies, you may exile it. If you do, return any number of target Spirit cards from your graveyard to your hand.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Spirit.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target Spirit cards in your graveyard | Origin$ Graveyard | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Spirit.YouOwn+inZoneGraveyard
+Oracle:When Iname dies, you may exile it. If you do, return any number of target Spirit cards from your graveyard to your hand.

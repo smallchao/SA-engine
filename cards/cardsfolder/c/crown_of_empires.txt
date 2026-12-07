@@ -1,0 +1,10 @@
+Name:Crown of Empires
+ManaCost:2
+Types:Artifact
+A:AB$ Tap | Cost$ 3 T | ValidTgts$ Creature | TgtPrompt$ Select target creature | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ0 | SubAbility$ DBControl | SpellDescription$ Tap target creature. Gain control of that creature instead if you control artifacts named Scepter of Empires and Throne of Empires.
+SVar:DBControl:DB$ GainControl | Defined$ Targeted | NewController$ You | ConditionCheckSVar$ Both | ConditionSVarCompare$ GE1
+SVar:Scep:Count$Valid Artifact.YouCtrl+namedScepter_of_Empires
+SVar:Thr:Count$Valid Artifact.YouCtrl+namedThrone_of_Empires
+SVar:Chk:Count$Compare Thr GE1.1.0
+SVar:Both:Count$Compare Scep GE1.Chk.0
+Oracle:{3}, {T}: Tap target creature. Gain control of that creature instead if you control artifacts named Scepter of Empires and Throne of Empires.

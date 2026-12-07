@@ -1,0 +1,10 @@
+Name:Discreet Retreat
+ManaCost:3 B
+Types:Enchantment Aura
+K:Enchant:Land
+S:Mode$ Continuous | Affected$ Land.EnchantedBy | AddAbility$ ABMana | Description$ Enchanted land has "{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 2 | RestrictValid$ Spell.Outlaw,Activated.Outlaw | SpellDescription$ Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources.
+T:Mode$ SpellCast | ValidCard$ Card.Outlaw | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCastEach$ EQ1 | Execute$ TrigDraw | TriggerDescription$ Whenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:Enchant land\nEnchanted land has "{T}: Add two mana of any one color. Spend this mana only to cast outlaw spells or activate abilities of outlaw sources." (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)\nWhenever you cast your first outlaw spell each turn, you draw a card and you lose 1 life.

@@ -1,0 +1,9 @@
+Name:Mirror Universe Intrusion
+ManaCost:1 U B
+Types:Sorcery
+K:Kicker:4 U B
+A:SP$ CopyPermanent | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | TargetMin$ X | TargetMax$ X | AddKeywords$ Menace | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ EQ0 | SubAbility$ DBKicked | SpellDescription$ Create a token that's a copy of target creature an opponent controls, except it has menace. If this spell was kicked, instead for each creature target opponent controls, create a token that's a copy of that creature, except it has menace.
+SVar:DBKicked:DB$ CopyPermanent | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TargetMin$ Kicked | TargetMax$ Kicked | Defined$ Valid Creature.TargetedPlayerCtrl | AddKeywords$ Menace | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ GE1
+SVar:X:Count$Kicked.0.1
+SVar:Kicked:Count$Kicked.1.0
+Oracle:Kicker {4}{U}{B} (You may pay an additional 4 as you cast this spell.)\nCreate a token that's a copy of target creature an opponent controls, except it has menace. If this spell was kicked, instead for each creature target opponent controls, create a token that's a copy of that creature, except it has menace.

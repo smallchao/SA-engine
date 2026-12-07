@@ -1,0 +1,10 @@
+Name:Jaddi Lifestrider
+ManaCost:4 G
+Types:Creature Elemental
+PT:2/8
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature enters, you may tap any number of untapped creatures you control. You gain 2 life for each creature tapped this way.
+SVar:TrigTap:DB$ Tap | CardChoices$ Creature.untapped+YouCtrl | AnyNumber$ True | RememberTapped$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount/Times.2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may tap any number of untapped creatures you control. You gain 2 life for each creature tapped this way.

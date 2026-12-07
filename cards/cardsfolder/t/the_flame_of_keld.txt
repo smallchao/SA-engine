@@ -1,0 +1,10 @@
+Name:The Flame of Keld
+ManaCost:1 R
+Types:Enchantment Saga
+K:Chapter:3:DBDiscard,DBDraw,DBEffect
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Hand | SpellDescription$ Discard your hand.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SpellDescription$ Draw two cards.
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ REDmg | Duration$ EndOfTurn | SpellDescription$ If a red source you control would deal damage to a permanent or player this turn, it deals that much damage plus 2 to that permanent or player instead.
+SVar:REDmg:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.Red+YouCtrl | ValidTarget$ Permanent,Player | ReplaceWith$ DmgPlus | Description$ If a red source you control would deal damage to a permanent or player this turn, it deals that much damage plus 2 to that permanent or player instead.
+SVar:DmgPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ ReplaceCount$DamageAmount/Plus.2
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Discard your hand.\nII — Draw two cards.\nIII — If a red source you control would deal damage to a permanent or player this turn, it deals that much damage plus 2 to that permanent or player instead.

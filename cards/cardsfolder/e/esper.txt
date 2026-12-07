@@ -1,0 +1,8 @@
+Name:Esper
+ManaCost:no cost
+Types:Plane Alara
+S:Mode$ ReduceCost | ValidCard$ Artifact | Type$ Spell | Amount$ 1 | EffectZone$ Command | Description$ Artifact spells cost {1} less to cast.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigAnimate | TriggerDescription$ Whenever chaos ensues, creatures you control that are white, blue, and/or black become artifacts in addition to their other types until end of turn. Then each artifact creature you control gains vigilance, menace, and lifelink until end of turn.
+SVar:TrigAnimate:DB$ AnimateAll | ValidCards$ Creature.White+YouCtrl,Creature.Blue+YouCtrl,Creature.Black+YouCtrl | Types$ Artifact | SubAbility$ DBPump
+SVar:DBPump:DB$ PumpAll | ValidCards$ Artifact.Creature+YouCtrl | KW$ Vigilance & Menace & Lifelink
+Oracle:Artifact spells cost {1} less to cast.\nWhenever chaos ensues, creatures you control that are white, blue, and/or black become artifacts in addition to their other types until end of turn. Then each artifact creature you control gains vigilance, menace, and lifelink until end of turn.

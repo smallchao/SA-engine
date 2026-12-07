@@ -1,0 +1,12 @@
+Name:Chaotic Transformation
+ManaCost:5 R
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target artifact | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBCreature | SpellDescription$ Exile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land. For each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles.
+SVar:DBCreature:DB$ ChangeZone | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBEnchant
+SVar:DBEnchant:DB$ ChangeZone | ValidTgts$ Enchantment | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target enchantment | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBPW
+SVar:DBPW:DB$ ChangeZone | ValidTgts$ Planeswalker | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target planeswalker | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | ValidTgts$ Land | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target land | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBDig | SubAbility$ DBCleanup
+SVar:DBDig:DB$ DigUntil | Defined$ RememberedController | Valid$ Card.sharesCardTypeWith Remembered | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land. For each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles.

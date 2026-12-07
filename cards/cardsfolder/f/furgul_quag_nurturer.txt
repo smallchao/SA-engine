@@ -1,0 +1,10 @@
+Name:Furgul, Quag Nurturer
+ManaCost:2 B G
+Types:Legendary Creature Elf Shaman
+PT:2/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounters | TriggerDescription$ At the beginning of your end step, conjure a card named Slimy Dualleech onto the battlefield if you control no Leeches. Otherwise, put a +1/+1 counter on each Leech you control.
+SVar:TrigCounters:DB$ PutCounterAll | ValidCards$ Leech.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | ConditionPresent$ Leech.YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Name$ Slimy Dualleech | Zone$ Battlefield | ConditionPresent$ Leech.YouCtrl | ConditionCompare$ EQ0
+A:AB$ Mana | Cost$ T Sac<1/Creature> | Produced$ G | Amount$ X | SpellDescription$ Add an amount of {G} equal to the sacrificed creature's power.
+SVar:X:Sacrificed$CardPower
+Oracle:At the beginning of your end step, conjure a card named Slimy Dualleech onto the battlefield if you control no Leeches. Otherwise, put a +1/+1 counter on each Leech you control.\n{T}, Sacrifice a creature: Add an amount of {G} equal to the sacrificed creature's power.

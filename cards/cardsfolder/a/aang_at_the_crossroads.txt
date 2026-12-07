@@ -1,0 +1,22 @@
+Name:Aang, at the Crossroads
+ManaCost:2 G W U
+Types:Legendary Creature Human Avatar Ally
+PT:3/3
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ When Aang enters, look at the top five cards of your library. You may put a creature card with mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+SVar:TrigDig:DB$ Dig | DigNum$ 5 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature.cmcLE4 | DestinationZone$ Battlefield | RestRandomOrder$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDelay | TriggerDescription$ When another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ TrigTransform | RememberObjects$ Self | TriggerDescription$ Transform Aang at the beginning of the next upkeep.
+SVar:TrigTransform:DB$ SetState | Defined$ DelayTriggerRemembered | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Flying\nWhen Aang enters, look at the top five cards of your library. You may put a creature card with mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.\nWhen another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep.
+ALTERNATE
+Name:Aang, Destined Savior
+ManaCost:no cost
+Types:Legendary Creature Avatar Ally
+PT:4/4
+K:Flying
+S:Mode$ Continuous | Affected$ Land.Creature+YouCtrl | AddKeyword$ Vigilance | Description$ Land creatures you control have vigilance.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEarthbend | TriggerDescription$ At the beginning of combat on your turn, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+SVar:TrigEarthbend:DB$ Earthbend | Num$ 2
+Oracle:Flying\nLand creatures you control have vigilance.\nAt the beginning of combat on your turn, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)

@@ -1,0 +1,12 @@
+Name:Horrid Shadowspinner
+ManaCost:1 U B
+Types:Creature Horror
+PT:2/3
+K:Lifelink
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ Whenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | OptionalDecider$ You | RememberDrawn$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ Y | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardPower
+SVar:Y:Count$RememberedSize
+Oracle:Lifelink\nWhenever this creature attacks, you may draw cards equal to its power. If you do, discard that many cards.

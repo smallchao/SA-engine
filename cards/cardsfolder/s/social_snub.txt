@@ -1,0 +1,9 @@
+Name:Social Snub
+ManaCost:1 W B
+Types:Sorcery
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | IsPresent$ Creature.YouCtrl | OptionalDecider$ You | Execute$ TrigCopy | TriggerDescription$ When you cast this spell while you control a creature, you may copy this spell.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+A:SP$ Sacrifice | Defined$ Player | SacValid$ Creature | SubAbility$ DBLose | SpellDescription$ Each player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+Oracle:When you cast this spell while you control a creature, you may copy this spell.\nEach player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.

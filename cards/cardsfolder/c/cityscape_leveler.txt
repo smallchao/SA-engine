@@ -1,0 +1,11 @@
+Name:Cityscape Leveler
+ManaCost:8
+Types:Artifact Creature Construct
+PT:8/8
+K:Trample
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigDestroy | TriggerDescription$ When you cast this spell, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDestroy | Secondary$ True | TriggerDescription$ Whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_powerstone_mana | TokenOwner$ TargetedController | TokenTapped$ True | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1
+K:Unearth:8
+Oracle:Trample\nWhen you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.\nUnearth {8}

@@ -1,0 +1,9 @@
+Name:Ravenous Pursuit
+ManaCost:1 G
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | TargetMin$ 1 | TargetMax$ 1 | SubAbility$ DBDamage | SpellDescription$ Target creature you control deals damage equal to its power to target creature you don't control. Choose a creature card in your hand. It perpetually gets +X/+X, where X is the amount of excess damage dealt this way.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | NumDmg$ P | DamageSource$ ParentTarget | ExcessSVar$ Excess | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn | ChoiceZone$ Hand | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | NumAtt$ Excess | NumDef$ Excess | Duration$ Perpetual | PumpZone$ Hand
+SVar:P:ParentTargeted$CardPower
+Oracle:Target creature you control deals damage equal to its power to target creature you don't control. Choose a creature card in your hand. It perpetually gets +X/+X, where X is the amount of excess damage dealt this way.

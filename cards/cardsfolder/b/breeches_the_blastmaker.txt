@@ -1,0 +1,14 @@
+Name:Breeches, the Blastmaker
+ManaCost:1 U R
+Types:Legendary Creature Goblin Pirate
+PT:3/3
+K:Menace
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever you cast your second spell each turn, you may sacrifice an artifact. If you do, flip a coin. When you win the flip, copy that spell. You may choose new targets for the copy. When you lose the flip, CARDNAME deals damage equal to that spell's mana value to any target.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact> | Execute$ TrigFlip | TriggerDescription$ If you do, flip a coin.
+SVar:TrigFlip:DB$ FlipCoin | NoCall$ True | WinSubAbility$ DBWin | LoseSubAbility$ DBLose
+SVar:DBWin:DB$ ImmediateTrigger | Execute$ DBCopy | TriggerDescription$ When you win the flip, copy that spell. You may choose new targets for the copy.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+SVar:DBLose:DB$ ImmediateTrigger | Execute$ DBDmg | TriggerDescription$ When you lose the flip, CARDNAME deals damage equal to that spell's mana value to any target.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X
+SVar:X:TriggeredCard$CardManaCost
+Oracle:Menace\nWhenever you cast your second spell each turn, you may sacrifice an artifact. If you do, flip a coin. When you win the flip, copy that spell. You may choose new targets for the copy. When you lose the flip, Breeches deals damage equal to that spell's mana value to any target.

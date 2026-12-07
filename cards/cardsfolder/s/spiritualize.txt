@@ -1,0 +1,9 @@
+Name:Spiritualize
+ManaCost:2 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | Triggers$ TDmg | SubAbility$ DBDraw | SpellDescription$ Until end of turn, whenever target creature deals damage, you gain that much life.
+SVar:TDmg:Mode$ DamageDone | ValidSource$ Card.IsRemembered | Execute$ TrigGain | TriggerDescription$ Whenever target creature deals damage this turn, you gain that much life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:TriggerCount$DamageAmount
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Until end of turn, whenever target creature deals damage, you gain that much life.\nDraw a card.

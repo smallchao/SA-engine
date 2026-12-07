@@ -1,0 +1,11 @@
+Name:Sunder the Gateway
+ManaCost:1 W
+Types:Sorcery
+A:SP$ Charm | Choices$ DBDestroy,DBIncubate
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact.nonToken+OppCtrl,Enchantment.nonToken+OppCtrl | TgtPrompt$ Select target nontoken artifact or enchantment an opponent controls | SubAbility$ DBInc1 | SpellDescription$ Destroy target nontoken artifact or enchantment an opponent controls. Incubate 2.
+SVar:DBInc1:DB$ Incubate | Amount$ 2 | Defined$ You
+SVar:DBIncubate:DB$ Incubate | Amount$ 2 | Defined$ You | SubAbility$ DBChoose | SpellDescription$ Incubate 2, then transform an Incubator token you control.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.Incubator+token+YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ ChosenCard | Mode$ Transform | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Choose one —\n• Destroy target nontoken artifact or enchantment an opponent controls. Incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)\n• Incubate 2, then transform an Incubator token you control.

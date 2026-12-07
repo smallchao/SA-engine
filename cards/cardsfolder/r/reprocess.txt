@@ -1,0 +1,9 @@
+Name:Reprocess
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Artifact,Creature,Land | Amount$ X | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ Sacrifice any number of artifacts, creatures, and/or lands. Draw a card for each permanent sacrificed this way.
+SVar:X:Count$Valid Artifact.YouCtrl,Creature.YouCtrl,Land.YouCtrl
+SVar:DBDraw:DB$ Draw | NumCards$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice any number of artifacts, creatures, and/or lands. Draw a card for each permanent sacrificed this way.

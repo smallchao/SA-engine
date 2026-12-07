@@ -1,0 +1,9 @@
+Name:Ian the Reckless
+ManaCost:1 R
+Types:Legendary Creature Human Warrior
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self+modified | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ Whenever Ian the Reckless attacks, if it's modified, you may have it deal damage equal to its power to you and any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | SubAbility$ DBYou
+SVar:DBYou:DB$ DealDamage | Defined$ You | NumDmg$ X
+SVar:X:Count$CardPower
+Oracle:Whenever Ian the Reckless attacks, if it's modified, you may have it deal damage equal to its power to you and any target. (Equipment, Auras you control, and counters are modifications.)

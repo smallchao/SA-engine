@@ -1,0 +1,9 @@
+Name:Complete the Circuit
+ManaCost:5 U
+Types:Instant
+K:Convoke
+A:SP$ Effect | StaticAbilities$ STFlash | SubAbility$ DBDelay | SpellDescription$ You may cast sorcery spells this turn as though they had flash. When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.
+SVar:STFlash:Mode$ CastWithFlash | ValidCard$ Sorcery | ValidSA$ Spell | Caster$ You | EffectZone$ Command | Description$ You may cast sorcery spells this turn as though they had flash.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Card.Instant,Card.Sorcery | ValidActivatingPlayer$ You | ThisTurn$ True | Execute$ DBCopy | TriggerDescription$ When you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ 2 | MayChooseTarget$ True
+Oracle:Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nYou may cast sorcery spells this turn as though they had flash.\nWhen you next cast an instant or sorcery spell this turn, copy that spell twice. You may choose new targets for the copies.

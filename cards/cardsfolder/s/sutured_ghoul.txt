@@ -1,0 +1,12 @@
+Name:Sutured Ghoul
+ManaCost:4 B B B
+Types:Creature Zombie
+PT:*/*
+K:Trample
+K:ETBReplacement:Other:DBExile
+SVar:DBExile:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Exile | ChangeType$ Creature.YouOwn | ChangeNum$ Y | AnyNumber$ True | Chooser$ You | SpellDescription$ As this creature enters, exile any number of creature cards from your graveyard.
+SVar:Y:Count$ValidGraveyard Creature.YouOwn
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ P | SetToughness$ T | Description$ Sutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.
+SVar:P:Count$ValidExile Card.ExiledWithSource$CardPower
+SVar:T:Count$ValidExile Card.ExiledWithSource$CardToughness
+Oracle:Trample\nAs this creature enters, exile any number of creature cards from your graveyard.\nSutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.

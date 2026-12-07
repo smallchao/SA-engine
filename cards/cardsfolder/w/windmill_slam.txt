@@ -1,0 +1,10 @@
+Name:Windmill Slam
+ManaCost:7
+Types:Sorcery
+A:SP$ Token | TokenScript$ c_4_4_a_windmill_defender | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBTrig | SpellDescription$ Create a 4/4 Windmill artifact creature token with defender. When you do, it deals damage equal to its power to any target.
+SVar:DBTrig:DB$ DelayedTrigger | Mode$ Always | Execute$ DBDmg | TriggerDescription$ When you do, it deals damage equal to its power to any target.
+SVar:DBDmg:DB$ DealDamage | DamageSource$ Remembered | ValidTgts$ Any | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Miracle:0
+Oracle:Create a 4/4 Windmill artifact creature token with defender. When you do, it deals damage equal to its power to any target.\nMiracle {0} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)

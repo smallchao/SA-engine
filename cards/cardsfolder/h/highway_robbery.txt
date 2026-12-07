@@ -1,0 +1,11 @@
+Name:Highway Robbery
+ManaCost:1 R
+Types:Sorcery
+A:SP$ GenericChoice | Defined$ You | Choices$ DBDisc,DBSac,DBNone | SubAbility$ DBDraw | SpellDescription$ You may discard a card or sacrifice a land. If you do, draw two cards.
+SVar:DBDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SpellDescription$ Discard a card
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Land | Amount$ 1 | RememberSacrificed$ True | SpellDescription$ Sacrifice a land
+SVar:DBNone:DB$ Cleanup | SpellDescription$ Do neither
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Plot:1 R
+Oracle:You may discard a card or sacrifice a land. If you do, draw two cards.\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)

@@ -1,0 +1,12 @@
+Name:Finale of Revelation
+ManaCost:X U U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ LT10 | SubAbility$ DBShuffle | SpellDescription$ Draw X cards. If X is 10 or more, instead shuffle your graveyard into your library, draw X cards, untap up to five lands, and you have no maximum hand size for the rest of the game. Exile Finale of Revelation.
+SVar:DBShuffle:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Graveyard | Destination$ Library | Shuffle$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10 | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | UntapUpTo$ True | UntapType$ Land | Amount$ 5 | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | StaticAbilities$ NoMax | EffectOwner$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10 | SubAbility$ DBExile
+SVar:NoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | EffectZone$ Command | Description$ You have no maximum hand size for the rest of the game.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+SVar:X:Count$xPaid
+Oracle:Draw X cards. If X is 10 or more, instead shuffle your graveyard into your library, draw X cards, untap up to five lands, and you have no maximum hand size for the rest of the game.\nExile Finale of Revelation.

@@ -1,0 +1,14 @@
+Name:Pompeii
+ManaCost:no cost
+Types:Plane Earth
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ When you planeswalk to Pompeii and at the beginning of your upkeep, put an eruption counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ When you planeswalk to Pompeii and at the beginning of your upkeep, put an eruption counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ ERUPTION | CounterNum$ 1
+T:Mode$ PlanarDice | Result$ Blank | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigScry | TriggerDescription$ Whenever you roll a blank on the planar die, scry 2. Then put an eruption counter on Pompeii.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2 | SubAbility$ TrigCounter
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ When chaos ensues, Pompeii deals damage to each creature and each player equal to the number of eruption counters on Pompeii. Each player sacrifices a land of their choice. Then planeswalk.
+SVar:TrigChaos:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ C | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Land | SubAbility$ DBWalk
+SVar:DBWalk:DB$ Planeswalk
+SVar:C:Count$CardCounters.ERUPTION
+Oracle:When you planeswalk to Pompeii and at the beginning of your upkeep, put an eruption counter on it.\nWhenever you roll a blank on the planar die, scry 2. Then put an eruption counter on Pompeii.\nWhen chaos ensues, Pompeii deals damage to each creature and each player equal to the number of eruption counters on Pompeii. Each player sacrifices a land of their choice. Then planeswalk.

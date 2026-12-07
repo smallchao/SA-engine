@@ -1,0 +1,11 @@
+Name:Queen's Bay Paladin
+ManaCost:3 B B
+Types:Creature Vampire Knight
+PT:5/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever this creature enters or attacks, return up to one target Vampire card from your graveyard to the battlefield with a finality counter on it. You lose life equal to its mana value.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, return up to one target Vampire card from your graveyard to the battlefield with a finality counter on it. You lose life equal to its mana value.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Vampire.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target Vampire card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ FINALITY | RememberChanged$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+Oracle:Whenever this creature enters or attacks, return up to one target Vampire card from your graveyard to the battlefield with a finality counter on it. You lose life equal to its mana value. (If a creature with a finality counter on it would die, exile it instead.)

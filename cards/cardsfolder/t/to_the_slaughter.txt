@@ -1,0 +1,8 @@
+Name:To the Slaughter
+ManaCost:2 B
+Types:Instant
+A:SP$ Sacrifice | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Creature,Planeswalker | SacMessage$ creature or planeswalker | ConditionCheckSVar$ D | ConditionSVarCompare$ EQ0 | SubAbility$ DBSacCreature | SpellDescription$ Target player sacrifices a creature or planeswalker of their choice. Delirium — If there are four or more card types among cards in your graveyard, instead that player sacrifices a creature and a planeswalker of their choice.
+SVar:DBSacCreature:DB$ Sacrifice | Defined$ Targeted | SacValid$ Creature | SacMessage$ creature | ConditionCheckSVar$ D | ConditionSVarCompare$ GE1 | SubAbility$ DBSacWalker
+SVar:DBSacWalker:DB$ Sacrifice | Defined$ Targeted | SacValid$ Planeswalker | SacMessage$ planeswalker | ConditionCheckSVar$ D | ConditionSVarCompare$ GE1
+SVar:D:Count$Delirium.1.0
+Oracle:Target player sacrifices a creature or planeswalker of their choice.\nDelirium — If there are four or more card types among cards in your graveyard, instead that player sacrifices a creature and a planeswalker of their choice.

@@ -1,0 +1,11 @@
+Name:Sen Triplets
+ManaCost:2 W U B
+Types:Legendary Artifact Creature Human Wizard
+PT:3/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEffect | TriggerDescription$ At the beginning of your upkeep, choose target opponent. This turn, that player can't cast spells or activate abilities and plays with their hand revealed. You may play lands and cast spells from that player's hand this turn.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Opponent | RememberObjects$ Targeted | StaticAbilities$ STCantCast,STCantAct,STLook,STPlay
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player.IsRemembered
+SVar:STCantAct:Mode$ CantBeActivated | ValidCard$ Card | Activator$ Player.IsRemembered
+SVar:STLook:Mode$ Continuous | Affected$ Card.OwnedBy Player.IsRemembered | AffectedZone$ Hand | MayLookAt$ Player
+SVar:STPlay:Mode$ Continuous | Affected$ Card.OwnedBy Player.IsRemembered | AffectedZone$ Hand | MayPlay$ True
+Oracle:At the beginning of your upkeep, choose target opponent. This turn, that player can't cast spells or activate abilities and plays with their hand revealed. You may play lands and cast spells from that player's hand this turn.

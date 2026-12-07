@@ -1,0 +1,12 @@
+Name:The Raven's Warning
+ManaCost:1 W U
+Types:Enchantment Saga
+K:Chapter:3:DBToken,DBEffect,DBOutside
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_bird_flying | TokenOwner$ You | SubAbility$ DBGain | SpellDescription$ Create a 1/1 blue Bird creature token with flying. You gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBEffect:DB$ Effect | Triggers$ TrigLook | SpellDescription$ Whenever one or more creatures you control with flying deal combat damage to a player this turn, look at that player's hand and draw a card.
+SVar:TrigLook:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl+withFlying | ValidTarget$ Player | CombatDamage$ True | Execute$ DBLook | TriggerDescription$ Whenever one or more creatures you control with flying deal combat damage to a player this turn, look at that player's hand and draw a card.
+SVar:DBLook:DB$ RevealHand | Defined$ TriggeredTarget | Look$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBOutside:DB$ ChangeZone | Origin$ Sideboard | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card.YouOwn | ChangeNum$ 1 | Hidden$ True | SpellDescription$ You may put a card you own from outside the game on top of your library.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 1/1 blue Bird creature token with flying. You gain 2 life.\nII — Whenever one or more creatures you control with flying deal combat damage to a player this turn, look at that player's hand and draw a card.\nIII — You may put a card you own from outside the game on top of your library.

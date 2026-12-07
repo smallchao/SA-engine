@@ -1,0 +1,9 @@
+Name:Saheeli, Sublime Artificer
+ManaCost:1 UR UR
+Types:Legendary Planeswalker Saheeli
+Loyalty:5
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigServo | TriggerDescription$ Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.
+SVar:TrigServo:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_a_servo | TokenOwner$ You
+A:AB$ Pump | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact.YouCtrl | TgtPrompt$ Select target artifact you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBClone | StackDescription$ None | SpellDescription$ Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.
+SVar:DBClone:DB$ Clone | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | TgtPrompt$ Select another target artifact or creature you control | TargetUnique$ True | CloneTarget$ ParentTarget | Duration$ UntilEndOfTurn | AddTypes$ Artifact
+Oracle:Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.\n[−2]: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.

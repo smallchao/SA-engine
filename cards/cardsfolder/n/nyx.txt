@@ -1,0 +1,11 @@
+Name:Nyx
+ManaCost:no cost
+Types:Plane Theros
+S:Mode$ Continuous | Affected$ Creature.nonToken | AddType$ Enchantment | Description$ Nontoken creatures are enchantments in addition to their other types.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Constellation — Whenever an enchantment you control enters, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, choose a color. Add an amount of mana of that color equal to your devotion to that color.
+SVar:TrigChaos:DB$ ChooseColor | Defined$ You | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ Chosen | Amount$ X
+SVar:X:Count$Devotion.Chosen
+Oracle:Nontoken creatures are enchantments in addition to their other types.\nConstellation — Whenever an enchantment you control enters, you gain 1 life.\nWhenever chaos ensues, choose a color. Add an amount of mana of that color equal to your devotion to that color.

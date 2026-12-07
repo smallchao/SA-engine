@@ -1,0 +1,8 @@
+Name:Heated Argument
+ManaCost:4 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 6 | SubAbility$ DBExile | SpellDescription$ CARDNAME deals 6 damage to target creature.
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBDmg | SpellDescription$ You may exile a card from your graveyard.
+SVar:DBDmg:DB$ DealDamage | Defined$ TargetedController | NumDmg$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup | SpellDescription$ If you do, CARDNAME also deals 2 damage to that creature's controller.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Heated Argument deals 6 damage to target creature. You may exile a card from your graveyard. If you do, Heated Argument also deals 2 damage to that creature's controller.

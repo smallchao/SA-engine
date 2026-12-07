@@ -1,0 +1,12 @@
+Name:Case of the Lost Witness
+ManaCost:1 U
+Types:Enchantment Case
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConj | TriggerDescription$ When this Case enters, conjure four cards named Fblthp, the Lost into your library, then shuffle. Draw a card.
+SVar:TrigConj:DB$ MakeCard | Conjure$ True | Name$ Fblthp, the Lost | Amount$ 4 | Zone$ Library | SubAbility$ DBShuf
+SVar:DBShuf:DB$ Shuffle | Defined$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsSolved | CheckSVar$ HomCnt | SVarCompare$ GE1 | Execute$ TrigSolve | TriggerDescription$ To solve — You control a legendary Homunculus.
+SVar:TrigSolve:DB$ AlterAttribute | Defined$ Self | Attributes$ Solved
+SVar:HomCnt:Count$Valid Homunculus.Legendary+YouCtrl
+S:Mode$ Continuous | Affected$ Card.TopLibrary+YouOwn | AffectedZone$ Library | MayLookAt$ You | MayPlay$ True | IsPresent$ Card.Self+IsSolved | Description$ Solved — You may look at the top card of your library any time and you may play lands and cast spells from the top of your library.
+Oracle:When this Case enters, conjure four cards named Fblthp, the Lost into your library, then shuffle. Draw a card.\nTo solve — You control a legendary Homunculus.\nSolved — You may look at the top card of your library any time and you may play lands and cast spells from the top of your library.

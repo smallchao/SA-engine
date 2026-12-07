@@ -1,0 +1,12 @@
+Name:Garland, Royal Kidnapper
+ManaCost:2 U B
+Types:Legendary Creature Human Knight
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMonarch | TriggerDescription$ When Garland enters, target opponent becomes the monarch.
+SVar:TrigMonarch:DB$ BecomeMonarch | ValidTgts$ Opponent | TgtPrompt$ Select target opponent
+T:Mode$ BecomeMonarch | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever an opponent becomes the monarch, gain control of target creature that player controls for as long as they're the monarch.
+SVar:TrigGain:DB$ GainControl | ValidTgts$ Creature.ControlledBy TriggeredPlayer | TgtPrompt$ Select target creature that player controls | LoseControl$ StaticCommandCheck | StaticCommandCheckSVar$ IsMon | StaticCommandSVarCompare$ EQ0
+SVar:IsMon:Count$Valid Player.CardOwner+isMonarch
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+!YouOwn | AddPower$ 2 | AddToughness$ 2 | Description$ Creatures you control but don't own get +2/+2 and can't be sacrificed.
+S:Mode$ CantSacrifice | ValidCard$ Creature.YouCtrl+!YouOwn | Secondary$ True | Description$ Creatures you control but don't own get +2/+2 and can't be sacrificed.
+Oracle:When Garland enters, target opponent becomes the monarch.\nWhenever an opponent becomes the monarch, gain control of target creature that player controls for as long as they're the monarch.\nCreatures you control but don't own get +2/+2 and can't be sacrificed.

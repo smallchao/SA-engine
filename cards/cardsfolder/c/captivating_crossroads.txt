@@ -1,0 +1,12 @@
+Name:Captivating Crossroads
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | CheckSVar$ X | SVarCompare$ GE1 | Description$ During your first three turns of the game, Captivating Crossroads enters tapped if you were the starting player.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+SVar:X:Count$StartingPlayer.Z.0
+SVar:Z:Count$Compare Y LE3.1.0
+SVar:Y:Count$YourTurns
+K:ETBReplacement:Other:ChooseColor
+SVar:ChooseColor:DB$ ChooseColor | Defined$ You | SpellDescription$ As Captivating Crossroads enters, choose a color.
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of the chosen color.
+Oracle:During your first three turns of the game, Captivating Crossroads enters tapped if you were the starting player.\nAs Captivating Crossroads enters, choose a color.\n{T}: Add one mana of the chosen color.

@@ -1,0 +1,10 @@
+Name:Kang, Suspicious Captain
+ManaCost:3 R
+Types:Legendary Creature Klingon Warrior Officer
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGoad | TriggerDescription$ When Kang enters, choose target creature an opponent controls. Kang and that creature are goaded for as long as you control Kang.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Choose target creature an opponent controls | Duration$ AsLongAsControl | SubAbility$ DBGoadSelf
+SVar:DBGoadSelf:DB$ Goad | Defined$ Self | Duration$ AsLongAsControl
+T:Mode$ AttackersDeclared | ValidAttackers$ Creature.IsGoaded | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever one or more goaded creatures attack, put a +1/+1 counter on target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1
+Oracle:When Kang enters, choose target creature an opponent controls. Kang and that creature are goaded for as long as you control Kang. (They attack each combat if able and attack a player other than you if able.)\nWhenever one or more goaded creatures attack, put a +1/+1 counter on target creature you control.

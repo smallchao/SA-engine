@@ -1,0 +1,24 @@
+Name:Cecil, Dark Knight
+ManaCost:B
+Types:Legendary Creature Human Knight
+PT:2/3
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Darkness — Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBUntap
+SVar:X:TriggerCount$DamageAmount
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionCheckSVar$ Life | ConditionSVarCompare$ LEHalf | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ Life | ConditionSVarCompare$ LEHalf
+SVar:Life:Count$YourLifeTotal
+SVar:Half:Count$YourStartingLife/HalfUp
+AlternateMode:DoubleFaced
+Oracle:Deathtouch\nDarkness — Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.
+ALTERNATE
+Name:Cecil, Redeemed Paladin
+ManaCost:no cost
+Types:Legendary Creature Human Knight
+Colors:white
+PT:4/4
+K:Lifelink
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Protect — Whenever Cecil attacks, other attacking creatures gain indestructible until end of turn.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.attacking+Other | KW$ Indestructible
+Oracle:Lifelink\nProtect — Whenever Cecil attacks, other attacking creatures gain indestructible until end of turn.

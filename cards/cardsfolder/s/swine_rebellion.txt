@@ -1,0 +1,9 @@
+Name:Swine Rebellion
+ManaCost:2 G
+Types:Sorcery
+A:SP$ MakeCard | Conjure$ True | Names$ First Little Pig,Second Little Pig,Third Little Pig | Zone$ Battlefield | ConditionCheckSVar$ X | ConditionSVarCompare$ GE3 | SubAbility$ DBTwo | SpellDescription$ If you control three or more Boars with different names, conjure each card from the Three Pigs spellbook onto the battlefield. If you control two or fewer Boars with different names, conjure two cards of your choice from the Three Pigs spellbook into your hand, then put one of them onto the battlefield.
+SVar:DBTwo:DB$ MakeCard | Conjure$ True | Spellbook$ First Little Pig,Second Little Pig,Third Little Pig | SpellbookAmount$ 2 | Zone$ Hand | RememberMade$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ LE2 | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Chooser$ You | Mandatory$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ LE2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Boar.YouCtrl$DifferentCardNames
+Oracle:If you control three or more Boars with different names, conjure each card from the Three Pigs spellbook onto the battlefield. If you control two or fewer Boars with different names, conjure two cards of your choice from the Three Pigs spellbook into your hand, then put one of them onto the battlefield.

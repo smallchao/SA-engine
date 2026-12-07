@@ -1,0 +1,9 @@
+Name:Loki, Lord of Misrule
+ManaCost:3 U
+Types:Legendary Creature God Sorcerer Villain
+PT:3/4
+A:AB$ Pump | Cost$ U T | ValidTgts$ Creature.YouCtrl | SorcerySpeed$ True | RememberTargets$ True | SubAbility$ DBRep | SpellDescription$ Choose target creature you control. Each creature you control other than the chosen creature becomes a copy of that creature until end of turn, except it isn't legendary. Activate only as a sorcery.
+SVar:DBRep:DB$ RepeatEach | RepeatCards$ Creature.YouCtrl+!IsRemembered | RepeatSubAbility$ DBClone | SubAbility$ DBCleanup
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Targeted | NonLegendary$ True | Duration$ EndOfTurn
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{U}, {T}: Choose target creature you control. Each creature you control other than the chosen creature becomes a copy of that creature until end of turn, except it isn't legendary. Activate only as a sorcery.

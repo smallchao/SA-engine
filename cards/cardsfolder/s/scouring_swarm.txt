@@ -1,0 +1,10 @@
+Name:Scouring Swarm
+ManaCost:1 B G
+Types:Creature Insect
+PT:1/1
+K:Flying
+T:Mode$ Sacrificed | ValidCard$ Land | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self | TokenTapped$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_insect_flying | TokenOwner$ You | TokenTapped$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ LT7
+SVar:X:Count$ValidGraveyard Land.YouOwn
+Oracle:Flying\nWhenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.

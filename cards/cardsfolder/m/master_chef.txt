@@ -1,0 +1,8 @@
+Name:Master Chef
+ManaCost:2 G
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddReplacementEffect$ ReplSelf & ReplOthers | Description$ Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."
+SVar:ReplSelf:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ CntOne | ReplacementResult$ Updated | Description$ This creature enters with an additional +1/+1 counter on it.
+SVar:ReplOthers:Event$ Moved | ValidCard$ Creature.Other+YouCtrl | Destination$ Battlefield | ReplaceWith$ CntOne | ReplacementResult$ Updated | Description$ Other creatures you control enter with an additional +1/+1 counter on them.
+SVar:CntOne:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Commander creatures you own have "This creature enters with an additional +1/+1 counter on it" and "Other creatures you control enter with an additional +1/+1 counter on them."

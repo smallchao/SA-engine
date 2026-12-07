@@ -1,0 +1,11 @@
+Name:Unification
+ManaCost:3 W U
+Types:Enchantment Saga
+K:Chapter:3:DBPump,DBPut,DBDrawOpp
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | SubAbility$ DBOwnerDraw | SpellDescription$ The owner of up to one target creature draws two cards, then shuffles that creature into their library.
+SVar:DBOwnerDraw:DB$ Draw | Defined$ TargetedOwner | NumCards$ 2 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Library | Shuffle$ True
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand,Graveyard | Destination$ Battlefield | Hidden$ True | Optional$ True | ChangeType$ Spacecraft.YouOwn | ChangeNum$ 1 | SpellDescription$ You may put a Spacecraft card from your hand or graveyard onto the battlefield.
+SVar:DBDrawOpp:DB$ Draw | ValidTgts$ Opponent | NumCards$ 2 | SubAbility$ DBDrawYou | SpellDescription$ You and target opponent each draw two cards.
+SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 2
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The owner of up to one target creature draws two cards, then shuffles that creature into their library.\nII — You may put a Spacecraft card from your hand or graveyard onto the battlefield.\nIII — You and target opponent each draw two cards.

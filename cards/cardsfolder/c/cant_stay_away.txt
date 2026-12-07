@@ -1,0 +1,10 @@
+Name:Can't Stay Away
+ManaCost:W B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.cmcLE3+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "If this creature would die, exile it instead."
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Replacements$ RExile | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If this creature would die, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Flashback:3 W B
+Oracle:Return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains "If this creature would die, exile it instead."\nFlashback {3}{W}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

@@ -1,0 +1,9 @@
+Name:My Undead Horde Awakens
+ManaCost:no cost
+Types:Ongoing Scheme
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | OptionalDecider$ You | Execute$ TrigReanimate | TriggerDescription$ At the beginning of your end step, you may put target creature card from an opponent's graveyard onto the battlefield under your control.
+SVar:TrigReanimate:DB$ ChangeZone | ValidTgts$ Creature.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in an opponent's graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.IsRemembered | TriggerZones$ Command | Execute$ DBAbandon | TriggerDescription$ When a creature put onto the battlefield with this scheme dies, abandon this scheme.
+SVar:DBAbandon:DB$ Abandon | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(An ongoing scheme remains face up until it's abandoned.)\nAt the beginning of your end step, you may put target creature card from an opponent's graveyard onto the battlefield under your control.\nWhen a creature put onto the battlefield with this scheme dies, abandon this scheme.

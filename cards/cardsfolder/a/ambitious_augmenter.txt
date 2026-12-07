@@ -1,0 +1,11 @@
+Name:Ambitious Augmenter
+ManaCost:G
+Types:Creature Turtle Wizard
+PT:1/1
+K:Increment
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | CheckSVar$ C | SVarCompare$ GE1 | Execute$ TrigToken | TriggerDescription$ When this creature dies, if it had one or more counters on it, create a 0/0 green and blue Fractal creature token, then put this creature's counters on that token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ gu_0_0_fractal | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBMove
+SVar:DBMove:DB$ PutCounter | Defined$ Remembered | EachFromSource$ TriggeredCardLKICopy | CounterType$ EachFromSource | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:C:TriggeredCardLKICopy$CardCounters.All
+Oracle:Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)\nWhen this creature dies, if it had one or more counters on it, create a 0/0 green and blue Fractal creature token, then put this creature's counters on that token.

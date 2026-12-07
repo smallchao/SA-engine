@@ -1,0 +1,9 @@
+Name:Survivor's Med Kit
+ManaCost:1
+Types:Artifact
+A:AB$ Charm | Cost$ 1 T | Choices$ DBDraw,DBFood,DBRad | ChoiceRestriction$ ThisGame | SpellDescription$ Choose one that hasn't been chosen —
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | SpellDescription$ Stimpak — Draw a card.
+SVar:DBFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You | SpellDescription$ Fancy Lads Snack Cakes — Create a Food token.
+SVar:DBRad:DB$ RemoveCounter | ValidTgts$ Player | CounterType$ RAD | CounterNum$ All | SubAbility$ DBSac | SpellDescription$ RadAway — Target player loses all rad counters. Sacrifice this artifact.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:{1}, {T}: Choose one that hasn't been chosen —\n• Stimpak — Draw a card.\n• Fancy Lads Snack Cakes — Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\n• RadAway — Target player loses all rad counters. Sacrifice this artifact.

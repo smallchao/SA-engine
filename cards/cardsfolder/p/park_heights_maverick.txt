@@ -1,0 +1,10 @@
+Name:Park Heights Maverick
+ManaCost:2 G
+Types:Creature Human Soldier
+PT:2/2
+K:Dethrone
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | ValidBlocker$ Creature.powerLE2 | Description$ This creature can't be blocked by creatures with power 2 or less.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigProlif | TriggerDescription$ Whenever this creature deals combat damage to a player or dies, proliferate.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigProlif | Secondary$ True | TriggerDescription$ Whenever this creature deals combat damage to a player or dies, proliferate.
+SVar:TrigProlif:DB$ Proliferate
+Oracle:Dethrone (Whenever this creature attacks the player with the most life or tied for the most life, put a +1/+1 counter on it.)\nThis creature can't be blocked by creatures with power 2 or less.\nWhenever this creature deals combat damage to a player or dies, proliferate.

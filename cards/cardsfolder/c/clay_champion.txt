@@ -1,0 +1,11 @@
+Name:Clay Champion
+ManaCost:X 4
+Types:Artifact Creature Construct
+PT:2/2
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBCounters | Description$ This creature enters with three +1/+1 counters on it for each {G}{G} spent to cast it.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$EachSpentToCast.G/HalfDown/Times.3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBoost | TriggerDescription$ When this creature enters, choose up to two other target creatures you control. For each {W}{W} spent to cast this creature, put a +1/+1 counter on each of them.
+SVar:TrigBoost:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two other target creatures you control | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:Count$EachSpentToCast.W/HalfDown
+Oracle:This creature enters with three +1/+1 counters on it for each {G}{G} spent to cast it.\nWhen this creature enters, choose up to two other target creatures you control. For each {W}{W} spent to cast this creature, put a +1/+1 counter on each of them.

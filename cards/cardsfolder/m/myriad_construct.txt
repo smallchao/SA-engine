@@ -1,0 +1,12 @@
+Name:Myriad Construct
+ManaCost:4
+Types:Artifact Creature Construct
+PT:4/4
+K:Kicker:3
+K:etbCounter:P1P1:X:no Condition:If this creature was kicked, it enters with a +1/+1 counter on it for each nonbasic land your opponents control.
+SVar:X:Count$Valid Land.nonBasic+OppCtrl
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Spell | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ When this creature becomes the target of a spell, sacrifice it and create a number of 1/1 colorless Construct artifact creature tokens equal to its power.
+SVar:TrigToken:DB$ Token | TokenAmount$ Y | TokenScript$ c_1_1_a_construct | TokenOwner$ You | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+SVar:Y:Count$CardPower
+Oracle:Kicker {3}\nIf this creature was kicked, it enters with a +1/+1 counter on it for each nonbasic land your opponents control.\nWhen this creature becomes the target of a spell, sacrifice it and create a number of 1/1 colorless Construct artifact creature tokens equal to its power.

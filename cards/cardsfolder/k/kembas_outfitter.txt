@@ -1,0 +1,10 @@
+Name:Kemba's Outfitter
+ManaCost:W
+Types:Creature Cat Artificer
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Kemba's Outfitter enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBHand,DBTarget
+SVar:DBHand:DB$ ChooseCard | Defined$ You | Choices$ Equipment.YouOwn | ChoiceZone$ Hand | Amount$ 1 | SubAbility$ DBPumpHand | SpellDescription$ Choose an Equipment card in your hand. It perpetually gains equip {1}.
+SVar:DBPumpHand:DB$ Pump | Defined$ ChosenCard | KW$ Equip:1 | Duration$ Perpetual | PumpZone$ Hand
+SVar:DBTarget:DB$ Pump | ValidTgts$ Equipment.YouCtrl | TgtPrompt$ Select target Equipment you control | KW$ Equip:1 | Duration$ Perpetual | SpellDescription$ Target Equipment you control perpetually gains equip {1}.
+Oracle:When Kemba's Outfitter enters, choose one —\n• Choose an Equipment card in your hand. It perpetually gains equip {1}.\n• Target Equipment you control perpetually gains equip {1}.

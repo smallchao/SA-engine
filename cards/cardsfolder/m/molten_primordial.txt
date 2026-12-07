@@ -1,0 +1,9 @@
+Name:Molten Primordial
+ManaCost:5 R R
+Types:Creature Avatar
+PT:6/4
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSteal | TriggerDescription$ When this creature enters, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Creature.OppCtrl | TargetsForEachPlayer$ True | TargetMin$ 0 | TargetMax$ OneEach | TgtPrompt$ Select up to one target creature each opponent controls | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
+SVar:OneEach:PlayerCountOpponents$Amount
+Oracle:Haste\nWhen this creature enters, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.

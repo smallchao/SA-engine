@@ -1,0 +1,11 @@
+Name:Mutalith Vortex Beast
+ManaCost:4 U R
+Types:Creature Mutant Beast
+PT:6/6
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ Warp Vortex — When this creature enters, flip a coin for each opponent you have. For each flip you win, draw a card. For each flip you lose, this creature deals 3 damage to that player.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBFlip
+SVar:DBFlip:DB$ FlipCoin | WinSubAbility$ DBDraw | LoseSubAbility$ DBDmg
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ 3 | DamageSource$ Self
+Oracle:Trample\nWarp Vortex — When this creature enters, flip a coin for each opponent you have. For each flip you win, draw a card. For each flip you lose, this creature deals 3 damage to that player.

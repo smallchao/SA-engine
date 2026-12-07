@@ -1,0 +1,8 @@
+Name:Commando Raid
+ManaCost:2 R
+Types:Instant
+A:SP$ Animate | ValidTgts$ Creature.YouCtrl | Triggers$ TrigDmg | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, target creature you control gains "When this creature deals combat damage to a player, you may have it deal damage equal to its power to target creature that player controls."
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | OptionalDecider$ You | Execute$ DBDmg | TriggerDescription$ When this creature deals combat damage to a player, you may have it deal damage equal to its power to target creature that player controls.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.ControlledBy TriggeredTarget | TgtPrompt$ Select target creature that player controls | NumDmg$ P | DamageSource$ TriggeredSourceLKICopy
+SVar:P:Count$CardPower
+Oracle:Until end of turn, target creature you control gains "When this creature deals combat damage to a player, you may have it deal damage equal to its power to target creature that player controls."

@@ -1,0 +1,12 @@
+Name:Sawtooth Avenger
+ManaCost:5
+Types:Artifact Creature Golem Construct
+PT:0/0
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBP1P1 | Description$ Megasunburst (This enters the battlefield with two +1/+1 counters on it for each color of mana spent to cast it)
+SVar:ETBP1P1:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$ManaColorsPaid/Times.2
+A:AB$ Charm | Cost$ SubCounter<3/P1P1> | Choices$ DBDeath,DBLife,DBMenace | SpellDescription$ Sawtooth Avenger gains your choice of deathtouch, lifelink, or menace until end of turn.
+SVar:DBDeath:DB$ Pump | Defined$ Self | KW$ Deathtouch | SpellDescription$ Deathtouch
+SVar:DBLife:DB$ Pump | Defined$ Self | KW$ Lifelink | SpellDescription$ Lifelink
+SVar:DBMenace:DB$ Pump | Defined$ Self | KW$ Menace | SpellDescription$ Menace
+Oracle:Megasunburst (This enters the battlefield with two +1/+1 counters on it for each color of mana spent to cast it)\nRemove three +1/+1 counters from Sawtooth Avenger: Sawtooth Avenger gains your choice of deathtouch, lifelink, or menace until end of turn.

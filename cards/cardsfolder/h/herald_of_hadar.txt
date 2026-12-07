@@ -1,0 +1,12 @@
+Name:Herald of Hadar
+ManaCost:4 B
+Types:Creature Human Warlock
+PT:4/4
+A:AB$ RollDice | Cost$ 5 B | Sides$ 20 | ResultSubAbilities$ 1-9:DBLose,10-19:DBDrain,20:DBTreasure | SpellDescription$ Circle of Death — Roll a d20.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SpellDescription$ 1-9 | Each opponent loses 2 life.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain | SpellDescription$ 10-19 | Each opponent loses 2 life and you gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBTreasure:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | SubAbility$ DBGain2 | SpellDescription$ 20 | Each opponent loses 2 life and you gain 2 life. Create two Treasure tokens.
+SVar:DBGain2:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBMake
+SVar:DBMake:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Circle of Death — {5}{B}: Roll a d20.\n1—9 | Each opponent loses 2 life.\n10—19 | Each opponent loses 2 life and you gain 2 life.\n20 | Each opponent loses 2 life and you gain 2 life. Create two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")

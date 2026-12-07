@@ -1,0 +1,8 @@
+Name:Lich's Mirror
+ManaCost:5
+Types:Artifact
+R:Event$ GameLoss | ValidPlayer$ You | ActiveZones$ Battlefield | ReplaceWith$ DBReset | Description$ If you would lose the game, instead shuffle your hand, your graveyard, and all permanents you own into your library, then draw seven cards and your life total becomes 20.
+SVar:DBReset:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand,Graveyard,Battlefield | Destination$ Library | Shuffle$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7 | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 20
+Oracle:If you would lose the game, instead shuffle your hand, your graveyard, and all permanents you own into your library, then draw seven cards and your life total becomes 20.

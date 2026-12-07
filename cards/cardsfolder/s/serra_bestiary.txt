@@ -1,0 +1,10 @@
+Name:Serra Bestiary
+ManaCost:W W
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this Aura unless you pay {W}{W}.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ W W | UnlessPayer$ You
+S:Mode$ CantAttack | ValidCard$ Creature.EnchantedBy | Description$ Enchanted creature can't attack or block, and its activated abilities with {T} in their costs can't be activated.
+S:Mode$ CantBlock | ValidCard$ Creature.EnchantedBy | Secondary$ True
+S:Mode$ CantBeActivated | ValidCard$ Creature.EnchantedBy | ValidSA$ Activated.hasTapCost | Secondary$ True
+Oracle:Enchant creature\nAt the beginning of your upkeep, sacrifice this Aura unless you pay {W}{W}.\nEnchanted creature can't attack or block, and its activated abilities with {T} in their costs can't be activated.

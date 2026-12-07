@@ -1,0 +1,11 @@
+Name:Madame Hydra, Reanimated
+ManaCost:3 B
+Types:Legendary Creature Human Horror Villain
+PT:2/2
+K:Menace
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ Madame Hydra gets +1/+1 for each creature card in your graveyard.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever Madame Hydra enters or attacks, mill two cards.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever Madame Hydra enters or attacks, mill two cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2
+Oracle:Menace (This creature can't be blocked except by two or more creatures.)\nMadame Hydra gets +1/+1 for each creature card in your graveyard.\nWhenever Madame Hydra enters or attacks, mill two cards. (Put the top two cards of your library into your graveyard.)

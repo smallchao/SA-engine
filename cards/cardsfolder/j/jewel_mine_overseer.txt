@@ -1,0 +1,17 @@
+Name:Jewel Mine Overseer
+ManaCost:1 R W
+Types:Creature Human Noble
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When Jewel Mine Overseer enters, conjure seven cards named Seven Dwarves on top of your library. They perpetually gain "When this creature enters, draw a card." Then shuffle.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Seven Dwarves | Amount$ 7 | Zone$ Library | LibraryPosition$ 0 | RememberMade$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Zone$ Library | Duration$ Perpetual | Triggers$ TrigDraw | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TrigDraw:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBDraw | TriggerDescription$ When this creature enters, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.
+SVar:TrigExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup2
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play that card this turn.
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Jewel Mine Overseer enters, conjure seven cards named Seven Dwarves on top of your library. They perpetually gain "When this creature enters, draw a card." Then shuffle.\nAt the beginning of your upkeep, exile the top card of your library. You may play that card this turn.

@@ -1,0 +1,13 @@
+Name:Culmination of Studies
+ManaCost:X U R
+Types:Sorcery
+A:SP$ Dig | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBTreasure | SpellDescription$ Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, CARDNAME deals 1 damage to each opponent.
+SVar:X:Count$xPaid
+SVar:DBTreasure:DB$ Token | TokenAmount$ XLand | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ XBlue | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ XRed | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:XLand:Remembered$Valid Land
+SVar:XBlue:Remembered$Valid Card.Blue
+SVar:XRed:Remembered$Valid Card.Red
+Oracle:Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, Culmination of Studies deals 1 damage to each opponent.

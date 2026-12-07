@@ -1,0 +1,13 @@
+Name:Strefan, Maurer Progenitor
+ManaCost:2 B R
+Types:Legendary Creature Vampire Noble
+PT:3/2
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ At the beginning of your end step, create a Blood token for each player who lost life this turn.
+SVar:TrigBlood:DB$ Token | TokenAmount$ X | TokenScript$ c_a_blood_draw | TokenOwner$ You
+SVar:X:Count$Valid Player.LostLifeThisTurn
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever Strefan attacks, you may sacrifice two Blood tokens. If you do, you may put a Vampire card from your hand onto the battlefield tapped and attacking. It gains indestructible until end of turn.
+SVar:TrigPut:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Vampire.YouOwn | ChangeNum$ 1 | Tapped$ True | Attacking$ True | RememberChanged$ True | UnlessCost$ Sac<2/Blood.token/Blood tokens> | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBInd
+SVar:DBInd:DB$ Pump | Defined$ Remembered | KW$ Indestructible | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nAt the beginning of your end step, create a Blood token for each player who lost life this turn.\nWhenever Strefan attacks, you may sacrifice two Blood tokens. If you do, you may put a Vampire card from your hand onto the battlefield tapped and attacking. It gains indestructible until end of turn.

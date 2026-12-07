@@ -1,0 +1,8 @@
+Name:Mistford River Turtle
+ManaCost:3 U
+Types:Creature Turtle
+PT:1/5
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigUnblockable | TriggerDescription$ Whenever this creature attacks, another target attacking non-Human creature can't be blocked this turn.
+SVar:TrigUnblockable:DB$ Effect | ValidTgts$ Creature.attacking+nonHuman+Other | StaticAbilities$ STUnblockable | RememberObjects$ Targeted | ExileOnMoved$ Battlefield
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature can't be blocked this turn.
+Oracle:Whenever this creature attacks, another target attacking non-Human creature can't be blocked this turn.

@@ -1,0 +1,9 @@
+Name:The Chain Veil
+ManaCost:4
+Types:Legendary Artifact
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | CheckSVar$ X | SVarCompare$ EQ0 | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of your end step, if you didn't activate a loyalty ability of a planeswalker this turn, you lose 2 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:X:Count$ThisTurnActivated_Activated.Loyalty+YouCtrl
+A:AB$ Effect | Cost$ 4 T | StaticAbilities$ STChain | SpellDescription$ For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its loyalty abilities have been activated this turn.
+SVar:STChain:Mode$ NumLoyaltyAct | ValidCard$ Planeswalker.YouCtrl | Twice$ True | EffectZone$ Command
+Oracle:At the beginning of your end step, if you didn't activate a loyalty ability of a planeswalker this turn, you lose 2 life.\n{4}, {T}: For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its loyalty abilities have been activated this turn.

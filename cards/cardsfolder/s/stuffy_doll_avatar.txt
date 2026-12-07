@@ -1,0 +1,11 @@
+Name:Stuffy Doll Avatar
+ManaCost:no cost
+Types:Vanguard
+A:AB$ ChooseSource | Cost$ 0 | ActivationZone$ Command | ActivationLimit$ 1 | ValidTgts$ Opponent,Planeswalker | TgtPrompt$ Select target opponent or planeswalker | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ If damage would be dealt to you this turn by a source of your choice, prevent that damage. Stuffy Doll Avatar deals damage to you and target opponent or planeswalker equal to half the damage prevented this way, rounded up. Activate only once each turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | Prevent$ True | ReplaceWith$ DBDmg | Description$ If damage would be dealt to you this turn by a source of your choice, prevent that damage. Stuffy Doll Avatar deals damage to you and target opponent or planeswalker equal to half the damage prevented this way, rounded up.
+SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ X | SubAbility$ DBDmgTgt
+SVar:DBDmgTgt:DB$ DealDamage | Defined$ Imprinted | NumDmg$ X
+SVar:X:ReplaceCount$DamageAmount/HalfUp
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{0}: If damage would be dealt to you this turn by a source of your choice, prevent that damage. Stuffy Doll Avatar deals damage to you and target opponent or planeswalker equal to half the damage prevented this way, rounded up. Activate only once each turn.

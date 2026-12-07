@@ -1,0 +1,10 @@
+Name:Song of Seasons
+ManaCost:1 R G
+Types:Sorcery
+A:SP$ Seek | Defined$ You | Types$ Card.Mountain,Card.Forest,Land.nonMountain+nonForest | RememberFound$ True | SubAbility$ DBChoose | SpellDescription$ Seek a Mountain card, a Forest card, and a non-Mountain, non-Forest land card. Put one of them onto the battlefield and put one of them into your graveyard.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered | ChoiceZone$ Hand | Amount$ 1 | ChoiceTitle$ Choose a card to put onto the battlefield | SubAbility$ DBBattle
+SVar:DBBattle:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+inZoneHand | ChoiceZone$ Hand | Amount$ 1 | ChoiceTitle$ Choose a card to put into your graveyard | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Hand | Destination$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:Seek a Mountain card, a Forest card, and a non-Mountain, non-Forest land card. Put one of them onto the battlefield and put one of them into your graveyard.

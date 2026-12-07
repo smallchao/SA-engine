@@ -1,0 +1,12 @@
+Name:Polukranos, Unchained
+ManaCost:2 B G
+Types:Legendary Creature Zombie Hydra
+PT:0/0
+K:etbCounter:P1P1:6:ValidCard$ Card.Self+!escaped:Polukranos enters with six +1/+1 counters on it.
+K:etbCounter:P1P1:12:ValidCard$ Card.Self+escaped:It escapes with twelve +1/+1 counters on it instead.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | IsPresent$ Card.Self+counters_GE1_P1P1 | ReplaceWith$ DBRemove | PreventionEffect$ True | Description$ If damage would be dealt to Polukranos while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it.
+SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:ReplaceCount$DamageAmount
+A:AB$ Fight | Cost$ 1 B G | Defined$ Self | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | SpellDescription$ Polukranos fights another target creature.
+K:Escape:4 B G ExileFromGrave<6/Card.Other/other card from your graveyard>
+Oracle:Polukranos enters with six +1/+1 counters on it. It escapes with twelve +1/+1 counters on it instead.\nIf damage would be dealt to Polukranos while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it.\n{1}{B}{G}: Polukranos fights another target creature.\nEscape—{4}{B}{G}, Exile six other cards from your graveyard.

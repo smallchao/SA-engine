@@ -1,0 +1,9 @@
+Name:Eagle of Deliverance
+ManaCost:4 W W
+Types:Creature Bird Soldier
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put an indestructible counter on another target creature you control. Draw a card if that creature's power is 2 or less.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | CounterType$ INDESTRUCTIBLE | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Targeted | ConditionPresent$ Card.powerLE2 | ConditionCompare$ GE1
+Oracle:Flying\nWhen this creature enters, put an indestructible counter on another target creature you control. Draw a card if that creature's power is 2 or less.

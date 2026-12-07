@@ -1,0 +1,10 @@
+Name:Blazing Sunsteel
+ManaCost:1 R
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ X | Description$ Equipped creature gets +1/+0 for each opponent you have.
+SVar:X:Count$Valid Player.Opponent
+T:Mode$ DamageDone | ValidTarget$ Card.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever equipped creature is dealt damage, it deals that much damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ Z | DamageSource$ Equipped
+SVar:Z:TriggerCount$DamageAmount
+K:Equip:4
+Oracle:Equipped creature gets +1/+0 for each opponent you have.\nWhenever equipped creature is dealt damage, it deals that much damage to any target.\nEquip {4}

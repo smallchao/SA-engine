@@ -1,0 +1,10 @@
+Name:When Will You Learn?
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigRepeat | TriggerDescription$ When you set this scheme in motion, each opponent exiles the top card of their library. You may cast any number of spells from among cards exiled this way without paying their mana costs.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExile | SubAbility$ DBPlay
+SVar:DBExile:DB$ Dig | Defined$ Remembered | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True
+SVar:DBPlay:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBPlayOne | SubAbility$ DBCleanup
+SVar:DBPlayOne:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, each opponent exiles the top card of their library. You may cast any number of spells from among cards exiled this way without paying their mana costs.

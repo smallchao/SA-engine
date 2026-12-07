@@ -1,0 +1,10 @@
+Name:A Premonition of Your Demise
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigDig | TriggerDescription$ When you set this scheme in motion, reveal the top two cards of your library and put them into your hand. When you reveal one or more nonland cards this way, this scheme deals damage equal to their total mana value to any target.
+SVar:TrigDig:DB$ Dig | DigNum$ 2 | ChangeNum$ All | Reveal$ True | DestinationZone$ Hand | RememberChanged$ True | SubAbility$ DBTrig
+SVar:DBTrig:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | Execute$ TrigDmg | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | SpellDescription$ This scheme deals damage equal to their total mana value to any target.
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, reveal the top two cards of your library and put them into your hand. When you reveal one or more nonland cards this way, this scheme deals damage equal to their total mana value to any target.

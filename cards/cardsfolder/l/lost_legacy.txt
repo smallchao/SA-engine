@@ -1,0 +1,11 @@
+Name:Lost Legacy
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ NameCard | Defined$ You | ValidCards$ Card.nonArtifact+nonLand | SubAbility$ DBHand | SpellDescription$ Choose a nonartifact, nonland card name. Search target player's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+SVar:DBHand:DB$ ChangeZone | ValidTgts$ Player | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 100 | RememberChanged$ True | SubAbility$ DBRest
+SVar:DBRest:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 100 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+Oracle:Choose a nonartifact, nonland card name. Search target player's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.

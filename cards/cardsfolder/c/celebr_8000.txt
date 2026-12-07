@@ -1,0 +1,14 @@
+Name:Celebr-8000
+ManaCost:5
+Types:Artifact Creature Clown Robot
+PT:3/3
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ At the beginning of combat on your turn, roll two six-sided dice. For each result of 1, this creature gets +1/+1 until end of turn. For each other result, it gains the indicated ability until end of turn. If you rolled doubles, it also gains double strike until end of turn.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | Amount$ 2 | SubsForEach$ True | NoteDoubles$ True | ResultSubAbilities$ 1:DBOne,2:DBMenace,3:DBVigilance,4:DBLifelink,5:DBFlying,6:DBIndestructible | SubAbility$ DBDouble
+SVar:DBOne:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+SVar:DBMenace:DB$ Pump | Defined$ Self | KW$ Menace
+SVar:DBVigilance:DB$ Pump | Defined$ Self | KW$ Vigilance
+SVar:DBLifelink:DB$ Pump | Defined$ Self | KW$ Lifelink
+SVar:DBFlying:DB$ Pump | Defined$ Self | KW$ Flying
+SVar:DBIndestructible:DB$ Pump | Defined$ Self | KW$ Indestructible
+SVar:DBDouble:DB$ Pump | Defined$ Self | KW$ Double Strike | ConditionCheckSVar$ Doubles | ConditionSVarCompare$ GE1
+Oracle:At the beginning of combat on your turn, roll two six-sided dice. For each result of 1, this creature gets +1/+1 until end of turn. For each other result, it gains the indicated ability until end of turn. If you rolled doubles, it also gains double strike until end of turn.\n• 2 — menace\n• 3 — vigilance\n• 4 — lifelink\n• 5 — flying\n• 6 — indestructible

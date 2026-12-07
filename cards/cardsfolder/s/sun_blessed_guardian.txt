@@ -1,0 +1,19 @@
+Name:Sun-Blessed Guardian
+ManaCost:1 W
+Types:Creature Human Cleric
+PT:2/2
+A:AB$ SetState | Cost$ 5 RP | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform this creature. Activate only as a sorcery.
+AlternateMode:DoubleFaced
+Oracle:{5}{R/P}: Transform this creature. Activate only as a sorcery. ({R/P} can be paid with either {R} or 2 life.)
+ALTERNATE
+Name:Furnace-Blessed Conqueror
+ManaCost:no cost
+Types:Creature Phyrexian Cleric
+Colors:white,red
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Sacrifice | RememberTokens$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ Y | SubAbility$ DBCleanup
+SVar:Y:Count$CardCounters.P1P1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step.

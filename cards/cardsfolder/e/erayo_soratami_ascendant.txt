@@ -1,0 +1,18 @@
+Name:Erayo, Soratami Ascendant
+ManaCost:1 U
+Types:Legendary Creature Moonfolk Monk
+PT:1/1
+K:Flying
+T:Mode$ SpellCast | ValidCard$ Card | CheckSVar$ N | SVarCompare$ EQ4 | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever the fourth spell of a turn is cast, flip Erayo.
+SVar:TrigFlip:DB$ SetState | Defined$ Self | Mode$ Flip
+SVar:N:Count$ThisTurnCast_Card
+AlternateMode:Flip
+Oracle:Flying\nWhenever the fourth spell of a turn is cast, flip Erayo.
+ALTERNATE
+Name:Erayo's Essence
+ManaCost:no cost
+Types:Legendary Enchantment
+Colors:blue
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Player.Opponent | ActivatorThisTurnCast$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent casts their first spell each turn, counter that spell.
+SVar:TrigCounter:DB$ Counter | Defined$ TriggeredSpellAbility
+Oracle:Whenever an opponent casts their first spell each turn, counter that spell.

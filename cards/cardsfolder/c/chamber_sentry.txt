@@ -1,0 +1,10 @@
+Name:Chamber Sentry
+ManaCost:X
+Types:Artifact Creature Construct
+PT:0/0
+K:etbCounter:P1P1:Y:no Condition:This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
+SVar:Y:Count$Converge
+A:AB$ DealDamage | Cost$ X T SubCounter<X/P1P1> | ValidTgts$ Any | NumDmg$ X | SpellDescription$ It deals X damage to any target.
+SVar:X:Count$xPaid
+A:AB$ ChangeZone | Cost$ W U B R G | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | Defined$ Self | SpellDescription$ Return this card from your graveyard to your hand.
+Oracle:This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.\n{X}, {T}, Remove X +1/+1 counters from this creature: It deals X damage to any target.\n{W}{U}{B}{R}{G}: Return this card from your graveyard to your hand.

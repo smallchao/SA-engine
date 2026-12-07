@@ -1,0 +1,10 @@
+Name:Fateful Showdown
+ManaCost:2 R R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | SubAbility$ DBDiscard | SpellDescription$ Fateful Showdown deals damage to any target equal to the number of cards in your hand. Discard all the cards in your hand, then draw that many cards.
+SVar:X:Count$ValidHand Card.YouOwn
+SVar:DBDiscard:DB$ Discard | Mode$ Hand | Defined$ You | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Fateful Showdown deals damage to any target equal to the number of cards in your hand. Discard all the cards in your hand, then draw that many cards.

@@ -1,0 +1,11 @@
+Name:Lander Rizzi
+ManaCost:X G G
+Types:Legendary Artifact Creature Lander Rogue
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLander | TriggerDescription$ When Lander enters, create X lander tokens.
+SVar:TrigLander:DB$ Token | TokenAmount$ X | TokenScript$ c_a_lander_sac
+SVar:X:Count$xPaid
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Lander.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Landerfall — Whenever a lander you control enters, put a +1/+1 counter on Lander.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ 2 T Sac<1/CARDNAME> | Origin$ Library | Destination$ Battlefield | ChangeType$ Land.Basic | Tapped$ True | SpellDescription$ Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+Oracle:When Lander enters, create X lander tokens (They're artifacts with "{2}, {T}, Sacrifice this token: Search you library for a basic land card, put it onto the battlefield tapped, then shuffle.)\nLanderfall — Whenever a lander you control enters, put a +1/+1 counter on Lander.\n{2}, {T}, Sacrifice Lander: Search you library for a basic land card, put it onto the battlefield tapped, then shuffle.

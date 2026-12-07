@@ -1,0 +1,10 @@
+Name:Razormane Masticore
+ManaCost:5
+Types:Artifact Creature Masticore
+PT:5/5
+K:First Strike
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you discard a card.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self | UnlessCost$ Discard<1/Card> | UnlessPayer$ You
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ At the beginning of your draw step, you may have this creature deal 3 damage to target creature.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 3
+Oracle:First strike (This creature deals combat damage before creatures without first strike.)\nAt the beginning of your upkeep, sacrifice this creature unless you discard a card.\nAt the beginning of your draw step, you may have this creature deal 3 damage to target creature.

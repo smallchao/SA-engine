@@ -1,0 +1,9 @@
+Name:Abzan Charm
+ManaCost:W B G
+Types:Instant
+A:SP$ Charm | Choices$ DBExile,DBDraw,DBCounters
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature.powerGE3 | TgtPrompt$ Select target creature with power 3 or greater | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target creature with power 3 or greater.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ You draw two cards and you lose 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
+SVar:DBCounters:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select one or two target creatures | CounterType$ P1P1 | CounterNum$ 2 | TargetMin$ 1 | TargetMax$ 2 | DividedAsYouChoose$ 2 | SpellDescription$ Distribute two +1/+1 counters among one or two target creatures.
+Oracle:Choose one —\n• Exile target creature with power 3 or greater.\n• You draw two cards and you lose 2 life.\n• Distribute two +1/+1 counters among one or two target creatures.

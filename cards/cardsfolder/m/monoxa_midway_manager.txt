@@ -1,0 +1,12 @@
+Name:Monoxa, Midway Manager
+ManaCost:2 B R
+Types:Legendary Creature Vampire Employee
+PT:3/3
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 3,4,5,6 | TriggerZones$ Battlefield | Execute$ TrigFirst | TriggerDescription$ Whenever you roll a 3 or higher, Monoxa gains first strike until end of turn. If the roll was 4 or higher, it gains menace until end of turn. If the roll was 5 or higher, it gains lifelink until end of turn.
+SVar:TrigFirst:DB$ Pump | Defined$ Self | KW$ First Strike
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 4,5,6 | TriggerZones$ Battlefield | Execute$ TrigMenace | Secondary$ True | TriggerDescription$ If the roll was 4 or higher, it gains menace until end of turn.
+SVar:TrigMenace:DB$ Pump | Defined$ Self | KW$ Menace
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 5,6 | TriggerZones$ Battlefield | Execute$ TrigLifelink | Secondary$ True | TriggerDescription$ If the roll was 5 or higher, it gains lifelink until end of turn.
+SVar:TrigLifelink:DB$ Pump | Defined$ Self | KW$ Lifelink
+A:AB$ RollDice | Cost$ 6 | Sides$ 6 | SpellDescription$ Roll a six-sided die.
+Oracle:Whenever you roll a 3 or higher, Monoxa gains first strike until end of turn. If the roll was 4 or higher, it gains menace until end of turn. If the roll was 5 or higher, it gains lifelink until end of turn.\n{6}: Roll a six-sided die.

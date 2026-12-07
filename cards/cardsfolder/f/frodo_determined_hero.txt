@@ -1,0 +1,9 @@
+Name:Frodo, Determined Hero
+ManaCost:1 W
+Types:Legendary Creature Halfling Warrior
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | OptionalDecider$ You | TriggerDescription$ Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigAttach | OptionalDecider$ You | TriggerDescription$ Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Equipment.YouCtrl+cmcGE2+cmcLE3 | TgtPrompt$ Select target Equipment you control with mana value 2 or 3 | Object$ Targeted | Defined$ Self
+R:Event$ DamageDone | ValidTarget$ Card.Self | Prevent$ True | PlayerTurn$ True | ActiveZones$ Battlefield | Description$ During your turn, prevent all damage that would be dealt to Frodo.
+Oracle:Whenever Frodo enters or attacks, you may attach target Equipment you control with mana value 2 or 3 to Frodo.\nDuring your turn, prevent all damage that would be dealt to Frodo.

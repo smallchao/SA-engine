@@ -1,0 +1,9 @@
+Name:Tarkiran Towelsbane
+ManaCost:5 R W
+Types:Legendary Creature Shark Rebel
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTokens | TriggerDescription$ When Tarkiran enters, create five 1/1 red Human Rebel creature tokens.
+SVar:TrigTokens:DB$ Token | TokenAmount$ 5 | TokenScript$ r_1_1_human_rebel | TokenOwner$ You
+T:Mode$ DamageDealtOnce | ValidSource$ Rebel.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigLife | TriggerDescription$ Whenever one or more Rebels you control deal combat damage to a player, you gain 2 life.
+SVar:TrigLife:DB$ GainLife | Defined$ You | LifeAmount$ 2
+Oracle:When Tarkiran enters, create five 1/1 red Human Rebel creature tokens.\nWhenever one or more Rebels you control deal combat damage to a player, you gain 2 life.

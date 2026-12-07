@@ -1,0 +1,12 @@
+Name:Vulcan Mind-Meld
+ManaCost:U
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | IsCurse$ True | SubAbility$ DBDigYou | SpellDescription$ Target opponent looks at the top card of your library, then exiles it face down. You look at the top two cards of their library, then exile them face down. For each card exiled this way, the player who exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells this way.
+SVar:DBDigYou:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | SubAbility$ DBTheirEffect
+SVar:DBTheirEffect:DB$ Effect | EffectOwner$ Targeted | RememberObjects$ Remembered | StaticAbilities$ MeldPlay | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBClear
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ Dig | Defined$ Targeted | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | SubAbility$ DBYourEffect
+SVar:DBYourEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ MeldPlay | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:MeldPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayLookAt$ You | MayPlayIgnoreType$ True | Description$ You may play this card for as long as it remains exiled. Mana of any type can be spent to cast spells this way.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent looks at the top card of your library, then exiles it face down. You look at the top two cards of their library, then exile them face down. For each card exiled this way, the player who exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells this way.

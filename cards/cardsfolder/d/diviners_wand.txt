@@ -1,0 +1,11 @@
+Name:Diviner's Wand
+ManaCost:3
+Types:Kindred Artifact Wizard Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddTrigger$ TrigDraw | AddAbility$ ABDraw | Description$ Equipped creature has "Whenever you draw a card, this creature gets +1/+1 and gains flying until end of turn" and "{4}: Draw a card."
+SVar:TrigDraw:Mode$ Drawn | ValidCard$ Card.YouOwn | TriggerZones$ Battlefield | Execute$ DBPump | TriggerDescription$ Whenever you draw a card, this creature gets +1/+1 and gains flying until end of turn.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | KW$ Flying
+SVar:ABDraw:AB$ Draw | Cost$ 4 | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Wizard | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAttach | TriggerDescription$ Whenever a Wizard creature enters, you may attach this Equipment to it.
+SVar:TrigAttach:DB$ Attach | Object$ Self | Defined$ TriggeredCard
+K:Equip:3
+Oracle:Equipped creature has "Whenever you draw a card, this creature gets +1/+1 and gains flying until end of turn" and "{4}: Draw a card."\nWhenever a Wizard creature enters, you may attach this Equipment to it.\nEquip {3}

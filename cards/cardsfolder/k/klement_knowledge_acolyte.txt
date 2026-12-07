@@ -1,0 +1,11 @@
+Name:Klement, Knowledge Acolyte
+ManaCost:1 W U
+Types:Legendary Creature Tiefling Cleric
+PT:3/4
+K:Vigilance
+T:Mode$ Specializes | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When this creature specializes, seek three nonland permanent cards. Choose one of those cards and shuffle the rest into your library.
+SVar:TrigSeek:DB$ Seek | Defined$ You | Num$ 3 | Type$ Permanent.nonLand | RememberFound$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered | Amount$ 1 | Mandatory$ True | ChoiceZone$ Hand | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+nonChosenCard | Origin$ Hand | Destination$ Library | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:Vigilance\nWhen this creature specializes, seek three nonland permanent cards. Choose one of those cards and shuffle the rest into your library.

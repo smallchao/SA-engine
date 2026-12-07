@@ -1,0 +1,8 @@
+Name:Death in Heaven
+ManaCost:3 B
+Types:Enchantment Saga
+K:Chapter:3:DBMill,DBMill,DBReturn
+SVar:DBMill:DB$ Mill | ValidTgts$ Player | NumCards$ 2 | SubAbility$ DBExile | SpellDescription$ Target player mills two cards, then exiles their graveyard.
+SVar:DBExile:DB$ ChangeZoneAll | Defined$ Targeted | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | ExiledWithEffectSource$ True
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Creature.ExiledWithSource | Origin$ Exile | Destination$ Battlefield | GainControl$ True | FaceDown$ True | FaceDownSetType$ Artifact & Creature & Cyberman | FaceDownPower$ 2 | FaceDownToughness$ 2 | SpellDescription$ Put all creature cards exiled with this enchantment onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Target player mills two cards, then exiles their graveyard.\nIII — Put all creature cards exiled with this enchantment onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.

@@ -1,0 +1,8 @@
+Name:Rupture
+ManaCost:2 R
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBDmg | SpellDescription$ Sacrifice a creature. CARDNAME deals damage equal to that creature's power to each creature without flying and each player.
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.withoutFlying | ValidPlayers$ Player | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:SacrificedLKI$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice a creature. Rupture deals damage equal to that creature's power to each creature without flying and each player.

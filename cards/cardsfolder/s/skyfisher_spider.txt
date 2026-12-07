@@ -1,0 +1,15 @@
+Name:Skyfisher Spider
+ManaCost:2 B G
+Types:Creature Spider
+PT:3/3
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other+YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDestroy | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigGain | OptionalDecider$ You | TriggerDescription$ When this creature dies, you may gain 1 life for each creature card in your graveyard. If you do, exile this card from your graveyard.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile
+SVar:Y:Count$ValidGraveyard Creature.YouOwn
+Oracle:Reach\nWhen this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.\nWhen this creature dies, you may gain 1 life for each creature card in your graveyard. If you do, exile this card from your graveyard.

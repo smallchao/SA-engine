@@ -1,0 +1,8 @@
+Name:Kjeldoran Home Guard
+ManaCost:3 W
+Types:Creature Human Soldier
+PT:1/6
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | IsPresent$ Card.Self+attackedThisCombat,Card.Self+blockedThisCombat | Execute$ TrigGuard | TriggerDescription$ At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token.
+SVar:TrigGuard:DB$ PutCounter | Defined$ Self | CounterType$ M0M1 | CounterNum$ 1 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_0_1_deserter
+Oracle:At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token.

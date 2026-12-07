@@ -1,0 +1,11 @@
+Name:Meandering Towershell
+ManaCost:3 G G
+Types:Creature Turtle
+PT:5/9
+K:Landwalk:Island
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Declare Attackers | ValidPlayer$ You | NextTurn$ True | RememberObjects$ Remembered | Execute$ TrigReturn | TriggerDescription$ Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn. | SubAbility$ DBCleanup
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield | GainControl$ You | Tapped$ True | Attacking$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.

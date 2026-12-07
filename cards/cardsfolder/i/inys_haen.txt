@@ -1,0 +1,11 @@
+Name:Inys Haen
+ManaCost:no cost
+Types:Plane Cridhe
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigMill | TriggerDescription$ When you planeswalk to Inys Haen and at the beginning of your upkeep, mill three cards.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigMill | Secondary$ True | TriggerDescription$ When you planeswalk to Inys Haen and at the beginning of your upkeep, mill three cards.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 3
+T:Mode$ PlaneswalkedFrom | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigReturn | TriggerDescription$ When you planeswalk away from Inys Haen, each player returns all land cards from their graveyard to the battlefield tapped.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Land | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, return target nonland card from your graveyard to your hand.
+SVar:TrigChaos:DB$ ChangeZone | ValidTgts$ Card.nonLand+YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:When you planeswalk to Inys Haen and at the beginning of your upkeep, mill three cards.\nWhen you planeswalk away from Inys Haen, each player returns all land cards from their graveyard to the battlefield tapped.\nWhenever chaos ensues, return target nonland card from your graveyard to your hand.

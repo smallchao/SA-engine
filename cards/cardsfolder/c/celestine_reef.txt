@@ -1,0 +1,11 @@
+Name:Celestine Reef
+ManaCost:no cost
+Types:Plane Luvion
+S:Mode$ CantAttack | ValidCard$ Creature.!withFlying+!hasKeywordLandwalk:Island | EffectZone$ Command | Description$ Creatures without flying or islandwalk can't attack.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, until a player planeswalks, you can't lose the game and your opponents can't win the game.
+SVar:TrigChaos:DB$ Effect | Duration$ Permanent | ReplacementEffects$ RNoLose,RNoWin | Triggers$ TrigExpire
+SVar:RNoLose:Event$ GameLoss | ValidPlayer$ You | Layer$ CantHappen | ActiveZones$ Command | Description$ You can't lose the game.
+SVar:RNoWin:Event$ GameWin | ValidPlayer$ Opponent | Layer$ CantHappen | ActiveZones$ Command | Description$ Your opponents can't win the game.
+SVar:TrigExpire:Mode$ PlaneswalkedFrom | ValidCard$ Plane | TriggerZones$ Command | Execute$ DBExpire | TriggerDescription$ Until a player planeswalks.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Creatures without flying or islandwalk can't attack.\nWhenever chaos ensues, until a player planeswalks, you can't lose the game and your opponents can't win the game.

@@ -1,0 +1,7 @@
+Name:Zimone's Experiment
+ManaCost:3 G
+Types:Sorcery
+A:SP$ Dig | DigNum$ 5 | ChangeNum$ 2 | Optional$ True | ChangeValid$ Creature,Land | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1 | RememberChanged$ True | SubAbility$ DBLands | SpellDescription$ Look at the top five cards of your library. You may reveal up to two creature and/or land cards from among them, then put the rest on the bottom of your library in a random order. Put all land cards revealed this way onto the battlefield tapped and put all creature cards revealed this way into your hand.
+SVar:DBLands:DB$ ChangeZoneAll | ChangeType$ Land.IsRemembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Look at the top five cards of your library. You may reveal up to two creature and/or land cards from among them, then put the rest on the bottom of your library in a random order. Put all land cards revealed this way onto the battlefield tapped and put all creature cards revealed this way into your hand.

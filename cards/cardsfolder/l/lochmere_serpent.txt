@@ -1,0 +1,12 @@
+Name:Lochmere Serpent
+ManaCost:4 U B
+Types:Creature Serpent
+PT:7/7
+K:Flash
+A:AB$ Effect | Cost$ U Sac<1/Island/Island> | StaticAbilities$ STUnblockable | RememberObjects$ Self | SpellDescription$ This creature can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ This creature can't be blocked this turn.
+A:AB$ GainLife | Cost$ B Sac<1/Swamp/Swamp> | LifeAmount$ 1 | SubAbility$ DBDraw | SpellDescription$ You gain 1 life and draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ ChangeZone | Cost$ U B | ActivationZone$ Graveyard | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | TargetMin$ 5 | TargetMax$ 5 | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBReturn | SorcerySpeed$ True | SpellDescription$ Exile five target cards from an opponent's graveyard. Return this card from your graveyard to your hand. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+Oracle:Flash\n{U}, Sacrifice an Island: This creature can't be blocked this turn.\n{B}, Sacrifice a Swamp: You gain 1 life and draw a card.\n{U}{B}: Exile five target cards from an opponent's graveyard. Return this card from your graveyard to your hand. Activate only as a sorcery.

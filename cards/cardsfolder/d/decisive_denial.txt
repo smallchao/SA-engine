@@ -1,0 +1,8 @@
+Name:Decisive Denial
+ManaCost:G U
+Types:Instant
+A:SP$ Charm | Choices$ DBFight,DBCounter
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | StackDescription$ None | SpellDescription$ Target creature you control fights target creature you don't control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card.nonCreature | TgtPrompt$ Select target noncreature spell | UnlessCost$ 3 | UnlessPayer$ TargetedController | SpellDescription$ Counter target noncreature spell unless its controller pays {3}.
+Oracle:Choose one —\n• Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)\n• Counter target noncreature spell unless its controller pays {3}.

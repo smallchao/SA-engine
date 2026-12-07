@@ -1,0 +1,12 @@
+Name:Regenerations Restored
+ManaCost:W U
+Types:Enchantment
+K:Vanishing:12
+T:Mode$ CounterRemovedOnce | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Battlefield | Execute$ TrigScry | TriggerDescription$ Whenever one or more time counters are removed from this enchantment, scry 1 and you gain 1 life. Then if this enchantment has no time counters on it, exile it. When you do, take an extra turn after this one.
+SVar:TrigScry:DB$ Scry | ScryNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ 1 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_TIME | ConditionCompare$ GE1 | RememberChanged$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBTurn | TriggerDescription$ When you do, take an extra turn after this one. | SubAbility$ DBCleanup
+SVar:DBTurn:DB$ AddTurn | NumTurns$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Vanishing 12 (This enchantment enters with twelve time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever one or more time counters are removed from this enchantment, scry 1 and you gain 1 life. Then if this enchantment has no time counters on it, exile it. When you do, take an extra turn after this one.

@@ -1,0 +1,12 @@
+Name:Know Evil
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigAtk | TriggerDescription$ When you set this scheme in motion, until your next turn, up to one target opponent can't attack with creatures, up to one target opponent can't cast creature spells, and up to one target opponent can't cast noncreature spells. You can't choose any player as a target more than once.
+SVar:TrigAtk:DB$ Effect | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target opponent who can't attack | RememberObjects$ Targeted | StaticAbilities$ STNoAtk | Duration$ UntilYourNextTurn | SubAbility$ DBCreat
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Creature.RememberedPlayerCtrl | Description$ That player can't attack with creatures.
+SVar:DBCreat:DB$ Effect | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 1 | TargetUnique$ True | TgtPrompt$ Select up to one target opponent who can't cast creature spells | RememberObjects$ Targeted | StaticAbilities$ STNoCreat | Duration$ UntilYourNextTurn | SubAbility$ DBNonCreat
+SVar:STNoCreat:Mode$ CantBeCast | ValidCard$ Creature | Caster$ Player.IsRemembered | Description$ That player can't cast creature spells.
+SVar:DBNonCreat:DB$ Effect | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 1 | TargetUnique$ True | TgtPrompt$ Select up to one target opponent who can't cast noncreature spells | RememberObjects$ Targeted | StaticAbilities$ STNoNonCreat | Duration$ UntilYourNextTurn | SubAbility$ DBCleanup
+SVar:STNoNonCreat:Mode$ CantBeCast | ValidCard$ Card.nonCreature | Caster$ Player.IsRemembered | Description$ That player can't cast noncreature spells.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, until your next turn, up to one target opponent can't attack with creatures, up to one target opponent can't cast creature spells, and up to one target opponent can't cast noncreature spells. You can't choose any player as a target more than once.

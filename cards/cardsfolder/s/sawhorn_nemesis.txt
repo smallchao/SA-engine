@@ -1,0 +1,10 @@
+Name:Sawhorn Nemesis
+ManaCost:3 R
+Types:Creature Dinosaur
+PT:2/4
+K:ETBReplacement:Other:DBChoose
+SVar:DBChoose:DB$ ChoosePlayer | Defined$ You | Choices$ Player | SpellDescription$ As this creature enters, choose a player.
+R:Event$ DamageDone | ValidTarget$ Player.Chosen,Permanent.ChosenCtrl | ReplaceWith$ DBDouble | ActiveZones$ Battlefield | Description$ If a source would deal damage to the chosen player or a permanent they control, it deals double that damage instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Twice
+Oracle:As this creature enters, choose a player.\nIf a source would deal damage to the chosen player or a permanent they control, it deals double that damage instead.

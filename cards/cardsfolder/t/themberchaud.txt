@@ -1,0 +1,11 @@
+Name:Themberchaud
+ManaCost:4 R R R
+Types:Legendary Creature Dragon
+PT:5/5
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Themberchaud enters, he deals X damage to each other creature without flying and each player, where X is the number of Mountains you control.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature.withoutFlying+Other | ValidPlayers$ Player | NumDmg$ X
+SVar:X:Count$Valid Mountain.YouCtrl
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExert | TriggerDescription$ You may exert Themberchaud as he attacks. When you do, he gains flying until end of turn.
+SVar:TrigExert:AB$ Pump | Cost$ Exert<1/CARDNAME> | Defined$ Self | KW$ Flying
+Oracle:Trample\nWhen Themberchaud enters, he deals X damage to each other creature without flying and each player, where X is the number of Mountains you control.\nYou may exert Themberchaud as he attacks. When you do, he gains flying until end of turn. (An exerted creature won't untap during your next untap step.)

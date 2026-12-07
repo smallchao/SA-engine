@@ -1,0 +1,12 @@
+Name:Smirking Spelljacker
+ManaCost:4 U
+Types:Creature Djinn Wizard Rogue
+PT:3/3
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target spell an opponent controls.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.OppCtrl | TargetType$ Spell | TgtPrompt$ Select target spell an opponent controls | Origin$ Stack | Destination$ Exile
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigPlay | TriggerDescription$ Whenever this creature attacks, if a card is exiled with it, you may cast the exiled card without paying its mana cost.
+SVar:TrigPlay:DB$ Play | Defined$ ExiledWith | WithoutManaCost$ True | Optional$ True
+SVar:Y:Count$ValidExile Card.ExiledWithSource
+Oracle:Flash\nFlying\nWhen this creature enters, exile target spell an opponent controls.\nWhenever this creature attacks, if a card is exiled with it, you may cast the exiled card without paying its mana cost.

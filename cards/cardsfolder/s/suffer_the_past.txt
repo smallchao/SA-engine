@@ -1,0 +1,10 @@
+Name:Suffer the Past
+ManaCost:X B
+Types:Instant
+A:SP$ ChangeZone | Cost$ X B | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ X | TargetMax$ X | TargetsWithSameController$ True | TgtPrompt$ Select X target cards from a single graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBLose | SpellDescription$ Exile X target cards from target player's graveyard. For each card exiled this way, that player loses 1 life and you gain 1 life.
+SVar:X:Count$xPaid
+SVar:DBLose:DB$ LoseLife | Defined$ TargetedOwner | LifeAmount$ Y | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile X target cards from target player's graveyard. For each card exiled this way, that player loses 1 life and you gain 1 life.

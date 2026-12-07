@@ -1,0 +1,10 @@
+Name:Dubious Challenge
+ManaCost:3 G
+Types:Sorcery
+A:SP$ Dig | DigNum$ 10 | ChangeNum$ 2 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Exile | DestinationZone2$ Library | RememberChanged$ True | SubAbility$ DBShuffle | SpellDescription$ Look at the top ten cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control.
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ Card.IsRemembered | ChoiceZone$ Exile | Amount$ 1 | MinAmount$ 0 | SubAbility$ DBTheirs
+SVar:DBTheirs:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Exile | Destination$ Battlefield | GainControl$ Targeted | SubAbility$ DBMine
+SVar:DBMine:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Look at the top ten cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control.

@@ -1,0 +1,11 @@
+Name:Mace of Disruption
+ManaCost:1 W
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddToughness$ 2 | AddKeyword$ Protection:Demon:Demons & Protection:Devil:Devils | Description$ Equipped creature gets +0/+2 and has protection from Demons and from Devils.
+T:Mode$ Attacks | ValidCard$ Card.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever equipped creature attacks, it perpetually gets +1/+0 if it has the same name as another creature you control or a creature card in your graveyard.
+SVar:TrigPerp:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +1 | Duration$ Perpetual | ConditionCheckSVar$ Z | ConditionSVarCompare$ GE2
+SVar:X:Count$Valid Creature.YouCtrl+sharesNameWith TriggeredAttacker
+SVar:Y:Count$ValidGraveyard Creature.YouOwn+sharesNameWith TriggeredAttacker
+SVar:Z:SVar$X/Plus.Y
+K:Equip:1
+Oracle:Equipped creature gets +0/+2 and has protection from Demons and from Devils.\nWhenever equipped creature attacks, it perpetually gets +1/+0 if it has the same name as another creature you control or a creature card in your graveyard.\nEquip {1}

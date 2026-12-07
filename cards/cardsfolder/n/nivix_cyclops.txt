@@ -1,0 +1,10 @@
+Name:Nivix Cyclops
+ManaCost:1 U R
+Types:Creature Cyclops
+PT:1/4
+K:Defender
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn and can attack this turn as though it didn't have defender.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +3 | SubAbility$ DBAttack
+SVar:DBAttack:DB$ Effect | StaticAbilities$ STAttack | RememberObjects$ Self | ExileOnMoved$ Battlefield | Duration$ UntilEndOfTurn
+SVar:STAttack:Mode$ CanAttackDefender | ValidCard$ Card.IsRemembered | Description$ This creature can attack this turn as though it didn't have defender.
+Oracle:Defender\nWhenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn and can attack this turn as though it didn't have defender.

@@ -1,0 +1,10 @@
+Name:Grozoth
+ManaCost:6 U U U
+Types:Creature Leviathan
+PT:9/9
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ When this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.cmcEQ9 | ChangeNum$ 99
+A:AB$ Animate | Cost$ 4 | Defined$ Self | RemoveKeywords$ Defender | Duration$ EOT | SpellDescription$ This creature loses defender until end of turn.
+K:Transmute:1 U U
+Oracle:Defender (This creature can't attack.)\nWhen this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.\n{4}: This creature loses defender until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)

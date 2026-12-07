@@ -1,0 +1,9 @@
+Name:Stensia
+ManaCost:no cost
+Types:Plane Innistrad
+T:Mode$ DamageDoneOnce | ValidSource$ Creature | ValidTarget$ Player | FirstTime$ True | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ Whenever a creature deals damage to one or more players for the first time each turn, put a +1/+1 counter on it.
+SVar:TrigCounter:DB$ PutCounter | Defined$ TriggeredSource | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigAnimate | TriggerDescription$ Whenever chaos ensues, each creature you control gains "{T}: This creature deals 1 damage to target player or planeswalker" until end of turn.
+SVar:TrigAnimate:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Abilities$ ABPing | Duration$ UntilEndOfTurn
+SVar:ABPing:AB$ DealDamage | Cost$ T | ValidTgts$ Player,Planeswalker | NumDmg$ 1 | SpellDescription$ This creature deals 1 damage to target player or planeswalker.
+Oracle:Whenever a creature deals damage to one or more players for the first time each turn, put a +1/+1 counter on it.\nWhenever chaos ensues, each creature you control gains "{T}: This creature deals 1 damage to target player or planeswalker" until end of turn.

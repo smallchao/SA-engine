@@ -1,0 +1,9 @@
+Name:Momentum
+ManaCost:2 G
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, you may put a growth counter on this Aura.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ GROWTH | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ X | AddToughness$ X | Description$ Enchanted creature gets +1/+1 for each growth counter on this Aura.
+SVar:X:Count$CardCounters.GROWTH
+Oracle:Enchant creature\nAt the beginning of your upkeep, you may put a growth counter on this Aura.\nEnchanted creature gets +1/+1 for each growth counter on this Aura.

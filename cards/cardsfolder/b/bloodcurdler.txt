@@ -1,0 +1,11 @@
+Name:Bloodcurdler
+ManaCost:1 B
+Types:Creature Horror
+PT:1/1
+K:Flying
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your upkeep, mill a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Card.Self | Condition$ Threshold | AddPower$ 1 | AddToughness$ 1 | AddTrigger$ TrigExile | Description$ Threshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has "At the beginning of your end step, exile two cards from your graveyard."
+SVar:TrigExile:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBExile | TriggerDescription$ At the beginning of your end step, exile two cards from your graveyard.
+SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | Hidden$ True | ChangeType$ Card.YouOwn | ChangeNum$ 2 | Mandatory$ True
+Oracle:Flying\nAt the beginning of your upkeep, mill a card.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has "At the beginning of your end step, exile two cards from your graveyard."

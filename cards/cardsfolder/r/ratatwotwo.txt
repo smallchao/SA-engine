@@ -1,0 +1,11 @@
+Name:Ratatwotwo
+ManaCost:3 W
+Types:Legendary Creature Rat
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRole | TriggerDescription$ When Ratatwotwo enters the battlefield, create a Chef Role token attached to up to one other target creature you control.
+SVar:TrigRole:DB$ Token | ValidTgts$ Creature.YouCtrl+Other | TargetMin$ 0 | TargetMax$ 1 | TokenAmount$ 1 | TokenScript$ w_chef_role | TokenOwner$ You | AttachedTo$ Targeted
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl+EnchantedBy Role.namedChef Role | Execute$ TrigPump | TriggerDescription$ Whenever a creature you control enchanted by a Chef Role attacks or blocks, it gets +X/+X until end of turn, where X is Ratatwotwo's power.
+T:Mode$ Blocks | ValidCard$ Creature.YouCtrl+EnchantedBy Role.namedChef Role | Secondary$ True | Execute$ TrigPump | TriggerDescription$ Whenever a creature you control enchanted by a Chef Role attacks or blocks, it gets +X/+X until end of turn, where X is Ratatwotwo's power.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredCardLKICopy | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$CardPower
+Oracle:When Ratatwotwo enters the battlefield, create a Chef Role token attached to up to one other target creature you control. (Enchanted creature gets +1/+1 and has "Whenever this creature attacks, create a Food token.")\nWhenever a creature you control enchanted by a Chef Role attacks or blocks, it gets +X/+X until end of turn, where X is Ratatwotwo's power.

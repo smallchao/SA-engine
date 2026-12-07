@@ -1,0 +1,21 @@
+Name:Distracting Geist
+ManaCost:2 W
+Types:Creature Spirit
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, tap target creature defending player controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls
+K:Disturb:4 W
+AlternateMode:DoubleFaced
+Oracle:Whenever this creature attacks, tap target creature defending player controls.\nDisturb {4}{W} (You may cast this card from your graveyard transformed for its disturb cost.)
+ALTERNATE
+Name:Clever Distraction
+ManaCost:no cost
+Types:Enchantment Aura
+Colors:white
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigAttack | Description$ Enchanted creature has "Whenever this creature attacks, tap target creature defending player controls."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBTap | TriggerDescription$ Whenever this creature attacks, tap target creature defending player controls.
+SVar:DBTap:DB$ Tap | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Graveyard | ReplaceWith$ DBExileIt | Description$ If Clever Distraction would be put into a graveyard from anywhere, exile it instead.
+SVar:DBExileIt:DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Exile | Defined$ ReplacedCard
+Oracle:Enchant creature\nEnchanted creature has "Whenever this creature attacks, tap target creature defending player controls."\nIf Clever Distraction would be put into a graveyard from anywhere, exile it instead.

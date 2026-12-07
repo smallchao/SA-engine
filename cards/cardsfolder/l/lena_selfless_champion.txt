@@ -1,0 +1,10 @@
+Name:Lena, Selfless Champion
+ManaCost:4 W W
+Types:Legendary Creature Human Knight
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ w_1_1_soldier
+SVar:X:Count$Valid Creature.nonToken+YouCtrl
+A:AB$ PumpAll | Cost$ Sac<1/CARDNAME> | ValidCards$ Creature.YouCtrl+powerLTY | KW$ Indestructible | SpellDescription$ Creatures you control with power less than Lena's power gain indestructible until end of turn.
+SVar:Y:Sacrificed$CardPower
+Oracle:When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.\nSacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.

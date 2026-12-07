@@ -1,0 +1,10 @@
+Name:Samite Ministration
+ManaCost:1 W
+Types:Instant
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Prevent all damage that would be dealt to you this turn by a source of your choice. Whenever damage from a black or red source is prevented this way this turn, you gain that much life.
+SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBGain | PreventionEffect$ True | Description$ Prevent all damage that would be dealt to you this turn by a source of your choice. Whenever damage from a black or red source is prevented this way this turn, you gain that much life.
+SVar:DBGain:DB$ GainLife | LifeAmount$ Y | ConditionDefined$ ReplacedSource | ConditionPresent$ Card.Black,Card.Red | ConditionCompare$ GE1
+SVar:Y:ReplaceCount$DamageAmount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prevent all damage that would be dealt to you this turn by a source of your choice. Whenever damage from a black or red source is prevented this way this turn, you gain that much life.

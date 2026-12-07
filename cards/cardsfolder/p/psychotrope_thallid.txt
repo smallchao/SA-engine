@@ -1,0 +1,9 @@
+Name:Psychotrope Thallid
+ManaCost:2 G
+Types:Creature Fungus
+PT:1/1
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSpore | TriggerDescription$ At the beginning of your upkeep, put a spore counter on this creature.
+SVar:TrigSpore:DB$ PutCounter | Defined$ Self | CounterType$ SPORE | CounterNum$ 1
+A:AB$ Token | Cost$ SubCounter<3/SPORE> | TokenAmount$ 1 | TokenScript$ g_1_1_saproling | TokenOwner$ You | SpellDescription$ Create a 1/1 green Saproling creature token.
+A:AB$ Draw | Cost$ 1 Sac<1/Saproling> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:At the beginning of your upkeep, put a spore counter on this creature.\nRemove three spore counters from this creature: Create a 1/1 green Saproling creature token.\n{1}, Sacrifice a Saproling: Draw a card.

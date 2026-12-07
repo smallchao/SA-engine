@@ -1,0 +1,11 @@
+Name:Curse of Vengeance
+ManaCost:B
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ SpellCast | ValidActivatingPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever enchanted player casts a spell, put a spite counter on this Aura.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ SPITE | CounterNum$ 1
+T:Mode$ LosesGame | ValidPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ When enchanted player loses the game, you gain X life and draw X cards, where X is the number of spite counters on this Aura.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$CardCounters.SPITE
+Oracle:Enchant player\nWhenever enchanted player casts a spell, put a spite counter on this Aura.\nWhen enchanted player loses the game, you gain X life and draw X cards, where X is the number of spite counters on this Aura.

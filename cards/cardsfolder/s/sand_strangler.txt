@@ -1,0 +1,9 @@
+Name:Sand Strangler
+ManaCost:3 R
+Types:Creature Beast
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE1 | OptionalDecider$ You | Execute$ TrigDamage | TriggerDescription$ When this creature enters, if you control a Desert or there is a Desert card in your graveyard, you may have this creature deal 3 damage to target creature.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature | NumDmg$ 3
+SVar:X:Count$Valid Desert.YouCtrl/Plus.Y
+SVar:Y:Count$ValidGraveyard Desert.YouOwn
+Oracle:When this creature enters, if you control a Desert or there is a Desert card in your graveyard, you may have this creature deal 3 damage to target creature.

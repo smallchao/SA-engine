@@ -1,0 +1,9 @@
+Name:Rakdos Charm
+ManaCost:B R
+Types:Instant
+A:SP$ Charm | Choices$ DBExile,DBArtifact,DBDamage
+SVar:DBExile:DB$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card.TargetedPlayerOwn | Origin$ Graveyard | Destination$ Exile | SpellDescription$ Exile target player's graveyard.
+SVar:DBArtifact:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Destroy target artifact.
+SVar:DBDamage:DB$ RepeatEach | RepeatCards$ Creature | Zone$ Battlefield | RepeatSubAbility$ DBHit | SpellDescription$ Each creature deals 1 damage to its controller.
+SVar:DBHit:DB$ DealDamage | Defined$ RememberedController | DamageSource$ Remembered | NumDmg$ 1
+Oracle:Choose one —\n• Exile target player's graveyard.\n• Destroy target artifact.\n• Each creature deals 1 damage to its controller.

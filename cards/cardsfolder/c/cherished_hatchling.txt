@@ -1,0 +1,12 @@
+Name:Cherished Hatchling
+ManaCost:1 G
+Types:Creature Dinosaur
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigEffect | TriggerDescription$ When this creature dies, you may cast Dinosaur spells this turn as though they had flash, and whenever you cast a Dinosaur spell this turn, it gains "When this creature enters, you may have it fight another target creature."
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STFlash | Triggers$ TrigCast | Duration$ UntilEndOfTurn
+SVar:STFlash:Mode$ CastWithFlash | ValidCard$ Dinosaur | ValidSA$ Spell | Caster$ You | EffectZone$ Command | Description$ You may cast Dinosaur spells this turn as though they had flash.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Dinosaur | ValidActivatingPlayer$ You | Execute$ DBGrant | TriggerDescription$ Whenever you cast a Dinosaur spell this turn, it gains "When this creature enters, you may have it fight another target creature."
+SVar:DBGrant:DB$ Animate | Defined$ TriggeredCard | Triggers$ TrigFight | Duration$ Permanent
+SVar:TrigFight:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBFight | TriggerDescription$ When this creature enters, you may have it fight another target creature.
+SVar:DBFight:DB$ Fight | Defined$ Self | ValidTgts$ Creature.Other
+Oracle:When this creature dies, you may cast Dinosaur spells this turn as though they had flash, and whenever you cast a Dinosaur spell this turn, it gains "When this creature enters, you may have it fight another target creature."

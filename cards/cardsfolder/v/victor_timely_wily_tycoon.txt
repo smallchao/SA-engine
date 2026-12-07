@@ -1,0 +1,11 @@
+Name:Victor Timely, Wily Tycoon
+ManaCost:4 U
+Types:Legendary Creature Human Artificer Villain
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCast | TriggerDescription$ When Victor Timely enters, you may cast target artifact, instant, or sorcery card with mana value 4 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+SVar:TrigCast:DB$ Play | ValidTgts$ Artifact.YouOwn+cmcLE4,Instant.YouOwn+cmcLE4,Sorcery.YouOwn+cmcLE4 | TgtZone$ Graveyard | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ REExile | RememberObjects$ Remembered | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:REExile:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Graveyard | ReplaceWith$ DBExile | ActiveZones$ Command | Description$ If that spell would be put into your graveyard, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Victor Timely enters, you may cast target artifact, instant, or sorcery card with mana value 4 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.

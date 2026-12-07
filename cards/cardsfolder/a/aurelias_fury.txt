@@ -1,0 +1,10 @@
+Name:Aurelia's Fury
+ManaCost:X R W
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBTap | SpellDescription$ Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn.
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.IsRemembered | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCant | SubAbility$ DBCleanup
+SVar:STCant:Mode$ CantBeCast | ValidCard$ Card.nonCreature | Caster$ Player.IsRemembered | Description$ Players dealt damage this way can't cast noncreature spells this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+Oracle:Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn.

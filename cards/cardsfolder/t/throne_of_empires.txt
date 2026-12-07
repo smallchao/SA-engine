@@ -1,0 +1,11 @@
+Name:Throne of Empires
+ManaCost:4
+Types:Artifact
+A:AB$ Token | Cost$ 1 T | TokenAmount$ X | TokenScript$ w_1_1_soldier | TokenOwner$ You | SpellDescription$ Create a 1/1 white Soldier creature token. Create five of those tokens instead if you control artifacts named Crown of Empires and Scepter of Empires.
+SVar:Crown:Count$Valid Artifact.namedCrown of Empires+YouCtrl
+SVar:Scepter:Count$Valid Artifact.namedScepter of Empires+YouCtrl
+SVar:HasC:Count$Compare Crown GE1.1.0
+SVar:HasS:Count$Compare Scepter GE1.1.0
+SVar:Both:SVar$HasC/Times.HasS
+SVar:X:Count$Compare Both GE1.5.1
+Oracle:{1}, {T}: Create a 1/1 white Soldier creature token. Create five of those tokens instead if you control artifacts named Crown of Empires and Scepter of Empires.

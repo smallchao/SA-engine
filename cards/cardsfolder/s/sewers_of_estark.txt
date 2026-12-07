@@ -1,0 +1,8 @@
+Name:Sewers of Estark
+ManaCost:2 B B
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature | ConditionDefined$ Targeted | ConditionPresent$ Card.attacking | ConditionCompare$ GE1 | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SubAbility$ DBPrevent | SpellDescription$ Choose target creature. If it's attacking, it can't be blocked this turn. If it's blocking, prevent all combat damage that would be dealt this combat by it and each creature it's blocking.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+SVar:DBPrevent:DB$ Effect | ConditionDefined$ Targeted | ConditionPresent$ Card.blocking | ConditionCompare$ GE1 | RememberObjects$ Targeted | ReplacementEffects$ RPrevent
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered,Creature.blockedByRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt this combat by it and each creature it's blocking.
+Oracle:Choose target creature. If it's attacking, it can't be blocked this turn. If it's blocking, prevent all combat damage that would be dealt this combat by it and each creature it's blocking.

@@ -1,0 +1,9 @@
+Name:Thassa's Intervention
+ManaCost:X U U
+Types:Instant
+A:SP$ Charm | Choices$ DBDig,DBCounter | CharmNum$ 1
+SVar:DBDig:DB$ Dig | Defined$ You | DigNum$ X | ChangeNum$ 2 | Optional$ True | DestinationZone$ Hand | RestRandomOrder$ True | LibraryPosition$ -1 | SpellDescription$ Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ Y | UnlessPayer$ TargetedController | SpellDescription$ Counter target spell unless its controller pays twice {X}.
+SVar:X:Count$xPaid
+SVar:Y:SVar$X/Twice
+Oracle:Choose one —\n• Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.\n• Counter target spell unless its controller pays twice {X}.

@@ -1,0 +1,13 @@
+Name:Suncleanser
+ManaCost:1 W
+Types:Creature Human Cleric
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one — • Remove all counters from target creature. It can't have counters put on it for as long as this creature remains on the battlefield. • Target opponent loses all counters. That player can't get counters for as long as this creature remains on the battlefield.
+SVar:TrigCharm:DB$ Charm | Choices$ DBCreature,DBOpp
+SVar:DBCreature:DB$ RemoveCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ All | CounterNum$ All | SubAbility$ DBEffectC | SpellDescription$ Remove all counters from target creature. It can't have counters put on it for as long as this creature remains on the battlefield.
+SVar:DBEffectC:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCantC | Duration$ UntilHostLeavesPlay
+SVar:STCantC:Mode$ CantPutCounter | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ It can't have counters put on it for as long as this creature remains on the battlefield.
+SVar:DBOpp:DB$ RemoveCounter | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | CounterType$ All | CounterNum$ All | SubAbility$ DBEffectP | SpellDescription$ Target opponent loses all counters. That player can't get counters for as long as this creature remains on the battlefield.
+SVar:DBEffectP:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCantP | Duration$ UntilHostLeavesPlay
+SVar:STCantP:Mode$ CantPutCounter | ValidPlayer$ Player.IsRemembered | EffectZone$ Command | Description$ That player can't get counters for as long as this creature remains on the battlefield.
+Oracle:When this creature enters, choose one —\n• Remove all counters from target creature. It can't have counters put on it for as long as this creature remains on the battlefield.\n• Target opponent loses all counters. That player can't get counters for as long as this creature remains on the battlefield.

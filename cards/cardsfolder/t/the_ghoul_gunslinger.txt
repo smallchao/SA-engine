@@ -1,0 +1,9 @@
+Name:The Ghoul, Gunslinger
+ManaCost:1 B B
+Types:Legendary Creature Zombie Mutant Rogue
+PT:2/3
+K:First Strike
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self,Zombie.nonToken+Other+YouCtrl,Mutant.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigRad | TriggerDescription$ Whenever The Ghoul or another nontoken Zombie or Mutant you control dies, target player gets two rad counters. If that player is you, create a Treasure token.
+SVar:TrigRad:DB$ PutCounter | ValidTgts$ Player | TgtPrompt$ Select target player | CounterType$ RAD | CounterNum$ 2 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ Targeted | ConditionPresent$ Player.You | ConditionCompare$ GE1
+Oracle:First strike\nWhenever The Ghoul or another nontoken Zombie or Mutant you control dies, target player gets two rad counters. If that player is you, create a Treasure token.

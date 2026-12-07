@@ -1,0 +1,10 @@
+Name:Dromar, the Banisher
+ManaCost:3 W U B
+Types:Legendary Creature Dragon
+PT:6/6
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigPay | TriggerDescription$ Whenever Dromar deals combat damage to a player, you may pay {2}{U}. If you do, choose a color, then return all creatures of that color to their owners' hands.
+SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ 2 U | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigChoose | TriggerDescription$ You may pay {2}{U}. If you do, choose a color, then return all creatures of that color to their owners' hands.
+SVar:TrigChoose:DB$ ChooseColor | Defined$ You | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Creature.ChosenColor | Origin$ Battlefield | Destination$ Hand
+Oracle:Flying\nWhenever Dromar deals combat damage to a player, you may pay {2}{U}. If you do, choose a color, then return all creatures of that color to their owners' hands.

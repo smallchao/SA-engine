@@ -1,0 +1,10 @@
+Name:Hoarding Ogre
+ManaCost:3 R
+Types:Creature Ogre
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever this creature attacks, roll a d20.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBOne,10-19:DBTwo,20:DBThree
+SVar:DBOne:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create a Treasure token.
+SVar:DBTwo:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create two Treasure tokens.
+SVar:DBThree:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SpellDescription$ Create three Treasure tokens.
+Oracle:Whenever this creature attacks, roll a d20.\n1—9 | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")\n10—19 | Create two Treasure tokens.\n20 | Create three Treasure tokens.

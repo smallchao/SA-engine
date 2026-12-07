@@ -1,0 +1,10 @@
+Name:Valor's Reach
+ManaCost:no cost
+Types:Plane Kylem
+T:Mode$ AttackersDeclared | AttackingPlayer$ Player.YourTeam | ValidAttackers$ Creature | ValidAttackersAmount$ EQ2 | TriggerZones$ Command | Execute$ TrigDS | TriggerDescription$ Whenever your team attacks with exactly two creatures, those creatures gain double strike until end of turn.
+SVar:TrigDS:DB$ Pump | Defined$ TriggeredAttacker | KW$ Double Strike
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigUntap | TriggerDescription$ Whenever chaos ensues, untap up to two target creatures your team controls. If it's a main phase, there is an additional combat phase after this phase, followed by an additional main phase.
+SVar:TrigUntap:DB$ Untap | ValidTgts$ Creature.YourTeamCtrl | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures your team controls | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat | FollowedBy$ Main2 | ConditionCheckSVar$ IsMain | ConditionSVarCompare$ EQ1
+SVar:IsMain:Count$InOwnMainPhase.1.0
+Oracle:Whenever your team attacks with exactly two creatures, those creatures gain double strike until end of turn.\nWhenever chaos ensues, untap up to two target creatures your team controls. If it's a main phase, there is an additional combat phase after this phase, followed by an additional main phase.

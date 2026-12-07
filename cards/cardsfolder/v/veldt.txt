@@ -1,0 +1,9 @@
+Name:Veldt
+ManaCost:no cost
+Types:Land
+R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Card.Self+counters_GE1_DEPLETION | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This land doesn't untap during your untap step if it has a depletion counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRem | TriggerDescription$ At the beginning of your upkeep, remove a depletion counter from this land.
+SVar:TrigRem:DB$ RemoveCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo G W | SubAbility$ DBDep | SpellDescription$ Add {G} or {W}. Put a depletion counter on this land.
+SVar:DBDep:DB$ PutCounter | Defined$ Self | CounterType$ DEPLETION | CounterNum$ 1
+Oracle:This land doesn't untap during your untap step if it has a depletion counter on it.\nAt the beginning of your upkeep, remove a depletion counter from this land.\n{T}: Add {G} or {W}. Put a depletion counter on this land.

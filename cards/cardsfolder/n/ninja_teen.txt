@@ -1,0 +1,11 @@
+Name:Ninja Teen
+ManaCost:2 B
+Types:Enchantment Class
+K:Class:2:1 B:AddStaticAbility$ STPump
+K:Class:3:B:AddStaticAbility$ STSneak & STPlay
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever a creature you control leaves the battlefield, each opponent loses 1 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1
+SVar:STPump:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | AddKeyword$ Menace | Description$ Creatures you control get +1/+0 and have menace.
+SVar:STSneak:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | AddKeyword$ Sneak:3 B | Description$ Creature cards in your graveyard have sneak {3}{B}.
+SVar:STPlay:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | ValidSA$ Spell.Sneak | Description$ You may cast creature spells from your graveyard using their sneak abilities.
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control leaves the battlefield, each opponent loses 1 life.\n{1}{B}: Level 2\nCreatures you control get +1/+0 and have menace.\n{B}: Level 3\nCreature cards in your graveyard have sneak {3}{B}.\nYou may cast creature spells from your graveyard using their sneak abilities.

@@ -1,0 +1,9 @@
+Name:Infernal Tutor
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Reveal | Defined$ You | RevealValid$ Card | NumCards$ 1 | RememberRevealed$ True | SubAbility$ DBSame | SpellDescription$ Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle. Hellbent — If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.
+SVar:DBSame:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 1 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE1 | SubAbility$ DBAny
+SVar:DBAny:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | ConditionCheckSVar$ H | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:H:Count$CardsInYourHand
+Oracle:Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.\nHellbent — If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.

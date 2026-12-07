@@ -1,0 +1,12 @@
+Name:Roads Go Ever, Ever On
+ManaCost:1 W
+Types:Enchantment Saga
+K:Chapter:4:DBSearch,DBHand,DBHand,DBAttack
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Plains.Basic | ChangeNum$ 2 | Shuffle$ True | SubAbility$ DBGain | SpellDescription$ Search your library for up to two basic Plains cards, exile them, then shuffle. You gain 2 life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBHand:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.ExiledWithSource | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | SpellDescription$ Put a card exiled with this Saga into its owner's hand.
+SVar:DBAttack:DB$ Effect | Triggers$ TrigAttack | Duration$ EndOfTurn | SpellDescription$ Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control.
+SVar:TrigAttack:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Command | Execute$ DBPump | TriggerDescription$ Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Plains.YouCtrl
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Search your library for up to two basic Plains cards, exile them, then shuffle. You gain 2 life.\nII, III — Put a card exiled with this Saga into its owner's hand.\nIV — Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control.

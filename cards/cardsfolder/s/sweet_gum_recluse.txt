@@ -1,0 +1,11 @@
+Name:Sweet-Gum Recluse
+ManaCost:4 G G
+Types:Creature Spider
+PT:0/3
+K:Flash
+K:Cascade
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.ThisTurnEntered_Battlefield | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target creatures that entered this turn | CounterType$ P1P1 | CounterNum$ 3
+SVar:X:Count$Valid Creature.ThisTurnEntered_Battlefield
+Oracle:Flash\nCascade\nReach\nWhen this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn.

@@ -1,0 +1,8 @@
+Name:Curse of Bounty
+ManaCost:1 G
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ AttackersDeclaredOneTarget | AttackedTarget$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever enchanted player is attacked, untap all nonland permanents you control. Each opponent attacking that player untaps all nonland permanents they control.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Permanent.nonLand+YouCtrl | SubAbility$ DBUntapOpp
+SVar:DBUntapOpp:DB$ UntapAll | ValidCards$ Permanent.nonLand+ControlledBy TriggeredAttackingPlayer | ConditionDefined$ TriggeredAttackingPlayer | ConditionPresent$ Player.Opponent | ConditionCompare$ GE1
+Oracle:Enchant player\nWhenever enchanted player is attacked, untap all nonland permanents you control. Each opponent attacking that player untaps all nonland permanents they control.

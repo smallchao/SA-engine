@@ -1,0 +1,9 @@
+Name:Armory Automaton
+ManaCost:3
+Types:Artifact Creature Construct
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAttach | TriggerDescription$ Whenever this creature enters or attacks, you may attach any number of target Equipment to it.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigAttach | Secondary$ True
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Equipment | TargetMin$ 0 | TargetMax$ X | Object$ Targeted | Defined$ Self
+SVar:X:Count$Valid Equipment
+Oracle:Whenever this creature enters or attacks, you may attach any number of target Equipment to it. (Control of the Equipment doesn't change.)

@@ -1,0 +1,152 @@
+@@@@ card
+Name:Mountain
+ManaCost:no cost
+Types:Basic Land Mountain
+Oracle:({T}: Add {R}.)
+@@@@ card
+Name:Lightning Bolt
+ManaCost:R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SpellDescription$ Lightning Bolt deals 3 damage to any target.
+Oracle:Lightning Bolt deals 3 damage to any target.
+@@@@ card
+Name:Goblin Guide
+ManaCost:R
+Types:Creature Goblin Scout
+PT:2/2
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ Whenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ TriggeredDefendingPlayer | RememberRevealed$ True | SubAbility$ DBMove
+SVar:DBMove:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | ConditionDefined$ Remembered | ConditionPresent$ Land | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nWhenever this creature attacks, defending player reveals the top card of their library. If it's a land card, that player puts it into their hand.
+@@@@ card
+Name:Raging Goblin
+ManaCost:R
+Types:Creature Goblin Berserker
+PT:1/1
+K:Haste
+Oracle:Haste (This creature can attack and {T} as soon as it comes under your control.)
+@@@@ card
+Name:Gray Ogre
+ManaCost:2 R
+Types:Creature Ogre
+PT:2/2
+@@@@ card
+Name:Hill Giant
+ManaCost:3 R
+Types:Creature Giant
+PT:3/3
+@@@@ card
+Name:Forest
+ManaCost:no cost
+Types:Basic Land Forest
+Oracle:({T}: Add {G}.)
+@@@@ card
+Name:Llanowar Elves
+ManaCost:G
+Types:Creature Elf Druid
+PT:1/1
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+Oracle:{T}: Add {G}.
+@@@@ card
+Name:Elvish Mystic
+ManaCost:G
+Types:Creature Elf Druid
+PT:1/1
+A:AB$ Mana | Cost$ T | Produced$ G | SpellDescription$ Add {G}.
+Oracle:{T}: Add {G}.
+@@@@ card
+Name:Grizzly Bears
+ManaCost:1 G
+Types:Creature Bear
+PT:2/2
+@@@@ card
+Name:Giant Growth
+ManaCost:G
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +3 | NumDef$ +3 | SpellDescription$ Target creature gets +3/+3 until end of turn.
+Oracle:Target creature gets +3/+3 until end of turn.
+@@@@ card
+Name:Centaur Courser
+ManaCost:2 G
+Types:Creature Centaur Warrior
+PT:3/3
+@@@@ card
+Name:Craw Wurm
+ManaCost:4 G G
+Types:Creature Wurm
+PT:6/4
+@@@@ card
+Name:Plains
+ManaCost:no cost
+Types:Basic Land Plains
+Oracle:({T}: Add {W}.)
+@@@@ card
+Name:Island
+ManaCost:no cost
+Types:Basic Land Island
+Oracle:({T}: Add {U}.)
+@@@@ card
+Name:Savannah Lions
+ManaCost:W
+Types:Creature Cat
+PT:2/1
+@@@@ card
+Name:Serra Angel
+ManaCost:3 W W
+Types:Creature Angel
+PT:4/4
+K:Flying
+K:Vigilance
+Oracle:Flying\nVigilance (Attacking doesn't cause this creature to tap.)
+@@@@ card
+Name:Air Elemental
+ManaCost:3 U U
+Types:Creature Elemental
+PT:4/4
+K:Flying
+Oracle:Flying
+@@@@ card
+Name:Counterspell
+ManaCost:U U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | SpellDescription$ Counter target spell.
+Oracle:Counter target spell.
+@@@@ card
+Name:Cancel
+ManaCost:1 U U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | SpellDescription$ Counter target spell.
+Oracle:Counter target spell.
+@@@@ card
+Name:Divination
+ManaCost:2 U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 2 | SpellDescription$ Draw two cards.
+Oracle:Draw two cards.
+@@@@ card
+Name:Swamp
+ManaCost:no cost
+Types:Basic Land Swamp
+Oracle:({T}: Add {B}.)
+@@@@ card
+Name:Doom Blade
+ManaCost:1 B
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature.nonBlack | TgtPrompt$ Select target nonblack creature | SpellDescription$ Destroy target nonblack creature.
+Oracle:Destroy target nonblack creature.
+@@@@ card
+Name:Vampire Nighthawk
+ManaCost:1 B B
+Types:Creature Vampire Shaman
+PT:2/3
+K:Flying
+K:Deathtouch
+K:Lifelink
+Oracle:Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)
+@@@@ card
+Name:Walking Corpse
+ManaCost:1 B
+Types:Creature Zombie
+PT:2/2

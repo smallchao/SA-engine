@@ -1,0 +1,10 @@
+Name:Fetid Gargantua
+ManaCost:4 B
+Types:Creature Horror
+PT:4/4
+A:AB$ PutCounter | Cost$ 2 B | Defined$ Self | Adapt$ 2 | SpellDescription$ Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ P1P1 | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever one or more +1/+1 counters are put on this creature, you may draw two cards. If you do, you lose 2 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2 | RememberDrawn$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}{B}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nWhenever one or more +1/+1 counters are put on this creature, you may draw two cards. If you do, you lose 2 life.

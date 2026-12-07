@@ -1,0 +1,11 @@
+Name:Risky Move
+ManaCost:3 R R R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ At the beginning of each player's upkeep, that player gains control of this enchantment.
+SVar:TrigControl:DB$ GainControl | Defined$ Self | NewController$ TriggeredPlayer
+T:Mode$ ChangesController | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ When you gain control of this enchantment from another player, choose a creature you control and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that creature.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Amount$ 1 | Mandatory$ True | SubAbility$ DBPlayer
+SVar:DBPlayer:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBFlip
+SVar:DBFlip:DB$ FlipCoin | NoCall$ True | LoseSubAbility$ DBSteal
+SVar:DBSteal:DB$ GainControl | Defined$ ChosenCard | NewController$ ChosenPlayer
+Oracle:At the beginning of each player's upkeep, that player gains control of this enchantment.\nWhen you gain control of this enchantment from another player, choose a creature you control and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that creature.

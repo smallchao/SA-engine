@@ -1,0 +1,10 @@
+Name:Rune of Flight
+ManaCost:1 U
+Types:Enchantment Aura Rune
+K:Enchant:Permanent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddKeyword$ Flying | Description$ As long as enchanted permanent is a creature, it has flying.
+S:Mode$ Continuous | Affected$ Equipment.EnchantedBy | AddStaticAbility$ STEquip | Description$ As long as enchanted permanent is an Equipment, it has "Equipped creature has flying."
+SVar:STEquip:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Flying | Description$ Equipped creature has flying.
+Oracle:Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it has flying.\nAs long as enchanted permanent is an Equipment, it has "Equipped creature has flying."

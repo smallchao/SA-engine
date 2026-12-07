@@ -1,0 +1,9 @@
+Name:Brood of Cockroaches
+ManaCost:1 B
+Types:Creature Insect
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+YouOwn | Execute$ TrigDelay | TriggerDescription$ When this creature is put into your graveyard from the battlefield, at the beginning of the next end step, you lose 1 life and return this card to your hand.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigLoseReturn | RememberObjects$ TriggeredNewCardLKICopy | TriggerDescription$ At the beginning of the next end step, you lose 1 life and return this card to your hand.
+SVar:TrigLoseReturn:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Graveyard | Destination$ Hand
+Oracle:When this creature is put into your graveyard from the battlefield, at the beginning of the next end step, you lose 1 life and return this card to your hand.

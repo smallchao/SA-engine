@@ -1,0 +1,7 @@
+Name:Nightsnare
+ManaCost:3 B
+Types:Sorcery
+A:SP$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Mode$ RevealYouChoose | DiscardValid$ Card.nonLand | NumCards$ 1 | Optional$ True | RememberDiscarded$ True | SubAbility$ DBTwo | SpellDescription$ Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card. If you don't, that player discards two cards.
+SVar:DBTwo:DB$ Discard | Defined$ Targeted | Mode$ TgtChoose | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card. If you don't, that player discards two cards.

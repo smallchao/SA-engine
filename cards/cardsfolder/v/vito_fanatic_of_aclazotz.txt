@@ -1,0 +1,11 @@
+Name:Vito, Fanatic of Aclazotz
+ManaCost:2 W B
+Types:Legendary Creature Vampire Demon
+PT:4/4
+K:Flying
+T:Mode$ Sacrificed | ValidCard$ Permanent.Other | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you sacrifice another permanent, you gain 2 life if this is the first time this ability has resolved this turn. If it's the second time, each opponent loses 2 life. If it's the third time, create a 4/3 white and black Vampire Demon creature token with flying.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ wb_4_3_vampire_demon_flying | TokenOwner$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ3
+SVar:X:Count$ResolvedThisTurn
+Oracle:Flying\nWhenever you sacrifice another permanent, you gain 2 life if this is the first time this ability has resolved this turn. If it's the second time, each opponent loses 2 life. If it's the third time, create a 4/3 white and black Vampire Demon creature token with flying.

@@ -1,0 +1,9 @@
+Name:Polymorphous Rush
+ManaCost:2 U
+Types:Instant
+K:Strive:1 U
+A:SP$ ChooseCard | Defined$ You | Choices$ Creature | ChoiceZone$ Battlefield | Mandatory$ True | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ Tgts | TgtPrompt$ Select any number of target creatures you control | SubAbility$ DBClone | SpellDescription$ Choose a creature on the battlefield. Any number of target creatures you control each become a copy of that creature until end of turn.
+SVar:Tgts:Count$Valid Creature.YouCtrl
+SVar:DBClone:DB$ Clone | Defined$ Targeted | CloneTarget$ ChosenCard | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+Oracle:Strive — This spell costs {1}{U} more to cast for each target beyond the first.\nChoose a creature on the battlefield. Any number of target creatures you control each become a copy of that creature until end of turn.

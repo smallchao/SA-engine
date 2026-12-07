@@ -1,0 +1,10 @@
+Name:Xathrid Gorgon
+ManaCost:5 B
+Types:Creature Gorgon
+PT:3/6
+K:Deathtouch
+A:AB$ PutCounter | Cost$ 2 B T | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ PETRIFICATION | CounterNum$ 1 | SubAbility$ DBAnimate | SpellDescription$ Put a petrification counter on target creature. It gains defender and becomes a colorless artifact in addition to its other types. Its activated abilities can't be activated.
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Types$ Artifact | Colors$ Colorless | OverwriteColors$ True | Keywords$ Defender | Duration$ Permanent | SubAbility$ DBCantAct
+SVar:DBCantAct:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCantAct | Duration$ Permanent
+SVar:STCantAct:Mode$ CantBeActivated | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ Its activated abilities can't be activated.
+Oracle:Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\n{2}{B}, {T}: Put a petrification counter on target creature. It gains defender and becomes a colorless artifact in addition to its other types. Its activated abilities can't be activated. (A creature with defender can't attack.)

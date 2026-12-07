@@ -1,0 +1,12 @@
+Name:B'Elanna Torres, Scrapper
+ManaCost:1 U R
+Types:Legendary Creature Klingon Human Artificer
+PT:2/2
+K:Vigilance
+K:Trample
+A:AB$ Surveil | Cost$ 2 T | Amount$ 2 | SubAbility$ DBReveal | SpellDescription$ Surveil 2, then you may reveal the top card of your library. Draw a card if it's an artifact card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.
+SVar:DBReveal:DB$ PeekAndReveal | RevealOptional$ True | RememberRevealed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | ConditionDefined$ Remembered | ConditionPresent$ Artifact | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Artifact | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Vigilance, trample\n{2}, {T}: Surveil 2, then you may reveal the top card of your library. Draw a card if it's an artifact card. If you don't draw a card this way, put two +1/+1 counters on B'Elanna Torres.

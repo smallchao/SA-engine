@@ -1,0 +1,8 @@
+Name:Dichotomancy
+ManaCost:7 U U
+Types:Sorcery
+A:SP$ RepeatEach | ValidTgts$ Opponent | RepeatCards$ Permanent.tapped+nonLand+TargetedPlayerCtrl | Zone$ Battlefield | RepeatSubAbility$ DBSearch | SubAbility$ DBShuffle | SpellDescription$ For each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under your control, then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | DefinedPlayer$ Targeted | Chooser$ You | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 1 | GainControl$ True | Shuffle$ False
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted
+K:Suspend:3:1 U U
+Oracle:For each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under your control, then that player shuffles.\nSuspend 3—{1}{U}{U} (Rather than cast this card from your hand, you may pay {1}{U}{U} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)

@@ -1,0 +1,9 @@
+Name:A-Baleful Beholder
+ManaCost:4 B B
+Types:Creature Beholder
+PT:7/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBSac,DBMenace
+SVar:DBSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Enchantment | SacMessage$ enchantment | SpellDescription$ Antimagic Cone — Each opponent sacrifices an enchantment of their choice.
+SVar:DBMenace:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Menace | SpellDescription$ Fear Ray — Creatures you control gain menace until end of turn.
+Oracle:When Baleful Beholder enters, choose one —\n• Antimagic Cone — Each opponent sacrifices an enchantment.\n• Fear Ray — Creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)

@@ -1,0 +1,8 @@
+Name:My Genius Knows No Bounds
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigGain | TriggerDescription$ When you set this scheme in motion, you may pay {X}. If you do, you gain X life and draw X cards.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$xPaid
+Oracle:When you set this scheme in motion, you may pay {X}. If you do, you gain X life and draw X cards.

@@ -1,0 +1,9 @@
+Name:Thunderous Debut
+ManaCost:6 G G
+Types:Sorcery
+K:Bargain
+A:SP$ Dig | DigNum$ 20 | ChangeNum$ 2 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Battlefield | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBHand | SpellDescription$ Look at the top twenty cards of your library. You may reveal up to two creature cards from among them. If this spell was bargained, put the revealed cards onto the battlefield. Otherwise, put the revealed cards into your hand. Then shuffle.
+SVar:DBHand:DB$ Dig | DigNum$ 20 | ChangeNum$ 2 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Hand | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+SVar:X:Count$Bargained.1.0
+Oracle:Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nLook at the top twenty cards of your library. You may reveal up to two creature cards from among them. If this spell was bargained, put the revealed cards onto the battlefield. Otherwise, put the revealed cards into your hand. Then shuffle.

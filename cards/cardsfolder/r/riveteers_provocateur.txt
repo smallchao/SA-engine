@@ -1,0 +1,10 @@
+Name:Riveteers Provocateur
+ManaCost:B R
+Types:Creature Lizard Warrior
+PT:3/1
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, choose a creature card in your hand without blitz. It perpetually gains blitz. The blitz cost is equal to its mana cost.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouOwn+withoutBlitz | ChoiceZone$ Hand | Mandatory$ True | SubAbility$ DBBlitz
+SVar:DBBlitz:DB$ Pump | Defined$ ChosenCard | PumpZone$ Hand | KW$ Blitz:CardManaCost | Duration$ Perpetual
+K:Blitz:B R
+Oracle:Menace\nWhen this creature enters, choose a creature card in your hand without blitz. It perpetually gains blitz. The blitz cost is equal to its mana cost.\nBlitz {B}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)

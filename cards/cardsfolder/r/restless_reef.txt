@@ -1,0 +1,10 @@
+Name:Restless Reef
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ Combo U B | SpellDescription$ Add {U} or {B}.
+A:AB$ Animate | Cost$ 2 U B | Defined$ Self | Power$ 4 | Toughness$ 4 | Types$ Creature,Shark | Colors$ Blue,Black | OverwriteColors$ True | Keywords$ Deathtouch | SpellDescription$ Until end of turn, this land becomes a 4/4 creature. It's still a land.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever this land attacks, target player mills four cards.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | NumCards$ 4
+Oracle:This land enters tapped.\n{T}: Add {U} or {B}.\n{2}{U}{B}: Until end of turn, this land becomes a 4/4 blue and black Shark creature with deathtouch. It's still a land.\nWhenever this land attacks, target player mills four cards.

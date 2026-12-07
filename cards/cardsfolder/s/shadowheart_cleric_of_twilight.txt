@@ -1,0 +1,11 @@
+Name:Shadowheart, Cleric of Twilight
+ManaCost:1 B G
+Types:Legendary Creature Human Elf Cleric
+PT:4/4
+K:Deathtouch
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | ValidBlocker$ Creature.powerLE2 | Description$ Shadowheart, Cleric of Twilight can't be blocked by creatures with power 2 or less.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPing | TriggerDescription$ At the beginning of your end step, Shadowheart deals 1 damage to each player.
+SVar:TrigPing:DB$ DealDamage | Defined$ Player | NumDmg$ 1
+T:Mode$ LifeLost | ValidPlayer$ You | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever you lose life during your turn, put a +1/+1 counter on Shadowheart.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Deathtouch\nShadowheart, Cleric of Twilight can't be blocked by creatures with power 2 or less.\nAt the beginning of your end step, Shadowheart deals 1 damage to each player.\nWhenever you lose life during your turn, put a +1/+1 counter on Shadowheart.

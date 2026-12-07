@@ -1,0 +1,7 @@
+Name:Sowing Salt
+ManaCost:2 R R
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Land.nonBasic | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Exile target nonbasic land. Search its controller's graveyard, hand, and library for all cards with the same name as that land and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Exile | DefinedPlayer$ TargetedController | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 99 | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile target nonbasic land. Search its controller's graveyard, hand, and library for all cards with the same name as that land and exile them. Then that player shuffles.

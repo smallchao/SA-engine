@@ -1,0 +1,12 @@
+Name:Skyclave Shade
+ManaCost:1 B
+Types:Creature Shade
+PT:3/1
+K:Kicker:2 B
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
+K:etbCounter:P1P1:X:no Condition:If this creature was kicked, it enters with two +1/+1 counters on it.
+SVar:X:Count$Kicked.2.0
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Graveyard | PlayerTurn$ True | Execute$ TrigEffect | TriggerDescription$ Landfall — Whenever a land you control enters, if this card is in your graveyard and it's your turn, you may cast it from your graveyard this turn.
+SVar:TrigEffect:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STPlay | ForgetOnMoved$ Graveyard
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | Description$ You may cast this card from your graveyard this turn.
+Oracle:Kicker {2}{B}\nThis creature can't block.\nIf this creature was kicked, it enters with two +1/+1 counters on it.\nLandfall — Whenever a land you control enters, if this card is in your graveyard and it's your turn, you may cast it from your graveyard this turn.

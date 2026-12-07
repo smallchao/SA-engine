@@ -1,0 +1,8 @@
+Name:Crashing Boars
+ManaCost:3 G G
+Types:Creature Boar
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlock | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature attacks, defending player chooses an untapped creature they control. That creature blocks this creature this turn if able.
+SVar:TrigBlock:DB$ ChooseCard | Defined$ TriggeredDefendingPlayer | Choices$ Creature.untapped+DefenderCtrl | Mandatory$ True | SubAbility$ DBMB
+SVar:DBMB:DB$ MustBlock | Defined$ ChosenCard | DefinedAttacker$ Self
+Oracle:Whenever this creature attacks, defending player chooses an untapped creature they control. That creature blocks this creature this turn if able.

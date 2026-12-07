@@ -1,0 +1,8 @@
+Name:Oath of Gideon
+ManaCost:2 W
+Types:Legendary Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_kor_ally | TokenOwner$ You
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Planeswalker.YouCtrl | Destination$ Battlefield | ReplaceWith$ DBCounter | ReplacementResult$ Updated | Description$ Each planeswalker you control enters with an additional loyalty counter on it.
+SVar:DBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ LOYALTY | CounterNum$ 1
+Oracle:When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.\nEach planeswalker you control enters with an additional loyalty counter on it.

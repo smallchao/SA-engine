@@ -1,0 +1,11 @@
+Name:Leyline Tyrant
+ManaCost:2 R R
+Types:Creature Dragon
+PT:4/4
+K:Flying
+R:Event$ LoseMana | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ DBKeepR | Description$ You don't lose unspent red mana as steps and phases end.
+SVar:DBKeepR:DB$ ReplaceMana | ReplaceType$ R
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDmg | TriggerDescription$ When this creature dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ X | UnlessCost$ Mana<R\X> | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$xPaid
+Oracle:Flying\nYou don't lose unspent red mana as steps and phases end.\nWhen this creature dies, you may pay any amount of {R}. When you do, it deals that much damage to any target.

@@ -1,0 +1,10 @@
+Name:The Ozolith
+ManaCost:1
+Types:Legendary Artifact
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigMove | TriggerDescription$ Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.
+SVar:X:TriggeredCard$CardCounters.ALL
+SVar:TrigMove:DB$ MoveCounter | Source$ TriggeredCard | Defined$ Self | CounterType$ All | CounterNum$ All
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.
+SVar:Y:Count$CardCounters.ALL
+SVar:TrigPut:DB$ MoveCounter | Source$ Self | ValidTgts$ Creature | CounterType$ All | CounterNum$ All
+Oracle:Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.\nAt the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.

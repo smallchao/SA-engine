@@ -1,0 +1,9 @@
+Name:Idolized
+ManaCost:1 W
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigAloneBoost | Description$ Enchanted creature has "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control."
+SVar:TrigAloneBoost:Mode$ Attacks | ValidCard$ Card.Self | Alone$ True | Execute$ DBPump | TriggerDescription$ Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control.
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Permanent.nonLand+YouCtrl
+Oracle:Enchant creature\nEnchanted creature has "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control."

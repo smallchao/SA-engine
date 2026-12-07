@@ -1,0 +1,8 @@
+Name:Kenku Artificer
+ManaCost:2 U
+Types:Creature Bird Artificer
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ Homunculus Servant — When this creature enters, put three +1/+1 counters on up to one target noncreature artifact. That artifact becomes a 0/0 Homunculus artifact creature with flying.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Artifact.nonCreature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target noncreature artifact | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ 0 | Toughness$ 0 | Types$ Creature,Homunculus | Keywords$ Flying | Duration$ Permanent
+Oracle:Homunculus Servant — When this creature enters, put three +1/+1 counters on up to one target noncreature artifact. That artifact becomes a 0/0 Homunculus artifact creature with flying.

@@ -1,0 +1,12 @@
+Name:Jaya Ballard
+ManaCost:2 R R R
+Types:Legendary Planeswalker Jaya
+Loyalty:5
+A:AB$ Mana | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Produced$ R R R | RestrictValid$ Spell.Instant,Spell.Sorcery | SpellDescription$ Add {R}{R}{R}. Spend this mana only to cast instant or sorcery spells.
+A:AB$ Discard | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | UpTo$ True | NumCards$ 3 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard up to three cards, then draw that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Jaya Ballard | StaticAbilities$ STPlay | Duration$ Permanent | SpellDescription$ You get an emblem with "You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Instant.YouOwn,Sorcery.YouOwn | AffectedZone$ Graveyard | ReplaceGraveyard$ Exile | EffectZone$ Command | Description$ You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.
+Oracle:[+1]: Add {R}{R}{R}. Spend this mana only to cast instant or sorcery spells.\n[+1]: Discard up to three cards, then draw that many cards.\n[−8]: You get an emblem with "You may cast instant and sorcery spells from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead."

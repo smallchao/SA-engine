@@ -1,0 +1,10 @@
+Name:Jeong Jeong, the Deserter
+ManaCost:2 R
+Types:Legendary Creature Human Rebel Ally
+PT:2/3
+K:Firebending:1
+A:AB$ PutCounter | Cost$ 3 | Exhaust$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBEffect | PrecostDesc$ Exhaust — | SpellDescription$ Put a +1/+1 counter on Jeong Jeong. When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy.
+SVar:DBEffect:DB$ Effect | Triggers$ TCopy | Duration$ EndOfTurn
+SVar:TCopy:Mode$ SpellCast | ValidCard$ Lesson | ValidActivatingPlayer$ You | OneOff$ True | Execute$ TrigCopy | TriggerDescription$ When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nExhaust — {3}: Put a +1/+1 counter on Jeong Jeong. When you next cast a Lesson spell this turn, copy it and you may choose new targets for the copy. (Activate each exhaust ability only once.)

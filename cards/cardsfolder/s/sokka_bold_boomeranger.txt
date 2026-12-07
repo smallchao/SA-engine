@@ -1,0 +1,12 @@
+Name:Sokka, Bold Boomeranger
+ManaCost:U R
+Types:Legendary Creature Human Warrior Ally
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When Sokka enters, discard up to two cards, then draw that many cards.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | UpTo$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedSize
+T:Mode$ SpellCast | ValidCard$ Artifact,Lesson | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast an artifact or Lesson spell, put a +1/+1 counter on Sokka.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:When Sokka enters, discard up to two cards, then draw that many cards.\nWhenever you cast an artifact or Lesson spell, put a +1/+1 counter on Sokka.

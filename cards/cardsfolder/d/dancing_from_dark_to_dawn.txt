@@ -1,0 +1,9 @@
+Name:Dancing from Dark to Dawn
+ManaCost:3 G G
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$TriggeredCardManaCost
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBear | TriggerDescription$ Landfall — Whenever a land you control enters, create a 2/2 green Bear creature token.
+SVar:TrigBear:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_bear | TokenOwner$ You
+Oracle:Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.\nLandfall — Whenever a land you control enters, create a 2/2 green Bear creature token.

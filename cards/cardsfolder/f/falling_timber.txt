@@ -1,0 +1,9 @@
+Name:Falling Timber
+ManaCost:2 G
+Types:Instant
+K:Kicker:Sac<1/Land>
+A:SP$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | ReplacementEffects$ PrevOne | SubAbility$ DBSecond | SpellDescription$ Prevent all combat damage target creature would deal this turn. If this spell was kicked, prevent all combat damage another target creature would deal this turn.
+SVar:PrevOne:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.IsRemembered | ActiveZones$ Command | Description$ Prevent all combat damage that creature would deal this turn.
+SVar:DBSecond:DB$ Effect | Condition$ Kicked | ValidTgts$ Creature | TargetUnique$ True | TargetMin$ K | TargetMax$ K | TgtPrompt$ Select another target creature | RememberObjects$ Targeted | ReplacementEffects$ PrevOne
+SVar:K:Count$Kicked.1.0
+Oracle:Kicker—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell.)\nPrevent all combat damage target creature would deal this turn. If this spell was kicked, prevent all combat damage another target creature would deal this turn.

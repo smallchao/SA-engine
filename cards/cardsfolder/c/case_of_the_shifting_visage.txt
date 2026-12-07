@@ -1,0 +1,11 @@
+Name:Case of the Shifting Visage
+ManaCost:1 U U
+Types:Enchantment Case
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ At the beginning of your upkeep, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Defined$ You | Amount$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsSolved | CheckSVar$ X | SVarCompare$ GE15 | Execute$ TrigSolve | TriggerDescription$ To solve — There are fifteen or more cards in your graveyard. (If unsolved, solve at the beginning of your end step.)
+SVar:TrigSolve:DB$ AlterAttribute | Defined$ Self | Attributes$ Solved
+SVar:X:Count$ValidGraveyard Card.YouOwn
+T:Mode$ SpellCast | ValidCard$ Creature.nonLegendary | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+IsSolved | Execute$ TrigCopy | TriggerDescription$ Solved — Whenever you cast a nonlegendary creature spell, copy that spell. (The copy becomes a token.)
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility
+Oracle:At the beginning of your upkeep, surveil 1.\nTo solve — There are fifteen or more cards in your graveyard. (If unsolved, solve at the beginning of your end step.)\nSolved — Whenever you cast a nonlegendary creature spell, copy that spell. (The copy becomes a token.)

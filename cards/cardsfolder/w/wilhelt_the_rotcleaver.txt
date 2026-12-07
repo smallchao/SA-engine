@@ -1,0 +1,9 @@
+Name:Wilhelt, the Rotcleaver
+ManaCost:2 U B
+Types:Legendary Creature Zombie Warrior
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Zombie.Other+YouCtrl+withoutDecayed | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie_decayed | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.
+SVar:TrigSac:DB$ Draw | Cost$ Sac<1/Zombie> | Defined$ You | NumCards$ 1
+Oracle:Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)\nAt the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.

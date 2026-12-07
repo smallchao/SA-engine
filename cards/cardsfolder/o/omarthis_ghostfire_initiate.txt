@@ -1,0 +1,12 @@
+Name:Omarthis, Ghostfire Initiate
+ManaCost:X X
+Types:Legendary Creature Spirit Snake
+PT:0/0
+K:etbCounter:P1P1:X
+T:Mode$ CounterAddedOnce | ValidCard$ Creature.Other+Colorless | CounterType$ P1P1 | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ Whenever you put one or more +1/+1 counters on another colorless creature, you may put a +1/+1 counter on Omarthis.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigManifest | TriggerDescription$ When Omarthis dies, manifest a number of cards from the top of your library equal to the number of counters on it.
+SVar:TrigManifest:DB$ Manifest | Defined$ You | Amount$ Y
+SVar:X:Count$xPaid
+SVar:Y:Count$CardCounters.ALL
+Oracle:Omarthis enters with X +1/+1 counters on it.\nWhenever you put one or more +1/+1 counters on another colorless creature, you may put a +1/+1 counter on Omarthis.\nWhen Omarthis dies, manifest a number of cards from the top of your library equal to the number of counters on it.

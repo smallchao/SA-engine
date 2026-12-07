@@ -1,0 +1,11 @@
+Name:Tell Me What You See
+ManaCost:1 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ When this enchantment enters, target opponent may have you draw a card. If they don't, they lose 4 life and you surveil 1.
+SVar:TrigChoice:DB$ GenericChoice | ValidTgts$ Opponent | Choices$ DBYouDraw,DBLose
+SVar:DBYouDraw:DB$ Draw | Defined$ You | SpellDescription$ Have this enchantment's controller draw a card.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 4 | SubAbility$ DBSurveil | SpellDescription$ Lose 4 life. This enchantment's controller surveils 1.
+SVar:DBSurveil:DB$ Surveil | Defined$ You | Amount$ 1
+T:Mode$ FacesDilemma | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever you face a dilemma, you may return this enchantment to its owner's hand. (You face a dilemma as you choose one or more modes for a spell or ability.)
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+Oracle:When this enchantment enters, target opponent may have you draw a card. If they don't, they lose 4 life and you surveil 1.\nWhenever you face a dilemma, you may return this enchantment to its owner's hand. (You face a dilemma as you choose one or more modes for a spell or ability.)

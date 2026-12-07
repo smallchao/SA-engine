@@ -1,0 +1,13 @@
+Name:Frenzied Geistblaster
+ManaCost:1 R
+Types:Creature Human Wizard
+PT:2/2
+K:Prowess
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE20 | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, if there are twenty or more instant and/or sorcery cards among cards in your graveyard, hand, and library, you may discard a card. If you do, seek an instant or sorcery card.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Optional$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBSeek
+SVar:DBSeek:DB$ Seek | Type$ Card.Instant,Card.Sorcery | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidGraveyard Card.Instant+YouOwn,Card.Sorcery+YouOwn/Plus.Y
+SVar:Y:Count$ValidHand Card.Instant+YouOwn,Card.Sorcery+YouOwn/Plus.Z
+SVar:Z:Count$ValidLibrary Card.Instant+YouOwn,Card.Sorcery+YouOwn
+Oracle:Prowess\nWhen this creature enters, if there are twenty or more instant and/or sorcery cards among cards in your graveyard, hand, and library, you may discard a card. If you do, seek an instant or sorcery card.

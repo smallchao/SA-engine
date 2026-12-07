@@ -1,0 +1,10 @@
+Name:Sphere of Annihilation
+ManaCost:X B
+Types:Artifact
+K:etbCounter:VOID:X
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile this artifact, all creatures and planeswalkers with mana value less than or equal to the number of void counters on it, and all creature and planeswalker cards in graveyards with mana value less than or equal to the number of void counters on it.
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Creature.cmcLEY,Planeswalker.cmcLEY | Origin$ Battlefield,Graveyard | Destination$ Exile | SubAbility$ DBSelf
+SVar:Y:Count$CardCounters.VOID
+SVar:DBSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile
+Oracle:This artifact enters with X void counters on it.\nAt the beginning of your upkeep, exile this artifact, all creatures and planeswalkers with mana value less than or equal to the number of void counters on it, and all creature and planeswalker cards in graveyards with mana value less than or equal to the number of void counters on it.

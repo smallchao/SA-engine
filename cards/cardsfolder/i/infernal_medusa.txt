@@ -1,0 +1,10 @@
+Name:Infernal Medusa
+ManaCost:3 B B
+Types:Creature Gorgon
+PT:2/4
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDelayBlock | TriggerDescription$ Whenever this creature blocks a creature, destroy that creature at end of combat.
+SVar:TrigDelayBlock:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature.nonWall | Execute$ TrigDelayBlocked | TriggerDescription$ Whenever this creature becomes blocked by a non-Wall creature, destroy that creature at end of combat.
+SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredBlockerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
+Oracle:Whenever this creature blocks a creature, destroy that creature at end of combat.\nWhenever this creature becomes blocked by a non-Wall creature, destroy that creature at end of combat.

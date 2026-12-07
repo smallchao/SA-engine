@@ -1,0 +1,9 @@
+Name:Cult Conscript
+ManaCost:B
+Types:Creature Skeleton Warrior
+PT:2/1
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ ChangeZone | Cost$ 1 B | ActivationZone$ Graveyard | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | SpellDescription$ Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature died under your control this turn.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.nonSkeleton+YouCtrl
+Oracle:This creature enters tapped.\n{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature died under your control this turn.

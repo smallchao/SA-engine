@@ -1,0 +1,9 @@
+Name:Inferno Titan
+ManaCost:4 R R
+Types:Creature Giant
+PT:6/6
+A:AB$ Pump | Cost$ R | Defined$ Self | NumAtt$ +1 | SpellDescription$ This creature gets +1/+0 until end of turn.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDmg | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TargetMin$ 1 | TargetMax$ 3 | NumDmg$ 3 | DividedAsYouChoose$ 3
+Oracle:{R}: This creature gets +1/+0 until end of turn.\nWhenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.

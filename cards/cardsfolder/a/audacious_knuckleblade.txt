@@ -1,0 +1,11 @@
+Name:Audacious Knuckleblade
+ManaCost:G U R
+Types:Creature Ogre Warrior Wizard
+PT:4/4
+A:AB$ Seek | Cost$ 2 G | Exhaust$ True | Type$ Card.namedAudacious Knuckleblade | Num$ 1 | RememberFound$ True | SubAbility$ DBPut | SpellDescription$ Exhaust — Seek a card named Audacious Knuckleblade and put it onto the battlefield tapped.
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Surveil | Cost$ 1 U | Exhaust$ True | Amount$ 2 | SubAbility$ DBUntap | SpellDescription$ Exhaust — Surveil 2, then untap this creature.
+SVar:DBUntap:DB$ Untap | Defined$ Self
+A:AB$ PumpAll | Cost$ R | Exhaust$ True | ValidCards$ Creature.YouCtrl | KW$ Haste | SpellDescription$ Exhaust — Creatures you control gain haste until end of turn.
+Oracle:Exhaust — {2}{G}: Seek a card named Audacious Knuckleblade and put it onto the battlefield tapped.\nExhaust — {1}{U}: Surveil 2, then untap this creature.\nExhaust — {R}: Creatures you control gain haste until end of turn.

@@ -1,0 +1,7 @@
+Name:Hunting Grounds
+ManaCost:G W
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Card.Self | AddTrigger$ TrigCast | IsPresent$ Card.YouOwn | PresentZone$ Graveyard | PresentCompare$ GE7 | Description$ Threshold — As long as there are seven or more cards in your graveyard, this enchantment has "Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield."
+SVar:TrigCast:Mode$ SpellCast | ValidActivatingPlayer$ Player.Opponent | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ DBPut | TriggerDescription$ Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield.
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Hidden$ True
+Oracle:Threshold — As long as there are seven or more cards in your graveyard, this enchantment has "Whenever an opponent casts a spell, you may put a creature card from your hand onto the battlefield."

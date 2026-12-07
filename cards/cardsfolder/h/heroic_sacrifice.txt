@@ -1,0 +1,11 @@
+Name:Heroic Sacrifice
+ManaCost:1 W
+Types:Instant
+A:SP$ Effect | ValidTgts$ Creature.YouCtrl | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | Triggers$ TrigDie | Duration$ EndOfTurn | SpellDescription$ Choose target creature you control. Until end of turn, all damage that would be dealt to you and creatures you control is dealt to the chosen creature instead (if it's still on the battlefield). When that creature dies this turn, put its counters on up to one target creature you control and draw a card.
+SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ You,Creature.YouCtrl | IsPresent$ Card.IsRemembered | ReplaceWith$ DBRedirect
+SVar:DBRedirect:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ X | DivideShield$ True
+SVar:X:Number$999999
+SVar:TrigDie:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ DBMoveDraw | TriggerDescription$ When that creature dies this turn, put its counters on up to one target creature you control and draw a card.
+SVar:DBMoveDraw:DB$ MoveCounter | Source$ TriggeredCardLKICopy | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | CounterType$ All | CounterNum$ All | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Choose target creature you control. Until end of turn, all damage that would be dealt to you and creatures you control is dealt to the chosen creature instead (if it's still on the battlefield). When that creature dies this turn, put its counters on up to one target creature you control and draw a card.

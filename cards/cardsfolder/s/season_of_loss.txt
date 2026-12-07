@@ -1,0 +1,10 @@
+Name:Season of Loss
+ManaCost:3 B B
+Types:Sorcery
+A:SP$ Charm | Pawprint$ 5 | CanRepeatModes$ True | CharmNum$ 5 | MinCharmNum$ 0 | Choices$ DBSac,DBDraw,DBLose
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Creature | Pawprint$ 1 | SpellDescription$ Each player sacrifices a creature of their choice.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | Pawprint$ 2 | SpellDescription$ Draw a card for each creature that died under your control this turn.
+SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature.YouCtrl
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ Y | Pawprint$ 3 | SpellDescription$ Each opponent loses X life, where X is the number of creature cards in your graveyard.
+SVar:Y:Count$ValidGraveyard Creature.YouOwn
+Oracle:Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Each player sacrifices a creature of their choice.\n{P}{P} — Draw a card for each creature that died under your control this turn.\n{P}{P}{P} — Each opponent loses X life, where X is the number of creature cards in your graveyard.

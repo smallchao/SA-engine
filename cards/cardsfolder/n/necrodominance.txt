@@ -1,0 +1,14 @@
+Name:Necrodominance
+ManaCost:B B B
+Types:Legendary Enchantment
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.
+SVar:TrigDraw:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ L | SubAbility$ DBPay
+SVar:DBPay:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:L:Count$YourLifeTotal
+SVar:X:Count$ChosenNumber
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ 5 | Description$ Your maximum hand size is five.
+R:Event$ Moved | ValidCard$ Card.YouOwn | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If a card or token would be put into your graveyard from anywhere, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Skip your draw step.\nAt the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.\nYour maximum hand size is five.\nIf a card or token would be put into your graveyard from anywhere, exile it instead.

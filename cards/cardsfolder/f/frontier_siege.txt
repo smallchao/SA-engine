@@ -1,0 +1,12 @@
+Name:Frontier Siege
+ManaCost:3 G
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Khans,Dragons | SpellDescription$ As this enchantment enters, choose Khans or Dragons.
+SVar:Khans:DB$ Pump | Defined$ Self | SpellDescription$ Khans — At the beginning of each of your main phases, add {G}{G}.
+SVar:Dragons:DB$ Pump | Defined$ Self | SpellDescription$ Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control.
+T:Mode$ Phase | Phase$ Main1,Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeKhans | Execute$ TrigMana | TriggerDescription$ Khans — At the beginning of each of your main phases, add {G}{G}.
+SVar:TrigMana:DB$ Mana | Produced$ G | Amount$ 2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.withFlying+YouCtrl | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeDragons | OptionalDecider$ You | Execute$ TrigFight | TriggerDescription$ Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control.
+SVar:TrigFight:DB$ Fight | Defined$ TriggeredCard | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control
+Oracle:As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of each of your main phases, add {G}{G}.\n• Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control.

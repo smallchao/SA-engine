@@ -1,0 +1,11 @@
+Name:Malfegor
+ManaCost:2 B B R R
+Types:Legendary Creature Demon Dragon
+PT:6/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDiscard | TriggerDescription$ When Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card discarded this way.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | Amount$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Flying\nWhen Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card discarded this way.

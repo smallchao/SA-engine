@@ -1,0 +1,15 @@
+Name:Phenomenon Investigators
+ManaCost:2 U B
+Types:Creature Human Detective
+PT:3/4
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Believe,Doubt | SpellDescription$ As this creature enters, choose Believe or Doubt.
+SVar:Believe:DB$ Pump | Defined$ Self | SpellDescription$ Believe — Whenever a nontoken creature you control dies, create a 2/2 black Horror enchantment creature token.
+SVar:Doubt:DB$ Pump | Defined$ Self | SpellDescription$ Doubt — At the beginning of your end step, you may return a nonland permanent you own to your hand. If you do, draw a card.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+YouCtrl | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeBelieve | Execute$ TrigToken | TriggerDescription$ Believe — Whenever a nontoken creature you control dies, create a 2/2 black Horror enchantment creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_horror_enchantment | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeDoubt | OptionalDecider$ You | Execute$ TrigBounce | TriggerDescription$ Doubt — At the beginning of your end step, you may return a nonland permanent you own to your hand. If you do, draw a card.
+SVar:TrigBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Permanent.nonLand+YouOwn | ChangeNum$ 1 | Hidden$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:As this creature enters, choose Believe or Doubt.\n• Believe — Whenever a nontoken creature you control dies, create a 2/2 black Horror enchantment creature token.\n• Doubt — At the beginning of your end step, you may return a nonland permanent you own to your hand. If you do, draw a card.

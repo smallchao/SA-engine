@@ -1,0 +1,9 @@
+Name:Overmaster
+ManaCost:R
+Types:Sorcery
+A:SP$ Effect | Triggers$ TrigSpell | SubAbility$ DBDraw | SpellDescription$ The next instant or sorcery spell you cast this turn can't be countered.
+SVar:TrigSpell:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | ActivationLimit$ 1 | Execute$ DBGrant | TriggerDescription$ The next instant or sorcery spell you cast this turn can't be countered.
+SVar:DBGrant:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RUncounter | ExileOnMoved$ Stack
+SVar:RUncounter:Event$ Counter | ValidCard$ Card.IsRemembered | Layer$ CantHappen | Description$ This spell can't be countered.
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | Defined$ You
+Oracle:The next instant or sorcery spell you cast this turn can't be countered.\nDraw a card.

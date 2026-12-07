@@ -1,0 +1,13 @@
+Name:Preacher of the Schism
+ManaCost:2 B
+Types:Creature Vampire Cleric
+PT:2/4
+K:Deathtouch
+T:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player.withMostLife | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_vampire_lifelink | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ YouMost | SVarCompare$ GE1 | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:YouMost:Count$Compare YouLife GE1.1.0
+SVar:YouLife:PlayerCountPropertyYou$HasPropertywithMostLife
+Oracle:Deathtouch\nWhenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.\nWhenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.

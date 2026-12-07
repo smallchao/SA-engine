@@ -1,0 +1,18 @@
+Name:Beza, the Bounding Spring
+ManaCost:2 W W
+Types:Legendary Creature Elemental Elk
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTreasure | TriggerDescription$ When Beza enters, create a Treasure token if an opponent controls more lands than you. You gain 4 life if an opponent has more life than you. Create two 1/1 blue Fish creature tokens if an opponent controls more creatures than you. Draw a card if an opponent has more cards in hand than you.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ OppLands | ConditionSVarCompare$ GTMyLands | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | ConditionCheckSVar$ OppLife | ConditionSVarCompare$ GTMyLife | SubAbility$ DBFish
+SVar:DBFish:DB$ Token | TokenAmount$ 2 | TokenScript$ u_1_1_fish | TokenOwner$ You | ConditionCheckSVar$ OppCreatures | ConditionSVarCompare$ GTMyCreatures | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ OppHand | ConditionSVarCompare$ GTMyHand
+SVar:OppLands:PlayerCountOpponents$HighestValid Land.YouCtrl
+SVar:MyLands:Count$Valid Land.YouCtrl
+SVar:OppLife:PlayerCountOpponents$HighestLifeTotal
+SVar:MyLife:Count$YourLifeTotal
+SVar:OppCreatures:PlayerCountOpponents$HighestValid Creature.YouCtrl
+SVar:MyCreatures:Count$Valid Creature.YouCtrl
+SVar:OppHand:PlayerCountOpponents$HighestCardsInHand
+SVar:MyHand:Count$CardsInYourHand
+Oracle:When Beza enters, create a Treasure token if an opponent controls more lands than you. You gain 4 life if an opponent has more life than you. Create two 1/1 blue Fish creature tokens if an opponent controls more creatures than you. Draw a card if an opponent has more cards in hand than you.

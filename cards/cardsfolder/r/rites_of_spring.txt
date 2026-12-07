@@ -1,0 +1,8 @@
+Name:Rites of Spring
+ManaCost:1 G
+Types:Sorcery
+A:SP$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBSearch | SpellDescription$ Discard any number of cards. Search your library for up to that many basic land cards, reveal them, put them into your hand, then shuffle.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ X | Reveal$ True | Shuffle$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Discard any number of cards. Search your library for up to that many basic land cards, reveal them, put them into your hand, then shuffle.

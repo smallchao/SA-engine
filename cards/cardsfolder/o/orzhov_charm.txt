@@ -1,0 +1,12 @@
+Name:Orzhov Charm
+ManaCost:W B
+Types:Instant
+A:SP$ Charm | Choices$ DBReturn,DBDestroy,DBReanimate
+SVar:DBReturn:DB$ ChangeZoneAll | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RememberTargets$ True | ChangeType$ Aura.YouCtrl+AttachedTo Creature.IsRemembered | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBBounce | SpellDescription$ Return target creature you control and all Auras you control attached to it to their owner's hand.
+SVar:DBBounce:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBLose | SpellDescription$ Destroy target creature and you lose life equal to its toughness.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Targeted$CardToughness
+SVar:DBReanimate:DB$ ChangeZone | ValidTgts$ Creature.cmcLE1+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value 1 or less from your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card with mana value 1 or less from your graveyard to the battlefield.
+Oracle:Choose one —\n• Return target creature you control and all Auras you control attached to it to their owner's hand.\n• Destroy target creature and you lose life equal to its toughness.\n• Return target creature card with mana value 1 or less from your graveyard to the battlefield.

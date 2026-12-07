@@ -1,0 +1,11 @@
+Name:Scion of Stygia
+ManaCost:2 U
+Types:Creature Tiefling Shaman
+PT:2/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Cone of Cold — When this creature enters, choose target creature an opponent controls, then roll a d20.
+SVar:TrigRoll:DB$ RollDice | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Sides$ 20 | ResultSubAbilities$ 1-9:DBTap,10-20:DBFreeze
+SVar:DBTap:DB$ Tap | Defined$ Targeted | SpellDescription$ 1-9 | Tap that creature.
+SVar:DBFreeze:DB$ Tap | Defined$ Targeted | SubAbility$ DBStay | SpellDescription$ 10-20 | Tap that creature. It doesn't untap during its controller's next untap step.
+SVar:DBStay:DB$ Pump | Defined$ Targeted | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+Oracle:Flash\nCone of Cold — When this creature enters, choose target creature an opponent controls, then roll a d20.\n1—9 | Tap that creature.\n10—20 | Tap that creature. It doesn't untap during its controller's next untap step.

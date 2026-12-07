@@ -1,0 +1,8 @@
+Name:Multiversal Passage
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ChooseLT | Description$ As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.
+SVar:ChooseLT:DB$ ChooseType | Defined$ You | Type$ Basic Land | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<2> | UnlessPayer$ You
+S:Mode$ Continuous | Affected$ Card.Self | RemoveLandTypes$ True | AddType$ ChosenType | Description$ This land is the chosen type.
+Oracle:As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.\nThis land is the chosen type.

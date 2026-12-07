@@ -1,0 +1,11 @@
+Name:Ox Drover
+ManaCost:3 W
+Types:Creature Human Peasant
+PT:4/4
+K:Vigilance
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.Ox | Description$ This creature can't be blocked by Oxen.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever this creature enters or attacks, target opponent creates a 2/4 white Ox creature token and you draw a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigToken | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, target opponent creates a 2/4 white Ox creature token and you draw a card.
+SVar:TrigToken:DB$ Token | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | TokenAmount$ 1 | TokenScript$ w_2_4_ox | TokenOwner$ Targeted | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | Defined$ You
+Oracle:Vigilance\nThis creature can't be blocked by Oxen.\nWhenever this creature enters or attacks, target opponent creates a 2/4 white Ox creature token and you draw a card.

@@ -1,0 +1,9 @@
+Name:Icebreaker Kraken
+ManaCost:10 U U
+Types:Snow Creature Kraken
+PT:8/8
+K:Affinity:Land.Snow:snow lands
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFreeze | TriggerDescription$ When this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.
+SVar:TrigFreeze:DB$ PumpAll | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | ValidCards$ Artifact.TargetedPlayerCtrl,Creature.TargetedPlayerCtrl | KW$ HIDDEN This card doesn't untap during your next untap step.
+A:AB$ ChangeZone | Cost$ Return<3/Land.Snow/snow land> | Defined$ Self | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return this creature to its owner's hand.
+Oracle:Affinity for snow lands (This spell costs {1} less to cast for each snow land you control.)\nWhen this creature enters, artifacts and creatures target opponent controls don't untap during that player's next untap step.\nReturn three snow lands you control to their owner's hand: Return this creature to its owner's hand.

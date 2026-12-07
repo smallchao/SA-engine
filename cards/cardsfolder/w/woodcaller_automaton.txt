@@ -1,0 +1,11 @@
+Name:Woodcaller Automaton
+ManaCost:10
+Types:Artifact Creature Construct
+PT:8/8
+K:Prototype:2 G G:3:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigUntap | TriggerDescription$ When this creature enters, if you cast it, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to this creature's power and toughness. It's still a land.
+SVar:TrigUntap:DB$ Untap | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Power$ X | Toughness$ Y | Types$ Creature,Treefolk | Keywords$ Haste | Duration$ Permanent
+SVar:X:Count$CardPower
+SVar:Y:Count$CardToughness
+Oracle:Prototype {2}{G}{G} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nWhen this creature enters, if you cast it, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to this creature's power and toughness. It's still a land.

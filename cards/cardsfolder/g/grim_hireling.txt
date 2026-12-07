@@ -1,0 +1,9 @@
+Name:Grim Hireling
+ManaCost:3 B
+Types:Creature Tiefling Rogue
+PT:3/2
+T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+A:AB$ Pump | Cost$ B Sac<X/Treasure> | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -X | NumDef$ -X | SorcerySpeed$ True | SpellDescription$ Target creature gets -X/-X until end of turn. Activate only as a sorcery.
+SVar:X:Count$xPaid
+Oracle:Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens.\n{B}, Sacrifice X Treasures: Target creature gets -X/-X until end of turn. Activate only as a sorcery.

@@ -1,0 +1,10 @@
+Name:Flow State
+ManaCost:1 U
+Types:Sorcery
+A:SP$ Branch | BranchConditionSVar$ HasInst | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBCheckSorc | FalseSubAbility$ DBOne | SpellDescription$ Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.
+SVar:HasInst:Count$ValidGraveyard Instant.YouOwn
+SVar:DBCheckSorc:DB$ Branch | BranchConditionSVar$ HasSorc | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBTwo | FalseSubAbility$ DBOne
+SVar:HasSorc:Count$ValidGraveyard Sorcery.YouOwn
+SVar:DBOne:DB$ Dig | DigNum$ 3 | ChangeNum$ 1 | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1
+SVar:DBTwo:DB$ Dig | DigNum$ 3 | ChangeNum$ 2 | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition2$ -1
+Oracle:Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.

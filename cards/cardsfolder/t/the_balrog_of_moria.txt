@@ -1,0 +1,16 @@
+Name:The Balrog of Moria
+ManaCost:4 B B R
+Types:Legendary Creature Avatar Demon
+PT:8/8
+K:Trample
+K:Haste
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ When The Balrog of Moria dies, you may exile it. When you do, for each opponent, exile up to one target creature that player controls.
+SVar:TrigExile:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBExileTgt | TriggerDescription$ When you do, for each opponent, exile up to one target creature that player controls. | SubAbility$ DBCleanup
+SVar:DBExileTgt:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select up to one target creature each opponent controls | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Exile
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Cycling:3 R
+T:Mode$ Cycled | ValidCard$ Card.Self | Execute$ TrigTreasure | TriggerDescription$ When you cycle this card, create two Treasure tokens.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:Trample, haste\nWhen The Balrog of Moria dies, you may exile it. When you do, for each opponent, exile up to one target creature that player controls.\nCycling {3}{R} ({3}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, create two Treasure tokens.

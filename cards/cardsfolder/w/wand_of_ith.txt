@@ -1,0 +1,11 @@
+Name:Wand of Ith
+ManaCost:4
+Types:Artifact
+A:AB$ Reveal | Cost$ 3 T | ValidTgts$ Player | TgtPrompt$ Select target player | RevealValid$ Card | Random$ True | RememberRevealed$ True | PlayerTurn$ True | SubAbility$ DBBranch | SpellDescription$ Target player reveals a card at random from their hand. If it's a land card, that player discards it unless they pay 1 life. If it isn't a land card, the player discards it unless they pay life equal to its mana value. Activate only during your turn.
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ IsLand | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBDiscLand | FalseSubAbility$ DBDiscNonland | SubAbility$ DBCleanup
+SVar:IsLand:Remembered$Valid Land
+SVar:DBDiscLand:DB$ Discard | Defined$ Targeted | Mode$ Defined | DefinedCards$ Remembered | UnlessCost$ PayLife<1> | UnlessPayer$ Targeted
+SVar:DBDiscNonland:DB$ Discard | Defined$ Targeted | Mode$ Defined | DefinedCards$ Remembered | UnlessCost$ PayLife<X> | UnlessPayer$ Targeted
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{3}, {T}: Target player reveals a card at random from their hand. If it's a land card, that player discards it unless they pay 1 life. If it isn't a land card, the player discards it unless they pay life equal to its mana value. Activate only during your turn.

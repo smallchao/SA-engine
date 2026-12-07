@@ -1,0 +1,9 @@
+Name:Sword Coast Sailor
+ManaCost:1 U
+Types:Legendary Enchantment Background
+S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigAttack | Description$ Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn."
+SVar:TrigAttack:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player | TriggerZones$ Battlefield | IsPresent$ Player.Opponent+lifeGTX | PresentCompare$ EQ0 | Execute$ DBUnblock | TriggerDescription$ Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn.
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Self | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblock
+SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+SVar:X:TriggeredDefendingPlayer$LifeTotal
+Oracle:Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn."

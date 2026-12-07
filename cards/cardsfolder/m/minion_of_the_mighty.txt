@@ -1,0 +1,9 @@
+Name:Minion of the Mighty
+ManaCost:R
+Types:Creature Kobold
+PT:0/1
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ X | SVarCompare$ GE6 | Execute$ TrigPut | TriggerDescription$ Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.Dragon | ChangeNum$ 1 | Hidden$ True | Optional$ True | Tapped$ True | Attacking$ True
+SVar:X:Count$Valid Creature.attacking+YouCtrl$CardPower
+Oracle:Menace\nPack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.

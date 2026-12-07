@@ -1,0 +1,9 @@
+Name:Season of the Burrow
+ManaCost:3 W W
+Types:Sorcery
+A:SP$ Charm | Pawprint$ 5 | CanRepeatModes$ True | CharmNum$ 5 | MinCharmNum$ 0 | Choices$ DBToken,DBExile,DBReturn
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_rabbit | TokenOwner$ You | Pawprint$ 1 | SpellDescription$ Create a 1/1 white Rabbit creature token.
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent | Origin$ Battlefield | Destination$ Exile | Pawprint$ 2 | SubAbility$ DBDraw | SpellDescription$ Exile target nonland permanent. Its controller draws a card.
+SVar:DBDraw:DB$ Draw | Defined$ TargetedController | NumCards$ 1
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Permanent.cmcLE3+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target permanent card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ INDESTRUCTIBLE | WithCountersAmount$ 1 | Pawprint$ 3 | SpellDescription$ Return target permanent card with mana value 3 or less from your graveyard to the battlefield with an indestructible counter on it.
+Oracle:Choose up to five {P} worth of modes. You may choose the same mode more than once.\n{P} — Create a 1/1 white Rabbit creature token.\n{P}{P} — Exile target nonland permanent. Its controller draws a card.\n{P}{P}{P} — Return target permanent card with mana value 3 or less from your graveyard to the battlefield with an indestructible counter on it.

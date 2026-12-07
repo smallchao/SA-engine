@@ -1,0 +1,9 @@
+Name:Fear, Fire, Foes!
+ManaCost:X R
+Types:Sorcery
+A:SP$ Effect | StaticAbilities$ STNoPrevent | SubAbility$ DBDmg | SpellDescription$ Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 damage to each other creature with the same controller.
+SVar:STNoPrevent:Mode$ CantPreventDamage | Description$ Damage can't be prevented this turn.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | SubAbility$ DBAll
+SVar:DBAll:DB$ DamageAll | ValidCards$ Creature.ControlledBy TargetedController+!targetedBy | NumDmg$ 1
+SVar:X:Count$xPaid
+Oracle:Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 damage to each other creature with the same controller.

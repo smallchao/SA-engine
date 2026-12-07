@@ -1,0 +1,12 @@
+Name:Memory Vampire
+ManaCost:4 U B
+Types:Creature Vampire Detective
+PT:4/4
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever this creature deals combat damage to a player, any number of target players each mill that many cards. Then you may collect evidence 9. When you do, you may cast target nonland card from defending player's graveyard without paying its mana cost.
+SVar:TrigMill:DB$ Mill | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target players | NumCards$ X | SubAbility$ DBEvidence
+SVar:X:TriggerCount$Amount
+SVar:Y:PlayerCountPlayers$Amount
+SVar:DBEvidence:AB$ ImmediateTrigger | Cost$ CollectEvidence<9> | Execute$ TrigCast | TriggerDescription$ When you do, you may cast target nonland card from defending player's graveyard without paying its mana cost.
+SVar:TrigCast:DB$ Play | ValidTgts$ Card.nonLand+DefenderCtrl | TgtZone$ Graveyard | TgtPrompt$ Select target nonland card in defending player's graveyard | WithoutManaCost$ True | Optional$ True
+Oracle:Flying\nWhenever this creature deals combat damage to a player, any number of target players each mill that many cards. Then you may collect evidence 9. When you do, you may cast target nonland card from defending player's graveyard without paying its mana cost.

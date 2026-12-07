@@ -1,0 +1,15 @@
+Name:Paradox Shaper
+ManaCost:1 UB
+Types:Creature Octopus Wizard
+PT:1/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!prepared | Execute$ TrigPrepare | TriggerDescription$ At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
+SVar:TrigPrepare:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+A:AB$ ChangeZone | Cost$ 2 | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card in your graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ -1 | SpellDescription$ Put target card from your graveyard on the bottom of your library.
+AlternateMode:Prepare
+Oracle:At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.\n{2}: Put target card from your graveyard on the bottom of your library.
+ALTERNATE
+Name:Omit Variables
+ManaCost:UB
+Types:Sorcery
+A:SP$ Mill | Defined$ You | NumCards$ 3 | SpellDescription$ Mill three cards.
+Oracle:Mill three cards. (Put the top three cards of your library into your graveyard.)

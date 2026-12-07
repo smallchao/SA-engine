@@ -1,0 +1,12 @@
+Name:Fall of the First Civilization
+ManaCost:2 W
+Types:Enchantment Saga
+K:Chapter:3:DBDraw,DBExile,DBDestroy
+SVar:DBDraw:DB$ Draw | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 2 | SubAbility$ DBDrawMe | SpellDescription$ You and target opponent each draw two cards.
+SVar:DBDrawMe:DB$ Draw | Defined$ You | NumCards$ 2
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Artifact.OppCtrl | TgtPrompt$ Select target artifact an opponent controls | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target artifact an opponent controls.
+SVar:DBDestroy:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBDestroyRest | SpellDescription$ Each player chooses three nonland permanents they control. Destroy all other nonland permanents.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Permanent.nonLand | ControlledByPlayer$ Remembered | Amount$ 3 | MinAmount$ 3 | ImprintChosen$ True
+SVar:DBDestroyRest:DB$ DestroyAll | ValidCards$ Permanent.nonLand+!IsImprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You and target opponent each draw two cards.\nII — Exile target artifact an opponent controls.\nIII — Each player chooses three nonland permanents they control. Destroy all other nonland permanents.

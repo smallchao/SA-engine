@@ -1,0 +1,10 @@
+Name:Daretti, Rocketeer Engineer
+ManaCost:4 R
+Types:Legendary Creature Goblin Artificer
+PT:*/5
+S:Mode$ Continuous | Affected$ Card.Self | CharacteristicDefining$ True | SetPower$ X | Description$ Daretti's power is equal to the greatest mana value among artifacts you control.
+SVar:X:Count$Valid Artifact.YouCtrl$GreatestCardManaCost
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Whenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | UnlessCost$ Sac<1/Artifact> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Daretti's power is equal to the greatest mana value among artifacts you control.\nWhenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield.

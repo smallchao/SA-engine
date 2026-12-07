@@ -1,0 +1,11 @@
+Name:Abstract Performance
+ManaCost:5 U
+Types:Sorcery
+A:SP$ Dig | DigNum$ 4 | DestinationZone$ Exile | FaceDown$ True | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBExileUp | SpellDescription$ Exile the top four cards of your library in a face-down pile, then exile the top four cards of your library in a face-up pile. An opponent chooses one of those piles. Put that pile into your graveyard. Look at the cards in the other pile. You may cast a spell from among them without paying its mana cost. Put the rest into your hand.
+SVar:DBExileUp:DB$ Dig | DigNum$ 4 | DestinationZone$ Exile | ChangeNum$ All | Imprint$ True | SubAbility$ DBPiles
+SVar:DBPiles:DB$ TwoPiles | DefinedPiles$ Remembered,Imprinted | FaceDown$ One | Chooser$ Opponent | ChosenPile$ DBGY | UnchosenPile$ DBPlayHand | SubAbility$ DBCleanup
+SVar:DBGY:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Graveyard
+SVar:DBPlayHand:DB$ Play | ValidZone$ Exile | Valid$ Card.IsRemembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Exile the top four cards of your library in a face-down pile, then exile the top four cards of your library in a face-up pile. An opponent chooses one of those piles. Put that pile into your graveyard. Look at the cards in the other pile. You may cast a spell from among them without paying its mana cost. Put the rest into your hand.

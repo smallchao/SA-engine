@@ -1,0 +1,11 @@
+Name:Rimehorn Aurochs
+ManaCost:4 G
+Types:Snow Creature Aurochs
+PT:3/3
+K:Trample
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ X
+SVar:X:Count$Valid Aurochs.attacking+Other
+A:AB$ Pump | Cost$ 2 S | ValidTgts$ Creature | TgtPrompt$ Select target creature to be blocked | SubAbility$ DBBlock | SpellDescription$ Target creature blocks target creature this turn if able.
+SVar:DBBlock:DB$ MustBlock | ValidTgts$ Creature | TgtPrompt$ Select target creature that will block | DefinedAttacker$ ParentTarget
+Oracle:Trample\nWhenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.\n{2}{S}: Target creature blocks target creature this turn if able. ({S} can be paid with one mana from a snow source.)

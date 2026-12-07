@@ -1,0 +1,19 @@
+Name:Multiple Choice
+ManaCost:X U
+Types:Sorcery
+A:SP$ Scry | ScryNum$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1 | SubAbility$ DBDraw1 | SpellDescription$ If X is 1, scry 1, then draw a card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token. If X is 4 or more, do all of the above.
+SVar:DBDraw1:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1 | SubAbility$ DBBounce2
+SVar:DBBounce2:DB$ ChoosePlayer | Defined$ You | Choices$ Player | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | SubAbility$ DBBounce2Pick
+SVar:DBBounce2Pick:DB$ ChooseCard | Defined$ ChosenPlayer | Choices$ Creature.ControlledBy ChosenPlayer | Amount$ 1 | RememberChosen$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | SubAbility$ DBBounce2Do
+SVar:DBBounce2Do:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | Defined$ Remembered | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | SubAbility$ DBBounce2Clean
+SVar:DBBounce2Clean:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBToken3
+SVar:DBToken3:DB$ Token | TokenAmount$ 1 | TokenScript$ ur_4_4_elemental | TokenOwner$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ3 | SubAbility$ DBAll4Scry
+SVar:DBAll4Scry:DB$ Scry | ScryNum$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBAll4Draw
+SVar:DBAll4Draw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBAll4Choose
+SVar:DBAll4Choose:DB$ ChoosePlayer | Defined$ You | Choices$ Player | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBAll4Pick
+SVar:DBAll4Pick:DB$ ChooseCard | Defined$ ChosenPlayer | Choices$ Creature.ControlledBy ChosenPlayer | Amount$ 1 | RememberChosen$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBAll4Bounce
+SVar:DBAll4Bounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | Defined$ Remembered | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DBAll4Clean
+SVar:DBAll4Clean:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBAll4Token
+SVar:DBAll4Token:DB$ Token | TokenAmount$ 1 | TokenScript$ ur_4_4_elemental | TokenOwner$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4
+SVar:X:Count$xPaid
+Oracle:If X is 1, scry 1, then draw a card.\nIf X is 2, you may choose a player. They return a creature they control to its owner's hand.\nIf X is 3, create a 4/4 blue and red Elemental creature token.\nIf X is 4 or more, do all of the above.

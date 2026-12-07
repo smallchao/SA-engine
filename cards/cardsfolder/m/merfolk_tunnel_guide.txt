@@ -1,0 +1,9 @@
+Name:Merfolk Tunnel-Guide
+ManaCost:G U
+Types:Creature Merfolk Wizard
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBBoon | TriggerDescription$ When Merfolk Tunnel-Guide enters, you get a three-time boon with "Whenever one or more Merfolk enter under your control, target Merfolk creature you control explores."
+SVar:DBBoon:DB$ Effect | Boon$ True | Triggers$ TrigBoon | Duration$ Permanent
+SVar:TrigBoon:Mode$ ChangesZoneAll | ValidCards$ Merfolk.YouCtrl | Origin$ Any | Destination$ Battlefield | BoonAmount$ 3 | TriggerZones$ Command | Execute$ DBExplore | TriggerDescription$ Whenever one or more Merfolk enter under your control, target Merfolk creature you control explores.
+SVar:DBExplore:DB$ Explore | ValidTgts$ Merfolk.YouCtrl | TgtPrompt$ Select target Merfolk creature you control
+Oracle:When Merfolk Tunnel-Guide enters, you get a three-time boon with "Whenever one or more Merfolk enter under your control, target Merfolk creature you control explores."

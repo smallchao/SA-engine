@@ -1,0 +1,9 @@
+Name:Thermal Flux
+ManaCost:U
+Types:Instant
+A:SP$ Charm | Choices$ DBSnow,DBNonSnow | SubAbility$ DBDelay
+SVar:DBSnow:DB$ Animate | ValidTgts$ Permanent.nonSnow | TgtPrompt$ Select target nonsnow permanent | Types$ Snow | SpellDescription$ Target nonsnow permanent becomes snow until end of turn.
+SVar:DBNonSnow:DB$ Animate | ValidTgts$ Permanent.Snow | TgtPrompt$ Select target snow permanent | RemoveTypes$ Snow | SpellDescription$ Target snow permanent isn't snow until end of turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | Execute$ DBDraw | TriggerDescription$ Draw a card at the beginning of the next turn's upkeep.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Choose one —\n• Target nonsnow permanent becomes snow until end of turn.\n• Target snow permanent isn't snow until end of turn.\nDraw a card at the beginning of the next turn's upkeep.

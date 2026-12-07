@@ -1,0 +1,10 @@
+Name:Dulcet Sirens
+ManaCost:2 U
+Types:Creature Siren
+PT:1/3
+A:AB$ Pump | Cost$ U T | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberTargets$ True | SubAbility$ DBTargetOpp | SpellDescription$ Target creature attacks target opponent this turn if able.
+SVar:DBTargetOpp:DB$ Effect | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RememberObjects$ Remembered & Targeted | StaticAbilities$ STMustAttack | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Player.IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Morph:U
+Oracle:{U}, {T}: Target creature attacks target opponent this turn if able.\nMorph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)

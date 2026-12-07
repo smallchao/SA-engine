@@ -1,0 +1,12 @@
+Name:Extraction Specialist
+ManaCost:2 W
+Types:Creature Human Rogue
+PT:3/2
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters, return target creature card with mana value 2 or less from your graveyard to the battlefield. That creature can't attack or block for as long as you control this creature.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE2 | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBLock
+SVar:DBLock:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCantAttack,STCantBlock | Duration$ UntilLoseControlOfHost | SubAbility$ DBCleanup
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ That creature can't attack.
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ That creature can't block.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Lifelink\nWhen this creature enters, return target creature card with mana value 2 or less from your graveyard to the battlefield. That creature can't attack or block for as long as you control this creature.

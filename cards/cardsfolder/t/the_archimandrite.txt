@@ -1,0 +1,12 @@
+Name:The Archimandrite
+ManaCost:2 U R W
+Types:Legendary Creature Human Advisor
+PT:0/5
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$ValidHand Card.YouOwn/Minus.4
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you gain life, each Advisor, Artificer, and Monk you control gains vigilance and gets +X/+0 until end of turn, where X is the amount of life you gained.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Advisor.YouCtrl,Artificer.YouCtrl,Monk.YouCtrl | KW$ Vigilance | NumAtt$ +Y
+SVar:Y:TriggerCount$LifeAmount
+A:AB$ Draw | Cost$ tapXType<3/Advisor;Artificer;Monk/Advisors, Artificers, and/or Monks you control> | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:At the beginning of your upkeep, you gain X life, where X is the number of cards in your hand minus 4.\nWhenever you gain life, each Advisor, Artificer, and Monk you control gains vigilance and gets +X/+0 until end of turn, where X is the amount of life you gained.\nTap three untapped Advisors, Artificers, and/or Monks you control: Draw a card.

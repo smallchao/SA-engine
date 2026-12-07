@@ -1,0 +1,13 @@
+Name:Grimgrin, Corpse-Born
+ManaCost:3 U B
+Types:Legendary Creature Zombie Warrior
+PT:5/5
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | ReplacementResult$ Updated | Description$ Grimgrin enters tapped and doesn't untap during your untap step.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+R:Event$ Untap | ValidCard$ Card.Self | ValidStepTurnToController$ You | Layer$ CantHappen | Secondary$ True | Description$ Grimgrin enters tapped and doesn't untap during your untap step.
+A:AB$ Untap | Cost$ Sac<1/Creature.Other/another creature> | Defined$ Self | SubAbility$ DBCounter | SpellDescription$ Untap Grimgrin and put a +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ Whenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls | SubAbility$ DBCounter2
+SVar:DBCounter2:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Grimgrin enters tapped and doesn't untap during your untap step.\nSacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it.\nWhenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin.

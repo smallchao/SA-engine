@@ -1,0 +1,9 @@
+Name:Security Blockade
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this Aura enters, create a 2/2 white Knight creature token with vigilance.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_knight_vigilance | TokenOwner$ You
+S:Mode$ Continuous | Affected$ Land.EnchantedBy | AddAbility$ ABPrevent | Description$ Enchanted land has "{T}: Prevent the next 1 damage that would be dealt to you this turn."
+SVar:ABPrevent:AB$ PreventDamage | Cost$ T | Defined$ You | Amount$ 1 | SpellDescription$ Prevent the next 1 damage that would be dealt to you this turn.
+Oracle:Enchant land\nWhen this Aura enters, create a 2/2 white Knight creature token with vigilance.\nEnchanted land has "{T}: Prevent the next 1 damage that would be dealt to you this turn."

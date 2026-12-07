@@ -1,0 +1,18 @@
+Name:Stensian Sanguinist
+ManaCost:1 B
+Types:Creature Vampire Cleric
+PT:2/2
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDeath | TriggerDescription$ Whenever you attack, target creature gains deathtouch until end of turn. Whenever that creature deals combat damage to a player this combat, this creature becomes prepared.
+SVar:TrigDeath:DB$ Pump | ValidTgts$ Creature | KW$ Deathtouch | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ DamageDone | ValidSource$ Card.IsTriggerRemembered | ValidTarget$ Player | CombatDamage$ True | RememberObjects$ Targeted | ThisTurn$ True | Execute$ DBPrep | TriggerDescription$ Whenever that creature deals combat damage to a player this combat, this creature becomes prepared.
+SVar:DBPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:Whenever you attack, target creature gains deathtouch until end of turn. Whenever that creature deals combat damage to a player this combat, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Exsanguinate
+ManaCost:X B B
+Types:Sorcery
+A:SP$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain | SpellDescription$ Each opponent loses X life. You gain life equal to the life lost this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ AFLifeLost
+SVar:X:Count$xPaid
+Oracle:Each opponent loses X life. You gain life equal to the life lost this way.

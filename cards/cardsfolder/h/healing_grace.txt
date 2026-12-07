@@ -1,0 +1,10 @@
+Name:Healing Grace
+ManaCost:W
+Types:Instant
+A:SP$ ChooseSource | Defined$ You | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Prevent the next 3 damage that would be dealt to any target this turn by a source of your choice. You gain 3 life.
+SVar:DBEffect:DB$ Effect | ValidTgts$ Any | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | Duration$ EndOfTurn | SubAbility$ DBGain
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Card.IsRemembered | ValidTarget$ Card.IsImprinted,Player.IsImprinted | ReplaceWith$ DBPrevent
+SVar:DBPrevent:DB$ ReplaceDamage | Amount$ 3 | DivideShield$ True
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Prevent the next 3 damage that would be dealt to any target this turn by a source of your choice. You gain 3 life.

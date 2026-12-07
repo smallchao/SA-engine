@@ -1,0 +1,14 @@
+Name:Gluntch, the Bestower
+ManaCost:1 G W
+Types:Legendary Creature Jellyfish
+PT:0/5
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose1 | TriggerDescription$ At the beginning of your end step, choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third player to create two Treasure tokens.
+SVar:TrigChoose1:DB$ ChoosePlayer | Choices$ Player | RememberChosen$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Choices$ Creature.RememberedPlayerCtrl | CounterType$ P1P1 | CounterNum$ 2 | Chooser$ RememberedPlayer | SubAbility$ DBChoose2
+SVar:DBChoose2:DB$ ChoosePlayer | Choices$ Player.!IsRemembered | RememberChosen$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ RememberedPlayer | NumCards$ 1 | SubAbility$ DBChoose3
+SVar:DBChoose3:DB$ ChoosePlayer | Choices$ Player.!IsRemembered | RememberChosen$ True | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ RememberedPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nAt the beginning of your end step, choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third player to create two Treasure tokens.

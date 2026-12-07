@@ -1,0 +1,8 @@
+Name:My Forces Are Innumerable
+ManaCost:no cost
+Types:Ongoing Scheme
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigToken | TriggerDescription$ At the beginning of your end step, create a 3/3 black Horror creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ b_3_3_horror | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Opponent | TriggerZones$ Command | Execute$ TrigAbandon | TriggerDescription$ At the beginning of your opponents' end step, they may sacrifice two creatures of their choice. If they do, abandon this scheme.
+SVar:TrigAbandon:DB$ Abandon | UnlessCost$ Sac<2/Creature> | UnlessPayer$ TriggeredPlayer | UnlessSwitched$ True
+Oracle:(An ongoing scheme remains face up until it's abandoned.)\nAt the beginning of your end step, create a 3/3 black Horror creature token.\nAt the beginning of your opponents' end step, they may sacrifice two creatures of their choice. If they do, abandon this scheme.

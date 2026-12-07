@@ -1,0 +1,17 @@
+Name:Duplicity
+ManaCost:3 U U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile5 | TriggerDescription$ When this enchantment enters, exile the top five cards of your library face down.
+SVar:TrigExile5:DB$ Dig | DigNum$ 5 | DestinationZone$ Exile | ChangeNum$ All | ExileFaceDown$ True | RememberChanged$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigSwap | TriggerDescription$ At the beginning of your upkeep, you may exile all cards from your hand face down. If you do, put all other cards you own exiled with this enchantment into your hand.
+SVar:TrigSwap:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand | Destination$ Exile | ExileFaceDown$ True | Imprint$ True | SubAbility$ DBToHand
+SVar:DBToHand:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+YouOwn | Origin$ Exile | Destination$ Hand | SubAbility$ DBClearOld
+SVar:DBClearOld:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBMoveMem
+SVar:DBMoveMem:DB$ Pump | Defined$ Imprinted | RememberPumped$ True | SubAbility$ DBClearImp
+SVar:DBClearImp:DB$ Cleanup | ClearImprinted$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ At the beginning of your end step, discard a card.
+SVar:TrigDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ ChangesController | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoseCtrl | TriggerDescription$ When you lose control of this enchantment, put all cards exiled with this enchantment into their owner's graveyard.
+SVar:TrigLoseCtrl:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this enchantment enters, exile the top five cards of your library face down.\nAt the beginning of your upkeep, you may exile all cards from your hand face down. If you do, put all other cards you own exiled with this enchantment into your hand.\nAt the beginning of your end step, discard a card.\nWhen you lose control of this enchantment, put all cards exiled with this enchantment into their owner's graveyard.

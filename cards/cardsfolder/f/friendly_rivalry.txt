@@ -1,0 +1,9 @@
+Name:Friendly Rivalry
+ManaCost:R G
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBLegend | SpellDescription$ Target creature you control and up to one other target legendary creature you control each deal damage equal to their power to target creature you don't control.
+SVar:DBLegend:DB$ Pump | ValidTgts$ Creature.Legendary+YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TargetUnique$ True | TgtPrompt$ Select up to one other target legendary creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBFoe
+SVar:DBFoe:DB$ Pump | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ EachDamage | DefinedDamagers$ Valid Creature.YouCtrl+targetedBy | Defined$ Valid Creature.YouDontCtrl+targetedBy | NumDmg$ X
+SVar:X:Count$CardPower
+Oracle:Target creature you control and up to one other target legendary creature you control each deal damage equal to their power to target creature you don't control.

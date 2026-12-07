@@ -1,0 +1,9 @@
+Name:Rhystic Circle
+ManaCost:2 W W
+Types:Enchantment
+A:AB$ ChooseSource | Cost$ 1 | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RPrevent | UnlessCost$ 1 | UnlessPayer$ Player | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You | ReplaceWith$ DBExpire | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to you this turn, prevent that damage.
+SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}: Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.

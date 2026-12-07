@@ -1,0 +1,21 @@
+Name:Civilized Scholar
+ManaCost:2 U
+Types:Creature Human Advisor
+PT:0/1
+A:AB$ Draw | Cost$ T | NumCards$ 1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card. If a creature card is discarded this way, untap this creature, then transform it.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | ConditionCompare$ GE1 | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:{T}: Draw a card, then discard a card. If a creature card is discarded this way, untap this creature, then transform it.
+ALTERNATE
+Name:Homicidal Brute
+ManaCost:no cost
+Types:Creature Human Mutant
+Colors:red
+PT:5/1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!attackedThisTurn | Execute$ TrigTap | TriggerDescription$ At the beginning of your end step, if this creature didn't attack this turn, tap this creature, then transform it.
+SVar:TrigTap:DB$ Tap | Defined$ Self | SubAbility$ DBTransform
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+Oracle:At the beginning of your end step, if this creature didn't attack this turn, tap this creature, then transform it.

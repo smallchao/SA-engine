@@ -1,0 +1,8 @@
+Name:Riverchurn Monument
+ManaCost:1 U
+Types:Artifact
+A:AB$ Mill | Cost$ 1 T | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 99 | TgtPrompt$ Select any number of target players | NumCards$ 2 | SpellDescription$ Any number of target players each mill two cards. (Each of them puts the top two cards of their library into their graveyard.)
+A:AB$ RepeatEach | Cost$ 2 U U T | Exhaust$ True | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 99 | TgtPrompt$ Select any number of target players | RepeatPlayers$ Targeted | RepeatSubAbility$ DBMill | SpellDescription$ Exhaust — Any number of target players each mill cards equal to the number of cards in their graveyard. (Activate each exhaust ability only once.)
+SVar:DBMill:DB$ Mill | Defined$ Remembered | NumCards$ X
+SVar:X:Count$ValidGraveyard Card.RememberedPlayerOwn
+Oracle:{1}, {T}: Any number of target players each mill two cards. (Each of them puts the top two cards of their library into their graveyard.)\nExhaust — {2}{U}{U}, {T}: Any number of target players each mill cards equal to the number of cards in their graveyard. (Activate each exhaust ability only once.)

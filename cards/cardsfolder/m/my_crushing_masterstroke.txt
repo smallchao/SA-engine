@@ -1,0 +1,9 @@
+Name:My Crushing Masterstroke
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigGain | TriggerDescription$ When you set this scheme in motion, gain control of all nonland permanents your opponents control until end of turn. Untap those permanents. They gain haste until end of turn. Each of them attacks its owner this turn if able.
+SVar:TrigGain:DB$ GainControl | Defined$ Valid Permanent.nonLand+OppCtrl | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | RememberControlled$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMustAttack | SubAbility$ DBCleanup
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ CardOwner | Description$ Each of them attacks its owner this turn if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you set this scheme in motion, gain control of all nonland permanents your opponents control until end of turn. Untap those permanents. They gain haste until end of turn. Each of them attacks its owner this turn if able.

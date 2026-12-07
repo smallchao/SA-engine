@@ -1,0 +1,15 @@
+Name:Primeval Spawn
+ManaCost:5 W U B R G
+Types:Creature Avatar
+PT:10/10
+K:Vigilance
+K:Trample
+K:Lifelink
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | CheckSVar$ ManaSpent | SVarCompare$ EQ0 | ReplaceWith$ DBExileSelf | Description$ If this creature would enter and it wasn't cast or no mana was spent to cast it, exile it instead.
+SVar:ManaSpent:Count$CastTotalManaSpent
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature leaves the battlefield, exile the top ten cards of your library. You may cast any number of spells with total mana value 10 or less from among them without paying their mana costs.
+SVar:TrigExile:DB$ Dig | DigNum$ 10 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Amount$ 10 | WithTotalCMC$ 10 | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:If this creature would enter and it wasn't cast or no mana was spent to cast it, exile it instead.\nVigilance, trample, lifelink\nWhen this creature leaves the battlefield, exile the top ten cards of your library. You may cast any number of spells with total mana value 10 or less from among them without paying their mana costs.

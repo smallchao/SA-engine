@@ -1,0 +1,10 @@
+Name:Selvala, Heart of the Wilds
+ManaCost:1 G G
+Types:Legendary Creature Elf Scout
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ0 | OptionalDecider$ TriggeredCardController | Execute$ TrigDraw | TriggerDescription$ Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.
+SVar:TrigDraw:DB$ Draw | Defined$ TriggeredCardController | NumCards$ 1
+SVar:X:Count$Valid Creature.!TriggeredCard+powerGETriggeredCard$CardPower
+A:AB$ Mana | Cost$ G T | Produced$ Any | Amount$ Y | SpellDescription$ Add X mana in any combination of colors, where X is the greatest power among creatures you control.
+SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardPower
+Oracle:Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.\n{G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control.

@@ -1,0 +1,8 @@
+Name:Phyrexian Portal
+ManaCost:3
+Types:Artifact
+A:AB$ TwoPiles | Cost$ 3 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Separator$ Targeted | Chooser$ You | Defined$ You | DefinedCards$ Top_10_OfLibrary | FaceDown$ True | ChosenPile$ DBExile | UnchosenPile$ DBSearch | ConditionCheckSVar$ N | ConditionSVarCompare$ GE10 | SpellDescription$ If your library has ten or more cards in it, target opponent looks at the top ten cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.
+SVar:N:Count$ValidLibrary Card.YouOwn
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Exile
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Shuffle$ True
+Oracle:{3}: If your library has ten or more cards in it, target opponent looks at the top ten cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.

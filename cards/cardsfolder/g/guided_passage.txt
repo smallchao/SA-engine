@@ -1,0 +1,10 @@
+Name:Guided Passage
+ManaCost:G U R
+Types:Sorcery
+A:SP$ ChooseCard | Defined$ Player.Opponent | Choices$ Creature.YouOwn | ChoiceZone$ Library | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | QuasiLibrarySearch$ True | SubAbility$ DBLand | SpellDescription$ Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.
+SVar:DBLand:DB$ ChooseCard | Defined$ Player.Opponent | Choices$ Land.YouOwn | ChoiceZone$ Library | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | QuasiLibrarySearch$ True | SubAbility$ DBOther
+SVar:DBOther:DB$ ChooseCard | Defined$ Player.Opponent | Choices$ Card.nonCreature+nonLand+YouOwn | ChoiceZone$ Library | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | QuasiLibrarySearch$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.

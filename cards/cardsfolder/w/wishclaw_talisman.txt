@@ -1,0 +1,8 @@
+Name:Wishclaw Talisman
+ManaCost:1 B
+Types:Artifact
+K:etbCounter:WISH:3
+A:AB$ ChangeZone | Cost$ 1 T SubCounter<1/WISH> | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 1 | PlayerTurn$ True | SubAbility$ DBChoose | SpellDescription$ Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn.
+SVar:DBChoose:DB$ ChoosePlayer | Choices$ Player.Opponent | Defined$ You | SubAbility$ DBGainCtrl
+SVar:DBGainCtrl:DB$ GainControl | Defined$ Self | NewController$ ChosenPlayer
+Oracle:This artifact enters with three wish counters on it.\n{1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn.

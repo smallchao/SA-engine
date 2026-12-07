@@ -1,0 +1,10 @@
+Name:Hazel of the Rootbloom
+ManaCost:2 B G
+Types:Legendary Creature Squirrel Druid
+PT:3/5
+A:AB$ Mana | Cost$ T PayLife<2> tapXType<X/Permanent.token+untapped/untapped tokens you control> | Produced$ Any | Amount$ X | SpellDescription$ Add X mana in any combination of colors.
+SVar:X:Count$xPaid
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ At the beginning of your end step, create a token that's a copy of target token you control. If that token is a Squirrel, instead create two tokens that are copies of it.
+SVar:TrigCopy:DB$ CopyPermanent | ValidTgts$ Permanent.token+YouCtrl | ConditionDefined$ Targeted | ConditionPresent$ Card.Squirrel | ConditionCompare$ EQ0 | SubAbility$ DBCopy2
+SVar:DBCopy2:DB$ CopyPermanent | Defined$ Targeted | NumCopies$ 2 | ConditionDefined$ Targeted | ConditionPresent$ Card.Squirrel | ConditionCompare$ GE1
+Oracle:{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in any combination of colors.\nAt the beginning of your end step, create a token that's a copy of target token you control. If that token is a Squirrel, instead create two tokens that are copies of it.

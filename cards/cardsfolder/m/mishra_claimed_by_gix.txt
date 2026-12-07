@@ -1,0 +1,12 @@
+Name:Mishra, Claimed by Gix
+ManaCost:2 B R
+Types:Legendary Creature Phyrexian Human Artificer
+PT:3/5
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ X | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBMeld
+SVar:DBMeld:DB$ Meld | Name$ Mishra, Lost to Phyrexia | Primary$ Mishra, Claimed by Gix | Secondary$ Phyrexian Dragon Engine | Tapped$ True | Attacking$ True | ConditionCheckSVar$ MeldPair | ConditionSVarCompare$ GE2
+SVar:MeldPair:Count$Valid Card.attacking+YouCtrl+YouOwn+namedMishra;_Claimed_by_Gix,Card.attacking+YouCtrl+YouOwn+namedPhyrexian_Dragon_Engine
+SVar:X:Count$Valid Creature.attacking
+AlternateMode:Meld
+Oracle:Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking.

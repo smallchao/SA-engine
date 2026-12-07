@@ -1,0 +1,11 @@
+Name:Blight Titan
+ManaCost:4 B B
+Types:Creature Phyrexian Giant
+PT:6/6
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard.
+T:Mode$ Attacks | ValidCard$ Card.Self | Secondary$ True | Execute$ TrigMill | TriggerDescription$ Whenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 2 | SubAbility$ DBIncubate
+SVar:DBIncubate:DB$ Incubate | Amount$ X | Defined$ You
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+Oracle:Deathtouch\nWhenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)

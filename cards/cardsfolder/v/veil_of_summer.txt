@@ -1,0 +1,10 @@
+Name:Veil of Summer
+ManaCost:G
+Types:Instant
+A:SP$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ OppCastUB | ConditionSVarCompare$ GE1 | SubAbility$ DBEffect | SpellDescription$ Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn.
+SVar:OppCastUB:Count$ThisTurnCast_Card.Blue+OppCtrl,Card.Black+OppCtrl
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STHexYou,STHexPerm | ReplacementEffects$ RCantCounter
+SVar:RCantCounter:Event$ Counter | ValidCard$ Card.YouCtrl | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Command | Description$ Spells you control can't be countered this turn.
+SVar:STHexYou:Mode$ Continuous | Affected$ You | AddKeyword$ Hexproof:Card.Blue:blue & Hexproof:Card.Black:black | EffectZone$ Command | Description$ You gain hexproof from blue and from black until end of turn.
+SVar:STHexPerm:Mode$ Continuous | Affected$ Permanent.YouCtrl | AddKeyword$ Hexproof:Card.Blue:blue & Hexproof:Card.Black:black | EffectZone$ Command | Description$ Permanents you control gain hexproof from blue and from black until end of turn.
+Oracle:Draw a card if an opponent has cast a blue or black spell this turn. Spells you control can't be countered this turn. You and permanents you control gain hexproof from blue and from black until end of turn. (You and they can't be the targets of blue or black spells or abilities your opponents control.)

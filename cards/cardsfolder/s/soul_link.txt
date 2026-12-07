@@ -1,0 +1,10 @@
+Name:Soul Link
+ManaCost:1 W B
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ DamageDone | ValidSource$ Creature.EnchantedBy | Execute$ TrigGain | TriggerZones$ Battlefield | TriggerDescription$ Whenever enchanted creature deals damage, you gain that much life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ DmgX
+SVar:DmgX:TriggerCount$DamageAmount
+T:Mode$ DamageDone | ValidTarget$ Creature.EnchantedBy | Execute$ TrigGain2 | TriggerZones$ Battlefield | TriggerDescription$ Whenever enchanted creature is dealt damage, you gain that much life.
+SVar:TrigGain2:DB$ GainLife | Defined$ You | LifeAmount$ DmgX
+Oracle:Enchant creature\nWhenever enchanted creature deals damage, you gain that much life.\nWhenever enchanted creature is dealt damage, you gain that much life.

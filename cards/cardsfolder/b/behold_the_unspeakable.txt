@@ -1,0 +1,25 @@
+Name:Behold the Unspeakable
+ManaCost:3 U U
+Types:Enchantment Saga
+K:Chapter:3:DBPump,DBDraw,DBTransform
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouDontCtrl | NumAtt$ -2 | Duration$ UntilYourNextTurn | SpellDescription$ Creatures you don't control get -2/-0 until your next turn.
+SVar:DBDraw:DB$ Draw | NumCards$ 4 | ConditionCheckSVar$ H | ConditionSVarCompare$ LE1 | SubAbility$ DBScry | SpellDescription$ If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards.
+SVar:DBScry:DB$ Scry | ScryNum$ 2 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE2 | SubAbility$ DBDraw2
+SVar:DBDraw2:DB$ Draw | NumCards$ 2 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE2
+SVar:H:Count$ValidHand Card.YouOwn
+SVar:DBTransform:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Creatures you don't control get -2/-0 until your next turn.\nII — If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Vision of the Unspeakable
+ManaCost:no cost
+Types:Enchantment Creature Spirit
+Colors:blue
+PT:0/0
+K:Flying
+K:Trample
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +1/+1 for each card in your hand.
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:Flying, trample\nThis creature gets +1/+1 for each card in your hand.

@@ -1,0 +1,9 @@
+Name:Spreading Algae
+ManaCost:G
+Types:Enchantment Aura
+K:Enchant:Swamp:Swamp
+T:Mode$ Taps | ValidCard$ Land.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ When enchanted land becomes tapped, destroy it.
+SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredCard
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this Aura is put into a graveyard from the battlefield, return it to its owner's hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | Defined$ TriggeredNewCardLKICopy
+Oracle:Enchant Swamp\nWhen enchanted land becomes tapped, destroy it.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.

@@ -1,0 +1,9 @@
+Name:Contraband Livestock
+ManaCost:1 W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBRoll | SpellDescription$ Exile target creature, then roll a d20.
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBOx,10-19:DBBoar,20:DBGoat
+SVar:DBOx:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_ox | TokenOwner$ TargetedController | SpellDescription$ 1-9 | Its controller creates a 4/4 green Ox creature token.
+SVar:DBBoar:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_boar | TokenOwner$ TargetedController | SpellDescription$ 10-19 | Its controller creates a 2/2 green Boar creature token.
+SVar:DBGoat:DB$ Token | TokenAmount$ 1 | TokenScript$ w_0_1_goat | TokenOwner$ TargetedController | SpellDescription$ 20 | Its controller creates a 0/1 white Goat creature token.
+Oracle:Exile target creature, then roll a d20.\n1—9 | Its controller creates a 4/4 green Ox creature token.\n10—19 | Its controller creates a 2/2 green Boar creature token.\n20 | Its controller creates a 0/1 white Goat creature token.

@@ -1,0 +1,13 @@
+Name:Nahiri's Lithoforming
+ManaCost:X R R
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Land.YouCtrl | Amount$ X | RememberSacrificed$ True | SubAbility$ DBDraw | SpellDescription$ Sacrifice X lands. For each land sacrificed this way, draw a card. You may play X additional lands this turn. Lands you control enter tapped this turn.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STLand | ReplacementEffects$ RETapped | SubAbility$ DBCleanup
+SVar:STLand:Mode$ Continuous | Affected$ You | AdjustLandPlays$ X | EffectZone$ Command | Description$ You may play X additional lands this turn.
+SVar:RETapped:Event$ Moved | ValidCard$ Land.YouCtrl | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTapEnter | Description$ Lands you control enter tapped this turn.
+SVar:DBTapEnter:DB$ Tap | Defined$ ReplacedCard | ETB$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:Remembered$Amount
+Oracle:Sacrifice X lands. For each land sacrificed this way, draw a card. You may play X additional lands this turn. Lands you control enter tapped this turn.

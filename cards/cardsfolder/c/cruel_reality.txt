@@ -1,0 +1,9 @@
+Name:Cruel Reality
+ManaCost:5 B B
+Types:Enchantment Aura Curse
+K:Enchant:Player
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Enchanted | SacValid$ Creature,Planeswalker | RememberSacrificed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Enchanted | LifeAmount$ 5 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant player\nAt the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.

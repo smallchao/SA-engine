@@ -1,0 +1,10 @@
+Name:Crumble to Dust
+ManaCost:3 R
+Types:Sorcery
+Colors:colorless
+K:Devoid
+A:SP$ ChangeZone | ValidTgts$ Land.nonBasic | TgtPrompt$ Select target nonbasic land | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Exile target nonbasic land. Search its controller's graveyard, hand, and library for any number of cards with the same name as that land and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | DefinedPlayer$ TargetedController | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 250 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedController | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\nExile target nonbasic land. Search its controller's graveyard, hand, and library for any number of cards with the same name as that land and exile them. Then that player shuffles.

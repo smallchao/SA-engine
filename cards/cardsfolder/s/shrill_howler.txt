@@ -1,0 +1,19 @@
+Name:Shrill Howler
+ManaCost:2 G
+Types:Creature Werewolf Horror
+PT:3/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.powerLTX | Description$ Creatures with power less than this creature's power can't block it.
+SVar:X:Count$CardPower
+A:AB$ SetState | Cost$ 5 G | Defined$ Self | Mode$ Transform | SpellDescription$ Transform this creature.
+AlternateMode:DoubleFaced
+Oracle:Creatures with power less than this creature's power can't block it.\n{5}{G}: Transform this creature.
+ALTERNATE
+Name:Howling Chorus
+ManaCost:no cost
+Types:Creature Eldrazi Werewolf
+PT:3/5
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.powerLTX | Description$ Creatures with power less than this creature's power can't block it.
+SVar:X:Count$CardPower
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever this creature deals combat damage to a player, create a 3/2 colorless Eldrazi Horror creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_3_2_eldrazi_horror | TokenOwner$ You
+Oracle:Creatures with power less than this creature's power can't block it.\nWhenever this creature deals combat damage to a player, create a 3/2 colorless Eldrazi Horror creature token.

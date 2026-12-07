@@ -1,0 +1,9 @@
+Name:Component Collector
+ManaCost:2 U
+Types:Creature Homunculus
+PT:1/4
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | DayTime$ Neither | ReplacementResult$ Updated | ReplaceWith$ DBDay | Description$ If it's neither day nor night, it becomes day as this creature enters.
+SVar:DBDay:DB$ DayTime | Value$ Day
+T:Mode$ DayTimeChanges | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigTap | TriggerDescription$ Whenever day becomes night or night becomes day, you may tap or untap target nonland permanent.
+SVar:TrigTap:DB$ TapOrUntap | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select target nonland permanent
+Oracle:If it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, you may tap or untap target nonland permanent.

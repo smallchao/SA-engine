@@ -1,0 +1,10 @@
+Name:Hex Magic
+ManaCost:2 R
+Types:Sorcery Arcane
+A:SP$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Hand | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDraw | SpellDescription$ Exile all the cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBEffect
+SVar:X:Remembered$Amount
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until the end of your next turn, you may play cards exiled this way.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exile all the cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way.

@@ -1,0 +1,9 @@
+Name:Wyll's Reversal
+ManaCost:2 R
+Types:Instant
+A:SP$ RollDice | TargetType$ Spell,Activated,Triggered | ValidTgts$ Card | TargetValidTargeting$ Any | TgtPrompt$ Select target spell or ability with one or more targets | Sides$ 20 | Modifier$ X | ResultSubAbilities$ 1-14:DBChange,15-100:DBChangeCopy | SpellDescription$ Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.
+SVar:X:Count$Valid Creature.YouCtrl$GreatestCardPower
+SVar:DBChange:DB$ ChangeTargets | Defined$ Targeted | Optional$ True | SpellDescription$ 1-14 | You may choose new targets for that spell or ability.
+SVar:DBChangeCopy:DB$ ChangeTargets | Defined$ Targeted | Optional$ True | SubAbility$ DBCopy | SpellDescription$ 15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ Targeted | MayChooseTarget$ True
+Oracle:Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.\n1—14 | You may choose new targets for that spell or ability.\n15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.

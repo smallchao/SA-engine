@@ -1,0 +1,9 @@
+Name:Wall of Tears
+ManaCost:1 U
+Types:Creature Wall
+PT:0/4
+K:Defender
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDelay | TriggerDescription$ Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttacker | Execute$ TrigBounce | TriggerDescription$ Return that creature to its owner's hand at end of combat.
+SVar:TrigBounce:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Hand
+Oracle:Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.

@@ -1,0 +1,12 @@
+Name:Phial of Galadriel
+ManaCost:3
+Types:Legendary Artifact
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ H | SVarCompare$ EQ0 | ReplaceWith$ DrawTwo | Description$ If you would draw a card while you have no cards in hand, draw two cards instead.
+SVar:DrawTwo:DB$ Draw | Defined$ You | NumCards$ 2
+SVar:H:Count$ValidHand Card.YouOwn
+R:Event$ GainLife | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ L | SVarCompare$ LE5 | ReplaceWith$ GainTwice | Description$ If you would gain life while you have 5 or less life, you gain twice that much life instead.
+SVar:GainTwice:DB$ ReplaceEffect | VarName$ LifeGained | VarValue$ DoubleLife
+SVar:DoubleLife:ReplaceCount$LifeGained/Twice
+SVar:L:Count$YourLifeTotal
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:If you would draw a card while you have no cards in hand, draw two cards instead.\nIf you would gain life while you have 5 or less life, you gain twice that much life instead.\n{T}: Add one mana of any color.

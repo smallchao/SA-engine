@@ -1,0 +1,8 @@
+Name:Aquatic Incursion
+ManaCost:3 U
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this enchantment enters, create two 1/1 blue Merfolk creature tokens with hexproof.
+SVar:TrigToken:DB$ Token | TokenScript$ u_1_1_merfolk_hexproof | TokenAmount$ 2
+A:AB$ Effect | Cost$ 3 U | ValidTgts$ Merfolk | RememberObjects$ Targeted | StaticAbilities$ STUnblockable | Duration$ UntilEndOfTurn | SpellDescription$ Target Merfolk can't be blocked this turn.
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | ValidBlocker$ Creature | Description$ Target Merfolk can't be blocked this turn.
+Oracle:When this enchantment enters, create two 1/1 blue Merfolk creature tokens with hexproof. (They can't be the targets of spells or abilities your opponents control.)\n{3}{U}: Target Merfolk can't be blocked this turn.

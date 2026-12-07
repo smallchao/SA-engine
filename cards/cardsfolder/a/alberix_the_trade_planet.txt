@@ -1,0 +1,12 @@
+Name:Alberix, the Trade Planet
+ManaCost:2 U U
+Types:World Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPlanet | TriggerDescription$ Planet (When this permanent enters, exile the top five cards of your library as its resources.)
+SVar:TrigPlanet:DB$ Dig | DigNum$ 5 | ChangeNum$ 5 | DestinationZone$ Exile | Imprint$ True | Optional$ False
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Trade Routes — At the beginning of your precombat main phase, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDiscard,DBExileTop
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBGetRes | SpellDescription$ Discard a card. If you do, put two of Alberix's resources into its owner's hand.
+SVar:DBGetRes:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.IsImprinted | ChangeNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBExileTop:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | Imprint$ True | Optional$ False | SpellDescription$ Exile the top card of your library as a resource.
+Oracle:Planet (When this permanent enters, exile the top five cards of your library as its resources.)\nTrade Routes — At the beginning of your precombat main phase, choose one —\n• Discard a card. If you do, put two of Alberix's resources into its owner's hand.\n• Exile the top card of your library as a resource.

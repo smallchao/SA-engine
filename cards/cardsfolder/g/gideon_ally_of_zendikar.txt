@@ -1,0 +1,11 @@
+Name:Gideon, Ally of Zendikar
+ManaCost:2 W W
+Types:Legendary Planeswalker Gideon
+Loyalty:4
+A:AB$ Animate | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Self | Power$ 5 | Toughness$ 5 | Types$ Creature,Human,Soldier,Ally | Keywords$ Indestructible | Duration$ UntilEndOfTurn | SubAbility$ DBPrevent | SpellDescription$ Until end of turn, Gideon becomes a 5/5 Human Soldier Ally creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.
+SVar:DBPrevent:DB$ Effect | RememberObjects$ Self | ReplacementEffects$ RPrevent | Duration$ UntilEndOfTurn
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to him this turn.
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ w_2_2_knight_ally | TokenOwner$ You | SpellDescription$ Create a 2/2 white Knight Ally creature token.
+A:AB$ Effect | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | Name$ Emblem — Gideon, Ally of Zendikar | StaticAbilities$ STEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Creatures you control get +1/+1."
+SVar:STEmblem:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | AddToughness$ 1 | EffectZone$ Command | Description$ Creatures you control get +1/+1.
+Oracle:[+1]: Until end of turn, Gideon becomes a 5/5 Human Soldier Ally creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.\n[0]: Create a 2/2 white Knight Ally creature token.\n[−4]: You get an emblem with "Creatures you control get +1/+1."

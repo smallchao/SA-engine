@@ -1,0 +1,9 @@
+Name:Distended Mindbender
+ManaCost:8
+Types:Creature Eldrazi Insect
+PT:5/5
+K:Emerge:5 B B
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigDiscard | TriggerDescription$ When you cast this spell, target opponent reveals their hand. You choose from it a nonland card with mana value 3 or less and a card with mana value 4 or greater. That player discards those cards.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Mode$ RevealYouChoose | DiscardValid$ Card.nonLand+cmcLE3 | NumCards$ 1 | SubAbility$ DBDiscard2
+SVar:DBDiscard2:DB$ Discard | Defined$ Targeted | Mode$ RevealYouChoose | DiscardValid$ Card.cmcGE4 | NumCards$ 1
+Oracle:Emerge {5}{B}{B} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, target opponent reveals their hand. You choose from it a nonland card with mana value 3 or less and a card with mana value 4 or greater. That player discards those cards.

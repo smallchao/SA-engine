@@ -1,0 +1,17 @@
+Name:Sea Gate Restoration
+ManaCost:4 U U U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBEffect | SpellDescription$ Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game.
+SVar:X:Count$ValidHand Card.YouOwn/Plus.1
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | StaticAbilities$ NoMax | EffectOwner$ You
+SVar:NoMax:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | EffectZone$ Command | Description$ You have no maximum hand size for the rest of the game.
+AlternateMode:Modal
+Oracle:Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game.
+ALTERNATE
+Name:Sea Gate, Reborn
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ As this land enters, you may pay 3 life. If you don't, it enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | UnlessCost$ PayLife<3> | UnlessPayer$ You
+A:AB$ Mana | Cost$ T | Produced$ U | SpellDescription$ Add {U}.
+Oracle:As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.

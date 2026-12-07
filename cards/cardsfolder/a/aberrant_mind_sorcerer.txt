@@ -1,0 +1,9 @@
+Name:Aberrant Mind Sorcerer
+ManaCost:4 U
+Types:Creature Human Elf Shaman Sorcerer
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Psionic Spells — When this creature enters, choose target instant or sorcery card in your graveyard, then roll a d20.
+SVar:TrigRoll:DB$ RollDice | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | Sides$ 20 | ResultSubAbilities$ 1-9:DBTop,10-20:DBHand
+SVar:DBTop:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0 | Optional$ True | SpellDescription$ 1-9 | You may put that card on top of your library.
+SVar:DBHand:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Hand | SpellDescription$ 10-20 | Return that card to your hand.
+Oracle:Psionic Spells — When this creature enters, choose target instant or sorcery card in your graveyard, then roll a d20.\n1—9 | You may put that card on top of your library.\n10—20 | Return that card to your hand.

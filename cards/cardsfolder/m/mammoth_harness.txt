@@ -1,0 +1,10 @@
+Name:Mammoth Harness
+ManaCost:3 G
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | RemoveKeyword$ Flying | Description$ Enchanted creature loses flying.
+T:Mode$ Blocks | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigFS | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a creature, the other creature gains first strike until end of turn.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.EnchantedBy | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigFS2 | Secondary$ True | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a creature, the other creature gains first strike until end of turn.
+SVar:TrigFS:DB$ Pump | Defined$ TriggeredAttacker | KW$ First Strike
+SVar:TrigFS2:DB$ Pump | Defined$ TriggeredBlocker | KW$ First Strike
+Oracle:Enchant creature\nEnchanted creature loses flying.\nWhenever enchanted creature blocks or becomes blocked by a creature, the other creature gains first strike until end of turn.

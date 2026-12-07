@@ -1,0 +1,13 @@
+Name:Ultima, Origin of Oblivion
+ManaCost:5
+Types:Legendary Creature God
+PT:4/4
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigBlight | TriggerDescription$ Whenever Ultima attacks, put a blight counter on target land. For as long as that land has a blight counter on it, it loses all land types and abilities and has "{T}: Add {C}."
+SVar:TrigBlight:DB$ PutCounter | ValidTgts$ Land | TgtPrompt$ Select target land | CounterType$ BLIGHT | CounterNum$ 1 | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STBlight | Duration$ Permanent
+SVar:STBlight:Mode$ Continuous | Affected$ Land.IsRemembered+counters_GE1_BLIGHT | RemoveLandTypes$ True | RemoveAllAbilities$ True | AddAbility$ ABMana | Description$ For as long as that land has a blight counter on it, it loses all land types and abilities and has "{T}: Add {C}."
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+T:Mode$ TapsForMana | ValidCard$ Land.YouCtrl | Produced$ C | Static$ True | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever you tap a land for {C}, add an additional {C}.
+SVar:TrigMana:DB$ Mana | Produced$ C | Amount$ 1
+Oracle:Flying\nWhenever Ultima attacks, put a blight counter on target land. For as long as that land has a blight counter on it, it loses all land types and abilities and has "{T}: Add {C}."\nWhenever you tap a land for {C}, add an additional {C}.

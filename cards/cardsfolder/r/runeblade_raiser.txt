@@ -1,0 +1,10 @@
+Name:Runeblade Raiser
+ManaCost:B
+Types:Creature Human Warrior
+PT:2/1
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ DBTap | ReplacementResult$ Updated | Description$ This creature enters tapped.
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield under its owner's control. It perpetually loses this ability.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBLose
+SVar:DBLose:DB$ LosePerpetual
+Oracle:This creature enters tapped.\nWhen this creature dies, return it to the battlefield under its owner's control. It perpetually loses this ability.

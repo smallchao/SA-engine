@@ -1,0 +1,14 @@
+Name:Druid of the Emerald Grove
+ManaCost:3 G
+Types:Creature Dwarf Druid
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this creature enters, search your library for up to two basic land cards and reveal them, then roll a d20.
+SVar:TrigSearch:DB$ ChooseCard | Defined$ You | Choices$ Land.Basic+YouOwn | ChoiceZone$ Library | Amount$ 2 | MinAmount$ 0 | ImprintChosen$ True | QuasiLibrarySearch$ True | SubAbility$ DBReveal
+SVar:DBReveal:DB$ Reveal | Defined$ You | RevealDefined$ Imprinted | SubAbility$ DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBHand,10-19:DBSplit,20:DBBoth | SubAbility$ DBCleanup
+SVar:DBHand:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | Shuffle$ True
+SVar:DBSplit:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Card.IsImprinted | ChangeNum$ 1 | Tapped$ True | Hidden$ True | Mandatory$ True | SubAbility$ DBRest
+SVar:DBRest:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | Shuffle$ True
+SVar:DBBoth:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Battlefield | Tapped$ True | Shuffle$ True
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:When this creature enters, search your library for up to two basic land cards and reveal them, then roll a d20.\n9 or less | Put those cards into your hand, then shuffle.\n10—19 | Put one of those cards onto the battlefield tapped and the other into your hand, then shuffle.\n20+ | Put those cards onto the battlefield tapped, then shuffle.

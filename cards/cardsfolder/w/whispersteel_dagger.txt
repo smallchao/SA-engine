@@ -1,0 +1,10 @@
+Name:Whispersteel Dagger
+ManaCost:2 B
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | Description$ Equipped creature gets +2/+0.
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPlay | TriggerDescription$ Whenever equipped creature deals combat damage to a player, you may cast a creature spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell.
+SVar:TrigPlay:DB$ Effect | RememberObjects$ TriggeredTarget | StaticAbilities$ STPlay,STMana
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Creature.OwnedBy RememberedPlayer | AffectedZone$ Graveyard | ValidSA$ Spell | EffectZone$ Command | Description$ You may cast a creature spell from that player's graveyard this turn.
+SVar:STMana:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Creature.OwnedBy RememberedPlayer | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command | Description$ You may spend mana as though it were mana of any color to cast that spell.
+K:Equip:3
+Oracle:Equipped creature gets +2/+0.\nWhenever equipped creature deals combat damage to a player, you may cast a creature spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell.\nEquip {3}

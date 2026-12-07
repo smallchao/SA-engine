@@ -1,0 +1,13 @@
+Name:Master of Winds
+ManaCost:2 U U
+Types:Creature Sphinx Wizard
+PT:1/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw two cards, then discard a card.
+SVar:TrigDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery,Wizard | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoice | OptionalDecider$ You | TriggerDescription$ Whenever you cast an instant, sorcery, or Wizard spell, you may have this creature's base power and toughness become 4/1 or 1/4 until end of turn.
+SVar:TrigChoice:DB$ GenericChoice | Choices$ DB41,DB14
+SVar:DB41:DB$ Animate | Defined$ Self | Power$ 4 | Toughness$ 1 | Duration$ EOT | SpellDescription$ 4/1
+SVar:DB14:DB$ Animate | Defined$ Self | Power$ 1 | Toughness$ 4 | Duration$ EOT | SpellDescription$ 1/4
+Oracle:Flying\nWhen this creature enters, draw two cards, then discard a card.\nWhenever you cast an instant, sorcery, or Wizard spell, you may have this creature's base power and toughness become 4/1 or 1/4 until end of turn.

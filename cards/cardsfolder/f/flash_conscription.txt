@@ -1,0 +1,10 @@
+Name:Flash Conscription
+ManaCost:5 R
+Types:Instant
+A:SP$ GainControl | ValidTgts$ Creature | LoseControl$ EOT | Untap$ True | AddKWs$ Haste | SubAbility$ DBLife | SpellDescription$ Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W} was spent to cast this spell, the creature gains "Whenever this creature deals combat damage, you gain that much life" until end of turn.
+SVar:DBLife:DB$ Animate | Defined$ Targeted | Triggers$ TrigLife | Duration$ UntilEndOfTurn | ConditionCheckSVar$ W | ConditionSVarCompare$ GE1
+SVar:W:Count$Adamant_1.White.1.0
+SVar:TrigLife:Mode$ DamageDone | ValidSource$ Card.Self | CombatDamage$ True | Execute$ DBGain | TriggerDescription$ Whenever this creature deals combat damage, you gain that much life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y
+SVar:Y:TriggerCount$DamageAmount
+Oracle:Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W} was spent to cast this spell, the creature gains "Whenever this creature deals combat damage, you gain that much life" until end of turn.

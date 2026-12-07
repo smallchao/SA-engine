@@ -1,0 +1,10 @@
+Name:God-Eternal Kefnet
+ManaCost:2 U U
+Types:Legendary Creature Zombie God
+PT:4/5
+K:Flying
+T:Mode$ Drawn | ValidCard$ Card.Instant,Card.Sorcery | ValidPlayer$ You | Number$ 1 | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPlay | TriggerDescription$ You may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast.
+SVar:TrigPlay:DB$ Play | Defined$ TriggeredCard | CopyCard$ True | PlayReduceCost$ 2 | Optional$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard,Exile | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLib | TriggerDescription$ When God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+SVar:TrigLib:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard,Exile | Destination$ Library | LibraryPosition$ 2
+Oracle:Flying\nYou may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, copy that card and you may cast the copy. That copy costs {2} less to cast.\nWhen God-Eternal Kefnet dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.

@@ -1,0 +1,10 @@
+Name:Quakefoot Cyclops
+ManaCost:4 R
+Types:Creature Cyclops
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigNoBlock | TriggerDescription$ When this creature enters, up to two target creatures can't block this turn.
+SVar:TrigNoBlock:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | KW$ HIDDEN CARDNAME can't block.
+K:Cycling:1 R
+T:Mode$ Cycled | ValidCard$ Card.Self | TriggerZones$ Graveyard | Execute$ TrigCycle | TriggerDescription$ When you cycle this card, target creature can't block this turn.
+SVar:TrigCycle:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | KW$ HIDDEN CARDNAME can't block.
+Oracle:When this creature enters, up to two target creatures can't block this turn.\nCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature can't block this turn.

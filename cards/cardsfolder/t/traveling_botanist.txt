@@ -1,0 +1,9 @@
+Name:Traveling Botanist
+ManaCost:1 G
+Types:Creature Dog Scout
+PT:2/3
+T:Mode$ Taps | ValidCard$ Card.Self | Execute$ TrigLook | TriggerDescription$ Whenever this creature becomes tapped, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.
+SVar:TrigLook:DB$ Dig | DigNum$ 1 | ChangeValid$ Land | DestinationZone$ Hand | Reveal$ True | Optional$ True | RememberChanged$ True | LibraryPosition2$ 0 | SubAbility$ DBMill
+SVar:DBMill:DB$ Dig | DigNum$ 1 | DestinationZone$ Graveyard | Optional$ True | LibraryPosition2$ 0 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature becomes tapped, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.

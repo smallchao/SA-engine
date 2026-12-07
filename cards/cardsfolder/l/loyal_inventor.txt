@@ -1,0 +1,9 @@
+Name:Loyal Inventor
+ManaCost:2 U
+Types:Creature Human Artificer
+PT:2/3
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Artifact | ChangeNum$ 1 | Reveal$ True | ConditionPresent$ Assassin.YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBTop
+SVar:DBTop:DB$ ChangeZone | Origin$ Library | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Artifact | ChangeNum$ 1 | Reveal$ True | ConditionPresent$ Assassin.YouCtrl | ConditionCompare$ EQ0
+Oracle:Vigilance\nWhen this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that card into your hand if you control an Assassin. Otherwise, put that card on top of your library.

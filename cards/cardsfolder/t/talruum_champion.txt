@@ -1,0 +1,10 @@
+Name:Talruum Champion
+ManaCost:4 R
+Types:Creature Minotaur
+PT:3/3
+K:First Strike
+T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | TriggerZones$ Battlefield | Execute$ TrigDebuff | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature loses first strike until end of turn.
+SVar:TrigDebuff:DB$ Debuff | Defined$ TriggeredAttacker | Keywords$ First Strike
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDebuffB | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature loses first strike until end of turn.
+SVar:TrigDebuffB:DB$ Debuff | Defined$ TriggeredBlocker | Keywords$ First Strike
+Oracle:First strike\nWhenever this creature blocks or becomes blocked by a creature, that creature loses first strike until end of turn.

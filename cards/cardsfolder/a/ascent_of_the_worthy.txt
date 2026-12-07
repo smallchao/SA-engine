@@ -1,0 +1,12 @@
+Name:Ascent of the Worthy
+ManaCost:1 W B
+Types:Enchantment Saga
+K:Chapter:3:DBChoose,DBChoose,DBReturn
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Mandatory$ True | SubAbility$ DBEffect | SpellDescription$ Choose a creature you control. Until your next turn, all damage that would be dealt to creatures you control is dealt to that creature instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ ChosenCard | ReplacementEffects$ RRedirect | Duration$ UntilYourNextTurn
+SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Creature.YouCtrl+!IsRemembered | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt to creatures you control is dealt to the chosen creature instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Remembered | VarType$ Card
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ FLYING | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Return target creature card from your graveyard to the battlefield with a flying counter on it. That creature is an Angel Warrior in addition to its other types.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Types$ Angel,Warrior | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Choose a creature you control. Until your next turn, all damage that would be dealt to creatures you control is dealt to that creature instead.\nIII — Return target creature card from your graveyard to the battlefield with a flying counter on it. That creature is an Angel Warrior in addition to its other types.

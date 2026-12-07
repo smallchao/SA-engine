@@ -1,0 +1,10 @@
+Name:17-Year Cicadas
+ManaCost:7 W
+Types:Sorcery
+K:Suspend:17:0
+A:SP$ Token | TokenAmount$ 10 | TokenScript$ w_1_1_insect_flying | SubAbility$ DBExile | SpellDescription$ Create ten 1/1 white Insect creature tokens with flying. Exile 17-Year Cicadas with seventeen time counters on it.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 17
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Exile | IsPresent$ Card.Self+suspended | Execute$ TrigRemove | TriggerDescription$ Whenever you cast a spell, if this card is suspended, remove a time counter from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+Oracle:Create ten 1/1 white Insect creature tokens with flying. Exile 17-Year Cicadas with seventeen time counters on it.\nSuspend 17 — {0} (Rather than cast this card from your hand, you may pay {0} and exile it with seventeen time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nWhenever you cast a spell, if this card is suspended, remove a time counter from it.

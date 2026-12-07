@@ -1,0 +1,10 @@
+Name:Stadium Tidalmage
+ManaCost:2 U R
+Types:Creature Djinn Sorcerer
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLoot | TriggerDescription$ Whenever this creature enters or attacks, you may draw a card. If you do, discard a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLoot | TriggerDescription$ Whenever this creature enters or attacks, you may draw a card. If you do, discard a card.
+SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ 1 | Optional$ True | RememberDrawn$ True | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever this creature enters or attacks, you may draw a card. If you do, discard a card.

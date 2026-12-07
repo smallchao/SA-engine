@@ -1,0 +1,10 @@
+Name:Paladin Elizabeth Taggerdy
+ManaCost:1 R W
+Types:Legendary Creature Human Knight
+PT:3/2
+T:Mode$ AttackersDeclared | ValidAttackers$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE3 | Execute$ TrigDraw | TriggerDescription$ Battalion — Whenever Paladin Elizabeth Taggerdy and at least two other creatures attack, draw a card, then you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is Paladin Elizabeth Taggerdy's power.
+SVar:Y:Count$Valid Creature.attacking
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.cmcLEX | ChangeNum$ 1 | Tapped$ True | Attacking$ True
+SVar:X:Count$CardPower
+Oracle:Battalion — Whenever Paladin Elizabeth Taggerdy and at least two other creatures attack, draw a card, then you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is Paladin Elizabeth Taggerdy's power.

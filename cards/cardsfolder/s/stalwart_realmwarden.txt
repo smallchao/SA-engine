@@ -1,0 +1,12 @@
+Name:Stalwart Realmwarden
+ManaCost:1 W W
+Types:Creature Human Soldier
+PT:2/2
+K:First Strike
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTax | TriggerDescription$ When Stalwart Realmwarden enters, the next noncreature spell target opponent casts costs {2} more to cast.
+SVar:TrigTax:DB$ Effect | ValidTgts$ Opponent | RememberObjects$ Targeted | StaticAbilities$ STTax | Triggers$ TrigCast | Duration$ Permanent
+SVar:STTax:Mode$ RaiseCost | ValidCard$ Card.nonCreature | Type$ Spell | Activator$ Player.IsRemembered | Amount$ 2
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ Player.IsRemembered | TriggerZones$ Command | Execute$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:First strike, Lifelink\nWhen Stalwart Realmwarden enters, the next noncreature spell target opponent casts costs {2} more to cast.

@@ -1,0 +1,12 @@
+Name:Deadpool, Trading Card
+ManaCost:2 B R
+Types:Legendary Creature Mutant Mercenary Hero
+PT:5/3
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | Optional$ True | ReplaceWith$ ETBSwap | Description$ As Deadpool enters, you may exchange his text box and another creature's.
+SVar:ETBSwap:DB$ ChooseCard | Choices$ Creature.Other | RememberChosen$ True | SubAbility$ DBSwapText
+SVar:DBSwapText:DB$ ExchangeTextBox | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of your upkeep, you lose 3 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ You | LifeAmount$ 3
+A:AB$ Draw | Cost$ 3 Sac<1/CARDNAME> | Defined$ Player.Other | NumCards$ 1 | SpellDescription$ Each other player draws a card.
+Oracle:As Deadpool enters, you may exchange his text box and another creature's.\nAt the beginning of your upkeep, you lose 3 life.\n{3}, Sacrifice this creature: Each other player draws a card.

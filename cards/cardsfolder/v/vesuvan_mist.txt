@@ -1,0 +1,11 @@
+Name:Vesuvan Mist
+ManaCost:1 U
+Types:Instant
+K:Kicker:1 B
+A:SP$ ChangeZone | ValidTgts$ Permanent.nonToken+nonLand | TgtPrompt$ Select target nontoken, nonland permanent | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBConjure | SpellDescription$ Return target nontoken, nonland permanent to its owner's hand. If this spell was kicked, conjure a duplicate of that card into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Remembered | Zone$ Hand | RememberMade$ True | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ EQ1 | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STAnyMana | Duration$ Permanent | ConditionCheckSVar$ Kicked | ConditionSVarCompare$ EQ1 | SubAbility$ DBCleanup
+SVar:STAnyMana:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Kicked:Count$Kicked.1.0
+Oracle:Kicker {1}{B}\nReturn target nontoken, nonland permanent to its owner's hand. If this spell was kicked, conjure a duplicate of that card into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."

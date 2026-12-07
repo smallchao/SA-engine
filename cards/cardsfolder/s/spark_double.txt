@@ -1,0 +1,9 @@
+Name:Spark Double
+ManaCost:3 U
+Types:Creature Illusion
+PT:0/0
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | Optional$ True | ReplaceWith$ DBClone | ReplacementResult$ Updated | Description$ You may have this creature enter as a copy of a creature or planeswalker you control, except it enters with an additional +1/+1 counter on it if it's a creature, it enters with an additional loyalty counter on it if it's a planeswalker, and it isn't legendary.
+SVar:DBClone:DB$ Clone | Choices$ Creature.YouCtrl,Planeswalker.YouCtrl | NonLegendary$ True | SubAbility$ DBPlus
+SVar:DBPlus:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ P1P1 | CounterNum$ 1 | ConditionPresent$ Creature.Self | SubAbility$ DBLoy
+SVar:DBLoy:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ LOYALTY | CounterNum$ 1 | ConditionPresent$ Planeswalker.Self
+Oracle:You may have this creature enter as a copy of a creature or planeswalker you control, except it enters with an additional +1/+1 counter on it if it's a creature, it enters with an additional loyalty counter on it if it's a planeswalker, and it isn't legendary.

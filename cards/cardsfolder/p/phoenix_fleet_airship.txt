@@ -1,0 +1,12 @@
+Name:Phoenix Fleet Airship
+ManaCost:2 B B
+Types:Artifact Vehicle
+PT:4/4
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigCopy | TriggerDescription$ At the beginning of your end step, if you sacrificed a permanent this turn, create a token that's a copy of this Vehicle.
+SVar:TrigCopy:DB$ CopyPermanent | Defined$ Self
+SVar:X:PlayerCountPropertyYou$SacrificedThisTurn Permanent
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ Creature | CheckSVar$ Y | SVarCompare$ GE8 | Description$ As long as you control eight or more permanents named Phoenix Fleet Airship, this Vehicle is an artifact creature.
+SVar:Y:Count$Valid Permanent.YouCtrl+namedPhoenix Fleet Airship
+K:Crew:1
+Oracle:Flying\nAt the beginning of your end step, if you sacrificed a permanent this turn, create a token that's a copy of this Vehicle.\nAs long as you control eight or more permanents named Phoenix Fleet Airship, this Vehicle is an artifact creature.\nCrew 1

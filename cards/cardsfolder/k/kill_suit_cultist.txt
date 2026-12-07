@@ -1,0 +1,10 @@
+Name:Kill-Suit Cultist
+ManaCost:R
+Types:Creature Goblin Berserker
+PT:1/1
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ This creature attacks each combat if able.
+A:AB$ Effect | Cost$ B Sac<1/CARDNAME> | ValidTgts$ Creature | TgtPrompt$ Select target creature | ReplacementEffects$ RDestroy | RememberObjects$ Targeted | SpellDescription$ The next time damage would be dealt to target creature this turn, destroy that creature instead.
+SVar:RDestroy:Event$ DamageDone | ValidTarget$ Card.IsRemembered | ReplaceWith$ DBDestroy | Description$ The next time damage would be dealt to target creature this turn, destroy that creature instead.
+SVar:DBDestroy:DB$ Destroy | Defined$ ReplacedTarget | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:This creature attacks each combat if able.\n{B}, Sacrifice this creature: The next time damage would be dealt to target creature this turn, destroy that creature instead.

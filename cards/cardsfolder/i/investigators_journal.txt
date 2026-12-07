@@ -1,0 +1,9 @@
+Name:Investigator's Journal
+ManaCost:2
+Types:Artifact Book Clue
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | Description$ This artifact enters with a number of suspect counters on it equal to the greatest number of creatures a player controls.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ SUSPECT | CounterNum$ X | ETB$ True
+SVar:X:PlayerCountPlayers$HighestValidBattlefield Creature
+A:AB$ Draw | Cost$ 2 T SubCounter<1/SUSPECT> | NumCards$ 1 | SpellDescription$ Draw a card.
+A:AB$ Draw | Cost$ 2 Sac<1/CARDNAME> | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:This artifact enters with a number of suspect counters on it equal to the greatest number of creatures a player controls.\n{2}, {T}, Remove a suspect counter from this artifact: Draw a card.\n{2}, Sacrifice this artifact: Draw a card.

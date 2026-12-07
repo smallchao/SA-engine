@@ -1,0 +1,9 @@
+Name:Banish into Fable
+ManaCost:4 W U
+Types:Instant
+T:Mode$ SpellCast | ValidCard$ Card.Self+wasCastFromHand | TriggerZones$ Stack | Execute$ TrigCopy | TriggerDescription$ When you cast this spell from your hand, copy it if you control an artifact, then copy it if you control an enchantment. You may choose new targets for the copies.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | IsPresent$ Artifact.YouCtrl | SubAbility$ DBCopy2
+SVar:DBCopy2:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | IsPresent$ Enchantment.YouCtrl
+A:SP$ ChangeZone | ValidTgts$ Permanent.nonLand | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBToken | SpellDescription$ Return target nonland permanent to its owner's hand. You create a 2/2 white Knight creature token with vigilance.
+SVar:DBToken:DB$ Token | TokenScript$ w_2_2_knight_vigilance | TokenOwner$ You
+Oracle:When you cast this spell from your hand, copy it if you control an artifact, then copy it if you control an enchantment. You may choose new targets for the copies.\nReturn target nonland permanent to its owner's hand. You create a 2/2 white Knight creature token with vigilance.

@@ -1,0 +1,8 @@
+Name:Elven Farsight
+ManaCost:G
+Types:Sorcery
+A:SP$ Scry | ScryNum$ 3 | SubAbility$ DBReveal | SpellDescription$ Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card.
+SVar:DBReveal:DB$ PeekAndReveal | PeekAmount$ 1 | RememberRevealed$ True | RevealOptional$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Scry 3, then you may reveal the top card of your library. If a creature card is revealed this way, draw a card.

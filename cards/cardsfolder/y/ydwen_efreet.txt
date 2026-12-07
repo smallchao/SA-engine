@@ -1,0 +1,9 @@
+Name:Ydwen Efreet
+ManaCost:R R R
+Types:Creature Efreet
+PT:3/6
+T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ Whenever this creature blocks, flip a coin. If you lose the flip, remove this creature from combat and it can't block this turn. Creatures it was blocking that had become blocked by only this creature this combat become unblocked.
+SVar:TrigFlip:DB$ FlipCoin | Defined$ You | LoseSubAbility$ DBLose
+SVar:DBLose:DB$ RemoveFromCombat | Defined$ Self | UnblockCreaturesBlockedOnlyBy$ Self | SubAbility$ DBNoBlock
+SVar:DBNoBlock:DB$ Pump | Defined$ Self | KW$ HIDDEN CARDNAME can't block.
+Oracle:Whenever this creature blocks, flip a coin. If you lose the flip, remove this creature from combat and it can't block this turn. Creatures it was blocking that had become blocked by only this creature this combat become unblocked.

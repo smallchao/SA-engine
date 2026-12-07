@@ -1,0 +1,9 @@
+Name:Invader Parasite
+ManaCost:3 R R
+Types:Creature Phyrexian Insect
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigImprint | TriggerDescription$ Imprint — When this creature enters, exile target land.
+SVar:TrigImprint:DB$ ChangeZone | ValidTgts$ Land | TgtPrompt$ Select target land | Origin$ Battlefield | Destination$ Exile | Imprint$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.OppCtrl+sharesNameWith Imprinted | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.
+SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredCardController | NumDmg$ 2
+Oracle:Imprint — When this creature enters, exile target land.\nWhenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.

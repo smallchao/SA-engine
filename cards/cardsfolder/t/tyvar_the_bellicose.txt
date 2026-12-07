@@ -1,0 +1,11 @@
+Name:Tyvar the Bellicose
+ManaCost:2 B G
+Types:Legendary Creature Elf Warrior
+PT:5/4
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Elf.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDT | TriggerDescription$ Whenever one or more Elves you control attack, they gain deathtouch until end of turn.
+SVar:TrigDT:DB$ Pump | Defined$ TriggeredAttackers | KW$ Deathtouch
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddTrigger$ TrigMana | Description$ Each creature you control has "Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn."
+SVar:TrigMana:Mode$ AbilityResolves | ValidSpellAbility$ SpellAbility.ManaAbility | ValidSource$ Card.Self | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ DBManaCounter | TriggerDescription$ Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn.
+SVar:DBManaCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:TriggeredSpellAbility$AmountManaProduced
+Oracle:Whenever one or more Elves you control attack, they gain deathtouch until end of turn.\nEach creature you control has "Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn."

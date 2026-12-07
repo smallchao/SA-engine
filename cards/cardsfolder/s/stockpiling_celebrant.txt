@@ -1,0 +1,9 @@
+Name:Stockpiling Celebrant
+ManaCost:2 W
+Types:Creature Dwarf Knight
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigBounce | TriggerDescription$ When this creature enters, you may return another target nonland permanent you control to its owner's hand. If you do, scry 2.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+YouCtrl+Other | TgtPrompt$ Select another target nonland permanent you control | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBScry
+SVar:DBScry:DB$ Scry | ScryNum$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may return another target nonland permanent you control to its owner's hand. If you do, scry 2.

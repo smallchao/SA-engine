@@ -1,0 +1,13 @@
+Name:Bast, Panther Goddess
+ManaCost:2 G W
+Types:Legendary Creature Cat God
+PT:4/4
+K:Reach
+K:Trample
+K:Indestructible
+S:Mode$ CantAttack | ValidCard$ Card.Self | IsPresent$ Creature.YouCtrl | PresentCompare$ LT3 | Description$ Bast can't attack or block unless you control three or more creatures.
+S:Mode$ CantBlockBy | ValidBlocker$ Card.Self | IsPresent$ Creature.YouCtrl | PresentCompare$ LT3 | Secondary$ True | Description$ Bast can't attack or block unless you control three or more creatures.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you attack, target attacking creature gets +X/+X until end of turn, where X is the number of creatures you control.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Creature.YouCtrl
+Oracle:Reach, trample, indestructible\nBast can't attack or block unless you control three or more creatures.\nWhenever you attack, target attacking creature gets +X/+X until end of turn, where X is the number of creatures you control.

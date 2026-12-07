@@ -1,0 +1,10 @@
+Name:Overflow Submatrix
+ManaCost:2 B
+Types:Artifact Creature Borg
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.Artifact+YouOwn | AffectedZone$ Graveyard | MayPlay$ True | MayPlayLimit$ 1 | Condition$ PlayerTurn | Description$ Once during each of your turns, you may cast an artifact creature spell from your graveyard. If you cast a spell this way, that artifact creature enters with a finality counter on it.
+T:Mode$ SpellCast | ValidCard$ Card | ValidSA$ Spell.MayPlaySource | Static$ True | Execute$ ReplEffAddCounter | TriggerZones$ Stack,Battlefield,Graveyard
+SVar:ReplEffAddCounter:DB$ Effect | ReplacementEffects$ EntersWithCounter | RememberObjects$ TriggeredCard | ExileOnMoved$ Stack
+SVar:EntersWithCounter:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ ETBAddCounter | ReplacementResult$ Updated | Description$ That creature enters with a finality counter on it.
+SVar:ETBAddCounter:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1 | ETB$ True
+Oracle:Once during each of your turns, you may cast an artifact creature spell from your graveyard. If you cast a spell this way, that artifact creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

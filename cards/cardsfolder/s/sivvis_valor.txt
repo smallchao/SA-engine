@@ -1,0 +1,8 @@
+Name:Sivvi's Valor
+ManaCost:2 W
+Types:Instant
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ tapXType<1/Creature> | IsPresent$ Plains.YouCtrl | Description$ If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.
+A:SP$ Effect | ValidTgts$ Creature | RememberObjects$ Targeted | ReplacementEffects$ RRedirect | SpellDescription$ All damage that would be dealt to target creature this turn is dealt to you instead.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ Card.IsRemembered | ReplaceWith$ DBRedirect | Description$ All damage that would be dealt to target creature this turn is dealt to you instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ You
+Oracle:If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead.

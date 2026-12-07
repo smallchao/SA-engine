@@ -1,0 +1,11 @@
+Name:Gruesome Encore
+ManaCost:2 B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Creature.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in an opponent's graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Keywords$ Haste | Replacements$ REExile | Duration$ Permanent | SubAbility$ DBDelay
+SVar:REExile:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard,Hand,Library | ReplaceWith$ DBExile | Description$ If that creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigExile | TriggerDescription$ Exile it at the beginning of the next end step. | SubAbility$ DBCleanup
+SVar:TrigExile:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else.

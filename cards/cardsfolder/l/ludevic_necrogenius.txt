@@ -1,0 +1,22 @@
+Name:Ludevic, Necrogenius
+ManaCost:U B
+Types:Legendary Creature Human Wizard
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever Ludevic enters or attacks, mill a card.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | Secondary$ True | TriggerDescription$ Whenever Ludevic enters or attacks, mill a card.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1
+A:AB$ SetState | Cost$ X U U B B ExileFromGrave<X/Creature> | XMin$ 1 | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform Ludevic. X can't be 0. Activate only as a sorcery.
+SVar:X:Count$xPaid
+AlternateMode:DoubleFaced
+Oracle:Whenever Ludevic enters or attacks, mill a card.\n{X}{U}{U}{B}{B}, Exile X creature cards from your graveyard: Transform Ludevic. X can't be 0. Activate only as a sorcery.
+ALTERNATE
+Name:Olag, Ludevic's Hubris
+ManaCost:no cost
+Types:Legendary Creature Zombie
+Colors:blue,black
+PT:4/4
+R:Event$ Transform | ValidCard$ Card.Self | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBClone | Description$ As this creature transforms into Olag, Ludevic's Hubris, it becomes a copy of a creature card exiled with it, except its name is Olag, Ludevic's Hubris, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on Olag equal to the number of creature cards exiled with it.
+SVar:DBClone:DB$ Clone | Choices$ Creature.ExiledWithSource | ChoiceZone$ Exile | KeepName$ True | SetPower$ 4 | SetToughness$ 4 | AddTypes$ Legendary & Zombie | AddColors$ Blue,Black | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Y
+SVar:Y:Count$ValidExile Creature.ExiledWithSource
+Oracle:As this creature transforms into Olag, Ludevic's Hubris, it becomes a copy of a creature card exiled with it, except its name is Olag, Ludevic's Hubris, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on Olag equal to the number of creature cards exiled with it.

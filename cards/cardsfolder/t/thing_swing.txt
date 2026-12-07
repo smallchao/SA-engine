@@ -1,0 +1,8 @@
+Name:Thing Swing
+ManaCost:3 G
+Types:Instant
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 2 | ValidTarget$ Hero.YouCtrl | EffectZone$ All | Description$ This spell costs {2} less to cast if it targets a Hero you control.
+A:SP$ DealDamage | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | TargetUnique$ True | NumDmg$ 0 | SubAbility$ DBDamage | SpellDescription$ Target creature you control deals damage equal to twice its power to target creature an opponent controls.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ ParentTarget | NumDmg$ X
+SVar:X:ParentTargeted$CardPower/Twice
+Oracle:This spell costs {2} less to cast if it targets a Hero you control.\nTarget creature you control deals damage equal to twice its power to target creature an opponent controls.

@@ -1,0 +1,24 @@
+Name:Hurkyl, Master Wizard
+ManaCost:1 U U
+Types:Legendary Creature Human Wizard Advisor
+PT:2/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ N | SVarCompare$ GE1 | Execute$ TrigReveal | TriggerDescription$ At the beginning of your end step, if you've cast a noncreature spell this turn, reveal the top five cards of your library. For each card type among noncreature spells you've cast this turn, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order.
+SVar:N:Count$ThisTurnCast_Card.nonCreature+YouCtrl
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ You | PeekAmount$ 5 | RememberRevealed$ True | NoPeek$ True | SubAbility$ DBArtifact
+SVar:DBArtifact:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Artifact | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CArtifact | ConditionSVarCompare$ GE1 | SubAbility$ DBBattle
+SVar:CArtifact:Count$ThisTurnCast_Card.Artifact+nonCreature+YouCtrl
+SVar:DBBattle:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Battle | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CBattle | ConditionSVarCompare$ GE1 | SubAbility$ DBEnchantment
+SVar:CBattle:Count$ThisTurnCast_Card.Battle+nonCreature+YouCtrl
+SVar:DBEnchantment:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Enchantment | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CEnchantment | ConditionSVarCompare$ GE1 | SubAbility$ DBInstant
+SVar:CEnchantment:Count$ThisTurnCast_Card.Enchantment+nonCreature+YouCtrl
+SVar:DBInstant:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Instant | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CInstant | ConditionSVarCompare$ GE1 | SubAbility$ DBKindred
+SVar:CInstant:Count$ThisTurnCast_Card.Instant+nonCreature+YouCtrl
+SVar:DBKindred:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Kindred | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CKindred | ConditionSVarCompare$ GE1 | SubAbility$ DBPlaneswalker
+SVar:CKindred:Count$ThisTurnCast_Card.Kindred+nonCreature+YouCtrl
+SVar:DBPlaneswalker:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Planeswalker | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CPlaneswalker | ConditionSVarCompare$ GE1 | SubAbility$ DBSorcery
+SVar:CPlaneswalker:Count$ThisTurnCast_Card.Planeswalker+nonCreature+YouCtrl
+SVar:DBSorcery:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered+Sorcery | ChangeNum$ 1 | Hidden$ True | Optional$ True | ConditionCheckSVar$ CSorcery | ConditionSVarCompare$ GE1 | SubAbility$ DBBottom
+SVar:CSorcery:Count$ThisTurnCast_Card.Sorcery+nonCreature+YouCtrl
+SVar:DBBottom:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:At the beginning of your end step, if you've cast a noncreature spell this turn, reveal the top five cards of your library. For each card type among noncreature spells you've cast this turn, you may put a card of that type from among the revealed cards into your hand. Put the rest on the bottom of your library in a random order.

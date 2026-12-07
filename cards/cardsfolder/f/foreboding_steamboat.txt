@@ -1,0 +1,13 @@
+Name:Foreboding Steamboat
+ManaCost:3 B B
+Types:Artifact Vehicle
+PT:5/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this Vehicle enters, each player chooses two nontoken, non-Vehicle creatures they control. Exile them until this Vehicle leaves the battlefield.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.nonToken+nonVehicle+RememberedPlayerCtrl | ChangeNum$ 2 | Hidden$ True | Chooser$ Remembered | Duration$ UntilHostLeavesPlay
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGrave | TriggerDescription$ Whenever this Vehicle attacks, put a card exiled with it into its owner's graveyard. If you do, investigate.
+SVar:TrigGrave:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.ExiledWithSource | ChangeNum$ 1 | Hidden$ True | Chooser$ You | Mandatory$ True | RememberChanged$ True | SubAbility$ DBInvestigate
+SVar:DBInvestigate:DB$ Investigate | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Crew:2
+Oracle:When this Vehicle enters, each player chooses two nontoken, non-Vehicle creatures they control. Exile them until this Vehicle leaves the battlefield.\nWhenever this Vehicle attacks, put a card exiled with it into its owner's graveyard. If you do, investigate.\nCrew 2

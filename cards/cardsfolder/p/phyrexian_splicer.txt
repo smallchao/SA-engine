@@ -1,0 +1,13 @@
+Name:Phyrexian Splicer
+ManaCost:2
+Types:Artifact
+A:AB$ Charm | Cost$ 2 T | Choices$ DBFly,DBFirst,DBTrample,DBShadow
+SVar:DBFly:DB$ Debuff | ValidTgts$ Creature.withFlying | TgtPrompt$ Select target creature with flying | Keywords$ Flying | SubAbility$ DBGainFly | SpellDescription$ Choose flying: Until end of turn, target creature with flying loses it and another target creature gains it.
+SVar:DBGainFly:DB$ Pump | ValidTgts$ Creature | TargetUnique$ True | TgtPrompt$ Select another target creature | KW$ Flying
+SVar:DBFirst:DB$ Debuff | ValidTgts$ Creature.withFirst Strike | TgtPrompt$ Select target creature with first strike | Keywords$ First Strike | SubAbility$ DBGainFirst | SpellDescription$ Choose first strike: Until end of turn, target creature with first strike loses it and another target creature gains it.
+SVar:DBGainFirst:DB$ Pump | ValidTgts$ Creature | TargetUnique$ True | TgtPrompt$ Select another target creature | KW$ First Strike
+SVar:DBTrample:DB$ Debuff | ValidTgts$ Creature.withTrample | TgtPrompt$ Select target creature with trample | Keywords$ Trample | SubAbility$ DBGainTrample | SpellDescription$ Choose trample: Until end of turn, target creature with trample loses it and another target creature gains it.
+SVar:DBGainTrample:DB$ Pump | ValidTgts$ Creature | TargetUnique$ True | TgtPrompt$ Select another target creature | KW$ Trample
+SVar:DBShadow:DB$ Debuff | ValidTgts$ Creature.withShadow | TgtPrompt$ Select target creature with shadow | Keywords$ Shadow | SubAbility$ DBGainShadow | SpellDescription$ Choose shadow: Until end of turn, target creature with shadow loses it and another target creature gains it.
+SVar:DBGainShadow:DB$ Pump | ValidTgts$ Creature | TargetUnique$ True | TgtPrompt$ Select another target creature | KW$ Shadow
+Oracle:{2}, {T}, Choose flying, first strike, trample, or shadow: Until end of turn, target creature with the chosen ability loses it and another target creature gains it.

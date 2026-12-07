@@ -1,0 +1,9 @@
+Name:Zulaport Duelist
+ManaCost:U
+Types:Creature Human Rogue
+PT:1/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two cards.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumAtt$ -2 | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ TargetedController | NumCards$ 2
+Oracle:Flash\nWhen this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two cards. (They put the top two cards of their library into their graveyard.)

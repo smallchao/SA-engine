@@ -1,0 +1,10 @@
+Name:Brudiclad, Telchor Engineer
+ManaCost:4 U R
+Types:Legendary Artifact Creature Phyrexian Artificer
+PT:4/4
+S:Mode$ Continuous | Affected$ Creature.token+YouCtrl | AddKeyword$ Haste | Description$ Creature tokens you control have haste.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, create a 2/1 blue Phyrexian Myr artifact creature token. Then you may choose a token you control. If you do, each other token you control becomes a copy of that token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_2_1_a_phyrexian_myr | TokenOwner$ You | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.token+YouCtrl | Amount$ 1 | Mandatory$ False | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Clone | Defined$ Valid Permanent.token+YouCtrl+nonChosenCard | CloneTarget$ ChosenCard
+Oracle:Creature tokens you control have haste.\nAt the beginning of combat on your turn, create a 2/1 blue Phyrexian Myr artifact creature token. Then you may choose a token you control. If you do, each other token you control becomes a copy of that token.

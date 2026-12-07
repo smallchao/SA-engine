@@ -1,0 +1,8 @@
+Name:Eden, Seat of the Sanctum
+ManaCost:no cost
+Types:Land Town
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mill | Cost$ 5 T | Defined$ You | NumCards$ 2 | SubAbility$ DBSac | SpellDescription$ Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.
+SVar:DBSac:AB$ ImmediateTrigger | Cost$ Sac<1/CARDNAME> | Execute$ TrigReturn | TriggerDescription$ When you do, return another target permanent card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Permanent.Other+YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select another target permanent card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:{T}: Add {C}.\n{5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.

@@ -1,0 +1,11 @@
+Name:Evelyn, the Covetous
+ManaCost:2 UB B BR
+Types:Legendary Creature Vampire Rogue
+PT:2/5
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Vampire.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Evelyn or another Vampire you control enters, exile the top card of each player's library with a collection counter on it.
+SVar:TrigExile:DB$ Dig | Defined$ Player | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBPutCounter
+SVar:DBPutCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ COLLECTION | CounterNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | MayPlayIgnoreColor$ True | Affected$ Card.counters_GE1_COLLECTION+ExiledByYou | AffectedZone$ Exile | Description$ Once each turn, you may play a card from exile with a collection counter on it if it was exiled by an ability you controlled, and you may spend mana as though it were mana of any color to cast it.
+Oracle:Flash\nWhenever Evelyn or another Vampire you control enters, exile the top card of each player's library with a collection counter on it.\nOnce each turn, you may play a card from exile with a collection counter on it if it was exiled by an ability you controlled, and you may spend mana as though it were mana of any color to cast it.

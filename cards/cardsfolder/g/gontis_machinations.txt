@@ -1,0 +1,8 @@
+Name:Gonti's Machinations
+ManaCost:B
+Types:Enchantment
+T:Mode$ LifeLost | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield | Execute$ TrigEnergy | TriggerDescription$ Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)
+SVar:TrigEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 1
+A:AB$ LoseLife | Cost$ PayEnergy<2> Sac<1/CARDNAME> | Defined$ Player.Opponent | LifeAmount$ 3 | SubAbility$ DBGain | SpellDescription$ Each opponent loses 3 life. You gain life equal to the life lost this way.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ AFLifeLost
+Oracle:Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)\nPay {E}{E}, Sacrifice this enchantment: Each opponent loses 3 life. You gain life equal to the life lost this way.

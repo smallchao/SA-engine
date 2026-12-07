@@ -1,0 +1,10 @@
+Name:Marcus, Mutant Mayor
+ManaCost:3 G U
+Types:Legendary Creature Mutant Advisor
+PT:4/4
+K:Vigilance
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ Whenever a creature you control deals combat damage to a player, draw a card if that creature has a +1/+1 counter on it. If it doesn't, put a +1/+1 counter on it.
+SVar:TrigBranch:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ TriggeredSource | ConditionPresent$ Card.counters_GE1_P1P1 | ConditionCompare$ GE1 | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ TriggeredSource | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ TriggeredSource | ConditionPresent$ Card.counters_EQ0_P1P1 | ConditionCompare$ GE1
+Oracle:Vigilance, trample\nWhenever a creature you control deals combat damage to a player, draw a card if that creature has a +1/+1 counter on it. If it doesn't, put a +1/+1 counter on it.

@@ -1,0 +1,12 @@
+Name:U.S.S. Prometheus, Prototype
+ManaCost:5
+Types:Legendary Artifact Spacecraft
+PT:6/6
+K:Station:4
+S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Card.counters_GE4_CHARGE | AddType$ Creature | AddKeyword$ Flying | Description$ STATION 4+ Flying
+K:Station:8
+S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Card.counters_GE8_CHARGE | AddTrigger$ ProTrig | Description$ STATION 8+ Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+SVar:ProTrig:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ ProDamage | TriggerDescription$ Multivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.
+SVar:ProDamage:DB$ DamageAll | ValidPlayers$ OppNonTriggeredTarget | NumDmg$ ProX
+SVar:ProX:TriggerCount$DamageAmount
+Oracle:Station\nSTATION 4+\nFlying\nSTATION 8+\nMultivector Assault Mode — Whenever U.S.S. Prometheus deals combat damage to an opponent, it deals that much damage to each other opponent.

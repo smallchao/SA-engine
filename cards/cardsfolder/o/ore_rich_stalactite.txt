@@ -1,0 +1,16 @@
+Name:Ore-Rich Stalactite
+ManaCost:1 R
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ R | RestrictValid$ Spell.Instant,Spell.Sorcery | SpellDescription$ Add {R}. Spend this mana only to cast an instant or sorcery spell.
+K:Craft:3 R R:Instant.Red,Sorcery.Red:4:4+
+AlternateMode:DoubleFaced
+Oracle:{T}: Add {R}. Spend this mana only to cast an instant or sorcery spell.\nCraft with four or more red instant and/or sorcery cards {3}{R}{R} ({3}{R}{R}, Exile this artifact, Exile the four or more from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Cosmium Catalyst
+ManaCost:no cost
+Types:Artifact
+Colors:red
+A:AB$ ChooseCard | Cost$ 1 R T | Defined$ You | Choices$ Card.ExiledWithSource | Amount$ 1 | AtRandom$ True | RememberChosen$ True | SubAbility$ DBCast | SpellDescription$ Choose an exiled card used to craft this artifact at random. You may cast that card without paying its mana cost.
+SVar:DBCast:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}{R}, {T}: Choose an exiled card used to craft this artifact at random. You may cast that card without paying its mana cost.

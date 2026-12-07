@@ -1,0 +1,10 @@
+Name:Polis Crusher
+ManaCost:2 R G
+Types:Creature Cyclops
+PT:4/4
+K:Trample
+K:Protection:Enchantment:Protection from enchantments
+A:AB$ PutCounter | Cost$ 4 R G | Monstrosity$ 3 | SpellDescription$ Monstrosity 3.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | IsPresent$ Card.Self+IsMonstrous | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ Whenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Enchantment.ControlledBy TriggeredTarget | TgtPrompt$ Select target enchantment that player controls
+Oracle:Trample, protection from enchantments\n{4}{R}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.

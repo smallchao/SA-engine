@@ -1,0 +1,10 @@
+Name:Aven Mimeomancer
+ManaCost:1 W U
+Types:Creature Bird Wizard
+PT:3/1
+K:Flying
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigFeather | TriggerDescription$ At the beginning of your upkeep, you may put a feather counter on target creature. If you do, that creature has base power and toughness 3/1 and has flying for as long as it has a feather counter on it.
+SVar:TrigFeather:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ FEATHER | CounterNum$ 1 | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ ST31 | Duration$ Permanent
+SVar:ST31:Mode$ Continuous | Affected$ Creature.IsRemembered+counters_GE1_FEATHER | SetPower$ 3 | SetToughness$ 1 | AddKeyword$ Flying | EffectZone$ Command | Description$ That creature has base power and toughness 3/1 and has flying for as long as it has a feather counter on it.
+Oracle:Flying\nAt the beginning of your upkeep, you may put a feather counter on target creature. If you do, that creature has base power and toughness 3/1 and has flying for as long as it has a feather counter on it.

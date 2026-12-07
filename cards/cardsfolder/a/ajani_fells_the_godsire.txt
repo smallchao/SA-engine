@@ -1,0 +1,9 @@
+Name:Ajani Fells the Godsire
+ManaCost:3 W W
+Types:Enchantment Saga
+K:Chapter:3:DBExile,DBCat,DBPump
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl+powerGE3 | TgtPrompt$ Select target creature an opponent controls with power 3 or greater | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target creature an opponent controls with power 3 or greater.
+SVar:DBCat:DB$ Token | TokenAmount$ 1 | TokenScript$ w_2_1_cat_warrior | TokenOwner$ You | SubAbility$ DBCounter | SpellDescription$ Create a 2/1 white Cat Warrior creature token, then put a vigilance counter on a creature you control.
+SVar:DBCounter:DB$ PutCounter | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose a creature you control | CounterType$ Vigilance | CounterNum$ 1
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ Double Strike | SpellDescription$ Target creature you control gains double strike until end of turn.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile target creature an opponent controls with power 3 or greater.\nII — Create a 2/1 white Cat Warrior creature token, then put a vigilance counter on a creature you control.\nIII — Target creature you control gains double strike until end of turn.

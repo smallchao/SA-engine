@@ -1,0 +1,9 @@
+Name:Time Sidewalk
+ManaCost:4 U U U U
+Types:Sorcery
+A:SP$ AddTurn | NumTurns$ 1 | SpellDescription$ Take an extra turn after this one.
+K:MayEffectFromOpeningHand:OpeningExile
+SVar:OpeningExile:DB$ ChangeZone | Defined$ Self | Origin$ Hand | Destination$ Exile | SubAbility$ DBMakeWalks
+SVar:DBMakeWalks:DB$ MakeCard | Name$ Time Walk | Amount$ 4 | Zone$ Library | TokenCard$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+Oracle:Take an extra turn after this one.\nIf this card is in your opening hand, you may exile it. If you do, create four Time Walk token cards and shuffle them into your deck.

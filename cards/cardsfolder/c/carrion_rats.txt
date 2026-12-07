@@ -1,0 +1,9 @@
+Name:Carrion Rats
+ManaCost:B
+Types:Creature Rat
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ Whenever this creature attacks or blocks, any player may exile a card from their graveyard. If a player does, this creature assigns no combat damage this turn.
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigEffect | Secondary$ True | TriggerDescription$ Whenever this creature attacks or blocks, any player may exile a card from their graveyard. If a player does, this creature assigns no combat damage this turn.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STNoDmg | UnlessCost$ ExileFromGrave<1/Card> | UnlessPayer$ Player | UnlessSwitched$ True
+SVar:STNoDmg:Mode$ AssignNoCombatDamage | ValidCard$ Card.EffectSource | Description$ This creature assigns no combat damage this turn.
+Oracle:Whenever this creature attacks or blocks, any player may exile a card from their graveyard. If a player does, this creature assigns no combat damage this turn.

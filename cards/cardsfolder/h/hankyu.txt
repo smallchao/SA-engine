@@ -1,0 +1,9 @@
+Name:Hankyu
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddAbility$ ABAim & ABShoot | Description$ Equipped creature has "{T}: Put an aim counter on Hankyu" and "{T}, Remove all aim counters from Hankyu: This creature deals damage to any target equal to the number of aim counters removed this way."
+SVar:ABAim:AB$ PutCounter | Cost$ T | Defined$ OriginalHost | CounterType$ AIM | CounterNum$ 1 | SpellDescription$ Put an aim counter on Hankyu.
+SVar:ABShoot:AB$ DealDamage | Cost$ T SubCounter<All/AIM/OriginalHost/Hankyu> | ValidTgts$ Any | NumDmg$ Z | SpellDescription$ This creature deals damage to any target equal to the number of aim counters removed this way.
+SVar:Z:SVar$CostCountersRemoved
+K:Equip:4
+Oracle:Equipped creature has "{T}: Put an aim counter on Hankyu" and "{T}, Remove all aim counters from Hankyu: This creature deals damage to any target equal to the number of aim counters removed this way."\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)

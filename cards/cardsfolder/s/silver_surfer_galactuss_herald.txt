@@ -1,0 +1,11 @@
+Name:Silver Surfer, Galactus's Herald
+ManaCost:5
+Types:Legendary Creature Alien Hero
+PT:4/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ When CARDNAME enters, you may search your library for a card named Galactus, Devourer of Worlds, reveal it, put it into your hand, then shuffle.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.namedGalactus\, Devourer of Worlds | ChangeNum$ 1 | Reveal$ True | Shuffle$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigForce | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, until the end of your next turn, target creature attacks that player each combat if able.
+SVar:TrigForce:DB$ Effect | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted & TriggeredTarget | StaticAbilities$ STAttack | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Battlefield
+SVar:STAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Remembered | Description$ Target creature attacks that player each combat if able.
+Oracle:Flying\nWhen Silver Surfer enters, you may search your library for a card named Galactus, Devourer of Worlds, reveal it, put it into your hand, then shuffle.\nWhenever Silver Surfer deals combat damage to a player, until the end of your next turn, target creature attacks that player each combat if able.

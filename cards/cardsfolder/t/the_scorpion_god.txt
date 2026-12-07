@@ -1,0 +1,12 @@
+Name:The Scorpion God
+ManaCost:3 B R
+Types:Legendary Creature God
+PT:6/5
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.HasCounters | TriggerZones$ Battlefield | CheckSVar$ M | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ Whenever a creature with a -1/-1 counter on it dies, draw a card.
+SVar:M:TriggeredCard$CardCounters.M1M1
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ PutCounter | Cost$ 1 B R | ValidTgts$ Creature.Other | CounterType$ M1M1 | CounterNum$ 1 | SpellDescription$ Put a -1/-1 counter on another target creature.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDelay | TriggerDescription$ When The Scorpion God dies, return it to its owner's hand at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ TriggeredNewCardLKICopy | TriggerDescription$ Return The Scorpion God to its owner's hand at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Graveyard | Destination$ Hand
+Oracle:Whenever a creature with a -1/-1 counter on it dies, draw a card.\n{1}{B}{R}: Put a -1/-1 counter on another target creature.\nWhen The Scorpion God dies, return it to its owner's hand at the beginning of the next end step.

@@ -1,0 +1,12 @@
+Name:Doomsday Excruciator
+ManaCost:B B B B B B
+Types:Creature Demon
+PT:6/6
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigRepeat | TriggerDescription$ When this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ Player.IsRemembered | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | FaceDown$ True
+SVar:X:PlayerCountRemembered$CardsInLibrary/Minus.6
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your upkeep, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying\nWhen this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down.\nAt the beginning of your upkeep, draw a card.

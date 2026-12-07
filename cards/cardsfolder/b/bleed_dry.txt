@@ -1,0 +1,8 @@
+Name:Bleed Dry
+ManaCost:2 B B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -13 | NumDef$ -13 | SubAbility$ DBEffect | SpellDescription$ Target creature gets -13/-13 until end of turn. If that creature would die this turn, exile it instead.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RExile | Duration$ UntilEndOfTurn
+SVar:RExile:Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ ExileIt | Description$ If that creature would die this turn, exile it instead.
+SVar:ExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+Oracle:Target creature gets -13/-13 until end of turn. If that creature would die this turn, exile it instead.

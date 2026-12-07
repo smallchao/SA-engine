@@ -1,0 +1,12 @@
+Name:Leori, Sparktouched Hunter
+ManaCost:U R W
+Types:Legendary Creature Elemental Cat
+PT:3/3
+K:Flying
+K:Vigilance
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigType | TriggerDescription$ Whenever Leori deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability. You may choose new targets for the copies.
+SVar:TrigType:DB$ ChooseType | Defined$ You | Type$ Planeswalker | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ EndOfTurn | Triggers$ TrigCopy
+SVar:TrigCopy:Mode$ SpellAbilityCast | ValidSA$ Activated.Planeswalker+ChosenType+YouCtrl | Execute$ DBCopy | TriggerDescription$ Whenever you activate an ability of a planeswalker of that type, copy that ability. You may choose new targets for the copies.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:Flying, vigilance\nWhenever Leori deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability. You may choose new targets for the copies.

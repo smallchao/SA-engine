@@ -1,0 +1,9 @@
+Name:Garna, the Bloodflame
+ManaCost:3 B R
+Types:Legendary Creature Human Warrior
+PT:3/3
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Garna enters, return to your hand all creature cards in your graveyard that were put there from anywhere this turn.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Creature.YouOwn+ThisTurnEntered_Graveyard | Origin$ Graveyard | Destination$ Hand
+S:Mode$ Continuous | Affected$ Creature.Other+YouCtrl | AddKeyword$ Haste | Description$ Other creatures you control have haste.
+Oracle:Flash\nWhen Garna enters, return to your hand all creature cards in your graveyard that were put there from anywhere this turn.\nOther creatures you control have haste.

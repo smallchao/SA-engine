@@ -1,0 +1,11 @@
+Name:Silent Hallcreeper
+ManaCost:1 U
+Types:Enchantment Creature Horror
+PT:1/1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | Description$ This creature can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever this creature deals combat damage to a player, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | Choices$ DBCounters,DBDraw,DBCopy | ChoiceRestriction$ ThisGame
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Put two +1/+1 counters on this creature.
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | SpellDescription$ Draw a card.
+SVar:DBCopy:DB$ Clone | ValidTgts$ Creature.YouCtrl+Other | TgtPrompt$ Select another target creature you control | CloneTarget$ Self | SpellDescription$ This creature becomes a copy of another target creature you control.
+Oracle:This creature can't be blocked.\nWhenever this creature deals combat damage to a player, choose one that hasn't been chosen —\n• Put two +1/+1 counters on this creature.\n• Draw a card.\n• This creature becomes a copy of another target creature you control.

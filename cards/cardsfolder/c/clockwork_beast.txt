@@ -1,0 +1,12 @@
+Name:Clockwork Beast
+ManaCost:6
+Types:Artifact Creature Beast
+PT:0/4
+K:etbCounter:P1P0:7
+T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | IsPresent$ Card.Self+attackedThisCombat,Card.Self+blockedThisCombat | Execute$ TrigRemove | TriggerDescription$ At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ P1P0 | CounterNum$ 1
+A:AB$ PutCounter | Cost$ X T | Defined$ Self | CounterType$ P1P0 | CounterNum$ Y | ActivationPhases$ Upkeep | PlayerTurn$ True | SpellDescription$ Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than seven. Activate only during your upkeep.
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/LimitMax.Room
+SVar:Room:Count$CardCounters.P1P0/Negative/Plus.7
+Oracle:This creature enters with seven +1/+0 counters on it.\nAt end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.\n{X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than seven. Activate only during your upkeep.

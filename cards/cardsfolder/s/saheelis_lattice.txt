@@ -1,0 +1,18 @@
+Name:Saheeli's Lattice
+ManaCost:1 R
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this artifact enters, you may discard a card. If you do, draw two cards.
+SVar:TrigDraw:AB$ Draw | Cost$ Discard<1/Card> | Defined$ You | NumCards$ 2
+K:Craft:4 R ExileCtrlOrGrave<X/Dinosaur/Dinosaur> XMin1
+SVar:X:Count$xPaid
+AlternateMode:DoubleFaced
+Oracle:When this artifact enters, you may discard a card. If you do, draw two cards.\nCraft with one or more Dinosaurs {4}{R} ({4}{R}, Exile this artifact, Exile one or more Dinosaurs you control and/or Dinosaur cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Mastercraft Raptor
+ManaCost:no cost
+Types:Artifact Creature Dinosaur
+Colors:red
+PT:*/4
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Mastercraft Raptor's power is equal to the total power of the exiled cards used to craft it.
+SVar:X:ExiledWithSource$CardPower
+Oracle:Mastercraft Raptor's power is equal to the total power of the exiled cards used to craft it.

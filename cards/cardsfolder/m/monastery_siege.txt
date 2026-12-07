@@ -1,0 +1,12 @@
+Name:Monastery Siege
+ManaCost:2 U
+Types:Enchantment
+K:ETBReplacement:Other:ChooseMode
+SVar:ChooseMode:DB$ GenericChoice | Defined$ You | SetChosenMode$ True | Choices$ Khans,Dragons | SpellDescription$ As this enchantment enters, choose Khans or Dragons.
+SVar:Khans:DB$ Pump | Defined$ Self | SpellDescription$ Khans — At the beginning of your draw step, draw an additional card, then discard a card.
+SVar:Dragons:DB$ Pump | Defined$ Self | SpellDescription$ Dragons — Spells your opponents cast that target you or a permanent you control cost {2} more to cast.
+T:Mode$ Phase | Phase$ Draw | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+ChosenModeKhans | Execute$ TrigDraw | TriggerDescription$ Khans — At the beginning of your draw step, draw an additional card, then discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+S:Mode$ RaiseCost | ValidCard$ Card | Type$ Spell | Activator$ Player.Opponent | ValidTarget$ You,Permanent.YouCtrl | Amount$ 2 | IsPresent$ Card.Self+ChosenModeDragons | Description$ Dragons — Spells your opponents cast that target you or a permanent you control cost {2} more to cast.
+Oracle:As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your draw step, draw an additional card, then discard a card.\n• Dragons — Spells your opponents cast that target you or a permanent you control cost {2} more to cast.

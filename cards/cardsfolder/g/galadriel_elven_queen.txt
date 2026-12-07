@@ -1,0 +1,11 @@
+Name:Galadriel, Elven-Queen
+ManaCost:2 G U
+Types:Legendary Creature Elf Noble
+PT:4/5
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE1 | Execute$ TrigVote | TriggerDescription$ Will of the council — At the beginning of combat on your turn, if another Elf entered the battlefield under your control this turn, starting with you, each player votes for dominion or guidance. If dominion gets more votes, the Ring tempts you, then you put a +1/+1 counter on your Ring-bearer. If guidance gets more votes or the vote is tied, draw a card.
+SVar:X:Count$ThisTurnEntered_Battlefield_Elf.Other+YouCtrl
+SVar:TrigVote:DB$ Vote | Defined$ Player | Choices$ DBDominion,DBGuidance | VoteTiedAbility$ DBGuidance
+SVar:DBDominion:DB$ RingTemptsYou | SubAbility$ DBCounter | SpellDescription$ Dominion
+SVar:DBCounter:DB$ PutCounterAll | ValidCards$ Creature.IsRingbearer+YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBGuidance:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Guidance
+Oracle:Will of the council — At the beginning of combat on your turn, if another Elf entered the battlefield under your control this turn, starting with you, each player votes for dominion or guidance. If dominion gets more votes, the Ring tempts you, then you put a +1/+1 counter on your Ring-bearer. If guidance gets more votes or the vote is tied, draw a card.

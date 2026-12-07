@@ -1,0 +1,9 @@
+Name:Shire Shirriff
+ManaCost:1 W
+Types:Creature Halfling Soldier
+PT:2/2
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, you may sacrifice a token. When you do, exile target creature an opponent controls until this creature leaves the battlefield.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Permanent.token/token> | Execute$ TrigExile | TriggerDescription$ When you do, exile target creature an opponent controls until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | Origin$ Battlefield | Destination$ Exile | Duration$ UntilHostLeavesPlay
+Oracle:Vigilance\nWhen this creature enters, you may sacrifice a token. When you do, exile target creature an opponent controls until this creature leaves the battlefield.

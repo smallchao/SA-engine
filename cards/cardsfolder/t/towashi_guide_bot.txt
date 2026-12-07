@@ -1,0 +1,10 @@
+Name:Towashi Guide-Bot
+ManaCost:4
+Types:Artifact Creature Construct
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this creature enters, put a +1/+1 counter on target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Draw | Cost$ 4 T | NumCards$ 1 | Defined$ You | SpellDescription$ Draw a card. This ability costs {1} less to activate for each modified creature you control.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | Activator$ You | Amount$ X | EffectZone$ Battlefield | Description$ This ability costs {1} less to activate for each modified creature you control.
+SVar:X:Count$Valid Creature.modified+YouCtrl
+Oracle:When this creature enters, put a +1/+1 counter on target creature you control.\n{4}, {T}: Draw a card. This ability costs {1} less to activate for each modified creature you control. (Equipment, Auras you control, and counters are modifications.)

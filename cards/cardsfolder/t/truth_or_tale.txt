@@ -1,0 +1,10 @@
+Name:Truth or Tale
+ManaCost:1 U
+Types:Instant
+A:SP$ PeekAndReveal | PeekAmount$ 5 | RememberRevealed$ True | SubAbility$ DBPiles | SpellDescription$ Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put a card from the chosen pile into your hand, then put all other cards revealed this way on the bottom of your library in any order.
+SVar:DBPiles:DB$ TwoPiles | Separator$ You | Chooser$ Opponent | DefinedCards$ Remembered | ChosenPile$ DBChooseOne | UnchosenPile$ DBBottom | SubAbility$ DBCleanup
+SVar:DBChooseOne:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Shuffle$ False | Mandatory$ True | SubAbility$ DBBottomRest
+SVar:DBBottomRest:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1
+SVar:DBBottom:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Library | LibraryPosition$ -1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put a card from the chosen pile into your hand, then put all other cards revealed this way on the bottom of your library in any order.

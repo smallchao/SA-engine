@@ -1,0 +1,20 @@
+Name:Ojer Axonil, Deepest Might
+ManaCost:2 R R
+Types:Legendary Creature God
+PT:4/4
+K:Trample
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.Red+YouCtrl | ValidTarget$ Opponent | IsCombat$ False | DamageAmount$ LTX | ReplaceWith$ DBReplace | Description$ If a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that source deals damage equal to Ojer Axonil's power instead.
+SVar:DBReplace:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:Count$CardPower
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Ojer Axonil dies, return it to the battlefield tapped and transformed under its owner's control.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | Tapped$ True
+AlternateMode:DoubleFaced
+Oracle:Trample\nIf a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that source deals damage equal to Ojer Axonil's power instead.\nWhen Ojer Axonil dies, return it to the battlefield tapped and transformed under its owner's control.
+ALTERNATE
+Name:Temple of Power
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ R | SpellDescription$ Add {R}.
+A:AB$ SetState | Cost$ 2 R T | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | CheckSVar$ RedDamage | SVarCompare$ GE4 | SpellDescription$ Transform this land. Activate only if red sources you controlled dealt 4 or more noncombat damage this turn and only as a sorcery.
+SVar:RedDamage:Count$NonCombatDamageThisTurn Card.Red+YouCtrl Any
+Oracle:(Transforms from Ojer Axonil, Deepest Might.)\n{T}: Add {R}.\n{2}{R}, {T}: Transform this land. Activate only if red sources you controlled dealt 4 or more noncombat damage this turn and only as a sorcery.

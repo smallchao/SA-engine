@@ -1,0 +1,10 @@
+Name:Shipbreaker Kraken
+ManaCost:4 U U
+Types:Creature Kraken
+PT:6/6
+A:AB$ PutCounter | Cost$ 6 U U | Monstrosity$ 4 | SpellDescription$ Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 4 | TgtPrompt$ Select up to four target creatures | SubAbility$ DBLock
+SVar:DBLock:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RNoUntap | Duration$ AsLongAsControl | ForgetOnMoved$ Battlefield
+SVar:RNoUntap:Event$ Untap | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Those creatures don't untap during their controllers' untap steps for as long as you control this creature.
+Oracle:{6}{U}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature.

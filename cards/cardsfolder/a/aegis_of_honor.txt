@@ -1,0 +1,8 @@
+Name:Aegis of Honor
+ManaCost:W
+Types:Enchantment
+A:AB$ Effect | Cost$ 1 | ReplacementEffects$ RRedirect | SpellDescription$ The next time an instant or sorcery spell would deal damage to you this turn, that spell deals that damage to its controller instead.
+SVar:RRedirect:Event$ DamageDone | ValidSource$ Instant,Sorcery | ValidTarget$ You | ReplaceWith$ DBRedirect | Description$ The next time an instant or sorcery spell would deal damage to you this turn, that spell deals that damage to its controller instead.
+SVar:DBRedirect:DB$ ReplaceEffect | VarName$ Affected | VarValue$ ReplacedSourceController | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{1}: The next time an instant or sorcery spell would deal damage to you this turn, that spell deals that damage to its controller instead.

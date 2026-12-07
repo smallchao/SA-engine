@@ -1,0 +1,9 @@
+Name:Corpse Augur
+ManaCost:3 B
+Types:Creature Zombie Wizard
+PT:4/2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard.
+SVar:TrigDraw:DB$ Draw | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ You | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$ValidGraveyard Creature.TargetedPlayerOwn
+Oracle:When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard.

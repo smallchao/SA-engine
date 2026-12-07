@@ -1,0 +1,10 @@
+Name:Senator Peacock
+ManaCost:3 U U
+Types:Legendary Creature Human Advisor
+PT:3/4
+S:Mode$ Continuous | Affected$ Artifact.YouCtrl | AddType$ Clue | AddAbility$ ABClue | Description$ Artifacts you control are Clues in addition to their other types and have "{2}, Sacrifice this artifact: Draw a card."
+SVar:ABClue:AB$ Draw | Cost$ 2 Sac<1/CARDNAME> | NumCards$ 1 | SpellDescription$ Draw a card.
+T:Mode$ Sacrificed | ValidCard$ Clue.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigUnblock | TriggerDescription$ Whenever you sacrifice a Clue, target creature can't be blocked this turn.
+SVar:TrigUnblock:DB$ Effect | ValidTgts$ Creature | StaticAbilities$ STUnblockable | RememberObjects$ Targeted
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature can't be blocked this turn.
+Oracle:Artifacts you control are Clues in addition to their other types and have "{2}, Sacrifice this artifact: Draw a card."\nWhenever you sacrifice a Clue, target creature can't be blocked this turn.

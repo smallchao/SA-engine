@@ -1,0 +1,8 @@
+Name:Barrel Down Sokenzan
+ManaCost:2 R
+Types:Instant Arcane
+A:SP$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Mountain.YouCtrl | ChangeNum$ 99 | AnyNumber$ True | Hidden$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBDmg | PrecostDesc$ Sweep — | SpellDescription$ Return any number of Mountains you control to their owner's hand. Barrel Down Sokenzan deals damage to target creature equal to twice the number of Mountains returned this way.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sweep — Return any number of Mountains you control to their owner's hand. Barrel Down Sokenzan deals damage to target creature equal to twice the number of Mountains returned this way.

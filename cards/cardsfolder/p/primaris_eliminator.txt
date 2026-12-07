@@ -1,0 +1,9 @@
+Name:Primaris Eliminator
+ManaCost:4 B
+Types:Creature Astartes Warrior
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature enters, choose one —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDestroy,DBShrink
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Executioner Round — Destroy target creature.
+SVar:DBShrink:DB$ PumpAll | ValidTgts$ Player | TgtPrompt$ Select target player | ValidCards$ Creature.TargetedPlayerCtrl | NumAtt$ -2 | NumDef$ -2 | SpellDescription$ Hyperfrag Round — Creatures target player controls get -2/-2 until end of turn.
+Oracle:When this creature enters, choose one —\n• Executioner Round — Destroy target creature.\n• Hyperfrag Round — Creatures target player controls get -2/-2 until end of turn.

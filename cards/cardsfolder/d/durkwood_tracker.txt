@@ -1,0 +1,9 @@
+Name:Durkwood Tracker
+ManaCost:4 G
+Types:Creature Giant
+PT:4/3
+A:AB$ DealDamage | Cost$ 1 G T | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumDmg$ X | ConditionPresent$ Card.Self | SubAbility$ DBBack | SpellDescription$ If this creature is on the battlefield, it deals damage equal to its power to target attacking creature. That creature deals damage equal to its power to this creature.
+SVar:DBBack:DB$ DealDamage | Defined$ Self | DamageSource$ Targeted | NumDmg$ Y | ConditionPresent$ Card.Self
+SVar:X:Count$CardPower
+SVar:Y:Targeted$CardPower
+Oracle:{1}{G}, {T}: If this creature is on the battlefield, it deals damage equal to its power to target attacking creature. That creature deals damage equal to its power to this creature.

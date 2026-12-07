@@ -1,0 +1,11 @@
+Name:Fandaniel, Telophoroi Ascian
+ManaCost:4 B
+Types:Legendary Creature Elder Wizard
+PT:4/5
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ Whenever you cast an instant or sorcery spell, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigOpp | TriggerDescription$ At the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard.
+SVar:TrigOpp:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBEach
+SVar:DBEach:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | UnlessCost$ Sac<1/Creature.nonToken> | UnlessPayer$ Remembered
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn/Twice
+Oracle:Whenever you cast an instant or sorcery spell, surveil 1.\nAt the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard.

@@ -1,0 +1,9 @@
+Name:Endless Ranks of HYDRA
+ManaCost:3 B
+Types:Sorcery
+A:SP$ Token | TokenAmount$ X | TokenScript$ b_2_1_villain_menace | TokenOwner$ You | SpellDescription$ For each opponent, you create a 2/1 black Villain creature token with menace.
+SVar:X:Count$Valid Player.Opponent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.IsCommander+YouCtrl | TriggerZones$ Graveyard | Execute$ TrigReturn | TriggerDescription$ Whenever your commander enters or attacks, you may pay {1}{B}. If you do, return this card from your graveyard to your hand.
+T:Mode$ Attacks | ValidCard$ Card.IsCommander+YouCtrl | TriggerZones$ Graveyard | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Whenever your commander enters or attacks, you may pay {1}{B}. If you do, return this card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand | UnlessCost$ 1 B | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:For each opponent, you create a 2/1 black Villain creature token with menace.\nWhenever your commander enters or attacks, you may pay {1}{B}. If you do, return this card from your graveyard to your hand.

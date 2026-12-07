@@ -1,0 +1,16 @@
+Name:Queen of Ice
+ManaCost:2 U
+Types:Creature Human Noble Wizard
+PT:2/3
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step.
+SVar:TrigTap:DB$ Tap | Defined$ TriggeredTarget | SubAbility$ DBFreeze
+SVar:DBFreeze:DB$ Pump | Defined$ TriggeredTarget | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+AlternateMode:Adventure
+Oracle:Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step.
+ALTERNATE
+Name:Rage of Winter
+ManaCost:1 U
+Types:Sorcery Adventure
+A:SP$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBFreeze | SpellDescription$ Tap target creature. It doesn't untap during its controller's next untap step.
+SVar:DBFreeze:DB$ Pump | Defined$ Targeted | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+Oracle:Tap target creature. It doesn't untap during its controller's next untap step. (Then exile this card. You may cast the creature later from exile.)

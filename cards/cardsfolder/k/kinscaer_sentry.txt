@@ -1,0 +1,10 @@
+Name:Kinscaer Sentry
+ManaCost:1 W
+Types:Creature Kithkin Soldier
+PT:2/2
+K:First Strike
+K:Lifelink
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigPut | TriggerDescription$ Whenever this creature attacks, you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is the number of attacking creatures you control.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.cmcLEX | ChangeNum$ 1 | Tapped$ True | Attacking$ True
+SVar:X:Count$Valid Creature.attacking+YouCtrl
+Oracle:First strike, lifelink\nWhenever this creature attacks, you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is the number of attacking creatures you control.

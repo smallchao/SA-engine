@@ -1,0 +1,7 @@
+Name:Absorb Energy
+ManaCost:1 U U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | SubAbility$ DBReduce | SpellDescription$ Counter target spell. Cards in your hand that share a card type with that spell perpetually gain "This spell costs {1} less to cast."
+SVar:DBReduce:DB$ AnimateAll | ValidCards$ Card.YouOwn+sharesCardTypeWith Targeted | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STReduce
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+Oracle:Counter target spell. Cards in your hand that share a card type with that spell perpetually gain "This spell costs {1} less to cast."

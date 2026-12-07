@@ -1,0 +1,10 @@
+Name:Wakanda Forever!
+ManaCost:4 G G
+Types:Sorcery
+A:SP$ Dig | DigNum$ 6 | Reveal$ True | ChangeNum$ 1 | ChangeValid$ Permanent | Optional$ True | DestinationZone$ Battlefield | DestinationZone2$ Library | LibraryPosition2$ 0 | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ Reveal the top six cards of your library. You may put a permanent card from among them onto the battlefield with an indestructible counter on it. You may put a permanent card from among them into your hand. Put the rest into your graveyard.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ INDESTRUCTIBLE | CounterNum$ 1 | SubAbility$ DBDig2
+SVar:DBDig2:DB$ Dig | DigNum$ X | ChangeNum$ 1 | ChangeValid$ Permanent | Optional$ True | DestinationZone$ Hand | DestinationZone2$ Graveyard | SubAbility$ DBCleanup
+SVar:X:Count$Compare R GE1.5.6
+SVar:R:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Reveal the top six cards of your library. You may put a permanent card from among them onto the battlefield with an indestructible counter on it. You may put a permanent card from among them into your hand. Put the rest into your graveyard.

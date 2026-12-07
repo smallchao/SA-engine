@@ -1,0 +1,15 @@
+Name:The Wedding of River Song
+ManaCost:2 W
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 2 | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBExile1 | SpellDescription$ Draw two cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend.
+SVar:DBExile1:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand | ChangeNum$ 1 | Chooser$ You | RememberChanged$ True | SubAbility$ DBCounters1
+SVar:DBCounters1:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend1
+SVar:DBSuspend1:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBClean1
+SVar:DBClean1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExile2
+SVar:DBExile2:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand | ChangeNum$ 1 | DefinedPlayer$ Targeted | Chooser$ Targeted | RememberChanged$ True | SubAbility$ DBCounters2
+SVar:DBCounters2:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend2
+SVar:DBSuspend2:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBClean2
+SVar:DBClean2:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBTime
+SVar:DBTime:DB$ TimeTravel
+SVar:X:Remembered$CardManaCost
+Oracle:Draw two cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend.\nTime travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)

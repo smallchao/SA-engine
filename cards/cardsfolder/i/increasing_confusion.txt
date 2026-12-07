@@ -1,0 +1,9 @@
+Name:Increasing Confusion
+ManaCost:X U
+Types:Sorcery
+A:SP$ Mill | ValidTgts$ Player | NumCards$ X | ConditionDefined$ Self | ConditionPresent$ Card.!wasCastFromGraveyard | SubAbility$ DBTwice | SpellDescription$ Target player mills X cards. If this spell was cast from a graveyard, that player mills twice that many cards instead.
+SVar:DBTwice:DB$ Mill | Defined$ Targeted | NumCards$ Y | ConditionDefined$ Self | ConditionPresent$ Card.wasCastFromGraveyard
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Times.2
+K:Flashback:X U
+Oracle:Target player mills X cards. If this spell was cast from a graveyard, that player mills twice that many cards instead.\nFlashback {X}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

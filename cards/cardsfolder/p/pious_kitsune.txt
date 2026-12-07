@@ -1,0 +1,10 @@
+Name:Pious Kitsune
+ManaCost:2 W
+Types:Creature Fox Cleric
+PT:1/2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of your upkeep, put a devotion counter on this creature. Then if a creature named Eight-and-a-Half-Tails is on the battlefield, you gain 1 life for each devotion counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ DEVOTION | CounterNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionPresent$ Creature.namedEight-and-a-Half-Tails | ConditionCompare$ GE1
+SVar:X:Count$CardCounters.DEVOTION
+A:AB$ GainLife | Cost$ T SubCounter<1/DEVOTION> | Defined$ You | LifeAmount$ 1 | SpellDescription$ You gain 1 life.
+Oracle:At the beginning of your upkeep, put a devotion counter on this creature. Then if a creature named Eight-and-a-Half-Tails is on the battlefield, you gain 1 life for each devotion counter on this creature.\n{T}, Remove a devotion counter from this creature: You gain 1 life.

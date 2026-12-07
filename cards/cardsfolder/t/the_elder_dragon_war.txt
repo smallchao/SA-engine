@@ -1,0 +1,12 @@
+Name:The Elder Dragon War
+ManaCost:2 R R
+Types:Enchantment Saga
+K:Read ahead
+K:Chapter:3:DBDmg,DBDiscard,DBToken
+SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player.Opponent | NumDmg$ 2 | SpellDescription$ This Saga deals 2 damage to each creature and each opponent.
+SVar:DBDiscard:DB$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard any number of cards, then draw that many cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
+SVar:Y:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_flying | TokenOwner$ You | SpellDescription$ Create a 4/4 red Dragon creature token with flying.
+Oracle:Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI — This Saga deals 2 damage to each creature and each opponent.\nII — Discard any number of cards, then draw that many cards.\nIII — Create a 4/4 red Dragon creature token with flying.

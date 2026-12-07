@@ -1,0 +1,13 @@
+Name:Smoldering Stagecoach
+ManaCost:3 R
+Types:Artifact Vehicle
+PT:*/5
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Description$ Smoldering Stagecoach's power is equal to the number of instant and sorcery cards in your graveyard.
+SVar:X:Count$ValidGraveyard Instant.YouOwn,Sorcery.YouOwn
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigInstant | TriggerDescription$ Whenever this Vehicle attacks, the next instant spell and the next sorcery spell you cast this turn each have cascade.
+SVar:TrigInstant:DB$ Effect | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STInstant | ForgetOnCast$ Spell.YouCtrl+Instant | Name$ Smoldering Stagecoach Instant Cascade | SubAbility$ TrigSorcery
+SVar:STInstant:Mode$ Continuous | Affected$ Spell.YouCtrl+Instant | AffectedZone$ Stack,Hand | AddKeyword$ Cascade | EffectZone$ Command | Description$ The next instant spell you cast this turn has cascade.
+SVar:TrigSorcery:DB$ Effect | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STSorcery | ForgetOnCast$ Spell.YouCtrl+Sorcery | Name$ Smoldering Stagecoach Sorcery Cascade
+SVar:STSorcery:Mode$ Continuous | Affected$ Spell.YouCtrl+Sorcery | AffectedZone$ Stack,Hand | AddKeyword$ Cascade | EffectZone$ Command | Description$ The next sorcery spell you cast this turn has cascade.
+K:Crew:2
+Oracle:Smoldering Stagecoach's power is equal to the number of instant and sorcery cards in your graveyard.\nWhenever this Vehicle attacks, the next instant spell and the next sorcery spell you cast this turn each have cascade.\nCrew 2

@@ -1,0 +1,11 @@
+Name:Hydradoodle
+ManaCost:X X G G
+Types:Creature Hydra Dog
+PT:0/0
+K:Reach
+K:Trample
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBRoll | Description$ As this creature enters, roll X six-sided dice. This creature enters with a number of +1/+1 counters on it equal to the total of those results.
+SVar:ETBRoll:DB$ RollDice | Sides$ 6 | Amount$ X | ResultSVar$ Rolled | SubAbility$ ETBPut
+SVar:ETBPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ Rolled | ETB$ True
+SVar:X:Count$xPaid
+Oracle:As this creature enters, roll X six-sided dice. This creature enters with a number of +1/+1 counters on it equal to the total of those results.\nReach, trample

@@ -1,0 +1,8 @@
+Name:Intellect Devourer
+ManaCost:3 B
+Types:Creature Horror
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Devour Intellect — When this creature enters, each opponent exiles a card from their hand until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Player.Opponent | Hidden$ True | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True | Duration$ UntilHostLeavesPlay
+S:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | Description$ Body Thief — You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+Oracle:Devour Intellect — When this creature enters, each opponent exiles a card from their hand until this creature leaves the battlefield.\nBody Thief — You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.

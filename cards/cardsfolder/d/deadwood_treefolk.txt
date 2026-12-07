@@ -1,0 +1,9 @@
+Name:Deadwood Treefolk
+ManaCost:5 G
+Types:Creature Treefolk
+PT:3/6
+K:Vanishing:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature enters or leaves the battlefield, return another target creature card from your graveyard to your hand.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When this creature enters or leaves the battlefield, return another target creature card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+Other | TgtZone$ Graveyard | TgtPrompt$ Select another target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand
+Oracle:Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhen this creature enters or leaves the battlefield, return another target creature card from your graveyard to your hand.

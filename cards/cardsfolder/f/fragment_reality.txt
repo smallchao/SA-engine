@@ -1,0 +1,7 @@
+Name:Fragment Reality
+ManaCost:W
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Artifact.nonToken+OppCtrl,Creature.nonToken+OppCtrl,Enchantment.nonToken+OppCtrl | TgtPrompt$ Select target nontoken artifact, creature, or enchantment an opponent controls | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBPut | SpellDescription$ Exile target nontoken artifact, creature, or enchantment an opponent controls. Its controller puts a random creature card with lesser mana value from their library onto the battlefield tapped.
+SVar:DBPut:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Creature.cmcLTX | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | DefinedPlayer$ TargetedController | Chooser$ TargetedController
+SVar:X:TargetedLKICopy$CardManaCost
+Oracle:Exile target nontoken artifact, creature, or enchantment an opponent controls. Its controller puts a random creature card with lesser mana value from their library onto the battlefield tapped.

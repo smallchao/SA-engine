@@ -1,0 +1,9 @@
+Name:Pampered Loamfrill
+ManaCost:G
+Types:Creature Lizard
+PT:1/1
+K:Deathtouch
+A:AB$ MakeCard | Cost$ 1 G ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | ValidTgts$ Creature.Other+YouOwn | TgtPrompt$ Select another target creature card in your graveyard | DefinedName$ Targeted | Zone$ Library | LibraryPosition$ 0 | RememberMade$ True | SorcerySpeed$ True | PrecostDesc$ Renew — | SubAbility$ DBPump | SpellDescription$ Conjure a duplicate of another target creature card in your graveyard onto the top of your library. The duplicate perpetually gets +1/+1 and gains deathtouch. Activate only as a sorcery.
+SVar:DBPump:DB$ Pump | Defined$ Remembered | NumAtt$ +1 | NumDef$ +1 | KW$ Deathtouch | Duration$ Perpetual | PumpZone$ Library | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch\nRenew — {1}{G}, Exile this card from your graveyard: Conjure a duplicate of another target creature card in your graveyard onto the top of your library. The duplicate perpetually gets +1/+1 and gains deathtouch. Activate only as a sorcery.

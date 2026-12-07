@@ -1,0 +1,9 @@
+Name:Blighted Blackthorn
+ManaCost:4 B
+Types:Creature Treefolk Warlock
+PT:3/7
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlight | TriggerDescription$ Whenever this creature enters or attacks, you may blight 2. If you do, you draw a card and lose 1 life. (To blight 2, put two -1/-1 counters on a creature you control.)
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlight | Secondary$ True | TriggerDescription$ Whenever this creature enters or attacks, you may blight 2. If you do, you draw a card and lose 1 life. (To blight 2, put two -1/-1 counters on a creature you control.)
+SVar:TrigBlight:DB$ Draw | UnlessCost$ Blight<2> | UnlessPayer$ You | UnlessSwitched$ True | NumCards$ 1 | UnlessResolveSubs$ WhenPaid | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:Whenever this creature enters or attacks, you may blight 2. If you do, you draw a card and lose 1 life. (To blight 2, put two -1/-1 counters on a creature you control.)

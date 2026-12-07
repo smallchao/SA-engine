@@ -1,0 +1,12 @@
+Name:Forgeborn Phoenix
+ManaCost:1 R R
+Types:Artifact Creature Equipment Phoenix
+PT:2/2
+K:Flying
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Flying | Description$ Equipped creature has flying.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self,Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever Forgeborn Phoenix or equipped creature dies, it perpetually gains "Whenever an equipped creature you control deals combat damage to a player or planeswalker, return this card from your graveyard to battlefield tapped."
+SVar:TrigPerp:DB$ Animate | Defined$ TriggeredNewCardLKICopy | Triggers$ TrigReturn | Duration$ Perpetual
+SVar:TrigReturn:Mode$ DamageDone | ValidSource$ Creature.equipped+YouCtrl | ValidTarget$ Player,Planeswalker | CombatDamage$ True | TriggerZones$ Graveyard | Execute$ DBReturn | TriggerDescription$ Whenever an equipped creature you control deals combat damage to a player or planeswalker, return this card from your graveyard to battlefield tapped.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+K:Reconfigure:R
+Oracle:Flying\nEquipped creature has flying.\nWhenever Forgeborn Phoenix or equipped creature dies, it perpetually gains "Whenever an equipped creature you control deals combat damage to a player or planeswalker, return this card from your graveyard to battlefield tapped."\nReconfigure {R} ({R}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)

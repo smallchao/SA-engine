@@ -1,0 +1,9 @@
+Name:Landslide
+ManaCost:R
+Types:Sorcery
+A:SP$ Sacrifice | SacValid$ Mountain.YouCtrl | Amount$ Y | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDamage | SpellDescription$ Sacrifice any number of Mountains. Landslide deals that much damage to target player or planeswalker.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:Y:Count$Valid Mountain.YouCtrl
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice any number of Mountains. Landslide deals that much damage to target player or planeswalker.

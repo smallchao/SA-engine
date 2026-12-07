@@ -1,0 +1,12 @@
+Name:Blacksmith's Talent
+ManaCost:R
+Types:Enchantment Class
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this Class enters, create a colorless Equipment artifact token named Sword with "Equipped creature gets +1/+1" and equip {2}.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_equipment_sword | TokenOwner$ You
+K:Class:2:2 R:AddTrigger$ TrigLevel2
+SVar:TrigLevel2:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPick | TriggerDescription$ At the beginning of combat on your turn, attach target Equipment you control to up to one target creature you control.
+SVar:TrigPick:DB$ Pump | ValidTgts$ Equipment.YouCtrl | TgtPrompt$ Select target Equipment you control | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | Object$ ParentTarget | Defined$ Targeted
+K:Class:3:3 R:AddStaticAbility$ STLevel3
+SVar:STLevel3:Mode$ Continuous | Affected$ Creature.YouCtrl+equipped | AddKeyword$ Double Strike & Haste | Condition$ PlayerTurn | Description$ During your turn, equipped creatures you control have double strike and haste.
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a colorless Equipment artifact token named Sword with "Equipped creature gets +1/+1" and equip {2}.\n{2}{R}: Level 2\nAt the beginning of combat on your turn, attach target Equipment you control to up to one target creature you control.\n{3}{R}: Level 3\nDuring your turn, equipped creatures you control have double strike and haste.

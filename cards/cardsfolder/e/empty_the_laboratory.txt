@@ -1,0 +1,9 @@
+Name:Empty the Laboratory
+ManaCost:X U U
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ You | SacValid$ Zombie | Amount$ X | RememberSacrificed$ True | SubAbility$ DBDig | SpellDescription$ Sacrifice X Zombies, then reveal cards from the top of your library until you reveal a number of Zombie creature cards equal to the number of Zombies sacrificed this way. Put those cards onto the battlefield and the rest on the bottom of your library in a random order.
+SVar:DBDig:DB$ DigUntil | Valid$ Creature.Zombie | Amount$ Y | FoundDestination$ Battlefield | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Y:Remembered$Amount
+Oracle:Sacrifice X Zombies, then reveal cards from the top of your library until you reveal a number of Zombie creature cards equal to the number of Zombies sacrificed this way. Put those cards onto the battlefield and the rest on the bottom of your library in a random order.

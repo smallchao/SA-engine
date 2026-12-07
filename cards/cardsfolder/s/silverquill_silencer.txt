@@ -1,0 +1,10 @@
+Name:Silverquill Silencer
+ManaCost:W B
+Types:Creature Human Cleric
+PT:3/2
+K:ETBReplacement:Other:ChooseName
+SVar:ChooseName:DB$ NameCard | Defined$ You | ValidCards$ Card.nonLand | SpellDescription$ As this creature enters, choose a nonland card name.
+T:Mode$ SpellCast | ValidCard$ Card.NamedCard | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredActivator | LifeAmount$ 3 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:As this creature enters, choose a nonland card name.\nWhenever an opponent casts a spell with the chosen name, they lose 3 life and you draw a card.

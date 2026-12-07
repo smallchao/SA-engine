@@ -1,0 +1,10 @@
+Name:Wintermoor Commander
+ManaCost:W B
+Types:Creature Human Knight
+PT:2/*
+K:Deathtouch
+S:Mode$ Continuous | CharacteristicDefining$ True | SetToughness$ X | Description$ Wintermoor Commander's toughness is equal to the number of Knights you control.
+SVar:X:Count$Valid Knight.YouCtrl
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, another target Knight you control gains indestructible until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Knight.Other+YouCtrl | TgtPrompt$ Select another target Knight you control | KW$ Indestructible
+Oracle:Deathtouch\nWintermoor Commander's toughness is equal to the number of Knights you control.\nWhenever this creature attacks, another target Knight you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

@@ -1,0 +1,10 @@
+Name:Gallifrey Stands
+ManaCost:4 W U
+Types:Legendary Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When Gallifrey Stands enters, return all Doctor cards from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Doctor.YouOwn | Origin$ Graveyard | Destination$ Hand
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of your upkeep, you may put a Doctor creature card from your hand onto the battlefield. Then if you control thirteen or more Doctors, you win the game.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.Doctor+YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE13
+SVar:X:Count$Valid Doctor.YouCtrl
+Oracle:When Gallifrey Stands enters, return all Doctor cards from your graveyard to your hand.\nAt the beginning of your upkeep, you may put a Doctor creature card from your hand onto the battlefield. Then if you control thirteen or more Doctors, you win the game.

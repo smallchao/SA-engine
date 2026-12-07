@@ -1,0 +1,9 @@
+Name:Cheering Fanatic
+ManaCost:1 R
+Types:Creature Goblin
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigName | TriggerDescription$ Whenever this creature attacks, choose a card name. Spells with the chosen name cost {1} less to cast this turn.
+SVar:TrigName:DB$ NameCard | Defined$ You | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STReduce | Duration$ UntilEndOfTurn
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.NamedCard | Type$ Spell | Amount$ 1 | EffectZone$ Command | Description$ Spells with the chosen name cost {1} less to cast this turn.
+Oracle:Whenever this creature attacks, choose a card name. Spells with the chosen name cost {1} less to cast this turn.

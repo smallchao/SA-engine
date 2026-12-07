@@ -1,0 +1,8 @@
+Name:Enshrouding Mist
+ManaCost:W
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +1 | NumDef$ +1 | SubAbility$ DBEffect | SpellDescription$ Target creature gets +1/+1 until end of turn. Prevent all damage that would be dealt to it this turn. If it's renowned, untap it.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBUntap
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all damage that would be dealt to it this turn.
+SVar:DBUntap:DB$ Untap | Defined$ Targeted | ConditionDefined$ Targeted | ConditionPresent$ Card.IsRenowned | ConditionCompare$ GE1
+Oracle:Target creature gets +1/+1 until end of turn. Prevent all damage that would be dealt to it this turn. If it's renowned, untap it.

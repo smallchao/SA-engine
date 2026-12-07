@@ -1,0 +1,11 @@
+Name:Sylvan Shepherd
+ManaCost:2 G
+Types:Creature Human Druid
+PT:2/3
+K:Vigilance
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Whenever this creature attacks, roll a d20.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBGain1,10-19:DBGain2,20:DBGain5
+SVar:DBGain1:DB$ GainLife | Defined$ You | LifeAmount$ 1 | SpellDescription$ 1—9 | You gain 1 life.
+SVar:DBGain2:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SpellDescription$ 10—19 | You gain 2 life.
+SVar:DBGain5:DB$ GainLife | Defined$ You | LifeAmount$ 5 | SpellDescription$ 20 | You gain 5 life.
+Oracle:Vigilance\nWhenever this creature attacks, roll a d20.\n1—9 | You gain 1 life.\n10—19 | You gain 2 life.\n20 | You gain 5 life.

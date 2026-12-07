@@ -1,0 +1,10 @@
+Name:Puca's Eye
+ManaCost:2
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this artifact enters, draw a card, then choose a color. This artifact becomes the chosen color.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBChooseColor
+SVar:DBChooseColor:DB$ ChooseColor | Defined$ You | SubAbility$ DBSetColor
+SVar:DBSetColor:DB$ Animate | Defined$ Self | Colors$ ChosenColor | OverwriteColors$ True | Duration$ Permanent
+A:AB$ Draw | Cost$ 3 T | Defined$ You | NumCards$ 1 | CheckSVar$ Colors | SVarCompare$ GE5 | SpellDescription$ Draw a card. Activate only if there are five colors among permanents you control.
+SVar:Colors:Count$Valid Permanent.YouCtrl$Colors
+Oracle:When this artifact enters, draw a card, then choose a color. This artifact becomes the chosen color.\n{3}, {T}: Draw a card. Activate only if there are five colors among permanents you control.

@@ -1,0 +1,11 @@
+Name:Stroke of Luck
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Dig | DigNum$ 4 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBChoose | SpellDescription$ Look at the top four cards of your library. Choose one of them and put all cards with the same name as the chosen card from among them into your hand. You lose 1 life for each card put into your hand this way. Put the rest on the bottom of your library in a random order.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | DefinedCards$ Remembered | ChoiceZone$ Exile | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+sharesNameWith Imprinted | Origin$ Exile | Destination$ Hand | RememberChanged$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBBot
+SVar:X:Count$ValidHand Card.IsRemembered+sharesNameWith Imprinted
+SVar:DBBot:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Look at the top four cards of your library. Choose one of them and put all cards with the same name as the chosen card from among them into your hand. You lose 1 life for each card put into your hand this way. Put the rest on the bottom of your library in a random order.

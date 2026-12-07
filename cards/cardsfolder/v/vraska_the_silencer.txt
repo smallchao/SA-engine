@@ -1,0 +1,12 @@
+Name:Vraska, the Silencer
+ManaCost:1 B G
+Types:Legendary Creature Gorgon Assassin
+PT:3/3
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+OppCtrl | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color," and it loses all other card types.
+SVar:TrigPay:AB$ ChangeZone | Cost$ 1 | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | GainControl$ True | RememberChanged$ True | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STTreas | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STTreas:Mode$ Continuous | Affected$ Card.IsRemembered | RemoveCardTypes$ True | AddType$ Artifact & Treasure | AddAbility$ ABTreas | EffectZone$ Command
+SVar:ABTreas:AB$ Mana | Cost$ T Sac<1/CARDNAME> | Produced$ Any | SpellDescription$ Add one mana of any color.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Deathtouch\nWhenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color," and it loses all other card types.

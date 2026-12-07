@@ -1,0 +1,10 @@
+Name:Saheeli, the Gifted
+ManaCost:2 U R
+Types:Legendary Planeswalker Saheeli
+Loyalty:4
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ c_1_1_a_servo | TokenOwner$ You | SpellDescription$ Create a 1/1 colorless Servo artifact creature token.
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Duration$ UntilEndOfTurn | EffectOwner$ You | StaticAbilities$ STAffinity | ForgetOnCast$ Spell.YouCtrl | Name$ Saheeli, the Gifted Affinity | SpellDescription$ The next spell you cast this turn has affinity for artifacts.
+SVar:STAffinity:Mode$ Continuous | Affected$ Spell.YouCtrl | AffectedZone$ Stack,Hand | AddKeyword$ Affinity:Artifact | EffectZone$ Command | Description$ The next spell you cast this turn has affinity for artifacts.
+A:AB$ CopyPermanent | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | Defined$ Valid Artifact.YouCtrl | AddKeywords$ Haste | AtEOT$ Exile | SpellDescription$ For each artifact you control, create a token that's a copy of it. Those tokens gain haste. Exile those tokens at the beginning of the next end step.
+K:CARDNAME can be your commander.
+Oracle:[+1]: Create a 1/1 colorless Servo artifact creature token.\n[+1]: The next spell you cast this turn has affinity for artifacts. (It costs {1} less to cast for each artifact you control as you cast it.)\n[−7]: For each artifact you control, create a token that's a copy of it. Those tokens gain haste. Exile those tokens at the beginning of the next end step.\nSaheeli, the Gifted can be your commander.

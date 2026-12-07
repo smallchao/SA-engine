@@ -1,0 +1,8 @@
+Name:Battle Cry
+ManaCost:2 W
+Types:Instant
+A:SP$ UntapAll | ValidCards$ Creature.White+YouCtrl | SubAbility$ DBEffect | SpellDescription$ Untap all white creatures you control. Whenever a creature blocks this turn, it gets +0/+1 until end of turn.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigBlock | Duration$ EndOfTurn
+SVar:TrigBlock:Mode$ Blocks | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever a creature blocks this turn, it gets +0/+1 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredBlocker | NumDef$ +1
+Oracle:Untap all white creatures you control.\nWhenever a creature blocks this turn, it gets +0/+1 until end of turn.

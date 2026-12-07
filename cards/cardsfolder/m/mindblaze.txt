@@ -1,0 +1,11 @@
+Name:Mindblaze
+ManaCost:5 R
+Types:Sorcery
+A:SP$ NameCard | Defined$ You | ValidCards$ Card.nonLand | SubAbility$ DBNum | SpellDescription$ Choose a nonland card name and a number greater than 0. Target player reveals their library. If that library contains exactly the chosen number of cards with the chosen name, Mindblaze deals 8 damage to that player. Then that player shuffles.
+SVar:DBNum:DB$ ChooseNumber | Defined$ You | Min$ 1 | Max$ 99 | SubAbility$ DBReveal
+SVar:DBReveal:DB$ PeekAndReveal | ValidTgts$ Player | Defined$ Targeted | PeekAmount$ 9999 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ 8 | ConditionCheckSVar$ N | ConditionSVarCompare$ EQC | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted
+SVar:N:Count$ValidLibrary Card.NamedCard+TargetedPlayerOwn
+SVar:C:Count$ChosenNumber
+Oracle:Choose a nonland card name and a number greater than 0. Target player reveals their library. If that library contains exactly the chosen number of cards with the chosen name, Mindblaze deals 8 damage to that player. Then that player shuffles.

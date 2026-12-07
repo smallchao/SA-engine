@@ -1,0 +1,9 @@
+Name:Gurzigost
+ManaCost:3 G G
+Types:Creature Beast
+PT:6/8
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your upkeep, sacrifice this creature unless you put two cards from your graveyard on the bottom of your library.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self | UnlessCost$ PutCardToLibFromGrave<2/-1/Card/cards from your graveyard> | UnlessPayer$ You
+A:AB$ Effect | Cost$ G G Discard<1/Card> | RememberObjects$ Self | StaticAbilities$ STUnblocked | Duration$ UntilEndOfTurn | SpellDescription$ You may have this creature assign its combat damage this turn as though it weren't blocked.
+SVar:STUnblocked:Mode$ AssignCombatDamageAsUnblocked | ValidCard$ Card.IsRemembered | Optional$ True | Description$ You may have this creature assign its combat damage this turn as though it weren't blocked.
+Oracle:At the beginning of your upkeep, sacrifice this creature unless you put two cards from your graveyard on the bottom of your library.\n{G}{G}, Discard a card: You may have this creature assign its combat damage this turn as though it weren't blocked.

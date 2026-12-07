@@ -1,0 +1,9 @@
+Name:Crosis, the Purger
+ManaCost:3 U B R
+Types:Legendary Creature Dragon
+PT:6/6
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigColor | OptionalDecider$ You | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then that player reveals their hand and discards all cards of that color.
+SVar:TrigColor:DB$ ChooseColor | Cost$ 2 B | Defined$ You | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ TriggeredTarget | Mode$ RevealDiscardAll | DiscardValid$ Card.ChosenColor
+Oracle:Flying\nWhenever Crosis deals combat damage to a player, you may pay {2}{B}. If you do, choose a color, then that player reveals their hand and discards all cards of that color.

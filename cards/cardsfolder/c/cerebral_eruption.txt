@@ -1,0 +1,10 @@
+Name:Cerebral Eruption
+ManaCost:2 R R
+Types:Sorcery
+A:SP$ Dig | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Library | LibraryPosition$ 0 | Reveal$ True | RememberChanged$ True | Optional$ False | SubAbility$ DBDmgP | SpellDescription$ Target opponent reveals the top card of their library. Cerebral Eruption deals damage equal to the revealed card's mana value to that player and each creature that player controls. If a land card is revealed this way, return Cerebral Eruption to its owner's hand.
+SVar:DBDmgP:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBDmgC
+SVar:DBDmgC:DB$ DamageAll | ValidCards$ Creature.ControlledBy Targeted | NumDmg$ X | SubAbility$ DBRet
+SVar:X:Remembered$CardManaCost
+SVar:DBRet:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Hand | ConditionPresent$ Land.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target opponent reveals the top card of their library. Cerebral Eruption deals damage equal to the revealed card's mana value to that player and each creature that player controls. If a land card is revealed this way, return Cerebral Eruption to its owner's hand.

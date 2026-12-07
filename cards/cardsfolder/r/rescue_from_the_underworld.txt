@@ -1,0 +1,8 @@
+Name:Rescue from the Underworld
+ManaCost:4 B
+Types:Instant
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ Sac<1/Creature/a creature> | Description$ As an additional cost to cast this spell, sacrifice a creature.
+A:SP$ DelayedTrigger | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard | TgtZone$ Graveyard | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | RememberObjects$ Targeted&Sacrificed | Execute$ TrigReturn | SubAbility$ DBExile | SpellDescription$ Choose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:As an additional cost to cast this spell, sacrifice a creature.\nChoose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld.

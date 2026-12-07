@@ -1,0 +1,9 @@
+Name:Words of Wind
+ManaCost:2 U
+Types:Enchantment
+A:AB$ Effect | Cost$ 1 | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.
+SVar:RDraw:Event$ Draw | ValidPlayer$ You | ReplaceWith$ DBBounce | Description$ The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.
+SVar:DBBounce:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBReturn | SubAbility$ DBExile
+SVar:DBReturn:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Permanent.RememberedPlayerCtrl | ChangeNum$ 1 | Chooser$ Remembered | Mandatory$ True
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:{1}: The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.

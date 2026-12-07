@@ -1,0 +1,10 @@
+Name:Illuminate History
+ManaCost:2 R R
+Types:Sorcery Lesson
+A:SP$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw | SpellDescription$ Discard any number of cards, then draw that many cards. Then if there are seven or more cards in your graveyard, create a 3/2 red and white Spirit creature token.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ rw_3_2_spirit | TokenOwner$ You | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE7 | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:Y:Count$ValidGraveyard Card.YouOwn
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Discard any number of cards, then draw that many cards. Then if there are seven or more cards in your graveyard, create a 3/2 red and white Spirit creature token.

@@ -1,0 +1,14 @@
+Name:Inzerva, Master of Insights
+ManaCost:1 2U 2R
+Types:Legendary Planeswalker Inzerva
+Loyalty:4
+A:AB$ Draw | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | NumCards$ 2 | SubAbility$ DBDiscard | SpellDescription$ Draw two cards, then discard a card.
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ TgtChoose | NumCards$ 1
+A:AB$ RepeatEach | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Player.Other | RepeatSubAbility$ DBFateseal | SubAbility$ DBScry | SpellDescription$ Look at the top two cards of each other player's library, then put any number of them on the bottom of that library and the rest on top in any order. Scry 2.
+SVar:DBFateseal:DB$ Dig | Defined$ Remembered | DigNum$ 2 | ChangeNum$ 2 | AnyNumber$ True | DestinationZone$ Library | LibraryPosition$ -1 | DestinationZone2$ Library | LibraryPosition2$ 0
+SVar:DBScry:DB$ Scry | Defined$ You | ScryNum$ 2
+A:AB$ Effect | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | Name$ Inzerva, Master of Insights Emblem | Duration$ Permanent | StaticAbilities$ STReveal | Triggers$ TrigDmg | SpellDescription$ You get an emblem with "Your opponents play with their hands revealed" and "Whenever an opponent draws a card, this emblem deals 1 damage to them."
+SVar:STReveal:Mode$ Continuous | Affected$ Card.OppOwn | AffectedZone$ Hand | MayLookAt$ Player | EffectZone$ Command | Description$ Your opponents play with their hands revealed.
+SVar:TrigDmg:Mode$ Drawn | ValidCard$ Card.OppOwn | TriggerZones$ Command | Execute$ DBDmg | TriggerDescription$ Whenever an opponent draws a card, this emblem deals 1 damage to them.
+SVar:DBDmg:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ 1
+Oracle:[+2]: Draw two cards, then discard a card.\n[−2]: Look at the top two cards of each other player's library, then put any number of them on the bottom of that library and the rest on top in any order. Scry 2.\n[−4]: You get an emblem with "Your opponents play with their hands revealed" and "Whenever an opponent draws a card, this emblem deals 1 damage to them."

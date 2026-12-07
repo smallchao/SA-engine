@@ -1,0 +1,14 @@
+Name:Syrix, Carrier of the Flame
+ManaCost:2 B R
+Types:Legendary Creature Phoenix
+PT:3/3
+K:Flying
+K:Haste
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | CheckSVar$ Y | SVarCompare$ GE1 | Execute$ TrigPhoenix | TriggerDescription$ At the beginning of each end step, if a creature card left your graveyard this turn, target Phoenix you control deals damage equal to its power to any target.
+SVar:TrigPhoenix:DB$ Pump | ValidTgts$ Phoenix.YouCtrl | TgtPrompt$ Select target Phoenix you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | DamageSource$ ParentTarget
+SVar:X:ParentTargeted$CardPower
+SVar:Y:Count$LeftGraveyardThisTurn Creature.YouOwn
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Phoenix.YouCtrl+Other | TriggerZones$ Graveyard | OptionalDecider$ You | Execute$ TrigCast | TriggerDescription$ Whenever another Phoenix you control dies, you may cast this card from your graveyard.
+SVar:TrigCast:DB$ Play | Defined$ Self
+Oracle:Flying, haste\nAt the beginning of each end step, if a creature card left your graveyard this turn, target Phoenix you control deals damage equal to its power to any target.\nWhenever another Phoenix you control dies, you may cast this card from your graveyard.

@@ -1,0 +1,8 @@
+Name:Instill Furor
+ManaCost:1 R
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigSac | Description$ Enchanted creature has "At the beginning of your end step, sacrifice this creature unless it attacked this turn."
+SVar:TrigSac:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+!attackedThisTurn | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, sacrifice this creature unless it attacked this turn.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:Enchant creature\nEnchanted creature has "At the beginning of your end step, sacrifice this creature unless it attacked this turn."

@@ -1,0 +1,10 @@
+Name:Commander Mustard
+ManaCost:3 R W
+Types:Legendary Creature Human Soldier
+PT:5/5
+K:Vigilance
+S:Mode$ Continuous | Affected$ Creature.Soldier+YouCtrl+Other | AddKeyword$ Vigilance & Trample & Haste | Description$ Other Soldiers you control have vigilance, trample, and haste.
+A:AB$ AnimateAll | Cost$ 2 R W | ValidCards$ Creature.Soldier+YouCtrl | Triggers$ TrigDmg | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, Soldiers you control gain "Whenever this creature attacks, it deals 1 damage to defending player."
+SVar:TrigDmg:Mode$ Attacks | ValidCard$ Card.Self | Execute$ DBDmg | TriggerDescription$ Whenever this creature attacks, it deals 1 damage to defending player.
+SVar:DBDmg:DB$ DealDamage | Defined$ DefendingPlayer | NumDmg$ 1
+Oracle:Vigilance\nOther Soldiers you control have vigilance, trample, and haste.\n{2}{R}{W}: Until end of turn, Soldiers you control gain "Whenever this creature attacks, it deals 1 damage to defending player."

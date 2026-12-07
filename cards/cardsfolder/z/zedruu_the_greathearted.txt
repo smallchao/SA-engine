@@ -1,0 +1,11 @@
+Name:Zedruu the Greathearted
+ManaCost:1 U R W
+Types:Legendary Creature Minotaur Monk
+PT:2/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLife | TriggerDescription$ At the beginning of your upkeep, you gain X life and draw X cards, where X is the number of permanents you own that your opponents control.
+SVar:TrigLife:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X
+SVar:X:Count$Valid Permanent.YouOwn+OppCtrl
+A:AB$ Pump | Cost$ U R W | ValidTgts$ Opponent | SubAbility$ DBGain | SpellDescription$ {U}{R}{W}: Target opponent gains control of target permanent you control.
+SVar:DBGain:DB$ GainControl | ValidTgts$ Permanent.YouCtrl | NewController$ ParentTarget
+Oracle:At the beginning of your upkeep, you gain X life and draw X cards, where X is the number of permanents you own that your opponents control.\n{U}{R}{W}: Target opponent gains control of target permanent you control.

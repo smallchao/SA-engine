@@ -1,0 +1,8 @@
+Name:Blood Money
+ManaCost:5 B B
+Types:Sorcery
+A:SP$ DestroyAll | ValidCards$ Creature | RememberDestroyed$ True | SubAbility$ DBToken | SpellDescription$ Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token.
+SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True | SubAbility$ DBCleanup
+SVar:X:Remembered$Valid Card.nonToken
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token.

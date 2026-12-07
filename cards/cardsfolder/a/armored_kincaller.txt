@@ -1,0 +1,11 @@
+Name:Armored Kincaller
+ManaCost:2 G
+Types:Creature Dinosaur
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Dinosaur.Other+YouCtrl | PresentCompare$ GE1 | Execute$ TrigGain | TriggerDescription$ When this creature enters, you may reveal a Dinosaur card from your hand. If you do or if you control another Dinosaur, you gain 3 life.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Dinosaur.Other+YouCtrl | PresentCompare$ EQ0 | OptionalDecider$ You | Execute$ TrigReveal | Secondary$ True
+SVar:TrigGain:DB$ GainLife | LifeAmount$ 3
+SVar:TrigReveal:DB$ Reveal | Defined$ You | RevealValid$ Dinosaur.YouOwn | RememberRevealed$ True | SubAbility$ DBGainRev
+SVar:DBGainRev:DB$ GainLife | LifeAmount$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may reveal a Dinosaur card from your hand. If you do or if you control another Dinosaur, you gain 3 life.

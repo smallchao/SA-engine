@@ -1,0 +1,9 @@
+Name:Sheltered Valley
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBSac | Description$ If this land would enter, instead sacrifice each other permanent named Sheltered Valley you control, then put this land onto the battlefield.
+SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.namedSheltered Valley+YouCtrl+Other
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Land.YouCtrl | PresentCompare$ LE3 | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, if you control three or fewer lands, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+Oracle:If this land would enter, instead sacrifice each other permanent named Sheltered Valley you control, then put this land onto the battlefield.\nAt the beginning of your upkeep, if you control three or fewer lands, you gain 1 life.\n{T}: Add {C}.

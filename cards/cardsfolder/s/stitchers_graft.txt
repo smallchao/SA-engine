@@ -1,0 +1,10 @@
+Name:Stitcher's Graft
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Equipped creature gets +3/+3.
+T:Mode$ Attacks | ValidCard$ Card.EquippedBy | TriggerZones$ Battlefield | Execute$ TrigNoUntap | TriggerDescription$ Whenever equipped creature attacks, it doesn't untap during its controller's next untap step.
+SVar:TrigNoUntap:DB$ Pump | Defined$ TriggeredAttacker | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+T:Mode$ Unattached | ValidAttachment$ Card.Self | ValidObject$ Permanent | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
+SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredObject
+K:Equip:2
+Oracle:Equipped creature gets +3/+3.\nWhenever equipped creature attacks, it doesn't untap during its controller's next untap step.\nWhenever this Equipment becomes unattached from a permanent, sacrifice that permanent.\nEquip {2}

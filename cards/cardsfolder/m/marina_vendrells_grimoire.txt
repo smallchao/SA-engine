@@ -1,0 +1,16 @@
+Name:Marina Vendrell's Grimoire
+ManaCost:5 U
+Types:Legendary Artifact Book
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigDraw | TriggerDescription$ When Marina Vendrell's Grimoire enters, if you cast it, draw five cards.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 5
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size and don't lose the game for having 0 or less life.
+R:Event$ GameLoss | ActiveZones$ Battlefield | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Description$ You don't lose the game for having 0 or less life.
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you gain life, draw that many cards.
+SVar:TrigGain:DB$ Draw | Defined$ You | NumCards$ G
+SVar:G:TriggerCount$LifeAmount
+T:Mode$ LifeLost | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever you lose life, discard that many cards. Then if you have no cards in hand, you lose the game.
+SVar:TrigLose:DB$ Discard | Defined$ You | NumCards$ L | Mode$ TgtChoose | SubAbility$ DBLose
+SVar:DBLose:DB$ LosesGame | Defined$ You | ConditionCheckSVar$ H | ConditionSVarCompare$ EQ0
+SVar:L:TriggerCount$LifeAmount
+SVar:H:Count$ValidHand Card.YouOwn
+Oracle:When Marina Vendrell's Grimoire enters, if you cast it, draw five cards.\nYou have no maximum hand size and don't lose the game for having 0 or less life.\nWhenever you gain life, draw that many cards.\nWhenever you lose life, discard that many cards. Then if you have no cards in hand, you lose the game.

@@ -1,0 +1,12 @@
+Name:Orphans of the Wheat
+ManaCost:1 W
+Types:Creature Human
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.
+SVar:TrigTap:DB$ ChooseCard | Defined$ You | Choices$ Creature.untapped+YouCtrl | ChoiceZone$ Battlefield | Amount$ X | MinAmount$ 0 | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ ChosenCard | RememberTapped$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ Y | NumDef$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+SVar:X:Count$Valid Creature.untapped+YouCtrl
+SVar:Y:Count$RememberedSize
+Oracle:Whenever this creature attacks, tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.

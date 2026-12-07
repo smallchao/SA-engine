@@ -1,0 +1,20 @@
+Name:Alluring Suitor
+ManaCost:2 R
+Types:Creature Vampire
+PT:2/3
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Creature | ValidAttackersAmount$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ When you attack with exactly two creatures, transform this creature.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:When you attack with exactly two creatures, transform this creature.
+ALTERNATE
+Name:Deadly Dancer
+ManaCost:no cost
+Types:Creature Vampire
+Colors:red
+PT:3/3
+K:Trample
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigMana | TriggerDescription$ When this creature transforms into Deadly Dancer, add {R}{R}. Until end of turn, you don't lose this mana as steps and phases end.
+SVar:TrigMana:DB$ Mana | Produced$ R | Amount$ 2 | PersistentMana$ True
+A:AB$ Pump | Cost$ R R | ValidTgts$ Creature.Other | NumAtt$ +1 | SubAbility$ DBSelf | SpellDescription$ This creature and another target creature each get +1/+0 until end of turn.
+SVar:DBSelf:DB$ Pump | Defined$ Self | NumAtt$ +1
+Oracle:Trample\nWhen this creature transforms into Deadly Dancer, add {R}{R}. Until end of turn, you don't lose this mana as steps and phases end.\n{R}{R}: This creature and another target creature each get +1/+0 until end of turn.

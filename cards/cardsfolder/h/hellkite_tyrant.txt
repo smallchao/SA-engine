@@ -1,0 +1,11 @@
+Name:Hellkite Tyrant
+ManaCost:4 R R
+Types:Creature Dragon
+PT:6/5
+K:Flying
+K:Trample
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigControl | TriggerDescription$ Whenever this creature deals combat damage to a player, gain control of all artifacts that player controls.
+SVar:TrigControl:DB$ GainControl | Defined$ Valid Artifact.ControlledBy TriggeredTarget
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Artifact.YouCtrl | PresentCompare$ GE20 | Execute$ TrigWin | TriggerDescription$ At the beginning of your upkeep, if you control twenty or more artifacts, you win the game.
+SVar:TrigWin:DB$ WinsGame | Defined$ You
+Oracle:Flying, trample\nWhenever this creature deals combat damage to a player, gain control of all artifacts that player controls.\nAt the beginning of your upkeep, if you control twenty or more artifacts, you win the game.

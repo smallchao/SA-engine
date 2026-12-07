@@ -1,0 +1,9 @@
+Name:Waxmane Baku
+ManaCost:2 W
+Types:Creature Spirit
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Spirit,Arcane | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ KI | CounterNum$ 1
+A:AB$ Tap | Cost$ 1 SubCounter<X/KI> | ValidTgts$ Creature | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select X target creatures | SpellDescription$ Tap X target creatures.
+SVar:X:Count$xPaid
+Oracle:Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\n{1}, Remove X ki counters from this creature: Tap X target creatures.

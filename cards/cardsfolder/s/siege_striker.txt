@@ -1,0 +1,12 @@
+Name:Siege Striker
+ManaCost:2 W
+Types:Creature Human Soldier
+PT:1/1
+K:Double Strike
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigTap | TriggerDescription$ Whenever this creature attacks, you may tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.
+SVar:TrigTap:DB$ Tap | CardChoices$ Creature.untapped+YouCtrl | ChoiceAmount$ Y | AnyNumber$ True | RememberTapped$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+SVar:Y:Count$Valid Creature.untapped+YouCtrl
+Oracle:Double strike (This creature deals both first-strike and regular combat damage.)\nWhenever this creature attacks, you may tap any number of untapped creatures you control. This creature gets +1/+1 until end of turn for each creature tapped this way.

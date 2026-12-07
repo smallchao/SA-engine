@@ -1,0 +1,9 @@
+Name:Yathan Roadwatcher
+ManaCost:1 W B G
+Types:Creature Human Scout
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCastByYou | Execute$ TrigMill | TriggerDescription$ When this creature enters, if you cast it, mill four cards. When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4 | SubAbility$ DBWhen
+SVar:DBWhen:DB$ ImmediateTrigger | Execute$ DBReturn | TriggerDescription$ When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLE3 | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with mana value 3 or less in your graveyard | Origin$ Graveyard | Destination$ Battlefield
+Oracle:When this creature enters, if you cast it, mill four cards. When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.

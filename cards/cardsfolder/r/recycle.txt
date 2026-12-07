@@ -1,0 +1,9 @@
+Name:Recycle
+ManaCost:4 G G
+Types:Enchantment
+R:Event$ BeginPhase | Phase$ Draw | ValidPlayer$ You | Skip$ True | Description$ Skip your draw step.
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you play a card, draw a card.
+T:Mode$ LandPlayed | ValidCard$ Land | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever you play a card, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ 2 | Description$ Your maximum hand size is two.
+Oracle:Skip your draw step.\nWhenever you play a card, draw a card.\nYour maximum hand size is two.

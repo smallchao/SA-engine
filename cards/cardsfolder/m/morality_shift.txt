@@ -1,0 +1,8 @@
+Name:Morality Shift
+ManaCost:5 B B
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Graveyard | Destination$ Library | RememberChanged$ True | SubAbility$ DBToGrave | SpellDescription$ Exchange your graveyard and library. Then shuffle your library.
+SVar:DBToGrave:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn+!IsRemembered | Origin$ Library | Destination$ Graveyard | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Exchange your graveyard and library. Then shuffle your library.

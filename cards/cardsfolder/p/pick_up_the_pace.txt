@@ -1,0 +1,8 @@
+Name:Pick Up the Pace
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl+ThisTurnEntered | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever a creature you control that entered this turn attacks, exile the top card of your library.
+SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ False | RememberChanged$ True
+S:Mode$ Continuous | MayPlay$ True | Affected$ Card.ExiledWithSource+YouOwn | AffectedZone$ Exile | CheckSVar$ X | SVarCompare$ GE1 | Description$ You may play cards exiled with this enchantment as long as you attacked this turn.
+SVar:X:Count$AttackersDeclared
+Oracle:Whenever a creature you control that entered this turn attacks, exile the top card of your library.\nYou may play cards exiled with this enchantment as long as you attacked this turn.

@@ -1,0 +1,9 @@
+Name:Dusk's Landing
+ManaCost:B
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Both | ConditionSVarCompare$ EQ0 | SubAbility$ DBSeek | SpellDescription$ Draw a card. If an opponent lost life this turn and you gained life this turn, seek two Vampire cards instead.
+SVar:DBSeek:DB$ Seek | Defined$ You | Num$ 2 | Type$ Card.Vampire | ConditionCheckSVar$ Both | ConditionSVarCompare$ GE1
+SVar:A:PlayerCountOpponents$LifeLostThisTurn/LimitMax.1
+SVar:B:PlayerCountPropertyYou$LifeGainedThisTurn/LimitMax.1
+SVar:Both:SVar$A/Times.B
+Oracle:Draw a card. If an opponent lost life this turn and you gained life this turn, seek two Vampire cards instead.

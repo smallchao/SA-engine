@@ -1,0 +1,11 @@
+Name:The Brothers' War
+ManaCost:3 R
+Types:Enchantment Saga
+K:Chapter:3:Chap1,Chap2,Chap3
+SVar:Chap1:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create two tapped Powerstone tokens.
+SVar:Chap2:DB$ Effect | ValidTgts$ Player | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target players | RememberObjects$ Targeted | StaticAbilities$ STMust | Duration$ UntilYourNextTurn | SpellDescription$ Choose two target players. Until your next turn, each creature they control attacks the other chosen player each combat if able.
+SVar:STMust:Mode$ PlayerMustAttack | ValidPlayer$ Player.IsRemembered | MustAttack$ Player.IsRemembered+Other | Description$ Each creature they control attacks the other chosen player each combat if able.
+SVar:Chap3:DB$ DealDamage | ValidTgts$ Any | TargetUnique$ True | NumDmg$ X | SubAbility$ Chap3B | SpellDescription$ This Saga deals X damage to any target and X damage to any other target, where X is the number of artifacts you control.
+SVar:Chap3B:DB$ DealDamage | ValidTgts$ Any | TargetUnique$ True | NumDmg$ X
+SVar:X:Count$Valid Artifact.YouCtrl
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create two tapped Powerstone tokens.\nII — Choose two target players. Until your next turn, each creature they control attacks the other chosen player each combat if able.\nIII — This Saga deals X damage to any target and X damage to any other target, where X is the number of artifacts you control.

@@ -1,0 +1,11 @@
+Name:Last Night Together
+ManaCost:3 R G
+Types:Sorcery
+A:SP$ Untap | ValidTgts$ Creature | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target creatures | SubAbility$ DBCounters | SpellDescription$ Choose two target creatures. Untap them. Put two +1/+1 counters on each of them. They gain vigilance, indestructible, and haste until end of turn. After this main phase, there is an additional combat phase. Only the chosen creatures can attack during that combat phase.
+SVar:DBCounters:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Targeted | KW$ Vigilance & Indestructible & Haste | SubAbility$ DBPhase
+SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat | ExtraPhaseDelayedTrigger$ DelayedStart | ExtraPhaseDelayedTriggerExecute$ TrigStart
+SVar:DelayedStart:Mode$ Phase | Phase$ BeginCombat | RememberObjects$ Targeted | TriggerDescription$ Only the chosen creatures can attack during that combat phase.
+SVar:TrigStart:DB$ Effect | StaticAbilities$ STCantAttack | RememberObjects$ DelayTriggerRemembered | Duration$ UntilEndOfCombat
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Creature.!IsRemembered | EffectZone$ Command | Description$ Only the chosen creatures can attack during that combat phase.
+Oracle:Choose two target creatures. Untap them. Put two +1/+1 counters on each of them. They gain vigilance, indestructible, and haste until end of turn. After this main phase, there is an additional combat phase. Only the chosen creatures can attack during that combat phase.

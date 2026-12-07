@@ -1,0 +1,9 @@
+Name:Awakened Awareness
+ManaCost:X U U
+Types:Enchantment Aura
+K:Enchant:Artifact,Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ When this Aura enters, put X +1/+1 counters on enchanted permanent.
+SVar:TrigPut:DB$ PutCounter | Defined$ Enchanted | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$xPaid
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | SetPower$ 1 | SetToughness$ 1 | Description$ As long as enchanted permanent is a creature, it has base power and toughness 1/1.
+Oracle:Enchant artifact or creature\nWhen this Aura enters, put X +1/+1 counters on enchanted permanent.\nAs long as enchanted permanent is a creature, it has base power and toughness 1/1.

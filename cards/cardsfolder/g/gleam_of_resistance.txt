@@ -1,0 +1,8 @@
+Name:Gleam of Resistance
+ManaCost:4 W
+Types:Instant
+A:SP$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | NumDef$ +2 | RememberPumped$ True | SubAbility$ DBUntap | SpellDescription$ Creatures you control get +1/+2 until end of turn. Untap those creatures.
+SVar:DBUntap:DB$ UntapAll | ValidCards$ Creature.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:TypeCycling:Basic:1 W
+Oracle:Creatures you control get +1/+2 until end of turn. Untap those creatures.\nBasic landcycling {1}{W} ({1}{W}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)

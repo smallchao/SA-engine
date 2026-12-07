@@ -1,0 +1,8 @@
+Name:Spelldrain Assassin
+ManaCost:U B R
+Types:Creature Vampire Assassin
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When Spelldrain Assassin enters the battlefield, choose an instant or sorcery card in your hand. It perpetually gains casualty 2.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Instant.YouOwn,Sorcery.YouOwn | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | PumpZone$ Hand | Duration$ Perpetual | KW$ Casualty:2
+Oracle:When Spelldrain Assassin enters the battlefield, choose an instant or sorcery card in your hand. It perpetually gains casualty 2. (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.)

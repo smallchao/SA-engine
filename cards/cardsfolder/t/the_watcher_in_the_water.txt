@@ -1,0 +1,13 @@
+Name:The Watcher in the Water
+ManaCost:3 U U
+Types:Legendary Creature Kraken
+PT:9/9
+K:ETBReplacement:Other:DBTap
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ Self | CounterType$ Stun | CounterNum$ 9
+T:Mode$ Drawn | ValidCard$ Card.YouOwn | OpponentTurn$ True | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you draw a card during an opponent's turn, create a 1/1 blue Tentacle creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ u_1_1_tentacle | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Tentacle.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever a Tentacle you control dies, untap up to one target Kraken and put a stun counter on up to one target nonland permanent.
+SVar:TrigUntap:DB$ Untap | ValidTgts$ Kraken | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBStun2
+SVar:DBStun2:DB$ PutCounter | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 1 | CounterType$ Stun | CounterNum$ 1
+Oracle:The Watcher in the Water enters tapped with nine stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you draw a card during an opponent's turn, create a 1/1 blue Tentacle creature token.\nWhenever a Tentacle you control dies, untap up to one target Kraken and put a stun counter on up to one target nonland permanent.

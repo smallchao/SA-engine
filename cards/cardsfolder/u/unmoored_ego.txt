@@ -1,0 +1,10 @@
+Name:Unmoored Ego
+ManaCost:1 U B
+Types:Sorcery
+A:SP$ NameCard | Defined$ You | SubAbility$ DBSearch | SpellDescription$ Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+SVar:DBSearch:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 4 | RememberChanged$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Targeted | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Count$ValidExile Card.IsRemembered+ThisTurnEnteredFrom_Hand
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.

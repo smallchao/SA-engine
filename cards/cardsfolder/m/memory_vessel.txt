@@ -1,0 +1,10 @@
+Name:Memory Vessel
+ManaCost:3 R R
+Types:Artifact
+A:AB$ Dig | Cost$ T Exile<1/CARDNAME> | Defined$ Player | DigNum$ 7 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBEffect | SpellDescription$ Each player exiles the top seven cards of their library. Until your next turn, players may play cards they exiled this way, and they can't play cards from their hand. Activate only as a sorcery.
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay,STNoCast,STNoLand | Duration$ UntilYourNextTurn | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayPlayer$ CardOwner | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ Until your next turn, players may play cards they exiled this way.
+SVar:STNoCast:Mode$ CantBeCast | ValidCard$ Card.inZoneHand | Caster$ Player | Description$ Players can't cast spells from their hands.
+SVar:STNoLand:Mode$ CantPlayLand | ValidCard$ Card.inZoneHand | Player$ Player | Description$ Players can't play lands from their hands.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}, Exile this artifact: Each player exiles the top seven cards of their library. Until your next turn, players may play cards they exiled this way, and they can't play cards from their hand. Activate only as a sorcery.

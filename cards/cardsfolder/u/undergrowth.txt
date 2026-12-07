@@ -1,0 +1,9 @@
+Name:Undergrowth
+ManaCost:G
+Types:Instant
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ 2 R | Description$ As an additional cost to cast this spell, you may pay {2}{R}.
+A:SP$ Effect | ReplacementEffects$ RFogAll | Condition$ OptionalCost | ConditionOptionalPaid$ False | SubAbility$ DBPaid | SpellDescription$ Prevent all combat damage that would be dealt this turn. If this spell's additional cost was paid, this effect doesn't affect combat damage that would be dealt by red creatures.
+SVar:RFogAll:Event$ DamageDone | IsCombat$ True | ActiveZones$ Command | Prevent$ True | Description$ Prevent all combat damage that would be dealt this turn.
+SVar:DBPaid:DB$ Effect | ReplacementEffects$ RFogNonRed | Condition$ OptionalCost | ConditionOptionalPaid$ True
+SVar:RFogNonRed:Event$ DamageDone | ValidSource$ Creature.nonRed | IsCombat$ True | ActiveZones$ Command | Prevent$ True | Description$ Prevent all combat damage that would be dealt by nonred creatures this turn.
+Oracle:As an additional cost to cast this spell, you may pay {2}{R}.\nPrevent all combat damage that would be dealt this turn. If this spell's additional cost was paid, this effect doesn't affect combat damage that would be dealt by red creatures.

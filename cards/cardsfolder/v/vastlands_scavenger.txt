@@ -1,0 +1,17 @@
+Name:Vastlands Scavenger
+ManaCost:1 G G
+Types:Creature Bear Druid
+PT:4/4
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ This creature enters prepared.
+SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+AlternateMode:Prepare
+Oracle:Deathtouch\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Bind to Life
+ManaCost:4 G
+Types:Instant
+A:SP$ Mill | NumCards$ 7 | Defined$ You | RememberMilled$ True | SubAbility$ DBReturn | SpellDescription$ Mill seven cards. Then put a creature card from among them onto the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.IsRemembered | ChangeNum$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Mill seven cards. Then put a creature card from among them onto the battlefield.

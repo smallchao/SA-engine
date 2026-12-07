@@ -1,0 +1,11 @@
+Name:Demonfire
+ManaCost:X R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | ConditionCheckSVar$ H | ConditionSVarCompare$ GE1 | RememberDamaged$ True | SubAbility$ DBHellbent | SpellDescription$ Demonfire deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Hellbent — If you have no cards in hand, this spell can't be countered and the damage can't be prevented.
+SVar:DBHellbent:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | NoPrevention$ True | ConditionCheckSVar$ H | ConditionSVarCompare$ EQ0 | RememberDamaged$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ DamageResolve | ReplaceDyingDefined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Condition$ Hellbent | Description$ Hellbent — If you have no cards in hand, this spell can't be countered.
+SVar:X:Count$xPaid
+SVar:H:Count$ValidHand Card.YouOwn
+Oracle:Demonfire deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead.\nHellbent — If you have no cards in hand, this spell can't be countered and the damage can't be prevented.

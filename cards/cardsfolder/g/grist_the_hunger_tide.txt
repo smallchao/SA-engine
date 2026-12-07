@@ -1,0 +1,19 @@
+Name:Grist, the Hunger Tide
+ManaCost:1 B G
+Types:Legendary Planeswalker Grist
+Loyalty:3
+S:Mode$ Continuous | Affected$ Card.Self | AffectedZone$ Hand,Library,Graveyard,Exile,Stack,Command | SetPower$ 1 | SetToughness$ 1 | AddType$ Creature & Insect | Description$ As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.
+A:AB$ Repeat | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | RepeatSubAbility$ DBClear | RepeatCheckSVar$ XIns | RepeatSVarCompare$ GE1 | SubAbility$ DBCleanup | SpellDescription$ Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process.
+SVar:DBClear:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_insect | TokenOwner$ You | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | NumCards$ 1 | Defined$ You | RememberMilled$ True | SubAbility$ DBLoyalty
+SVar:DBLoyalty:DB$ PutCounter | Defined$ Self | CounterType$ LOYALTY | CounterNum$ 1 | ConditionCheckSVar$ XIns | ConditionSVarCompare$ GE1
+SVar:XIns:Remembered$Valid Card.Insect
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Sacrifice | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | SacValid$ Creature.YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm | SpellDescription$ You may sacrifice a creature. When you do, destroy target creature or planeswalker.
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDestroy | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | TriggerDescription$ When you do, destroy target creature or planeswalker. | SubAbility$ DBCleanup3
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature,Planeswalker | TgtPrompt$ Select target creature or planeswalker
+SVar:DBCleanup3:DB$ Cleanup | ClearRemembered$ True
+A:AB$ LoseLife | Cost$ SubCounter<5/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | LifeAmount$ X | SpellDescription$ Each opponent loses life equal to the number of creature cards in your graveyard.
+SVar:X:Count$ValidGraveyard Creature.YouOwn
+Oracle:As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.\n[+1]: Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process.\n[−2]: You may sacrifice a creature. When you do, destroy target creature or planeswalker.\n[−5]: Each opponent loses life equal to the number of creature cards in your graveyard.

@@ -1,0 +1,10 @@
+Name:Innistrad Charm
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBCemetery,DBDuress,DBFrailty | SpellDescription$ Choose one —
+SVar:DBCemetery:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | RememberChanged$ True | SubAbility$ DBZombieDraw | SpellDescription$ Return target creature card from your graveyard to your hand. If it's a Zombie card, draw a card.
+SVar:DBZombieDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Zombie | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDuress:DB$ Discard | ValidTgts$ Opponent | Mode$ RevealYouChoose | DiscardValid$ Card.nonCreature+nonLand | NumCards$ 1 | SpellDescription$ Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.
+SVar:DBFrailty:DB$ Destroy | ValidTgts$ Creature.Human | SpellDescription$ Destroy target Human creature.
+Oracle:Choose one —\n• Cemetery Recruitment (Return a creature card from graveyard to hand, draw a card if it's a Zombie.)\n• Duress (Look at their hand, make them discard a noncreature, nonland.)\n• Human Frailty (Destroy target Human.)

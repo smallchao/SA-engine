@@ -1,0 +1,11 @@
+Name:Glorious Protector
+ManaCost:2 W W
+Types:Creature Angel Cleric
+PT:3/4
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.nonAngel+YouCtrl | ChangeNum$ X | AnyNumber$ True | Hidden$ True | Chooser$ You | Duration$ UntilHostLeavesPlay
+SVar:X:Count$Valid Creature.nonAngel+YouCtrl
+K:Foretell:2 W
+Oracle:Flash\nFlying\nWhen this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield.\nForetell {2}{W}

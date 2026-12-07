@@ -1,0 +1,10 @@
+Name:Rakdos Riteknife
+ManaCost:2
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ X | AddAbility$ ABBlood | Description$ Equipped creature gets +1/+0 for each blood counter on this Equipment and has "{T}, Sacrifice a creature: Put a blood counter on Rakdos Riteknife."
+SVar:ABBlood:AB$ PutCounter | Cost$ T Sac<1/Creature> | Defined$ OriginalHost | CounterType$ BLOOD | CounterNum$ 1 | SpellDescription$ Put a blood counter on Rakdos Riteknife.
+SVar:X:Count$CardCounters.BLOOD
+A:AB$ Sacrifice | Cost$ B R Sac<1/CARDNAME> | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Permanent | Amount$ Y | SpellDescription$ Target player sacrifices a permanent of their choice for each blood counter on this Equipment.
+SVar:Y:Count$CardCounters.BLOOD
+K:Equip:2
+Oracle:Equipped creature gets +1/+0 for each blood counter on this Equipment and has "{T}, Sacrifice a creature: Put a blood counter on Rakdos Riteknife."\n{B}{R}, Sacrifice this Equipment: Target player sacrifices a permanent of their choice for each blood counter on this Equipment.\nEquip {2}

@@ -1,0 +1,15 @@
+Name:Twenty-Toed Toad
+ManaCost:3 U
+Types:Creature Frog Wizard
+PT:3/3
+S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ 20 | Description$ Your maximum hand size is twenty.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Att | SVarCompare$ GE2 | Execute$ TrigCounter | TriggerDescription$ Whenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.
+SVar:Att:Count$Valid Creature.attacking
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigWin | TriggerDescription$ Whenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.
+SVar:TrigWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ C | ConditionSVarCompare$ GE20 | SubAbility$ DBWinHand
+SVar:DBWinHand:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ H | ConditionSVarCompare$ GE20
+SVar:C:Count$CardCounters.ALL
+SVar:H:Count$ValidHand Card.YouOwn
+Oracle:Your maximum hand size is twenty.\nWhenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.\nWhenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.

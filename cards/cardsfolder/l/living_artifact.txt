@@ -1,0 +1,10 @@
+Name:Living Artifact
+ManaCost:G
+Types:Enchantment Aura
+K:Enchant:Artifact
+T:Mode$ DamageDone | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you're dealt damage, put that many vitality counters on this Aura.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ VITALITY | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, you may remove a vitality counter from this Aura. If you do, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1 | UnlessCost$ SubCounter<1/VITALITY> | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Enchant artifact\nWhenever you're dealt damage, put that many vitality counters on this Aura.\nAt the beginning of your upkeep, you may remove a vitality counter from this Aura. If you do, you gain 1 life.

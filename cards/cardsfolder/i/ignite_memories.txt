@@ -1,0 +1,9 @@
+Name:Ignite Memories
+ManaCost:4 R
+Types:Sorcery
+A:SP$ Reveal | ValidTgts$ Player | TgtPrompt$ Select target player | Random$ True | RememberRevealed$ True | SubAbility$ DBDmg | SpellDescription$ Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+K:Storm
+Oracle:Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)

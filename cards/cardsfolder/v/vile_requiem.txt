@@ -1,0 +1,8 @@
+Name:Vile Requiem
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ At the beginning of your upkeep, you may put a verse counter on this enchantment.
+SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ VERSE | CounterNum$ 1
+A:AB$ Destroy | Cost$ 1 B Sac<1/CARDNAME> | ValidTgts$ Creature.nonBlack | TargetMin$ 0 | TargetMax$ X | NoRegen$ True | SpellDescription$ Destroy up to X target nonblack creatures, where X is the number of verse counters on this enchantment. They can't be regenerated.
+SVar:X:Count$CardCounters.VERSE
+Oracle:At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{1}{B}, Sacrifice this enchantment: Destroy up to X target nonblack creatures, where X is the number of verse counters on this enchantment. They can't be regenerated.

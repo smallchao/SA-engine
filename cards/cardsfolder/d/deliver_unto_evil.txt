@@ -1,0 +1,11 @@
+Name:Deliver Unto Evil
+ManaCost:2 B
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TgtPrompt$ Select up to four target cards in your graveyard | RememberTargets$ True | SubAbility$ DBBranch | SpellDescription$ Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand. Exile Deliver Unto Evil.
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ HasBolas | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBReturnAll | FalseSubAbility$ DBOppChoose
+SVar:HasBolas:Count$Valid Planeswalker.Bolas+YouCtrl
+SVar:DBOppChoose:DB$ ChooseCard | Defined$ Player.Opponent | DefinedCards$ Remembered | Amount$ 2 | ForgetChosen$ True | SubAbility$ DBReturnAll
+SVar:DBReturnAll:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand.\nExile Deliver Unto Evil.

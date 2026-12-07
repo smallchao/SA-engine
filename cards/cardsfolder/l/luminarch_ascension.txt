@@ -1,0 +1,8 @@
+Name:Luminarch Ascension
+ManaCost:1 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ0 | OptionalDecider$ You | Execute$ TrigCounter | TriggerDescription$ At the beginning of each opponent's end step, if you didn't lose life this turn, you may put a quest counter on this enchantment.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1
+SVar:X:Count$LifeYouLostThisTurn
+A:AB$ Token | Cost$ 1 W | IsPresent$ Card.Self+counters_GE4_QUEST | TokenAmount$ 1 | TokenScript$ w_4_4_angel_flying | TokenOwner$ You | SpellDescription$ Create a 4/4 white Angel creature token with flying. Activate only if this enchantment has four or more quest counters on it.
+Oracle:At the beginning of each opponent's end step, if you didn't lose life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)\n{1}{W}: Create a 4/4 white Angel creature token with flying. Activate only if this enchantment has four or more quest counters on it.

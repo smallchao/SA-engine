@@ -1,0 +1,11 @@
+Name:Soul Transfer
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ Charm | Choices$ DBExile,DBReturn | CharmNum$ X | MinCharmNum$ 1 | SpellDescription$ Choose one. If you control an artifact and an enchantment as you cast this spell, you may choose both instead.
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Creature,Planeswalker | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile target creature or planeswalker.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn,Planeswalker.YouOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target creature or planeswalker card from your graveyard to your hand.
+SVar:X:Count$Compare A GE1.Y.1
+SVar:Y:Count$Compare E GE1.2.1
+SVar:A:Count$Valid Artifact.YouCtrl
+SVar:E:Count$Valid Enchantment.YouCtrl
+Oracle:Choose one. If you control an artifact and an enchantment as you cast this spell, you may choose both instead.\n• Exile target creature or planeswalker.\n• Return target creature or planeswalker card from your graveyard to your hand.

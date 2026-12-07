@@ -1,0 +1,9 @@
+Name:Squee's Revenge
+ManaCost:1 U R
+Types:Sorcery
+A:SP$ ChooseNumber | Defined$ You | SubAbility$ DBFlip | SpellDescription$ Choose a number. Flip a coin that many times or until you lose a flip, whichever comes first. If you win all the flips, draw two cards for each flip.
+SVar:DBFlip:DB$ FlipCoin | Amount$ Y | FlipUntilYouLose$ True | SubAbility$ DBDraw
+SVar:Y:Count$ChosenNumber
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ Z | ConditionCheckSVar$ Losses | ConditionSVarCompare$ EQ0
+SVar:Z:SVar$Wins/Twice
+Oracle:Choose a number. Flip a coin that many times or until you lose a flip, whichever comes first. If you win all the flips, draw two cards for each flip.

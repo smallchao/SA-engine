@@ -1,0 +1,13 @@
+Name:Talon Gates
+ManaCost:no cost
+Types:Plane Dominaria
+A:AB$ ChangeZone | Cost$ 0 | ActivationZone$ Command | Activator$ Player | SorcerySpeed$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand+YouOwn | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBTime | SpellDescription$ Any time you could cast a sorcery, you may exile a nonland card from your hand with X time counters on it, where X is its mana value. If the exiled card doesn't have suspend, it gains suspend.
+SVar:DBTime:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSusp
+SVar:DBSusp:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STSusp | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STSusp:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | AddKeyword$ Suspend | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever chaos ensues, remove two time counters from each suspended card you own.
+SVar:TrigChaos:DB$ RepeatEach | RepeatCards$ Card.suspended+YouOwn | Zone$ Exile | RepeatSubAbility$ DBRemTime
+SVar:DBRemTime:DB$ RemoveCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ 2
+Oracle:Any time you could cast a sorcery, you may exile a nonland card from your hand with X time counters on it, where X is its mana value. If the exiled card doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, the player may cast it without paying its mana cost. If it's a creature, it has haste.)\nWhenever chaos ensues, remove two time counters from each suspended card you own.

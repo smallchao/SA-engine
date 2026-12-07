@@ -1,0 +1,11 @@
+Name:Mirkwood Elk
+ManaCost:5 G
+Types:Creature Elk
+PT:6/6
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever this creature enters or attacks, return target Elf card from your graveyard to your hand. You gain life equal to that card's power.
+T:Mode$ Attacks | ValidCard$ Card.Self | Secondary$ True | Execute$ TrigReturn | TriggerDescription$ Whenever this creature enters or attacks, return target Elf card from your graveyard to your hand. You gain life equal to that card's power.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Elf.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target Elf card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Targeted$CardPower
+Oracle:Trample\nWhenever this creature enters or attacks, return target Elf card from your graveyard to your hand. You gain life equal to that card's power.

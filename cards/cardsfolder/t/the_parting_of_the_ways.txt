@@ -1,0 +1,15 @@
+Name:The Parting of the Ways
+ManaCost:4 R R
+Types:Enchantment Saga
+K:Chapter:3:DBExile,DBTime,DBDestroy
+SVar:DBExile:DB$ Dig | DigNum$ 5 | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True | SubAbility$ DBRepeat | SpellDescription$ Exile the top five cards of your library. For each nonland card exiled this way, put a number of time counters on that card equal to its mana value. If it doesn't have suspend, it gains suspend.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.nonLand+IsImprinted | Zone$ Exile | RepeatSubAbility$ DBCounters | SubAbility$ DBCleanup
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend
+SVar:DBSuspend:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True | ClearRemembered$ True
+SVar:X:Remembered$CardManaCost
+SVar:DBTime:DB$ TimeTravel | SubAbility$ DBTime2 | SpellDescription$ Time travel, then time travel.
+SVar:DBTime2:DB$ TimeTravel
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact.OppCtrl | TgtPrompt$ Select up to one target artifact each opponent controls | TargetMin$ 0 | TargetMax$ Y | TargetsForEachPlayer$ True | SpellDescription$ For each opponent, destroy up to one target artifact that player controls.
+SVar:Y:PlayerCountOpponents$Amount
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile the top five cards of your library. For each nonland card exiled this way, put a number of time counters on that card equal to its mana value. If it doesn't have suspend, it gains suspend.\nII — Time travel, then time travel.\nIII — For each opponent, destroy up to one target artifact that player controls.

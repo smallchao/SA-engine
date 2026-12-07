@@ -1,0 +1,8 @@
+Name:Voldaren Epicure
+ManaCost:R
+Types:Creature Vampire
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature enters, it deals 1 damage to each opponent. Create a Blood token.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | SubAbility$ DBBlood
+SVar:DBBlood:DB$ Token | TokenScript$ c_a_blood_draw | TokenOwner$ You
+Oracle:When this creature enters, it deals 1 damage to each opponent. Create a Blood token. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")

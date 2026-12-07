@@ -1,0 +1,9 @@
+Name:Nibelheim Aflame
+ManaCost:2 R R
+Types:Sorcery
+A:SP$ DamageAll | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | ValidCards$ Creature.!DefinedTargeted | NumDmg$ X | DamageSource$ Targeted | SubAbility$ DBDiscard | SpellDescription$ Choose target creature you control. It deals damage equal to its power to each other creature. If this spell was cast from a graveyard, discard your hand and draw four cards.
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Hand | ConditionDefined$ Self | ConditionPresent$ Card.wasCastFromGraveyard | ConditionCompare$ GE1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 4 | ConditionDefined$ Self | ConditionPresent$ Card.wasCastFromGraveyard | ConditionCompare$ GE1
+SVar:X:Targeted$CardPower
+K:Flashback:5 R R
+Oracle:Choose target creature you control. It deals damage equal to its power to each other creature. If this spell was cast from a graveyard, discard your hand and draw four cards.\nFlashback {5}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

@@ -1,0 +1,17 @@
+Name:Undercity
+ManaCost:no cost
+Types:Dungeon
+K:Dungeon:SecretEntrance,Forge,LostWell,Trap,Arena,Stash,Archives,Catacombs,ThroneOfTheDeadThree
+SVar:SecretEntrance:DB$ ChangeZone | RoomName$ Secret Entrance | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ 1 | Reveal$ True | Shuffle$ True | NextRoom$ Forge,LostWell
+SVar:Forge:DB$ PutCounter | RoomName$ Forge | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ 2 | NextRoom$ Trap,Arena
+SVar:LostWell:DB$ Scry | RoomName$ Lost Well | ScryNum$ 2 | NextRoom$ Arena,Stash
+SVar:Trap:DB$ LoseLife | RoomName$ Trap! | ValidTgts$ Player | LifeAmount$ 5 | NextRoom$ Archives
+SVar:Arena:DB$ Goad | RoomName$ Arena | ValidTgts$ Creature | NextRoom$ Archives,Catacombs
+SVar:Stash:DB$ Token | RoomName$ Stash | TokenScript$ c_a_treasure_sac | NextRoom$ Catacombs
+SVar:Archives:DB$ Draw | RoomName$ Archives | NumCards$ 1 | NextRoom$ ThroneOfTheDeadThree
+SVar:Catacombs:DB$ Token | RoomName$ Catacombs | TokenScript$ b_4_1_skeleton_menace | NextRoom$ ThroneOfTheDeadThree
+SVar:ThroneOfTheDeadThree:DB$ Dig | RoomName$ Throne of the Dead Three | DigNum$ 10 | ChangeNum$ 1 | ChangeValid$ Creature | DestinationZone$ Battlefield | Reveal$ True | RestRandomOrder$ True | RememberChanged$ True | SubAbility$ DBThroneCounters
+SVar:DBThroneCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBThroneHex
+SVar:DBThroneHex:DB$ Pump | Defined$ Remembered | KW$ Hexproof | Duration$ UntilYourNextTurn | SubAbility$ DBThroneClean
+SVar:DBThroneClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:

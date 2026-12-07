@@ -1,0 +1,13 @@
+Name:Bronzehide Lion
+ManaCost:G W
+Types:Creature Cat
+PT:3/3
+A:AB$ Pump | Cost$ G W | Defined$ Self | KW$ Indestructible | SpellDescription$ This creature gains indestructible until end of turn.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and "{G}{W}: Enchanted creature gains indestructible until end of turn," and it loses all other abilities.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBAnim
+SVar:DBAnim:DB$ Animate | Defined$ Remembered | RemoveAllAbilities$ True | RemoveCardTypes$ True | RemoveSubTypes$ True | Types$ Enchantment,Aura | Keywords$ Enchant:Creature.YouCtrl:creature you control | Abilities$ ABIndest | Duration$ Permanent | SubAbility$ DBAttach
+SVar:ABIndest:AB$ Pump | Cost$ G W | Defined$ Enchanted | KW$ Indestructible | SpellDescription$ Enchanted creature gains indestructible until end of turn.
+SVar:DBAttach:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBDoAttach
+SVar:DBDoAttach:DB$ Attach | Object$ Remembered | Defined$ Imprinted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:{G}{W}: This creature gains indestructible until end of turn.\nWhen this creature dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and "{G}{W}: Enchanted creature gains indestructible until end of turn," and it loses all other abilities.

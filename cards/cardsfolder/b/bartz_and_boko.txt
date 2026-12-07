@@ -1,0 +1,10 @@
+Name:Bartz and Boko
+ManaCost:3 G G
+Types:Legendary Creature Human Bird
+PT:4/3
+K:Affinity:Bird
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When Bartz and Boko enters, each other Bird you control deals damage equal to its power to target creature an opponent controls.
+SVar:TrigDmg:DB$ RepeatEach | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | RepeatCards$ Bird.YouCtrl+Other | UseImprinted$ True | RepeatSubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ ParentTarget | DamageSource$ Imprinted | NumDmg$ X
+SVar:X:Imprinted$CardPower
+Oracle:Affinity for Birds (This spell costs {1} less to cast for each Bird you control.)\nWhen Bartz and Boko enters, each other Bird you control deals damage equal to its power to target creature an opponent controls.

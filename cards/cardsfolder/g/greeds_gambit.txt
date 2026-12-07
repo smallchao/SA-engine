@@ -1,0 +1,16 @@
+Name:Greed's Gambit
+ManaCost:3 B
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When this enchantment enters, you draw three cards, gain 6 life, and create three 2/1 black Bat creature tokens with flying.
+SVar:TrigETB:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 6 | SubAbility$ DBBats
+SVar:DBBats:DB$ Token | TokenAmount$ 3 | TokenScript$ b_2_1_bat_flying | TokenOwner$ You
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, you discard a card, lose 2 life, and sacrifice a creature.
+SVar:TrigEnd:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigLeave | TriggerDescription$ When this enchantment leaves the battlefield, you discard three cards, lose 6 life, and sacrifice three creatures.
+SVar:TrigLeave:DB$ Discard | Defined$ You | NumCards$ 3 | Mode$ TgtChoose | SubAbility$ DBLose6
+SVar:DBLose6:DB$ LoseLife | Defined$ You | LifeAmount$ 6 | SubAbility$ DBSac3
+SVar:DBSac3:DB$ Sacrifice | Defined$ You | SacValid$ Creature | Amount$ 3
+Oracle:When this enchantment enters, you draw three cards, gain 6 life, and create three 2/1 black Bat creature tokens with flying.\nAt the beginning of your end step, you discard a card, lose 2 life, and sacrifice a creature.\nWhen this enchantment leaves the battlefield, you discard three cards, lose 6 life, and sacrifice three creatures.

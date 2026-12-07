@@ -1,0 +1,10 @@
+Name:Pillory of the Sleepless
+ManaCost:1 W B
+Types:Enchantment Aura
+K:Enchant:Creature
+S:Mode$ CantAttack | ValidCard$ Creature.EnchantedBy | Description$ Enchanted creature can't attack or block.
+S:Mode$ CantBlock | ValidCard$ Creature.EnchantedBy | Secondary$ True
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddTrigger$ TrigLose | Description$ Enchanted creature has "At the beginning of your upkeep, you lose 1 life."
+SVar:TrigLose:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBLose | TriggerDescription$ At the beginning of your upkeep, you lose 1 life.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:Enchant creature\nEnchanted creature can't attack or block.\nEnchanted creature has "At the beginning of your upkeep, you lose 1 life."

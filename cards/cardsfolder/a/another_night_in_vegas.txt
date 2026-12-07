@@ -1,0 +1,13 @@
+Name:Another Night in Vegas
+ManaCost:2 B B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one that hasn't been chosen —
+SVar:TrigCharm:DB$ Charm | ChoiceRestriction$ ThisGame | Choices$ DBWake,DBVIP,DBParty,DBBreakfast
+SVar:DBWake:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Wake Up! — Return target creature card from a graveyard to its owner's hand.
+SVar:DBVIP:DB$ ChangeZone | Origin$ Library | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card | ChangeNum$ 1 | SpellDescription$ VIP Line Access — Search your library for a card, then shuffle and put that card on top.
+SVar:DBParty:DB$ Effect | Triggers$ TrigLife | Duration$ EndOfTurn | SpellDescription$ Life of the Party — Whenever a spell is cast this turn, you gain 2 life.
+SVar:TrigLife:Mode$ SpellCast | Execute$ DBGainLife | TriggerDescription$ Whenever a spell is cast this turn, you gain 2 life.
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ 2
+SVar:DBBreakfast:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_food_sac | SubAbility$ DBSac | SpellDescription$ Breakfast at Dawn — Create two Food tokens. Sacrifice this enchantment.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:At the beginning of your upkeep, choose one that hasn't been chosen —\n• Wake Up! — Return target creature card from a graveyard to its owner's hand.\n• VIP Line Access — Search your library for a card, then shuffle and put that card on top.\n• Life of the Party — Whenever a spell is cast this turn, you gain 2 life.\n• Breakfast at Dawn — Create two Food tokens. Sacrifice this enchantment.

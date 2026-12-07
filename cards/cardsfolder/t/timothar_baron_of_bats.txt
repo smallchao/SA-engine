@@ -1,0 +1,14 @@
+Name:Timothar, Baron of Bats
+ManaCost:4 B B
+Types:Legendary Creature Vampire Noble
+PT:4/4
+K:Ward:Discard<1/Card>
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Vampire.nonToken+Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever another nontoken Vampire you control dies, you may pay {1} and exile it. If you do, create a 1/1 black Bat creature token with flying. It gains "When this token deals combat damage to a player, sacrifice it and return the exiled card to the battlefield tapped."
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Exile | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | Imprint$ True | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ b_1_1_bat_flying | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Triggers$ TrigReturn | ImprintCards$ Imprinted | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigReturn:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBSacRet | TriggerDescription$ When this token deals combat damage to a player, sacrifice it and return the exiled card to the battlefield tapped.
+SVar:DBSacRet:DB$ Sacrifice | Defined$ Self | SubAbility$ DBRet
+SVar:DBRet:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Battlefield | Tapped$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Ward—Discard a card.\nWhenever another nontoken Vampire you control dies, you may pay {1} and exile it. If you do, create a 1/1 black Bat creature token with flying. It gains "When this token deals combat damage to a player, sacrifice it and return the exiled card to the battlefield tapped."

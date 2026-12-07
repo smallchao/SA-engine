@@ -1,0 +1,9 @@
+Name:Auspicious Ancestor
+ManaCost:3 W
+Types:Creature Human Cleric
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When this creature dies, you gain 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 3
+T:Mode$ SpellCast | ValidCard$ Card.White | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.
+SVar:TrigPay:DB$ GainLife | Defined$ You | LifeAmount$ 1 | UnlessCost$ 1 | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:When this creature dies, you gain 3 life.\nWhenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.

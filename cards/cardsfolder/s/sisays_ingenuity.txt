@@ -1,0 +1,10 @@
+Name:Sisay's Ingenuity
+ManaCost:U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this Aura enters, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddAbility$ SIColor | Description$ Enchanted creature has "{2}{U}: Target creature becomes the color of your choice until end of turn."
+SVar:SIColor:AB$ ChooseColor | Cost$ 2 U | ValidTgts$ Creature | SubAbility$ SIAnim | SpellDescription$ Target creature becomes the color of your choice until end of turn.
+SVar:SIAnim:DB$ Animate | Defined$ Targeted | Colors$ ChosenColor | OverwriteColors$ True
+Oracle:Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has "{2}{U}: Target creature becomes the color of your choice until end of turn."

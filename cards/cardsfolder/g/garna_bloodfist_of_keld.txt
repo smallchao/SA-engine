@@ -1,0 +1,8 @@
+Name:Garna, Bloodfist of Keld
+ManaCost:1 B R R
+Types:Legendary Creature Human Berserker
+PT:4/3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever another creature you control dies, draw a card if it was attacking. Otherwise, Garna deals 1 damage to each opponent.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | ConditionDefined$ TriggeredCardLKICopy | ConditionPresent$ Card.attacking | ConditionCompare$ GE1 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1 | ConditionDefined$ TriggeredCardLKICopy | ConditionPresent$ Card.attacking | ConditionCompare$ EQ0
+Oracle:Whenever another creature you control dies, draw a card if it was attacking. Otherwise, Garna deals 1 damage to each opponent.

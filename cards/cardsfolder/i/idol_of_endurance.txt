@@ -1,0 +1,11 @@
+Name:Idol of Endurance
+ManaCost:2 W
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Creature.YouOwn+cmcLE3 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.
+SVar:TrigReturn:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ 1 W T | StaticAbilities$ STFree | RememberObjects$ Remembered | Duration$ UntilEndOfTurn | ForgetOnMoved$ Exile | SpellDescription$ Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.
+SVar:STFree:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | Affected$ Creature.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.
+Oracle:When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.\n{1}{W}, {T}: Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.

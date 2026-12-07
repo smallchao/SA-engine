@@ -1,0 +1,22 @@
+Name:Welcome to . . .
+ManaCost:1 G G
+Types:Enchantment Saga
+K:Chapter:3:DBWall,DBDino,DBDestroy
+SVar:DBWall:DB$ Animate | ValidTgts$ Artifact.nonCreature+OppCtrl | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target noncreature artifact each opponent controls | Power$ 0 | Toughness$ 4 | Types$ Artifact,Creature,Wall | Keywords$ Defender | Duration$ AsLongAsControl | SpellDescription$ For each opponent, up to one target noncreature artifact they control becomes a 0/4 Wall artifact creature with defender for as long as you control this Saga.
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBDino:DB$ Token | TokenAmount$ 1 | TokenScript$ g_3_3_dinosaur_trample | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBHaste | SpellDescription$ Create a 3/3 green Dinosaur creature token with trample. It gains haste until end of turn.
+SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Wall | SubAbility$ DBExile | SpellDescription$ Destroy all Walls. Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+AlternateMode:DoubleFaced
+Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — For each opponent, up to one target noncreature artifact they control becomes a 0/4 Wall artifact creature with defender for as long as you control this Saga.\nII — Create a 3/3 green Dinosaur creature token with trample. It gains haste until end of turn.\nIII — Destroy all Walls. Exile this Saga, then return it to the battlefield transformed under your control.
+ALTERNATE
+Name:Jurassic Park
+ManaCost:no cost
+Types:Legendary Land
+S:Mode$ Continuous | Affected$ Dinosaur.YouOwn | AffectedZone$ Graveyard | AddKeyword$ Escape:ManaCost ExileFromGrave<3/Card.Other/other card> | Description$ Each Dinosaur card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard.
+A:AB$ Mana | Cost$ T | Produced$ G | Amount$ X | SpellDescription$ Add {G} for each Dinosaur you control.
+SVar:X:Count$Valid Dinosaur.YouCtrl
+Oracle:(Transforms from Welcome to ....)\nEach Dinosaur card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\n{T}: Add {G} for each Dinosaur you control.

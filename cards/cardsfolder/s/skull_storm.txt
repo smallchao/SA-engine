@@ -1,0 +1,13 @@
+Name:Skull Storm
+ManaCost:7 B B
+Types:Sorcery
+T:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerZones$ Stack | TriggerDescription$ When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ X | MayChooseTarget$ True
+SVar:X:Count$CommanderCastFromCommandZone
+A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBSac | SpellDescription$ Each opponent sacrifices a creature of their choice. Each opponent who can't loses half their life, rounded up.
+SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ 1 | RememberSacrificed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ Y | ConditionCheckSVar$ Z | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:Y:PlayerCountRemembered$LifeTotal/HalfUp
+SVar:Z:Count$RememberedSize
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you cast this spell, copy it for each time you've cast your commander from the command zone this game.\nEach opponent sacrifices a creature of their choice. Each opponent who can't loses half their life, rounded up.

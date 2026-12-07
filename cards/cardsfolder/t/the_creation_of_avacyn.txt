@@ -1,0 +1,11 @@
+Name:The Creation of Avacyn
+ManaCost:1 B B
+Types:Enchantment Saga
+K:Chapter:3:DBSearch,DBFlip,DBReturn
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | ExileFaceDown$ True | Shuffle$ True | SpellDescription$ Search your library for a card, exile it face down, then shuffle.
+SVar:DBFlip:DB$ SetState | Defined$ ExiledWith | Mode$ TurnFaceUp | SubAbility$ DBLose | SpellDescription$ Turn the exiled card face up. If it's a creature card, you lose life equal to its mana value.
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | ConditionDefined$ ExiledWith | ConditionPresent$ Creature | ConditionCompare$ GE1
+SVar:X:Count$ValidExile Card.ExiledWithSource$CardManaCost
+SVar:DBReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Battlefield | ConditionDefined$ ExiledWith | ConditionPresent$ Creature | ConditionCompare$ GE1 | Optional$ True | SubAbility$ DBHand | SpellDescription$ You may put the exiled card onto the battlefield if it's a creature card. If you don't put it onto the battlefield, put it into its owner's hand.
+SVar:DBHand:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Search your library for a card, exile it face down, then shuffle.\nII — Turn the exiled card face up. If it's a creature card, you lose life equal to its mana value.\nIII — You may put the exiled card onto the battlefield if it's a creature card. If you don't put it onto the battlefield, put it into its owner's hand.

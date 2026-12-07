@@ -1,0 +1,13 @@
+Name:Chaos Defiler
+ManaCost:3 B R
+Types:Artifact Creature Demon Construct
+PT:5/4
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ Battle Cannon — When this creature enters or dies, for each opponent, choose a nonland permanent that player controls. Destroy one of them chosen at random.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigRepeat | Secondary$ True | TriggerDescription$ Battle Cannon — When this creature enters or dies, for each opponent, choose a nonland permanent that player controls. Destroy one of them chosen at random.
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose | SubAbility$ DBRandom
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.nonLand+RememberedPlayerCtrl | ChoiceZone$ Battlefield | ImprintChosen$ True
+SVar:DBRandom:DB$ ChooseCard | Defined$ You | Choices$ Card.IsImprinted | ChoiceZone$ Battlefield | AtRandom$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ ChosenCard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True | ClearChosenCard$ True
+Oracle:Trample\nBattle Cannon — When this creature enters or dies, for each opponent, choose a nonland permanent that player controls. Destroy one of them chosen at random.

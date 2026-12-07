@@ -1,0 +1,11 @@
+Name:Thought Rattle
+ManaCost:U B
+Types:Sorcery
+A:SP$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Targeted | Chooser$ You | ChangeType$ Card.nonLand | ChangeNum$ 1 | Hidden$ True | Reveal$ True | Mandatory$ True | SubAbility$ DBSeek | SpellDescription$ Target opponent reveals each nonland card in their hand. You choose one of those cards. Exile that card.
+SVar:DBSeek:DB$ Seek | Defined$ You | Type$ Card.Rat | Num$ 1 | RememberFound$ True | Condition$ Threshold | SubAbility$ DBPerp
+SVar:DBPerp:DB$ Animate | Defined$ Remembered | Duration$ Perpetual | staticAbilities$ STReduce | SubAbility$ DBCleanup
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | Description$ This spell costs {1} less to cast.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$ValidHand Rat.YouOwn
+Oracle:Target opponent reveals each nonland card in their hand. You choose one of those cards. Exile that card.\nThreshold — If seven or more cards are in your graveyard, seek a Rat card. It perpetually gains "This spell costs {1} less to cast."\nYou gain 1 life for each Rat card in your hand.

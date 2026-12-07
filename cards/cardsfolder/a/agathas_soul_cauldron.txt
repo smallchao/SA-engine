@@ -1,0 +1,10 @@
+Name:Agatha's Soul Cauldron
+ManaCost:2
+Types:Legendary Artifact
+S:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Creature.YouCtrl | ValidSA$ Activated | ValidPlayer$ You | Description$ You may spend mana as though it were mana of any color to activate abilities of creatures you control.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+counters_GE1_P1P1 | GainsAbilitiesOf$ Creature.ExiledWithSource | GainsAbilitiesOfZones$ Exile | GainsValidAbilities$ Activated | Description$ Creatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with CARDNAME.
+A:AB$ ChangeZone | Cost$ T | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Card | TgtPrompt$ Select target card from a graveyard | RememberChanged$ True | SubAbility$ DBImm | SpellDescription$ Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.Creature | Execute$ DBCounter | TriggerDescription$ When a creature card is exiled this way, put a +1/+1 counter on target creature you control. | SubAbility$ DBCleanup
+SVar:DBCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may spend mana as though it were mana of any color to activate abilities of creatures you control.\nCreatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.\n{T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.

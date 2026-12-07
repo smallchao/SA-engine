@@ -1,0 +1,18 @@
+Name:Scheming Silvertongue
+ManaCost:1 B
+Types:Creature Vampire Warlock
+PT:1/3
+K:Flying
+K:Lifelink
+T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE2 | Execute$ TrigPrepare | TriggerDescription$ At the beginning of your second main phase, if you gained 2 or more life this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+SVar:TrigPrepare:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+SVar:X:Count$LifeYouGainedThisTurn
+AlternateMode:Prepare
+Oracle:Flying, lifelink\nAt the beginning of your second main phase, if you gained 2 or more life this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+ALTERNATE
+Name:Sign in Blood
+ManaCost:B B
+Types:Sorcery
+A:SP$ Draw | ValidTgts$ Player | NumCards$ 2 | SubAbility$ DBLose | SpellDescription$ Target player draws two cards and loses 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2
+Oracle:Target player draws two cards and loses 2 life.

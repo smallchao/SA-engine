@@ -1,0 +1,9 @@
+Name:Celestial Mantle
+ManaCost:3 W W W
+Types:Enchantment Aura
+K:Enchant:Creature:creature
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Enchanted creature gets +3/+3.
+T:Mode$ DamageDone | ValidSource$ Creature.EnchantedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDouble | TriggerDescription$ Whenever enchanted creature deals combat damage to a player, double its controller's life total.
+SVar:TrigDouble:DB$ GainLife | Defined$ TriggeredSourceController | LifeAmount$ X
+SVar:X:TriggeredSourceController$LifeTotal
+Oracle:Enchant creature\nEnchanted creature gets +3/+3.\nWhenever enchanted creature deals combat damage to a player, double its controller's life total.

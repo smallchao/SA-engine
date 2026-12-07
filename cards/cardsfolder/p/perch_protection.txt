@@ -1,0 +1,12 @@
+Name:Perch Protection
+ManaCost:4 W W
+Types:Instant
+K:Gift
+SVar:GiftAbility:DB$ AddTurn | Defined$ Promised | NumTurns$ 1 | GiftDescription$ an extra turn
+A:SP$ Token | TokenAmount$ 4 | TokenScript$ u_2_2_bird_flying | TokenOwner$ You | SubAbility$ DBPhase | SpellDescription$ Create four 2/2 blue Bird creature tokens with flying. If the gift was promised, all permanents you control phase out, and until your next turn, your life total can't change and you gain protection from everything. Exile Perch Protection.
+SVar:DBPhase:DB$ Phases | AllValid$ Permanent.YouCtrl | Condition$ GiftPromised | SubAbility$ DBEff
+SVar:DBEff:DB$ Effect | Condition$ GiftPromised | StaticAbilities$ STLife,STProt | Duration$ UntilYourNextTurn | SubAbility$ DBExile
+SVar:STLife:Mode$ CantChangeLife | ValidPlayer$ You | EffectZone$ Command | Description$ Your life total can't change.
+SVar:STProt:Mode$ Continuous | Affected$ You | AddKeyword$ Protection from everything | EffectZone$ Command | Description$ You gain protection from everything.
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Gift an extra turn (You may promise an opponent a gift as you cast this spell. If you do, they take an extra turn after this one.)\nCreate four 2/2 blue Bird creature tokens with flying. If the gift was promised, all permanents you control phase out, and until your next turn, your life total can't change and you gain protection from everything.\nExile Perch Protection.

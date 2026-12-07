@@ -1,0 +1,10 @@
+Name:Erebos's Intervention
+ManaCost:X B
+Types:Instant
+A:SP$ Charm | Choices$ DBPump,DBExile
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ -X | NumDef$ -X | SubAbility$ DBGain | SpellDescription$ Target creature gets -X/-X until end of turn. You gain X life.
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
+SVar:DBExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ Y | Origin$ Graveyard | Destination$ Exile | TgtPrompt$ Select up to twice X target cards from graveyards | SpellDescription$ Exile up to twice X target cards from graveyards.
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Twice
+Oracle:Choose one —\n• Target creature gets -X/-X until end of turn. You gain X life.\n• Exile up to twice X target cards from graveyards.

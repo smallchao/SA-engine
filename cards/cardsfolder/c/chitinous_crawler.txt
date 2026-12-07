@@ -1,0 +1,8 @@
+Name:Chitinous Crawler
+ManaCost:2 B B
+Types:Creature Insect Horror
+PT:4/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ At the beginning of combat on your turn, choose target creature card in your graveyard. Conjure a duplicate of it into your graveyard.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | DefinedName$ Targeted | Zone$ Graveyard
+A:AB$ Play | Cost$ ExileFromGrave<1/Permanent.YouOwn/permanent card from your graveyard> | Defined$ Exiled | Optional$ True | SorcerySpeed$ True | IsPresent$ Permanent.YouOwn | PresentZone$ Graveyard | PresentCompare$ GE8 | SpellDescription$ Descend 8 — You may play it. Activate only as a sorcery and only if there are eight or more permanent cards in your graveyard.
+Oracle:At the beginning of combat on your turn, choose target creature card in your graveyard. Conjure a duplicate of it into your graveyard.\nDescend 8 — Exile a permanent card from your graveyard: You may play it. Activate only as a sorcery and only if there are eight or more permanent cards in your graveyard.

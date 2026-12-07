@@ -1,0 +1,12 @@
+Name:Mighty Servant of Leuk-o
+ManaCost:3
+Types:Artifact Vehicle
+PT:6/6
+K:Trample
+K:Ward:Discard<1/Card>
+T:Mode$ BecomesCrewed | ValidCard$ Card.Self | FirstTimeCrewed$ True | ValidCrewAmount$ 2 | TriggerZones$ Battlefield | Execute$ TrigGrant | TriggerDescription$ Whenever this Vehicle becomes crewed for the first time each turn, if it was crewed by exactly two creatures, it gains "Whenever this creature deals combat damage to a player, draw two cards" until end of turn.
+SVar:TrigGrant:DB$ Animate | Defined$ Self | Triggers$ TrigDraw | Duration$ UntilEndOfTurn
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ DBDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, draw two cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2
+K:Crew:4
+Oracle:Trample\nWard—Discard a card.\nWhenever this Vehicle becomes crewed for the first time each turn, if it was crewed by exactly two creatures, it gains "Whenever this creature deals combat damage to a player, draw two cards" until end of turn.\nCrew 4

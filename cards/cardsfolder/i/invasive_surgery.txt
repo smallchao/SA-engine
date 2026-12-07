@@ -1,0 +1,7 @@
+Name:Invasive Surgery
+ManaCost:U
+Types:Instant
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Sorcery | TgtPrompt$ Select target sorcery spell | SubAbility$ DBSearch | SpellDescription$ Counter target sorcery spell. Delirium — If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Exile | DefinedPlayer$ TargetedController | Chooser$ You | Hidden$ True | ChangeType$ Targeted.sameName | ChangeNum$ 99 | Shuffle$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:X:Count$Delirium.1.0
+Oracle:Counter target sorcery spell.\nDelirium — If there are four or more card types among cards in your graveyard, search the graveyard, hand, and library of that spell's controller for any number of cards with the same name as that spell, exile those cards, then that player shuffles.

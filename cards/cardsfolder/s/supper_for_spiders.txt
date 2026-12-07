@@ -1,0 +1,8 @@
+Name:Supper for Spiders
+ManaCost:1 B
+Types:Instant
+A:SP$ ChangeZoneAll | ChangeType$ Creature.OppOwn+ThisTurnEnteredFrom_Battlefield | Origin$ Graveyard | Destination$ Battlefield | GainControl$ You | RememberChanged$ True | SubAbility$ DBAnimate | SpellDescription$ Put onto the battlefield under your control all creature cards in your opponents' graveyards that were put there from the battlefield this turn. They are Food artifacts with "{2}, {T}, Sacrifice this artifact: You gain 3 life." (They lose all other types and subtypes.)
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | RemoveCardTypes$ True | RemoveSubTypes$ True | Types$ Artifact,Food | Abilities$ ABFood | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:ABFood:AB$ GainLife | Cost$ 2 T Sac<1/CARDNAME> | LifeAmount$ 3 | SpellDescription$ You gain 3 life.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Put onto the battlefield under your control all creature cards in your opponents' graveyards that were put there from the battlefield this turn. They are Food artifacts with "{2}, {T}, Sacrifice this artifact: You gain 3 life." (They lose all other types and subtypes.)

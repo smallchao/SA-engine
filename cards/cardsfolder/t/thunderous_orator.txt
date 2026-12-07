@@ -1,0 +1,15 @@
+Name:Thunderous Orator
+ManaCost:1 W
+Types:Creature Kor Wizard
+PT:2/2
+K:Vigilance
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFly | TriggerDescription$ Whenever this creature attacks, it gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, indestructible, lifelink, menace, and trample.
+SVar:TrigFly:DB$ Pump | Defined$ Self | KW$ Flying | ConditionPresent$ Creature.withFlying+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBFS
+SVar:DBFS:DB$ Pump | Defined$ Self | KW$ First Strike | ConditionPresent$ Creature.withFirst Strike+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBDS
+SVar:DBDS:DB$ Pump | Defined$ Self | KW$ Double Strike | ConditionPresent$ Creature.withDouble Strike+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBDT
+SVar:DBDT:DB$ Pump | Defined$ Self | KW$ Deathtouch | ConditionPresent$ Creature.withDeathtouch+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBInd
+SVar:DBInd:DB$ Pump | Defined$ Self | KW$ Indestructible | ConditionPresent$ Creature.withIndestructible+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBLL
+SVar:DBLL:DB$ Pump | Defined$ Self | KW$ Lifelink | ConditionPresent$ Creature.withLifelink+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBMen
+SVar:DBMen:DB$ Pump | Defined$ Self | KW$ Menace | ConditionPresent$ Creature.withMenace+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBTr
+SVar:DBTr:DB$ Pump | Defined$ Self | KW$ Trample | ConditionPresent$ Creature.withTrample+YouCtrl | ConditionCompare$ GE1
+Oracle:Vigilance\nWhenever this creature attacks, it gains flying until end of turn if you control a creature with flying. The same is true for first strike, double strike, deathtouch, indestructible, lifelink, menace, and trample.

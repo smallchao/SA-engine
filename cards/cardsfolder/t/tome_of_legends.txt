@@ -1,0 +1,10 @@
+Name:Tome of Legends
+ManaCost:2
+Types:Artifact Book
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBCounters | ReplacementResult$ Updated | Description$ This artifact enters with a page counter on it.
+SVar:ETBCounters:DB$ PutCounter | Defined$ Self | CounterType$ PAGE | CounterNum$ 1 | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.IsCommander+YouOwn | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever your commander enters or attacks, put a page counter on this artifact.
+T:Mode$ Attacks | ValidCard$ Card.IsCommander+YouOwn | TriggerZones$ Battlefield | Execute$ TrigCounter | Secondary$ True | TriggerDescription$ Whenever your commander enters or attacks, put a page counter on this artifact.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ PAGE | CounterNum$ 1
+A:AB$ Draw | Cost$ 1 T SubCounter<1/PAGE> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:This artifact enters with a page counter on it.\nWhenever your commander enters or attacks, put a page counter on this artifact.\n{1}, {T}, Remove a page counter from this artifact: Draw a card.

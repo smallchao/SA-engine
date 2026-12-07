@@ -1,0 +1,13 @@
+Name:Dr. Leonard "Bones" McCoy
+ManaCost:1 G G
+Types:Legendary Creature Human Doctor
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Dr. McCoy enters, ABILITY
+SVar:TrigCharm:DB$ Charm | Choices$ DBReturn,DBEffect
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Permanent.YouOwn+nonDoctor | TgtPrompt$ Select target non-Doctor permanent card from your graveyard | SpellDescription$ Return target non-Doctor permanent card from your graveyard to your hand.
+SVar:DBEffect:DB$ Effect | ValidTgts$ Creature.Other | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Choose up to one other target creature | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | Triggers$ McCoyDies | SpellDescription$ Choose up to one other target creature. When it dies this turn, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step.
+SVar:McCoyDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | TriggerZones$ Command | Execute$ McCoyDel | TriggerDescription$ When it dies this turn, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step.
+SVar:McCoyDel:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ McCoyReturn | RememberObjects$ TriggeredNewCardLKICopy | TriggerDescription$ Return that card to the battlefield with a +1/+1 counter on it.
+SVar:McCoyReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ P1P1
+Oracle:Flash\nWhen Dr. McCoy enters, choose one —\n• Return target non-Doctor permanent card from your graveyard to your hand.\n• Choose up to one other target creature. When it dies this turn, return that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning of the next end step.

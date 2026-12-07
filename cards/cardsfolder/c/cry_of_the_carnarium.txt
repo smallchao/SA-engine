@@ -1,0 +1,9 @@
+Name:Cry of the Carnarium
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ PumpAll | ValidCards$ Creature | NumAtt$ -2 | NumDef$ -2 | SubAbility$ DBExile | SpellDescription$ All creatures get -2/-2 until end of turn. Exile all creature cards in all graveyards that were put there from the battlefield this turn. If a creature would die this turn, exile it instead.
+SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Creature.ThisTurnEnteredFrom_Battlefield | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ RExile | Duration$ EndOfTurn
+SVar:RExile:Event$ Moved | ValidCard$ Creature | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExileIt | Description$ If a creature would die this turn, exile it instead.
+SVar:DBExileIt:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+Oracle:All creatures get -2/-2 until end of turn. Exile all creature cards in all graveyards that were put there from the battlefield this turn. If a creature would die this turn, exile it instead.

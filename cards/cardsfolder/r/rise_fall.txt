@@ -1,0 +1,15 @@
+Name:Rise
+ManaCost:U B
+Types:Sorcery
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Creature | TgtPrompt$ Select target creature card in a graveyard | SubAbility$ DBBounce | SpellDescription$ Return target creature card from a graveyard and target creature on the battlefield to their owners' hands.
+SVar:DBBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ValidTgts$ Creature | TgtPrompt$ Select target creature on the battlefield
+AlternateMode:Split
+Oracle:Return target creature card from a graveyard and target creature on the battlefield to their owners' hands.
+ALTERNATE
+Name:Fall
+ManaCost:B R
+Types:Sorcery
+A:SP$ ChooseCard | ValidTgts$ Player | Defined$ Targeted | Choices$ Card.OwnedBy Targeted+inZoneHand | Amount$ 2 | AtRandom$ True | RememberChosen$ True | SubAbility$ DBDisc | SpellDescription$ Target player reveals two cards at random from their hand, then discards each nonland card revealed this way.
+SVar:DBDisc:DB$ Discard | Defined$ Targeted | Mode$ Defined | DefinedCards$ Remembered.nonLand | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target player reveals two cards at random from their hand, then discards each nonland card revealed this way.

@@ -1,0 +1,9 @@
+Name:Sealock Monster
+ManaCost:3 U U
+Types:Creature Octopus
+PT:5/5
+S:Mode$ CantAttack | ValidCard$ Card.Self | UnlessDefender$ controlsIsland | Description$ This creature can't attack unless defending player controls an Island.
+A:AB$ PutCounter | Cost$ 5 U U | Monstrosity$ 3 | SpellDescription$ Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
+T:Mode$ BecomeMonstrous | ValidCard$ Card.Self | Execute$ TrigAnimate | TriggerDescription$ When this creature becomes monstrous, target land becomes an Island in addition to its other types.
+SVar:TrigAnimate:DB$ Animate | ValidTgts$ Land | TgtPrompt$ Select target land | Types$ Island | Duration$ Permanent
+Oracle:This creature can't attack unless defending player controls an Island.\n{5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, target land becomes an Island in addition to its other types.

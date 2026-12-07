@@ -1,0 +1,15 @@
+Name:Kang Dynasty
+ManaCost:3 U
+Types:Enchantment Saga
+K:Chapter:3:DBTap,DBTap,DBPump
+SVar:DBTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | SubAbility$ DBGoad | SpellDescription$ For each opponent, tap up to one target creature that player controls. Goad those creatures. Until your next turn, whenever any of those creatures deals combat damage to a player, draw a card.
+SVar:DBGoad:DB$ Goad | Defined$ Targeted | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | Triggers$ TrigDraw | Duration$ UntilYourNextTurn
+SVar:TrigDraw:Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Command | Execute$ DBDraw | TriggerDescription$ Whenever any of those creatures deals combat damage to a player, draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:X:PlayerCountOpponents$Amount
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.YouCtrl | NumAtt$ H | NumDef$ H | SubAbility$ DBUnblock | SpellDescription$ Target creature you control gets +1/+1 until end of turn for each card in your hand and can't be blocked this turn.
+SVar:H:Count$ValidHand Card.YouOwn
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STUnblock2 | ExileOnMoved$ Battlefield
+SVar:STUnblock2:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature can't be blocked this turn.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — For each opponent, tap up to one target creature that player controls. Goad those creatures. Until your next turn, whenever any of those creatures deals combat damage to a player, draw a card.\nIII — Target creature you control gets +1/+1 until end of turn for each card in your hand and can't be blocked this turn.

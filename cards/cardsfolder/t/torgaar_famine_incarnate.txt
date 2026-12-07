@@ -1,0 +1,12 @@
+Name:Torgaar, Famine Incarnate
+ManaCost:6 B B
+Types:Legendary Creature Avatar
+PT:7/6
+S:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Spell | EffectZone$ All | Cost$ Sac<X/Creature> | Description$ As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | EffectZone$ All | Amount$ Y | Relative$ True | Description$ This spell costs {2} less to cast for each creature sacrificed this way.
+SVar:X:Count$xPaid
+SVar:Y:Count$xPaid/Times.2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLife | TriggerDescription$ When Torgaar enters, up to one target player's life total becomes half their starting life total, rounded down.
+SVar:TrigLife:DB$ SetLife | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target player | LifeAmount$ Z
+SVar:Z:TargetedPlayer$StartingLife/HalfDown
+Oracle:As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell costs {2} less to cast for each creature sacrificed this way.\nWhen Torgaar enters, up to one target player's life total becomes half their starting life total, rounded down.

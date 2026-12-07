@@ -1,0 +1,9 @@
+Name:Hag Hedge-Mage
+ManaCost:2 BG
+Types:Creature Hag Shaman
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Swamp.YouCtrl | PresentCompare$ GE2 | OptionalDecider$ You | Execute$ TrigDiscard | TriggerDescription$ When this creature enters, if you control two or more Swamps, you may have target player discard a card.
+SVar:TrigDiscard:DB$ Discard | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Forest.YouCtrl | PresentCompare$ GE2 | OptionalDecider$ You | Execute$ TrigTop | TriggerDescription$ When this creature enters, if you control two or more Forests, you may put target card from your graveyard on top of your library.
+SVar:TrigTop:DB$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card from your graveyard | Origin$ Graveyard | Destination$ Library | LibraryPosition$ 0
+Oracle:When this creature enters, if you control two or more Swamps, you may have target player discard a card.\nWhen this creature enters, if you control two or more Forests, you may put target card from your graveyard on top of your library.

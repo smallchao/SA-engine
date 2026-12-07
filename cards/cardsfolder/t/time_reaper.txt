@@ -1,0 +1,11 @@
+Name:Time Reaper
+ManaCost:3 B B
+Types:Creature Alien Horror
+PT:4/4
+K:Flying
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigBottom | TriggerDescription$ Consume Anomaly — Whenever this creature deals combat damage to a player, put target face-up card they own in exile on the bottom of their library. If you do, you gain 3 life.
+SVar:TrigBottom:DB$ ChangeZone | ValidTgts$ Card.faceUp+OwnedBy TriggeredTarget | TgtZone$ Exile | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | RememberChanged$ True | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, haste\nConsume Anomaly — Whenever this creature deals combat damage to a player, put target face-up card they own in exile on the bottom of their library. If you do, you gain 3 life.

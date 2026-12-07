@@ -1,0 +1,11 @@
+Name:Robber Fly
+ManaCost:2 R
+Types:Creature Insect
+PT:1/1
+K:Flying
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever this creature becomes blocked, defending player discards all the cards in their hand, then draws that many cards.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredDefendingPlayer | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ TriggeredDefendingPlayer | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
+Oracle:Flying\nWhenever this creature becomes blocked, defending player discards all the cards in their hand, then draws that many cards.

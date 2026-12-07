@@ -1,0 +1,9 @@
+Name:Experimental Confectioner
+ManaCost:2 B
+Types:Creature Human Peasant
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFood | TriggerDescription$ When this creature enters, create a Food token.
+SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
+T:Mode$ Sacrificed | ValidCard$ Food.YouCtrl | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRat | TriggerDescription$ Whenever you sacrifice a Food, create a 1/1 black Rat creature token with "This token can't block."
+SVar:TrigRat:DB$ Token | TokenAmount$ 1 | TokenScript$ b_1_1_rat_noblock | TokenOwner$ You
+Oracle:When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")\nWhenever you sacrifice a Food, create a 1/1 black Rat creature token with "This token can't block."

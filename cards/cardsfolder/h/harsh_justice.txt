@@ -1,0 +1,8 @@
+Name:Harsh Justice
+ManaCost:2 W
+Types:Instant
+A:SP$ Effect | ActivationPhases$ Declare Attackers | IsPresent$ Creature.attackingYou | Triggers$ TrigDmg | Duration$ UntilEndOfTurn | SpellDescription$ This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Creature.attacking | ValidTarget$ You | CombatDamage$ True | Execute$ TrigDeal | TriggerDescription$ Whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
+SVar:TrigDeal:DB$ DealDamage | Defined$ TriggeredSourceController | NumDmg$ Z | DamageSource$ TriggeredSource
+SVar:Z:TriggerCount$DamageAmount
+Oracle:Cast this spell only during the declare attackers step and only if you've been attacked this step.\nThis turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.

@@ -1,0 +1,10 @@
+Name:Mathise, Surge Channeler
+ManaCost:2 U
+Types:Legendary Creature Human Elf Shaman Sorcerer
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Instant.cmcGE3,Sorcery.cmcGE3 | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever you cast an instant or sorcery spell with mana value 3 or greater, roll a d20.
+SVar:TrigRoll:DB$ RollDice | Sides$ 20 | ResultSubAbilities$ 1-9:DBEach,10-19:DBYou,20:DBCopy
+SVar:DBEach:DB$ Draw | Defined$ Player | NumCards$ 1 | SpellDescription$ Each player draws a card.
+SVar:DBYou:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ You draw a card.
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | SpellDescription$ Copy that spell. You may choose new targets for the copy.
+Oracle:Whenever you cast an instant or sorcery spell with mana value 3 or greater, roll a d20.\n1-9 | Each player draws a card.\n10-19 | You draw a card.\n20 | Copy that spell. You may choose new targets for the copy.

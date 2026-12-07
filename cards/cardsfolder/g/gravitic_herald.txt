@@ -1,0 +1,11 @@
+Name:Gravitic Herald
+ManaCost:3 B
+Types:Creature Human Soldier
+PT:2/4
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSeek | TriggerDescription$ When this creature enters, seek a nonland permanent card with mana value 3 or less. That card gains warp {0} until end of turn. You lose 2 life.
+SVar:TrigSeek:DB$ Seek | Defined$ You | Type$ Permanent.nonLand+cmcLE3 | Num$ 1 | RememberFound$ True | SubAbility$ DBWarp
+SVar:DBWarp:DB$ Pump | Defined$ Remembered | KW$ Warp:0 | PumpZone$ Hand | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Lifelink\nWhen this creature enters, seek a nonland permanent card with mana value 3 or less. That card gains warp {0} until end of turn. You lose 2 life.

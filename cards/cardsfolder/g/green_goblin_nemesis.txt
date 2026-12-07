@@ -1,0 +1,10 @@
+Name:Green Goblin, Nemesis
+ManaCost:2 B R
+Types:Legendary Creature Goblin Human Villain
+PT:3/3
+K:Flying
+T:Mode$ Discarded | ValidPlayer$ You | ValidCard$ Card.nonLand | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you discard a nonland card, put a +1/+1 counter on target Goblin you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Goblin.YouCtrl | TgtPrompt$ Select target Goblin you control | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ Discarded | ValidPlayer$ You | ValidCard$ Land | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever you discard a land card, create a tapped Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+Oracle:Flying\nWhenever you discard a nonland card, put a +1/+1 counter on target Goblin you control.\nWhenever you discard a land card, create a tapped Treasure token.

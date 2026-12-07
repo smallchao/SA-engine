@@ -1,0 +1,8 @@
+Name:Full Steam Ahead
+ManaCost:3 G G
+Types:Sorcery
+A:SP$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +2 | NumDef$ +2 | KW$ Trample | RememberPumped$ True | SubAbility$ DBMax | SpellDescription$ Until end of turn, each creature you control gets +2/+2 and gains trample and "This creature can't be blocked by more than one creature."
+SVar:DBMax:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMax | SubAbility$ DBCleanup
+SVar:STMax:Mode$ MinMaxBlocker | ValidCard$ Card.IsRemembered | Max$ 1 | EffectZone$ Command | Description$ This creature can't be blocked by more than one creature.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Until end of turn, each creature you control gets +2/+2 and gains trample and "This creature can't be blocked by more than one creature."

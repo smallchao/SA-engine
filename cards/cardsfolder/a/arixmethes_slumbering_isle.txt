@@ -1,0 +1,12 @@
+Name:Arixmethes, Slumbering Isle
+ManaCost:2 G U
+Types:Legendary Creature Kraken
+PT:12/12
+K:etbCounter:SLUMBER:5
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Arixmethes enters tapped with five slumber counters on it.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+S:Mode$ Continuous | Affected$ Card.Self | RemoveType$ Creature | AddType$ Land | IsPresent$ Card.Self+counters_GE1_SLUMBER | Description$ As long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.)
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigRemove | TriggerDescription$ Whenever you cast a spell, you may remove a slumber counter from Arixmethes.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ SLUMBER | CounterNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ G U | SpellDescription$ Add {G}{U}.
+Oracle:Arixmethes enters tapped with five slumber counters on it.\nAs long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.)\nWhenever you cast a spell, you may remove a slumber counter from Arixmethes.\n{T}: Add {G}{U}.

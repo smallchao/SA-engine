@@ -1,0 +1,13 @@
+Name:Aragorn, the Uniter
+ManaCost:R G W U
+Types:Legendary Creature Human Noble
+PT:5/5
+T:Mode$ SpellCast | ValidCard$ Card.White | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWhite | TriggerDescription$ Whenever you cast a white spell, create a 1/1 white Human Soldier creature token.
+SVar:TrigWhite:DB$ Token | TokenScript$ w_1_1_human_soldier
+T:Mode$ SpellCast | ValidCard$ Card.Blue | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBlue | TriggerDescription$ Whenever you cast a blue spell, scry 2.
+SVar:TrigBlue:DB$ Scry | ScryNum$ 2
+T:Mode$ SpellCast | ValidCard$ Card.Red | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRed | TriggerDescription$ Whenever you cast a red spell, Aragorn deals 3 damage to target opponent.
+SVar:TrigRed:DB$ DealDamage | ValidTgts$ Opponent | NumDmg$ 3
+T:Mode$ SpellCast | ValidCard$ Card.Green | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGreen | TriggerDescription$ Whenever you cast a green spell, target creature gets +4/+4 until end of turn.
+SVar:TrigGreen:DB$ Pump | ValidTgts$ Creature | NumAtt$ +4 | NumDef$ +4
+Oracle:Whenever you cast a white spell, create a 1/1 white Human Soldier creature token.\nWhenever you cast a blue spell, scry 2.\nWhenever you cast a red spell, Aragorn deals 3 damage to target opponent.\nWhenever you cast a green spell, target creature gets +4/+4 until end of turn.

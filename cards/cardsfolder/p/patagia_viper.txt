@@ -1,0 +1,10 @@
+Name:Patagia Viper
+ManaCost:3 G
+Types:Creature Snake
+PT:2/1
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When this creature enters, create two 1/1 green and blue Snake creature tokens.
+SVar:TrigToken:DB$ Token | TokenAmount$ 2 | TokenScript$ gu_1_1_snake | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | ManaNotSpent$ U | Execute$ TrigSac | Secondary$ True | TriggerDescription$ When this creature enters, sacrifice it unless {U} was spent to cast it.
+SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+Oracle:Flying\nWhen this creature enters, create two 1/1 green and blue Snake creature tokens.\nWhen this creature enters, sacrifice it unless {U} was spent to cast it.

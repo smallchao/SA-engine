@@ -1,0 +1,11 @@
+Name:Haakon, Stromgald Scourge Avatar
+ManaCost:no cost
+Types:Vanguard
+A:AB$ Effect | Cost$ PayLife<1> | ActivationZone$ Command | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | RememberObjects$ Targeted | StaticAbilities$ STPlay | SubAbility$ DBCleanup | SpellDescription$ You may cast target creature card in your graveyard this turn.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may cast this card from your graveyard this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Creature.wasCastFromGraveyard | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigAnim | TriggerDescription$ Whenever you cast a creature spell from your graveyard, it becomes a black Zombie Knight.
+SVar:TrigAnim:DB$ Animate | Defined$ TriggeredCard | Colors$ Black | Types$ Zombie,Knight | OverwriteColors$ True | RemoveCreatureTypes$ True | Duration$ Permanent
+R:Event$ Moved | ActiveZones$ Command | ValidCard$ Permanent.Zombie+Knight+YouOwn | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExile | Description$ If a Zombie Knight would be put into your graveyard from the battlefield, exile it instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+Oracle:Pay 1 life: You may cast target creature card in your graveyard this turn.\nWhenever you cast a creature spell from your graveyard, it becomes a black Zombie Knight.\nIf a Zombie Knight would be put into your graveyard from the battlefield, exile it instead.

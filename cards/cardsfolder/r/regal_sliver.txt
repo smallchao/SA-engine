@@ -1,0 +1,11 @@
+Name:Regal Sliver
+ManaCost:3 W
+Types:Creature Sliver
+PT:3/3
+S:Mode$ Continuous | Affected$ Creature.Sliver+YouCtrl | AddTrigger$ TrigSliver | Description$ Sliver creatures you control have "When this creature enters, Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become the monarch."
+SVar:TrigSliver:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBBranch | TriggerDescription$ When this creature enters, Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become the monarch.
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ M | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBPump | FalseSubAbility$ DBMonarch
+SVar:DBPump:DB$ PumpAll | ValidCards$ Sliver.YouCtrl | NumAtt$ +1 | NumDef$ +1
+SVar:DBMonarch:DB$ BecomeMonarch | Defined$ You
+SVar:M:Count$Monarch.1.0
+Oracle:Sliver creatures you control have "When this creature enters, Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become the monarch."

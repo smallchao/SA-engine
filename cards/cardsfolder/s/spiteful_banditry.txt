@@ -1,0 +1,9 @@
+Name:Spiteful Banditry
+ManaCost:X R R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this enchantment enters, it deals X damage to each creature.
+SVar:TrigDmg:DB$ DamageAll | ValidCards$ Creature | NumDmg$ X
+SVar:X:Count$xPaid
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.OppCtrl | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigToken | TriggerDescription$ Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+Oracle:When this enchantment enters, it deals X damage to each creature.\nWhenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.

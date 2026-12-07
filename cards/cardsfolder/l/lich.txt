@@ -1,0 +1,19 @@
+Name:Lich
+ManaCost:B B B B
+Types:Enchantment
+K:ETBReplacement:Other:LichLose
+SVar:LichLose:DB$ LoseLife | Defined$ You | LifeAmount$ X | SpellDescription$ As this enchantment enters, you lose life equal to your life total.
+SVar:X:Count$YourLifeTotal
+R:Event$ GameLoss | ActiveZones$ Battlefield | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Description$ You don't lose the game for having 0 or less life.
+R:Event$ GainLife | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ DrawInstead | Description$ If you would gain life, draw that many cards instead.
+SVar:DrawInstead:DB$ Draw | Defined$ You | NumCards$ N
+SVar:N:ReplaceCount$LifeGained
+T:Mode$ DamageDoneOnce | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent.nonToken | Amount$ D | RememberSacrificed$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LosesGame | Defined$ You | ConditionCheckSVar$ S | ConditionSVarCompare$ LTD | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+SVar:D:TriggerCount$DamageAmount
+SVar:S:Count$RememberedSize
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigLose | TriggerDescription$ When this enchantment is put into a graveyard from the battlefield, you lose the game.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+Oracle:As this enchantment enters, you lose life equal to your life total.\nYou don't lose the game for having 0 or less life.\nIf you would gain life, draw that many cards instead.\nWhenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game.\nWhen this enchantment is put into a graveyard from the battlefield, you lose the game.

@@ -1,0 +1,11 @@
+Name:Bigger on the Inside
+ManaCost:3 R G
+Types:Enchantment Aura
+K:Enchant:Artifact,Land
+S:Mode$ Continuous | Affected$ Permanent.EnchantedBy | AddAbility$ ABMana | Description$ Enchanted permanent has "{T}: Target player adds two mana of any one color. The next spell they cast this turn has cascade."
+SVar:ABMana:AB$ Mana | Cost$ T | ValidTgts$ Player | TgtPrompt$ Select target player | Produced$ Any | Amount$ 2 | SubAbility$ DBCasc | SpellDescription$ Target player adds two mana of any one color. The next spell they cast this turn has cascade.
+SVar:DBCasc:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STCasc | Triggers$ TrigEnd | Duration$ EndOfTurn
+SVar:STCasc:Mode$ Continuous | Affected$ Card.ControlledBy Remembered | AffectedZone$ Stack | AddKeyword$ Cascade | EffectZone$ Command | Description$ The next spell they cast this turn has cascade.
+SVar:TrigEnd:Mode$ SpellCast | ValidActivatingPlayer$ Player.IsRemembered | TriggerZones$ Command | Execute$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Enchant artifact or land\nEnchanted permanent has "{T}: Target player adds two mana of any one color. The next spell they cast this turn has cascade." (When they cast their next spell, they exile cards from the top of their library until they exile a nonland card that costs less. They may cast it without paying its mana cost. They put the exiled cards on the bottom in a random order.)

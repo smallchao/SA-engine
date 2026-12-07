@@ -1,0 +1,10 @@
+Name:King Narfi's Betrayal
+ManaCost:1 U B
+Types:Enchantment Saga
+K:Chapter:3:DBMill,DBCast,DBCast
+SVar:DBMill:DB$ Mill | Defined$ Player | NumCards$ 4 | SubAbility$ DBEach | SpellDescription$ Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPick
+SVar:DBPick:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Exile | DefinedPlayer$ Remembered | Chooser$ You | ChangeType$ Creature,Planeswalker | ChangeNum$ 1
+SVar:DBCast:DB$ Effect | StaticAbilities$ STPlay | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | EffectZone$ Command | Description$ You may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.\nII, III — Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.

@@ -1,0 +1,8 @@
+Name:Surgical Extraction
+ManaCost:BP
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Card.nonBasic | TgtZone$ Graveyard | TgtPrompt$ Select target card in a graveyard other than a basic land card | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBSearch | SpellDescription$ Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.
+SVar:DBSearch:DB$ ChangeZone | DefinedPlayer$ TargetedOwner | Chooser$ You | Hidden$ True | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Remembered | ChangeNum$ 250 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ TargetedOwner | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:({B/P} can be paid with either {B} or 2 life.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.

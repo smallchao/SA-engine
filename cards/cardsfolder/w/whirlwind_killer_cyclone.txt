@@ -1,0 +1,9 @@
+Name:Whirlwind, Killer Cyclone
+ManaCost:2 R
+Types:Legendary Creature Mutant Villain
+PT:2/3
+K:Haste
+T:Mode$ AttackersDeclaredOneTarget | AttackingPlayer$ You | ValidAttackers$ Creature.YouCtrl+ThisTurnEntered | AttackedTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigCantBlock | TriggerDescription$ Whenever one or more creatures you control that entered this turn attack a player, target creature that player controls can't block this turn.
+SVar:TrigCantBlock:DB$ Effect | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature that player controls | RememberObjects$ Targeted | StaticAbilities$ STCantBlock
+SVar:STCantBlock:Mode$ CantBlock | ValidCard$ Card.IsRemembered | EffectZone$ Command | Description$ Target creature that player controls can't block this turn.
+Oracle:Haste\nWhenever one or more creatures you control that entered this turn attack a player, target creature that player controls can't block this turn.

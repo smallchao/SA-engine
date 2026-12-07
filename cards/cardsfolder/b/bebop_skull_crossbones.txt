@@ -1,0 +1,11 @@
+Name:Bebop, Skull & Crossbones
+ManaCost:1 B
+Types:Legendary Creature Boar Mutant
+PT:2/1
+K:Partner with:Rocksteady, Mutant Marauder:Rocksteady, Mutant Marauder
+K:Deathtouch
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.
+SVar:TrigDraw:DB$ Draw | NumCards$ X | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$CardCounters.ALL
+Oracle:Partner with Rocksteady, Mutant Marauder (When this creature enters, target player may put Rocksteady into their hand from their library, then shuffle.)\nDeathtouch\nWhenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.

@@ -1,0 +1,9 @@
+Name:Diviner of Mist
+ManaCost:4 U
+Types:Creature Dragon
+PT:4/5
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ Whenever this creature attacks, mill four cards. You may cast an instant or sorcery spell from your graveyard with mana value 4 or less without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 4 | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Valid$ Instant.YouOwn+cmcLE4,Sorcery.YouOwn+cmcLE4 | ValidZone$ Graveyard | ValidSA$ Spell | Controller$ You | Amount$ 1 | Optional$ True | WithoutManaCost$ True | ReplaceGraveyard$ Exile
+Oracle:Flying\nWhenever this creature attacks, mill four cards. You may cast an instant or sorcery spell from your graveyard with mana value 4 or less without paying its mana cost. If that spell would be put into your graveyard, exile it instead.

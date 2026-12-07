@@ -1,0 +1,15 @@
+Name:Innocuous Researcher
+ManaCost:3 G
+Types:Creature Centaur Detective
+PT:3/4
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ Parley — Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you investigate. Then each player draws a card.
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ Player | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBInvestigate
+SVar:DBInvestigate:DB$ Investigate | Defined$ You | Num$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Valid Card.nonLand$Amount
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigUntap | TriggerDescription$ At the beginning of your end step, you may untap all lands you control. If you do, you can't cast spells until your next turn.
+SVar:TrigUntap:DB$ UntapAll | ValidCards$ Land.YouCtrl | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STCantCast | Duration$ UntilYourNextTurn
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card | Caster$ You | EffectZone$ Command | Description$ You can't cast spells until your next turn.
+Oracle:Parley — Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you investigate. Then each player draws a card.\nAt the beginning of your end step, you may untap all lands you control. If you do, you can't cast spells until your next turn.

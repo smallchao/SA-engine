@@ -1,0 +1,8 @@
+Name:Sand Golem
+ManaCost:5
+Types:Artifact Creature Golem
+PT:3/3
+T:Mode$ Discarded | ValidCard$ Card.Self | ValidCause$ SpellAbility.OppCtrl | TriggerZones$ Graveyard | Execute$ TrigDelay | TriggerDescription$ When a spell or ability an opponent controls causes you to discard this card, return this card from your graveyard to the battlefield with a +1/+1 counter on it at the beginning of the next end step.
+SVar:TrigDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigReturn | RememberObjects$ Self | TriggerDescription$ Return this card from your graveyard to the battlefield with a +1/+1 counter on it at the beginning of the next end step.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ DelayTriggerRemembered | WithCountersType$ P1P1
+Oracle:When a spell or ability an opponent controls causes you to discard this card, return this card from your graveyard to the battlefield with a +1/+1 counter on it at the beginning of the next end step.

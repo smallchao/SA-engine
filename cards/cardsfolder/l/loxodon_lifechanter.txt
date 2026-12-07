@@ -1,0 +1,10 @@
+Name:Loxodon Lifechanter
+ManaCost:5 W
+Types:Creature Elephant Cleric
+PT:4/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSetLife | TriggerDescription$ When this creature enters, you may have your life total become the total toughness of creatures you control.
+SVar:TrigSetLife:DB$ SetLife | Defined$ You | LifeAmount$ X
+SVar:X:Count$Valid Creature.YouCtrl$CardToughness
+A:AB$ Pump | Cost$ 5 W | Defined$ Self | NumAtt$ +Y | NumDef$ +Y | SpellDescription$ This creature gets +X/+X until end of turn, where X is your life total.
+SVar:Y:Count$YourLifeTotal
+Oracle:When this creature enters, you may have your life total become the total toughness of creatures you control.\n{5}{W}: This creature gets +X/+X until end of turn, where X is your life total.

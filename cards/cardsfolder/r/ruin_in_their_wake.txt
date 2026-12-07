@@ -1,0 +1,9 @@
+Name:Ruin in Their Wake
+ManaCost:1 G
+Types:Sorcery
+Colors:colorless
+K:Devoid
+A:SP$ ChangeZone | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ 1 | ConditionPresent$ Land.namedWastes+YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBHand | SpellDescription$ Search your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle.
+SVar:DBHand:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ 1 | ConditionPresent$ Land.namedWastes+YouCtrl | ConditionCompare$ EQ0 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You
+Oracle:Devoid (This card has no color.)\nSearch your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that card into your hand. Then shuffle.

@@ -1,0 +1,11 @@
+Name:A-Ardent Dustspeaker
+ManaCost:2 R
+Types:Creature Minotaur Shaman
+PT:3/2
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigBottom | TriggerDescription$ Whenever this creature attacks, you may put an instant or sorcery card from your graveyard on the bottom of your library. If you do, exile the top two cards of your library. You may play those cards this turn.
+SVar:TrigBottom:DB$ ChangeZone | Origin$ Graveyard | Destination$ Library | LibraryPosition$ -1 | ChangeType$ Instant.YouOwn,Sorcery.YouOwn | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ You | DigNum$ 2 | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Imprinted | StaticAbilities$ PlayExiled | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:PlayExiled:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play those cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Whenever Ardent Dustspeaker attacks, you may put an instant or sorcery card from your graveyard on the bottom of your library. If you do, exile the top two cards of your library. You may play those cards this turn.

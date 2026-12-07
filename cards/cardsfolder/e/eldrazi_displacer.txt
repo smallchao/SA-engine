@@ -1,0 +1,10 @@
+Name:Eldrazi Displacer
+ManaCost:2 W
+Types:Creature Eldrazi
+Colors:colorless
+PT:3/3
+K:Devoid
+A:AB$ ChangeZone | Cost$ 2 C | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack | SpellDescription$ Exile another target creature, then return it to the battlefield tapped under its owner's control.
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Devoid (This card has no color.)\n{2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control. ({C} represents colorless mana.)

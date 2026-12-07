@@ -1,0 +1,14 @@
+Name:Guidelight Pathmaker
+ManaCost:4 W U
+Types:Artifact Vehicle
+PT:6/5
+K:Vigilance
+K:Crew:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSearch | TriggerDescription$ When this Vehicle enters, you may search your library for an artifact card and reveal it. Put it onto the battlefield if its mana value is 2 or less. Otherwise, put it into your hand. If you search your library this way, shuffle.
+SVar:TrigSearch:DB$ ChooseCard | Defined$ You | Choices$ Artifact.YouOwn | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ImprintChosen$ True | QuasiLibrarySearch$ True | SubAbility$ DBReveal
+SVar:DBReveal:DB$ Reveal | Defined$ You | RevealDefined$ Imprinted | SubAbility$ DBBattlefield
+SVar:DBBattlefield:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Battlefield | ConditionDefined$ Imprinted | ConditionPresent$ Card.cmcLE2 | ConditionCompare$ GE1 | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | ConditionDefined$ Imprinted | ConditionPresent$ Card.cmcGE3 | ConditionCompare$ GE1 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+Oracle:Vigilance\nWhen this Vehicle enters, you may search your library for an artifact card and reveal it. Put it onto the battlefield if its mana value is 2 or less. Otherwise, put it into your hand. If you search your library this way, shuffle.\nCrew 2

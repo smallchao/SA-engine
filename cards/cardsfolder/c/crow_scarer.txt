@@ -1,0 +1,11 @@
+Name:Crow Scarer
+ManaCost:4
+Types:Creature Scarecrow
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBirds | TriggerDescription$ When this creature enters, each player creates two 1/1 black Bird creature tokens with flying.
+SVar:TrigBirds:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBBird
+SVar:DBBird:DB$ Token | TokenOwner$ Remembered | TokenAmount$ 2 | TokenScript$ b_1_1_bird_flying
+S:Mode$ Continuous | Affected$ Bird | AddType$ Coward | Description$ Birds are Cowards in addition to their other types.
+S:Mode$ Continuous | Affected$ Creature.Coward | AddHiddenKeyword$ CARDNAME can't attack. | Description$ Cowards can't attack.
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.YouCtrl | ValidBlocker$ Creature.Coward | Description$ Cowards can't block creatures you control.
+Oracle:When this creature enters, each player creates two 1/1 black Bird creature tokens with flying.\nBirds are Cowards in addition to their other types.\nCowards can't attack or block creatures you control.

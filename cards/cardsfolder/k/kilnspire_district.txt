@@ -1,0 +1,12 @@
+Name:Kilnspire District
+ManaCost:no cost
+Types:Plane Ravnica
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigCharge | TriggerDescription$ When you planeswalk to Kilnspire District and at the beginning of your first main phase, put a charge counter on Kilnspire District, then add {R} for each charge counter on it.
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCharge | Secondary$ True | TriggerDescription$ When you planeswalk to Kilnspire District and at the beginning of your first main phase, put a charge counter on Kilnspire District, then add {R} for each charge counter on it.
+SVar:TrigCharge:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ 1 | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ R | Amount$ X
+SVar:X:Count$CardCounters.CHARGE
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDamage | TriggerDescription$ Whenever chaos ensues, you may pay {X}. If you do, Kilnspire District deals X damage to any target.
+SVar:TrigDamage:AB$ DealDamage | Cost$ X | ValidTgts$ Any | NumDmg$ X
+SVar:X:Count$xPaid
+Oracle:When you planeswalk to Kilnspire District and at the beginning of your first main phase, put a charge counter on Kilnspire District, then add {R} for each charge counter on it.\nWhenever chaos ensues, you may pay {X}. If you do, Kilnspire District deals X damage to any target.

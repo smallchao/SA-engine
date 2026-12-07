@@ -1,0 +1,10 @@
+Name:Possibility Storm
+ManaCost:3 R R
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Card.wasCastFromTheirHand | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.
+SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Stack | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDig
+SVar:DBDig:DB$ DigUntil | Defined$ TriggeredActivator | Valid$ Card.sharesCardTypeWith TriggeredCard | FoundDestination$ Exile | RevealedDestination$ Exile | ImprintFound$ True | RememberRevealed$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Imprinted | Controller$ TriggeredActivator | WithoutManaCost$ True | Optional$ True | SubAbility$ DBBottom
+SVar:DBBottom:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+inZoneExile,Card.IsImprinted+inZoneExile | Origin$ Exile | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.

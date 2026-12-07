@@ -1,0 +1,10 @@
+Name:Metallic Mimic
+ManaCost:2
+Types:Artifact Creature Shapeshifter
+PT:2/1
+K:ETBReplacement:Other:ChooseCT
+SVar:ChooseCT:DB$ ChooseType | Defined$ You | Type$ Creature | SpellDescription$ As this creature enters, choose a creature type.
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ ChosenType | Description$ This creature is the chosen type in addition to its other types.
+R:Event$ Moved | ValidCard$ Creature.YouCtrl+ChosenType+Other | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBCounter | Description$ Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.
+SVar:DBCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 1
+Oracle:As this creature enters, choose a creature type.\nThis creature is the chosen type in addition to its other types.\nEach other creature you control of the chosen type enters with an additional +1/+1 counter on it.

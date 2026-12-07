@@ -1,0 +1,11 @@
+Name:Star Athlete
+ManaCost:1 R R
+Types:Creature Human Warrior
+PT:3/2
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever this creature attacks, choose up to one target nonland permanent. Its controller may sacrifice it. If they don't, this creature deals 5 damage to that player.
+SVar:TrigSac:DB$ Sacrifice | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 1 | Defined$ Targeted | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ TargetedController | NumDmg$ 5 | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+K:Blitz:3 R
+Oracle:Menace\nWhenever this creature attacks, choose up to one target nonland permanent. Its controller may sacrifice it. If they don't, this creature deals 5 damage to that player.\nBlitz {3}{R} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)

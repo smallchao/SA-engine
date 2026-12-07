@@ -1,0 +1,10 @@
+Name:Hot Pursuit
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSuspect | TriggerDescription$ When this enchantment enters, suspect target creature an opponent controls. As long as this enchantment remains on the battlefield, that creature is also goaded.
+SVar:TrigSuspect:DB$ AlterAttribute | Attributes$ Suspected | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBGoad
+SVar:DBGoad:DB$ Goad | Defined$ Targeted | Duration$ UntilHostLeavesPlay
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE2 | Execute$ TrigSteal | TriggerDescription$ At the beginning of combat on your turn, if two or more players have lost the game, gain control of all goaded and/or suspected creatures until end of turn. Untap them. They gain haste until end of turn.
+SVar:TrigSteal:DB$ GainControl | Defined$ ValidAll Creature.IsGoaded,Creature.IsSuspected | NewController$ You | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
+SVar:X:PlayerCountHasLost$Amount
+Oracle:When this enchantment enters, suspect target creature an opponent controls. As long as this enchantment remains on the battlefield, that creature is also goaded.\nAt the beginning of combat on your turn, if two or more players have lost the game, gain control of all goaded and/or suspected creatures until end of turn. Untap them. They gain haste until end of turn.

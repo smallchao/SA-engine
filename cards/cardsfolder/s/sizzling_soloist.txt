@@ -1,0 +1,10 @@
+Name:Sizzling Soloist
+ManaCost:3 R
+Types:Creature Human Citizen
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCantBlock | TriggerDescription$ Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able.
+SVar:TrigCantBlock:DB$ Pump | ValidTgts$ Creature.OppCtrl | KW$ HIDDEN CARDNAME can't block. | SubAbility$ DBAttack
+SVar:DBAttack:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STMustAttack | Duration$ UntilEndOfCombatYourNextTurn | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ That creature attacks during its controller's next combat phase if able.
+SVar:X:Count$ResolvedThisTurn
+Oracle:Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able.

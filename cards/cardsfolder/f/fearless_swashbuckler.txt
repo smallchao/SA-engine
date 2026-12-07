@@ -1,0 +1,11 @@
+Name:Fearless Swashbuckler
+ManaCost:1 U R
+Types:Creature Fish Pirate
+PT:3/3
+K:Haste
+S:Mode$ Continuous | Affected$ Vehicle.YouCtrl | AddKeyword$ Haste | Description$ Vehicles you control have haste.
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | IsPresent$ Pirate.YouCtrl+attackedThisCombat | CheckSVar$ VehAtk | SVarCompare$ GE1 | Execute$ TrigDraw | TriggerDescription$ Whenever you attack, if a Pirate and a Vehicle attacked this combat, draw three cards, then discard two cards.
+SVar:VehAtk:Count$Valid Vehicle.YouCtrl+attackedThisCombat
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose
+Oracle:Haste\nVehicles you control have haste.\nWhenever you attack, if a Pirate and a Vehicle attacked this combat, draw three cards, then discard two cards.

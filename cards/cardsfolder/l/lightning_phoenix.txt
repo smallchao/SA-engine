@@ -1,0 +1,11 @@
+Name:Lightning Phoenix
+ManaCost:2 R
+Types:Creature Phoenix
+PT:2/2
+K:Flying
+K:Haste
+S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Graveyard | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigReturn | TriggerDescription$ At the beginning of your end step, if an opponent was dealt 3 or more damage this turn, you may pay {R}. If you do, return this card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | UnlessCost$ R | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:PlayerCountOpponents$HighestDamageThisTurn
+Oracle:Flying, haste\nThis creature can't block.\nAt the beginning of your end step, if an opponent was dealt 3 or more damage this turn, you may pay {R}. If you do, return this card from your graveyard to the battlefield.

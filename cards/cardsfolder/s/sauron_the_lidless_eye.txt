@@ -1,0 +1,9 @@
+Name:Sauron, the Lidless Eye
+ManaCost:3 B R
+Types:Legendary Creature Avatar Horror
+PT:4/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSteal | TriggerDescription$ When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.
+SVar:TrigSteal:DB$ GainControl | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
+A:AB$ PumpAll | Cost$ 1 B R | ValidCards$ Creature.YouCtrl | NumAtt$ +2 | SubAbility$ DBLose | SpellDescription$ Creatures you control get +2/+0 until end of turn. Each opponent loses 2 life.
+SVar:DBLose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2
+Oracle:When Sauron enters, gain control of target creature an opponent controls until end of turn. Untap it. It gains haste until end of turn.\n{1}{B}{R}: Creatures you control get +2/+0 until end of turn. Each opponent loses 2 life.

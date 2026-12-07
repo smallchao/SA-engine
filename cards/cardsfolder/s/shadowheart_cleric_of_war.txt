@@ -1,0 +1,11 @@
+Name:Shadowheart, Cleric of War
+ManaCost:1 B R
+Types:Legendary Creature Human Elf Cleric
+PT:4/4
+K:Deathtouch
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPing | TriggerDescription$ At the beginning of your end step, Shadowheart, Cleric of War deals 1 damage to each player.
+SVar:TrigPing:DB$ DealDamage | Defined$ Player | NumDmg$ 1
+T:Mode$ LifeLost | ValidPlayer$ You | PlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigBurn | TriggerDescription$ Whenever you lose life during your turn, Shadowheart deals that much damage to each opponent.
+SVar:TrigBurn:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ X
+SVar:X:TriggerCount$LifeAmount
+Oracle:Deathtouch\nAt the beginning of your end step, Shadowheart, Cleric of War deals 1 damage to each player.\nWhenever you lose life during your turn, Shadowheart deals that much damage to each opponent.

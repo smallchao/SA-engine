@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="SA-engine release benchmarks: 4.84 microseconds per Game clone, 16,755 decisions per second single-threaded, 33 full games per second, 33,558 MIT cards compiled in 6.7 seconds">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#172030"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3d58a"/>
+      <stop offset="1" stop-color="#c99a3e"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif; fill: #dfe5ef; }
+    .lab { font-size: 12px; fill: #8e9ab0; letter-spacing: 1.6px; font-weight: 700; }
+    .num { font-size: 38px; font-weight: 800; fill: url(#gold); letter-spacing: -1px; }
+    .unit { font-size: 14px; font-weight: 700; fill: #dfe5ef; }
+    .sub { font-size: 12px; fill: #9aa6bb; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #d9c38b; }
+    .card { fill: #1b2433; stroke: #334157; stroke-width: 1.5; }
+  </style>
+
+  <rect width="1000" height="320" rx="20" fill="url(#bg)"/>
+  <text class="t lab" x="34" y="42">BENCHMARKS · SINGLE THREAD · RELEASE BUILD</text>
+  <text class="t m" x="625" y="42">cargo run --release --example perf</text>
+
+  <!-- 4 KPI Cards -->
+  <g transform="translate(34 64)">
+    <rect class="card" width="218" height="156" rx="14" stroke="#c99a3e" stroke-width="1.8"/>
+    <text class="t num" x="20" y="64">4.84 µs</text>
+    <text class="t unit" x="20" y="96">Full Game::clone()</text>
+    <text class="t sub" x="20" y="118">134 live objects</text>
+    <text class="t sub" x="20" y="136">~206,000 clones / sec</text>
+  </g>
+
+  <g transform="translate(272 64)">
+    <rect class="card" width="218" height="156" rx="14"/>
+    <text class="t num" x="20" y="64">16,755</text>
+    <text class="t unit" x="20" y="96">Decisions / sec</text>
+    <text class="t sub" x="20" y="118">1,022,274 steps in 61.0 s</text>
+    <text class="t sub" x="20" y="136">~59.7 µs per step</text>
+  </g>
+
+  <g transform="translate(510 64)">
+    <rect class="card" width="218" height="156" rx="14"/>
+    <text class="t num" x="20" y="64">33 /s</text>
+    <text class="t unit" x="20" y="96">Full games / sec</text>
+    <text class="t sub" x="20" y="118">2,000 random legal games</text>
+    <text class="t sub" x="20" y="136">100% deterministic</text>
+  </g>
+
+  <g transform="translate(748 64)">
+    <rect class="card" width="218" height="156" rx="14"/>
+    <text class="t num" x="20" y="64">33,558</text>
+    <text class="t unit" x="20" y="96">MIT cards compiled</text>
+    <text class="t sub" x="20" y="118">100.0% pass in 7.38 s</text>
+    <text class="t sub" x="20" y="136">~4,548 cards / sec</text>
+  </g>
+
+  <!-- Bottom note bar -->
+  <rect x="34" y="242" width="932" height="50" rx="12" fill="#151d2b" stroke="#2c384d" stroke-width="1"/>
+  <rect x="34" y="242" width="6" height="50" rx="3" fill="url(#gold)"/>
+  <text class="t sub" x="56" y="263">Measured on a single consumer CPU core with zero I/O, zero locks, and full Comprehensive Rules enforcement</text>
+  <text class="t sub" x="56" y="281">(layers 613, replacement order 616, APNAP triggers, state-based actions, and per-seat knowledge masking).</text>
+</svg>

@@ -1,0 +1,8 @@
+Name:Great Intelligence's Plan
+ManaCost:4 U B
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBVillain | SpellDescription$ Draw three cards. Then target opponent faces a villainous choice — They discard three cards, or you may cast a spell from your hand without paying its mana cost.
+SVar:DBVillain:DB$ VillainousChoice | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Choices$ DBDiscard,DBCast
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ 3 | Mode$ TgtChoose | SpellDescription$ They discard three cards.
+SVar:DBCast:DB$ Play | Defined$ You | ValidZone$ Hand | Valid$ Card.nonLand+YouOwn | Amount$ 1 | WithoutManaCost$ True | Optional$ True | SpellDescription$ You may cast a spell from your hand without paying its mana cost.
+Oracle:Draw three cards. Then target opponent faces a villainous choice — They discard three cards, or you may cast a spell from your hand without paying its mana cost.

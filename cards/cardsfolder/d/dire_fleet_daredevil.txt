@@ -1,0 +1,11 @@
+Name:Dire Fleet Daredevil
+ManaCost:1 R
+Types:Creature Human Pirate
+PT:2/1
+K:First Strike
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Instant.OppOwn,Sorcery.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in an opponent's graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayIgnoreColor$ True | MayPlayIgnoreType$ True | ValidSA$ Spell | ReplaceGraveyard$ Exile | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may cast it this turn, and mana of any type can be spent to cast that spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:First strike\nWhen this creature enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.

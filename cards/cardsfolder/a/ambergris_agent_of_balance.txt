@@ -1,0 +1,12 @@
+Name:Ambergris, Agent of Balance
+ManaCost:2 R G
+Types:Legendary Creature Dwarf Cleric
+PT:4/3
+K:Haste
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigLoot | TriggerDescription$ Whenever Ambergris, Agent of Balance attacks, you may discard your hand and draw two cards. When you do, put X +1/+1 counters on another target creature you control, where X is the number of cards you've discarded this turn.
+SVar:TrigLoot:DB$ Discard | Defined$ You | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBReflex
+SVar:DBReflex:DB$ ImmediateTrigger | Execute$ DBPut | TriggerDescription$ When you do, put X +1/+1 counters on another target creature you control, where X is the number of cards you've discarded this turn.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+Other | CounterType$ P1P1 | CounterNum$ X
+SVar:X:PlayerCountPropertyYou$CardsDiscardedThisTurn
+Oracle:Haste\nWhenever Ambergris, Agent of Balance attacks, you may discard your hand and draw two cards. When you do, put X +1/+1 counters on another target creature you control, where X is the number of cards you've discarded this turn.

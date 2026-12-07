@@ -1,0 +1,10 @@
+Name:Grinning Totem
+ManaCost:4
+Types:Artifact
+A:AB$ ChangeZone | Cost$ 2 T Sac<1/CARDNAME> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | DefinedPlayer$ Targeted | Chooser$ You | Shuffle$ True | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep, you may play that card. At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.
+SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | Duration$ UntilYourNextUpkeep | ForgetOnMoved$ Exile | SubAbility$ DBDelay
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | MayPlay$ True | AffectedZone$ Exile | EffectZone$ Command | Description$ Until the beginning of your next upkeep, you may play that card.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | RememberObjects$ Remembered | Execute$ TrigGrave | TriggerDescription$ At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard. | SubAbility$ DBCleanup
+SVar:TrigGrave:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Graveyard
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep, you may play that card. At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.

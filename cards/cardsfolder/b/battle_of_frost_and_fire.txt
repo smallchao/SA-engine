@@ -1,0 +1,11 @@
+Name:Battle of Frost and Fire
+ManaCost:3 U R
+Types:Enchantment Saga
+K:Chapter:3:DBDamage,DBScry,DBEffect
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature.nonGiant,Planeswalker | NumDmg$ 4 | SpellDescription$ This Saga deals 4 damage to each non-Giant creature and each planeswalker.
+SVar:DBScry:DB$ Scry | ScryNum$ 3 | SpellDescription$ Scry 3.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigCast | Duration$ EndOfTurn | SpellDescription$ Whenever you cast a spell with mana value 5 or greater this turn, draw two cards, then discard a card.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.cmcGE5 | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a spell with mana value 5 or greater this turn, draw two cards, then discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 2 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — This Saga deals 4 damage to each non-Giant creature and each planeswalker.\nII — Scry 3.\nIII — Whenever you cast a spell with mana value 5 or greater this turn, draw two cards, then discard a card.

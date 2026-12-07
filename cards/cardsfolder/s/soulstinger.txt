@@ -1,0 +1,10 @@
+Name:Soulstinger
+ManaCost:3 B
+Types:Creature Scorpion Demon
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounters | TriggerDescription$ When this creature enters, put two -1/-1 counters on target creature you control.
+SVar:TrigCounters:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ M1M1 | CounterNum$ 2
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDeath | TriggerDescription$ When this creature dies, you may put a -1/-1 counter on target creature for each -1/-1 counter on this creature.
+SVar:TrigDeath:DB$ PutCounter | ValidTgts$ Creature | CounterType$ M1M1 | CounterNum$ X
+SVar:X:TriggeredCardLKICopy$CardCounters.M1M1
+Oracle:When this creature enters, put two -1/-1 counters on target creature you control.\nWhen this creature dies, you may put a -1/-1 counter on target creature for each -1/-1 counter on this creature.
