@@ -4,10 +4,9 @@ Types:Creature Orc Cleric
 PT:3/3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigInit | TriggerDescription$ When this creature enters, you take the initiative.
 SVar:TrigInit:DB$ TakeInitiative
-T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ At the beginning of each opponent's upkeep, untap a creature you control. If you've completed a dungeon, untap all creatures you control instead.
-SVar:TrigUntap:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Amount$ 1 | RememberChosen$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBUntapOne
-SVar:DBUntapOne:DB$ Untap | Defined$ Remembered | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBUntapAll
-SVar:DBUntapAll:DB$ UntapAll | ValidCards$ Creature.YouCtrl | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigBranch | TriggerDescription$ At the beginning of each opponent's upkeep, untap a creature you control. If you've completed a dungeon, untap all creatures you control instead.
+SVar:TrigBranch:DB$ Branch | BranchConditionSVar$ X | TrueSubAbility$ DBUntapAll | FalseSubAbility$ DBUntapOne
+SVar:DBUntapAll:DB$ UntapAll | ValidCards$ Creature.YouCtrl
+SVar:DBUntapOne:DB$ Untap | UntapExactly$ True | UntapType$ Creature.YouCtrl | Amount$ 1
 SVar:X:DungeonsCompleted$Amount
 Oracle:When this creature enters, you take the initiative.\nAt the beginning of each opponent's upkeep, untap a creature you control. If you've completed a dungeon, untap all creatures you control instead.
