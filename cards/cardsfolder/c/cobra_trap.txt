@@ -1,0 +1,10 @@
+Name:Cobra Trap
+ManaCost:4 G G
+Types:Instant Trap
+T:Mode$ Destroyed | ValidCard$ Permanent.nonCreature+YouCtrl | ValidCauser$ SpellAbility.OppCtrl | Execute$ TrigTrack | Static$ True
+SVar:TrigTrack:DB$ Pump | RememberObjects$ TriggeredCard
+T:Mode$ Phase | Phase$ Cleanup | Execute$ TrigClear | Static$ True
+SVar:TrigClear:DB$ Cleanup | ClearRemembered$ True
+SVar:TrapCond:RememberedS:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ G | CheckSVar$ TrapCond | SVarCompare$ GE1 | Description$ If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay {G} rather than pay this spell's mana cost.
+A:SP$ Token | TokenAmount$ 4 | TokenScript$ g_1_1_snake | TokenOwner$ You | SpellDescription$ Create four 1/1 green Snake creature tokens.
+Oracle:If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay {G} rather than pay this spell's mana cost.\nCreate four 1/1 green Snake creature tokens.

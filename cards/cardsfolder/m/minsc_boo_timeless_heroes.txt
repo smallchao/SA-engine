@@ -7,10 +7,10 @@ T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | O
 SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ boo | TokenOwner$ You
 A:AB$ PutCounter | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature.withTrample,Creature.withHaste | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature with trample or haste | CounterType$ P1P1 | CounterNum$ 3 | SpellDescription$ Put three +1/+1 counters on up to one target creature with trample or haste.
 A:AB$ Sacrifice | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | SacValid$ Creature | RememberSacrificed$ True | SubAbility$ DBImm | SpellDescription$ Sacrifice a creature. When you do, Minsc & Boo deals X damage to any target, where X is that creature's power. If the sacrificed creature was a Hamster, draw X cards.
-SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDmg | RememberObjects$ RememberedLKI | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup | TriggerDescription$ When you do, Minsc & Boo deals X damage to any target, where X is that creature's power.
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDmg | RememberObjects$ RememberedLKI | ConditionDefined$ RememberedLKI | ConditionPresent$ Creature | SubAbility$ DBCleanup | TriggerDescription$ When you do, Minsc & Boo deals X damage to any target, where X is that creature's power.
 SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumDmg$ X | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionDefined$ Remembered | ConditionPresent$ Card.Hamster | ConditionCompare$ GE1
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | ConditionDefined$ DelayTriggerRememberedLKI | ConditionPresent$ Hamster
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:RememberedLKI$CardPower
+SVar:X:TriggerRemembered$CardPower
 K:CARDNAME can be your commander.
 Oracle:When Minsc & Boo enters and at the beginning of your upkeep, you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste.\n[+1]: Put three +1/+1 counters on up to one target creature with trample or haste.\n[−2]: Sacrifice a creature. When you do, Minsc & Boo deals X damage to any target, where X is that creature's power. If the sacrificed creature was a Hamster, draw X cards.\nMinsc & Boo, Timeless Heroes can be your commander.
