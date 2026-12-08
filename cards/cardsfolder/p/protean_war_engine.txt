@@ -1,0 +1,12 @@
+Name:Protean War Engine
+ManaCost:R W
+Types:Artifact Vehicle
+PT:0/4
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBDraft | Description$ As Protean War Engine enters, draft a card from Protean War Engine's spellbook and exile it.
+SVar:ETBDraft:DB$ Draft | Spellbook$ Serra Angel,Resplendent Angel,Steel-Plume Marshal,Duelcraft Trainer,Falconer Adept,Seraph of Dawn,Star-Crowned Stag,Benalish Marshal,Blade Historian,Captivating Crew,Manaform Hellkite,Serra Paragon,Moonveil Regent,Skyship Stalker,Ogre Battledriver | RememberDrafted$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Exile | ImprintCards$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Crewed | ValidVehicle$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever Protean War Engine becomes crewed, until end of turn, it becomes a copy of the exiled card, except it's a Vehicle artifact in addition to its other types.
+SVar:TrigCopy:DB$ Clone | Defined$ Imprinted | AddTypes$ Artifact & Vehicle | Duration$ UntilEndOfTurn
+K:Crew:3
+Oracle:As Protean War Engine enters, draft a card from Protean War Engine's spellbook and exile it.\nWhenever Protean War Engine becomes crewed, until end of turn, it becomes a copy of the exiled card, except it's a Vehicle artifact in addition to its other types.\nCrew 3

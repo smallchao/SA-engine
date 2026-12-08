@@ -1,0 +1,9 @@
+Name:Dragon Typhoon
+ManaCost:4 R R
+Types:Kindred Enchantment Dragon
+T:Mode$ SpellCast | ValidCard$ Dragon,Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraft | TriggerDescription$ Whenever you cast a Dragon or noncreature spell, draft a card from Dragon Typhoon's spellbook and put it onto the battlefield.
+SVar:TrigDraft:DB$ Draft | Spellbook$ Boltwing Marauder,Caldera Pyremaw,Magmatic Hellkite,Neriv; Heart of the Storm,Stormscale Scion,Thunderbreak Regent,Thundermane Dragon | RememberDrafted$ True | SubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Token | Cost$ 2 R R Discard<1/CARDNAME> | ActivationZone$ Hand | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_flying | TokenOwner$ You | SpellDescription$ Channel — Create a 4/4 red Dragon creature token with flying.
+Oracle:Whenever you cast a Dragon or noncreature spell, draft a card from Dragon Typhoon's spellbook and put it onto the battlefield.\nChannel — {2}{R}{R}, Discard this card: Create a 4/4 red Dragon creature token with flying.
