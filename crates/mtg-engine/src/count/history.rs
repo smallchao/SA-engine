@@ -33,6 +33,8 @@ pub struct CntState {
     flips: Vec<PlayerId>,
     /// 本回合永久物牌进了谁的坟场
     descended: Vec<PlayerId>,
+    /// 本回合生物咒语被反击的施放者
+    countered_creature: Vec<PlayerId>,
     cast_game: BTreeMap<PlayerId, u32>,
     /// 本局某牌手施放过的同名咒语次数
     cast_named_game: BTreeMap<(PlayerId, String), u32>,
@@ -129,6 +131,7 @@ impl Game {
                 c.rolls.clear();
                 c.flips.clear();
                 c.descended.clear();
+                c.countered_creature.clear();
                 c.added.clear();
                 c.removed.clear();
                 c.end_steps = 0;
@@ -166,6 +169,13 @@ impl Game {
             Event::Scried { player, surveil, .. } => self.cnt.scry.push((*player, *surveil)),
             Event::DiceRolled { player, result, .. } => self.cnt.rolls.push((*player, *result)),
             Event::CoinFlipped { player, .. } => self.cnt.flips.push(*player),
+            Event::Countered { card } => {
+                let obj = self.obj(*card);
+                if obj.def.types.is_creature() {
+                    let ctrl = obj.controller;
+                    self.cnt.countered_creature.push(ctrl);
+                }
+            }
             _ => self.cnt_observe_more(ev),
         }
     }
@@ -568,6 +578,7 @@ impl Game {
             Cnt::Descended => self.cnt.descended.iter().filter(|p| **p == you).count() as i32,
             Cnt::CastThisGame => self.cnt.cast_game.get(&you).copied().unwrap_or(0) as i32,
             Cnt::CastSameNameThisGame => self.cnt.cast_named_game.get(&(you, self.obj(source).def.name.clone())).copied().unwrap_or(0) as i32,
+            Cnt::CreatureCounteredThisTurn => self.cnt.countered_creature.iter().filter(|p| **p == you).count() as i32,
             Cnt::CastOutsideDeck => self.cnt.cast_outside.get(&you).copied().unwrap_or(0) as i32,
             Cnt::LifeGainedGame => self.cnt.life_game.get(&you).copied().unwrap_or(0),
             Cnt::StartingDeckSize => self.starting_deck_size(you),
