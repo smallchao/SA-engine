@@ -171,7 +171,7 @@ impl Game {
             Event::CoinFlipped { player, .. } => self.cnt.flips.push(*player),
             Event::Countered { card } => {
                 let obj = self.obj(*card);
-                if obj.def.types.is_creature() {
+                if obj.def.types.is(CardType::Creature) {
                     let ctrl = obj.controller;
                     self.cnt.countered_creature.push(ctrl);
                 }
