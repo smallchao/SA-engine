@@ -1,9 +1,11 @@
 Name:Doomsday
 ManaCost:B B B
 Types:Sorcery
-A:SP$ ChangeZone | Origin$ Library,Graveyard | Destination$ Library | LibraryPosition$ 0 | ChangeType$ Card.YouOwn | ChangeNum$ 5 | Mandatory$ True | NoShuffle$ True | NoReveal$ True | RememberChanged$ True | SubAbility$ DBExile | SpellDescription$ Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.
-SVar:DBExile:DB$ ChangeZoneAll | Origin$ Library,Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn+!IsRemembered | SubAbility$ DBLoseLife
+A:SP$ ChangeZone | Origin$ Graveyard,Library | Destination$ Library | ChangeType$ Card | ChangeNum$ 5 | Shuffle$ False | NoReveal$ True | RememberChanged$ True | Mandatory$ True | SubAbility$ DBExile | SpellDescription$ Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.
+SVar:DBExile:DB$ ChangeZoneAll | Defined$ You | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.!IsRemembered | SubAbility$ DBOrder
+SVar:DBOrder:DB$ RearrangeTopOfLibrary | Defined$ You | NumCards$ LibCount | SubAbility$ DBLoseLife
 SVar:DBLoseLife:DB$ LoseLife | Defined$ You | LifeAmount$ X | SubAbility$ DBCleanup
+SVar:LibCount:Count$ValidLibrary Card.YouOwn
 SVar:X:Count$YourLifeTotal/HalfUp
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.
