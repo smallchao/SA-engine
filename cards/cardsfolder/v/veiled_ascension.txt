@@ -3,7 +3,7 @@ ManaCost:3 W
 Types:Enchantment
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ When this enchantment enters, put a flying counter on each face-down creature you control.
 SVar:TrigPut:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl+faceDown | CounterType$ FLYING | CounterNum$ 1
-R:Event$ Moved | ValidCard$ Creature.YouCtrl+faceDown | Destination$ Battlefield | ReplaceWith$ ETBFlying | Description$ Face-down creatures you control enter with a flying counter on them.
+R:Event$ Moved | ValidCard$ Creature.YouCtrl+faceDown | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBFlying | Description$ Face-down creatures you control enter with a flying counter on them.
 SVar:ETBFlying:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ FLYING | CounterNum$ 1 | ETB$ True
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigCloak | TriggerDescription$ At the beginning of your upkeep, you may cloak the top card of your library.
 SVar:TrigCloak:DB$ Cloak | Defined$ TopOfLibrary

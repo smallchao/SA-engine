@@ -2,7 +2,7 @@ Name:Vedalken Squirrel-Whacker
 ManaCost:3 U
 Types:Creature Vedalken Guest
 PT:*/*
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBEnter | Description$ As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBEnter | Description$ As this creature enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result.
 SVar:DBEnter:DB$ RollDice | Sides$ 6 | ResultSVar$ PowRoll | SubAbility$ DBEnter2
 SVar:DBEnter2:DB$ RollDice | Sides$ 6 | ResultSVar$ TouRoll | SubAbility$ DBSetPT
 SVar:DBSetPT:DB$ Animate | Defined$ Self | Power$ PowRoll | Toughness$ TouRoll | Duration$ Permanent

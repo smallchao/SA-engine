@@ -736,10 +736,20 @@ impl Game {
             XProp::GreatestCmc { kind, among } => {
                 let owners: Option<Vec<PlayerId>> = among.as_ref().map(|w| {
                     let (xx, ctx) = self.filter_frame(source, x);
-                    self.who_at(w, source, you, xx, &ctx).into_iter().map(|t| match t {
-                        Target::Player(p) => p,
-                        Target::Object(o) => self.obj(o).controller,
-                    }).collect()
+                    let targets = self.who_at(w, source, you, xx, &ctx);
+                    // RepeatPlayers$ 途中记忆里可能同时装着「当前牌手」和前面已选的牌：优先按牌手，避免把前面已选牌的操控者混进来
+                    let players: Vec<PlayerId> = targets.iter().filter_map(|t| match t {
+                        Target::Player(p) => Some(*p),
+                        Target::Object(_) => None,
+                    }).collect();
+                    if !players.is_empty() {
+                        players
+                    } else {
+                        targets.into_iter().filter_map(|t| match t {
+                            Target::Object(o) => Some(self.obj(o).controller),
+                            Target::Player(_) => None,
+                        }).collect()
+                    }
                 });
                 let fits = |b: ObjectId| {
                     let bc = self.chars(b);

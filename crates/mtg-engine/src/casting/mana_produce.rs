@@ -725,6 +725,9 @@ impl Game {
         let mut m = self.mana_unit(color.map_or(crate::mana::ManaPool::COLORLESS, |c| c.index()), Some(source), crate::mana::ManaVia::Ability(index));
         if let Some(a) = self.mana_abilities_of(source).get(index) {
             m.perks = Self::perks_of(a);
+            if let Some(v) = &a.ext.restrict {
+                m.restrict = Some(Box::new(v.clone()));
+            }
         }
         m
     }

@@ -3,7 +3,7 @@ ManaCost:no cost
 Types:Land Gate
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | IsPresent$ Land.Other+YouCtrl | PresentCompare$ GE3 | Description$ This land enters tapped unless you control two or fewer other lands.
 SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseLT | Description$ As this land enters, choose a basic land type.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ChooseLT | Description$ As this land enters, choose a basic land type.
 SVar:ChooseLT:DB$ ChooseType | Defined$ You | Type$ Basic Land
 S:Mode$ Continuous | Affected$ Card.Self | AddType$ ChosenType | Description$ This land is the chosen type in addition to its other types.
 S:Mode$ RaiseCost | ValidCard$ Card.Self | Type$ Ability | ValidSpell$ Activated.ManaAbility | Cost$ PayLife<1> | Description$ Mana abilities of this land cost an additional 1 life to activate.

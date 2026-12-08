@@ -310,7 +310,7 @@ impl ReplacementDef {
             }
             let ab = ability::compile(body, svars)?;
             let updated = match p.take("ReplacementResult").as_deref() {
-                None => false,
+                None => matches!(&event, ReplEvent::Moved { destination: Some(d), .. } if d.contains(&Zone::Battlefield)) && body.contains("ETB$ True"),
                 Some("Updated") => true,
                 Some(r) => return Err(Unsupported(format!("ReplacementResult {r}"))),
             };

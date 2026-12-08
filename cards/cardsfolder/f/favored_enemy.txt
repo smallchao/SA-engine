@@ -1,7 +1,7 @@
 Name:Favored Enemy
 ManaCost:G
 Types:Enchantment
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBNote | Description$ As this enchantment enters, note the most prevalent creature type in an opponent's library.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBNote | Description$ As this enchantment enters, note the most prevalent creature type in an opponent's library.
 SVar:DBNote:DB$ ChooseType | Defined$ You | Type$ Creature | MostPrevalentInDefinedZone$ Opponent_Library | Note$ True
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigFight | TriggerDescription$ When this enchantment enters, target creature you control fights up to one target creature you don't control.
 SVar:TrigFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | SubAbility$ DBFight | StackDescription$ None

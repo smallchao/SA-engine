@@ -2,7 +2,7 @@ Name:Phantasmal Image
 ManaCost:1 U
 Types:Creature Illusion
 PT:0/0
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBCopy | Optional$ True | Description$ You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has "When this creature becomes the target of a spell or ability, sacrifice it."
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBCopy | Optional$ True | Description$ You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has "When this creature becomes the target of a spell or ability, sacrifice it."
 SVar:DBCopy:DB$ Clone | Choices$ Creature | AddTypes$ Illusion | AddTriggers$ ImageSac
 SVar:ImageSac:Mode$ BecomesTarget | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ When this creature becomes the target of a spell or ability, sacrifice it.
 SVar:DBSac:DB$ Sacrifice | Defined$ Self

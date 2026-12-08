@@ -2,7 +2,7 @@ Name:Wary Zone Guard
 ManaCost:2 G
 Types:Creature Human Survivor
 PT:3/3
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBTapped | Description$ Wary Zone Guard enters tapped.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ Wary Zone Guard enters tapped.
 SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
 T:Mode$ Phase | Phase$ Main2 | ValidPlayer$ You | IsPresent$ Card.Self+tapped | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Survival — At the beginning of your second main phase, if Wary Zone Guard is tapped, return up to one target land card from your graveyard to the battlefield. Wary Zone Guard perpetually gets +1/+1.
 SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Land.YouOwn | TargetMin$ 0 | TargetMax$ 1 | TgtZone$ Graveyard | TgtPrompt$ Select up to one target land card from your graveyard | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBPump

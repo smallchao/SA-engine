@@ -3,7 +3,7 @@ ManaCost:3 U U
 Types:Creature Shapeshifter
 PT:0/0
 K:Morph:1 U
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBClone | Description$ As this creature enters or is turned face up, you may choose another creature on the battlefield. If you do, until this creature is turned face down, it becomes a copy of that creature, except it has "At the beginning of your upkeep, you may turn this creature face down."
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBClone | Description$ As this creature enters or is turned face up, you may choose another creature on the battlefield. If you do, until this creature is turned face down, it becomes a copy of that creature, except it has "At the beginning of your upkeep, you may turn this creature face down."
 R:Event$ TurnFaceUp | ValidCard$ Card.Self | ReplaceWith$ DBClone | Description$ As this creature enters or is turned face up, you may choose another creature on the battlefield. If you do, until this creature is turned face down, it becomes a copy of that creature, except it has "At the beginning of your upkeep, you may turn this creature face down."
 SVar:DBClone:DB$ Clone | Choices$ Creature.Other | ChoiceOptional$ True | CloneTarget$ Self | Duration$ UntilFacedown | AddTriggers$ TrigDown
 SVar:TrigDown:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ DBFlipDown | TriggerDescription$ At the beginning of your upkeep, you may turn this creature face down.

@@ -639,6 +639,7 @@ impl Game {
                     if self.kw.gate.is_none() {
                         self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![] });
                     }
+                    self.track.last_paid.clear();
                     let step = if has_x { self.run_gate_x(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? } else { self.run_gate(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? };
                     match step {
                         crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
@@ -647,6 +648,7 @@ impl Game {
                             continue;
                         }
                         crate::casting::costs::GateStep::Done(true) => {
+                            self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
                             if has_x {
                                 spell_x = self.kw.last_gate_x;
                             }
@@ -666,9 +668,15 @@ impl Game {
                     let mut kicked = false;
                     if let Some(k) = self.kicker_cost(card) {
                         open_gate(self);
+                        self.track.last_paid.clear();
                         match self.run_gate(&k, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
                             crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
-                            crate::casting::costs::GateStep::Done(paid) => kicked = paid,
+                            crate::casting::costs::GateStep::Done(paid) => {
+                                if paid {
+                                    self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
+                                }
+                                kicked = paid;
+                            }
                         }
                     }
                     self.fx.scratch.kicked = Some(kicked);
@@ -684,10 +692,12 @@ impl Game {
                     .collect();
                 while let Some((kind, c)) = opts.get(self.fx.scratch.kw_opts.0) {
                     open_gate(self);
+                    self.track.last_paid.clear();
                     match self.run_gate(c, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
                         crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
                         crate::casting::costs::GateStep::Done(paid) => {
                             if paid {
+                                self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
                                 self.fx.scratch.kw_opts.1 |= if *kind == crate::keywords::cast::OptKind::Optional { OPTIONAL_PAID } else { kind.bit() };
                             }
                             self.fx.scratch.kw_opts.0 += 1;
@@ -757,6 +767,7 @@ impl Game {
         s.face = None;
         s.targets.clear();
         s.paid = None;
+        s.paid_mana.clear();
         s.kicked = None;
         s.kw_opts = (0, 0);
     }
@@ -774,6 +785,20 @@ impl Game {
             self.move_card_raw(card, Zone::Stack)
         };
         self.carry_paid_to_stack(card, on_stack);
+        let paid_mana = std::mem::take(&mut self.fx.scratch.paid_mana);
+        if !paid_mana.is_empty() {
+            let mut colors = 0u8;
+            for p in &paid_mana {
+                if p.mana.color < 5 {
+                    colors |= 1 << p.mana.color;
+                }
+            }
+            let spent = paid_mana.len().min(u16::MAX as usize) as u16;
+            let o = self.obj_mut(on_stack);
+            o.ext.colors_spent = colors;
+            o.ext.mana_spent = spent;
+            self.track.spent.insert(on_stack, crate::track::Spent::of(&paid_mana));
+        }
         let serial = self.next_timestamp();
         {
             let o = self.obj_mut(on_stack);

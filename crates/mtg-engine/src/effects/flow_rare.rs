@@ -279,8 +279,10 @@ impl Game {
             Flow3::ChangeText { who, kind, from, to, forbidden, permanent } => return self.text_change(who, *kind, from, to, forbidden, *permanent, item, answer),
             Flow3::ExchangeText { who, while_source } => {
                 let objs: Vec<ObjectId> = self.who_objects(who, item).into_iter().filter(|&o| self.is_on_battlefield(o)).collect();
-                if let [a, b] = objs[..] {
-                    self.text_exchange(a, b, while_source.then_some(src));
+                match objs[..] {
+                    [a, b] => self.text_exchange(a, b, while_source.then_some(src)),
+                    [other] if other != src && self.is_on_battlefield(src) => self.text_exchange(src, other, while_source.then_some(src)),
+                    _ => {}
                 }
             }
             Flow3::ControlSpell { who, to, exchange } => {

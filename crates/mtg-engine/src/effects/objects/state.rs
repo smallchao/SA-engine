@@ -96,6 +96,8 @@ pub(crate) struct Scratch {
     pub copies_left: Option<(ObjectId, usize)>,
     /// 结算中施放：本身的费用已经付过（付了的 X），接着问增幅
     pub paid: Option<u32>,
+    /// 结算中施放：付掉的法术力（主费用＋增幅＋可选附加费用），放上堆叠时记到咒语上
+    pub paid_mana: Vec<crate::mana::PaidMana>,
     /// 结算中施放：增幅问过了（付没付）
     pub kicked: Option<bool>,
     /// 结算中施放：关键字可选费用（加码、伤亡、子嗣……）问到第几项、付了的记号位
