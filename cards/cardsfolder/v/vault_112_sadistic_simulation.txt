@@ -5,9 +5,11 @@ K:Chapter:3:SVarI,SVarI,SVarIII
 SVar:SVarI:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | SubAbility$ DBStun | SpellDescription$ Tap up to one target creature and put a stun counter on it. You get {E}{E} (two energy counters).
 SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBEnergy
 SVar:DBEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2
-SVar:SVarIII:AB$ Shuffle | Cost$ PayEnergy<X> | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBExile | SpellDescription$ Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost.
-SVar:DBExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeNum$ X | RememberChanged$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBPlay
-SVar:DBPlay:DB$ Play | Defined$ Remembered | Amount$ 1 | WithoutManaCost$ True | Optional$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:SVarIII:DB$ ChooseNumber | Max$ MaxEnergy | ListTitle$ amount of energy to pay | SubAbility$ DBShuffle | SpellDescription$ Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost.
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | UnlessCost$ Mandatory PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ Dig | Defined$ You | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Amount$ 1 | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:Count$xPaid
+SVar:MaxEnergy:Count$YourCountersEnergy
+SVar:X:Count$ChosenNumber
 Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Tap up to one target creature and put a stun counter on it. You get {E}{E} (two energy counters).\nIII — Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost.

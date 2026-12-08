@@ -1,8 +1,9 @@
 Name:Well of Lost Dreams
 ManaCost:4
 Types:Artifact
-T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.
-SVar:TrigDraw:AB$ Draw | Cost$ X | Defined$ You | NumCards$ X | XMax$ Y
-SVar:X:Count$xPaid
+T:Mode$ LifeGained | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.
+SVar:TrigChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ Y | ListTitle$ amount of mana to pay | SubAbility$ TrigDraw
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True
+SVar:X:Count$ChosenNumber
 SVar:Y:TriggerCount$LifeAmount
 Oracle:Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.

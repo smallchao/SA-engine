@@ -1,7 +1,11 @@
 Name:Minds Aglow
 ManaCost:U
 Types:Sorcery
-A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay | SpellDescription$ Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.
-SVar:DBPay:AB$ Draw | Cost$ X | Defined$ Player | NumCards$ X
-SVar:X:Count$xPaid
+A:SP$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBChoose | SubAbility$ DBDraw | SpellDescription$ Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.
+SVar:DBChoose:DB$ ChooseNumber | Defined$ Player.IsRemembered | ChooseAnyNumber$ True | ListTitle$ amount of mana to pay | SubAbility$ DBStore
+SVar:DBStore:DB$ StoreSVar | SVar$ JoinTotal | Type$ CountSVar | Expression$ JoinTotal/Plus.X | UnlessCost$ X | UnlessPayer$ Player.IsRemembered | UnlessSwitched$ True
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ JoinTotal | SubAbility$ DBReset
+SVar:DBReset:DB$ StoreSVar | SVar$ JoinTotal | Type$ Number | Expression$ 0
+SVar:X:Count$ChosenNumber
+SVar:JoinTotal:Number$0
 Oracle:Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.

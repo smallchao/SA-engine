@@ -3,7 +3,8 @@ ManaCost:2 G G
 Types:Creature Spirit
 PT:3/4
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigRepeat | TriggerDescription$ When this creature dies, each player may pay any amount of mana. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.
-SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay
-SVar:DBPay:AB$ Token | Cost$ X | TokenOwner$ Remembered | TokenAmount$ X | TokenScript$ g_1_1_squirrel
-SVar:X:Count$xPaid
+SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseNumber | Defined$ Player.IsRemembered | ChooseAnyNumber$ True | ListTitle$ amount of mana to pay | SubAbility$ DBPay
+SVar:DBPay:DB$ Token | TokenOwner$ Remembered | TokenAmount$ X | TokenScript$ g_1_1_squirrel | UnlessCost$ X | UnlessPayer$ Player.IsRemembered | UnlessSwitched$ True
+SVar:X:Count$ChosenNumber
 Oracle:When this creature dies, each player may pay any amount of mana. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.

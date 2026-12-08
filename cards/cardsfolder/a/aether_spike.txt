@@ -1,8 +1,10 @@
 Name:Aether Spike
 ManaCost:1 U
 Types:Instant
-A:SP$ PutCounter | ValidTgts$ Card | TargetType$ Spell | TgtPrompt$ Select target spell | Defined$ You | CounterType$ ENERGY | CounterNum$ 2 | SubAbility$ DBPay | SpellDescription$ Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.
-SVar:DBPay:AB$ BlankLine | Cost$ PayEnergy<X> | SubAbility$ DBCounter
-SVar:DBCounter:DB$ Counter | Defined$ Targeted | UnlessCost$ X
-SVar:X:Count$xPaid
+A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2 | SubAbility$ DBChooseEnergy | SpellDescription$ Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.
+SVar:DBChooseEnergy:DB$ ChooseNumber | Max$ MaxEnergy | ListTitle$ amount of energy to pay | SubAbility$ DBPay
+SVar:DBPay:DB$ Pump | UnlessCost$ Mandatory PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBCounter
+SVar:DBCounter:DB$ Counter | TargetType$ Spell | TgtZone$ Stack | ValidTgts$ Card | TgtPrompt$ Select target spell | UnlessCost$ X
+SVar:MaxEnergy:Count$YourCountersEnergy
+SVar:X:Count$ChosenNumber
 Oracle:Choose target spell. You get {E}{E} (two energy counters), then you may pay any amount of {E}. Counter that spell unless its controller pays {1} for each {E} paid this way.

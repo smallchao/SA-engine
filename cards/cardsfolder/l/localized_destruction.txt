@@ -1,8 +1,10 @@
 Name:Localized Destruction
 ManaCost:3 W W
 Types:Sorcery
-A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 1 | SubAbility$ DBPay | SpellDescription$ You get {E} (an energy counter), then you may pay one or more {E}. If you do, each creature you control with power equal to the amount of {E} paid this way gains indestructible until end of turn. Destroy all creatures.
-SVar:DBPay:AB$ PumpAll | Cost$ PayEnergy<X> | ValidCards$ Creature.YouCtrl+powerEQX | KW$ Indestructible | SubAbility$ DBDestroy
-SVar:X:Count$xPaid
+A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 1 | SubAbility$ DBChooseEnergy | SpellDescription$ You get {E} (an energy counter), then you may pay one or more {E}. If you do, each creature you control with power equal to the amount of {E} paid this way gains indestructible until end of turn. Destroy all creatures.
+SVar:DBChooseEnergy:DB$ ChooseNumber | Max$ MaxEnergy | ListTitle$ amount of energy to pay | SubAbility$ DBPay
+SVar:DBPay:DB$ PumpAll | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | UnlessCost$ Mandatory PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | ValidCards$ Creature.YouCtrl+powerEQX | KW$ Indestructible | SubAbility$ DBDestroy
+SVar:MaxEnergy:Count$YourCountersEnergy
+SVar:X:Count$ChosenNumber
 SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature
 Oracle:You get {E} (an energy counter), then you may pay one or more {E}. If you do, each creature you control with power equal to the amount of {E} paid this way gains indestructible until end of turn.\nDestroy all creatures.

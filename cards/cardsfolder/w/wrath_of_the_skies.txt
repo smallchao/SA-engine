@@ -1,8 +1,10 @@
 Name:Wrath of the Skies
 ManaCost:X W W
 Types:Sorcery
-A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ X | SubAbility$ DBPay | SpellDescription$ You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.
+A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ X | SubAbility$ DBChooseEnergy | SpellDescription$ You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.
 SVar:X:Count$xPaid
-SVar:DBPay:AB$ DestroyAll | Cost$ PayEnergy<Y> | ValidCards$ Artifact.cmcLEY,Creature.cmcLEY,Enchantment.cmcLEY
-SVar:Y:Count$xPaid
+SVar:DBChooseEnergy:DB$ ChooseNumber | Max$ MaxEnergy | ListTitle$ amount of energy to pay | SubAbility$ DBPay
+SVar:DBPay:DB$ DestroyAll | ValidCards$ Artifact.cmcLEY,Creature.cmcLEY,Enchantment.cmcLEY | UnlessCost$ PayEnergy<Y> | UnlessPayer$ You | UnlessSwitched$ True
+SVar:MaxEnergy:Count$YourCountersEnergy
+SVar:Y:Count$ChosenNumber
 Oracle:You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.

@@ -6,7 +6,11 @@ K:Flying
 K:Trample
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigJoin | TriggerDescription$ Join forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.
 T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigJoin | Secondary$ True | TriggerDescription$ Join forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.
-SVar:TrigJoin:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay
-SVar:DBPay:AB$ Pump | Cost$ X | Defined$ Self | NumAtt$ +X
-SVar:X:Count$xPaid
+SVar:TrigJoin:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBChoose | SubAbility$ DBPump
+SVar:DBChoose:DB$ ChooseNumber | Defined$ Player.IsRemembered | ChooseAnyNumber$ True | ListTitle$ amount of mana to pay | SubAbility$ DBStore
+SVar:DBStore:DB$ StoreSVar | SVar$ JoinTotal | Type$ CountSVar | Expression$ JoinTotal/Plus.X | UnlessCost$ X | UnlessPayer$ Player.IsRemembered | UnlessSwitched$ True
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +JoinTotal | SubAbility$ DBReset
+SVar:DBReset:DB$ StoreSVar | SVar$ JoinTotal | Type$ Number | Expression$ 0
+SVar:X:Count$ChosenNumber
+SVar:JoinTotal:Number$0
 Oracle:Flying, trample\nJoin forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.
