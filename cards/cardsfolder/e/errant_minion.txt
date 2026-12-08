@@ -1,0 +1,11 @@
+Name:Errant Minion
+ManaCost:2 U
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ EnchantedController | TriggerZones$ Battlefield | Execute$ TrigChoice | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, that player may pay any amount of mana. This Aura deals 2 damage to that player. Prevent X of that damage, where X is the amount of mana that player paid this way.
+SVar:TrigChoice:DB$ GenericChoice | Defined$ EnchantedController | Choices$ DBPay0,DBPay1,DBPay2
+SVar:DBPay0:DB$ DealDamage | Defined$ EnchantedController | NumDmg$ 2 | SpellDescription$ Pay 0 mana. Errant Minion deals 2 damage to you.
+SVar:DBPay1:DB$ DealDamage | Defined$ EnchantedController | NumDmg$ 2 | UnlessCost$ 1 | UnlessPayer$ EnchantedController | UnlessSwitched$ True | SubAbility$ DBPay1Dmg | SpellDescription$ Pay {1}. Prevent 1 of that damage.
+SVar:DBPay1Dmg:DB$ DealDamage | Defined$ EnchantedController | NumDmg$ 1
+SVar:DBPay2:DB$ DealDamage | Defined$ EnchantedController | NumDmg$ 2 | UnlessCost$ 2 | UnlessPayer$ EnchantedController | SpellDescription$ Pay {2}. Prevent 2 of that damage.
+Oracle:Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player may pay any amount of mana. This Aura deals 2 damage to that player. Prevent X of that damage, where X is the amount of mana that player paid this way.

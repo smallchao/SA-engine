@@ -1,0 +1,15 @@
+Name:Tajic, Legion's Valor
+ManaCost:2 R W
+Types:Legendary Creature Human Soldier
+PT:1/1
+K:Indestructible
+K:Haste
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of combat on your turn, put a +1/+1 counter on Tajic. Then conjure a card with mana value equal to the number of +1/+1 counters on it from Tajic, Legion's Valor's spellbook onto the battlefield. It gains haste until end of turn and attacks this combat if able.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBConjure
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Spellbook$ Boros Recruit,Swiftblade Vindicator,Skyknight Legionnaire,Spark Trooper,Aurelia; the Law Above | Filter$ Card.cmcEQX | Zone$ Battlefield | RememberMade$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBMustAttack
+SVar:DBMustAttack:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMustAttack | SubAbility$ DBCleanup
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ It attacks this combat if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$CardCounters.P1P1
+Oracle:Indestructible, Haste\nAt the beginning of combat on your turn, put a +1/+1 counter on Tajic. Then conjure a card with mana value equal to the number of +1/+1 counters on it from Tajic, Legion's Valor's spellbook onto the battlefield. It gains haste until end of turn and attacks this combat if able.

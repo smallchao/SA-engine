@@ -1,0 +1,10 @@
+Name:Divine Deflection
+ManaCost:X W
+Types:Instant
+A:SP$ Effect | RememberObjects$ Targeted | ValidTgts$ Any | TgtPrompt$ Select any target | ReplacementEffects$ RPrevent | SetChosenNumber$ X | SpellDescription$ Prevent the next X damage that would be dealt to you and/or permanents you control this turn. If damage is prevented this way, Divine Deflection deals that much damage to any target.
+SVar:X:Count$xPaid
+SVar:RPrevent:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ You,Permanent.YouCtrl | Prevent$ True | ReplaceWith$ DBPrevent | Description$ Prevent the next X damage that would be dealt to you and/or permanents you control this turn.
+SVar:DBPrevent:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0 | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ PrevDmg
+SVar:PrevDmg:ReplaceCount$DamageAmount
+Oracle:Prevent the next X damage that would be dealt to you and/or permanents you control this turn. If damage is prevented this way, Divine Deflection deals that much damage to any target.

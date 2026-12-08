@@ -1,0 +1,11 @@
+Name:Razor Demon
+ManaCost:1 B B
+Types:Creature Demon
+PT:7/7
+K:Flying
+K:Ward:Discard<1/Card>
+T:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ TrigDraft | TriggerDescription$ When you cast this spell, target opponent drafts a card from Razor Demon's spellbook. They may cast that card without paying its mana cost.
+SVar:TrigDraft:DB$ Draft | ValidTgts$ Opponent | Spellbook$ Demonic Bargain,Demonic Pact,Ever After | Defined$ Targeted | RememberDrafted$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Controller$ Targeted | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When you cast this spell, target opponent drafts a card from Razor Demon's spellbook. They may cast that card without paying its mana cost.\nFlying, Ward—Discard a card.

@@ -1,0 +1,15 @@
+Name:Stormkeld Curator
+ManaCost:4 W W
+Types:Creature Giant
+PT:6/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigAuras | TriggerDescription$ When this creature enters, you may put any number of Aura cards from your graveyard and/or hand onto the battlefield attached to it.
+SVar:TrigAuras:DB$ ChangeZone | Origin$ Graveyard,Hand | Destination$ Battlefield | ChangeType$ Aura.YouOwn | ChangeNum$ 99 | AttachedTo$ Self | Optional$ True
+AlternateMode:Adventure
+Oracle:When this creature enters, you may put any number of Aura cards from your graveyard and/or hand onto the battlefield attached to it.
+ALTERNATE
+Name:Giant Secrets
+ManaCost:X U U
+Types:Instant Adventure
+A:SP$ MakeCard | Conjure$ True | Spellbook$ All That Glitters,Ethereal Armor,Curiosity,Staggering Insight,On Serra's Wings,Curator's Ward,Celestial Mantle,Metamorphic Alteration,Aether Tunnel,Face of Divinity,Rousing Read,Take Flight,Knightly Valor | AtRandom$ True | SpellbookAmount$ X | Zone$ Hand | SpellDescription$ Conjure X random cards from Giant Secrets's spellbook into your hand.
+SVar:X:Count$xPaid
+Oracle:Conjure X random cards from Giant Secrets's spellbook into your hand.

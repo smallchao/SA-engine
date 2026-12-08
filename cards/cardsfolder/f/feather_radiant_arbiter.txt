@@ -1,0 +1,12 @@
+Name:Feather, Radiant Arbiter
+ManaCost:R W W
+Types:Legendary Creature Angel
+PT:4/3
+K:Flying
+K:Lifelink
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a noncreature spell that targets only Feather, you may choose any number of other creatures that spell could target and pay {2} for each of those creatures. If you do, for each of those creatures, copy that spell. The copy targets that creature.
+SVar:TrigCopy:DB$ ChooseCard | Defined$ You | Choices$ Creature.Other | ChoiceZone$ Battlefield | MinAmount$ 0 | Amount$ 99 | RememberChosen$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBPayCopy | SubAbility$ DBCleanup
+SVar:DBPayCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | MayChooseTarget$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, lifelink\nWhenever you cast a noncreature spell that targets only Feather, you may choose any number of other creatures that spell could target and pay {2} for each of those creatures. If you do, for each of those creatures, copy that spell. The copy targets that creature. (Copies of permanent spells become tokens.)

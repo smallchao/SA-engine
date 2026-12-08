@@ -1,0 +1,13 @@
+Name:Worms of the Earth
+ManaCost:2 B B B
+Types:Enchantment
+S:Mode$ CantPlayLand | Player$ Player | Description$ Players can't play lands.
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Land | Destination$ Battlefield | Prevent$ True | Description$ Lands can't enter the battlefield.
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.
+SVar:TrigUpkeep:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBAsk
+SVar:DBAsk:DB$ GenericChoice | Defined$ Remembered | Choices$ DBSac2,DBDmg5,DBDecline | ConditionPresent$ Card.Self
+SVar:DBSac2:AB$ Destroy | Cost$ Sac<2/Land> | Defined$ Self | SpellDescription$ Sacrifice two lands to destroy Worms of the Earth.
+SVar:DBDmg5:DB$ DealDamage | Defined$ Remembered | NumDmg$ 5 | SubAbility$ DBDest | SpellDescription$ Have Worms of the Earth deal 5 damage to you to destroy it.
+SVar:DBDest:DB$ Destroy | Defined$ Self
+SVar:DBDecline:DB$ Pump | Defined$ Self | NumAtt$ 0 | NumDef$ 0 | SpellDescription$ Do nothing.
+Oracle:Players can't play lands.\nLands can't enter the battlefield.\nAt the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.

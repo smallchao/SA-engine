@@ -1,0 +1,12 @@
+Name:Opposition Agent
+ManaCost:2 B
+Types:Creature Human Rogue
+PT:3/2
+K:Flash
+S:Mode$ Continuous | Affected$ Opponent | ControlOpponentsSearchingLibrary$ You | Description$ You control your opponents while they're searching their libraries.
+R:Event$ Moved | Origin$ Library | ValidCard$ Card.OppOwn | FoundSearchingLibrary$ True | ReplaceWith$ DBExile | Description$ While an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Library | Destination$ Exile | RememberChanged$ True | SubAbility$ DBMayPlay
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreColor$ True | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flash\nYou control your opponents while they're searching their libraries.\nWhile an opponent is searching their library, they exile each card they find. You may play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast them.

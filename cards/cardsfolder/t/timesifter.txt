@@ -1,0 +1,14 @@
+Name:Timesifter
+ManaCost:5
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | TriggerZones$ Battlefield | Execute$ TrigSift | TriggerDescription$ At the beginning of each upkeep, each player exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are tied for greatest, the tied players repeat this process until the tie is broken.
+SVar:TrigSift:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExile | SubAbility$ DBCheckTie
+SVar:DBExile:DB$ Dig | Defined$ Remembered | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | Optional$ False
+SVar:DBCheckTie:DB$ Repeat | RepeatSubAbility$ DBTieRound | RepeatCheckSVar$ TopCount | RepeatSVarCompare$ GT1 | SubAbility$ DBWin
+SVar:DBTieRound:DB$ RepeatEach | RepeatCards$ Card.IsRemembered+greatestRememberedCMC | Zone$ Exile | RepeatSubAbility$ DBExileOwner | ClearRememberedBeforeLoop$ True
+SVar:DBExileOwner:DB$ Dig | Defined$ RememberedOwner | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | Optional$ False
+SVar:DBWin:DB$ RepeatEach | RepeatCards$ Card.IsRemembered+greatestRememberedCMC | Zone$ Exile | RepeatSubAbility$ DBGiveTurn | ConditionCheckSVar$ TopCount | ConditionSVarCompare$ EQ1 | SubAbility$ DBCleanup
+SVar:DBGiveTurn:DB$ AddTurn | Defined$ RememberedOwner | NumTurns$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TopCount:Count$ValidExile Card.IsRemembered+greatestRememberedCMC
+Oracle:At the beginning of each upkeep, each player exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are tied for greatest, the tied players repeat this process until the tie is broken.

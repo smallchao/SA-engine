@@ -1,0 +1,10 @@
+Name:Zimone's Hypothesis
+ManaCost:3 U U
+Types:Instant
+A:SP$ ChooseCard | Defined$ You | ChoiceZone$ Battlefield | Choices$ Creature | Optional$ True | RememberChosen$ True | SubAbility$ DBPut | SpellDescription$ You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand.
+SVar:DBPut:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBChoose
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBOdd,DBEven | SubAbility$ DBCleanup
+SVar:DBOdd:DB$ ChangeZoneAll | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.powerOdd | SpellDescription$ Odd
+SVar:DBEven:DB$ ChangeZoneAll | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature.powerEven | SpellDescription$ Even
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand. (Zero is even.)

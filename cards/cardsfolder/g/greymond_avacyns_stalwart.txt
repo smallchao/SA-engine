@@ -1,0 +1,15 @@
+Name:Greymond, Avacyn's Stalwart
+ManaCost:2 W W
+Types:Legendary Creature Human Soldier
+PT:3/4
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplacementResult$ Updated | ReplaceWith$ DBChoose | Description$ As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.
+SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBFV,DBFL,DBVL
+SVar:DBFV:DB$ Pump | NoteNumber$ 1 | SpellDescription$ First strike and vigilance
+SVar:DBFL:DB$ Pump | NoteNumber$ 2 | SpellDescription$ First strike and lifelink
+SVar:DBVL:DB$ Pump | NoteNumber$ 3 | SpellDescription$ Vigilance and lifelink
+S:Mode$ Continuous | Affected$ Human.YouCtrl | AddKeyword$ First Strike & Vigilance | CheckSVar$ N | SVarCompare$ EQ1 | Description$ Humans you control have each of the chosen abilities.
+S:Mode$ Continuous | Affected$ Human.YouCtrl | AddKeyword$ First Strike & Lifelink | CheckSVar$ N | SVarCompare$ EQ2 | Description$ Humans you control have each of the chosen abilities.
+S:Mode$ Continuous | Affected$ Human.YouCtrl | AddKeyword$ Vigilance & Lifelink | CheckSVar$ N | SVarCompare$ EQ3 | Description$ Humans you control have each of the chosen abilities.
+SVar:N:Count$NotedNumber
+S:Mode$ Continuous | Affected$ Human.YouCtrl | AddPower$ 2 | AddToughness$ 2 | IsPresent$ Human.YouCtrl | PresentCompare$ GE4 | Description$ As long as you control four or more Humans, Humans you control get +2/+2.
+Oracle:As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.\nHumans you control have each of the chosen abilities.\nAs long as you control four or more Humans, Humans you control get +2/+2.

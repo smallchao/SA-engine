@@ -1,0 +1,11 @@
+Name:Fear of Change
+ManaCost:G U
+Types:Enchantment Creature Nightmare
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters or dies, exile another creature you control. If you do, conjure a random creature card with mana value X onto the battlefield, where X is 2 plus the exiled creature's mana value.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters or dies, exile another creature you control. If you do, conjure a random creature card with mana value X onto the battlefield, where X is 2 plus the exiled creature's mana value.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ChangeType$ Creature.Other+YouCtrl | ChangeNum$ 1 | Mandatory$ True | RememberChanged$ True | SubAbility$ DBConjure
+SVar:DBConjure:DB$ CopyPermanent | ValidSupportedCopy$ Creature.cmcEQX | RandomCopied$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:X:Remembered$CardManaCost/Plus.2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters or dies, exile another creature you control. If you do, conjure a random creature card with mana value X onto the battlefield, where X is 2 plus the exiled creature's mana value.

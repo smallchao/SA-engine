@@ -1,0 +1,18 @@
+Name:Sanar, Innovative First-Year
+ManaCost:2 UR UR
+Types:Legendary Creature Goblin Sorcerer
+PT:2/4
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ Vivid — At the beginning of your first main phase, reveal cards from the top of your library until you reveal X nonland cards, where X is the number of colors among permanents you control. For each of those colors, you may exile a card of that color from among the revealed cards. Then shuffle. You may cast the exiled cards this turn.
+SVar:TrigDig:DB$ DigUntil | Valid$ Card.nonLand | Amount$ X | FoundDestination$ Library | RevealedDestination$ Library | RememberFound$ True | SubAbility$ DBChooseW
+SVar:DBChooseW:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+White+!IsImprinted | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ConditionPresent$ Permanent.YouCtrl+White | ImprintChosen$ True | SubAbility$ DBChooseU
+SVar:DBChooseU:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+Blue+!IsImprinted | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ConditionPresent$ Permanent.YouCtrl+Blue | ImprintChosen$ True | SubAbility$ DBChooseB
+SVar:DBChooseB:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+Black+!IsImprinted | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ConditionPresent$ Permanent.YouCtrl+Black | ImprintChosen$ True | SubAbility$ DBChooseR
+SVar:DBChooseR:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+Red+!IsImprinted | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ConditionPresent$ Permanent.YouCtrl+Red | ImprintChosen$ True | SubAbility$ DBChooseG
+SVar:DBChooseG:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+Green+!IsImprinted | ChoiceZone$ Library | Amount$ 1 | MinAmount$ 0 | ConditionPresent$ Permanent.YouCtrl+Green | ImprintChosen$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Exile | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBMayPlay
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered+nonLand | AffectedZone$ Exile | MayPlay$ True | Description$ You may cast the exiled cards this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:X:Count$Valid Permanent.YouCtrl$Colors
+Oracle:Vivid — At the beginning of your first main phase, reveal cards from the top of your library until you reveal X nonland cards, where X is the number of colors among permanents you control. For each of those colors, you may exile a card of that color from among the revealed cards. Then shuffle. You may cast the exiled cards this turn.

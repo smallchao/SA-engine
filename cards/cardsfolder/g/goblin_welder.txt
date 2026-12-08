@@ -1,0 +1,9 @@
+Name:Goblin Welder
+ManaCost:R
+Types:Creature Goblin Artificer
+PT:1/1
+A:AB$ Pump | Cost$ T | ValidTgts$ Artifact | TgtZone$ Battlefield | TgtPrompt$ Select target artifact a player controls | RememberObjects$ Targeted | SubAbility$ DBRet | SpellDescription$ Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.
+SVar:DBRet:DB$ ChangeZone | ValidTgts$ Artifact | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in that player's graveyard | Origin$ Graveyard | Destination$ Battlefield | TargetsWithSameController$ True | ConditionPresent$ Card.IsRemembered | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ RememberedController | SacValid$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.

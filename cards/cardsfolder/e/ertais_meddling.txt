@@ -1,0 +1,12 @@
+Name:Ertai's Meddling
+ManaCost:X U
+Types:Instant
+A:SP$ ChangeZone | Cost$ XMin1 | ValidTgts$ Card | TargetType$ Spell | TgtPrompt$ Select target spell | Origin$ Stack | Destination$ Exile | RememberChanged$ True | SubAbility$ DBPutDelay | SpellDescription$ X can't be 0. Target spell's controller exiles it with X delay counters on it. At the beginning of each of that player's upkeeps, if that card is exiled, remove a delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell.
+SVar:X:Count$xPaid
+SVar:DBPutDelay:DB$ PutCounter | Defined$ Remembered | CounterType$ DELAY | CounterNum$ X | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | RememberObjects$ Remembered | Triggers$ TrigUpkeep | SubAbility$ DBCleanup
+SVar:TrigUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ RememberedOwner | TriggerZones$ Command | IsPresent$ Card.IsRemembered | PresentZone$ Exile | Execute$ DBRemDelay | TriggerDescription$ At the beginning of each of that player's upkeeps, if that card is exiled, remove a delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell.
+SVar:DBRemDelay:DB$ RemoveCounter | Defined$ Remembered | CounterType$ DELAY | CounterNum$ 1 | SubAbility$ DBCastCopy
+SVar:DBCastCopy:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Controller$ RememberedOwner | ConditionDefined$ Remembered | ConditionPresent$ Card.counters_EQ0_DELAY
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:X can't be 0.\nTarget spell's controller exiles it with X delay counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove a delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell.

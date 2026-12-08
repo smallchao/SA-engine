@@ -1,0 +1,9 @@
+Name:Selective Obliteration
+ManaCost:3 C C
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBExile | SpellDescription$ Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose.
+SVar:DBChoose:DB$ ChooseColor | Defined$ Remembered | SubAbility$ DBMark
+SVar:DBMark:DB$ Pump | Defined$ You | ImprintCards$ Valid Permanent.ControlledBy Player.IsRemembered+!Colorless+!ChosenColor,Permanent.ControlledBy Player.IsRemembered+MultiColor
+SVar:DBExile:DB$ ChangeZone | Defined$ Imprinted | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose.

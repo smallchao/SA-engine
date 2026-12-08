@@ -1,0 +1,13 @@
+Name:Forgotten Lore
+ManaCost:G
+Types:Sorcery
+A:SP$ Repeat | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RepeatSubAbility$ DBClearImp | RepeatCheckSVar$ Paid | RepeatSVarCompare$ EQ1 | SubAbility$ DBReturn | SpellDescription$ Target opponent chooses a card in your graveyard. You may pay {G}. If you do, repeat this process except that opponent can't choose a card already chosen for Forgotten Lore. Then put the last chosen card into your hand.
+SVar:DBClearImp:DB$ Cleanup | ClearImprinted$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseCard | Defined$ Targeted | ChoiceZone$ Graveyard | Choices$ Card.YouOwn+!IsRemembered | Amount$ 1 | ImprintChosen$ True | SubAbility$ DBRemChosen
+SVar:DBRemChosen:DB$ Pump | Defined$ Self | RememberObjects$ Imprinted | SubAbility$ DBResetPaid
+SVar:DBResetPaid:DB$ Pump | NoteNumber$ 0 | SubAbility$ DBPay
+SVar:DBPay:DB$ Pump | NoteNumber$ 1 | UnlessCost$ G | UnlessPayer$ You | UnlessSwitched$ True
+SVar:Paid:Count$NotedNumber
+SVar:DBReturn:DB$ ChangeZone | Defined$ Imprinted | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Target opponent chooses a card in your graveyard. You may pay {G}. If you do, repeat this process except that opponent can't choose a card already chosen for Forgotten Lore. Then put the last chosen card into your hand.

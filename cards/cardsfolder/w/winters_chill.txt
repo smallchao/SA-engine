@@ -1,0 +1,14 @@
+Name:Winter's Chill
+ManaCost:X U
+Types:Instant
+A:SP$ RepeatEach | ValidTgts$ Creature.attacking | TargetMin$ X | TargetMax$ X | RepeatTargeted$ True | RepeatSubAbility$ DBChoice | ActivationPhases$ BeginCombat,Declare Attackers | XMax$ MaxX | SpellDescription$ Cast this spell only during combat before blockers are declared. X can't be greater than the number of snow lands you control. Choose X target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat.
+SVar:DBChoice:DB$ GenericChoice | Defined$ RememberedController | Choices$ DBPay2,DBPay1,DBPay0
+SVar:DBPay2:AB$ Pump | Cost$ 2 | Defined$ Remembered | NumAtt$ 0 | NumDef$ 0 | SpellDescription$ Pay {2}.
+SVar:DBPay1:AB$ Effect | Cost$ 1 | RememberObjects$ Remembered | ReplacementEffects$ RNoDeal,RNoTake | Duration$ UntilEndOfCombat | SpellDescription$ Pay {1}. Prevent all combat damage that would be dealt to and dealt by that creature this combat.
+SVar:RNoDeal:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidSource$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt by that creature this combat.
+SVar:RNoTake:Event$ DamageDone | ActiveZones$ Command | IsCombat$ True | ValidTarget$ Card.IsRemembered | Prevent$ True | Description$ Prevent all combat damage that would be dealt to that creature this combat.
+SVar:DBPay0:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ Remembered | Execute$ DBDestroy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRemembered
+SVar:X:Count$xPaid
+SVar:MaxX:Count$Valid Land.Snow+YouCtrl
+Oracle:Cast this spell only during combat before blockers are declared.\nX can't be greater than the number of snow lands you control.\nChoose X target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat.

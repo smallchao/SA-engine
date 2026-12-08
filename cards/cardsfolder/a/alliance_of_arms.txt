@@ -1,0 +1,11 @@
+Name:Alliance of Arms
+ManaCost:W
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay | SubAbility$ DBMake | SpellDescription$ Join forces — Starting with you, each player may pay any amount of mana. Each player creates X 1/1 white Soldier creature tokens, where X is the total amount of mana paid this way.
+SVar:DBPay:DB$ Pump | NoteNumber$ NewTotal | UnlessCost$ 1 | UnlessPayer$ Remembered | UnlessSwitched$ True | UnlessTimes$ Paid
+SVar:Paid:Number$0
+SVar:PrevTotal:Count$NotedNumber
+SVar:NewTotal:SVar$PrevTotal/Plus.Paid
+SVar:DBMake:DB$ Token | TokenAmount$ Total | TokenScript$ w_1_1_soldier | TokenOwner$ Player
+SVar:Total:Count$NotedNumber
+Oracle:Join forces — Starting with you, each player may pay any amount of mana. Each player creates X 1/1 white Soldier creature tokens, where X is the total amount of mana paid this way.

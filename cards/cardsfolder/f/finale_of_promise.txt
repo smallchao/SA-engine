@@ -1,0 +1,13 @@
+Name:Finale of Promise
+ManaCost:X R R
+Types:Sorcery
+A:SP$ Play | ValidTgts$ Instant.YouOwn+cmcLEX | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target instant card with mana value X or less in your graveyard | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBPlaySorc | SpellDescription$ You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies.
+SVar:X:Count$xPaid
+SVar:DBPlaySorc:DB$ Play | ValidTgts$ Sorcery.YouOwn+cmcLEX | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target sorcery card with mana value X or less in your graveyard | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBExileRepl
+SVar:DBExileRepl:DB$ Effect | Duration$ EndOfTurn | RememberObjects$ Remembered | ReplacementEffects$ RExile | SubAbility$ DBCopyCheck
+SVar:RExile:Event$ Moved | ActiveZones$ Command | ValidCard$ Card.IsRemembered | Destination$ Graveyard | ReplaceWith$ DBExileCard | Description$ If a spell cast this way would be put into your graveyard, exile it instead.
+SVar:DBExileCard:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Exile
+SVar:DBCopyCheck:DB$ RepeatEach | RepeatCards$ Remembered | ConditionCheckSVar$ X | ConditionSVarCompare$ GE10 | RepeatSubAbility$ DBCopyTwice | SubAbility$ DBCleanup
+SVar:DBCopyTwice:DB$ CopySpellAbility | Defined$ Remembered | Amount$ 2 | MayChooseTarget$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may cast up to one target instant card and/or up to one target sorcery card from your graveyard each with mana value X or less without paying their mana costs. If a spell cast this way would be put into your graveyard, exile it instead. If X is 10 or more, copy each of those spells twice. You may choose new targets for the copies.

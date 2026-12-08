@@ -1,0 +1,19 @@
+Name:Bell Borca, Spectral Sergeant
+ManaCost:2 R W
+Types:Legendary Creature Spirit Soldier
+PT:*/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Exile | ValidCard$ Card | TriggerZones$ Battlefield | Static$ True | Execute$ TrigNote | TriggerDescription$ Note the mana value of each card as it's put into exile.
+SVar:TrigNote:DB$ Pump | NoteNumber$ MaxNote
+SVar:PrevNote:Count$NotedNumber
+SVar:NewCmc:TriggeredCard$CardManaCost
+SVar:MaxNote:SVar$PrevNote/LimitMin.NewCmc
+T:Mode$ Phase | Phase$ Cleanup | TriggerZones$ Battlefield | Static$ True | Execute$ TrigReset
+SVar:TrigReset:DB$ Pump | NoteNumber$ 0
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | Affected$ Card.Self | Description$ Bell Borca's power is equal to the greatest number noted for it this turn.
+SVar:X:Count$NotedNumber
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.
+SVar:TrigUpkeep:DB$ Dig | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ PlayExiled | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:PlayExiled:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play that card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Note the mana value of each card as it's put into exile.\nBell Borca's power is equal to the greatest number noted for it this turn.\nAt the beginning of your upkeep, exile the top card of your library. You may play that card this turn.

@@ -1,0 +1,12 @@
+Name:Necromancy
+ManaCost:2 B
+Types:Enchantment
+S:Mode$ CastWithFlash | ValidCard$ Card.Self | EffectZone$ All | Description$ You may cast this spell as though it had flash.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When this enchantment enters, if it's on the battlefield, it becomes an Aura with "enchant creature put onto the battlefield with Necromancy." Put target creature card from a graveyard onto the battlefield under your control and attach this enchantment to it. When this enchantment leaves the battlefield, that creature's controller sacrifices it.
+SVar:TrigETB:DB$ ChangeZone | ValidTgts$ Creature | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in a graveyard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | RememberChanged$ True | SubAbility$ DBBecomeAura
+SVar:DBBecomeAura:DB$ Animate | Defined$ Self | Types$ Aura | Keywords$ Enchant:Creature | Duration$ Permanent | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Object$ Self | Defined$ Remembered
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSac | Secondary$ True | TriggerDescription$ When this enchantment leaves the battlefield, that creature's controller sacrifices it.
+SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.\nWhen this enchantment enters, if it's on the battlefield, it becomes an Aura with "enchant creature put onto the battlefield with Necromancy." Put target creature card from a graveyard onto the battlefield under your control and attach this enchantment to it. When this enchantment leaves the battlefield, that creature's controller sacrifices it.

@@ -1,0 +1,12 @@
+Name:Phyrexian Dreadnought
+ManaCost:1
+Types:Artifact Creature Phyrexian Dreadnought
+PT:12/12
+K:Trample
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When this creature enters, sacrifice it unless you sacrifice any number of creatures with total power 12 or greater.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Creature.YouCtrl+Other | MinAmount$ 0 | Amount$ 99 | RememberChosen$ True | SubAbility$ DBSacOther
+SVar:DBSacOther:DB$ SacrificeAll | ValidCards$ Card.IsRemembered | ConditionCheckSVar$ TotalPow | ConditionSVarCompare$ GE12 | SubAbility$ DBSacSelf
+SVar:DBSacSelf:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ TotalPow | ConditionSVarCompare$ LT12 | SubAbility$ DBCleanup
+SVar:TotalPow:Remembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Trample\nWhen this creature enters, sacrifice it unless you sacrifice any number of creatures with total power 12 or greater.

@@ -1,0 +1,15 @@
+Name:Raiding Party
+ManaCost:2 R
+Types:Enchantment
+S:Mode$ CantTarget | ValidTarget$ Card.Self | ValidSource$ Card.White | ValidSA$ Spell | Description$ This enchantment can't be the target of white spells or abilities from white sources.
+S:Mode$ CantTarget | ValidTarget$ Card.Self | ValidSource$ Card.White | ValidSA$ Activated,Triggered | Description$ This enchantment can't be the target of white spells or abilities from white sources.
+A:AB$ RepeatEach | Cost$ Sac<1/Orc> | RepeatPlayers$ Player | RepeatSubAbility$ DBChooseTap | SubAbility$ DBDestroy | SpellDescription$ Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player.
+SVar:DBChooseTap:DB$ ChooseCard | Defined$ Remembered | ControlledByPlayer$ Chooser | Choices$ Creature.White+untapped | ChoiceZone$ Battlefield | Amount$ C | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBTap
+SVar:DBTap:DB$ Tap | Defined$ Remembered | SubAbility$ DBChoosePlains
+SVar:DBChoosePlains:DB$ ChooseCard | Defined$ Player.IsRemembered | Choices$ Plains | ChoiceZone$ Battlefield | Amount$ P | MinAmount$ 0 | ImprintChosen$ True | SubAbility$ DBCleanTap
+SVar:DBCleanTap:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Plains.!IsImprinted | SubAbility$ DBCleanAll
+SVar:DBCleanAll:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:C:Count$Valid Creature.White+untapped
+SVar:P:Count$Valid Card.IsRemembered/Times.2
+Oracle:This enchantment can't be the target of white spells or abilities from white sources.\nSacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player.

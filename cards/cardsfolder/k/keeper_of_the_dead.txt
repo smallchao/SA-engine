@@ -1,0 +1,8 @@
+Name:Keeper of the Dead
+ManaCost:B B
+Types:Creature Human Wizard
+PT:1/2
+A:AB$ Pump | Cost$ B T | ValidTgts$ Opponent.HasCardsInGraveyard_Creature_LEX | TgtPrompt$ Select target opponent who has at least two fewer creature cards in their graveyard than you do | SubAbility$ DBDestroy | SpellDescription$ Choose target opponent who has at least two fewer creature cards in their graveyard than you do as you activate this ability. Destroy target nonblack creature that player controls.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature.nonBlack+ControlledBy TargetedPlayer | TgtPrompt$ Select target nonblack creature that player controls
+SVar:X:Count$ValidGraveyard Creature.YouOwn/Minus.2
+Oracle:{B}, {T}: Choose target opponent who has at least two fewer creature cards in their graveyard than you do as you activate this ability. Destroy target nonblack creature that player controls.

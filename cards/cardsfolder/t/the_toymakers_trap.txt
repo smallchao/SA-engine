@@ -1,0 +1,10 @@
+Name:The Toymaker's Trap
+ManaCost:2 B
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTrap | TriggerDescription$ At the beginning of your upkeep, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice this enchantment.
+SVar:TrigTrap:DB$ ChooseNumber | Defined$ You | Min$ 1 | Max$ 5 | Secretly$ True | RemoveChoices$ Remembered | RememberChosen$ True | Guesser$ Player.Opponent | GuessCorrect$ DBSac | GuessWrong$ DBWrong
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+SVar:DBWrong:DB$ LoseLife | Defined$ Remembered | LifeAmount$ X | SubAbility$ DBDraw
+SVar:X:Count$ChosenNumber
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:At the beginning of your upkeep, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice this enchantment.

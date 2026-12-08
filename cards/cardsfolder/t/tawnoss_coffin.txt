@@ -1,0 +1,13 @@
+Name:Tawnos's Coffin
+ManaCost:4
+Types:Artifact
+K:You may choose not to untap CARDNAME during your untap step.
+A:AB$ Effect | Cost$ 3 T | ValidTgts$ Creature | NoteCounterDefined$ Targeted | RememberObjects$ Targeted | ImprintCards$ Valid Aura.AttachedTo Targeted | Triggers$ TrigLeave,TrigUntap | Duration$ Permanent | SubAbility$ DBExile | SpellDescription$ Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.
+SVar:DBExile:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBExileAuras
+SVar:DBExileAuras:DB$ ChangeZoneAll | ChangeType$ Aura.AttachedTo Targeted | Origin$ Battlefield | Destination$ Exile
+SVar:TrigLeave:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.EffectSource | Execute$ DBReturn | OneOff$ True | TriggerDescription$ When this artifact leaves the battlefield, return the exiled cards.
+SVar:TrigUntap:Mode$ Untaps | ValidCard$ Card.EffectSource | Execute$ DBReturn | OneOff$ True | TriggerDescription$ When this artifact becomes untapped, return the exiled cards.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | WithNotedCounters$ True | RememberChanged$ True | SubAbility$ DBReturnAuras
+SVar:DBReturnAuras:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Battlefield | AttachedTo$ Remembered | ConditionDefined$ Remembered | ConditionPresent$ Card.inZoneBattlefield | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:You may choose not to untap this artifact during your untap step.\n{3}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.

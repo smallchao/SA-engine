@@ -1,0 +1,10 @@
+Name:Wicker Picker
+ManaCost:3
+Types:Artifact Creature Scarecrow Guest
+PT:2/3
+S:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Hand,Stack,Library,Graveyard,Exile,Command | AddKeyword$ Kicker:1 | Description$ Creature spells you cast have sticker kicker {1}.
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Kicked | SVarCompare$ GE1 | Execute$ TrigTicket | TriggerDescription$ If you do, you get {TK}, then you may put a sticker on it.
+SVar:Kicked:TriggeredSpellAbility$TimesKicked
+SVar:TrigTicket:DB$ PutCounter | Defined$ You | CounterType$ TICKET | CounterNum$ 1 | SubAbility$ DBSticker
+SVar:DBSticker:DB$ PutSticker | Defined$ TriggeredCard | Optional$ True
+Oracle:Creature spells you cast have sticker kicker {1}. (You may pay an additional {1} as you cast a creature spell. If you do, you get {TK}, then you may put a sticker on it.)

@@ -1,0 +1,11 @@
+Name:Flying Drone
+ManaCost:1 U
+Types:Artifact Creature Robot Scout
+PT:1/2
+K:Flying
+K:Vigilance
+A:AB$ Draw | Cost$ 1 U T | NumCards$ 1 | CheckSVar$ X | SVarCompare$ EQ0 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.
+A:AB$ Draw | Cost$ T | NumCards$ 1 | CheckSVar$ X | SVarCompare$ GE1 | SubAbility$ DBDiscard | SpellDescription$ Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+SVar:X:Count$ThisTurnEntered_Battlefield_Creature.YouCtrl+Other+withFlying
+Oracle:Flying, vigilance\n{1}{U}, {T}: Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.

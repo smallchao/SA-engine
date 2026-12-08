@@ -1,0 +1,16 @@
+Name:Game of Chaos
+ManaCost:R R R
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NoteNumber$ 1 | SubAbility$ DBRep | SpellDescription$ Flip a coin. If you win the flip, you gain 1 life and target opponent loses 1 life, and you decide whether to flip again. If you lose the flip, you lose 1 life and that opponent gains 1 life, and that player decides whether to flip again. Double the life stakes with each flip.
+SVar:DBRep:DB$ Repeat | RepeatSubAbility$ DBFlip | RepeatOptional$ True | RepeatOptionalDecider$ Remembered | SubAbility$ DBCleanup
+SVar:DBFlip:DB$ FlipCoin | WinSubAbility$ DBWin | LoseSubAbility$ DBLose
+SVar:DBWin:DB$ GainLife | Defined$ You | LifeAmount$ Stakes | SubAbility$ DBWinLose
+SVar:DBWinLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ Stakes | SubAbility$ DBWinDec
+SVar:DBWinDec:DB$ Pump | RememberObjects$ You | ForgetOtherRemembered$ True | NoteNumber$ DoubleStakes
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ Stakes | SubAbility$ DBLoseGain
+SVar:DBLoseGain:DB$ GainLife | Defined$ Targeted | LifeAmount$ Stakes | SubAbility$ DBLoseDec
+SVar:DBLoseDec:DB$ Pump | RememberObjects$ Targeted | ForgetOtherRemembered$ True | NoteNumber$ DoubleStakes
+SVar:Stakes:Count$NotedNumber
+SVar:DoubleStakes:Count$NotedNumber/Times.2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flip a coin. If you win the flip, you gain 1 life and target opponent loses 1 life, and you decide whether to flip again. If you lose the flip, you lose 1 life and that opponent gains 1 life, and that player decides whether to flip again. Double the life stakes with each flip.

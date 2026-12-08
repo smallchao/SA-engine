@@ -1,0 +1,13 @@
+Name:Mysterious Stranger
+ManaCost:2 R R
+Types:Creature Human Rogue
+PT:3/2
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, for each graveyard with an instant or sorcery card in it, exile target instant or sorcery card from that graveyard. If two or more cards are exiled this way, choose one of them at random and copy it. You may cast the copy without paying its mana cost.
+SVar:TrigExile:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExileOne | SubAbility$ DBRandom
+SVar:DBExileOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Instant.OwnedBy RememberedPlayer,Sorcery.OwnedBy RememberedPlayer | ChangeNum$ 1 | RememberChanged$ True
+SVar:DBRandom:DB$ ChooseCard | Choices$ Card.IsRemembered | AtRandom$ True | ImprintChosen$ True | ConditionCheckSVar$ ExiledCount | ConditionSVarCompare$ GE2 | SubAbility$ DBCopy
+SVar:ExiledCount:Count$RememberedSize
+SVar:DBCopy:DB$ Play | Defined$ Imprinted | CopyCard$ True | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+Oracle:Flash\nWhen this creature enters, for each graveyard with an instant or sorcery card in it, exile target instant or sorcery card from that graveyard. If two or more cards are exiled this way, choose one of them at random and copy it. You may cast the copy without paying its mana cost.

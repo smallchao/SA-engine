@@ -1,0 +1,11 @@
+Name:Goblin Morale Sergeant
+ManaCost:1 R
+Types:Creature Goblin Soldier
+PT:2/1
+K:Haste
+K:Enlist
+T:Mode$ Enlisted | ValidCard$ Card.Self | ValidEnlisted$ Creature.nonToken | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigMake | TriggerDescription$ Whenever this creature enlists a nontoken creature, you may conjure a duplicate of that creature into the top five cards of your library at random. The duplicate perpetually gets +1/+0 and gains haste.
+SVar:TrigMake:DB$ MakeCard | DefinedName$ TriggeredTarget | Zone$ Library | LibraryPosition$ 5 | Conjure$ True | RememberMade$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Remembered | PumpZone$ Library | NumAtt$ +1 | KW$ Haste | Duration$ Perpetual | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nEnlist\nWhenever this creature enlists a nontoken creature, you may conjure a duplicate of that creature into the top five cards of your library at random. The duplicate perpetually gets +1/+0 and gains haste.

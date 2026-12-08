@@ -1,0 +1,13 @@
+Name:Elrond of the White Council
+ManaCost:3 G U
+Types:Legendary Creature Elf Noble
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigVote | TriggerDescription$ Secret council — When Elrond enters, each player secretly votes for fellowship or aid, then those votes are revealed. For each fellowship vote, the voter chooses a creature they control. You gain control of each creature chosen this way, and they gain "This creature can't attack its owner." Then for each aid vote, put a +1/+1 counter on each creature you control.
+SVar:TrigVote:DB$ Vote | Secretly$ True | EachVote$ True | Choices$ DBFellowship,DBAid
+SVar:DBFellowship:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.ControlledBy Player.IsRemembered | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBGain | SpellDescription$ Fellowship — Choose a creature you control. Elrond's controller gains control of it, and it gains "This creature can't attack its owner."
+SVar:DBGain:DB$ GainControl | Defined$ Remembered | NewController$ You | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Duration$ Permanent | staticAbilities$ STCantAtkOwner | SubAbility$ DBCleanup
+SVar:STCantAtkOwner:Mode$ CantAttack | ValidCard$ Card.Self | Target$ Player.CardOwner | Description$ This creature can't attack its owner.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBAid:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Aid — Put a +1/+1 counter on each creature Elrond's controller controls.
+Oracle:Secret council — When Elrond enters, each player secretly votes for fellowship or aid, then those votes are revealed. For each fellowship vote, the voter chooses a creature they control. You gain control of each creature chosen this way, and they gain "This creature can't attack its owner." Then for each aid vote, put a +1/+1 counter on each creature you control.

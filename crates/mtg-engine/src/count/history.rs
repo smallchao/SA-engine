@@ -34,6 +34,8 @@ pub struct CntState {
     /// 本回合永久物牌进了谁的坟场
     descended: Vec<PlayerId>,
     cast_game: BTreeMap<PlayerId, u32>,
+    /// 本局某牌手施放过的同名咒语次数
+    cast_named_game: BTreeMap<(PlayerId, String), u32>,
     /// 本局施放的、不是起始套牌里的咒语数
     cast_outside: BTreeMap<PlayerId, u32>,
     /// 本局获得过的生命
@@ -173,6 +175,8 @@ impl Game {
             Event::LifeChanged { player, delta, .. } if *delta > 0 => *self.cnt.life_game.entry(*player).or_insert(0) += delta,
             Event::SpellCast { player, card, .. } => {
                 *self.cnt.cast_game.entry(*player).or_insert(0) += 1;
+                let name = self.obj(*card).def.name.clone();
+                *self.cnt.cast_named_game.entry((*player, name)).or_insert(0) += 1;
                 if self.outside_starting_deck(*card, *player) {
                     *self.cnt.cast_outside.entry(*player).or_insert(0) += 1;
                 }
@@ -563,6 +567,7 @@ impl Game {
             Cnt::Flips => self.cnt.flips.iter().filter(|p| **p == you).count() as i32,
             Cnt::Descended => self.cnt.descended.iter().filter(|p| **p == you).count() as i32,
             Cnt::CastThisGame => self.cnt.cast_game.get(&you).copied().unwrap_or(0) as i32,
+            Cnt::CastSameNameThisGame => self.cnt.cast_named_game.get(&(you, self.obj(source).def.name.clone())).copied().unwrap_or(0) as i32,
             Cnt::CastOutsideDeck => self.cnt.cast_outside.get(&you).copied().unwrap_or(0) as i32,
             Cnt::LifeGainedGame => self.cnt.life_game.get(&you).copied().unwrap_or(0),
             Cnt::StartingDeckSize => self.starting_deck_size(you),

@@ -1,0 +1,15 @@
+Name:Grothama, All-Devouring
+ManaCost:3 G G
+Types:Legendary Creature Wurm
+PT:10/8
+S:Mode$ Continuous | Affected$ Creature.Other | AddTrigger$ TrigFight | Description$ Other creatures have "Whenever this creature attacks, you may have it fight Grothama, All-Devouring."
+SVar:TrigFight:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ DBFight | TriggerDescription$ Whenever this creature attacks, you may have it fight Grothama, All-Devouring.
+SVar:DBFight:DB$ DealDamage | DamageSource$ Self | Defined$ OriginalHost | NumDmg$ PowSelf | SubAbility$ DBFightBack
+SVar:DBFightBack:DB$ DealDamage | DamageSource$ OriginalHost | Defined$ Self | NumDmg$ PowHost
+SVar:PowSelf:Count$CardPower
+SVar:PowHost:OriginalHost$CardPower
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Grothama leaves the battlefield, each player draws cards equal to the amount of damage dealt to Grothama this turn by sources they controlled.
+SVar:TrigDraw:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDrawPlayer
+SVar:DBDrawPlayer:DB$ Draw | Defined$ Remembered | NumCards$ X
+SVar:X:TriggeredCard$TotalDamageThisTurn Card.ControlledBy Player.IsRemembered
+Oracle:Other creatures have "Whenever this creature attacks, you may have it fight Grothama, All-Devouring."\nWhen Grothama leaves the battlefield, each player draws cards equal to the amount of damage dealt to Grothama this turn by sources they controlled.

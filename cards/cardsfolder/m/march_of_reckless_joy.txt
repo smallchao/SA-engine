@@ -1,0 +1,13 @@
+Name:March of Reckless Joy
+ManaCost:X R
+Types:Instant
+S:Mode$ RaiseCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Cost$ ExileFromHand<Exiled/Card.Red> | Description$ As an additional cost to cast this spell, you may exile any number of red cards from your hand. This spell costs {2} less to cast for each card exiled this way.
+S:Mode$ ReduceCost | ValidCard$ Card.Self | EffectZone$ All | Type$ Spell | Amount$ TwiceExiled | Relative$ True | Description$ This spell costs {2} less to cast for each card exiled this way.
+A:SP$ Dig | Announce$ Exiled | DigNum$ X | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Exile the top X cards of your library. You may play up to two of those cards until the end of your next turn.
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayLimit$ 2 | EffectZone$ Command
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$xPaid
+SVar:Exiled:Number$0
+SVar:TwiceExiled:Number$0/Plus.Exiled/Twice
+Oracle:As an additional cost to cast this spell, you may exile any number of red cards from your hand. This spell costs {2} less to cast for each card exiled this way.\nExile the top X cards of your library. You may play up to two of those cards until the end of your next turn.

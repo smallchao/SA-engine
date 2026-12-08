@@ -1,0 +1,38 @@
+Name:Call to Arms
+ManaCost:1 W
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBChooseColor | Description$ As this enchantment enters, choose a color and an opponent.
+SVar:DBChooseColor:DB$ ChooseColor | Defined$ You | SubAbility$ DBChooseOpp
+SVar:DBChooseOpp:DB$ ChoosePlayer | Choices$ Opponent | SubAbility$ DBNoteW
+SVar:DBNoteW:DB$ Pump | NoteNumber$ 1 | ConditionChosenColor$ White | SubAbility$ DBNoteU
+SVar:DBNoteU:DB$ Pump | NoteNumber$ 2 | ConditionChosenColor$ Blue | SubAbility$ DBNoteB
+SVar:DBNoteB:DB$ Pump | NoteNumber$ 3 | ConditionChosenColor$ Black | SubAbility$ DBNoteR
+SVar:DBNoteR:DB$ Pump | NoteNumber$ 4 | ConditionChosenColor$ Red | SubAbility$ DBNoteG
+SVar:DBNoteG:DB$ Pump | NoteNumber$ 5 | ConditionChosenColor$ Green
+SVar:ColorIdx:Count$NotedNumber
+SVar:ChosenCnt:Count$Valid Permanent.nonToken+ChosenColor+ControlledBy Player.ChosenPlayer
+SVar:CW:Count$Valid Permanent.nonToken+White+ControlledBy Player.ChosenPlayer
+SVar:CU:Count$Valid Permanent.nonToken+Blue+ControlledBy Player.ChosenPlayer
+SVar:CB:Count$Valid Permanent.nonToken+Black+ControlledBy Player.ChosenPlayer
+SVar:CR:Count$Valid Permanent.nonToken+Red+ControlledBy Player.ChosenPlayer
+SVar:CG:Count$Valid Permanent.nonToken+Green+ControlledBy Player.ChosenPlayer
+SVar:UB:SVar$CU/LimitMin.CB
+SVar:RG:SVar$CR/LimitMin.CG
+SVar:MaxNotW:SVar$UB/LimitMin.RG
+SVar:WB:SVar$CW/LimitMin.CB
+SVar:MaxNotU:SVar$WB/LimitMin.RG
+SVar:WU:SVar$CW/LimitMin.CU
+SVar:MaxNotB:SVar$WU/LimitMin.RG
+SVar:WG:SVar$CW/LimitMin.CG
+SVar:MaxNotR:SVar$UB/LimitMin.WG
+SVar:WR:SVar$CW/LimitMin.CR
+SVar:MaxNotG:SVar$UB/LimitMin.WR
+SVar:Other4:Count$Compare ColorIdx EQ4.MaxNotR.MaxNotG
+SVar:Other3:Count$Compare ColorIdx EQ3.MaxNotB.Other4
+SVar:Other2:Count$Compare ColorIdx EQ2.MaxNotU.Other3
+SVar:OtherMax:Count$Compare ColorIdx EQ1.MaxNotW.Other2
+SVar:Diff:SVar$ChosenCnt/Minus.OtherMax
+S:Mode$ Continuous | Affected$ Creature.White | AddPower$ 1 | AddToughness$ 1 | CheckSVar$ Diff | SVarCompare$ GE1 | Description$ White creatures get +1/+1 as long as the chosen color is the most common color among nontoken permanents the chosen player controls but isn't tied for most common.
+T:Mode$ Always | TriggerZones$ Battlefield | CheckSVar$ Diff | SVarCompare$ LE0 | Execute$ DBSac | TriggerDescription$ When the chosen color isn't the most common color among nontoken permanents the chosen player controls or is tied for most common, sacrifice this enchantment.
+SVar:DBSac:DB$ Sacrifice | Defined$ Self
+Oracle:As this enchantment enters, choose a color and an opponent.\nWhite creatures get +1/+1 as long as the chosen color is the most common color among nontoken permanents the chosen player controls but isn't tied for most common.\nWhen the chosen color isn't the most common color among nontoken permanents the chosen player controls or is tied for most common, sacrifice this enchantment.

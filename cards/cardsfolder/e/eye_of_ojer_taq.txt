@@ -1,0 +1,18 @@
+Name:Eye of Ojer Taq
+ManaCost:3
+Types:Artifact
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+K:Craft:6 ExileCtrlOrGrave<2/Card.Other+withSharedCardType/two cards that share a card type>
+AlternateMode:DoubleFaced
+Oracle:{T}: Add one mana of any color.\nCraft with two that share a card type {6} ({6}, Exile this artifact, Exile the two from among other permanents you control and/or cards from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+ALTERNATE
+Name:Apex Observatory
+ManaCost:no cost
+Types:Artifact
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+K:ETBReplacement:Other:DBChooseType
+SVar:DBChooseType:DB$ ChooseType | Defined$ You | Type$ Shared | TypesFromDefined$ ExiledWithSource | SpellDescription$ As it enters, choose a card type shared among two exiled cards used to craft it.
+A:AB$ Effect | Cost$ T | Duration$ EndOfTurn | StaticAbilities$ STFree | SpellDescription$ The next spell you cast this turn of the chosen type can be cast without paying its mana cost.
+SVar:STFree:Mode$ Continuous | Affected$ Card.ChosenType+nonLand | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | MayPlayLimit$ 1 | Description$ The next spell you cast this turn of the chosen type can be cast without paying its mana cost.
+Oracle:This artifact enters tapped. As it enters, choose a card type shared among two exiled cards used to craft it.\n{T}: The next spell you cast this turn of the chosen type can be cast without paying its mana cost.

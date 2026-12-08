@@ -1,0 +1,13 @@
+Name:Delina, Wild Mage
+ManaCost:3 R
+Types:Legendary Creature Elf Shaman
+PT:3/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ Whenever Delina attacks, choose target creature you control, then roll a d20.
+SVar:TrigRoll:DB$ RollDice | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Sides$ 20 | ResultSVar$ Roll | SubAbility$ DBCopy1
+SVar:DBCopy1:DB$ CopyPermanent | Defined$ Targeted | NonLegendary$ True | TokenTapped$ True | TokenAttacking$ True | AddTriggers$ TrigExile | SubAbility$ DBRepeat
+SVar:TrigExile:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | Execute$ DBExileSelf | TriggerDescription$ At end of combat, exile this token.
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile
+SVar:DBRepeat:DB$ Repeat | Optional$ True | ConditionCheckSVar$ Roll | ConditionSVarCompare$ GE15 | RepeatSubAbility$ DBRollAgain | RepeatCheckSVar$ Roll | RepeatSVarCompare$ GE15
+SVar:DBRollAgain:DB$ RollDice | Sides$ 20 | ResultSVar$ Roll | SubAbility$ DBCopy2
+SVar:DBCopy2:DB$ CopyPermanent | Defined$ Targeted | NonLegendary$ True | TokenTapped$ True | TokenAttacking$ True | AddTriggers$ TrigExile
+Oracle:Whenever Delina attacks, choose target creature you control, then roll a d20.\n1—14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has "At end of combat, exile this token."\n15—20 | Create one of those tokens. You may roll again.

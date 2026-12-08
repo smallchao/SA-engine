@@ -1,0 +1,8 @@
+Name:Joint Assault
+ManaCost:G
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumAtt$ +2 | NumDef$ +2 | SubAbility$ DBPaired | SpellDescription$ Target creature gets +2/+2 until end of turn. If it's paired with a creature, that creature also gets +2/+2 until end of turn.
+SVar:DBPaired:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STGrant
+SVar:STGrant:Mode$ Continuous | Affected$ Card.IsRemembered | AddStaticAbility$ STPair
+SVar:STPair:Mode$ Continuous | Affected$ Creature.PairedWith | AddPower$ 2 | AddToughness$ 2
+Oracle:Target creature gets +2/+2 until end of turn. If it's paired with a creature, that creature also gets +2/+2 until end of turn.

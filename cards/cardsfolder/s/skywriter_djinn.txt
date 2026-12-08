@@ -1,0 +1,11 @@
+Name:Skywriter Djinn
+ManaCost:3 U
+Types:Creature Djinn
+PT:3/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ Domain — When this creature enters, conjure a random card from Skywriter Djinn's spellbook into your hand. Then if you have fewer cards in hand than the number of basic land types among lands you control, repeat this process.
+SVar:TrigConjure:DB$ Repeat | RepeatSubAbility$ DBConjure | RepeatCheckSVar$ H | RepeatSVarCompare$ LTX
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | Spellbook$ Befuddle,Bury in Books,Choking Tethers,Contentious Plan,Flood of Recollection,Ghostform,Hampering Snare,Hard Evidence,Keep Safe,Majestic Metamorphosis,See the Truth,Startle,Stifle,Suit Up,Teferi's Time Twist | AtRandom$ True | Zone$ Hand
+SVar:H:Count$ValidHand Card.YouOwn
+SVar:X:Count$Domain
+Oracle:Flying\nDomain — When this creature enters, conjure a random card from Skywriter Djinn's spellbook into your hand. Then if you have fewer cards in hand than the number of basic land types among lands you control, repeat this process.

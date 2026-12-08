@@ -1,0 +1,7 @@
+Name:Opal Titan
+ManaCost:2 W W
+Types:Enchantment
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | IsPresent$ Card.Self+Enchantment | Execute$ TrigAnimate | TriggerDescription$ When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 4/4 Giant creature with protection from each of that spell's colors.
+SVar:TrigAnimate:DB$ Pump | Defined$ Self | RememberObjects$ TriggeredCard | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Power$ 4 | Toughness$ 4 | Types$ Creature,Giant | Keywords$ Protection:Card.SharesColorWith Remembered:each of that spell's colors | Duration$ Permanent
+Oracle:When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 4/4 Giant creature with protection from each of that spell's colors.

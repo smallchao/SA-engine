@@ -1,0 +1,14 @@
+Name:Naya Soulbeast
+ManaCost:6 G G
+Types:Creature Beast
+PT:0/0
+T:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When you cast this spell, each player reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this way.
+SVar:TrigReveal:DB$ PeekAndReveal | Defined$ Player | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBNote
+SVar:DBNote:DB$ Pump | NoteNumber$ TotalMV | SubAbility$ DBCleanup
+SVar:TotalMV:Remembered$CardManaCost
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ DBCounters | ReplacementResult$ Updated | Description$ This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this way.
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$NotedNumber
+K:Trample
+Oracle:When you cast this spell, each player reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this way.\nTrample

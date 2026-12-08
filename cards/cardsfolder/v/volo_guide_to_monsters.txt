@@ -1,0 +1,9 @@
+Name:Volo, Guide to Monsters
+ManaCost:2 G U
+Types:Legendary Creature Human Wizard
+PT:3/2
+T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Shared | SVarCompare$ EQ0 | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell.
+SVar:Shared:Count$Valid Creature.YouCtrl+sharesCreatureTypeWith TriggeredCard/Plus.SharedGY
+SVar:SharedGY:Count$ValidGraveyard Creature.YouOwn+sharesCreatureTypeWith TriggeredCard
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility
+Oracle:Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)

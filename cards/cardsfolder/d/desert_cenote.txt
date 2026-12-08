@@ -1,0 +1,11 @@
+Name:Desert Cenote
+ManaCost:no cost
+Types:Land Desert
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | CheckSVar$ Start | SVarCompare$ EQ1 | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ If you were the starting player, this land enters tapped.
+SVar:Start:Count$StartingPlayer.1.0
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+K:ETBReplacement:Other:DBChooseColor
+SVar:DBChooseColor:DB$ ChooseColor | Defined$ You | TwoColors$ True | UpTo$ True | ColorsFrom$ ValidHand Card.YouOwn | SpellDescription$ As this land enters, choose up to two colors from among cards in your hand.
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mana | Cost$ T | Produced$ Chosen | SpellDescription$ Add one mana of a chosen color.
+Oracle:If you were the starting player, this land enters tapped.\nAs this land enters, choose up to two colors from among cards in your hand.\n{T}: Add {C}.\n{T}: Add one mana of a chosen color.

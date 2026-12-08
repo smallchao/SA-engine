@@ -1,0 +1,10 @@
+Name:Waste Management
+ManaCost:2 B
+Types:Instant
+K:Kicker:3 B
+A:SP$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TargetsWithSameController$ True | RememberChanged$ True | Condition$ NotKicked | SubAbility$ DBKicked | SpellDescription$ Exile up to two target cards from a single graveyard. If this spell was kicked, instead exile target player's graveyard. Create a 2/2 black Rogue creature token for each creature card exiled this way.
+SVar:DBKicked:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ 1 | ChangeType$ Card.TargetedPlayerOwn | RememberChanged$ True | Condition$ Kicked | SubAbility$ DBTok
+SVar:DBTok:DB$ Token | TokenAmount$ X | TokenScript$ b_2_2_rogue | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:X:Count$ValidExile Creature.IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)\nExile up to two target cards from a single graveyard. If this spell was kicked, instead exile target player's graveyard. Create a 2/2 black Rogue creature token for each creature card exiled this way.

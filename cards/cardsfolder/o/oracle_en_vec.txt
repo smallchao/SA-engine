@@ -1,0 +1,13 @@
+Name:Oracle en-Vec
+ManaCost:1 W
+Types:Creature Human Wizard
+PT:1/1
+A:AB$ ChooseCard | Cost$ T | PlayerTurn$ True | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | Choices$ Creature.ControlledBy Targeted | MinAmount$ 0 | Amount$ 99 | RememberChosen$ True | SubAbility$ DBDelay | SpellDescription$ Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn. Activate only during your turn.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Untap | ValidPlayer$ Targeted | Execute$ DBTurnEffect | RememberObjects$ Remembered
+SVar:DBTurnEffect:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STMust,STCant | Triggers$ TrigEnd | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STMust:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | EffectZone$ Command
+SVar:STCant:Mode$ CantAttack | ValidCard$ Creature.!IsRemembered | EffectZone$ Command
+SVar:TrigEnd:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Command | Execute$ DBDestroy
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Card.IsRemembered+!attackedThisTurn
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn. Activate only during your turn.

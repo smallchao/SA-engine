@@ -1,0 +1,12 @@
+Name:Vault 21: House Gambit
+ManaCost:1 R
+Types:Enchantment Saga
+K:Chapter:3:DB1,DB1,DB3
+SVar:DB1:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBDraw | SpellDescription$ Discard a card, then draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DB3:DB$ Reveal | Defined$ You | RevealValid$ Card.nonLand | AnyNumber$ True | NumCards$ 5 | RememberRevealed$ True | SubAbility$ DBEach | SpellDescription$ Reveal up to five nonland cards from your hand. For each of those cards that has the same mana value as another card revealed this way, create a Treasure token.
+SVar:DBEach:DB$ RepeatEach | DefinedCards$ Remembered | UseImprinted$ True | RepeatSubAbility$ DBMatch | SubAbility$ DBCleanup
+SVar:DBMatch:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionCheckSVar$ MatchCount | ConditionSVarCompare$ GE2
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:MatchCount:Count$ValidHand Card.IsRemembered+SharesCMCWith Imprinted
+Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Discard a card, then draw a card.\nIII — Reveal up to five nonland cards from your hand. For each of those cards that has the same mana value as another card revealed this way, create a Treasure token.

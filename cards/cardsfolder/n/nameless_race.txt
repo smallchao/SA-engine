@@ -1,0 +1,15 @@
+Name:Nameless Race
+ManaCost:3 B
+Types:Creature
+PT:*/*
+K:Trample
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ DBChoose | ReplacementResult$ Updated | Description$ As this creature enters, pay any amount of life. The amount you pay can't be more than the total number of white nontoken permanents your opponents control plus the total number of white cards in their graveyards.
+SVar:DBChoose:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ MaxPay | SubAbility$ DBPay
+SVar:MaxPay:Count$Valid Permanent.White+nonToken+OppCtrl/Plus.WhiteGrave
+SVar:WhiteGrave:Count$ValidGraveyard Card.White+OppOwn
+SVar:DBPay:DB$ LoseLife | Defined$ You | LifeAmount$ ChosenNum | SubAbility$ DBNote
+SVar:ChosenNum:Count$ChosenNumber
+SVar:DBNote:DB$ Pump | NoteNumber$ ChosenNum
+S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Nameless Race's power and toughness are each equal to the life paid as it entered.
+SVar:X:Count$NotedNumber
+Oracle:Trample\nAs this creature enters, pay any amount of life. The amount you pay can't be more than the total number of white nontoken permanents your opponents control plus the total number of white cards in their graveyards.\nNameless Race's power and toughness are each equal to the life paid as it entered.

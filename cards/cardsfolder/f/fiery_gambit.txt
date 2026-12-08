@@ -1,0 +1,16 @@
+Name:Fiery Gambit
+ManaCost:2 R
+Types:Sorcery
+A:SP$ FlipCoin | ValidTgts$ Creature | TgtPrompt$ Select target creature | WinSubAbility$ DBWin1 | SpellDescription$ Flip a coin until you lose a flip or choose to stop flipping. If you lose a flip, Fiery Gambit has no effect. If you win one or more flips, Fiery Gambit deals 3 damage to target creature. If you win two or more flips, Fiery Gambit deals 6 damage to each opponent. If you win three or more flips, draw nine cards and untap all lands you control.
+SVar:DBWin1:DB$ GenericChoice | Defined$ You | Choices$ DBStop1,DBFlip2
+SVar:DBStop1:DB$ DealDamage | Defined$ Targeted | NumDmg$ 3 | SpellDescription$ Stop flipping. Fiery Gambit deals 3 damage to target creature.
+SVar:DBFlip2:DB$ FlipCoin | WinSubAbility$ DBWin2 | SpellDescription$ Flip again.
+SVar:DBWin2:DB$ GenericChoice | Defined$ You | Choices$ DBStop2,DBFlip3
+SVar:DBStop2:DB$ DealDamage | Defined$ Targeted | NumDmg$ 3 | SubAbility$ DBStop2Opp | SpellDescription$ Stop flipping. Fiery Gambit deals 3 damage to target creature and 6 damage to each opponent.
+SVar:DBStop2Opp:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 6
+SVar:DBFlip3:DB$ FlipCoin | WinSubAbility$ DBWin3 | SpellDescription$ Flip again.
+SVar:DBWin3:DB$ DealDamage | Defined$ Targeted | NumDmg$ 3 | SubAbility$ DBWin3Opp
+SVar:DBWin3Opp:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 6 | SubAbility$ DBWin3Draw
+SVar:DBWin3Draw:DB$ Draw | Defined$ You | NumCards$ 9 | SubAbility$ DBWin3Untap
+SVar:DBWin3Untap:DB$ UntapAll | ValidCards$ Land.YouCtrl
+Oracle:Flip a coin until you lose a flip or choose to stop flipping. If you lose a flip, Fiery Gambit has no effect. If you win one or more flips, Fiery Gambit deals 3 damage to target creature. If you win two or more flips, Fiery Gambit deals 6 damage to each opponent. If you win three or more flips, draw nine cards and untap all lands you control.

@@ -1,0 +1,9 @@
+Name:Balduvian Warlord
+ManaCost:3 R
+Types:Creature Human Barbarian
+PT:3/2
+A:AB$ RemoveFromCombat | Cost$ T | ValidTgts$ Creature.blocking | TgtPrompt$ Select target blocking creature | UnblockCreaturesBlockedOnlyBy$ Targeted | ActivationPhases$ Declare Blockers | SubAbility$ DBChoose | SpellDescription$ Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks an attacking creature of your choice. Activate only during the declare blockers step.
+SVar:DBChoose:DB$ ChooseCard | Choices$ Creature.attacking | RememberChosen$ True | SubAbility$ DBBlock
+SVar:DBBlock:DB$ Block | DefinedAttacker$ Remembered | DefinedBlocker$ Targeted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks an attacking creature of your choice. Activate only during the declare blockers step.

@@ -1,0 +1,20 @@
+Name:Equipoise
+ManaCost:2 W
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLand | TriggerDescription$ At the beginning of your upkeep, for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out. Repeat this process for artifacts and creatures.
+SVar:TrigLand:DB$ ChooseCard | ValidTgts$ Player | TgtPrompt$ Select target player | Choices$ Land.ControlledBy Targeted | ChoiceZone$ Battlefield | Amount$ LandDiff | RememberChosen$ True | ConditionCheckSVar$ LandDiff | ConditionSVarCompare$ GE1 | SubAbility$ DBPhaseLand
+SVar:DBPhaseLand:DB$ Phases | Defined$ Remembered | SubAbility$ DBCleanup1
+SVar:DBCleanup1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBArt
+SVar:DBArt:DB$ ChooseCard | Choices$ Artifact.ControlledBy Targeted | ChoiceZone$ Battlefield | Amount$ ArtDiff | RememberChosen$ True | ConditionCheckSVar$ ArtDiff | ConditionSVarCompare$ GE1 | SubAbility$ DBPhaseArt
+SVar:DBPhaseArt:DB$ Phases | Defined$ Remembered | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBCre
+SVar:DBCre:DB$ ChooseCard | Choices$ Creature.ControlledBy Targeted | ChoiceZone$ Battlefield | Amount$ CreDiff | RememberChosen$ True | ConditionCheckSVar$ CreDiff | ConditionSVarCompare$ GE1 | SubAbility$ DBPhaseCre
+SVar:DBPhaseCre:DB$ Phases | Defined$ Remembered | SubAbility$ DBCleanup3
+SVar:DBCleanup3:DB$ Cleanup | ClearRemembered$ True
+SVar:LandDiff:Count$Valid Land.ControlledBy Targeted/Minus.MyLands
+SVar:MyLands:Count$Valid Land.YouCtrl
+SVar:ArtDiff:Count$Valid Artifact.ControlledBy Targeted/Minus.MyArts
+SVar:MyArts:Count$Valid Artifact.YouCtrl
+SVar:CreDiff:Count$Valid Creature.ControlledBy Targeted/Minus.MyCres
+SVar:MyCres:Count$Valid Creature.YouCtrl
+Oracle:At the beginning of your upkeep, for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out. Repeat this process for artifacts and creatures. (While they're phased out, they're treated as though they don't exist. They phase in before that player untaps during their next untap step.)

@@ -1,0 +1,16 @@
+Name:Takklemaggot
+ManaCost:2 B B
+Types:Enchantment Aura
+K:Enchant:Creature
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ EnchantedController | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, put a -0/-1 counter on that creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Enchanted | CounterType$ M0M1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigDied | TriggerDescription$ When enchanted creature dies, that creature's controller chooses a creature that this card could enchant. If the player does, return this card to the battlefield under your control attached to that creature. If they don't, return this card to the battlefield under your control as a non-Aura enchantment. It loses "enchant creature" and gains "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."
+SVar:TrigDied:DB$ ChooseCard | Defined$ TriggeredCardController | Choices$ Creature | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True | SubAbility$ DBReturnAttach
+SVar:DBReturnAttach:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ Remembered | ConditionDefined$ Remembered | ConditionPresent$ Creature | SubAbility$ DBReturnNonAura
+SVar:DBReturnNonAura:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ EQ0 | StaticEffect$ STNonAura | SubAbility$ DBImprintPlayer
+SVar:DBImprintPlayer:DB$ Pump | Defined$ You | ImprintCards$ TriggeredCardController | ConditionDefined$ Remembered | ConditionPresent$ Creature | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:STNonAura:Mode$ Continuous | Affected$ Card.Self | RemoveType$ Aura | RemoveAllAbilities$ True | AddTrigger$ TrigPlayerDmg | Description$ This enchantment is a non-Aura enchantment, loses enchant creature, and has "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."
+SVar:TrigPlayerDmg:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.IsImprinted | TriggerZones$ Battlefield | Execute$ DBPlayerDmg | TriggerDescription$ At the beginning of that player's upkeep, this enchantment deals 1 damage to that player.
+SVar:DBPlayerDmg:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, put a -0/-1 counter on that creature.\nWhen enchanted creature dies, that creature's controller chooses a creature that this card could enchant. If the player does, return this card to the battlefield under your control attached to that creature. If they don't, return this card to the battlefield under your control as a non-Aura enchantment. It loses "enchant creature" and gains "At the beginning of that player's upkeep, this enchantment deals 1 damage to that player."

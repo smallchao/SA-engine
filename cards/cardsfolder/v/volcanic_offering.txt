@@ -1,0 +1,8 @@
+Name:Volcanic Offering
+ManaCost:4 R
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Land.nonBasic+YouDontCtrl | TgtPrompt$ Select target nonbasic land you don't control | SubAbility$ DBDestroy2 | SpellDescription$ Destroy target nonbasic land you don't control and target nonbasic land of an opponent's choice you don't control. Volcanic Offering deals 7 damage to target creature you don't control and 7 damage to target creature of an opponent's choice you don't control.
+SVar:DBDestroy2:DB$ Destroy | ValidTgts$ Land.nonBasic+YouDontCtrl | TargetingPlayer$ Player.Opponent | TgtPrompt$ Select target nonbasic land | SubAbility$ DBDmg1
+SVar:DBDmg1:DB$ DealDamage | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | NumDmg$ 7 | SubAbility$ DBDmg2
+SVar:DBDmg2:DB$ DealDamage | ValidTgts$ Creature.YouDontCtrl | TargetingPlayer$ Player.Opponent | TgtPrompt$ Select target creature | NumDmg$ 7
+Oracle:Destroy target nonbasic land you don't control and target nonbasic land of an opponent's choice you don't control.\nVolcanic Offering deals 7 damage to target creature you don't control and 7 damage to target creature of an opponent's choice you don't control.

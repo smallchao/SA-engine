@@ -1,0 +1,9 @@
+Name:Dragonweave Tapestry
+ManaCost:4
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigConjure | TriggerDescription$ When this artifact enters, conjure Dragonweave Tapestry's spellbook into your library twice, then shuffle.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Names$ Purging Stormbrood,Twinmaw Stormbrood,Runescale Stormbrood,Disruptive Stormbrood,Whirlwing Stormbrood | Amount$ 2 | Zone$ Library
+T:Mode$ SpellCast | ValidCard$ Dragon,Omen | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever you cast a Dragon or Omen spell, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+Oracle:When this artifact enters, conjure Dragonweave Tapestry's spellbook into your library twice, then shuffle.\nWhenever you cast a Dragon or Omen spell, draw a card.\n{T}: Add one mana of any color.

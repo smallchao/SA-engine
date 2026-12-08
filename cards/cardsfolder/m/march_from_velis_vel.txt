@@ -1,0 +1,8 @@
+Name:March from Velis Vel
+ManaCost:2 U
+Types:Sorcery
+A:SP$ ChooseType | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Type$ Nonbasic Land | SubAbility$ DBRepeat | SpellDescription$ Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature you control until end of turn and gains haste until end of turn.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Land.YouCtrl+ChosenType | RepeatSubAbility$ DBClone
+SVar:DBClone:DB$ Clone | Defined$ Targeted | CloneTarget$ Remembered | AddKeywords$ Haste | Duration$ EndOfTurn
+K:Flashback:4 U
+Oracle:Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature you control until end of turn and gains haste until end of turn.\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)

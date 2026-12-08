@@ -1,0 +1,8 @@
+Name:Eureka
+ManaCost:2 G G
+Types:Sorcery
+A:SP$ Repeat | RepeatSubAbility$ DBRound | RepeatDefined$ Remembered | RepeatPresent$ Card | RepeatCompare$ GE1 | SpellDescription$ Starting with you, each player may put a permanent card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.
+SVar:DBRound:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPut
+SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Permanent.OwnedBy Player.IsRemembered | ChangeNum$ 1 | Chooser$ Remembered | Optional$ True | RememberChanged$ True
+Oracle:Starting with you, each player may put a permanent card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.

@@ -1,0 +1,12 @@
+Name:Priority Boarding
+ManaCost:2 R
+Types:Enchantment
+T:Mode$ RolledDie | ValidPlayer$ You | TriggerZones$ Battlefield | OptionalDecider$ You | ActivationLimit$ 1 | Execute$ TrigReveal | TriggerDescription$ Whenever you roll a die, you may reveal the top card of your library. Do this only once each turn. Whenever you reveal a card with mana value less than the result this way, you may exile it. If you do, you may play it this turn.
+SVar:TrigReveal:DB$ Reveal | Defined$ You | RevealDefined$ TopOfLibrary | RememberRevealed$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Exile | ConditionCheckSVar$ Y | ConditionSVarCompare$ LTX | Optional$ True | RememberChanged$ True | SubAbility$ DBMayPlay
+SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | Duration$ EndOfTurn | SubAbility$ DBCleanup
+SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ You may play that card this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:TriggerCount$Result
+SVar:Y:Remembered$CardManaCost
+Oracle:Whenever you roll a die, you may reveal the top card of your library. Do this only once each turn. Whenever you reveal a card with mana value less than the result this way, you may exile it. If you do, you may play it this turn.

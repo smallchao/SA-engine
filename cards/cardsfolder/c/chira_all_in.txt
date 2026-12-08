@@ -1,0 +1,12 @@
+Name:Chira, All In
+ManaCost:3 R
+Types:Legendary Creature Human Rogue
+PT:3/3
+T:Mode$ DiscardedAll | ValidPlayer$ You | Random$ True | TriggerZones$ Battlefield | Execute$ TrigChira | TriggerDescription$ Whenever you discard one or more cards at random, select one or more targets at random, choose one or more modes at random, flip one or more coins, or roll one or more dice, put a +1/+1 counter on Chira and create a tapped Treasure token.
+T:Mode$ BecomesTargetOnce | ValidSource$ SpellAbility.YouCtrl | Random$ True | TriggerZones$ Battlefield | Execute$ TrigChira | Secondary$ True
+T:Mode$ FacesDilemma | ValidPlayer$ You | Random$ True | TriggerZones$ Battlefield | Execute$ TrigChira | Secondary$ True
+T:Mode$ FlippedCoinOnce | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChira | Secondary$ True
+T:Mode$ RolledDieOnce | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChira | Secondary$ True
+SVar:TrigChira:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+Oracle:Whenever you discard one or more cards at random, select one or more targets at random, choose one or more modes at random, flip one or more coins, or roll one or more dice, put a +1/+1 counter on Chira and create a tapped Treasure token.

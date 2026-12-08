@@ -1,0 +1,11 @@
+Name:Cruel Alliance
+ManaCost:2 B
+Types:Sorcery
+K:Teamwork:2
+A:SP$ ChangeZone | ValidTgts$ Creature.cmcLE3 | TargetMin$ NotTW | TargetMax$ NotTW | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ TW | ConditionSVarCompare$ EQ0 | SubAbility$ DBExileTW | SpellDescription$ Exile target creature with mana value 3 or less. If this spell was cast using teamwork, instead exile target creature and you gain 3 life.
+SVar:DBExileTW:DB$ ChangeZone | ValidTgts$ Creature | TargetMin$ TW | TargetMax$ TW | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ TW | ConditionSVarCompare$ GE1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 3 | ConditionCheckSVar$ TW | ConditionSVarCompare$ GE1
+SVar:TW:Count$ValidSelf Card.Teamwork
+SVar:One:Number$1
+SVar:NotTW:SVar$One/Minus.TW
+Oracle:Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)\nExile target creature with mana value 3 or less. If this spell was cast using teamwork, instead exile target creature and you gain 3 life.

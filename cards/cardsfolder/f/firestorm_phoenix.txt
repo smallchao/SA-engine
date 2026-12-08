@@ -1,0 +1,11 @@
+Name:Firestorm Phoenix
+ManaCost:4 R R
+Types:Creature Phoenix
+PT:3/2
+K:Flying
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Card.Self | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBBounce | Description$ If this creature would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it.
+SVar:DBBounce:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Duration$ UntilYourNextTurn | RememberObjects$ Remembered | StaticAbilities$ STCantCast | SubAbility$ DBCleanup
+SVar:STCantCast:Mode$ CantBeCast | ValidCard$ Card.IsRemembered | Caster$ Player | EffectZone$ Command | Description$ That player can't play it.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nIf this creature would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it.

@@ -55,6 +55,8 @@ pub enum Cnt {
     Descended,
     /// 本局你施放过的咒语数
     CastThisGame,
+    /// 本局你施放过多少张与来源同名的咒语（`Count$YouCastSameNameThisGame`）
+    CastSameNameThisGame,
     /// 本局你施放过的、不是起始套牌里的咒语数（Actualize）
     CastOutsideDeck,
     /// 本局你获得过的生命
@@ -414,6 +416,7 @@ pub fn parse_count(rest: &str, op: Op, qty: &dyn Fn(&str) -> Result<Qty, Unsuppo
         "YouFlipThisTurn" => Some(Cnt::Flips),
         "YouDescendedThisTurn" => Some(Cnt::Descended),
         "YouCastThisGame" => Some(Cnt::CastThisGame),
+        "YouCastSameNameThisGame" => Some(Cnt::CastSameNameThisGame),
         "YouCastThisGameNotFromStartingDeck" => Some(Cnt::CastOutsideDeck),
         "LifeYouGainedThisGame" => Some(Cnt::LifeGainedGame),
         "YourStartingDeckSize" => Some(Cnt::StartingDeckSize),

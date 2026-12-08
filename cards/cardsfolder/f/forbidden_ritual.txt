@@ -1,0 +1,9 @@
+Name:Forbidden Ritual
+ManaCost:2 B B
+Types:Sorcery
+A:SP$ Repeat | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RepeatSubAbility$ DBSac | RepeatOptional$ True | SubAbility$ DBCleanup | SpellDescription$ Sacrifice a nontoken permanent. If you do, target opponent loses 2 life unless that player sacrifices a permanent of their choice or discards a card. You may repeat this process any number of times.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent.nonToken | RememberSacrificed$ True | SubAbility$ DBCheckSac
+SVar:DBCheckSac:DB$ Pump | Defined$ Self | RememberObjects$ Targeted | ForgetOtherRemembered$ True | ConditionPresent$ Card.IsRemembered | UnlessCost$ Discard<1/Card> | UnlessPayer$ Targeted | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 2 | ConditionPresent$ Player.IsRemembered | UnlessCost$ Sac<1/Permanent> | UnlessPayer$ Targeted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Sacrifice a nontoken permanent. If you do, target opponent loses 2 life unless that player sacrifices a permanent of their choice or discards a card. You may repeat this process any number of times.

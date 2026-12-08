@@ -1,0 +1,13 @@
+Name:Archangel of Strife
+ManaCost:5 W W
+Types:Creature Angel
+PT:6/6
+K:Flying
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBChoose | Description$ As this creature enters, each player chooses war or peace.
+SVar:DBChoose:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoice
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBWar,DBPeace
+SVar:DBWar:DB$ Effect | RememberObjects$ Remembered | Duration$ UntilHostLeavesPlay | StaticAbilities$ STWar | SpellDescription$ War — Creatures you control get +3/+0.
+SVar:DBPeace:DB$ Effect | RememberObjects$ Remembered | Duration$ UntilHostLeavesPlay | StaticAbilities$ STPeace | SpellDescription$ Peace — Creatures you control get +0/+3.
+SVar:STWar:Mode$ Continuous | Affected$ Creature.ControlledBy Player.IsRemembered | AddPower$ 3 | EffectZone$ Command | Description$ Creatures controlled by players who chose war get +3/+0.
+SVar:STPeace:Mode$ Continuous | Affected$ Creature.ControlledBy Player.IsRemembered | AddToughness$ 3 | EffectZone$ Command | Description$ Creatures controlled by players who chose peace get +0/+3.
+Oracle:Flying\nAs this creature enters, each player chooses war or peace.\nCreatures controlled by players who chose war get +3/+0.\nCreatures controlled by players who chose peace get +0/+3.

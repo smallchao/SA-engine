@@ -1,0 +1,12 @@
+Name:Collective Voyage
+ManaCost:G
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPay | SubAbility$ DBSearch | SpellDescription$ Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.
+SVar:DBPay:DB$ Pump | NoteNumber$ NewTotal | UnlessCost$ 1 | UnlessPayer$ Remembered | UnlessSwitched$ True | UnlessTimes$ Paid
+SVar:Paid:Number$0
+SVar:PrevTotal:Count$NotedNumber
+SVar:NewTotal:SVar$PrevTotal/Plus.Paid
+SVar:DBSearch:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBFind
+SVar:DBFind:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic | ChangeNum$ Total | Optional$ True
+SVar:Total:Count$NotedNumber
+Oracle:Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.

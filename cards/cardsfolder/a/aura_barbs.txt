@@ -1,0 +1,8 @@
+Name:Aura Barbs
+ManaCost:2 R
+Types:Instant Arcane
+A:SP$ RepeatEach | RepeatCards$ Enchantment | RepeatSubAbility$ DBDmgCtrl | SubAbility$ DBRepeatAura | SpellDescription$ Each enchantment deals 2 damage to its controller, then each Aura attached to a creature deals 2 damage to the creature it's attached to.
+SVar:DBDmgCtrl:DB$ DealDamage | DamageSource$ Remembered | Defined$ RememberedController | NumDmg$ 2
+SVar:DBRepeatAura:DB$ RepeatEach | RepeatCards$ Aura.Attached | RepeatSubAbility$ DBDmgHost
+SVar:DBDmgHost:DB$ DamageAll | DamageSource$ Remembered | ValidCards$ Creature.EnchantedBy Remembered | NumDmg$ 2
+Oracle:Each enchantment deals 2 damage to its controller, then each Aura attached to a creature deals 2 damage to the creature it's attached to.

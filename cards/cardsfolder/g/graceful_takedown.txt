@@ -1,0 +1,10 @@
+Name:Graceful Takedown
+ManaCost:1 G
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature you don't control | RememberObjects$ Targeted | SubAbility$ DBEnch | SpellDescription$ Any number of target enchanted creatures you control and up to one other target creature you control each deal damage equal to their power to target creature you don't control.
+SVar:DBEnch:DB$ DealDamage | ValidTgts$ Creature.YouCtrl+enchanted | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target enchanted creatures you control | DamageSource$ Targeted | Defined$ Remembered | NumDmg$ X | SubAbility$ DBOther
+SVar:DBOther:DB$ DealDamage | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target creature you control | DamageSource$ Targeted | Defined$ Remembered | NumDmg$ X | SubAbility$ DBCleanup
+SVar:X:Targeted$CardPower
+SVar:Y:Count$Valid Creature.YouCtrl+enchanted
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Any number of target enchanted creatures you control and up to one other target creature you control each deal damage equal to their power to target creature you don't control.

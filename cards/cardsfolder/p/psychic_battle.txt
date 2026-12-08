@@ -1,0 +1,11 @@
+Name:Psychic Battle
+ManaCost:3 U U
+Types:Enchantment
+T:Mode$ BecomesTargetOnce | ValidSource$ SpellAbility | ValidTarget$ Card,Player | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ Whenever a player chooses one or more targets, each player reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Psychic Battle.
+SVar:TrigReveal:DB$ Reveal | Defined$ Player | RevealDefined$ TopOfLibrary | RememberRevealed$ True | SubAbility$ DBPickWinner
+SVar:DBPickWinner:DB$ ChooseCard | Defined$ You | Choices$ Card.IsRemembered+cmcEQMaxCMC | ChoiceZone$ Library | Amount$ 1 | ConditionCheckSVar$ Winners | ConditionSVarCompare$ EQ1 | ForgetOtherRemembered$ True | RememberChosen$ True | SubAbility$ DBRetarget
+SVar:DBRetarget:DB$ ChangeTargets | Defined$ TriggeredSpellAbility | Chooser$ RememberedOwner | Optional$ True | ConditionCheckSVar$ Winners | ConditionSVarCompare$ EQ1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:MaxCMC:Remembered$GreatestCardManaCost
+SVar:Winners:Remembered$Valid Card.cmcEQMaxCMC
+Oracle:Whenever a player chooses one or more targets, each player reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Psychic Battle.

@@ -1,0 +1,23 @@
+Name:Arlinn Kord
+ManaCost:2 R G
+Types:Legendary Planeswalker Arlinn
+Loyalty:3
+A:AB$ Pump | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumAtt$ +2 | NumDef$ +2 | KW$ Vigilance & Haste | SpellDescription$ Until end of turn, up to one target creature gets +2/+2 and gains vigilance and haste.
+A:AB$ Token | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ g_2_2_wolf | TokenOwner$ You | SubAbility$ DBTransform | SpellDescription$ Create a 2/2 green Wolf creature token. Transform Arlinn Kord.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:[+1]: Until end of turn, up to one target creature gets +2/+2 and gains vigilance and haste.\n[0]: Create a 2/2 green Wolf creature token. Transform Arlinn Kord.
+ALTERNATE
+Name:Arlinn, Embraced by the Moon
+ManaCost:no cost
+Types:Legendary Planeswalker Arlinn
+Colors:red,green
+Loyalty:0
+A:AB$ PumpAll | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | NumDef$ +1 | KW$ Trample | SpellDescription$ Creatures you control get +1/+1 and gain trample until end of turn.
+A:AB$ DealDamage | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Any | NumDmg$ 3 | SubAbility$ DBTransform | SpellDescription$ Arlinn deals 3 damage to any target. Transform Arlinn.
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Arlinn, Embraced by the Moon | Duration$ Permanent | StaticAbilities$ STEmblem | SpellDescription$ You get an emblem with "Creatures you control have haste and '{T}: This creature deals damage equal to its power to any target.'"
+SVar:STEmblem:Mode$ Continuous | Affected$ Creature.YouCtrl | AddKeyword$ Haste | AddAbility$ ABPing | EffectZone$ Command | Description$ Creatures you control have haste and "{T}: This creature deals damage equal to its power to any target."
+SVar:ABPing:AB$ DealDamage | Cost$ T | ValidTgts$ Any | NumDmg$ X | SpellDescription$ This creature deals damage equal to its power to any target.
+SVar:X:Count$CardPower
+Oracle:[+1]: Creatures you control get +1/+1 and gain trample until end of turn.\n[−1]: Arlinn deals 3 damage to any target. Transform Arlinn.\n[−6]: You get an emblem with "Creatures you control have haste and '{T}: This creature deals damage equal to its power to any target.'"

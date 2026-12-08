@@ -1,0 +1,12 @@
+Name:Massimo, the Magician
+ManaCost:U R W
+Types:Legendary Creature Cat Wizard
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Massimo or another creature you control enters, exile up to one target instant or sorcery card with mana value 1 from your graveyard. If a card is exiled this way, that creature gains "Whenever this creature deals combat damage to a player, copy the exiled card. You may cast the copy without paying its mana cost."
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Instant.YouOwn+cmcEQ1,Sorcery.YouOwn+cmcEQ1 | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target instant or sorcery card with mana value 1 in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBGrant
+SVar:DBGrant:DB$ Animate | Defined$ TriggeredCard | Duration$ Permanent | ImprintCards$ Remembered | Triggers$ TrigDmg | ConditionCheckSVar$ ExiledCount | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:ExiledCount:Count$RememberedSize
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBCopy | TriggerDescription$ Whenever this creature deals combat damage to a player, copy the exiled card. You may cast the copy without paying its mana cost.
+SVar:DBCopy:DB$ Play | Defined$ Imprinted | CopyCard$ True | WithoutManaCost$ True | Optional$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever Massimo or another creature you control enters, exile up to one target instant or sorcery card with mana value 1 from your graveyard. If a card is exiled this way, that creature gains "Whenever this creature deals combat damage to a player, copy the exiled card. You may cast the copy without paying its mana cost."

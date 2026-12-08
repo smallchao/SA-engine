@@ -1,0 +1,26 @@
+Name:Grub, Storied Matriarch
+ManaCost:2 B
+Types:Legendary Creature Goblin Warlock
+PT:2/1
+K:Menace
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ Whenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand.
+T:Mode$ Transformed | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ Whenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Goblin.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Hand
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTransform | TriggerDescription$ At the beginning of your first main phase, you may pay {R}. If you do, transform Grub.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform | UnlessCost$ R | UnlessPayer$ You | UnlessSwitched$ True
+AlternateMode:DoubleFaced
+Oracle:Menace\nWhenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand.\nAt the beginning of your first main phase, you may pay {R}. If you do, transform Grub.
+ALTERNATE
+Name:Grub, Notorious Auntie
+ManaCost:no cost
+Types:Legendary Creature Goblin Warrior
+Colors:red
+PT:2/1
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlight | TriggerDescription$ Whenever Grub attacks, you may blight 1. If you do, create a tapped and attacking token that's a copy of the blighted creature, except it has "At the beginning of the end step, sacrifice this token."
+SVar:TrigBlight:DB$ CopyPermanent | Defined$ CounterPutCards | TokenTapped$ True | TokenAttacking$ True | AddTriggers$ TSacEnd | UnlessCost$ Blight<1> | UnlessPayer$ You | UnlessSwitched$ True
+SVar:TSacEnd:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ DBSacSelf | TriggerDescription$ At the beginning of the end step, sacrifice this token.
+SVar:DBSacSelf:DB$ Sacrifice | Defined$ Self
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTransformBack | TriggerDescription$ At the beginning of your first main phase, you may pay {B}. If you do, transform Grub.
+SVar:TrigTransformBack:DB$ SetState | Defined$ Self | Mode$ Transform | UnlessCost$ B | UnlessPayer$ You | UnlessSwitched$ True
+Oracle:Menace\nWhenever Grub attacks, you may blight 1. If you do, create a tapped and attacking token that's a copy of the blighted creature, except it has "At the beginning of the end step, sacrifice this token."\nAt the beginning of your first main phase, you may pay {B}. If you do, transform Grub.

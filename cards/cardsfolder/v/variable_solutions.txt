@@ -1,0 +1,14 @@
+Name:Variable Solutions
+ManaCost:X G
+Types:Sorcery
+A:SP$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DB1a | SpellDescription$ If X is 1, seek a basic land card and put it onto the battlefield tapped. If X is 2, each opponent sacrifices an artifact of their choice. If X is 3, conjure a random creature card with mana value X onto the battlefield. If X is 4 or more, you gain 2 life. Then do all of the above.
+SVar:DB1a:DB$ Seek | Type$ Land.Basic | RememberFound$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1 | SubAbility$ DB1b
+SVar:DB1b:DB$ Seek | Type$ Land.Basic | RememberFound$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DB1Put
+SVar:DB1Put:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | Tapped$ True | SubAbility$ DB1Clean
+SVar:DB1Clean:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DB2a
+SVar:DB2a:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Artifact | Amount$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | SubAbility$ DB2b
+SVar:DB2b:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Artifact | Amount$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4 | SubAbility$ DB3a
+SVar:DB3a:DB$ CopyPermanent | ValidSupportedCopy$ Creature.cmcEQX | RandomCopied$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ3 | SubAbility$ DB3b
+SVar:DB3b:DB$ CopyPermanent | ValidSupportedCopy$ Creature.cmcEQX | RandomCopied$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4
+SVar:X:Count$xPaid
+Oracle:If X is 1, seek a basic land card and put it onto the battlefield tapped.\nIf X is 2, each opponent sacrifices an artifact of their choice.\nIf X is 3, conjure a random creature card with mana value X onto the battlefield.\nIf X is 4 or more, you gain 2 life. Then do all of the above.

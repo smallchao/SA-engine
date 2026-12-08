@@ -1,0 +1,13 @@
+Name:Refraction Trap
+ManaCost:3 W
+Types:Instant Trap
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | Cost$ W | EffectZone$ All | CheckSVar$ X | SVarCompare$ GE1 | Description$ If an opponent cast a red instant or sorcery spell this turn, you may pay {W} rather than pay this spell's mana cost.
+SVar:X:Count$ThisTurnCast_Instant.Red+OppCtrl,Sorcery.Red+OppCtrl
+A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | SubAbility$ DBPrevent | SpellDescription$ Prevent the next 3 damage that a source of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, Refraction Trap deals that much damage to any target.
+SVar:DBPrevent:DB$ Effect | ValidTgts$ Any | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ You,Permanent.YouCtrl | PreventionEffect$ True | ReplaceWith$ DBReplace | Description$ Prevent the next 3 damage that source would deal to you and/or permanents you control this turn.
+SVar:DBReplace:DB$ ReplaceDamage | Amount$ 3 | DivideShield$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Imprinted | NumDmg$ Y
+SVar:Y:TriggerCount$DamageAmount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:If an opponent cast a red instant or sorcery spell this turn, you may pay {W} rather than pay this spell's mana cost.\nPrevent the next 3 damage that a source of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, Refraction Trap deals that much damage to any target.

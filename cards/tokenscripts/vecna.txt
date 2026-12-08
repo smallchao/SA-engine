@@ -1,0 +1,19 @@
+Name:Vecna
+ManaCost:no cost
+Colors:black
+Types:Legendary Creature Zombie God
+PT:8/8
+K:Indestructible
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ L | SVarCompare$ GE2 | Execute$ TrigZombie | TriggerDescription$ At the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.
+SVar:TrigZombie:DB$ Token | TokenAmount$ 1 | TokenScript$ b_2_2_zombie | TokenOwner$ You
+SVar:L:Count$LifeYouLostThisTurn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Vecna enters, you draw a card and you lose 2 life.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | LifeAmount$ 2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ At the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.
+SVar:TrigPay:DB$ Draw | NumCards$ 1 | UnlessCost$ 2 | UnlessPayer$ You | UnlessSwitched$ True | UnlessResolveSubs$ WhenPaid | SubAbility$ DBLoseP
+SVar:DBLoseP:DB$ LoseLife | LifeAmount$ 2
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ At the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.
+SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.EquippedBy,Creature.YouCtrl+namedVecna | NumAtt$ X | NumDef$ X
+SVar:X:Count$ValidHand Card.YouOwn
+Oracle:Indestructible\nAt the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.\nWhen Vecna enters, you draw a card and you lose 2 life.\nAt the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.\nAt the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.

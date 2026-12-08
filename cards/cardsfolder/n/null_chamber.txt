@@ -1,0 +1,10 @@
+Name:Null Chamber
+ManaCost:3 W
+Types:World Enchantment
+R:Event$ Moved | Destination$ Battlefield | ValidCard$ Card.Self | ReplaceWith$ DBNameYou | ReplacementResult$ Updated | Description$ As this enchantment enters, you and an opponent each choose a card name other than a basic land card name.
+SVar:DBNameYou:DB$ NameCard | Defined$ You | ValidCards$ Card.nonBasic | SubAbility$ DBChooseOpp
+SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | SubAbility$ DBNameOpp
+SVar:DBNameOpp:DB$ NameCard | Defined$ ChosenPlayer | ValidCards$ Card.nonBasic
+S:Mode$ CantBeCast | ValidCard$ Card.NamedCard | Description$ Spells with the chosen names can't be cast.
+S:Mode$ CantPlayLand | ValidCard$ Land.NamedCard | Description$ Lands with the chosen names can't be played.
+Oracle:As this enchantment enters, you and an opponent each choose a card name other than a basic land card name.\nSpells with the chosen names can't be cast and lands with the chosen names can't be played.

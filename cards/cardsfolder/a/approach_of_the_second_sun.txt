@@ -1,0 +1,11 @@
+Name:Approach of the Second Sun
+ManaCost:6 W
+Types:Sorcery
+A:SP$ Branch | BranchConditionSVar$ FromHand | BranchConditionSVarCompare$ GE1 | TrueSubAbility$ DBCheckCount | FalseSubAbility$ DBElse | SpellDescription$ If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.
+SVar:FromHand:Count$ValidStack Card.Self+wasCastFromYourHand
+SVar:DBCheckCount:DB$ Branch | BranchConditionSVar$ CastCount | BranchConditionSVarCompare$ GE2 | TrueSubAbility$ DBWin | FalseSubAbility$ DBElse
+SVar:DBWin:DB$ WinsGame | Defined$ You
+SVar:DBElse:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Library | LibraryPosition$ 6 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | LifeAmount$ 7
+SVar:CastCount:Count$YouCastSameNameThisGame
+Oracle:If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.

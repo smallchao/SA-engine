@@ -1,0 +1,13 @@
+Name:Magar of the Magic Strings
+ManaCost:1 B R
+Types:Legendary Creature Minotaur Performer
+PT:3/3
+A:AB$ ChangeZone | Cost$ 1 B R | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | FaceDown$ True | FaceDownSetType$ Creature | FaceDownPower$ 3 | FaceDownToughness$ 3 | RememberChanged$ True | SubAbility$ DBGrant | SpellDescription$ Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 3/3 creature with "Whenever this creature deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost" and "If this creature would leave the battlefield, exile it instead of putting it anywhere else."
+SVar:DBGrant:DB$ Animate | Defined$ Remembered | Duration$ Permanent | Triggers$ TrigDmg | SubAbility$ DBLeaveEff
+SVar:DBLeaveEff:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RepLeave | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ DBCopy | TriggerDescription$ Whenever this creature deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost.
+SVar:DBCopy:DB$ Play | Defined$ Self | CopyCard$ True | WithoutManaCost$ True | Optional$ True
+SVar:RepLeave:Event$ Moved | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | ActiveZones$ Command | ReplaceWith$ DBExile | Description$ If this creature would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 3/3 creature with "Whenever this creature deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost" and "If this creature would leave the battlefield, exile it instead of putting it anywhere else."

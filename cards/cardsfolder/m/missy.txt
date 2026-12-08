@@ -1,0 +1,13 @@
+Name:Missy
+ManaCost:3 U B R
+Types:Legendary Creature Time Lord Rogue
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+nonArtifact | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever another nonartifact creature dies, return it to the battlefield under your control face down and tapped. It's a 2/2 Cyberman artifact creature.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredCard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | Tapped$ True | FaceDown$ True | FaceDownSetType$ Artifact&Creature&Cyberman | FaceDownPower$ 2 | FaceDownToughness$ 2
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigVillain | TriggerDescription$ At the beginning of your end step, each opponent faces a villainous choice — Each artifact creature you control deals 1 damage to that opponent, or you draw a card and chaos ensues.
+SVar:TrigVillain:DB$ VillainousChoice | Defined$ Player.Opponent | Choices$ DBDmg,DBDrawChaos
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ X | SpellDescription$ Each artifact creature you control deals 1 damage to that opponent.
+SVar:X:Count$Valid Artifact.Creature+YouCtrl
+SVar:DBDrawChaos:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBChaos | SpellDescription$ You draw a card and chaos ensues.
+SVar:DBChaos:DB$ ChaosEnsues
+Oracle:Whenever another nonartifact creature dies, return it to the battlefield under your control face down and tapped. It's a 2/2 Cyberman artifact creature.\nAt the beginning of your end step, each opponent faces a villainous choice — Each artifact creature you control deals 1 damage to that opponent, or you draw a card and chaos ensues.

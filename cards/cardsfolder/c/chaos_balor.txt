@@ -1,0 +1,17 @@
+Name:Chaos Balor
+ManaCost:3 R R
+Types:Creature Demon
+PT:4/5
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever this creature attacks or dies, choose two. Each mode must target a different player.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever this creature attacks or dies, choose two. Each mode must target a different player.
+SVar:TrigCharm:DB$ Charm | CharmNum$ 2 | Choices$ DBMode1,DBMode2,DBMode3
+SVar:DBMode1:DB$ Discard | ValidTgts$ Player | TargetUnique$ True | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBSeek | SpellDescription$ Target player discards all the cards in their hand, then seeks that many nonland cards.
+SVar:DBSeek:DB$ Seek | Defined$ Targeted | Type$ Card.nonLand | Num$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBMode2:DB$ DealDamage | ValidTgts$ Player | TargetUnique$ True | NumDmg$ 2 | SubAbility$ DBTreasure | SpellDescription$ This creature deals 2 damage to target player and they create two Treasure tokens.
+SVar:DBTreasure:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ Targeted
+SVar:DBMode3:DB$ DamageAll | ValidTgts$ Player | TargetUnique$ True | ValidCards$ Creature.TargetedPlayerCtrl | NumDmg$ 2 | SubAbility$ DBPerp | SpellDescription$ This creature deals 2 damage to each creature target player controls. Those creatures perpetually get +2/+0.
+SVar:DBPerp:DB$ PumpAll | ValidCards$ Creature.TargetedPlayerCtrl | NumAtt$ +2 | Duration$ Perpetual | PumpZone$ Battlefield
+Oracle:Flying\nWhenever this creature attacks or dies, choose two. Each mode must target a different player.\n• Target player discards all the cards in their hand, then seeks that many nonland cards.\n• This creature deals 2 damage to target player and they create two Treasure tokens.\n• This creature deals 2 damage to each creature target player controls. Those creatures perpetually get +2/+0.

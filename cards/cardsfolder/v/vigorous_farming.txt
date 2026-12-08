@@ -1,0 +1,10 @@
+Name:Vigorous Farming
+ManaCost:2 G
+Types:Enchantment
+R:Event$ Moved | ValidCard$ Land.YouCtrl | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBUntap | ActiveZones$ Battlefield | Description$ Lands you control enter untapped.
+SVar:ETBUntap:DB$ Untap | Defined$ ReplacedCard | ETB$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGrant | TriggerDescription$ At the beginning of your end step, the topmost land card in your library perpetually gains "Whenever this land is tapped for mana, add an additional {G}."
+SVar:TrigGrant:DB$ AnimateAll | ValidCards$ Card.TopLibrary_Land+YouOwn | Zone$ Library | Duration$ Perpetual | Triggers$ TrigAddG
+SVar:TrigAddG:Mode$ TapsForMana | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBMana | TriggerDescription$ Whenever this land is tapped for mana, add an additional {G}.
+SVar:DBMana:DB$ Mana | Produced$ G
+Oracle:Lands you control enter untapped.\nAt the beginning of your end step, the topmost land card in your library perpetually gains "Whenever this land is tapped for mana, add an additional {G}."

@@ -1,0 +1,13 @@
+Name:Crooked Scales
+ManaCost:4
+Types:Artifact
+A:AB$ Pump | Cost$ 4 T | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | RememberTargets$ True | SubAbility$ DBRepeat | SpellDescription$ Flip a coin. If you win the flip, destroy target creature an opponent controls. If you lose the flip, destroy target creature you control unless you pay {3} and repeat this process.
+SVar:DBRepeat:DB$ Repeat | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RepeatSubAbility$ DBFlip | RepeatCheckSVar$ KeepGoing | RepeatSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBFlip:DB$ Pump | NoteNumber$ 0 | SubAbility$ DBDoFlip
+SVar:DBDoFlip:DB$ FlipCoin | Flipper$ You | WinSubAbility$ DBWin | LoseSubAbility$ DBLose
+SVar:DBWin:DB$ Destroy | Defined$ Remembered
+SVar:DBLose:DB$ Pump | NoteNumber$ 1 | UnlessCost$ 3 | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBDestroyYours
+SVar:DBDestroyYours:DB$ Destroy | Defined$ Targeted | ConditionCheckSVar$ KeepGoing | ConditionSVarCompare$ EQ0
+SVar:KeepGoing:Count$NotedNumber
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{4}, {T}: Flip a coin. If you win the flip, destroy target creature an opponent controls. If you lose the flip, destroy target creature you control unless you pay {3} and repeat this process.

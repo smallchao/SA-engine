@@ -1,0 +1,12 @@
+Name:Sahir, Visitor in Darkness
+ManaCost:1 B B
+Types:Legendary Creature Human Wizard
+PT:3/3
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield,Command | Execute$ TrigDmg | TriggerDescription$ Eminence — At the beginning of your upkeep, Sahir deals 1 damage to you. This ability triggers only if Sahir is in the command zone or on the battlefield.
+SVar:TrigDmg:DB$ DealDamage | Defined$ You | NumDmg$ 1
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ You | DamageAmount$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a source you control deals exactly 1 damage to you and whenever a spell or ability you control causes you to lose exactly 1 life, put a +1/+1 counter on Sahir. If this is the second time this ability has resolved this turn, draw a card.
+T:Mode$ LifeLost | ValidPlayer$ You | ValidCause$ SpellAbility.YouCtrl | LifeAmount$ EQ1 | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a source you control deals exactly 1 damage to you and whenever a spell or ability you control causes you to lose exactly 1 life, put a +1/+1 counter on Sahir. If this is the second time this ability has resolved this turn, draw a card.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2
+SVar:X:Count$ResolvedThisTurn
+Oracle:Eminence — At the beginning of your upkeep, Sahir deals 1 damage to you. This ability triggers only if Sahir is in the command zone or on the battlefield.\nWhenever a source you control deals exactly 1 damage to you and whenever a spell or ability you control causes you to lose exactly 1 life, put a +1/+1 counter on Sahir. If this is the second time this ability has resolved this turn, draw a card.

@@ -1,0 +1,14 @@
+Name:Cass, Hand of Vengeance
+ManaCost:2 R W
+Types:Legendary Creature Human Ranger
+PT:4/3
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl+enchanted,Creature.YouCtrl+equipped | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever Cass or another creature you control dies, if it was enchanted or equipped, return any number of Aura cards that were attached to it from your graveyard to the battlefield attached to target creature, then attach any number of Equipment that were attached to it to that creature.
+SVar:TrigReturn:DB$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBAuras
+SVar:DBAuras:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Aura.YouOwn+AttachedTo TriggeredCard | ChangeNum$ AuraMax | Optional$ True | AttachedTo$ Targeted | SubAbility$ DBEquip
+SVar:AuraMax:Count$ValidGraveyard Aura.YouOwn+AttachedTo TriggeredCard
+SVar:DBEquip:DB$ ChooseCard | Choices$ Equipment.AttachedTo TriggeredCard | MinAmount$ 0 | Amount$ EqMax | RememberChosen$ True | SubAbility$ DBAttach
+SVar:EqMax:Count$Valid Equipment.AttachedTo TriggeredCard
+SVar:DBAttach:DB$ Attach | Object$ Remembered | Defined$ Targeted | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Vigilance\nWhenever Cass or another creature you control dies, if it was enchanted or equipped, return any number of Aura cards that were attached to it from your graveyard to the battlefield attached to target creature, then attach any number of Equipment that were attached to it to that creature.

@@ -1,0 +1,10 @@
+Name:Grim Reminder
+ManaCost:2 B
+Types:Instant
+A:SP$ ChangeZone | Origin$ Library | Destination$ Library | ChangeType$ Card.nonLand | ChangeNum$ 1 | Reveal$ True | Imprint$ True | SubAbility$ DBRep | SpellDescription$ Search your library for a nonland card and reveal it. Each opponent who cast a spell this turn with the same name as that card loses 6 life. Then shuffle.
+SVar:DBRep:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBLose | SubAbility$ DBCleanup
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 6 | ConditionCheckSVar$ CastSame | ConditionSVarCompare$ GE1
+SVar:CastSame:Count$ThisTurnCast_Card.ControlledBy Player.IsRemembered+sharesNameWith Imprinted
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+A:AB$ ChangeZone | Cost$ B B | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | Defined$ Self | PlayerTurn$ True | ActivationPhases$ Upkeep | SpellDescription$ Return this card from your graveyard to your hand. Activate only during your upkeep.
+Oracle:Search your library for a nonland card and reveal it. Each opponent who cast a spell this turn with the same name as that card loses 6 life. Then shuffle.\n{B}{B}: Return this card from your graveyard to your hand. Activate only during your upkeep.

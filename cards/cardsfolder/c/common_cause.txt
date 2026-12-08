@@ -1,0 +1,14 @@
+Name:Common Cause
+ManaCost:2 W
+Types:Enchantment
+S:Mode$ Continuous | Affected$ Creature.nonArtifact | AddPower$ 2 | AddToughness$ 2 | CheckSVar$ MinMissing | SVarCompare$ EQ0 | Description$ Nonartifact creatures get +2/+2 as long as they all share a color.
+SVar:NoW:Count$Valid Creature.nonArtifact+!White
+SVar:NoU:Count$Valid Creature.nonArtifact+!Blue
+SVar:NoB:Count$Valid Creature.nonArtifact+!Black
+SVar:NoR:Count$Valid Creature.nonArtifact+!Red
+SVar:NoG:Count$Valid Creature.nonArtifact+!Green
+SVar:M1:SVar$NoW/LimitMax.NoU
+SVar:M2:SVar$M1/LimitMax.NoB
+SVar:M3:SVar$M2/LimitMax.NoR
+SVar:MinMissing:SVar$M3/LimitMax.NoG
+Oracle:Nonartifact creatures get +2/+2 as long as they all share a color.
