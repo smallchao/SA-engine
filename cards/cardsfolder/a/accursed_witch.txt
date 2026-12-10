@@ -4,7 +4,7 @@ Types:Creature Human Shaman
 PT:4/2
 S:Mode$ ReduceCost | ValidCard$ Card | Type$ Spell | Activator$ Opponent | ValidTarget$ Card.Self | Amount$ 1 | Description$ Spells your opponents cast that target this creature cost {1} less to cast.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield transformed under your control attached to target opponent.
-SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ You | AttachedTo$ Targeted | ValidTgts$ Opponent
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ You | AttachedToPlayer$ Targeted | ValidTgts$ Opponent
 AlternateMode:DoubleFaced
 Oracle:Spells your opponents cast that target this creature cost {1} less to cast.\nWhen this creature dies, return it to the battlefield transformed under your control attached to target opponent.
 ALTERNATE
@@ -15,6 +15,6 @@ Colors:black
 K:Enchant:Player
 S:Mode$ ReduceCost | ValidCard$ Card | Type$ Spell | Activator$ You | ValidTarget$ Player.EnchantedBy | Amount$ 1 | Description$ Spells you cast that target enchanted player cost {1} less to cast.
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of enchanted player's upkeep, that player loses 1 life and you gain 1 life.
-SVar:TrigLose:DB$ LoseLife | Defined$ Enchanted | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:TrigLose:DB$ LoseLife | Defined$ EnchantedPlayer | LifeAmount$ 1 | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
 Oracle:Enchant player\nSpells you cast that target enchanted player cost {1} less to cast.\nAt the beginning of enchanted player's upkeep, that player loses 1 life and you gain 1 life.

@@ -2,7 +2,7 @@ Name:Vulpine Harvester
 ManaCost:3 W
 Types:Creature Phyrexian Fox
 PT:3/3
-T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Phyrexian | TriggerZones$ Battlefield | Execute$ TrigRet | TriggerDescription$ Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power.
+T:Mode$ AttackersDeclared | ValidAttackers$ Phyrexian.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigRet | TriggerDescription$ Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power.
 SVar:TrigRet:DB$ ChangeZone | ValidTgts$ Artifact.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target artifact card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | ConditionDefined$ Targeted | ConditionPresent$ Card.cmcLEX
-SVar:X:TriggeredAttackers$CardPower
+SVar:X:Count$Valid Phyrexian.YouCtrl+attacking$CardPower
 Oracle:Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power.

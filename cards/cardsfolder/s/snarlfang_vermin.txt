@@ -3,8 +3,8 @@ ManaCost:B
 Types:Creature Rat
 PT:2/1
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSuspect | TriggerDescription$ Whenever CARDNAME deals combat damage to a creature, if that creature is still on the battlefield, suspect that creature. It perpetually gains this ability.
-SVar:TrigSuspect:DB$ AlterAttribute | Defined$ TriggeredTarget | Attributes$ Suspected | Activate$ True | ConditionDefined$ TriggeredTarget | ConditionPresent$ Card.inZoneBattlefield | ConditionCompare$ GE1 | SubAbility$ DBGain
-SVar:DBGain:DB$ Animate | Defined$ Self | Triggers$ TrigDamaged | Duration$ Perpetual | ConditionDefined$ TriggeredTarget | ConditionPresent$ Card.inZoneBattlefield | ConditionCompare$ GE1
+SVar:TrigSuspect:DB$ AlterAttribute | Defined$ TriggeredTargetLKICopy | Attributes$ Suspected | Activate$ True | ConditionDefined$ TriggeredTargetLKICopy | ConditionPresent$ Card.inZoneBattlefield | SubAbility$ DBGain
+SVar:DBGain:DB$ Animate | Defined$ TriggeredTargetLKICopy | Triggers$ TrigDamaged | Duration$ Perpetual | ConditionDefined$ TriggeredTargetLKICopy | ConditionPresent$ Card.inZoneBattlefield
 SVar:TrigDamaged:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Creature | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSuspect | TriggerDescription$ Whenever CARDNAME deals combat damage to a creature, if that creature is still on the battlefield, suspect that creature. It perpetually gains this ability.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.IsSuspected+OppCtrl | TriggerZones$ Graveyard | Execute$ TrigLose | TriggerDescription$ Whenever a suspected creature an opponent controls dies while CARDNAME is in your graveyard, that opponent loses 1 life.
 SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredCardController | LifeAmount$ 1

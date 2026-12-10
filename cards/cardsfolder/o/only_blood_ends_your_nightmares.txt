@@ -1,10 +1,10 @@
 Name:Only Blood Ends Your Nightmares
 ManaCost:no cost
 Types:Scheme
-T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEach | TriggerDescription$ When you set this scheme in motion, each opponent sacrifices a creature of their choice. Then each opponent who didn't sacrifice a creature discards two cards.
-SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBSac
-SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Creature | Amount$ 1 | RememberSacrificed$ True | SubAbility$ DBDisc
-SVar:DBDisc:DB$ Discard | Defined$ Remembered | Mode$ TgtChoose | NumCards$ 2 | ConditionCheckSVar$ SacCnt | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigSacEach | TriggerDescription$ When you set this scheme in motion, each opponent sacrifices a creature of their choice. Then each opponent who didn't sacrifice a creature discards two cards.
+SVar:TrigSacEach:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | Amount$ 1 | RememberSacrificed$ True | SubAbility$ DBRepeat
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDisc | SubAbility$ DBCleanup
+SVar:DBDisc:DB$ Discard | Defined$ Player.IsRemembered | Mode$ TgtChoose | NumCards$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:SacCnt:Count$RememberedSize
+SVar:X:Remembered$Valid Card.RememberedPlayerCtrl
 Oracle:When you set this scheme in motion, each opponent sacrifices a creature of their choice. Then each opponent who didn't sacrifice a creature discards two cards.

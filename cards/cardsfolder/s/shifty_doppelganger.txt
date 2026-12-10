@@ -5,7 +5,7 @@ PT:1/1
 A:AB$ ChangeZone | Cost$ 3 U Exile<1/CARDNAME> | Hidden$ True | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature | ChangeNum$ 1 | Chooser$ You | RememberChanged$ True | SubAbility$ DBHaste | SpellDescription$ You may put a creature card from your hand onto the battlefield. If you do, that creature gains haste until end of turn. At the beginning of the next end step, sacrifice that creature. If you do, return this card to the battlefield.
 SVar:DBHaste:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBDelay
 SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ TrigSac | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup | TriggerDescription$ At the beginning of the next end step, sacrifice that creature. If you do, return this card to the battlefield.
-SVar:TrigSac:DB$ Sacrifice | Defined$ DelayTriggerRemembered | RememberSacrificed$ True | SubAbility$ DBReturn
+SVar:TrigSac:DB$ SacrificeAll | Defined$ DelayTriggerRemembered | RememberSacrificed$ True | SubAbility$ DBReturn
 SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:{3}{U}, Exile this creature: You may put a creature card from your hand onto the battlefield. If you do, that creature gains haste until end of turn. At the beginning of the next end step, sacrifice that creature. If you do, return this card to the battlefield.

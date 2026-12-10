@@ -3,13 +3,9 @@ ManaCost:2 G
 Types:Creature Dinosaur
 PT:3/3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When this creature enters, you may pay {G} up to three times. When you pay this cost one or more times, choose up to that many —
-SVar:TrigPay:DB$ Repeat | RepeatSubAbility$ DBPay | MaxRepeat$ 3 | RepeatOptional$ True | SubAbility$ DBImm
-SVar:DBPay:AB$ Effect | Cost$ G | RememberObjects$ Self
-SVar:DBImm:DB$ ImmediateTrigger | ConditionCheckSVar$ Paid | ConditionSVarCompare$ GE1 | Execute$ DBCharm | TriggerDescription$ When you pay this cost one or more times, choose up to that many — | SubAbility$ DBCleanup
-SVar:DBCharm:DB$ Charm | MinCharmNum$ 0 | CharmNum$ Paid | Choices$ DBDestroy,DBExile,DBGain
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ Mana<G\NumTimes> | Announce$ NumTimes | AnnounceMax$ 3 | ConditionCheckSVar$ NumTimes | RememberSVarAmount$ NumTimes | Execute$ DBCharm | TriggerDescription$ When you pay this cost one or more times, choose up to that many —
+SVar:DBCharm:DB$ Charm | MinCharmNum$ 0 | CharmNum$ Count$TriggerRememberAmount | Choices$ DBDestroy,DBExile,DBGain
 SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact,Enchantment | TgtPrompt$ Select target artifact or enchantment | SpellDescription$ Destroy target artifact or enchantment.
 SVar:DBExile:DB$ ChangeZoneAll | ValidTgts$ Player | TgtPrompt$ Select target player | ChangeType$ Card | Origin$ Graveyard | Destination$ Exile | SpellDescription$ Exile target player's graveyard.
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | SpellDescription$ You gain 4 life.
-SVar:Paid:Remembered$Amount
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When this creature enters, you may pay {G} up to three times. When you pay this cost one or more times, choose up to that many —\n• Destroy target artifact or enchantment.\n• Exile target player's graveyard.\n• You gain 4 life.

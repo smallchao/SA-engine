@@ -2,7 +2,7 @@ Name:Back for Seconds
 ManaCost:2 B
 Types:Sorcery
 K:Bargain
-A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | Origin$ Graveyard | Destination$ Hand | RememberChanged$ True | SubAbility$ DBPut | SpellDescription$ Return up to two target creature cards from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand.
-SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Creature.IsRemembered+cmcLE4 | ChangeNum$ 1 | Optional$ True | Condition$ Bargained | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Pump | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Choose up to two target creature cards in your graveyard | SubAbility$ DBCheat | SpellDescription$ Return up to two target creature cards from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand.
+SVar:DBCheat:DB$ ChangeZone | ChooseFromDefined$ Targeted.cmcLE4 | OptionalPrompt$ Do you want to put one of those creature cards with mana value 4 or less onto the battlefield instead of putting it into your hand? | Optional$ True | Origin$ Graveyard | Destination$ Battlefield | Hidden$ True | Condition$ Bargain | ChangeNum$ 1 | SubAbility$ DBChangeAll
+SVar:DBChangeAll:DB$ ChangeZone | Defined$ Targeted | Origin$ Graveyard | Destination$ Hand
 Oracle:Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nReturn up to two target creature cards from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand.

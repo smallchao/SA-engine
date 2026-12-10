@@ -2,7 +2,7 @@ Name:Recall
 ManaCost:X X U
 Types:Sorcery
 A:SP$ Discard | Defined$ You | NumCards$ X | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBReturn | SpellDescription$ Discard X cards, then return a card from your graveyard to your hand for each card discarded this way. Exile Recall.
-SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | ChangeNum$ Y | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Card.YouOwn | ChangeNum$ Y | Mandatory$ True | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
 SVar:X:Count$xPaid

@@ -1,7 +1,5 @@
 Name:Endless Detour
 ManaCost:G W U
 Types:Instant
-A:SP$ GenericChoice | ValidTgts$ Card.nonLand,Card | TgtZone$ Stack,Battlefield,Graveyard | TgtPrompt$ Select target spell, nonland permanent, or card in a graveyard | Defined$ TargetedOwner | Choices$ DBTop,DBBottom | SpellDescription$ The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library.
-SVar:DBTop:DB$ ChangeZone | Defined$ Targeted | Origin$ Stack,Battlefield,Graveyard | Destination$ Library | LibraryPosition$ 0 | SpellDescription$ Put it on top of your library.
-SVar:DBBottom:DB$ ChangeZone | Defined$ Targeted | Origin$ Stack,Battlefield,Graveyard | Destination$ Library | LibraryPosition$ -1 | SpellDescription$ Put it on the bottom of your library.
+A:SP$ ChangeZone | ValidTgts$ Card.inZoneStack,Permanent.nonLand,Card.inZoneGraveyard | TgtZone$ Battlefield,Stack,Graveyard | TgtPrompt$ Select target spell, nonland permanent, or card in a graveyard | AlternativeDecider$ TargetedOwner | Origin$ Battlefield,Stack,Graveyard | Destination$ Library | DestinationAlternative$ Library | LibraryPositionAlternative$ -1 | SpellDescription$ The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library.
 Oracle:The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the top or bottom of their library.

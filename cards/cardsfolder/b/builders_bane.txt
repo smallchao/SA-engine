@@ -1,10 +1,10 @@
 Name:Builder's Bane
 ManaCost:X X R
 Types:Sorcery
-A:SP$ Destroy | ValidTgts$ Artifact | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select X target artifacts | RememberDestroyed$ True | SubAbility$ DBRepeat | SpellDescription$ Destroy X target artifacts. Builder's Bane deals damage to each player equal to the number of artifacts they controlled that were put into a graveyard this way.
+A:SP$ Destroy | ValidTgts$ Artifact | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select X target artifacts | RememberLKI$ True | SubAbility$ DBRepeat | SpellDescription$ Destroy X target artifacts. Builder's Bane deals damage to each player equal to the number of artifacts they controlled that were put into a graveyard this way.
 SVar:X:Count$xPaid
 SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDmg | SubAbility$ DBCleanup
 SVar:DBDmg:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ Y
-SVar:Y:Count$ValidGraveyard Artifact.IsRemembered+ControlledBy RememberedPlayer
+SVar:Y:RememberedLKI$Valid Artifact.RememberedPlayerCtrl
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Destroy X target artifacts. Builder's Bane deals damage to each player equal to the number of artifacts they controlled that were put into a graveyard this way.

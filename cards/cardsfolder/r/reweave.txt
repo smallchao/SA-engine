@@ -2,8 +2,8 @@ Name:Reweave
 ManaCost:5 U
 Types:Instant Arcane
 K:Splice:Arcane:2 U U
-A:SP$ Sacrifice | ValidTgts$ Permanent | RememberSacrificed$ True | SubAbility$ DBDig | SpellDescription$ Target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle.
-SVar:DBDig:DB$ DigUntil | Defined$ TargetedController | Valid$ Permanent.sharesCardTypeWithOther RememberedLKI | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True | ConditionCheckSVar$ Sacd | ConditionSVarCompare$ GE1 | SubAbility$ DBClean
+A:SP$ SacrificeAll | Defined$ Targeted | ValidTgts$ Permanent | RememberSacrificed$ True | SubAbility$ DBDig | SpellDescription$ Target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle.
+SVar:DBDig:DB$ DigUntil | Defined$ RememberedController | Valid$ Permanent.sharesCardTypeWithOther RememberedLKI | FoundDestination$ Battlefield | RevealedDestination$ Library | Shuffle$ True | ConditionCheckSVar$ Sacd | ConditionSVarCompare$ GE1 | SubAbility$ DBClean
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
 SVar:Sacd:Count$RememberedSize
 Oracle:Target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle.\nSplice onto Arcane {2}{U}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)

@@ -1,10 +1,8 @@
 Name:Lim-Dûl's Hex
 ManaCost:1 B
 Types:Enchantment
-T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigEach | TriggerDescription$ At the beginning of your upkeep, for each player, this enchantment deals 1 damage to that player unless they pay {B} or {3}.
-SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoice
-SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBPayB,DBPay3,DBDmg
-SVar:DBPayB:AB$ BlankLine | Cost$ B | SpellDescription$ Pay {B}
-SVar:DBPay3:AB$ BlankLine | Cost$ 3 | SpellDescription$ Pay {3}
-SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ 1 | SpellDescription$ Take 1 damage
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of your upkeep, for each player, this enchantment deals 1 damage to that player unless they pay {B} or {3}.
+SVar:TrigChoose:DB$ GenericChoice | Defined$ Player | Choices$ DBPayB,DBPay3 | TempRemember$ Chooser
+SVar:DBPayB:DB$ DealDamage | Defined$ Remembered | NumDmg$ 1 | UnlessCost$ B | UnlessPayer$ Remembered | SpellDescription$ This enchantment deals 1 damage to you unless you pay {B}.
+SVar:DBPay3:DB$ DealDamage | Defined$ Remembered | NumDmg$ 1 | UnlessCost$ 3 | UnlessPayer$ Remembered | SpellDescription$ This enchantment deals 1 damage to you unless you pay {3}.
 Oracle:At the beginning of your upkeep, for each player, this enchantment deals 1 damage to that player unless they pay {B} or {3}.

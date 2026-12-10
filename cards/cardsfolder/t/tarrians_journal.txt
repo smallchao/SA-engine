@@ -10,9 +10,12 @@ Name:The Tomb of Aclazotz
 ManaCost:no cost
 Types:Legendary Land Cave
 A:AB$ Mana | Cost$ T | Produced$ B | SpellDescription$ Add {B}.
-A:AB$ Effect | Cost$ T | StaticAbilities$ STPlay | ReplacementEffects$ REFinal | SpellDescription$ You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.
-SVar:STPlay:Mode$ Continuous | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Command | Description$ You may cast a creature spell from your graveyard this turn.
-SVar:REFinal:Event$ Moved | ValidCard$ Creature.wasCastFromYourGraveyardByYou | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBFinality | Description$ If you cast a spell this way, that creature enters with a finality counter on it and is a Vampire in addition to its other types.
+A:AB$ Effect | Cost$ T | StaticAbilities$ STPlay | Triggers$ SpellCast | SpellDescription$ You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.
+SVar:STPlay:Mode$ Continuous | Affected$ Creature.nonLand+YouOwn | AffectedZone$ Graveyard | MayPlay$ True | MayPlayLimit$ 1 | EffectZone$ Command | Description$ You may cast a creature spell from your graveyard this turn.
+SVar:SpellCast:Mode$ SpellCast | Static$ True | ValidSA$ Spell.MayPlaySource | ValidActivatingPlayer$ You | OneOff$ True | TriggerZones$ Command | Execute$ ReplEffAddCounter | TriggerDescription$ If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.
+SVar:ReplEffAddCounter:DB$ Effect | ReplacementEffects$ REFinal | RememberObjects$ TriggeredCard
+SVar:REFinal:Event$ Moved | Origin$ Stack | Destination$ Battlefield | ValidCard$ Card.IsRemembered | ActiveZones$ Command | ReplaceWith$ DBFinality | ReplacementResult$ Updated | Description$ If you cast a spell this way, that creature enters with a finality counter on it and is a Vampire in addition to its other types.
 SVar:DBFinality:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ FINALITY | CounterNum$ 1 | SubAbility$ DBVampire
-SVar:DBVampire:DB$ Animate | Defined$ ReplacedCard | Types$ Vampire | Duration$ Permanent
+SVar:DBVampire:DB$ Animate | Defined$ ReplacedCard | Types$ Vampire | Duration$ Permanent | SubAbility$ DBExileSelf
+SVar:DBExileSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
 Oracle:(Transforms from Tarrian's Journal.)\n{T}: Add {B}.\n{T}: You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)

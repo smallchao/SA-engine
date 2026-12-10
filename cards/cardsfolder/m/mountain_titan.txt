@@ -2,7 +2,7 @@ Name:Mountain Titan
 ManaCost:2 B R
 Types:Creature Giant
 PT:2/2
-A:AB$ Effect | Cost$ 1 R R | Triggers$ TrigCast | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.
-SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Black | ValidActivatingPlayer$ You | Execute$ DBCounter | TriggerDescription$ Whenever you cast a black spell, put a +1/+1 counter on this creature.
-SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Effect | Cost$ 1 R R | Triggers$ TrigCast | RememberObjects$ Self | Duration$ UntilEndOfTurn | SpellDescription$ Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.Black | ValidActivatingPlayer$ You | Execute$ DBCounter | TriggerZones$ Command | TriggerDescription$ Whenever you cast a black spell, put a +1/+1 counter on this creature.
+SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 1
 Oracle:{1}{R}{R}: Until end of turn, whenever you cast a black spell, put a +1/+1 counter on this creature.

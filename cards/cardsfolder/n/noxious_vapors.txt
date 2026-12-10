@@ -8,6 +8,6 @@ SVar:DBBlue:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Blue+Owne
 SVar:DBBlack:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Black+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBRed
 SVar:DBRed:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Red+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBGreen
 SVar:DBGreen:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.Green+OwnedBy RememberedPlayer | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBDiscard
-SVar:DBDiscard:DB$ ChangeZoneAll | ChangeType$ Card.nonLand+!IsImprinted+OwnedBy RememberedPlayer | Origin$ Hand | Destination$ Graveyard
+SVar:DBDiscard:DB$ Discard | Mode$ Defined | Defined$ RememberedPlayer | DefinedCards$ ValidHand Card.nonLand+!IsImprinted+OwnedBy RememberedPlayer
 SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
 Oracle:Each player reveals their hand, chooses one card of each color from it, then discards all other nonland cards.

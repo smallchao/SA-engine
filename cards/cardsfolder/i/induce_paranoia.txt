@@ -1,8 +1,8 @@
 Name:Induce Paranoia
 ManaCost:2 U U
 Types:Instant
-A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | SubAbility$ DBMill | SpellDescription$ Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.
-SVar:DBMill:DB$ Mill | Defined$ TargetedController | NumCards$ X | ConditionCheckSVar$ B | ConditionSVarCompare$ GE1
-SVar:X:Targeted$CardManaCost
-SVar:B:Count$EachSpentToCast.B
+A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | RememberCounteredCMC$ True | SubAbility$ DBMill | SpellDescription$ Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.
+SVar:DBMill:DB$ Mill | Defined$ TargetedController | NumCards$ X | ConditionManaSpent$ B | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
 Oracle:Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.

@@ -2,8 +2,9 @@ Name:Flux
 ManaCost:2 U
 Types:Sorcery
 A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDiscard | SubAbility$ DBDraw | SpellDescription$ Each player discards any number of cards, then draws that many cards. Draw a card.
-SVar:DBDiscard:DB$ Discard | Defined$ Remembered | AnyNumber$ True | Mode$ TgtChoose | SubAbility$ DBDrawThat
-SVar:DBDrawThat:DB$ Draw | Defined$ Remembered | NumCards$ X
-SVar:X:Discarded$Amount
+SVar:DBDiscard:DB$ Discard | Defined$ Player.IsRemembered | AnyNumber$ True | Optional$ True | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDrawThat
+SVar:DBDrawThat:DB$ Draw | Defined$ Player.IsRemembered | NumCards$ X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
 Oracle:Each player discards any number of cards, then draws that many cards.\nDraw a card.

@@ -6,9 +6,10 @@ K:Flying
 K:Double Strike
 S:Mode$ Continuous | Affected$ You | AddKeyword$ Hexproof | Description$ You have hexproof.
 R:Event$ LifeReduced | ActiveZones$ Battlefield | ValidPlayer$ You | Result$ LE0 | ReplaceWith$ DBTransform | Description$ If your life total would be reduced to 0 or less, instead transform this creature and your life total becomes 3. Then if this creature didn't transform this way, you lose the game.
-SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | SubAbility$ DBLife
+SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform | RememberChanged$ True | SubAbility$ DBLife
 SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 3 | SubAbility$ DBLose
-SVar:DBLose:DB$ LosesGame | Defined$ You | ConditionDefined$ Self | ConditionPresent$ Card.withDoubleStrike | ConditionCompare$ GE1
+SVar:DBLose:DB$ LosesGame | Defined$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ NE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 AlternateMode:DoubleFaced
 Oracle:Flying, double strike\nYou have hexproof.\nIf your life total would be reduced to 0 or less, instead transform this creature and your life total becomes 3. Then if this creature didn't transform this way, you lose the game.
 ALTERNATE

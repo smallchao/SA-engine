@@ -3,8 +3,8 @@ ManaCost:4 G W U
 Types:Creature Avatar
 PT:5/7
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, destroy up to three other target nonland permanents. For each of those permanents, its controller creates a 3/3 white Angel creature token with flying.
-SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonLand+Other | TargetMin$ 0 | TargetMax$ 3 | RememberTargets$ True | SubAbility$ DBEach
-SVar:DBEach:DB$ RepeatEach | RepeatCards$ Remembered | Zone$ Battlefield,Graveyard,Exile | RepeatSubAbility$ DBAngel | SubAbility$ DBCleanup
-SVar:DBAngel:DB$ Token | TokenAmount$ 1 | TokenScript$ w_3_3_angel_flying | TokenOwner$ RememberedController
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonLand+Other | TargetMin$ 0 | TargetMax$ 3 | RememberLKI$ True | AlwaysRemember$ True | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | DefinedCards$ Remembered | UseImprinted$ True | RepeatSubAbility$ DBAngel | SubAbility$ DBCleanup
+SVar:DBAngel:DB$ Token | TokenAmount$ 1 | TokenScript$ w_3_3_angel_flying | TokenOwner$ ImprintedController
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When this creature enters, destroy up to three other target nonland permanents. For each of those permanents, its controller creates a 3/3 white Angel creature token with flying.

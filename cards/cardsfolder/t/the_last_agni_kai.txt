@@ -1,8 +1,8 @@
 Name:The Last Agni Kai
 ManaCost:1 R
 Types:Instant
-A:SP$ Fight | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {R}. Until end of turn, you don't lose unspent red mana as steps and phases end.
-SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | ExcessSVar$ Excess | SubAbility$ DBMana
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights target creature an opponent controls. If the creature the opponent controls is dealt excess damage this way, add that much {R}. Until end of turn, you don't lose unspent red mana as steps and phases end.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | ExcessSVar$ Excess | ExcessSVarCondition$ Creature.targetedBy+OppCtrl | SubAbility$ DBMana
 SVar:DBMana:DB$ Mana | Produced$ R | Amount$ Excess | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | StaticAbilities$ STUnspent
 SVar:STUnspent:Mode$ UnspentMana | ValidPlayer$ You | ManaType$ Red | EffectZone$ Command

@@ -2,7 +2,7 @@ Name:Emet-Selch of the Third Seat
 ManaCost:2 U B
 Types:Legendary Creature Elder Wizard
 PT:3/4
-S:Mode$ ReduceCost | ValidCard$ Card.inZoneGraveyard | Type$ Spell | Activator$ You | Amount$ 2 | Description$ Spells you cast from your graveyard cost {2} less to cast.
-T:Mode$ LifeLostAll | ValidPlayer$ Opponent | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigPlay | TriggerDescription$ Whenever one or more opponents lose life, you may cast target instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead. Do this only once each turn.
-SVar:TrigPlay:DB$ Play | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | Controller$ You | Optional$ True | ReplaceGraveyard$ Exile
+S:Mode$ ReduceCost | ValidCard$ Card.wasCastFromYourGraveyard | Type$ Spell | Activator$ You | Amount$ 2 | Description$ Spells you cast from your graveyard cost {2} less to cast.
+T:Mode$ LifeLostAll | ValidPlayer$ Opponent | TriggerZones$ Battlefield | OptionalDecider$ You | ResolvedLimit$ 1 | Execute$ TrigPlay | TriggerDescription$ Whenever one or more opponents lose life, you may cast target instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead. Do this only once each turn.
+SVar:TrigPlay:DB$ Play | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | ValidSA$ Spell | TgtZone$ Graveyard | TgtPrompt$ Select target instant or sorcery card in your graveyard | Controller$ You | Optional$ True | ReplaceGraveyard$ Exile
 Oracle:Spells you cast from your graveyard cost {2} less to cast.\nWhenever one or more opponents lose life, you may cast target instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it instead. Do this only once each turn.

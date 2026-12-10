@@ -4,9 +4,9 @@ Types:Legendary Creature Goblin Soldier
 PT:5/5
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When CARDNAME enters, you may sacrifice another creature. When you do, CARDNAME deals damage equal to that creature's power to another target creature. If excess damage was dealt this way, amass Goblins X, where X is that excess damage.
 SVar:TrigSac:DB$ Sacrifice | SacValid$ Creature.Other+YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDamage | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | RememberObjects$ Remembered | SubAbility$ DBCleanup
+SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigDamage | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | RememberObjects$ RememberedLKI | SubAbility$ DBCleanup
 SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | NumDmg$ X | ExcessSVar$ Excess | SubAbility$ DBAmass
 SVar:DBAmass:DB$ Amass | Type$ Goblin | Num$ Excess | ConditionCheckSVar$ Excess | ConditionSVarCompare$ GE1
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:RememberedLKI$CardPower
+SVar:X:DelayTriggerRememberedLKI$CardPower
 Oracle:When Bolg enters, you may sacrifice another creature. When you do, Bolg deals damage equal to that creature's power to another target creature. If excess damage was dealt this way, amass Goblins X, where X is that excess damage. (Put X +1/+1 counters on an Army you control. It's also a Goblin. If you don't control an Army, create a 0/0 black Goblin Army creature token first.)

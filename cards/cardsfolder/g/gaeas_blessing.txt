@@ -1,8 +1,11 @@
 Name:Gaea's Blessing
 ManaCost:1 G
 Types:Sorcery
-A:SP$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 3 | TargetsWithSameController$ True | TgtPrompt$ Select up to three target cards from a graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDraw | SpellDescription$ Target player shuffles up to three target cards from their graveyard into their library. Draw a card.
-SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+A:SP$ Pump | ValidTgts$ Player | TgtPrompt$ Select target player | RememberTargets$ True | IsCurse$ True | SubAbility$ DBChangeZone | SpellDescription$ Target player shuffles up to three target cards from their graveyard into their library. Draw a card.
+SVar:DBChangeZone:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetsWithDefinedController$ ParentTarget | TargetMin$ 0 | TargetMax$ 3 | TgtPrompt$ Select up to three target cards from that player's graveyard | Origin$ Graveyard | Destination$ Library | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ Remembered | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 T:Mode$ ChangesZone | Origin$ Library | Destination$ Graveyard | ValidCard$ Card.Self | TriggerZones$ Graveyard | Execute$ TrigShuffle | TriggerDescription$ When this card is put into your graveyard from your library, shuffle your graveyard into your library.
 SVar:TrigShuffle:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Graveyard | Destination$ Library | Shuffle$ True
 Oracle:Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library.

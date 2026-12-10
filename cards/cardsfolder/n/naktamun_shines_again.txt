@@ -2,7 +2,7 @@ Name:Naktamun Shines Again
 ManaCost:2 W
 Types:Enchantment Saga
 K:Chapter:3:DBPump,DBSeek,DBFly
-SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouOwn+cmcLE2 | PumpZone$ Battlefield,Hand,Graveyard,Library,Exile | NumAtt$ 1 | Duration$ Perpetual | SpellDescription$ All creature cards you own with mana value 2 or less perpetually get +1/+0.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouOwn+!token+cmcLE2 | PumpZone$ All | NumAtt$ 1 | Duration$ Perpetual | SpellDescription$ All creature cards you own with mana value 2 or less perpetually get +1/+0.
 SVar:DBSeek:DB$ Seek | Type$ Creature.cmcLE2 | RememberFound$ True | SubAbility$ DBPut | SpellDescription$ Seek a creature card with mana value 2 or less and put it onto the battlefield.
 SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

@@ -1,7 +1,9 @@
 Name:The Fall of Kroog
 ManaCost:4 R R
 Types:Sorcery
-A:SP$ DealDamage | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumDmg$ 3 | SubAbility$ DBDestroy | SpellDescription$ Choose target opponent. Destroy target land that player controls. The Fall of Kroog deals 3 damage to that player and 1 damage to each creature they control.
-SVar:DBDestroy:DB$ Destroy | ValidTgts$ Land.TargetedPlayerCtrl | TgtPrompt$ Select target land that player controls | SubAbility$ DBAll
-SVar:DBAll:DB$ DamageAll | ValidCards$ Creature.TargetedPlayerCtrl | NumDmg$ 1
+A:SP$ Pump | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | RememberTargets$ True | SubAbility$ DBDestroy | SpellDescription$ Choose target opponent. Destroy target land that player controls. The Fall of Kroog deals 3 damage to that player and 1 damage to each creature they control.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Land.TargetedPlayerCtrl | TgtPrompt$ Select target land that player controls | SubAbility$ DBDealDamage
+SVar:DBDealDamage:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ 3 | SubAbility$ DBAll
+SVar:DBAll:DB$ DamageAll | ValidCards$ Creature.TargetedPlayerCtrl | NumDmg$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Choose target opponent. Destroy target land that player controls. The Fall of Kroog deals 3 damage to that player and 1 damage to each creature they control.

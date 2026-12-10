@@ -1,9 +1,15 @@
 Name:Captain's Maneuver
 ManaCost:X R W
 Types:Instant
-A:SP$ Pump | ValidTgts$ Creature,Planeswalker,Player | TgtPrompt$ Select target creature, planeswalker, or player to redirect damage from | SubAbility$ DBEffect | SpellDescription$ The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.
-SVar:DBEffect:DB$ Effect | ValidTgts$ Creature,Planeswalker,Player | TargetUnique$ True | TgtPrompt$ Select another target creature, planeswalker, or player to redirect damage to | RememberObjects$ ParentTarget | ImprintCards$ Targeted | Duration$ EndOfTurn | ReplacementEffects$ RRedirect
-SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered,Player.IsRemembered | ReplaceWith$ DBSplit | Description$ The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.
-SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Imprinted | VarName$ X
+A:SP$ ChoosePlayer | ValidTgts$ Creature,Player,Planeswalker | Choices$ ThisTargetedPlayer | Defined$ You | SubAbility$ DBChooseCreature | StackDescription$ SpellDescription | SpellDescription$ The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.
+SVar:DBChooseCreature:DB$ ChooseCard | DefinedCards$ ParentTarget | Mandatory$ True | Defined$ You | SubAbility$ DBSetVarBefore
+SVar:DBSetVarBefore:DB$ StoreSVar | SVar$ Y | Type$ Calculate | Expression$ X | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ValidTgts$ Creature,Player,Planeswalker | TargetUnique$ True | TgtPrompt$ Select another target to redirect the damage to | ReplacementEffects$ ManeuverDamage | Triggers$ OutOfSight | RememberObjects$ ThisTargetedCard & ThisTargetedPlayer | SubAbility$ DBCleanup
+SVar:ManeuverDamage:Event$ DamageDone | ValidTarget$ Card.Creature+ChosenCard,Card.Planeswalker+ChosenCard,Player.Chosen | ReplaceWith$ ManeuverDmg | DamageTarget$ Remembered | Description$ The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.
+SVar:ManeuverDmg:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ Y
+SVar:OutOfSight:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.ChosenCard,Card.IsRemembered | Execute$ ExileEffect | Static$ True
+SVar:ExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True | ClearChosenPlayer$ True
 SVar:X:Count$xPaid
+SVar:Y:Number$0
 Oracle:The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead.

@@ -4,7 +4,7 @@ Types:Enchantment Aura
 K:Enchant:Creature
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCopy | TriggerDescription$ When this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature.
 SVar:TrigCopy:DB$ RepeatEach | RepeatCards$ Creature.YouCtrl+nonToken+!EnchantedBy | RepeatSubAbility$ DBCloneOne
-SVar:DBCloneOne:DB$ Clone | Defined$ Remembered | CloneTarget$ Enchanted
+SVar:DBCloneOne:DB$ Clone | Defined$ Enchanted | CloneTarget$ Remembered
 R:Event$ Moved | ValidCard$ Creature.YouCtrl+nonToken | Destination$ Battlefield | ActiveZones$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBClone | Description$ Nontoken creatures you control enter as a copy of enchanted creature.
-SVar:DBClone:DB$ Clone | Defined$ ReplacedCard | CloneTarget$ Enchanted
+SVar:DBClone:DB$ Clone | Defined$ Enchanted | CloneTarget$ ReplacedCard
 Oracle:Enchant creature\nWhen this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature.\nNontoken creatures you control enter as a copy of enchanted creature.

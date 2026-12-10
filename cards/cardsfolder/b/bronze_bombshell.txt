@@ -2,8 +2,8 @@ Name:Bronze Bombshell
 ManaCost:4
 Types:Artifact Creature Construct
 PT:4/1
-T:Mode$ ChangesController | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When a player other than this creature's owner controls it, that player sacrifices it. If the player does, this creature deals 7 damage to the player.
-SVar:TrigSac:DB$ Sacrifice | Defined$ Self | SacValid$ Self | RememberSacrificed$ True | SubAbility$ DBDmg
-SVar:DBDmg:DB$ DealDamage | Defined$ You | NumDmg$ 7 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+T:Mode$ Always | TriggerZones$ Battlefield | IsPresent$ Card.Self+OwnerDoesntControl | Execute$ TrigSac | TriggerDescription$ When a player other than this creature's owner controls it, that player sacrifices it. If the player does, this creature deals 7 damage to the player.
+SVar:TrigSac:DB$ SacrificeAll | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ RememberedController | NumDmg$ 7 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When a player other than this creature's owner controls it, that player sacrifices it. If the player does, this creature deals 7 damage to the player.

@@ -3,7 +3,7 @@ ManaCost:3 R
 Types:Legendary Creature Goblin Advisor
 PT:3/2
 T:Mode$ AttackerBlocked | ValidCard$ Goblin.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever another Goblin you control becomes blocked, sacrifice it. If you do, it deals 4 damage to each creature blocking it.
-SVar:TrigSac:DB$ Sacrifice | Defined$ TriggeredAttacker | RememberSacrificed$ True | SubAbility$ DBDmg
+SVar:TrigSac:DB$ SacrificeAll | Defined$ TriggeredAttacker | RememberSacrificed$ True | SubAbility$ DBDmg
 SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature.blockingTriggeredAttacker | NumDmg$ 4 | DamageSource$ TriggeredAttackerLKICopy | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 A:AB$ Token | Cost$ Sac<2/Mountain/Mountain> | TokenAmount$ 2 | TokenScript$ r_1_1_goblin | TokenOwner$ You | SpellDescription$ Create two 1/1 red Goblin creature tokens.

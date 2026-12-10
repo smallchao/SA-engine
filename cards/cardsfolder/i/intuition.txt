@@ -1,8 +1,9 @@
 Name:Intuition
 ManaCost:2 U
 Types:Instant
-A:SP$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 3 | RememberChanged$ True | SubAbility$ DBChoose | SpellDescription$ Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.
-SVar:DBChoose:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ Targeted | Choices$ Card.IsRemembered | ChoiceZone$ Hand | Amount$ 1 | Mandatory$ True | ForgetOtherRemembered$ True | SubAbility$ DBGrave
-SVar:DBGrave:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Hand | Destination$ Graveyard | SubAbility$ DBCleanup
+A:SP$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Origin$ Library | Destination$ Library | ChangeType$ Card | ChangeNum$ 3 | Mandatory$ True | RememberChanged$ True | Reveal$ True | Shuffle$ False | SubAbility$ DBChoose | SpellDescription$ Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Targeted | DefinedCards$ Remembered | Amount$ 1 | Mandatory$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Library | Destination$ Hand | SubAbility$ DBGrave
+SVar:DBGrave:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Graveyard | Shuffle$ True | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.

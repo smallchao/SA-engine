@@ -2,8 +2,8 @@ Name:Kaya, Spirits' Justice
 ManaCost:2 W B
 Types:Legendary Planeswalker Kaya
 Loyalty:3
-T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl,Creature.YouOwn | Origin$ Battlefield,Graveyard | Destination$ Exile | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigClone | TriggerDescription$ Whenever one or more creatures you control and/or creature cards in your graveyard are put into exile, you may choose a creature card from among them. Until end of turn, target token you control becomes a copy of it, except it has flying.
-SVar:TrigClone:DB$ Clone | ValidTgts$ Creature.token+YouCtrl | Choices$ Creature.TriggeredCards | ChoiceZone$ Exile | Duration$ UntilEndOfTurn | AddKeywords$ Flying
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouCtrl | Origin$ Battlefield,Graveyard | Destination$ Exile | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigClone | TriggerDescription$ Whenever one or more creatures you control and/or creature cards in your graveyard are put into exile, you may choose a creature card from among them. Until end of turn, target token you control becomes a copy of it, except it has flying.
+SVar:TrigClone:DB$ Clone | ValidTgts$ Permanent.token+YouCtrl | Choices$ Card.TriggeredCards+Creature | ChoiceZone$ Exile | Duration$ UntilEndOfTurn | AddKeywords$ Flying
 A:AB$ Surveil | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Amount$ 2 | SubAbility$ DBExile | SpellDescription$ Surveil 2, then exile a card from a graveyard.
 SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | Mandatory$ True
 A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ wb_1_1_spirit_flying | TokenOwner$ You | SpellDescription$ Create a 1/1 white and black Spirit creature token with flying.

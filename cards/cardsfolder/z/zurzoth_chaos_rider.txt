@@ -4,9 +4,7 @@ Types:Legendary Creature Devil
 PT:2/3
 T:Mode$ Drawn | ValidCard$ Card.OppCtrl | Number$ 1 | NotPlayerTurn$ True | TriggerZones$ Battlefield | Execute$ TrigDevil | TriggerDescription$ Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
 SVar:TrigDevil:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You
-T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Devil.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.
-SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscYou
-SVar:DBDiscYou:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ Random | SubAbility$ DBDrawOpp
-SVar:DBDrawOpp:DB$ Draw | Defined$ TriggeredDefendingPlayer | NumCards$ 1 | SubAbility$ DBDiscOpp
-SVar:DBDiscOpp:DB$ Discard | Defined$ TriggeredDefendingPlayer | NumCards$ 1 | Mode$ Random
+T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Devil.YouCtrl | AttackedTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.
+SVar:TrigDraw:DB$ Draw | Defined$ You & TriggeredAttackedTarget | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You & TriggeredAttackedTarget | NumCards$ 1 | Mode$ Random
 Oracle:Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."\nWhenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.

@@ -1,8 +1,7 @@
 Name:Combo Attack
 ManaCost:2 G
 Types:Sorcery
-A:SP$ Effect | ValidTgts$ Creature.YouCtrl | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target creatures you control | RememberObjects$ Targeted | SubAbility$ DBHit | SpellDescription$ Two target creatures your team controls each deal damage equal to their power to target creature.
-SVar:DBHit:DB$ EachDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | DefinedDamagers$ Remembered | NumDmg$ X | SubAbility$ DBCleanup
+A:SP$ Pump | ValidTgts$ Creature.YourTeamCtrl | TargetMin$ 2 | TargetMax$ 2 | TgtPrompt$ Select two target creatures your team controls | SubAbility$ DBHit | SpellDescription$ Two target creatures your team controls each deal damage equal to their power to target creature.
+SVar:DBHit:DB$ EachDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | DefinedDamagers$ ParentTarget | NumDmg$ X
 SVar:X:Count$CardPower
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Two target creatures your team controls each deal damage equal to their power to target creature.

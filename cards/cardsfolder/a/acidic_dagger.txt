@@ -3,7 +3,7 @@ ManaCost:4
 Types:Artifact
 A:AB$ Effect | Cost$ 4 T | ValidTgts$ Creature | RememberObjects$ Targeted | Triggers$ TDmg,TLeave | ActivationPhases$ Upkeep->Declare Attackers | SpellDescription$ Whenever target creature deals combat damage to a non-Wall creature this turn, destroy that non-Wall creature. When the targeted creature leaves the battlefield this turn, sacrifice this artifact. Activate only before blockers are declared.
 SVar:TDmg:Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Creature.nonWall | CombatDamage$ True | Execute$ TrigDestroy | TriggerDescription$ Whenever target creature deals combat damage to a non-Wall creature this turn, destroy that non-Wall creature.
-SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredTarget
-SVar:TLeave:Mode$ ChangesZone | Origin$ Battlefield | ValidCard$ Card.IsRemembered | Execute$ TrigSac | TriggerDescription$ When the targeted creature leaves the battlefield this turn, sacrifice this artifact.
-SVar:TrigSac:DB$ Sacrifice | Defined$ Self
+SVar:TrigDestroy:DB$ Destroy | Defined$ TriggeredTargetLKICopy
+SVar:TLeave:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | OneOff$ True | Execute$ TrigSac | TriggerDescription$ When the targeted creature leaves the battlefield this turn, sacrifice this artifact.
+SVar:TrigSac:DB$ SacrificeAll | Defined$ EffectSource
 Oracle:{4}, {T}: Whenever target creature deals combat damage to a non-Wall creature this turn, destroy that non-Wall creature. When the targeted creature leaves the battlefield this turn, sacrifice this artifact. Activate only before blockers are declared.

@@ -3,7 +3,8 @@ ManaCost:4 U
 Types:Creature Human Pirate
 PT:3/2
 K:Flying
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {3}.
-SVar:TrigSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Permanent | UnlessCost$ 3 | UnlessPayer$ Player.Opponent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ RepeatEachOpp | TriggerDescription$ When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {3}.
+SVar:RepeatEachOpp:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ TrigSac
+SVar:TrigSac:DB$ Sacrifice | Defined$ Remembered | SacValid$ Permanent | UnlessCost$ 3 | UnlessPayer$ Remembered
 S:Mode$ CantBlockBy | ValidAttacker$ Creature.withoutFlying | ValidBlocker$ Card.Self | Description$ This creature can block only creatures with flying.
 Oracle:Flying\nWhen this creature enters, each opponent sacrifices a permanent of their choice unless they pay {3}.\nThis creature can block only creatures with flying.

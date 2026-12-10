@@ -4,7 +4,7 @@ Types:Legendary Creature Human Scout
 PT:2/2
 T:Mode$ DamageDoneOnce | ValidSource$ Creature.Scout+YouCtrl,Creature.Pirate+YouCtrl,Creature.Rogue+YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever one or more Scouts, Pirates, and/or Rogues you control deal combat damage to a player, exile the top card of that player's library. You may cast it. If you don't, create a Treasure token.
 SVar:TrigExile:DB$ Dig | Defined$ TriggeredTarget | DigNum$ 1 | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBCast
-SVar:DBCast:DB$ Play | Defined$ Remembered | Optional$ True | RememberPlayed$ True | SubAbility$ DBTreasure
+SVar:DBCast:DB$ Play | Defined$ Remembered | ValidSA$ Spell | Optional$ True | RememberPlayed$ True | SubAbility$ DBTreasure
 SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Card.inZoneExile | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 T:Mode$ SpellCast | ValidCard$ Card.!YouOwn | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever you cast a spell you don't own, put a +1/+1 counter on each Scout, Pirate, and Rogue you control.

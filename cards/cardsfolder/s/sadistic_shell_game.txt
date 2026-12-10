@@ -1,8 +1,6 @@
 Name:Sadistic Shell Game
 ManaCost:4 B
 Types:Sorcery
-A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent,You | RepeatSubAbility$ DBChoose | SubAbility$ DBDestroy | SpellDescription$ Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.
-SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.OppCtrl | ChoiceZone$ Battlefield | Amount$ 1 | RememberChosen$ True
-SVar:DBDestroy:DB$ Destroy | Defined$ Remembered | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ ChooseCard | Choices$ Creature.YouDontCtrl | Reveal$ True | Defined$ Player | StartingWith$ Opponent | Mandatory$ True | ChoiceTitle$ Choose a creature to destroy | SubAbility$ DBDestroy | SpellDescription$ Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Card.ChosenCard
 Oracle:Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.

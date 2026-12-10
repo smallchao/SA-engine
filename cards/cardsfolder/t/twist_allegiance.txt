@@ -1,11 +1,9 @@
 Name:Twist Allegiance
 ManaCost:6 R
 Types:Sorcery
-A:SP$ RepeatEach | ValidTgts$ Opponent | RepeatCards$ Creature.YouCtrl | RepeatSubAbility$ DBImprint | SubAbility$ DBGainYou | SpellDescription$ You and target opponent each gain control of all creatures the other controls until end of turn. Untap those creatures. Those creatures gain haste until end of turn.
-SVar:DBImprint:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Battlefield | Imprint$ True
-SVar:DBGainYou:DB$ RepeatEach | RepeatCards$ Creature.TargetedPlayerCtrl | RepeatSubAbility$ DBStealOne | SubAbility$ DBGiveOpp
-SVar:DBStealOne:DB$ GainControl | Defined$ Remembered | NewController$ You | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
-SVar:DBGiveOpp:DB$ RepeatEach | DefinedCards$ Imprinted | RepeatSubAbility$ DBGiveOne | SubAbility$ DBCleanup
-SVar:DBGiveOne:DB$ GainControl | Defined$ Remembered | NewController$ Targeted | LoseControl$ EOT | Untap$ True | AddKWs$ Haste
-SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+A:SP$ GainControl | ValidTgts$ Opponent | AllValid$ Creature.TargetedPlayerCtrl | NewController$ You | LoseControl$ EOT | RememberControlled$ True | SubAbility$ DBGainCtrlOpp | SpellDescription$ You and target opponent each gain control of all creatures the other controls until end of turn. Untap those creatures. Those creatures gain haste until end of turn.
+SVar:DBGainCtrlOpp:DB$ GainControl | AllValid$ Creature.!IsRemembered+YouCtrl | NewController$ Targeted | LoseControl$ EOT | RememberControlled$ True | SubAbility$ DBUntapAll
+SVar:DBUntapAll:DB$ UntapAll | ValidCards$ Creature.IsRemembered | SubAbility$ DBPumpAll
+SVar:DBPumpAll:DB$ PumpAll | ValidCards$ Creature.IsRemembered | KW$ Haste | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:You and target opponent each gain control of all creatures the other controls until end of turn. Untap those creatures. Those creatures gain haste until end of turn.

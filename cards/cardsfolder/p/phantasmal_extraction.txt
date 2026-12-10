@@ -3,8 +3,8 @@ ManaCost:1 B
 Types:Sorcery
 S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | EffectZone$ All | CheckSVar$ NotStart | SVarCompare$ EQ1 | Description$ If you weren't the starting player, this spell costs {1} less to cast.
 SVar:NotStart:Count$StartingPlayer.0.1
-A:SP$ RevealHand | ValidTgts$ Opponent | SubAbility$ DBPick | SpellDescription$ Target opponent reveals each nonland card in their hand with mana value 4 or less. Choose a card revealed this way or a card in their graveyard. Exile that card.
-SVar:DBPick:DB$ ChooseCard | Defined$ You | Choices$ Card.nonLand+cmcLE4+OwnedBy Targeted+inZoneHand,Card.OwnedBy Targeted+inZoneGraveyard | Amount$ 1 | RememberChosen$ True | SubAbility$ DBExile
+A:SP$ RevealHand | ValidTgts$ Opponent | RevealType$ Card.nonLand+cmcLE4 | SubAbility$ DBPick | SpellDescription$ Target opponent reveals each nonland card in their hand with mana value 4 or less. Choose a card revealed this way or a card in their graveyard. Exile that card.
+SVar:DBPick:DB$ ChooseCard | Defined$ You | Mandatory$ True | ChoiceZone$ Hand,Graveyard | Choices$ Card.nonLand+cmcLE4+OwnedBy Targeted+inZoneHand,Card.OwnedBy Targeted+inZoneGraveyard | Amount$ 1 | RememberChosen$ True | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Origin$ Hand,Graveyard | Destination$ Exile | Defined$ Remembered | SubAbility$ DBClean
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
 Oracle:If you weren't the starting player, this spell costs {1} less to cast.\nTarget opponent reveals each nonland card in their hand with mana value 4 or less. Choose a card revealed this way or a card in their graveyard. Exile that card.

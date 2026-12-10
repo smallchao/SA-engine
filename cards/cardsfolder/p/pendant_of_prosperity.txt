@@ -3,7 +3,8 @@ ManaCost:3
 Types:Artifact
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Description$ This artifact enters under the control of an opponent of your choice.
 SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBEnter
-SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Battlefield | GainControl$ ChosenPlayer
+SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Battlefield | GainControl$ ChosenPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenPlayer$ True
 A:AB$ Draw | Cost$ 2 T | NumCards$ 1 | SubAbility$ DBPut | SpellDescription$ Draw a card, then you may put a land card from your hand onto the battlefield. This artifact's owner draws a card, then that player may put a land card from their hand onto the battlefield.
 SVar:DBPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ 1 | Hidden$ True | Optional$ True | SubAbility$ DBOwnerDraw
 SVar:DBOwnerDraw:DB$ Draw | Defined$ CardOwner | NumCards$ 1 | SubAbility$ DBOwnerPut

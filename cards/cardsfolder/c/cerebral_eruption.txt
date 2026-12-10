@@ -5,6 +5,6 @@ A:SP$ Dig | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ T
 SVar:DBDmgP:DB$ DealDamage | Defined$ Targeted | NumDmg$ X | SubAbility$ DBDmgC
 SVar:DBDmgC:DB$ DamageAll | ValidCards$ Creature.ControlledBy Targeted | NumDmg$ X | SubAbility$ DBRet
 SVar:X:Remembered$CardManaCost
-SVar:DBRet:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Hand | ConditionPresent$ Land.IsRemembered | SubAbility$ DBCleanup
+SVar:DBRet:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Hand | ConditionDefined$ Remembered | ConditionZone$ Library | ConditionPresent$ Land | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Target opponent reveals the top card of their library. Cerebral Eruption deals damage equal to the revealed card's mana value to that player and each creature that player controls. If a land card is revealed this way, return Cerebral Eruption to its owner's hand.

@@ -5,7 +5,8 @@ A:SP$ Draw | Defined$ You | NumCards$ 2 | ValidTgts$ Opponent | TgtPrompt$ Selec
 SVar:DBExile1:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand | ChangeNum$ 1 | Chooser$ You | RememberChanged$ True | SubAbility$ DBCounters1
 SVar:DBCounters1:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend1
 SVar:DBSuspend1:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBClean1
-SVar:DBClean1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBExile2
+SVar:DBClean1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBOppDraw
+SVar:DBOppDraw:DB$ Draw | Defined$ Targeted | NumCards$ 2 | SubAbility$ DBExile2
 SVar:DBExile2:DB$ ChangeZone | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.nonLand | ChangeNum$ 1 | DefinedPlayer$ Targeted | Chooser$ Targeted | RememberChanged$ True | SubAbility$ DBCounters2
 SVar:DBCounters2:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ X | SubAbility$ DBSuspend2
 SVar:DBSuspend2:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | ConditionDefined$ Remembered | ConditionPresent$ Card.withoutSuspend | SubAbility$ DBClean2

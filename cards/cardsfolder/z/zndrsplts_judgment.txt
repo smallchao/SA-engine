@@ -1,10 +1,8 @@
 Name:Zndrsplt's Judgment
 ManaCost:4 U
 Types:Sorcery
-A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SpellDescription$ For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe returns a creature they control to its owner's hand.
-SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBFriend,DBFoe
-SVar:DBFriend:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.ControlledBy Remembered | Amount$ 1 | RememberChosen$ True | SubAbility$ DBCopy | SpellDescription$ Friend — Create a token that's a copy of a creature they control.
-SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | Controller$ Remembered
-SVar:DBFoe:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.ControlledBy Remembered | Amount$ 1 | RememberChosen$ True | SubAbility$ DBBounce | SpellDescription$ Foe — Return a creature they control to its owner's hand.
-SVar:DBBounce:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Hand
+A:SP$ AssignGroup | Defined$ Player | Choices$ FriendRepeat,FoeBounce | SpellDescription$ For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe returns a creature they control to its owner's hand.
+SVar:FriendRepeat:DB$ RepeatEach | RepeatPlayers$ Remembered | RepeatSubAbility$ DBClone | ClearRememberedBeforeLoop$ True | SpellDescription$ Friend creates a token that's a copy of a creature they control.
+SVar:DBClone:DB$ CopyPermanent | Choices$ Creature.RememberedPlayerCtrl | Chooser$ Remembered | Controller$ Remembered
+SVar:FoeBounce:DB$ ChangeZone | Origin$ Battlefield | Destination$ Hand | ChangeType$ Creature | Mandatory$ True | Hidden$ True | DefinedPlayer$ Remembered | SpellDescription$ Each foe returns a creature they control to its owner's hand.
 Oracle:For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe returns a creature they control to its owner's hand.

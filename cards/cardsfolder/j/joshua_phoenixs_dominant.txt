@@ -7,8 +7,8 @@ SVar:TrigLoot:DB$ Discard | Defined$ You | Mode$ TgtChoose | NumCards$ 2 | UpTo$
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
 SVar:X:Count$RememberedSize
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-A:AB$ ChangeZone | Cost$ 3 R W T | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
-SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+A:AB$ ChangeZone | Cost$ 3 R W T | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SorcerySpeed$ True | SubAbility$ DBReturn | SpellDescription$ Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SubAbility$ DBCleanup
 AlternateMode:DoubleFaced
 Oracle:When Joshua enters, discard up to two cards, then draw that many cards.\n{3}{R}{W}, {T}: Exile Joshua, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
 ALTERNATE
@@ -22,6 +22,7 @@ K:Lifelink
 K:Chapter:3:DB1,DB1,DB3
 SVar:DB1:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SpellDescription$ Rising Flames — Phoenix deals 2 damage to each opponent.
 SVar:DB3:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 99 | MaxTotalTargetCMC$ 6 | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBExile | SpellDescription$ Flames of Rebirth — Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield. Exile Phoenix, then return it to the battlefield (front face up).
-SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBBack
-SVar:DBBack:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack
+SVar:DBBack:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup2
+SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
 Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI, II — Rising Flames — Phoenix deals 2 damage to each opponent.\nIII — Flames of Rebirth — Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield. Exile Phoenix, then return it to the battlefield (front face up).\nFlying, lifelink

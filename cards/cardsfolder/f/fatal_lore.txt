@@ -1,11 +1,8 @@
 Name:Fatal Lore
 ManaCost:2 B B
 Types:Sorcery
-A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBChoice | SpellDescription$ An opponent chooses one —
-SVar:DBChoice:DB$ GenericChoice | Defined$ ChosenPlayer | Choices$ DBDraw3,DBDestroy2
-SVar:DBDraw3:DB$ Draw | Defined$ You | NumCards$ 3 | SpellDescription$ You draw three cards.
-SVar:DBDestroy2:DB$ ChooseCard | Defined$ You | Choices$ Creature.ControlledBy ChosenPlayer | ChoiceZone$ Battlefield | MinAmount$ 0 | Amount$ 2 | RememberChosen$ True | SubAbility$ DBKill | SpellDescription$ You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.
-SVar:DBKill:DB$ Destroy | Defined$ Remembered | NoRegen$ True | SubAbility$ DBOppDraw
-SVar:DBOppDraw:DB$ Draw | Defined$ ChosenPlayer | NumCards$ 3 | UpTo$ True | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Charm | Chooser$ Opponent | Choices$ DrawThree,DestroyAndDraw | SpellDescription$ An opponent chooses one —
+SVar:DrawThree:DB$ Draw | Defined$ You | NumCards$ 3 | SpellDescription$ You draw three cards.
+SVar:DestroyAndDraw:DB$ Destroy | ValidTgts$ Creature.ControlledBy ChoosingPlayer | TargetMin$ 0 | TargetMax$ 2 | NoRegen$ True | SubAbility$ ChooserDraws | SpellDescription$ You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.
+SVar:ChooserDraws:DB$ Draw | Defined$ ChoosingPlayer | NumCards$ 3 | Upto$ True
 Oracle:An opponent chooses one —\n• You draw three cards.\n• You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.

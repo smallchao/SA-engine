@@ -1,9 +1,8 @@
 Name:Insist
 ManaCost:G
 Types:Sorcery
-A:SP$ Effect | Triggers$ TCast | Duration$ UntilEndOfTurn | SubAbility$ DBDraw | SpellDescription$ The next creature spell you cast this turn can't be countered. Draw a card.
-SVar:TCast:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | OneOff$ True | Execute$ TrigUncounterable | TriggerDescription$ The next creature spell you cast this turn can't be countered.
-SVar:TrigUncounterable:DB$ Effect | RememberObjects$ TriggeredCard | ReplacementEffects$ RUncounterable | Duration$ UntilEndOfTurn
-SVar:RUncounterable:Event$ Counter | ValidCard$ Card.IsRemembered | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Command | Description$ This spell can't be countered.
+A:SP$ DelayedTrigger | Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ You | Execute$ DBEffect | ThisTurn$ True | Static$ True | SubAbility$ DBDraw | SpellDescription$ The next creature spell you cast this turn can't be countered. Draw a card.
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ AntiMagic | RememberObjects$ TriggeredCard | ForgetOnMoved$ Stack
+SVar:AntiMagic:Event$ Counter | ValidCard$ Card.IsRemembered | ValidSA$ Spell | Layer$ CantHappen | Description$ This spell can't be countered.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
 Oracle:The next creature spell you cast this turn can't be countered.\nDraw a card.

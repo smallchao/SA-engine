@@ -2,9 +2,13 @@ Name:Flickerform
 ManaCost:1 W
 Types:Enchantment Aura
 K:Enchant:Creature
-A:AB$ ChangeZone | Cost$ 2 W W | Defined$ Enchanted | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBExileAuras | SpellDescription$ Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.
-SVar:DBExileAuras:DB$ ChangeZoneAll | ChangeType$ Aura.AttachedTo Remembered | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Remembered | Execute$ DBReturnCre | SubAbility$ DBCleanup | TriggerDescription$ At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.
-SVar:DBReturnCre:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Exile | Destination$ Battlefield
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ PumpAll | Cost$ 2 W W | ValidCards$ Aura.AttachedTo Enchanted | RememberPumped$ True | SubAbility$ DBExileCre | SpellDescription$ Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.
+SVar:DBExileCre:DB$ ChangeZone | Defined$ Enchanted | Origin$ Battlefield | Destination$ Exile | Imprint$ True | SubAbility$ DBExileAuras
+SVar:DBExileAuras:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | Triggers$ TrigEOT | RememberObjects$ Imprinted | ImprintCards$ Remembered | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:TrigEOT:Mode$ Phase | Phase$ End of Turn | Execute$ DBReturnCre | OneOff$ True | TriggerZones$ Command | TriggerDescription$ At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.
+SVar:DBReturnCre:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBReturnAuras
+SVar:DBReturnAuras:DB$ ChangeZone | Defined$ Imprinted | Origin$ Exile | Destination$ Battlefield | AttachedTo$ Remembered | ConditionDefined$ Remembered | ConditionPresent$ Card.inZoneBattlefield | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
 Oracle:Enchant creature\n{2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.

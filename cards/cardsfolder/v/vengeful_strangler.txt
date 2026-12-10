@@ -5,8 +5,7 @@ PT:2/1
 S:Mode$ CantBlock | ValidCard$ Card.Self | Description$ This creature can't block.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this creature dies, return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls.
 SVar:TrigReturn:DB$ Pump | ValidTgts$ Creature.OppCtrl,Planeswalker.OppCtrl | TgtPrompt$ Select target creature or planeswalker an opponent controls | SubAbility$ DBRet
-SVar:DBRet:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | SubAbility$ DBAttach
-SVar:DBAttach:DB$ Attach | Object$ Self | Defined$ ParentTarget
+SVar:DBRet:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ ParentTarget | Transformed$ True | GainControl$ True
 AlternateMode:DoubleFaced
 Oracle:This creature can't block.\nWhen this creature dies, return it to the battlefield transformed under your control attached to target creature or planeswalker an opponent controls.
 ALTERNATE

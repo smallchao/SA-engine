@@ -5,7 +5,7 @@ PT:2/2
 S:Mode$ DrawFromBottom | ValidPlayer$ You | Description$ Meet in Reverse — You draw cards from the bottom of your library rather than the top.
 T:Mode$ Scry | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigSpoil | TriggerDescription$ Spoilers — Whenever an opponent scries, surveils, or searches their library, put a +1/+1 counter on River Song. Then River Song deals damage to that player equal to its power.
 T:Mode$ Surveil | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigSpoil | Secondary$ True | TriggerDescription$ Spoilers — Whenever an opponent scries, surveils, or searches their library, put a +1/+1 counter on River Song. Then River Song deals damage to that player equal to its power.
-T:Mode$ SearchedLibrary | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigSpoil | Secondary$ True | TriggerDescription$ Spoilers — Whenever an opponent scries, surveils, or searches their library, put a +1/+1 counter on River Song. Then River Song deals damage to that player equal to its power.
+T:Mode$ SearchedLibrary | SearchOwnLibrary$ True | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigSpoil | Secondary$ True | TriggerDescription$ Spoilers — Whenever an opponent scries, surveils, or searches their library, put a +1/+1 counter on River Song. Then River Song deals damage to that player equal to its power.
 SVar:TrigSpoil:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDmg
 SVar:DBDmg:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ X | DamageSource$ Self
 SVar:X:Count$CardPower

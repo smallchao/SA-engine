@@ -1,11 +1,13 @@
 Name:Khorvath's Fury
 ManaCost:4 R
 Types:Sorcery
-A:SP$ AssignGroup | Choices$ DBFriend,DBFoe | SpellDescription$ For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.
-SVar:DBFriend:DB$ Discard | Defined$ Remembered | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ X | SubAbility$ DBCleanup
-SVar:X:Count$RememberedSize
+A:SP$ AssignGroup | Defined$ Player | Choices$ FriendRepeat,FoeRepeat | SpellDescription$ For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.
+SVar:FriendRepeat:DB$ RepeatEach | RepeatPlayers$ Remembered | ClearRememberedBeforeLoop$ True | RepeatSubAbility$ DBFriend
+SVar:DBFriend:DB$ Discard | Defined$ Player.IsRemembered | Mode$ Hand | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player.IsRemembered | NumCards$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Plus.1
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:DBFoe:DB$ DealDamage | Defined$ Remembered | NumDmg$ Y
-SVar:Y:RememberedPlayer$CardsInHand
+SVar:FoeRepeat:DB$ RepeatEach | RepeatPlayers$ Remembered | ClearRememberedBeforeLoop$ True | RepeatSubAbility$ DBFoe
+SVar:DBFoe:DB$ DealDamage | Defined$ Player.IsRemembered | NumDmg$ Y
+SVar:Y:Count$ValidHand Card.RememberedPlayerCtrl
 Oracle:For each player, choose friend or foe. Each friend discards all cards from their hand, then draws that many cards plus one. Khorvath's Fury deals damage to each foe equal to the number of cards in their hand.

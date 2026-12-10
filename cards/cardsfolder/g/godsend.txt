@@ -4,10 +4,11 @@ Types:Legendary Artifact Equipment
 K:Equip:3
 S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 3 | AddToughness$ 3 | Description$ Equipped creature gets +3/+3.
 T:Mode$ Blocks | ValidCard$ Creature.EquippedBy | Execute$ TrigExileBlocked | OptionalDecider$ You | TriggerDescription$ Whenever equipped creature blocks or becomes blocked by one or more creatures, you may exile one of those creatures.
-T:Mode$ AttackerBlockedOnce | ValidCard$ Creature.EquippedBy | Execute$ TrigExileBlocker | OptionalDecider$ You | Secondary$ True
-SVar:TrigExileBlocked:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | Defined$ TriggeredAttackerLKICopy
-SVar:TrigExileBlocker:DB$ ChooseCard | Defined$ You | Choices$ Creature.blockingSource | ChoiceZone$ Battlefield | RememberChosen$ True | SubAbility$ DBExileChosen
-SVar:DBExileChosen:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | Defined$ Remembered | SubAbility$ DBCleanup
+T:Mode$ AttackerBlocked | ValidCard$ Creature.EquippedBy | ValidBlocker$ Creature | Execute$ TrigExileBlocker | OptionalDecider$ You | Secondary$ True
+SVar:TrigExileBlocked:DB$ Pump | Defined$ TriggeredCard | RememberObjects$ TriggeredCard | SubAbility$ DBChooseBlocked
+SVar:DBChooseBlocked:DB$ ChooseCard | Defined$ You | Choices$ Creature.isBlockedByRemembered | ChoiceZone$ Battlefield | Mandatory$ True | SubAbility$ DBExileChosen
+SVar:TrigExileBlocker:DB$ ChooseCard | Defined$ You | DefinedCards$ TriggeredBlockers | ChoiceZone$ Battlefield | Mandatory$ True | SubAbility$ DBExileChosen
+SVar:DBExileChosen:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | Defined$ ChosenCard | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 S:Mode$ CantBeCast | ValidCard$ Card.sharesNameWith ExiledWith | Caster$ Opponent | Description$ Your opponents can't cast spells with the same name as a card exiled with Godsend.
 Oracle:Equipped creature gets +3/+3.\nWhenever equipped creature blocks or becomes blocked by one or more creatures, you may exile one of those creatures.\nYour opponents can't cast spells with the same name as a card exiled with Godsend.\nEquip {3}

@@ -3,12 +3,14 @@ ManaCost:2 U R
 Types:Legendary Creature Spirit
 PT:1/5
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top three cards of your library. Each opponent secretly chooses a number 0 or greater. Then those numbers are revealed. Choose an opponent with the highest number. Itazura deals that much damage to them, then they may cast a spell from among those cards without paying its mana cost. You put a card from among them that wasn't cast this way into your hand.
-SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBChoose
-SVar:DBChoose:DB$ ChooseNumber | Defined$ Player.Opponent | Min$ 0 | Secretly$ True | Highest$ DBHigh | RememberHighest$ True | SubAbility$ DBHand
-SVar:DBHigh:DB$ DealDamage | Defined$ RememberedPlayer | NumDmg$ X | SubAbility$ DBPickSpell
-SVar:X:Count$ChosenNumber
-SVar:DBPickSpell:DB$ ChooseCard | Defined$ RememberedPlayer | Choices$ Card.IsRemembered+nonLand | ChoiceZone$ Exile | Amount$ 1 | Optional$ True | SubAbility$ DBPlay
-SVar:DBPlay:DB$ Play | Defined$ ChosenCard | Controller$ RememberedPlayer | WithoutManaCost$ True | Optional$ True
-SVar:DBHand:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Mandatory$ True | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 3 | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ ChooseNumber | Defined$ Player.Opponent | Min$ 0 | Secretly$ True | Highest$ DBPump | SubAbility$ DBChoosePlayer
+SVar:DBPump:DB$ Pump | Defined$ RememberedPlayer | NoteCards$ Self | NoteCardsFor$ Highest | SubAbility$ DBStoreTop
+SVar:DBStoreTop:DB$ StoreSVar | SVar$ TopNum | Type$ Count | Expression$ ChosenNumber
+SVar:DBChoosePlayer:DB$ ChoosePlayer | Choices$ Player.NotedForHighest | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ TopNum | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | ValidZone$ Exile | Valid$ Card.IsImprinted+nonLand | Controller$ ChosenPlayer | WithoutManaCost$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBHand
+SVar:DBHand:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | Hidden$ True | ChangeType$ Card.IsImprinted+!IsRemembered | ChangeNum$ 1 | Mandatory$ True | SubAbility$ DBClearNote
+SVar:DBClearNote:DB$ Pump | Defined$ Player.Opponent | ClearNotedCardsFor$ Highest | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True | ClearChosenPlayer$ True
 Oracle:At the beginning of your upkeep, exile the top three cards of your library. Each opponent secretly chooses a number 0 or greater. Then those numbers are revealed. Choose an opponent with the highest number. Itazura deals that much damage to them, then they may cast a spell from among those cards without paying its mana cost. You put a card from among them that wasn't cast this way into your hand.

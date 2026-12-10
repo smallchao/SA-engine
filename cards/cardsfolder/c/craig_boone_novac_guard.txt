@@ -5,9 +5,10 @@ PT:3/3
 K:Reach
 K:Lifelink
 T:Mode$ AttackersDeclared | AttackingPlayer$ You | CheckSVar$ AtkN | SVarCompare$ GE2 | TriggerZones$ Battlefield | Execute$ TrigQuest | TriggerDescription$ One for My Baby — Whenever you attack with two or more creatures, put two quest counters on Craig Boone. When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.
-SVar:TrigQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 2 | SubAbility$ DBRefl
-SVar:DBRefl:DB$ ImmediateTrigger | Execute$ DBDmg | TriggerDescription$ When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.
-SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ X | UnlessCost$ DamageYou<X>
+SVar:TrigQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 2 | RememberPut$ True | SubAbility$ DBRefl
+SVar:DBRefl:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBDmg | SubAbility$ DBCleanup | TriggerDescription$ When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | NumDmg$ X | UnlessCost$ DamageYou<X> | UnlessPayer$ TargetedController
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:Count$CardCounters.QUEST
 SVar:AtkN:Count$AttackersDeclared
 Oracle:Reach, lifelink\nOne for My Baby — Whenever you attack with two or more creatures, put two quest counters on Craig Boone. When you do, Craig Boone deals damage equal to the number of quest counters on it to up to one target creature unless that creature's controller has Craig Boone deal that much damage to them.

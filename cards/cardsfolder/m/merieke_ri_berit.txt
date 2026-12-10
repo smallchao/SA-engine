@@ -3,7 +3,7 @@ ManaCost:W U B
 Types:Legendary Creature Human
 PT:1/1
 R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Card.Self | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Merieke Ri Berit doesn't untap during your untap step.
-A:AB$ GainControl | Cost$ T | ValidTgts$ Creature | TgtPrompt$ Select target creature | LoseControl$ LeavesPlay | SubAbility$ DBEffect | SpellDescription$ Gain control of target creature for as long as you control Merieke Ri Berit. When Merieke Ri Berit leaves the battlefield or becomes untapped, destroy that creature. It can't be regenerated.
+A:AB$ GainControl | Cost$ T | ValidTgts$ Creature | TgtPrompt$ Select target creature | LoseControl$ LeavesPlay,LoseControl | SubAbility$ DBEffect | SpellDescription$ Gain control of target creature for as long as you control Merieke Ri Berit. When Merieke Ri Berit leaves the battlefield or becomes untapped, destroy that creature. It can't be regenerated.
 SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | Triggers$ TLeave,TUntap | Duration$ UntilHostLeavesPlay
 SVar:TLeave:Mode$ ChangesZone | Origin$ Battlefield | ValidCard$ Card.EffectSource | Execute$ TrigDestroy | TriggerDescription$ When Merieke Ri Berit leaves the battlefield or becomes untapped, destroy that creature. It can't be regenerated.
 SVar:TUntap:Mode$ Untaps | ValidCard$ Card.EffectSource | Execute$ TrigDestroy | TriggerDescription$ When Merieke Ri Berit leaves the battlefield or becomes untapped, destroy that creature. It can't be regenerated.

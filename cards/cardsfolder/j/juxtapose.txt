@@ -1,12 +1,16 @@
 Name:Juxtapose
 ManaCost:3 U
 Types:Sorcery
-A:SP$ ChooseCard | ValidTgts$ Player | Defined$ You | Choices$ Creature.YouCtrl+greatestCMC_Creature | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBChoose2 | SpellDescription$ You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way.
-SVar:DBChoose2:DB$ ChooseCard | Defined$ Targeted | Choices$ Creature.TargetedPlayerCtrl+greatestCMC_Creature | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBExch1
-SVar:DBExch1:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBClean1
-SVar:DBClean1:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBChoose3
-SVar:DBChoose3:DB$ ChooseCard | Defined$ You | Choices$ Artifact.YouCtrl+greatestCMC_Artifact | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBChoose4
-SVar:DBChoose4:DB$ ChooseCard | Defined$ Targeted | Choices$ Artifact.TargetedPlayerCtrl+greatestCMC_Artifact | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBExch2
-SVar:DBExch2:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBClean2
-SVar:DBClean2:DB$ Cleanup | ClearRemembered$ True
+A:SP$ ChooseCard | ValidTgts$ Player | Choices$ Creature.cmcEQY | ControlledByPlayer$ Chooser | Mandatory$ True | AILogic$ WorstCard | RememberChosen$ True | SubAbility$ DBChooseCreatureYou | SpellDescription$ You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them.
+SVar:DBChooseCreatureYou:DB$ ChooseCard | Choices$ Creature.YouCtrl+cmcEQX | Mandatory$ True | RememberChosen$ True | SubAbility$ DBExchangeCreature
+SVar:DBExchangeCreature:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBCleanCreature
+SVar:DBCleanCreature:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBChooseArtifactYou
+SVar:DBChooseArtifactYou:DB$ ChooseCard | Choices$ Artifact.YouCtrl+cmcEQZ | Mandatory$ True | RememberChosen$ True | SubAbility$ DBChooseArtifactOpp
+SVar:DBChooseArtifactOpp:DB$ ChooseCard | Defined$ ParentTarget | Choices$ Artifact.cmcEQW | ControlledByPlayer$ Chooser | Mandatory$ True | AILogic$ WorstCard | RememberChosen$ True | SubAbility$ DBExchangeArtifact
+SVar:DBExchangeArtifact:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Creature.YouCtrl$GreatestCardManaCost
+SVar:Y:Count$Valid Creature.TargetedPlayerCtrl$GreatestCardManaCost
+SVar:Z:Count$Valid Artifact.YouCtrl$GreatestCardManaCost
+SVar:W:Count$Valid Artifact.TargetedPlayerCtrl$GreatestCardManaCost
 Oracle:You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them.

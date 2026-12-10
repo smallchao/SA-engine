@@ -2,9 +2,14 @@ Name:Mangara's Tome
 ManaCost:5
 Types:Artifact Book
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this artifact enters, search your library for five cards, exile them in a face-down pile, and shuffle that pile. Then shuffle your library.
-SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 5 | FaceDown$ True | RememberChanged$ True
-A:AB$ Effect | Cost$ 2 | Duration$ EndOfTurn | ReplacementEffects$ REDraw | SpellDescription$ The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand.
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 5 | Mandatory$ True | ShuffleChangedPile$ True | ExileFaceDown$ True | RememberChanged$ True
+T:Mode$ ChangesZone | ValidCard$ Card.IsRemembered | Origin$ Exile | Destination$ Any | Static$ True | Execute$ TrigForget
+SVar:TrigForget:DB$ Pump | ForgetObjects$ TriggeredCard
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigReset | Static$ True
+SVar:TrigReset:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ 2 | Duration$ EndOfTurn | RememberObjects$ RememberedFirst | Triggers$ TrigLeavePlay | ReplacementEffects$ REDraw | ImprintCards$ Self | SpellDescription$ The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand.
 SVar:REDraw:Event$ Draw | ValidPlayer$ You | ReplaceWith$ DBPut | Description$ The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand.
-SVar:DBPut:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.IsRemembered | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | SubAbility$ DBExileEff
+SVar:TrigLeavePlay:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsImprinted | Execute$ DBExileEff | Static$ True
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SubAbility$ DBExileEff
 SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
 Oracle:When this artifact enters, search your library for five cards, exile them in a face-down pile, and shuffle that pile. Then shuffle your library.\n{2}: The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand.

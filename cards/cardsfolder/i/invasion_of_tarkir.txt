@@ -5,9 +5,9 @@ Defense:5
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When this Siege enters, reveal any number of Dragon cards from your hand. When you do, this Siege deals X plus 2 damage to any other target, where X is the number of cards revealed this way. (X can be 0.)
 SVar:TrigReveal:DB$ Reveal | Defined$ You | RevealValid$ Dragon.YouOwn | AnyNumber$ True | RememberRevealed$ True | SubAbility$ DBImm
 SVar:DBImm:DB$ ImmediateTrigger | RememberObjects$ Remembered | Execute$ DBDmg | SubAbility$ DBCleanup | TriggerDescription$ When you do, this Siege deals X plus 2 damage to any other target, where X is the number of cards revealed this way.
-SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature,Player,Planeswalker,Battle.Other | NumDmg$ Y
+SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature.Other,Player,Planeswalker.Other,Battle.Other | NumDmg$ Y
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:Y:Remembered$Amount/Plus.2
+SVar:Y:TriggerRemembered$Amount/Plus.2
 AlternateMode:DoubleFaced
 Oracle:(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen this Siege enters, reveal any number of Dragon cards from your hand. When you do, this Siege deals X plus 2 damage to any other target, where X is the number of cards revealed this way. (X can be 0.)
 ALTERNATE

@@ -1,8 +1,8 @@
 Name:Words of War
 ManaCost:2 R
 Types:Enchantment
-A:AB$ Effect | Cost$ 1 | ValidTgts$ Any | RememberObjects$ Targeted | Duration$ EndOfTurn | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.
+A:AB$ Effect | Cost$ 1 | ValidTgts$ Any | RememberObjects$ Targeted | ImprintCards$ Self | Duration$ EndOfTurn | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.
 SVar:RDraw:Event$ Draw | ValidPlayer$ You | ActiveZones$ Command | ReplaceWith$ DBDmg | Description$ The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.
-SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | NumDmg$ 2 | SubAbility$ DBExile
+SVar:DBDmg:DB$ DealDamage | Defined$ Remembered | DamageSource$ Imprinted | NumDmg$ 2 | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
 Oracle:{1}: The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.

@@ -3,9 +3,8 @@ ManaCost:2 W
 Types:Creature Human Cleric
 PT:1/3
 A:AB$ ChangeZone | Cost$ T | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBChoose | SpellDescription$ Return target card from an opponent's graveyard to their hand. Prevent all damage that would be dealt to any target this turn by a source of your choice.
-SVar:DBChoose:DB$ ChooseSource | Defined$ You | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect
-SVar:DBEffect:DB$ Effect | ValidTgts$ Any | RememberObjects$ Remembered | ReplacementEffects$ RPrev | SubAbility$ DBCleanup
-SVar:RPrev:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Targeted | PreventionEffect$ True | ReplaceWith$ DBZero | Description$ Prevent all damage that would be dealt to any target this turn by a source of your choice.
-SVar:DBZero:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 0
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBChoose:DB$ ChooseSource | Choices$ Card,Emblem | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ValidTgts$ Any | TgtPrompt$ Select any target to prevent damage | ForgetOnMoved$ Battlefield | RememberObjects$ TargetedPlayer & ThisTargetedCard | ConditionDefined$ ChosenCard | ConditionPresent$ Card,Emblem | ConditionCompare$ GE1 | ReplacementEffects$ RPrev | SubAbility$ DBCleanup
+SVar:RPrev:Event$ DamageDone | Prevent$ True | PreventionEffect$ True | ActiveZones$ Command | ValidSource$ Card.ChosenCardStrict,Emblem.ChosenCard | ValidTarget$ Player.IsRemembered,Card.IsRemembered | Description$ Prevent all damage that would be dealt to any target this turn by a source of your choice.
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 Oracle:{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be dealt to any target this turn by a source of your choice.

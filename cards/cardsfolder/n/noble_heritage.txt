@@ -4,9 +4,9 @@ Types:Legendary Enchantment Background
 S:Mode$ Continuous | Affected$ Creature.IsCommander+YouOwn | AddTrigger$ TrigETB & TrigUpkeep | Description$ Commander creatures you own have "When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn."
 SVar:TrigETB:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBEach | TriggerDescription$ When this creature enters, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn.
 SVar:TrigUpkeep:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBEach | TriggerDescription$ At the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn.
-SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBCounter
-SVar:DBCounter:DB$ PutCounter | Defined$ RememberedPlayer | Choices$ Creature.ControlledBy RememberedPlayer | CounterType$ P1P1 | CounterNum$ 2 | Optional$ True | RememberChanged$ True | SubAbility$ DBProt
-SVar:DBProt:DB$ Effect | RememberObjects$ RememberedPlayer | StaticAbilities$ STProt | Duration$ UntilYourNextTurn | ConditionPresent$ Card.IsRemembered | SubAbility$ DBCleanup
-SVar:STProt:Mode$ Continuous | Affected$ You | AddKeyword$ Protection:Player.IsRemembered:that player | EffectZone$ Command
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoice | SubAbility$ DBCounter
+SVar:DBChoice:DB$ ChooseCard | Defined$ RememberedPlayer | Amount$ 1 | MinAmount$ 0 | Choices$ Creature.RememberedPlayerCtrl | RememberChosen$ True
+SVar:DBCounter:DB$ PutCounterAll | Placer$ Controller | ValidCards$ Creature.IsRemembered | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBProt
+SVar:DBProt:DB$ Pump | Defined$ You | KW$ Protection:Player.PlayerUID_ChosenPlayerUID:ChosenPlayerName | DefinedKW$ RememberedController.Opponent | Duration$ UntilYourNextTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True | ClearRemembered$ True
 Oracle:Commander creatures you own have "When this creature enters and at the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. For each opponent who does, you gain protection from that player until your next turn." (You can't be targeted, dealt damage, or enchanted by anything controlled by that player.)

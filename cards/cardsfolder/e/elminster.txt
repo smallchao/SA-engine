@@ -3,13 +3,13 @@ ManaCost:3 W U
 Types:Legendary Planeswalker Elminster
 Loyalty:5
 T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReduce | TriggerDescription$ Whenever you scry, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of cards looked at while scrying this way.
-SVar:TrigReduce:DB$ Effect | Duration$ EndOfTurn | SetChosenNumber$ ScryN | StaticAbilities$ STReduce
+SVar:TrigReduce:DB$ Effect | Duration$ EndOfTurn | SetChosenNumber$ ScryN | StaticAbilities$ STReduce | ForgetOnCast$ Instant.YouCtrl,Sorcery.YouCtrl
 SVar:ScryN:TriggerCount$ScryNum
-SVar:STReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ RedX | OnlyFirstSpell$ True | Description$ The next instant or sorcery spell you cast this turn costs {X} less to cast.
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ RedX | Description$ The next instant or sorcery spell you cast this turn costs {X} less to cast.
 SVar:RedX:Count$ChosenNumber
 A:AB$ Draw | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 1 | SubAbility$ DBScry | SpellDescription$ Draw a card, then scry 2.
 SVar:DBScry:DB$ Scry | ScryNum$ 2
-A:AB$ ChangeZone | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Origin$ Library | Destination$ Exile | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBTokens | SpellDescription$ Exile the top card of your library. Create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to that card's mana value.
+A:AB$ Dig | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | Reveal$ True | SubAbility$ DBTokens | SpellDescription$ Exile the top card of your library. Create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to that card's mana value.
 SVar:DBTokens:DB$ Token | TokenAmount$ TokX | TokenScript$ u_1_1_faerie_dragon_flying | TokenOwner$ You | SubAbility$ DBCleanup
 SVar:TokX:Remembered$CardManaCost
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

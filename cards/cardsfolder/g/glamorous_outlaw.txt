@@ -5,8 +5,10 @@ PT:4/5
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When this creature enters, it deals 2 damage to each opponent and you scry 2.
 SVar:TrigETB:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SubAbility$ DBScry
 SVar:DBScry:DB$ Scry | ScryNum$ 2
-A:AB$ Effect | Cost$ 2 ExileFromHand<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Land | TgtPrompt$ Select target land | RememberObjects$ Targeted | StaticAbilities$ STLand,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {U}, {B}, or {R}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
-SVar:STLand:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.EffectSource | PresentZone$ Exile | Description$ Target land gains "{T}: Add {U}, {B}, or {R}" until this card is cast from exile.
-SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo U B R | SpellDescription$ Add {U}, {B}, or {R}.
-SVar:STPlay:Mode$ Continuous | Affected$ Card.EffectSource | AffectedZone$ Exile | MayPlay$ True | Description$ You may cast this card for as long as it remains exiled.
+A:AB$ Effect | Cost$ 2 ExileFromHand<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Land | TgtPrompt$ Select target land | RememberObjects$ Targeted & Self | StaticAbilities$ STLand,STPlay | Triggers$ Cast | ImprintCards$ Self | Duration$ Permanent | ForgetOnMoved$ Exile | SpellDescription$ Target land gains "{T}: Add {U}, {B}, or {R}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
+SVar:STLand:Mode$ Continuous | AffectedZone$ Battlefield | Affected$ Card.IsRemembered+!IsImprinted | AddAbility$ ABMana | Description$ Target land gains "{T}: Add {U}, {B}, or {R}" until this card is cast from exile.
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo U B R | Amount$ 1 | SpellDescription$ Add {U}, {B}, or {R}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsImprinted+IsRemembered | AffectedZone$ Exile | MayPlay$ True | Secondary$ True | Description$ You may cast this card for as long as it remains exiled.
+SVar:Cast:Mode$ SpellCast | ValidCard$ Card.IsImprinted+IsRemembered+wasCastFromExile | Execute$ ExileSelf | Static$ True
+SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile | Defined$ Self
 Oracle:When this creature enters, it deals 2 damage to each opponent and you scry 2.\n{2}, Exile this card from your hand: Target land gains "{T}: Add {U}, {B}, or {R}" until this card is cast from exile. You may cast this card for as long as it remains exiled.

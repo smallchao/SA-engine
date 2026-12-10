@@ -5,7 +5,7 @@ PT:4/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ My First Friend — When Zenos yae Galvus enters, choose a creature an opponent controls. Until end of turn, creatures other than Zenos yae Galvus and the chosen creature get -2/-2.
 SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.OppCtrl | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPump
 SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.!Self+!IsRemembered | NumAtt$ -2 | NumDef$ -2
-T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Creature.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigTrans | TriggerDescription$ When the chosen creature leaves the battlefield, transform Zenos yae Galvus.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigTrans | TriggerDescription$ When the chosen creature leaves the battlefield, transform Zenos yae Galvus.
 SVar:TrigTrans:DB$ SetState | Defined$ Self | Mode$ Transform
 AlternateMode:DoubleFaced
 Oracle:My First Friend — When Zenos yae Galvus enters, choose a creature an opponent controls. Until end of turn, creatures other than Zenos yae Galvus and the chosen creature get -2/-2.\nWhen the chosen creature leaves the battlefield, transform Zenos yae Galvus.
@@ -16,8 +16,8 @@ Types:Legendary Creature Dragon
 Colors:black
 PT:8/8
 K:Flying
-T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigOpp | TriggerDescription$ As this creature transforms into Shinryu, choose an opponent.
-SVar:TrigOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | RememberChosen$ True
-T:Mode$ LosesGame | ValidPlayer$ Player.IsRemembered | TriggerZones$ Battlefield | Execute$ TrigWin | TriggerDescription$ Burning Chains — When the chosen player loses the game, you win the game.
+R:Event$ Transform | ValidCard$ Card.Self | ReplaceWith$ TrigOpp | Description$ As this creature transforms into Shinryu, choose an opponent.
+SVar:TrigOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent
+T:Mode$ LosesGame | ValidPlayer$ Player.Chosen | TriggerZones$ Battlefield | Execute$ TrigWin | TriggerDescription$ Burning Chains — When the chosen player loses the game, you win the game.
 SVar:TrigWin:DB$ WinsGame | Defined$ You
 Oracle:Flying\nAs this creature transforms into Shinryu, choose an opponent.\nBurning Chains — When the chosen player loses the game, you win the game.

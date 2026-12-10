@@ -1,10 +1,8 @@
 Name:Ethereal Grasp
 ManaCost:2 U
 Types:Instant
-A:SP$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberTargets$ True | SubAbility$ DBPerp | SpellDescription$ Tap target creature. That creature perpetually gains "This creature doesn't untap during your untap step" and "{8}: Untap this creature."
-SVar:DBPerp:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RNoUntap | StaticAbilities$ STUntap | Duration$ Perpetual | SubAbility$ DBCleanup
-SVar:RNoUntap:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This creature doesn't untap during your untap step.
-SVar:STUntap:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABUntap | Description$ {8}: Untap this creature.
-SVar:ABUntap:AB$ Untap | Cost$ 8 | Defined$ Self | SpellDescription$ Untap this creature.
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | IsCurse$ True | SubAbility$ DBAnimate | SpellDescription$ Tap target creature. That creature perpetually gains "This creature doesn't untap during your untap step" and "{8}: Untap this creature."
+SVar:DBAnimate:DB$ Animate | Defined$ Targeted | Duration$ Perpetual | Replacements$ EtherealGrasp | Abilities$ Untap
+SVar:EtherealGrasp:Event$ Untap | ValidCard$ Card.Self | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This creature doesn't untap during your untap step.
+SVar:Untap:AB$ Untap | Cost$ 8 | SpellDescription$ Untap this creature.
 Oracle:Tap target creature. That creature perpetually gains "This creature doesn't untap during your untap step" and "{8}: Untap this creature."

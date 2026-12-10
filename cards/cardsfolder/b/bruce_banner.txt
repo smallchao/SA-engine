@@ -14,7 +14,7 @@ Types:Legendary Creature Gamma Berserker Hero
 PT:8/8
 K:Reach
 K:Trample
-T:Mode$ DamageDone | ValidTarget$ Card.Self | Execute$ TrigEnrage | TriggerDescription$ Enrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase.
+T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEnrage | TriggerDescription$ Enrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase.
 SVar:TrigEnrage:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBUntap
 SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.attacking | ConditionCompare$ GE1 | SubAbility$ DBPhase
 SVar:DBPhase:DB$ AddPhase | ExtraPhase$ Combat | ConditionDefined$ Self | ConditionPresent$ Card.attacking | ConditionCompare$ GE1

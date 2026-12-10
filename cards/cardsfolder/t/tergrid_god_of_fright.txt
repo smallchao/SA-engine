@@ -13,9 +13,8 @@ ALTERNATE
 Name:Tergrid's Lantern
 ManaCost:3 B
 Types:Legendary Artifact
-A:AB$ GenericChoice | Cost$ T | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | Choices$ DBLose,DBSac,DBDiscard | SpellDescription$ Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
-SVar:DBLose:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 3 | SpellDescription$ Lose 3 life.
-SVar:DBSac:DB$ Sacrifice | Defined$ Targeted | SacValid$ Permanent.nonLand | SpellDescription$ Sacrifice a nonland permanent.
-SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+A:AB$ GenericChoice | Cost$ T | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | Choices$ PaySac,PayDiscard | SpellDescription$ Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+SVar:PaySac:DB$ LoseLife | LifeAmount$ 3 | Defined$ Targeted | UnlessCost$ Sac<1/Permanent.nonLand/nonland permanent> | UnlessPayer$ Targeted | SpellDescription$ You lose 3 life unless you sacrifice a nonland permanent.
+SVar:PayDiscard:DB$ LoseLife | LifeAmount$ 3 | Defined$ Targeted | UnlessCost$ Discard<1/Card> | UnlessPayer$ Targeted | SpellDescription$ You lose 3 life unless you discard a card.
 A:AB$ Untap | Cost$ 3 B | Defined$ Self | SpellDescription$ Untap Tergrid's Lantern.
 Oracle:{T}: Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.\n{3}{B}: Untap Tergrid's Lantern.

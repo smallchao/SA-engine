@@ -2,13 +2,13 @@ Name:Subversive Acolyte
 ManaCost:1 B
 Types:Creature Human
 PT:2/3
-A:AB$ Charm | Cost$ 2 PayLife<2> | Choices$ DBHuman,DBPhyrexian | ActivationLimit$ 1 | SpellDescription$ Choose one. Activate only once.
+A:AB$ Charm | Cost$ 2 PayLife<2> | Choices$ DBHuman,DBPhyrexian | GameActivationLimit$ 1 | SpellDescription$ Choose one. Activate only once.
 SVar:DBHuman:DB$ Animate | Defined$ Self | Types$ Human,Cleric | RemoveCreatureTypes$ True | Duration$ Permanent | SubAbility$ DBHumanPump | SpellDescription$ This creature becomes a Human Cleric. It gets +1/+1 and gains lifelink.
 SVar:DBHumanPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | KW$ Lifelink | Duration$ Permanent
 SVar:DBPhyrexian:DB$ Animate | Defined$ Self | Types$ Phyrexian | RemoveCreatureTypes$ True | Duration$ Permanent | SubAbility$ DBPhyPump | SpellDescription$ This creature becomes a Phyrexian. It gets +3/+2 and gains trample and "Whenever this creature is dealt damage, sacrifice that many permanents."
 SVar:DBPhyPump:DB$ Animate | Defined$ Self | Keywords$ Trample | Triggers$ TrigSac | Duration$ Permanent | SubAbility$ DBPhyStats
 SVar:DBPhyStats:DB$ Pump | Defined$ Self | NumAtt$ +3 | NumDef$ +2 | Duration$ Permanent
-SVar:TrigSac:Mode$ DamageDone | ValidTarget$ Card.Self | Execute$ DBSac | TriggerDescription$ Whenever this creature is dealt damage, sacrifice that many permanents.
+SVar:TrigSac:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | Execute$ DBSac | TriggerDescription$ Whenever this creature is dealt damage, sacrifice that many permanents.
 SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Permanent | Amount$ X
 SVar:X:TriggerCount$DamageAmount
 Oracle:{2}, Pay 2 life: Choose one. Activate only once.\n• This creature becomes a Human Cleric. It gets +1/+1 and gains lifelink.\n• This creature becomes a Phyrexian. It gets +3/+2 and gains trample and "Whenever this creature is dealt damage, sacrifice that many permanents."

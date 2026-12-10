@@ -5,7 +5,7 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 T:Mode$ LosesGame | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigExile | Secondary$ True | TriggerDescription$ When this enchantment enters and whenever an opponent loses the game, exile the top card of each player's library.
 SVar:TrigExile:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExile1
 SVar:DBExile1:DB$ Dig | Defined$ Remembered | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True
-S:Mode$ Continuous | Affected$ Card.IsImprinted | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ ActivePlayer | MayPlayIgnoreColor$ True | Description$ During each player's turn, that player may play a land or cast a spell from among cards exiled with this enchantment, and they may spend mana as though it were mana of any color to cast that spell.
+S:Mode$ Continuous | Affected$ Card.IsImprinted | AffectedZone$ Exile | MayPlay$ True | MayPlayLimit$ 1 | MayPlayPlayer$ ActivePlayer | MayPlayIgnoreColor$ True | Description$ During each player's turn, that player may play a land or cast a spell from among cards exiled with this enchantment, and they may spend mana as though it were mana of any color to cast that spell.
 T:Mode$ SpellCast | ValidCard$ Card.CastSa Spell.MayPlaySource | TriggerZones$ Battlefield | Execute$ TrigRefill | TriggerDescription$ When they do, exile the top card of their library.
 T:Mode$ LandPlayed | ValidSA$ SpellAbility.MayPlaySource | TriggerZones$ Battlefield | Execute$ TrigRefill | Secondary$ True | TriggerDescription$ When they do, exile the top card of their library.
 SVar:TrigRefill:DB$ Dig | Defined$ TriggeredPlayer | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | Imprint$ True

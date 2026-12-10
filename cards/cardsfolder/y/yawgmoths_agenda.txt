@@ -3,6 +3,6 @@ ManaCost:3 B B
 Types:Enchantment
 S:Mode$ CantBeCast | ValidCard$ Card | Caster$ You | NumLimitEachTurn$ 1 | Description$ You can't cast more than one spell each turn.
 S:Mode$ Continuous | Affected$ Card.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play lands and cast spells from your graveyard.
-R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Card.YouOwn | Destination$ Graveyard | ReplaceWith$ ExileInstead | Description$ If a card would be put into your graveyard from anywhere, exile it instead.
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Card.!token+YouOwn | Destination$ Graveyard | ReplaceWith$ ExileInstead | Description$ If a card would be put into your graveyard from anywhere, exile it instead.
 SVar:ExileInstead:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
 Oracle:You can't cast more than one spell each turn.\nYou may play lands and cast spells from your graveyard.\nIf a card would be put into your graveyard from anywhere, exile it instead.

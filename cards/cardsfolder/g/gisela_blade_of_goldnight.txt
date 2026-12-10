@@ -4,10 +4,10 @@ Types:Legendary Creature Angel
 PT:5/5
 K:Flying
 K:First Strike
-R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card | ValidTarget$ Opponent,Permanent.OppCtrl | ReplaceWith$ DBDouble | Description$ If a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card,Emblem | ValidTarget$ Opponent,Permanent.OppCtrl | ReplaceWith$ DBDouble | Description$ If a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.
 SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
 SVar:X:ReplaceCount$DamageAmount/Twice
-R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card | ValidTarget$ You,Permanent.YouCtrl | ReplaceWith$ DBHalf | Description$ If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.
-SVar:DBHalf:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ Y
-SVar:Y:ReplaceCount$DamageAmount/HalfDown
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You,Permanent.YouCtrl | ReplaceWith$ DBHalf | PreventionEffect$ True | Description$ If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.
+SVar:DBHalf:DB$ ReplaceDamage | Amount$ Y
+SVar:Y:ReplaceCount$DamageAmount/HalfUp
 Oracle:Flying, first strike\nIf a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.\nIf a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.

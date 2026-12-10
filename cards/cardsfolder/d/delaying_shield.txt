@@ -5,8 +5,9 @@ R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$
 SVar:PutDelay:DB$ PutCounter | Defined$ Self | CounterType$ DELAY | CounterNum$ X
 SVar:X:ReplaceCount$DamageAmount
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ At the beginning of your upkeep, remove all delay counters from this enchantment. For each delay counter removed this way, you lose 1 life unless you pay {1}{W}.
-SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ DELAY | CounterNum$ All | SubAbility$ DBPayEach
-SVar:DBPayEach:DB$ Repeat | RepeatCount$ Y | RepeatSubAbility$ DBLoseOrPay
-SVar:Y:Count$CardCounters.DELAY
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ DELAY | CounterNum$ All | RememberRemoved$ True | SubAbility$ DBPayEach
+SVar:DBPayEach:DB$ Repeat | MaxRepeat$ Y | RepeatSubAbility$ DBLoseOrPay | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedSize
 SVar:DBLoseOrPay:DB$ LoseLife | Defined$ You | LifeAmount$ 1 | UnlessCost$ 1 W | UnlessPayer$ You
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:If damage would be dealt to you, put that many delay counters on this enchantment instead.\nAt the beginning of your upkeep, remove all delay counters from this enchantment. For each delay counter removed this way, you lose 1 life unless you pay {1}{W}.

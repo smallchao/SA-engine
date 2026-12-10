@@ -4,11 +4,9 @@ Types:Legendary Creature Spider Human Hero
 PT:3/3
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever Sensational Spider-Man attacks, tap target creature defending player controls and put a stun counter on it. Then you may remove up to three stun counters from among all permanents. Draw cards equal to the number of stun counters removed this way.
 SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.ControlledBy DefendingPlayer | SubAbility$ DBStun
-SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBRepeat
-SVar:DBRepeat:DB$ Repeat | RepeatCount$ 3 | RepeatOptional$ True | RepeatSubAbility$ DBChoose
-SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Permanent.counters_GE1_STUN | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ False | RememberChosen$ True | SubAbility$ DBRem
-SVar:DBRem:DB$ RemoveCounter | Defined$ Remembered | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:C:Count$RememberedSize
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBRemoveCounters
+SVar:DBRemoveCounters:DB$ RemoveCounter | Choices$ Permanent.counters_GE1_STUN | ChoiceOptional$ True | CounterType$ STUN | CounterNum$ 3 | CounterNumShared$ True | UpTo$ True | RememberAmount$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
 Oracle:Whenever Sensational Spider-Man attacks, tap target creature defending player controls and put a stun counter on it. Then you may remove up to three stun counters from among all permanents. Draw cards equal to the number of stun counters removed this way.

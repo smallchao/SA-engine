@@ -4,8 +4,9 @@ Types:Creature Phyrexian Angel
 PT:5/6
 K:Flying
 K:MayEffectFromOpeningHand:DBFirst
-SVar:DBFirst:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBDelay | SpellDescription$ When each opponent casts their first spell of the game, counter that spell unless that player pays {1}.
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ SpellCast | ValidActivatingPlayer$ Player.IsRemembered | Execute$ DBCounter1 | RememberObjects$ Remembered
+SVar:DBFirst:DB$ Reveal | RevealDefined$ Self | SubAbility$ DBRepeat | SpellDescription$ You may reveal this card from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {1}.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ SpellCast | ValidActivatingPlayer$ Player.IsTriggerRemembered | Execute$ DBCounter1 | RememberObjects$ Remembered
 SVar:DBCounter1:DB$ Counter | Defined$ TriggeredSpellAbility | UnlessCost$ 1 | UnlessPayer$ TriggeredActivator
 T:Mode$ SpellCast | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever an opponent casts a spell, counter it unless that player pays {1}.
 SVar:TrigCounter:DB$ Counter | Defined$ TriggeredSpellAbility | UnlessCost$ 1 | UnlessPayer$ TriggeredActivator

@@ -3,8 +3,8 @@ ManaCost:6 G G
 Types:Creature Elephant
 PT:9/9
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigDestroy | TriggerDescription$ When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.
-SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonCreature | TgtPrompt$ Select up to three target noncreature permanents | TargetMin$ 0 | TargetMax$ 3 | RememberDestroyed$ True | SubAbility$ DBRepeat
-SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered | UseImprinted$ False | Zone$ Graveyard | RepeatSubAbility$ DBToken | SubAbility$ DBCleanup
-SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_3_3_elephant | TokenOwner$ RememberedController
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Permanent.nonCreature | TgtPrompt$ Select up to three target noncreature permanents | TargetMin$ 0 | TargetMax$ 3 | SubAbility$ MakeTokens
+SVar:MakeTokens:DB$ RepeatEach | RepeatSubAbility$ DBToken | DefinedCards$ Targeted | ChangeZoneTable$ True | SubAbility$ DBCleanup
+SVar:DBToken:DB$ Token | ConditionDefined$ Remembered | ConditionPresent$ Card.inRealZoneGraveyard | TokenAmount$ 1 | TokenScript$ g_3_3_elephant | TokenOwner$ RememberedController
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.

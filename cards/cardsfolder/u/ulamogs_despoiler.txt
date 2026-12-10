@@ -3,7 +3,7 @@ ManaCost:6
 Types:Creature Eldrazi Processor
 PT:5/5
 K:ETBReplacement:Other:DBProcess
-SVar:DBProcess:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 2 | Optional$ True | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ As this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, this creature enters with four +1/+1 counters on it.
+SVar:DBProcess:DB$ ChangeZone | Origin$ Exile | Destination$ Graveyard | ChangeType$ Card.OppOwn | ChangeNum$ 2 | Optional$ True | Mandatory$ True | ConditionPresent$ Card.OppOwn | ConditionZone$ Exile | ConditionCompare$ GE2 | RememberChanged$ True | SubAbility$ DBCounter | SpellDescription$ As this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, this creature enters with four +1/+1 counters on it.
 SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 4 | ETB$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ2 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:As this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, this creature enters with four +1/+1 counters on it.

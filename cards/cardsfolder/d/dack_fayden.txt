@@ -6,6 +6,6 @@ A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Playe
 SVar:DBDiscard:DB$ Discard | Defined$ Targeted | NumCards$ 2 | Mode$ TgtChoose
 A:AB$ GainControl | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Gain control of target artifact.
 A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Dack Fayden | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever you cast a spell that targets one or more permanents, gain control of those permanents."
-SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Permanent | TriggerZones$ Command | Execute$ DBControl | TriggerDescription$ Whenever you cast a spell that targets one or more permanents, gain control of those permanents.
+SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TargetsValid$ Permanent.inZoneBattlefield | TriggerZones$ Command | Execute$ DBControl | TriggerDescription$ Whenever you cast a spell that targets one or more permanents, gain control of those permanents.
 SVar:DBControl:DB$ GainControl | Defined$ TriggeredSpellAbilityTargets | NewController$ You
 Oracle:[+1]: Target player draws two cards, then discards two cards.\n[−2]: Gain control of target artifact.\n[−6]: You get an emblem with "Whenever you cast a spell that targets one or more permanents, gain control of those permanents."

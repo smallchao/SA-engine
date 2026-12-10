@@ -1,6 +1,9 @@
 Name:Splinter
 ManaCost:2 G G
 Types:Sorcery
-A:SP$ ChangeZone | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBSearch | SpellDescription$ Exile target artifact. Search its controller's graveyard, hand, and library for all cards with the same name as that artifact and exile them. Then that player shuffles.
-SVar:DBSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Exile | DefinedPlayer$ TargetedController | Chooser$ You | Hidden$ True | ChangeType$ Targeted.sameName | ChangeNum$ 99 | Shuffle$ True
+A:SP$ ChangeZone | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ ExileYard | SpellDescription$ Exile target artifact. Search its controller's graveyard, hand, and library for all cards with the same name as that artifact and exile them. Then that player shuffles.
+SVar:ExileYard:DB$ ChangeZoneAll | Origin$ Graveyard | Destination$ Exile | Defined$ RememberedController | ChangeType$ Remembered.sameName | SubAbility$ ExileHand | StackDescription$ None
+SVar:ExileHand:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ RememberedController | Chooser$ You | ChangeType$ Remembered.sameName | ChangeNum$ All | SubAbility$ ExileLib | StackDescription$ None
+SVar:ExileLib:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ RememberedController | Chooser$ You | ChangeType$ Remembered.sameName | ChangeNum$ All | Shuffle$ True | SubAbility$ DBCleanup | StackDescription$ None
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Exile target artifact. Search its controller's graveyard, hand, and library for all cards with the same name as that artifact and exile them. Then that player shuffles.

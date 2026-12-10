@@ -2,6 +2,7 @@ Name:Possessed Portal
 ManaCost:8
 Types:Artifact
 R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | Prevent$ True | Description$ If a player would draw a card, that player skips that draw instead.
-T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of each end step, each player sacrifices a permanent of their choice unless they discard a card.
-SVar:TrigSac:DB$ Sacrifice | Defined$ Player | SacValid$ Permanent | UnlessCost$ Discard<1/Card> | UnlessPayer$ Player
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of each end step, each player sacrifices a permanent of their choice unless they discard a card.
+SVar:TrigSac:DB$ RepeatEach | RepeatSubAbility$ DBSac | RepeatPlayers$ Player
+SVar:DBSac:DB$ Sacrifice | SacValid$ Permanent | Defined$ Player.IsRemembered | UnlessCost$ Discard<1/Card> | UnlessPayer$ Remembered
 Oracle:If a player would draw a card, that player skips that draw instead.\nAt the beginning of each end step, each player sacrifices a permanent of their choice unless they discard a card.

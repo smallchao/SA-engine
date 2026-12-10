@@ -1,7 +1,7 @@
 Name:Allure of the Unknown
 ManaCost:3 B R
 Types:Sorcery
-A:SP$ Dig | DigNum$ 6 | ChangeNum$ 1 | ChangeValid$ Card.nonLand | Chooser$ Opponent | DestinationZone$ Exile | DestinationZone2$ Hand | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Reveal the top six cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost.
-SVar:DBPlay:DB$ Play | Defined$ Remembered | Controller$ Opponent | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Dig | DigNum$ 6 | Reveal$ True | ChangeNum$ 1 | ChangeValid$ Card.nonLand | Choser$ Opponent | SetChosenPlayer$ True | DestinationZone$ Exile | DestinationZone2$ Hand | RememberChanged$ True | SubAbility$ DBPlay | SpellDescription$ Reveal the top six cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost.
+SVar:DBPlay:DB$ Play | Defined$ Remembered | Controller$ ChosenPlayer | WithoutManaCost$ True | Optional$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenPlayer$ True
 Oracle:Reveal the top six cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost.

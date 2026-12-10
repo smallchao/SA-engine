@@ -2,13 +2,15 @@ Name:Deadly Cover-Up
 ManaCost:3 B B
 Types:Sorcery
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ CollectEvidence<6> | Description$ As an additional cost to cast this spell, you may collect evidence 6.
-A:SP$ DestroyAll | ValidCards$ Creature | SubAbility$ DBChoose | SpellDescription$ Destroy all creatures. If evidence was collected, exile a card from an opponent's graveyard. Then search its owner's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
-SVar:DBChoose:DB$ ChooseCard | Defined$ You | ChoiceZone$ Graveyard | Choices$ Card.OppOwn | ImprintChosen$ True | Condition$ OptionalCost | ConditionOptionalPaid$ True | SubAbility$ DBExileFirst
-SVar:DBExileFirst:DB$ ChangeZone | Defined$ Imprinted | Origin$ Graveyard | Destination$ Exile | SubAbility$ DBSearchHand
-SVar:DBSearchHand:DB$ ChangeZone | DefinedPlayer$ ImprintedOwner | Origin$ Hand | Destination$ Exile | ChangeType$ Card.sharesNameWith Imprinted | AnyNumber$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBSearchGY
-SVar:DBSearchGY:DB$ ChangeZone | DefinedPlayer$ ImprintedOwner | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.sharesNameWith Imprinted | AnyNumber$ True | Chooser$ You | SubAbility$ DBSearchLib
-SVar:DBSearchLib:DB$ ChangeZone | DefinedPlayer$ ImprintedOwner | Origin$ Library | Destination$ Exile | ChangeType$ Card.sharesNameWith Imprinted | AnyNumber$ True | Chooser$ You | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ ImprintedOwner | NumCards$ X | SubAbility$ DBCleanup
-SVar:X:Remembered$Amount
+A:SP$ DestroyAll | ValidCards$ Creature | SubAbility$ DBExile | SpellDescription$ Destroy all creatures. If evidence was collected, exile a card from an opponent's graveyard. Then search its owner's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+SVar:DBExile:DB$ ChangeZone | Mandatory$ True | ChangeType$ Card.OppOwn | Hidden$ True | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | ConditionDefined$ Collected | ConditionPresent$ Card | SubAbility$ ExileYard
+SVar:ExileYard:DB$ ChangeZone | ChangeType$ Remembered.sameName | Origin$ Graveyard | DefinedPlayer$ RememberedOwner | Chooser$ You | ConditionDefined$ Collected | ConditionPresent$ Card | Destination$ Exile | ChangeNum$ NumInYard | Hidden$ True | SubAbility$ ExileHand
+SVar:ExileHand:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ RememberedOwner | ChangeType$ Remembered.sameName | ConditionDefined$ Collected | ConditionPresent$ Card | ChangeNum$ NumInHand | Chooser$ You | Imprint$ True | SubAbility$ ExileLib
+SVar:ExileLib:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ RememberedOwner | ChangeType$ Remembered.sameName | ConditionDefined$ Collected | ConditionPresent$ Card | ChangeNum$ NumInLib | Chooser$ You | Shuffle$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ RememberedOwner | NumCards$ NumExiledHand | ConditionDefined$ Collected | ConditionPresent$ Card | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:NumInLib:PlayerCountDefinedRememberedOwner$CardsInLibrary
+SVar:NumInHand:PlayerCountDefinedRememberedOwner$CardsInHand
+SVar:NumInYard:PlayerCountDefinedRememberedOwner$CardsInGraveyard
+SVar:NumExiledHand:Imprinted$Amount
 Oracle:As an additional cost to cast this spell, you may collect evidence 6.\nDestroy all creatures. If evidence was collected, exile a card from an opponent's graveyard. Then search its owner's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.

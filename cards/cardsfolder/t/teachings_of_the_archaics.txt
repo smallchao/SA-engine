@@ -1,9 +1,9 @@
 Name:Teachings of the Archaics
 ManaCost:2 U
 Types:Sorcery Lesson
-A:SP$ Draw | Defined$ You | NumCards$ 2 | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE1 | SubAbility$ DBDraw3 | SpellDescription$ If an opponent has more cards in hand than you, draw two cards. Draw three cards instead if an opponent has at least four more cards in hand than you.
-SVar:DBDraw3:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE4
+A:SP$ Draw | Defined$ You | NumCards$ X | ConditionCheckSVar$ Diff | ConditionSVarCompare$ GE1 | SpellDescription$ If an opponent has more cards in hand than you, draw two cards. Draw three cards instead if an opponent has at least four more cards in hand than you.
 SVar:OppHand:PlayerCountOpponents$HighestCardsInHand
 SVar:MyHand:Count$CardsInYourHand
 SVar:Diff:SVar$OppHand/Minus.MyHand
+SVar:X:Count$Compare Diff GE4.3.2
 Oracle:If an opponent has more cards in hand than you, draw two cards. Draw three cards instead if an opponent has at least four more cards in hand than you.

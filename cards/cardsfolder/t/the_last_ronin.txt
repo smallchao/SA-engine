@@ -1,13 +1,14 @@
 Name:The Last Ronin
 ManaCost:4 B G
 Types:Enchantment Saga
-K:Chapter:3:DBDestroy,DBMill,DBDelay
+K:Chapter:3:DBDestroy,DBMill,DBEffect
 SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature | SpellDescription$ Destroy all creatures.
 SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 4 | RememberMilled$ True | SubAbility$ DBReflex | SpellDescription$ Mill four cards. When you do, return target creature card from your graveyard to your hand.
 SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBReturn | TriggerDescription$ When you do, return target creature card from your graveyard to your hand. | SubAbility$ DBCleanup
 SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | ThisTurn$ True | Execute$ DBBoost | SpellDescription$ Whenever a creature you control attacks alone this turn, put three +1/+1 counters on it. It gains trample, lifelink, and indestructible until end of turn.
+SVar:DBEffect:DB$ Effect | Triggers$ TriggerAttack | SpellDescription$ Whenever a creature you control attacks alone this turn, put three +1/+1 counters on it. It gains trample, lifelink, and indestructible until end of turn.
+SVar:TriggerAttack:Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | Execute$ DBBoost | TriggerDescription$ Whenever a creature you control attacks alone this turn, put three +1/+1 counters on it. It gains trample, lifelink, and indestructible until end of turn.
 SVar:DBBoost:DB$ PutCounter | Defined$ TriggeredAttacker | CounterType$ P1P1 | CounterNum$ 3 | SubAbility$ DBKW
 SVar:DBKW:DB$ Pump | Defined$ TriggeredAttacker | KW$ Trample & Lifelink & Indestructible
 Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Destroy all creatures.\nII — Mill four cards. When you do, return target creature card from your graveyard to your hand.\nIII — Whenever a creature you control attacks alone this turn, put three +1/+1 counters on it. It gains trample, lifelink, and indestructible until end of turn.

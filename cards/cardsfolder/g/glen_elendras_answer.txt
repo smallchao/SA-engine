@@ -1,10 +1,9 @@
 Name:Glen Elendra's Answer
 ManaCost:2 U U
 Types:Instant
-R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.
-A:SP$ RepeatEach | RepeatCards$ Spell.OppCtrl,Activated.OppCtrl,Triggered.OppCtrl | RepeatSubAbility$ DBCounter | SubAbility$ DBToken | SpellDescription$ Counter all spells your opponents control and all abilities your opponents control. Create a 1/1 blue and black Faerie creature token with flying for each spell and ability countered this way.
-SVar:DBCounter:DB$ Counter | Defined$ Remembered | RememberCountered$ True
+R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | Description$ This spell can't be countered.
+A:SP$ Counter | Defined$ ValidStack Spell.OppCtrl,Activated.OppCtrl,Triggered.OppCtrl | RememberCounteredSA$ True | SubAbility$ DBToken | SpellDescription$ Counter all spells your opponents control and all abilities your opponents control. Create a 1/1 blue and black Faerie creature token with flying for each spell and ability countered this way.
 SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ ub_1_1_faerie_flying | TokenOwner$ You | SubAbility$ DBCleanup
-SVar:X:Count$Valid Card.IsRemembered
+SVar:X:Count$RememberedSize
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:This spell can't be countered.\nCounter all spells your opponents control and all abilities your opponents control. Create a 1/1 blue and black Faerie creature token with flying for each spell and ability countered this way.

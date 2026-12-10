@@ -1,6 +1,9 @@
 Name:Harsh Mercy
 ManaCost:2 W
 Types:Sorcery
-A:SP$ ChooseType | Defined$ Player | Type$ Creature | Note$ True | SubAbility$ DBDestroy | SpellDescription$ Each player chooses a creature type. Destroy all creatures that aren't of a type chosen this way. They can't be regenerated.
-SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.!NotedType | NoRegen$ True
+A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChooseType | SubAbility$ DBDestroyAll | SpellDescription$ Each player chooses a creature type. Destroy all creatures that aren't of a type chosen this way. They can't be regenerated.
+SVar:DBChooseType:DB$ ChooseType | Defined$ Player.IsRemembered | Type$ Creature | SubAbility$ DBRemember
+SVar:DBRemember:DB$ PumpAll | ValidCards$ Creature.ChosenType | RememberPumped$ True
+SVar:DBDestroyAll:DB$ DestroyAll | ValidCards$ Creature.!IsRemembered | NoRegen$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Each player chooses a creature type. Destroy all creatures that aren't of a type chosen this way. They can't be regenerated.

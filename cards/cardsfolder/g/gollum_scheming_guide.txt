@@ -11,12 +11,12 @@ SVar:DBLandYes:DB$ Dig | DigNum$ 1 | DestinationZone$ Library | LibraryPosition$
 SVar:DBLandNo:DB$ Dig | DigNum$ 1 | DestinationZone$ Library | LibraryPosition$ 0 | Reveal$ True | RememberChanged$ True | SubAbility$ DBCheckNonlandRight | SpellDescription$ No, it is not a land
 SVar:DBNonlandYes:DB$ Dig | DigNum$ 1 | DestinationZone$ Library | LibraryPosition$ 0 | Reveal$ True | RememberChanged$ True | SubAbility$ DBCheckNonlandRight | SpellDescription$ Yes, it is a nonland
 SVar:DBNonlandNo:DB$ Dig | DigNum$ 1 | DestinationZone$ Library | LibraryPosition$ 0 | Reveal$ True | RememberChanged$ True | SubAbility$ DBCheckLandRight | SpellDescription$ No, it is not a nonland
-SVar:DBCheckLandRight:DB$ RemoveFromCombat | Defined$ Self | ConditionPresent$ Land.IsRemembered | SubAbility$ DBWrongLand
-SVar:DBWrongLand:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBUnblockLand
-SVar:DBUnblockLand:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBCleanup
-SVar:DBCheckNonlandRight:DB$ RemoveFromCombat | Defined$ Self | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBWrongNonland
-SVar:DBWrongNonland:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionPresent$ Land.IsRemembered | SubAbility$ DBUnblockNonland
-SVar:DBUnblockNonland:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionPresent$ Land.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCheckLandRight:DB$ RemoveFromCombat | Defined$ Self | ConditionZone$ Library | ConditionPresent$ Land.IsRemembered | SubAbility$ DBWrongLand
+SVar:DBWrongLand:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionZone$ Library | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBUnblockLand
+SVar:DBUnblockLand:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionZone$ Library | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBCleanup
+SVar:DBCheckNonlandRight:DB$ RemoveFromCombat | Defined$ Self | ConditionZone$ Library | ConditionPresent$ Card.nonLand+IsRemembered | SubAbility$ DBWrongNonland
+SVar:DBWrongNonland:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionZone$ Library | ConditionPresent$ Land.IsRemembered | SubAbility$ DBUnblockNonland
+SVar:DBUnblockNonland:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STUnblock | ConditionZone$ Library | ConditionPresent$ Land.IsRemembered | SubAbility$ DBCleanup
 SVar:STUnblock:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ Gollum can't be blocked this turn.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Whenever Gollum attacks, look at the top two cards of your library, put them back in any order, then choose land or nonland. An opponent guesses whether the top card of your library is the chosen kind. Reveal that card. If they guessed right, remove Gollum from combat. Otherwise, you draw a card and Gollum can't be blocked this turn.

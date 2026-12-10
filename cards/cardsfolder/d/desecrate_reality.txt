@@ -3,6 +3,6 @@ ManaCost:7
 Types:Instant
 A:SP$ ChangeZone | ValidTgts$ Permanent.OppCtrl+cmcEven | TgtPrompt$ Select up to one target permanent with an even mana value each opponent controls | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturn | SpellDescription$ For each opponent, exile up to one target permanent that player controls with an even mana value. (Zero is even.)
 SVar:X:PlayerCountOpponents$Amount
-SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.YouOwn+cmcOdd | ChangeNum$ 1 | Hidden$ True | ConditionCheckSVar$ Adamant | ConditionSVarCompare$ GE1 | SpellDescription$ Adamant — If at least three colorless mana was spent to cast this spell, return a permanent card with an odd mana value from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.YouOwn+cmcOdd | ChangeNum$ 1 | Hidden$ True | Mandatory$ True | ConditionCheckSVar$ Adamant | ConditionSVarCompare$ GE1 | SpellDescription$ Adamant — If at least three colorless mana was spent to cast this spell, return a permanent card with an odd mana value from your graveyard to the battlefield.
 SVar:Adamant:Count$Adamant.Colorless.1.0
 Oracle:For each opponent, exile up to one target permanent that player controls with an even mana value. (Zero is even.)\nAdamant — If at least three colorless mana was spent to cast this spell, return a permanent card with an odd mana value from your graveyard to the battlefield.

@@ -1,8 +1,8 @@
 Name:Painful Bond
 ManaCost:1 B
 Types:Instant
-A:SP$ Draw | NumCards$ 2 | Defined$ You | SubAbility$ DBAnimate | SpellDescription$ Draw two cards, then cards in your hand with mana value 3 or greater perpetually gain "When you cast this spell, you lose 1 life."
-SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Card.YouOwn+cmcGE3 | Zone$ Hand | Triggers$ TrigLose | Duration$ Perpetual
+A:SP$ Draw | NumCards$ 2 | Defined$ You | SubAbility$ DBAnimate | SpellDescription$ Draw two cards, then nonland cards in your hand with mana value 3 or less perpetually gain "When you cast this spell, you lose 1 life."
+SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Card.nonLand+cmcLE3+YouOwn | Zone$ Hand | Triggers$ TrigLose | Duration$ Perpetual
 SVar:TrigLose:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ DBLose | TriggerDescription$ When you cast this spell, you lose 1 life.
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
 Oracle:Draw two cards, then cards in your hand with mana value 3 or greater perpetually gain "When you cast this spell, you lose 1 life."

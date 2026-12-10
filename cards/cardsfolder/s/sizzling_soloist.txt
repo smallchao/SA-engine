@@ -3,8 +3,11 @@ ManaCost:3 R
 Types:Creature Human Citizen
 PT:3/2
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCantBlock | TriggerDescription$ Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able.
-SVar:TrigCantBlock:DB$ Pump | ValidTgts$ Creature.OppCtrl | KW$ HIDDEN CARDNAME can't block. | SubAbility$ DBAttack
-SVar:DBAttack:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STMustAttack | Duration$ UntilEndOfCombatYourNextTurn | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2
-SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | Description$ That creature attacks during its controller's next combat phase if able.
+SVar:TrigCantBlock:DB$ Pump | ValidTgts$ Creature.OppCtrl | KW$ HIDDEN CARDNAME can't block. | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ2 | RememberObjects$ Targeted | Triggers$ MustAttackTrig | Duration$ Permanent | ExileOnMoved$ Battlefield
+SVar:MustAttackTrig:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Player.controlsCreature.IsRemembered_GE1 | Execute$ TrigAttacks | Static$ True | TriggerDescription$ That creature attacks during its controller's next combat phase if able.
+SVar:TrigAttacks:DB$ Animate | Defined$ Remembered | staticAbilities$ MustAttack | Duration$ UntilEndOfCombat | SubAbility$ ExileSelf
+SVar:MustAttack:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ That creature attacks during its controller's next combat phase if able.
+SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile | Defined$ Self
 SVar:X:Count$ResolvedThisTurn
 Oracle:Alliance — Whenever another creature you control enters, target creature an opponent controls can't block this turn. If this is the second time this ability has resolved this turn, that creature attacks during its controller's next combat phase if able.

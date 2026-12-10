@@ -6,8 +6,7 @@ SVar:DBPut:DB$ PutCounter | Defined$ Self | CounterType$ PLAN | CounterNum$ 1
 T:Mode$ CounterAdded | ValidCard$ Card.Self | CounterType$ PLAN | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ EQ4 | Execute$ TrigSac | TriggerDescription$ When the fourth plan counter is put on this enchantment, sacrifice it. When you do, return target creature card from your graveyard to the battlefield.
 SVar:X:Count$CardCounters.PLAN
 SVar:TrigSac:DB$ Sacrifice | Defined$ Self | RememberSacrificed$ True | SubAbility$ DBTrig
-SVar:DBTrig:DB$ DelayedTrigger | Mode$ Always | Execute$ DBReturn | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | TriggerDescription$ When you do, return target creature card from your graveyard to the battlefield.
-SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | SubAbility$ DBCleanup
+SVar:DBTrig:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBReturn | SubAbility$ DBCleanup | TriggerDescription$ When you do, return target creature card from your graveyard to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:Y:Count$RememberedSize
 Oracle:Tap an untapped Villain you control: Mill a card. Put a plan counter on this enchantment. Activate only as a sorcery. (To mill a card, put the top card of your library into your graveyard.)\nWhen the fourth plan counter is put on this enchantment, sacrifice it. When you do, return target creature card from your graveyard to the battlefield.

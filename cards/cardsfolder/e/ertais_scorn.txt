@@ -1,7 +1,7 @@
 Name:Ertai's Scorn
 ManaCost:1 U U
 Types:Instant
-S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Color$ U | EffectZone$ All | CheckSVar$ X | SVarCompare$ GE2 | Description$ This spell costs {U} less to cast if an opponent cast two or more spells this turn.
-SVar:X:Count$ThisTurnCast_Card.OppCtrl
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 1 | Color$ U | EffectZone$ All | CheckSVar$ OppCastThisTurn | Description$ This spell costs {U} less to cast if an opponent cast two or more spells this turn.
+SVar:OppCastThisTurn:PlayerCountOpponents$ConditionGE2 SpellsCastThisTurn
 A:SP$ Counter | TargetType$ Spell | ValidTgts$ Card | TgtPrompt$ Select target spell | SpellDescription$ Counter target spell.
 Oracle:This spell costs {U} less to cast if an opponent cast two or more spells this turn.\nCounter target spell.

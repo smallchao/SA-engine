@@ -3,7 +3,7 @@ ManaCost:no cost
 Types:Scheme
 T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEach | TriggerDescription$ When you set this scheme in motion, each opponent chooses a creature they control, then sacrifices the rest.
 SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Opponent | RepeatSubAbility$ DBChoose
-SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.YouCtrl | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBSac
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature | ControlledByPlayer$ Chooser | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBSac
 SVar:DBSac:DB$ SacrificeAll | ValidCards$ Creature.ControlledBy Remembered+!IsRemembered | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When you set this scheme in motion, each opponent chooses a creature they control, then sacrifices the rest.

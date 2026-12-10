@@ -1,8 +1,9 @@
 Name:Self-Destruct
 ManaCost:1 R
 Types:Instant
-A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBDamage | SpellDescription$ Target creature you control deals X damage to any other target and X damage to itself, where X is its power.
-SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any other target | TargetUnique$ True | NumDmg$ X | DamageSource$ ParentTarget | SubAbility$ DBSelf
-SVar:DBSelf:DB$ DealDamage | Defined$ ParentTarget | NumDmg$ X | DamageSource$ ParentTarget
-SVar:X:ParentTargeted$CardPower
+A:SP$ DealDamage | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumDmg$ X | DamageMap$ True | SubAbility$ DBDealDamage2 | DamageSource$ ThisTargetedCard | SpellDescription$ Target creature you control deals X damage to any other target and X damage to itself, where X is its power.
+SVar:DBDealDamage2:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any other target | TargetUnique$ True | NumDmg$ Y | SubAbility$ DBDamageResolve | DamageSource$ ParentTarget
+SVar:DBDamageResolve:DB$ DamageResolve
+SVar:X:Targeted$CardPower
+SVar:Y:ParentTargeted$CardPower
 Oracle:Target creature you control deals X damage to any other target and X damage to itself, where X is its power.

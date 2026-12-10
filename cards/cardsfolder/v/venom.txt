@@ -2,9 +2,9 @@ Name:Venom
 ManaCost:1 G G
 Types:Enchantment Aura
 K:Enchant:Creature
-T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.EnchantedBy | ValidBlocker$ Creature.nonWall | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.
-T:Mode$ Blocks | ValidCard$ Creature.EnchantedBy | ValidBlocked$ Creature.nonWall | TriggerZones$ Battlefield | Execute$ TrigDelayBlocks | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.
-SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredBlocker | TriggerDescription$ Destroy that creature at end of combat.
-SVar:TrigDelayBlocks:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredAttacker | TriggerDescription$ Destroy that creature at end of combat.
-SVar:DBDestroy:DB$ Destroy | Defined$ Remembered
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.nonWall | ValidBlocker$ Card.AttachedBy | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.AttachedBy | ValidBlocker$ Creature.nonWall | Secondary$ True | TriggerZones$ Battlefield | Execute$ TrigDelayBlocks | TriggerDescription$ Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.
+SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ValidPlayer$ Player | Execute$ DBDestroy | RememberObjects$ TriggeredAttackerLKICopy | TriggerDescription$ Destroy blocked creature at end of combat.
+SVar:TrigDelayBlocks:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ValidPlayer$ Player | Execute$ DBDestroy | RememberObjects$ TriggeredBlockerLKICopy | TriggerDescription$ Destroy blocking creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
 Oracle:Enchant creature\nWhenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.

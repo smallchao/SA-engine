@@ -3,7 +3,7 @@ ManaCost:2 B R
 Types:Legendary Creature Human Minion
 PT:3/2
 A:AB$ Effect | Cost$ Discard<1/Card> | StaticAbilities$ STPlay | ActivationLimit$ 1 | SpellDescription$ You may cast a creature spell from your graveyard this turn. Activate only once each turn.
-SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Creature.YouOwn | AffectedZone$ Graveyard | EffectZone$ Command | Description$ You may cast a creature spell from your graveyard this turn.
+SVar:STPlay:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Creature.nonLand+YouOwn | AffectedZone$ Graveyard | ValidSA$ Spell | EffectZone$ Command | Description$ You may cast a creature spell from your graveyard this turn.
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.nonToken+YouCtrl+!wasCastFromYourHand | TriggerZones$ Battlefield | Execute$ TrigHaste | TriggerDescription$ Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.
 SVar:TrigHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste | Duration$ UntilYourNextTurn
 Oracle:Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each turn.\nWhenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.

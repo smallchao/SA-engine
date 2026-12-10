@@ -2,12 +2,10 @@ Name:Runesword
 ManaCost:6
 Types:Artifact
 A:AB$ Pump | Cost$ 3 T | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | NumAtt$ +2 | SubAbility$ DBDelay | SpellDescription$ Target attacking creature gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, sacrifice this artifact. If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn. If a creature dealt damage by the targeted creature would die this turn, exile that creature instead.
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsRemembered | ThisTurn$ True | Execute$ TrigSac | RememberObjects$ Targeted | SubAbility$ DBEffect
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsTriggerRemembered | ThisTurn$ True | Execute$ TrigSac | RememberObjects$ Targeted | SubAbility$ DBEffect
 SVar:TrigSac:DB$ Sacrifice | Defined$ Self
-SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | Triggers$ TrigDmg | Duration$ EndOfTurn
-SVar:TrigDmg:Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Creature | TriggerZones$ Command | Execute$ DBMark
-SVar:DBMark:DB$ Effect | RememberObjects$ TriggeredTarget | StaticAbilities$ STNoRegen | ReplacementEffects$ REExile | Duration$ EndOfTurn
-SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Card.IsRemembered
-SVar:REExile:Event$ Moved | ActiveZones$ Command | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExile
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STNoRegen | ReplacementEffects$ REExile | Duration$ EndOfTurn
+SVar:STNoRegen:Mode$ CantRegenerate | ValidCard$ Creature.DamagedBy Remembered
+SVar:REExile:Event$ Moved | ValidLKI$ Creature.DamagedBy Remembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
 Oracle:{3}, {T}: Target attacking creature gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, sacrifice this artifact. If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn. If a creature dealt damage by the targeted creature would die this turn, exile that creature instead.

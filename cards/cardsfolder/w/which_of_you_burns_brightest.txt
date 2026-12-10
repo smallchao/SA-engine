@@ -3,6 +3,6 @@ ManaCost:no cost
 Types:Scheme
 T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigPay | TriggerDescription$ When you set this scheme in motion, you may pay {X}. If you do, this scheme deals X damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls.
 SVar:TrigPay:DB$ DealDamage | ValidTgts$ Opponent,Planeswalker | NumDmg$ X | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBDmgAll
-SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.TargetedPlayerCtrl | NumDmg$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
+SVar:DBDmgAll:DB$ DamageAll | ValidCards$ Creature.ControlledBy TargetedOrController | NumDmg$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1
 SVar:X:Count$xPaid
 Oracle:When you set this scheme in motion, you may pay {X}. If you do, this scheme deals X damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls.

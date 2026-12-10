@@ -1,10 +1,10 @@
 Name:Explosion of Riches
 ManaCost:5 R
 Types:Sorcery
-A:SP$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBTrig1 | SpellDescription$ Draw a card, then each other player may draw a card. Whenever a card is drawn this way, Explosion of Riches deals 5 damage to target opponent chosen at random from among your opponents.
-SVar:DBTrig1:DB$ ImmediateTrigger | Execute$ DBDmg | SubAbility$ DBOthers
-SVar:DBOthers:DB$ RepeatEach | RepeatPlayers$ Player.Other | RepeatSubAbility$ DBMayDraw
-SVar:DBMayDraw:DB$ Draw | Defined$ Remembered | NumCards$ 1 | Optional$ True | SubAbility$ DBTrig2
-SVar:DBTrig2:DB$ ImmediateTrigger | Execute$ DBDmg
+A:SP$ Draw | Defined$ You | NumCards$ 1 | RememberDrawn$ True | SubAbility$ DBOthers | SpellDescription$ Draw a card, then each other player may draw a card. Whenever a card is drawn this way, Explosion of Riches deals 5 damage to target opponent chosen at random from among your opponents.
+SVar:DBOthers:DB$ Draw | Defined$ Player.Other | OptionalDecider$ True | NumCards$ 1 | RememberDrawn$ True | SubAbility$ DBImmediateTrigger
+SVar:DBImmediateTrigger:DB$ ImmediateTrigger | Execute$ DBDmg | TriggerAmount$ X | SubAbility$ DBCleanup | TriggerDescription$ Whenever a card is drawn this way, Explosion of Riches deals 5 damage to target opponent chosen at random from among your opponents.
 SVar:DBDmg:DB$ DealDamage | ValidTgts$ Opponent | TargetsAtRandom$ True | NumDmg$ 5
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Remembered$Amount
 Oracle:Draw a card, then each other player may draw a card. Whenever a card is drawn this way, Explosion of Riches deals 5 damage to target opponent chosen at random from among your opponents.

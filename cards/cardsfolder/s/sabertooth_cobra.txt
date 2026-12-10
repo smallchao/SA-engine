@@ -3,7 +3,9 @@ ManaCost:2 G
 Types:Creature Snake
 PT:2/2
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigPoison | TriggerDescription$ Whenever this creature deals damage to a player, that player gets a poison counter. The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step.
-SVar:TrigPoison:DB$ Poison | Defined$ TriggeredTarget | Num$ 1 | SubAbility$ DBDelay
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.IsRemembered | RememberObjects$ TriggeredTarget | Execute$ TrigPoison2 | TriggerDescription$ The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step.
-SVar:TrigPoison2:DB$ Poison | Defined$ DelayTriggerRemembered | Num$ 1 | UnlessCost$ 2 | UnlessPayer$ DelayTriggerRemembered
+SVar:TrigPoison:DB$ Poison | Defined$ TriggeredTarget | Num$ 1 | SubAbility$ CobraEffect
+SVar:CobraEffect:DB$ Effect | Abilities$ PayUp | Duration$ Permanent | Triggers$ PoisonTrig | RememberObjects$ TriggeredTarget
+SVar:PayUp:ST$ ChangeZone | Activator$ Player.IsRemembered | ActivationZone$ Command | Cost$ 2 | Defined$ Self | Origin$ Command | Destination$ Exile | SpellDescription$ Pay {2} to avoid another poison counter.
+SVar:PoisonTrig:Mode$ Phase | OneOff$ True | Phase$ Upkeep | ValidPlayer$ Player.IsRemembered | TriggerZones$ Command | Execute$ Bleed | TriggerDescription$ The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step.
+SVar:Bleed:DB$ Poison | Defined$ Remembered | Num$ 1
 Oracle:Whenever this creature deals damage to a player, that player gets a poison counter. The player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step. (A player with ten or more poison counters loses the game.)

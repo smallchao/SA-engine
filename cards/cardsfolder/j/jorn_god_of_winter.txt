@@ -10,8 +10,8 @@ ALTERNATE
 Name:Kaldring, the Rimestaff
 ManaCost:1 U B
 Types:Legendary Snow Artifact
-A:AB$ Effect | Cost$ T | ValidTgts$ Permanent.Snow+YouOwn | TgtZone$ Graveyard | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STPlay | ReplacementEffects$ RETapped | SpellDescription$ You may play target snow permanent card from your graveyard this turn. If you do, it enters tapped.
+A:AB$ Effect | Cost$ T | ValidTgts$ Permanent.Snow+YouCtrl | TgtZone$ Graveyard | TgtPrompt$ Choose target snow permanent card in your graveyard | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STPlay | ReplacementEffects$ RETapped | SpellDescription$ You may play target snow permanent card from your graveyard this turn. If you do, it enters tapped.
 SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Graveyard | MayPlay$ True | Description$ You may play target snow permanent card from your graveyard this turn.
-SVar:RETapped:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap | Description$ If you do, it enters tapped.
+SVar:RETapped:Event$ Moved | ValidCard$ Card.IsRemembered,Card.CastSa Spell.MayPlaySource | ValidCause$ SpellAbility.MayPlaySource | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap | Description$ If you do, it enters tapped.
 SVar:DBTap:DB$ Tap | Defined$ ReplacedCard | ETB$ True
 Oracle:{T}: You may play target snow permanent card from your graveyard this turn. If you do, it enters tapped.

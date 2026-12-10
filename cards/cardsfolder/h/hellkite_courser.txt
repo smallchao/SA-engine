@@ -5,7 +5,7 @@ PT:6/5
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCommander | TriggerDescription$ When this creature enters, you may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step.
 SVar:TrigCommander:DB$ ChangeZone | Origin$ Command | Destination$ Battlefield | ChangeType$ Card.IsCommander+YouOwn | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True | SubAbility$ DBPump
-SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBDelay
+SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Haste | Duration$ Permanent | SubAbility$ DBDelay
 SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ TrigBack | RememberObjects$ Remembered | TriggerDescription$ Return it to the command zone at the beginning of the next end step. | SubAbility$ DBClean
 SVar:TrigBack:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Command
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True

@@ -4,7 +4,7 @@ Types:Legendary Planeswalker Jeska
 Loyalty:0
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBLoyalty | ReplacementResult$ Updated | Description$ Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.
 SVar:DBLoyalty:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ LOYALTY | CounterNum$ C
-SVar:C:Count$CommanderCastFromCommandZone
+SVar:C:Count$TotalCommanderCastFromCommandZone
 A:AB$ Effect | Cost$ AddCounter<0/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | ReplacementEffects$ RTriple | Duration$ UntilYourNextTurn | SpellDescription$ Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.
 SVar:RTriple:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Player.Opponent | IsCombat$ True | ReplaceWith$ DBTriple | Description$ If that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.
 SVar:DBTriple:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ DmgTriple

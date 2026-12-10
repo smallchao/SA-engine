@@ -1,8 +1,8 @@
 Name:Unexplained Absence
 ManaCost:3 W
 Types:Instant
-A:SP$ ChangeZone | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCloak | SpellDescription$ For each player, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller cloaks the top card of their library.
-SVar:DBCloak:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBCloakOne | SubAbility$ DBCleanup
-SVar:DBCloakOne:DB$ Cloak | Defined$ RememberedController | Amount$ 1
+A:SP$ ChangeZone | ValidTgts$ Permanent.nonLand | TgtPrompt$ Select up to one target nonland permanent each player controls | TargetMin$ 0 | TargetMax$ OneEach | TargetsForEachPlayer$ True | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ CloakEach | SpellDescription$ For each player, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller cloaks the top card of their library.
+SVar:CloakEach:DB$ Cloak | Amount$ 1 | Defined$ TopOfLibrary | DefinedPlayer$ RememberedController | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:OneEach:PlayerCountPlayers$Amount
 Oracle:For each player, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller cloaks the top card of their library. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)

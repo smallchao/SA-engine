@@ -18,10 +18,10 @@ Colors:white,black,red
 PT:4/5
 K:Living metal
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever Megatron attacks, you may sacrifice another artifact. When you do, Megatron deals damage equal to the sacrificed artifact's mana value to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert Megatron.
-SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact.Other/another artifact> | Execute$ TrigDmg | TriggerDescription$ When you do, Megatron deals damage equal to the sacrificed artifact's mana value to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert Megatron.
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<1/Artifact.Other/another artifact> | RememberObjects$ Sacrificed | Execute$ TrigDmg | TriggerDescription$ When you do, Megatron deals damage equal to the sacrificed artifact's mana value to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert Megatron.
 SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ X | ExcessDamage$ TargetedController | RememberRedirectedExcess$ True | SubAbility$ DBConvert
-SVar:X:Sacrificed$CardManaCost
+SVar:X:TriggerRemembered$CardManaCost
 SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:Y:Count$RememberedSize
+SVar:Y:Count$RememberedNumber
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nWhenever Megatron attacks, you may sacrifice another artifact. When you do, Megatron deals damage equal to the sacrificed artifact's mana value to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert Megatron.

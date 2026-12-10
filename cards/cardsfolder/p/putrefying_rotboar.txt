@@ -4,7 +4,7 @@ Types:Creature Elemental Boar
 PT:4/5
 K:Lifelink
 T:Mode$ Attacks | ValidCard$ Boar.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPerp | TriggerDescription$ Whenever a Boar you control attacks, each nonland card in defending player's hand perpetually gains "When you cast this spell, you lose 1 life."
-SVar:TrigPerp:DB$ AnimateAll | ValidCards$ Card.nonLand+DefenderCtrl | Zone$ Hand | Triggers$ TrigLose | Duration$ Perpetual
+SVar:TrigPerp:DB$ AnimateAll | ValidCards$ Card.nonLand+OwnedBy TriggeredDefendingPlayer | Zone$ Hand | Triggers$ TrigLose | Duration$ Perpetual
 SVar:TrigLose:Mode$ SpellCast | ValidCard$ Card.Self | Execute$ DBLose | TriggerZones$ Stack | TriggerDescription$ When you cast this spell, you lose 1 life.
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
 Oracle:Lifelink\nWhenever a Boar you control attacks, each nonland card in defending player's hand perpetually gains "When you cast this spell, you lose 1 life."

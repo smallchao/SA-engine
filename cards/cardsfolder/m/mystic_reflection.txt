@@ -1,9 +1,12 @@
 Name:Mystic Reflection
 ManaCost:1 U
 Types:Instant
-A:SP$ Effect | ValidTgts$ Creature.nonLegendary | TgtPrompt$ Select target nonlegendary creature | RememberObjects$ Targeted | ReplacementEffects$ RepCopy | Duration$ EndOfTurn | SpellDescription$ Choose target nonlegendary creature. The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature.
-SVar:RepCopy:Event$ Moved | Destination$ Battlefield | ValidCard$ Creature,Planeswalker | ReplaceWith$ DBClone | ReplacementResult$ Updated | ActiveZones$ Command
-SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ ReplacedCard | SubAbility$ DBExileEff
-SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+A:SP$ Effect | ValidTgts$ Creature.nonLegendary | TgtPrompt$ Select target nonlegendary creature | RememberObjects$ Targeted | ReplacementEffects$ ReplaceETB | Triggers$ TrigRemove | Duration$ EndOfTurn | SpellDescription$ Choose target nonlegendary creature. The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature.
+SVar:ReplaceETB:Event$ Moved | Destination$ Battlefield | ValidCard$ Creature,Planeswalker | ReplaceWith$ EnterAsCopy | Layer$ Copy | ReplacementResult$ Updated | ActiveZones$ Command | Description$ The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature.
+SVar:EnterAsCopy:DB$ Clone | Defined$ Remembered | CloneTarget$ ReplacedCard | SubAbility$ DBImprint
+SVar:DBImprint:DB$ Pump | ImprintCards$ ReplacedCard
+SVar:TrigRemove:Mode$ ChangesZoneAll | CheckSVar$ Z | Execute$ ExileSelf | Static$ True
+SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile | Defined$ Self
+SVar:Z:Imprinted$Amount
 K:Foretell:U
 Oracle:Choose target nonlegendary creature. The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature.\nForetell {U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

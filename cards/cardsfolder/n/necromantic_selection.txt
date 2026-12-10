@@ -2,9 +2,9 @@ Name:Necromantic Selection
 ManaCost:4 B B B
 Types:Sorcery
 A:SP$ DestroyAll | ValidCards$ Creature | RememberDestroyed$ True | SubAbility$ DBChoose | SpellDescription$ Destroy all creatures, then return a creature card put into a graveyard this way to the battlefield under your control. It's a black Zombie in addition to its other colors and types. Exile Necromantic Selection.
-SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.IsRemembered | ChoiceZone$ Graveyard | Mandatory$ True | SubAbility$ DBReturn
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.nonToken+IsRemembered | ChoiceZone$ Graveyard | Mandatory$ True | SubAbility$ DBReturn
 SVar:DBReturn:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | ForgetOtherRemembered$ True | RememberChanged$ True | SubAbility$ DBAnimate
-SVar:DBAnimate:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STZombie | Duration$ Permanent | SubAbility$ DBExile
+SVar:DBAnimate:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STZombie | Duration$ Permanent | ForgetOnMoved$ Battlefield | SubAbility$ DBExile
 SVar:STZombie:Mode$ Continuous | Affected$ Card.IsRemembered | AddType$ Zombie | AddColor$ Black | EffectZone$ Command | Description$ It's a black Zombie in addition to its other colors and types.
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True

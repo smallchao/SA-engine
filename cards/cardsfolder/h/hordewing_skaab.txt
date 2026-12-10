@@ -4,8 +4,8 @@ Types:Creature Zombie Horror
 PT:3/3
 K:Flying
 S:Mode$ Continuous | Affected$ Zombie.Other+YouCtrl | AddKeyword$ Flying | Description$ Other Zombies you control have flying.
-T:Mode$ DamageDoneOnce | ValidSource$ Zombie.YouCtrl | ValidTarget$ Player.Opponent | CombatDamage$ True | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigLoot | TriggerDescription$ Whenever one or more Zombies you control deal combat damage to one or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. If you do, discard that many cards.
+T:Mode$ DamageAll | ValidSource$ Creature.Zombie+YouCtrl | ValidTarget$ Opponent | CombatDamage$ True | OptionalDecider$ You | TriggerZones$ Battlefield | Execute$ TrigLoot | TriggerDescription$ Whenever one or more Zombies you control deal combat damage to one or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. If you do, discard that many cards.
 SVar:TrigLoot:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBDiscard
 SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ X | Mode$ TgtChoose
-SVar:X:TriggeredTargets$Amount
+SVar:X:TriggeredPlayersTargets$Amount
 Oracle:Flying\nOther Zombies you control have flying.\nWhenever one or more Zombies you control deal combat damage to one or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. If you do, discard that many cards.

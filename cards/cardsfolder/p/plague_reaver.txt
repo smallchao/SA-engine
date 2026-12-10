@@ -4,6 +4,6 @@ Types:Creature Beast
 PT:6/5
 T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, sacrifice each other creature you control.
 SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Creature.YouCtrl+Other
-A:AB$ DelayedTrigger | Cost$ Discard<2/Card> Sac<1/CARDNAME> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DelayedTriggerDefinedPlayer$ Targeted | Mode$ Phase | Phase$ Upkeep | Execute$ DBReturn | RememberObjects$ Self | SpellDescription$ Choose target opponent. Return this creature to the battlefield under that player's control at the beginning of their next upkeep.
-SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
+A:AB$ DelayedTrigger | Cost$ Discard<2/Card> Sac<1/CARDNAME> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.IsTriggerRemembered | RememberObjects$ Targeted & SacrificedCards | Execute$ DBReturn | TriggerDescription$ Return Plague Reaver to the battlefield under that player's control at the beginning of their next upkeep. | SpellDescription$ Choose target opponent. Return this creature to the battlefield under that player's control at the beginning of their next upkeep.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Graveyard | Destination$ Battlefield | GainControl$ DelayTriggerRemembered
 Oracle:At the beginning of your end step, sacrifice each other creature you control.\nDiscard two cards, Sacrifice this creature: Choose target opponent. Return this creature to the battlefield under that player's control at the beginning of their next upkeep.

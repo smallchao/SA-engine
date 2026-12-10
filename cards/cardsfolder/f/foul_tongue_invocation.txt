@@ -1,7 +1,7 @@
 Name:Foul-Tongue Invocation
 ManaCost:2 B
 Types:Instant
-S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Behold<1/Dragon/Dragon> | Description$ As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Reveal<1/Dragon> | Description$ As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
 A:SP$ Sacrifice | ValidTgts$ Player | TgtPrompt$ Select target player | SacValid$ Creature | Amount$ 1 | SubAbility$ DBGain | SpellDescription$ Target player sacrifices a creature of their choice. If you revealed a Dragon card or controlled a Dragon as you cast this spell, you gain 4 life.
-SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | Condition$ OptionalCost | ConditionOptionalPaid$ True
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 4 | ConditionCheckSVar$ Count$Presence_Dragon.1.0
 Oracle:As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nTarget player sacrifices a creature of their choice. If you revealed a Dragon card or controlled a Dragon as you cast this spell, you gain 4 life.

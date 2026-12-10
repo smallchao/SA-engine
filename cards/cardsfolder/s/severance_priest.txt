@@ -7,7 +7,7 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigReveal:DB$ RevealHand | ValidTgts$ Opponent | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Targeted | Chooser$ You | ChangeType$ Card.nonLand | ChangeNum$ 1 | Hidden$ True | Optional$ True | RememberChanged$ True
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ When this creature leaves the battlefield, the exiled card's owner creates an X/X white Spirit creature token, where X is the mana value of the exiled card.
-SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_x_x_spirit | TokenPower$ X | TokenToughness$ X | TokenOwner$ RememberedOwner | SubAbility$ DBClean
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ w_x_x_spirit | TokenPower$ X | TokenToughness$ X | TokenOwner$ RememberedOwner | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBClean
 SVar:X:Remembered$CardManaCost
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
 Oracle:Deathtouch\nWhen this creature enters, target opponent reveals their hand. You may choose a nonland card from it. If you do, exile that card.\nWhen this creature leaves the battlefield, the exiled card's owner creates an X/X white Spirit creature token, where X is the mana value of the exiled card.

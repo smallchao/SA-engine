@@ -5,11 +5,14 @@ PT:5/6
 K:Flying
 K:Ward:2
 A:AB$ Tap | Cost$ 1 U Discard<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Permanent.nonLand | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target nonland permanent | SubAbility$ DBDraw | PrecostDesc$ Calim's Breath — | SpellDescription$ Tap up to one target nonland permanent. Draw a card. Then you may exile two other cards named Calim, Djinn Emperor from your graveyard. When you do, return Calim from your graveyard to the battlefield tapped.
-SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBExile
-SVar:DBExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn+Other+sharesNameWith Self | ChangeNum$ 2 | Hidden$ True | RememberChanged$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | Execute$ DBReturn | TriggerDescription$ When you do, return Calim from your graveyard to the battlefield tapped. | SubAbility$ DBCleanup
-SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ CalimChooseTwo
+SVar:CalimChooseTwo:DB$ ChooseCard | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2 | Defined$ You | Amount$ 2 | ChoiceTitle$ Choose two other cards named Calim, Djinn Emperor from your graveyard | Choices$ Card.namedCalim; Djinn Emperor+YouOwn+Other | ChoiceZone$ Graveyard | RememberChosen$ True | SubAbility$ CalimExile
+SVar:CalimExile:DB$ ChangeZoneAll | ConditionCheckSVar$ CalimNumRemembered | ConditionSVarCompare$ EQ2 | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.IsRemembered | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ TrigImmediateTrig
+SVar:TrigImmediateTrig:DB$ ImmediateTrigger | ConditionCheckSVar$ CalimNumRemembered | ConditionSVarCompare$ EQ2 | Execute$ DBReturn | TriggerDescription$ When you do, return Calim from your graveyard to the battlefield tapped. | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidGraveyard Card.namedCalim; Djinn Emperor+YouOwn+Other
+SVar:CalimNumRemembered:Remembered$Amount
 T:Mode$ Discarded | ValidCard$ Card.Self | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigConjure | TriggerDescription$ When you discard Calim, conjure a card named Calim, Djinn Emperor into your library seventh from the top.
 SVar:TrigConjure:DB$ MakeCard | Conjure$ True | Name$ Calim, Djinn Emperor | Zone$ Library | LibraryPosition$ 6
 Oracle:Flying, ward {2}\nCalim's Breath — {1}{U}, Discard Calim: Tap up to one target nonland permanent. Draw a card. Then you may exile two other cards named Calim, Djinn Emperor from your graveyard. When you do, return Calim from your graveyard to the battlefield tapped.\nWhen you discard Calim, conjure a card named Calim, Djinn Emperor into your library seventh from the top.

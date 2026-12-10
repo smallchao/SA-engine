@@ -2,16 +2,16 @@ Name:Prisoner's Dilemma
 ManaCost:3 R R
 Types:Sorcery
 K:Flashback:5 R R
-A:SP$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChoose | SubAbility$ DBBranch1 | SpellDescription$ Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.
-SVar:DBChoose:DB$ GenericChoice | Defined$ Remembered | Choices$ DBSilence,DBSnitch | Secretly$ True | TempRemember$ Chooser
-SVar:DBSilence:DB$ Pump | Defined$ You | ImprintCards$ Remembered | SpellDescription$ Silence
-SVar:DBSnitch:DB$ BlankLine | SpellDescription$ Snitch
-SVar:DBBranch1:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQY | TrueSubAbility$ DBDmgAllSilence | FalseSubAbility$ DBBranch2
-SVar:DBBranch2:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQ0 | TrueSubAbility$ DBDmgAllSnitch | FalseSubAbility$ DBDmgMixed
+A:SP$ GenericChoice | Defined$ Opponent | TempRemember$ Chooser | Secretly$ True | Choices$ DBSilence,DBSnitch | SubAbility$ DBBranch1 | SpellDescription$ Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.
+SVar:DBSilence:DB$ Pump | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Silence | SpellDescription$ Silence
+SVar:DBSnitch:DB$ Pump | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ Snitch | SpellDescription$ Snitch
+SVar:DBBranch1:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ EQZ | TrueSubAbility$ DBDmgAllSilence | FalseSubAbility$ DBBranch2
+SVar:DBBranch2:DB$ Branch | BranchConditionSVar$ Y | BranchConditionSVarCompare$ EQZ | TrueSubAbility$ DBDmgAllSnitch | FalseSubAbility$ DBDmgMixed
 SVar:DBDmgAllSilence:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 4 | SubAbility$ DBCleanup
 SVar:DBDmgAllSnitch:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 8 | SubAbility$ DBCleanup
-SVar:DBDmgMixed:DB$ DealDamage | Defined$ Imprinted | NumDmg$ 12 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
-SVar:X:Count$ImprintedSize
-SVar:Y:PlayerCountOpponents$Amount
+SVar:DBDmgMixed:DB$ DealDamage | Defined$ Opponent.NotedForSilence | NumDmg$ 12 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Pump | Defined$ Player | ClearNotedCardsFor$ Silence,Snitch
+SVar:X:PlayerCountOpponents$HasPropertyNotedForSilence
+SVar:Y:PlayerCountOpponents$HasPropertyNotedForSnitch
+SVar:Z:PlayerCountOpponents$Amount
 Oracle:Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.\nFlashback {5}{R}{R}

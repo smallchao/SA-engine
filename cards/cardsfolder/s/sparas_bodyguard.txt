@@ -3,12 +3,13 @@ ManaCost:G W U
 Types:Creature Rhino Warrior
 PT:3/3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When Spara's Bodyguard enters the battlefield, you may choose a creature card in your hand. If you do, it perpetually gains "This creature enters the battlefield with an additional shield counter on it." Otherwise, put a shield counter on Spara's Bodyguard.
-SVar:TrigETB:DB$ ChooseCard | Defined$ You | ChoiceZone$ Hand | Choices$ Creature.YouOwn | MinAmount$ 0 | Amount$ 1 | RememberChosen$ True | SubAbility$ DBGrant
-SVar:DBGrant:DB$ AnimateAll | ConditionPresent$ Card.IsRemembered | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | Replacements$ REShield | SubAbility$ DBSelfShield
+SVar:TrigETB:DB$ ChooseCard | ChoiceZone$ Hand | Choices$ Creature.YouOwn | MinAmount$ 0 | Amount$ 1 | ChoiceTitle$ You may choose a creature card in your hand | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ Count$ChosenSize | TrueSubAbility$ DBAnimate | FalseSubAbility$ DBSelfShield
+SVar:DBAnimate:DB$ Animate | Defined$ ChosenCard | Replacements$ REShield | Duration$ Perpetual | SubAbility$ DBCleanup
 SVar:REShield:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ETBShield | ReplacementResult$ Updated | Description$ This creature enters the battlefield with an additional shield counter on it.
-SVar:ETBShield:DB$ PutCounter | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1 | ETB$ True
-SVar:DBSelfShield:DB$ PutCounter | ConditionPresent$ Card.IsRemembered | ConditionCompare$ EQ0 | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:ETBShield:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ SHIELD | CounterNum$ 1 | ETB$ True
+SVar:DBSelfShield:DB$ PutCounter | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 T:Mode$ Phase | Phase$ BeginCombat | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ At the beginning of each combat, Spara's Bodyguard gets +1/+1 until end of turn for each shield counter among other creatures you control.
 SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X
 SVar:X:Count$Valid Creature.Other+YouCtrl$CardCounters.SHIELD

@@ -3,6 +3,6 @@ ManaCost:2 U U
 Types:Enchantment
 K:Cumulative upkeep:ExileFromTop<1/Card>
 T:Mode$ PayCumulativeUpkeep | ValidCard$ Card.Self | Paid$ False | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ When a player doesn't pay this enchantment's cumulative upkeep, that player exiles all cards from their library.
-SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Card.OwnedBy TriggeredPlayer | Origin$ Library | Destination$ Exile
+SVar:TrigExile:DB$ ChangeZoneAll | Origin$ Library | Destination$ Exile | ChangeType$ Card.ControlledBy TriggeredCardController
 A:AB$ PreventDamage | Cost$ ExileFromTop<1/Card> | Defined$ You | Amount$ 1 | SpellDescription$ Prevent the next 1 damage that would be dealt to you this turn.
 Oracle:Cumulative upkeep—Exile the top card of your library. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nWhen a player doesn't pay this enchantment's cumulative upkeep, that player exiles all cards from their library.\nExile the top card of your library: Prevent the next 1 damage that would be dealt to you this turn.

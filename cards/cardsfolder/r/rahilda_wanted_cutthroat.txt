@@ -4,7 +4,7 @@ Types:Legendary Creature Human Werewolf
 PT:2/2
 K:First Strike
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigExile | TriggerDescription$ When Rahilda, Wanted Cutthroat deals combat damage to a player, exile a nonland card from their library at random. During any turn you attacked with a Wolf or Werewolf, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
-SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | ChangeType$ Card.nonLand | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | ChangeType$ Card.nonLand | ChangeNum$ 1 | AtRandom$ True | NoShuffle$ True | Mandatory$ True | NoLooking$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
 SVar:STPlay:Mode$ Continuous | MayPlay$ True | ValidSA$ Spell | MayPlayIgnoreColor$ True | CheckSVar$ X | SVarCompare$ GE1 | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ During any turn you attacked with a Wolf or Werewolf, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
@@ -20,7 +20,7 @@ Colors:red
 PT:2/2
 K:Double Strike
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigExile | TriggerDescription$ When Rahilda, Feral Outlaw deals combat damage to a player, exile a nonland card from their library at random. During any turn you attacked with a Wolf or Werewolf, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
-SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | ChangeType$ Card.nonLand | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBEffect
+SVar:TrigExile:DB$ ChangeZone | Origin$ Library | Destination$ Exile | DefinedPlayer$ TriggeredTarget | ChangeType$ Card.nonLand | ChangeNum$ 1 | AtRandom$ True | NoShuffle$ True | Mandatory$ True | NoLooking$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ Permanent | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
 SVar:STPlay:Mode$ Continuous | MayPlay$ True | ValidSA$ Spell | MayPlayIgnoreColor$ True | CheckSVar$ X | SVarCompare$ GE1 | Affected$ Card.IsRemembered | AffectedZone$ Exile | EffectZone$ Command | Description$ During any turn you attacked with a Wolf or Werewolf, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

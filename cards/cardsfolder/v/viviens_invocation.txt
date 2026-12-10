@@ -2,8 +2,8 @@ Name:Vivien's Invocation
 ManaCost:5 G G
 Types:Sorcery
 A:SP$ Dig | DigNum$ 7 | ChangeNum$ 1 | ChangeValid$ Creature | DestinationZone$ Battlefield | Optional$ True | RestRandomOrder$ True | RememberChanged$ True | SubAbility$ DBImm | SpellDescription$ Look at the top seven cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When a creature is put onto the battlefield this way, it deals damage equal to its power to target creature an opponent controls.
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Creature | Execute$ DBBite | SubAbility$ DBCleanup | TriggerDescription$ When a creature is put onto the battlefield this way, it deals damage equal to its power to target creature an opponent controls.
-SVar:DBBite:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ Remembered | NumDmg$ X
-SVar:X:Remembered$CardPower
+SVar:DBImm:DB$ ImmediateTrigger | RememberObjects$ Remembered | ConditionDefined$ Remembered | ConditionPresent$ Creature | Execute$ DBBite | SubAbility$ DBCleanup | TriggerDescription$ When a creature is put onto the battlefield this way, it deals damage equal to its power to target creature an opponent controls.
+SVar:DBBite:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ DelayTriggerRememberedLKI | NumDmg$ X
+SVar:X:DelayTriggerRememberedLKI$CardPower
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Look at the top seven cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When a creature is put onto the battlefield this way, it deals damage equal to its power to target creature an opponent controls.

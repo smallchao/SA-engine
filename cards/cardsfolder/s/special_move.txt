@@ -4,8 +4,9 @@ Types:Instant
 A:SP$ Charm | Choices$ DBJump,DBDash,DBToss | CharmNum$ 2
 SVar:DBJump:DB$ Destroy | ValidTgts$ Artifact | TgtPrompt$ Select target artifact | SpellDescription$ Jump Kick — Destroy target artifact.
 SVar:DBDash:DB$ PutCounter | ValidTgts$ Creature.attacking+YouCtrl,Creature.blocking+YouCtrl | TgtPrompt$ Select target attacking or blocking creature you control | CounterType$ P1P1 | CounterNum$ 2 | SpellDescription$ Dash Attack — Put two +1/+1 counters on target attacking or blocking creature you control.
-SVar:DBToss:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBTossDmg | SpellDescription$ Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
-SVar:DBTossDmg:DB$ DealDamage | ValidTgts$ Any | TargetUnique$ True | TgtPrompt$ Select any other target | NumDmg$ X | DamageSource$ ParentTarget | SubAbility$ DBTossSac
+SVar:DBToss:DB$ Pump | ValidTgts$ Creature.YouCtrl | RememberObjects$ ThisTargetedCard | TgtPrompt$ Select target creature you control | NumAtt$ +0 | NumDef$ +0 | SubAbility$ DBTossDmg | SpellDescription$ Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
+SVar:DBTossDmg:DB$ DealDamage | ValidTgts$ Any.NotDefinedParentTarget,Player | TgtPrompt$ Select any other target | NumDmg$ X | DamageSource$ ParentTarget | SubAbility$ DBTossSac
 SVar:X:ParentTargeted$CardPower
-SVar:DBTossSac:DB$ Sacrifice | Defined$ ParentTarget
+SVar:DBTossSac:DB$ SacrificeAll | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Choose two —\n• Jump Kick — Destroy target artifact.\n• Dash Attack — Put two +1/+1 counters on target attacking or blocking creature you control.\n• Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.

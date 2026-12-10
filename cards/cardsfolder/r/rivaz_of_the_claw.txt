@@ -5,7 +5,7 @@ PT:3/3
 K:Menace
 A:AB$ Mana | Cost$ T | Produced$ Any | Amount$ 2 | RestrictValid$ Spell.Dragon+Creature | SpellDescription$ Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells.
 S:Mode$ Continuous | MayPlay$ True | MayPlayLimit$ 1 | Affected$ Creature.Dragon+YouOwn | AffectedZone$ Graveyard | ValidSA$ Spell | Condition$ PlayerTurn | Description$ Once during each of your turns, you may cast a Dragon creature spell from your graveyard.
-T:Mode$ SpellCast | ValidCard$ Creature.Dragon+wasCastFromGraveyard | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGrant | TriggerDescription$ Whenever you cast a Dragon creature spell from your graveyard, it gains "When this creature dies, exile it."
+T:Mode$ SpellCast | ValidCard$ Creature.Dragon+wasCastFromYourGraveyard | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGrant | TriggerDescription$ Whenever you cast a Dragon creature spell from your graveyard, it gains "When this creature dies, exile it."
 SVar:TrigGrant:DB$ Animate | Defined$ TriggeredCard | Triggers$ TrigDies | Duration$ Permanent
 SVar:TrigDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ DBExile | TriggerDescription$ When this creature dies, exile it.
 SVar:DBExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile

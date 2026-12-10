@@ -3,8 +3,8 @@ ManaCost:3
 Types:Artifact
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ At the beginning of each player's upkeep, this artifact deals 1 damage to that player.
 SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredPlayer | NumDmg$ 1
-A:AB$ Effect | Cost$ 2 | ReplacementEffects$ RPrev | Duration$ EndOfTurn | SpellDescription$ Prevent the next 1 damage that would be dealt by this artifact this turn.
-SVar:RPrev:Event$ DamageDone | ValidSource$ Card.Self | ActiveZones$ Command | PreventionEffect$ True | ReplaceWith$ DBRed | Description$ Prevent the next 1 damage that would be dealt by this artifact this turn.
+A:AB$ Effect | Cost$ 2 | RememberObjects$ Self | ReplacementEffects$ RPrev | Duration$ EndOfTurn | SpellDescription$ Prevent the next 1 damage that would be dealt by this artifact this turn.
+SVar:RPrev:Event$ DamageDone | ValidSource$ Card.IsRemembered | ActiveZones$ Command | PreventionEffect$ True | ReplaceWith$ DBRed | Description$ Prevent the next 1 damage that would be dealt by this artifact this turn.
 SVar:DBRed:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ RedAmt | SubAbility$ DBExileEff
 SVar:RedAmt:ReplaceCount$DamageAmount/Minus.1
 SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile

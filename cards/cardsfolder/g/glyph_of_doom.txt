@@ -1,6 +1,9 @@
 Name:Glyph of Doom
 ManaCost:B
 Types:Instant
-A:SP$ DelayedTrigger | ValidTgts$ Wall.Creature | TgtPrompt$ Select target Wall creature | Mode$ Phase | Phase$ EndCombat | ThisTurn$ True | RememberObjects$ Targeted | Execute$ DBDestroy | SpellDescription$ Choose target Wall creature. At this turn's next end of combat, destroy all creatures that were blocked by that creature this turn.
-SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.blockedByRemembered
+A:SP$ Pump | ValidTgts$ Wall.Creature | TgtPrompt$ Select target Wall creature | SubAbility$ DelTrig | SpellDescription$ Choose target Wall creature. At this turn's next end of combat, destroy all creatures that were blocked by that creature this turn.
+SVar:DelTrig:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ThisTurn$ True | RememberObjects$ Targeted | Execute$ TrigRem
+SVar:TrigRem:DB$ Pump | RememberObjects$ DelayTriggerRemembered | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Creature.blockedByRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Choose target Wall creature. At this turn's next end of combat, destroy all creatures that were blocked by that creature this turn.

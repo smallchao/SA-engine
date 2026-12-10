@@ -2,11 +2,13 @@ Name:Dance of the Dead
 ManaCost:1 B
 Types:Enchantment Aura
 K:Enchant:Creature.inZoneGraveyard:creature card in a graveyard
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "enchant creature put onto the battlefield with this Aura." Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.
-SVar:TrigReturn:DB$ ChangeZone | Defined$ Enchanted | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | GainControl$ True | RememberChanged$ True | SubAbility$ DBAttach
-SVar:DBAttach:DB$ Attach | Object$ Self | Defined$ Remembered
-T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigSac | Secondary$ True | TriggerDescription$ When this Aura leaves the battlefield, that creature's controller sacrifices it.
-SVar:TrigSac:DB$ SacrificeAll | ValidCards$ Card.IsRemembered | SubAbility$ DBClean
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Card.StrictlySelf | Execute$ TrigReturn | TriggerDescription$ When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "enchant creature put onto the battlefield with this Aura." Put enchanted creature card onto the battlefield tapped under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Enchanted | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True | GainControl$ True | RememberChanged$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Keywords$ Enchant:Creature.IsRemembered:creature put onto the battlefield with CARDNAME | RemoveKeywords$ Enchant:Creature.inZoneGraveyard:creature card in a graveyard | Duration$ Permanent | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Defined$ Remembered | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | ValidCard$ Card.Self | Origin$ Battlefield | Execute$ TrigSac | RememberObjects$ RememberedLKI | TriggerDescription$ When this Aura leaves the battlefield, that creature's controller sacrifices it.
+SVar:TrigSac:DB$ SacrificeAll | Defined$ DirectRemembered
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBClean | Static$ True
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
 S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddToughness$ 1 | Description$ Enchanted creature gets +1/+1.
 R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Enchanted creature doesn't untap during its controller's untap step.

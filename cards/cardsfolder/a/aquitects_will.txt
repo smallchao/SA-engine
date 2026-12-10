@@ -2,7 +2,7 @@ Name:Aquitect's Will
 ManaCost:U
 Types:Kindred Sorcery Merfolk
 A:SP$ PutCounter | ValidTgts$ Land | CounterType$ FLOOD | CounterNum$ 1 | SubAbility$ DBEffect | SpellDescription$ Put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it. If you control a Merfolk, draw a card.
-SVar:DBEffect:DB$ Effect | StaticAbilities$ STIsland | Duration$ Permanent | SubAbility$ DBDraw
-SVar:STIsland:Mode$ Continuous | Affected$ Land.counters_GE1_FLOOD | AddType$ Island | Description$ That land is an Island in addition to its other types for as long as it has a flood counter on it.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STIsland | ForgetOnMoved$ Battlefield | ForgetCounter$ FLOOD | Duration$ Permanent | SubAbility$ DBDraw
+SVar:STIsland:Mode$ Continuous | Affected$ Card.IsRemembered | AddType$ Island | Description$ That land is an Island in addition to its other types for as long as it has a flood counter on it.
 SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionPresent$ Merfolk.YouCtrl | ConditionCompare$ GE1
 Oracle:Put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it. If you control a Merfolk, draw a card.

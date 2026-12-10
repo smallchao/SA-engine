@@ -6,8 +6,7 @@ SVar:DBChap1:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | UseImp
 SVar:DBChoose:DB$ ChooseCard | Defined$ Imprinted | Choices$ Permanent.OppCtrl+cmcGE3 | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ False | RememberChosen$ True
 SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:DBChap2:DB$ Draw | ValidTgts$ Opponent | Defined$ Targeted | NumCards$ 3 | Optional$ True | SubAbility$ DBDrawYou | SpellDescription$ You may have target opponent draw three cards. If you do, draw three cards.
-SVar:DBDrawYou:DB$ Draw | Defined$ You | NumCards$ 3
+SVar:DBChap2:DB$ Draw | Defined$ You | ValidTgts$ Opponent | NumCards$ 3 | UnlessCost$ Draw<3/Player.targetedBy> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ You may have target opponent draw three cards. If you do, draw three cards.
 SVar:DBChap3:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
 SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
 AlternateMode:DoubleFaced

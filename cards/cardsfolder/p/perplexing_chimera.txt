@@ -2,7 +2,8 @@ Name:Perplexing Chimera
 ManaCost:4 U
 Types:Enchantment Creature Chimera
 PT:3/3
-T:Mode$ SpellCast | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExch | TriggerDescription$ Whenever an opponent casts a spell, you may exchange control of this creature and that spell. If you do, you may choose new targets for the spell.
-SVar:TrigExch:DB$ ExchangeControl | Defined$ TriggeredSpellAbility | SubAbility$ DBRetarget
-SVar:DBRetarget:DB$ ChangeTargets | Defined$ TriggeredSpellAbility | Optional$ True
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExch | TriggerDescription$ Whenever an opponent casts a spell, you may exchange control of this creature and that spell. If you do, you may choose new targets for the spell.
+SVar:TrigExch:DB$ ControlSpell | Defined$ TriggeredSpellAbility | Mode$ Exchange | Remember$ True | SubAbility$ DBRetarget
+SVar:DBRetarget:DB$ ChangeTargets | Defined$ TriggeredSpellAbility | Optional$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Whenever an opponent casts a spell, you may exchange control of this creature and that spell. If you do, you may choose new targets for the spell. (If the spell becomes a permanent, you control that permanent.)

@@ -2,8 +2,8 @@ Name:Jadzi, Steward of Fate
 ManaCost:2 U
 Types:Legendary Creature Human Wizard
 PT:2/4
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ Jadzi enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
-SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+K:ETBReplacement:Other:DBPrepare
+SVar:DBPrepare:DB$ AlterAttribute | Attributes$ Prepared | SpellDescription$ Jadzi enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Jadzi enters, draw two cards, then discard two cards.
 SVar:TrigDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
 SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose

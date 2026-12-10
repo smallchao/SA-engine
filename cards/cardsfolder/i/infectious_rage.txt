@@ -4,6 +4,6 @@ Types:Enchantment Aura
 K:Enchant:Creature
 S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 2 | AddToughness$ -1 | Description$ Enchanted creature gets +2/-1.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.EnchantedBy | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ When enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature.
-SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature | AtRandom$ True | SubAbility$ DBReturn
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.CanBeEnchantedBy | AtRandom$ True | SubAbility$ DBReturn
 SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | AttachedTo$ ChosenCard
 Oracle:Enchant creature\nEnchanted creature gets +2/-1.\nWhen enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature.

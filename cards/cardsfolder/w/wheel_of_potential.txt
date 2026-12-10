@@ -3,12 +3,16 @@ ManaCost:2 R
 Types:Sorcery
 A:SP$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 3 | SubAbility$ DBChooseEnergy | SpellDescription$ You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Each player may exile their hand and draw a number of cards equal to the amount of {E} paid this way. If seven or more {E} was paid this way, you may play cards you own exiled this way until the end of your next turn.
 SVar:DBChooseEnergy:DB$ ChooseNumber | Max$ MaxEnergy | ListTitle$ amount of energy to pay | SubAbility$ DBPay
-SVar:DBPay:DB$ RepeatEach | UnlessCost$ Mandatory PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | RepeatPlayers$ Player | RepeatSubAbility$ DBExileDraw | SubAbility$ DBEffect
-SVar:DBExileDraw:DB$ ChangeZoneAll | Defined$ Remembered | ChangeType$ Card | Origin$ Hand | Destination$ Exile | Optional$ Remembered | RememberChanged$ True | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ X
-SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | Duration$ UntilTheEndOfYourNextTurn | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7 | SubAbility$ DBCleanup
+SVar:DBPay:DB$ Pump | UnlessCost$ Mandatory PayEnergy<X> | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ DBChoose
+SVar:DBChoose:DB$ GenericChoice | TempRemember$ Chooser | ShowChoice$ ExceptSelf | Defined$ Player | Choices$ DBExileDraw,DBNo | SubAbility$ DBExile
+SVar:DBExileDraw:DB$ Pump | Defined$ Remembered | NoteCards$ Self | NoteCardsFor$ ExileDraw | SpellDescription$ Exile your hand and draw X cards.
+SVar:DBNo:DB$ Pump | SpellDescription$ Keep your hand.
+SVar:DBExile:DB$ ChangeZoneAll | Defined$ Player.NotedForExileDraw | ChangeType$ Card | Origin$ Hand | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player.NotedForExileDraw | NumCards$ X | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | Duration$ UntilTheEndOfYourNextTurn | ForgetOnMoved$ Exile | ConditionCheckSVar$ X | ConditionSVarCompare$ GE7 | SubAbility$ DBCleanup
 SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered+YouOwn | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBClearNotes
+SVar:DBClearNotes:DB$ Pump | Defined$ Player | ClearNotedCardsFor$ ExileDraw
 SVar:MaxEnergy:Count$YourCountersEnergy
 SVar:X:Count$ChosenNumber
 Oracle:You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}.\nEach player may exile their hand and draw a number of cards equal to the amount of {E} paid this way. If seven or more {E} was paid this way, you may play cards you own exiled this way until the end of your next turn.

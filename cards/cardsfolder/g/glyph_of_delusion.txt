@@ -1,13 +1,11 @@
 Name:Glyph of Delusion
 ManaCost:U
 Types:Instant
-A:SP$ Pump | ValidTgts$ Wall | TgtPrompt$ Select target Wall | RememberObjects$ Targeted | SubAbility$ DBPut | SpellDescription$ Put X glyph counters on target creature that target Wall blocked this turn, where X is the power of that blocked creature. The creature gains "This creature doesn't untap during your untap step if it has a glyph counter on it" and "At the beginning of your upkeep, remove a glyph counter from this creature."
-SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature.blockedByValidThisTurn Wall.IsRemembered | TgtPrompt$ Select target creature that target Wall blocked this turn | CounterType$ GLYPH | CounterNum$ X | SubAbility$ DBGrant
+A:SP$ Pump | ValidTgts$ Wall.blockedThisTurn | TgtPrompt$ Select target Wall that blocked this turn | SubAbility$ DBPut | SpellDescription$ Put X glyph counters on target creature that target Wall blocked this turn, where X is the power of that blocked creature. The creature gains "This creature doesn't untap during your untap step if it has a glyph counter on it" and "At the beginning of your upkeep, remove a glyph counter from this creature."
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Creature.blockedByValidThisTurn ParentTarget | TgtPrompt$ Select target creature that target Wall blocked this turn | CounterType$ GLYPH | CounterNum$ X | SubAbility$ DBGrant
 SVar:X:Targeted$CardPower
-SVar:DBGrant:DB$ Effect | Duration$ Permanent | RememberObjects$ Targeted | StaticAbilities$ STGrant | ReplacementEffects$ REUntap | SubAbility$ DBCleanup
-SVar:STGrant:Mode$ Continuous | Affected$ Card.IsRemembered | AddTrigger$ TRemove | Description$ The creature gains "At the beginning of your upkeep, remove a glyph counter from this creature."
-SVar:REUntap:Event$ Untap | ValidCard$ Card.IsRemembered+counters_GE1_GLYPH | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This creature doesn't untap during your untap step if it has a glyph counter on it.
+SVar:DBGrant:DB$ Animate | Defined$ ParentTarget | Replacements$ REUntap | Triggers$ TRemove | Duration$ Permanent
+SVar:REUntap:Event$ Untap | ValidCard$ Card.Self+counters_GE1_GLYPH | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ This creature doesn't untap during your untap step if it has a glyph counter on it.
 SVar:TRemove:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBRemGlyph | TriggerDescription$ At the beginning of your upkeep, remove a glyph counter from this creature.
 SVar:DBRemGlyph:DB$ RemoveCounter | Defined$ Self | CounterType$ GLYPH | CounterNum$ 1
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Put X glyph counters on target creature that target Wall blocked this turn, where X is the power of that blocked creature. The creature gains "This creature doesn't untap during your untap step if it has a glyph counter on it" and "At the beginning of your upkeep, remove a glyph counter from this creature."

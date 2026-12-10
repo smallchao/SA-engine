@@ -1,8 +1,9 @@
 Name:Declaration in Stone
 ManaCost:1 W
 Types:Sorcery
-A:SP$ ChangeZoneAll | ValidTgts$ Creature | TgtPrompt$ Select target creature | ChangeType$ Creature.sharesNameWith Targeted+sharesControllerWith Targeted | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBInvestigate | SpellDescription$ Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way.
+A:SP$ Pump | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBExile | SpellDescription$ Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way.
+SVar:DBExile:DB$ ChangeZoneAll | Origin$ Battlefield | Destination$ Exile | Defined$ TargetedController | ChangeType$ TargetedCard.Self,Creature.NotDefinedTargeted+sharesNameWith Targeted | RememberLKI$ True | SubAbility$ DBInvestigate
 SVar:DBInvestigate:DB$ Investigate | Defined$ TargetedController | Num$ X | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:Remembered$Valid Card.nonToken
+SVar:X:RememberedLKI$Valid Card.!token
 Oracle:Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way.

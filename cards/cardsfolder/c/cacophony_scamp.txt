@@ -2,10 +2,8 @@ Name:Cacophony Scamp
 ManaCost:R
 Types:Creature Phyrexian Goblin Warrior
 PT:1/1
-T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigSac | TriggerDescription$ Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, proliferate.
-SVar:TrigSac:DB$ Sacrifice | Defined$ Self | Optional$ True | RememberSacrificed$ True | SubAbility$ DBProliferate
-SVar:DBProliferate:DB$ Proliferate | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigProliferate | TriggerZones$ Battlefield | TriggerDescription$ Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, proliferate.
+SVar:TrigProliferate:AB$ Proliferate | Cost$ Sac<1/CARDNAME>
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDmg | TriggerDescription$ When this creature dies, it deals damage equal to its power to any target.
 SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ Y
 SVar:Y:TriggeredCard$CardPower

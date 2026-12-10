@@ -2,8 +2,8 @@ Name:Scrap Welder
 ManaCost:2 R
 Types:Creature Goblin Artificer
 PT:3/3
-A:AB$ ChangeZone | Cost$ T Sac<1/Artifact/artifact with mana value X> | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Artifact.YouOwn+cmcLTX | TgtPrompt$ Select target artifact card in your graveyard with lesser mana value | RememberChanged$ True | SubAbility$ DBPump | SpellDescription$ Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn.
+A:AB$ ChangeZone | Cost$ T Sac<1/Artifact.cmcGTX/artifact with mana value X> | Origin$ Graveyard | Destination$ Battlefield | ValidTgts$ Artifact.YouOwn | TgtPrompt$ Select target artifact card in your graveyard with mana value less than X | RememberChanged$ True | SubAbility$ DBPump | SpellDescription$ Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn.
 SVar:DBPump:DB$ Pump | Defined$ Remembered | KW$ Haste | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:Sacrificed$CardManaCost
+SVar:X:Targeted$CardManaCost
 Oracle:{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn.

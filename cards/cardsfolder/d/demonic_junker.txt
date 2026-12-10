@@ -5,9 +5,8 @@ PT:4/3
 K:Affinity:Artifact
 K:Crew:2
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDestroy | TriggerDescription$ When this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.
-SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature | TargetsForEachPlayer$ True | TargetMin$ 0 | TargetMax$ P | TgtPrompt$ Select up to one target creature each player controls | RememberDestroyed$ True | SubAbility$ DBCounters
-SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature | TargetsForEachPlayer$ True | TargetMin$ 0 | TargetMax$ P | TgtPrompt$ Select up to one target creature each player controls | RememberLKI$ True | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ RememberedLKI | ConditionPresent$ Creature.YouCtrl | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:P:PlayerCountPlayers$Amount
-SVar:Y:Remembered$Valid Creature.YouCtrl
 Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.\nCrew 2

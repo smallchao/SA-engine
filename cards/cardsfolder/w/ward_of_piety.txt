@@ -2,7 +2,7 @@ Name:Ward of Piety
 ManaCost:1 W
 Types:Enchantment Aura
 K:Enchant:Creature
-A:AB$ Effect | Cost$ 1 W | ValidTgts$ Any | TgtPrompt$ Select any target | RememberObjects$ Enchanted | ImprintCards$ Targeted | Duration$ EndOfTurn | ReplacementEffects$ RRedirect | SpellDescription$ The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.
-SVar:RRedirect:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Card.IsRemembered | ReplaceWith$ DBSplit | Description$ The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.
-SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Imprinted | VarName$ 1
+A:AB$ Effect | Cost$ 1 W | ValidTgts$ Any | TgtPrompt$ Select any target to redirect the damage to | RememberObjects$ Targeted | ImprintCards$ Enchanted | Duration$ EndOfTurn | ReplacementEffects$ RRedirect | SpellDescription$ The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.
+SVar:RRedirect:Event$ DamageDone | ValidTarget$ Creature.IsImprinted | ReplaceWith$ DBSplit | Description$ The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.
+SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ 1
 Oracle:Enchant creature\n{1}{W}: The next 1 damage that would be dealt to enchanted creature this turn is dealt to any target instead.

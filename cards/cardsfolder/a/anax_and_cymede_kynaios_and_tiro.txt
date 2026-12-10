@@ -7,7 +7,7 @@ K:Vigilance
 T:Mode$ SpellCast | ValidActivatingPlayer$ You | TargetsValid$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigHeroic | TriggerDescription$ Heroic — Whenever you cast a spell that targets Anax and Cymede & Kynaios and Tiro, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.
 SVar:TrigHeroic:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBRepeat
 SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBPutLand
-SVar:DBPutLand:DB$ ChangeZone | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.OwnedBy Remembered | ChangeNum$ 1 | Optional$ True | Imprint$ True | SubAbility$ DBDrawIfNot
+SVar:DBPutLand:DB$ ChangeZone | DefinedPlayer$ Remembered | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.OwnedBy Remembered | ChangeNum$ 1 | Imprint$ True | SubAbility$ DBDrawIfNot
 SVar:DBDrawIfNot:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Player.Opponent | ConditionCheckSVar$ PutCnt | ConditionSVarCompare$ EQ0 | SubAbility$ DBUnimprint
 SVar:PutCnt:Count$Valid Card.IsImprinted
 SVar:DBUnimprint:DB$ Cleanup | ClearImprinted$ True

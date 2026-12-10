@@ -2,8 +2,9 @@ Name:Verazol, the Split Current
 ManaCost:X G U
 Types:Legendary Creature Serpent
 PT:0/0
-K:etbCounter:P1P1:X:no Condition:Verazol enters with a +1/+1 counter on it for each mana spent to cast it.
-SVar:X:Count$TotalManaSpent Card
+K:etbCounter:P1P1:Y:no Condition:Verazol enters with a +1/+1 counter on it for each mana spent to cast it.
+SVar:X:Count$xPaid
+SVar:Y:Count$CastTotalManaSpent
 T:Mode$ SpellCast | ValidCard$ Card.Kicked | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopy | TriggerDescription$ Whenever you cast a kicked spell, you may remove two +1/+1 counters from Verazol. If you do, copy that spell. You may choose new targets for the copy.
 SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | UnlessCost$ SubCounter<2/P1P1> | UnlessPayer$ You | UnlessSwitched$ True
 Oracle:Verazol enters with a +1/+1 counter on it for each mana spent to cast it.\nWhenever you cast a kicked spell, you may remove two +1/+1 counters from Verazol. If you do, copy that spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)

@@ -2,7 +2,5 @@ Name:Tunnel Vision
 ManaCost:5 U
 Types:Sorcery
 A:SP$ NameCard | Defined$ You | SubAbility$ DBDig | SpellDescription$ Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles.
-SVar:DBDig:DB$ DigUntil | ValidTgts$ Player | TgtPrompt$ Select target player | Valid$ Card.NamedCard | FoundDestination$ Library | FoundLibraryPosition$ 0 | RevealedDestination$ Graveyard | RememberFound$ True | SubAbility$ DBShuffle
-SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBDig:DB$ DigUntil | ValidTgts$ Player | TgtPrompt$ Select target player | Valid$ Card.NamedCard | NoMoveFound$ True | FoundDestination$ Library | FoundLibraryPosition$ 0 | RevealedDestination$ Graveyard | NoneFoundDestination$ Library | NoneFoundLibraryPosition$ 0 | Shuffle$ True | ShuffleCondition$ NoneFound
 Oracle:Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles.

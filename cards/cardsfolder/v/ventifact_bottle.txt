@@ -5,7 +5,8 @@ A:AB$ PutCounter | Cost$ X 1 T | Defined$ Self | CounterType$ CHARGE | CounterNu
 SVar:X:Count$xPaid
 T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_CHARGE | Execute$ TrigTap | TriggerDescription$ At the beginning of your first main phase, if this artifact has a charge counter on it, tap it and remove all charge counters from it. Add {C} for each charge counter removed this way.
 SVar:TrigTap:DB$ Tap | Defined$ Self | SubAbility$ DBRem
-SVar:DBRem:DB$ RemoveCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ All | SubAbility$ DBMana
-SVar:DBMana:DB$ Mana | Produced$ C | Amount$ Y
-SVar:Y:Count$CardCounters.CHARGE
+SVar:DBRem:DB$ RemoveCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ All | RememberAmount$ True | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ C | Amount$ Y | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Y:Count$RememberedNumber
 Oracle:{X}{1}, {T}: Put X charge counters on this artifact. Activate only as a sorcery.\nAt the beginning of your first main phase, if this artifact has a charge counter on it, tap it and remove all charge counters from it. Add {C} for each charge counter removed this way.

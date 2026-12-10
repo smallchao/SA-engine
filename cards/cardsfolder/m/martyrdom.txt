@@ -1,9 +1,8 @@
 Name:Martyrdom
 ManaCost:1 W W
 Types:Instant
-A:SP$ Effect | ValidTgts$ Creature.YouCtrl | RememberObjects$ Targeted | Duration$ EndOfTurn | StaticAbilities$ STGrant | SpellDescription$ Until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead." Only you may activate this ability.
-SVar:STGrant:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABRedir | Description$ {0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead.
-SVar:ABRedir:AB$ Effect | Cost$ 0 | ValidTgts$ Creature,Planeswalker,Player | RememberObjects$ Targeted | ReplacementEffects$ REDMG | SpellDescription$ The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead.
-SVar:REDMG:Event$ DamageDone | ValidTarget$ Card.IsRemembered,Player.IsRemembered | ReplaceWith$ DBSplit
-SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ EffectSource | VarName$ 1
+A:SP$ Animate | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | Abilities$ Martyr | TransferActivator$ True | SpellDescription$ Until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead." Only you may activate this ability.
+SVar:Martyr:AB$ Effect | Cost$ 0 | ValidTgts$ Creature,Planeswalker,Player | TgtPrompt$ Select target creature, planeswalker, or player to redirect damage from | Amount$ 1 | ReplacementEffects$ DamageEvent | Duration$ UntilHostLeavesPlayOrEOT | RememberObjects$ Targeted | ImprintCards$ Self | ExileOnMoved$ Battlefield | SpellDescription$ The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to CARDNAME instead.
+SVar:DamageEvent:Event$ DamageDone | IsPresent$ Card.IsImprinted+Creature | ValidTarget$ Player.IsRemembered,Card.IsRemembered | ReplaceWith$ DamageEventDmg | DamageTarget$ Imprinted | Description$ The next 1 damage that would be dealt to this target this turn is dealt to EFFECTSOURCE instead.
+SVar:DamageEventDmg:DB$ ReplaceSplitDamage | DamageTarget$ Imprinted
 Oracle:Until end of turn, target creature you control gains "{0}: The next 1 damage that would be dealt to target creature, planeswalker, or player this turn is dealt to this creature instead." Only you may activate this ability.

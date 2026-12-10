@@ -4,7 +4,7 @@ Types:Creature Zombie Horror
 PT:4/5
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPick | TriggerDescription$ When this creature enters, you may sacrifice up to three Zombies. When you sacrifice one or more Zombies this way, each opponent sacrifices that many creatures of their choice.
 SVar:TrigPick:DB$ ChooseCard | Defined$ You | Choices$ Zombie.YouCtrl | Amount$ 3 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBSac
-SVar:DBSac:DB$ Sacrifice | Defined$ Remembered | SubAbility$ DBOppSac
+SVar:DBSac:DB$ SacrificeAll | Defined$ Remembered | SubAbility$ DBOppSac
 SVar:DBOppSac:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | Amount$ X | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBClean
 SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
 SVar:X:Count$RememberedSize

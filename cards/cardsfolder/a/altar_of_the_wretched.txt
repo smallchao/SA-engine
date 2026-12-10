@@ -2,10 +2,11 @@ Name:Altar of the Wretched
 ManaCost:2 B
 Types:Artifact
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ When this artifact enters, you may sacrifice a nontoken creature. If you do, draw X cards, then mill X cards, where X is that creature's power.
-SVar:TrigSac:AB$ Draw | Cost$ Sac<1/Creature.nonToken> | Defined$ You | NumCards$ X | SubAbility$ DBMill
-SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ X
-SVar:X:Sacrificed$CardPower
-K:Craft:2 B B ExileCtrlOrGrave<X/Creature/creature>
+SVar:TrigSac:AB$ Draw | Cost$ Sac<1/Creature.nonToken> | Defined$ You | NumCards$ Y | SubAbility$ DBMill
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ Y
+SVar:Y:Sacrificed$CardPower
+K:Craft:2 B B XMin1 ExileCtrlOrGrave<X/Creature.Other>
+SVar:X:Count$xPaid
 A:AB$ ChangeZone | Cost$ 2 B | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | Defined$ Self | SpellDescription$ Return this card from your graveyard to your hand.
 AlternateMode:DoubleFaced
 Oracle:When this artifact enters, you may sacrifice a nontoken creature. If you do, draw X cards, then mill X cards, where X is that creature's power.\nCraft with one or more creatures {2}{B}{B}\n{2}{B}: Return this card from your graveyard to your hand.
@@ -17,16 +18,5 @@ Colors:black
 PT:*/*
 S:Mode$ Continuous | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Wretched Bonemass's power and toughness are each equal to the total power of the exiled cards used to craft it.
 SVar:X:ExiledWithSource$CardPower
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying | IsPresent$ Card.ExiledWithSource+withFlying | PresentZone$ Exile | Description$ This creature has flying as long as an exiled card used to craft it has flying.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ First Strike | IsPresent$ Card.ExiledWithSource+withFirst Strike | PresentZone$ Exile | Description$ First strike.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Double Strike | IsPresent$ Card.ExiledWithSource+withDouble Strike | PresentZone$ Exile | Description$ Double strike.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Deathtouch | IsPresent$ Card.ExiledWithSource+withDeathtouch | PresentZone$ Exile | Description$ Deathtouch.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Haste | IsPresent$ Card.ExiledWithSource+withHaste | PresentZone$ Exile | Description$ Haste.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Hexproof | IsPresent$ Card.ExiledWithSource+withHexproof | PresentZone$ Exile | Description$ Hexproof.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Card.ExiledWithSource+withIndestructible | PresentZone$ Exile | Description$ Indestructible.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Lifelink | IsPresent$ Card.ExiledWithSource+withLifelink | PresentZone$ Exile | Description$ Lifelink.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Menace | IsPresent$ Card.ExiledWithSource+withMenace | PresentZone$ Exile | Description$ Menace.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Reach | IsPresent$ Card.ExiledWithSource+withReach | PresentZone$ Exile | Description$ Reach.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Trample | IsPresent$ Card.ExiledWithSource+withTrample | PresentZone$ Exile | Description$ Trample.
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Vigilance | IsPresent$ Card.ExiledWithSource+withVigilance | PresentZone$ Exile | Description$ Vigilance.
+S:Mode$ Continuous | EffectZone$ Battlefield | AffectedDefined$ Self | SharedKeywordsZone$ Exile | SharedRestrictions$ Card.ExiledWithSource | AddKeyword$ Flying & First Strike & Double Strike & Deathtouch & Haste & Hexproof & Indestructible & Lifelink & Menace & Protection & Reach & Trample & Vigilance | Description$ This creature has flying as long as an exiled card used to craft it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.
 Oracle:Wretched Bonemass's power and toughness are each equal to the total power of the exiled cards used to craft it.\nThis creature has flying as long as an exiled card used to craft it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.

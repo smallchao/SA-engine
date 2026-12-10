@@ -2,7 +2,8 @@ Name:Teleportal
 ManaCost:U R
 Types:Sorcery
 K:Overload:3 U R
-A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | SubAbility$ DBUnblock | SpellDescription$ Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.
-SVar:DBUnblock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STUnblockable
-SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | EffectZone$ Command | Description$ That creature can't be blocked this turn.
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +1 | RememberPumped$ True | SubAbility$ DBUnblock | SpellDescription$ Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.
+SVar:DBUnblock:DB$ Effect | RememberObjects$ Remembered | ForgetOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SubAbility$ DBCleanup
+SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ That creature can't be blocked this turn.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")

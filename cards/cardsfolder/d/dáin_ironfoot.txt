@@ -3,9 +3,9 @@ ManaCost:2 R
 Types:Legendary Creature Dwarf Warrior
 PT:1/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Dáin enters, create a colorless Equipment artifact token named Axe with "Equipped creature gets +1/+0" and equip {2}. When you do, attach it to target creature you control.
-SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_equipment_axe | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | Execute$ TrigAttach | RememberObjects$ Remembered | TriggerDescription$ When you do, attach it to target creature you control. | SubAbility$ DBCleanup
-SVar:TrigAttach:DB$ Attach | Object$ Remembered | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_equipment_axe | TokenOwner$ You | RememberOriginalTokens$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | TriggerAmount$ Remembered$Amount | Execute$ TrigAttach | RememberObjects$ Remembered | RememberEach$ True | TriggerDescription$ When you do, attach it to target creature you control. | SubAbility$ DBCleanup
+SVar:TrigAttach:DB$ Attach | Object$ DelayTriggerRememberedLKI | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever Dáin attacks, each equipped attacking creature gains double strike until end of turn.
 SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.attacking+equipped | KW$ Double Strike

@@ -6,11 +6,11 @@ R:Event$ Moved | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creat
 SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
 A:AB$ Pump | Cost$ AddCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumAtt$ -4 | NumDef$ -1 | Duration$ UntilYourNextTurn | SpellDescription$ Up to one target creature gets -4/-1 until your next turn.
 A:AB$ Sacrifice | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | Defined$ Player | SacValid$ Creature | Amount$ 1 | RememberSacrificed$ True | SubAbility$ DBBeast | SpellDescription$ Each player sacrifices a creature of their choice. If you sacrificed a creature this way, create a 4/4 green Beast creature token with trample.
-SVar:DBBeast:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_beast_trample | TokenOwner$ You | ConditionPresent$ Card.IsRemembered+YouCtrl | SubAbility$ DBCleanup
+SVar:DBBeast:DB$ Token | TokenAmount$ 1 | TokenScript$ g_4_4_beast_trample | TokenOwner$ You | ConditionDefined$ Remembered | ConditionPresent$ Creature.YouCtrl | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 A:AB$ Discard | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | NumCards$ 2 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBRepeat | SpellDescription$ Each opponent discards two cards. For each opponent who didn't discard two nonland cards this way, you draw a card.
 SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDraw | SubAbility$ DBCleanup2
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Y | ConditionSVarCompare$ LT2
-SVar:Y:Count$Valid Card.IsRemembered+nonLand+RememberedPlayerOwn
+SVar:Y:Remembered$Valid Card.nonLand+RememberedPlayerOwn
 SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
 Oracle:If a creature an opponent controls would die, exile it instead.\n[+2]: Up to one target creature gets -4/-1 until your next turn.\n[−2]: Each player sacrifices a creature of their choice. If you sacrificed a creature this way, create a 4/4 green Beast creature token with trample.\n[−3]: Each opponent discards two cards. For each opponent who didn't discard two nonland cards this way, you draw a card.

@@ -3,8 +3,8 @@ ManaCost:3 G
 Types:Creature Drake
 PT:2/3
 K:Flying
-T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump1 | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.
-SVar:TrigPump1:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +1 | NumDef$ +1
-T:Mode$ AttackerBlocked | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump2 | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.
-SVar:TrigPump2:DB$ Pump | Defined$ TriggeredBlocker | NumAtt$ +1 | NumDef$ +1
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPump1 | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.
+SVar:TrigPump1:DB$ Pump | Defined$ TriggeredAttackerLKICopy | NumAtt$ +1 | NumDef$ +1
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigPump2 | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.
+SVar:TrigPump2:DB$ Pump | Defined$ TriggeredBlockerLKICopy | NumAtt$ +1 | NumDef$ +1
 Oracle:Flying\nWhenever this creature blocks or becomes blocked by a creature, that creature gets +1/+1 until end of turn.

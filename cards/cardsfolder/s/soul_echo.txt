@@ -6,7 +6,7 @@ SVar:X:Count$xPaid
 R:Event$ GameLoss | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Description$ You don't lose the game for having 0 or less life.
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of your upkeep, sacrifice this enchantment if there are no echo counters on it. Otherwise, target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove an echo counter from this enchantment instead.
 SVar:TrigUpkeep:DB$ Sacrifice | Defined$ Self | ConditionCheckSVar$ E | ConditionSVarCompare$ EQ0 | SubAbility$ DBChoose
-SVar:DBChoose:DB$ Effect | ValidTgts$ Opponent | TargetMin$ 0 | TargetMax$ 1 | ConditionCheckSVar$ E | ConditionSVarCompare$ GE1 | OptionalDecider$ Targeted | Duration$ UntilYourNextUpkeep | ReplacementEffects$ REcho | SpellDescription$ Target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove an echo counter from this enchantment instead.
+SVar:DBChoose:DB$ Effect | ValidTgts$ Opponent | ConditionCheckSVar$ E | ConditionSVarCompare$ GE1 | OptionalDecider$ Targeted | Duration$ UntilYourNextUpkeep | ReplacementEffects$ REcho | SpellDescription$ Target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove an echo counter from this enchantment instead.
 SVar:REcho:Event$ DamageDone | ValidTarget$ You | ReplaceWith$ DBRemoveEcho | Description$ For each 1 damage that would be dealt to you, remove an echo counter from Soul Echo instead.
 SVar:DBRemoveEcho:DB$ RemoveCounter | Defined$ EffectSource | CounterType$ ECHO | CounterNum$ D
 SVar:D:ReplaceCount$DamageAmount

@@ -3,8 +3,9 @@ ManaCost:3 R
 Types:Legendary Creature Human Warlock
 PT:3/3
 K:Haste
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ When Headliner Scarlett enters, creatures target player controls can't block this turn.
-SVar:TrigPump:DB$ PumpAll | ValidTgts$ Player | TgtPrompt$ Select target player | ValidCards$ Creature.TargetedPlayerCtrl | KW$ HIDDEN CARDNAME can't block.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When Headliner Scarlett enters, creatures target player controls can't block this turn.
+SVar:TrigEffect:DB$ Effect | ValidTgts$ Player | TgtPrompt$ Select target player | StaticAbilities$ OppCantBlock | RememberObjects$ Targeted
+SVar:OppCantBlock:Mode$ CantBlock | ValidCard$ Creature.RememberedPlayerCtrl | Description$ Creatures targeted player controls can't block this turn.
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your upkeep, exile the top card of your library face down. You may look at and play that card this turn.
 SVar:TrigExile:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | WithMayLook$ True | RememberChanged$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | ForgetOnMoved$ Exile | SubAbility$ DBCleanup

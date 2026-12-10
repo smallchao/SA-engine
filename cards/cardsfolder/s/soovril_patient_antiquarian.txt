@@ -3,7 +3,6 @@ ManaCost:R W
 Types:Legendary Creature Orc Cleric
 PT:2/3
 K:Vigilance
-A:AB$ PutCounter | Cost$ T | ValidTgts$ Card.nonLand+YouOwn+ThisTurnEnteredFrom_Graveyard | TgtZone$ Exile | CounterType$ TIME | CounterNum$ 2 | SubAbility$ DBEffect | SpellDescription$ Put two time counters on target nonland card in exile that was put there from your graveyard this turn. If it doesn't have suspend, it gains suspend.
-SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STSuspend | Duration$ Permanent | ForgetOnMoved$ Exile
-SVar:STSuspend:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | AddKeyword$ Suspend | Description$ If it doesn't have suspend, it gains suspend.
+A:AB$ PutCounter | Cost$ T | ValidTgts$ Card.nonLand+YouOwn+ThisTurnEnteredFrom_Graveyard | TgtZone$ Exile | CounterType$ TIME | CounterNum$ 2 | SubAbility$ DBPump | SpellDescription$ Put two time counters on target nonland card in exile that was put there from your graveyard this turn. If it doesn't have suspend, it gains suspend.
+SVar:DBPump:DB$ Pump | Defined$ ParentTarget | ConditionDefined$ ParentTarget | ConditionPresent$ Card.withoutSuspend | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent
 Oracle:Vigilance\n{T}: Put two time counters on target nonland card in exile that was put there from your graveyard this turn. If it doesn't have suspend, it gains suspend.

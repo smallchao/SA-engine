@@ -3,7 +3,7 @@ ManaCost:4 G G
 Types:Instant
 A:SP$ Draw | NumCards$ X | SubAbility$ DBGain | SpellDescription$ Draw X cards, where X is the greatest power among creatures you controlled as you cast this spell. If this spell was cast from exile, you gain twice X life.
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ Y | ConditionDefined$ Self | ConditionPresent$ Card.wasCastFromExile | ConditionCompare$ GE1
-SVar:X:Count$Valid Creature.YouCtrl$GreatestCardPower
-SVar:Y:Count$Valid Creature.YouCtrl$GreatestCardPower/Twice
+SVar:X:Count$LastStateBattlefieldWithFallback Creature.YouCtrl$GreatestCardPower
+SVar:Y:SVar$X/Twice
 K:Foretell:4 G
 Oracle:Draw X cards, where X is the greatest power among creatures you controlled as you cast this spell. If this spell was cast from exile, you gain twice X life.\nForetell {4}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)

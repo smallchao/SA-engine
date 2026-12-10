@@ -6,9 +6,9 @@ S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | Conditio
 T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ At the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.
 SVar:TrigExile:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExileOne | SubAbility$ DBPlay
 SVar:DBExileOne:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.RememberedPlayerOwn | ChangeNum$ 1 | AtRandom$ True | Hidden$ True | RememberChanged$ True
-SVar:DBPlay:DB$ Play | Defined$ Remembered | WithoutManaCost$ True | Optional$ True | Amount$ 99 | RememberPlayed$ True | SubAbility$ DBLoseEach
-SVar:DBLoseEach:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBLose | SubAbility$ DBCleanup
+SVar:DBPlay:DB$ Play | Valid$ Card.IsRemembered+nonLand | ValidZone$ Exile | ValidSA$ Spell | Controller$ You | WithoutManaCost$ True | Optional$ True | Amount$ All | ImprintPlayed$ True | SubAbility$ DBLoseEach
+SVar:DBLoseEach:DB$ RepeatEach | DefinedCards$ Imprinted | RepeatSubAbility$ DBLose | SubAbility$ DBCleanup
 SVar:DBLose:DB$ LoseLife | Defined$ RememberedOwner | LifeAmount$ X
 SVar:X:Remembered$CardManaCost
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
 Oracle:During your turn, Kefka has indestructible.\nAt the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.

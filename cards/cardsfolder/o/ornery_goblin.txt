@@ -2,8 +2,8 @@ Name:Ornery Goblin
 ManaCost:1 R
 Types:Creature Goblin Warrior
 PT:2/1
-T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
-SVar:TrigDmg:DB$ DealDamage | Defined$ TriggeredAttacker | NumDmg$ 1
-T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDmg2 | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
-SVar:TrigDmg2:DB$ DealDamage | Defined$ TriggeredBlocker | NumDmg$ 1
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDamageAttacker | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDamageBlocker | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
+SVar:TrigDamageAttacker:DB$ DealDamage | Defined$ TriggeredAttackerLKICopy | NumDmg$ 1
+SVar:TrigDamageBlocker:DB$ DealDamage | Defined$ TriggeredBlockerLKICopy | NumDmg$ 1
 Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.

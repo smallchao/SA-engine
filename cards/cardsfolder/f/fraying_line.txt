@@ -4,7 +4,7 @@ Types:Artifact
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCounter | TriggerDescription$ When this artifact enters, put a rope counter on target creature you control.
 SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ ROPE | CounterNum$ 1
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigUpkeep | TriggerDescription$ At the beginning of each player's upkeep, that player may pay {2}. If they do, they put a rope counter on a creature they control. Otherwise, exile this artifact and each creature without a rope counter on it, then remove all rope counters from all creatures.
-SVar:TrigUpkeep:DB$ PutCounter | Choices$ Creature.ControlledBy TriggeredPlayer | CounterType$ ROPE | CounterNum$ 1 | UnlessCost$ 2 | UnlessPayer$ TriggeredPlayer | UnlessSwitched$ True | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBExile
+SVar:TrigUpkeep:DB$ PutCounter | Chooser$ TriggeredPlayer | Choices$ Creature.ControlledBy TriggeredPlayer | CounterType$ ROPE | CounterNum$ 1 | UnlessCost$ 2 | UnlessPayer$ TriggeredPlayer | UnlessSwitched$ True | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Card.Self,Creature.counters_EQ0_ROPE | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBRemove
-SVar:DBRemove:DB$ RemoveCounterAll | ValidCards$ Creature | CounterType$ ROPE
+SVar:DBRemove:DB$ RemoveCounterAll | ValidCards$ Creature | CounterType$ ROPE | AllCounters$ True
 Oracle:When this artifact enters, put a rope counter on target creature you control.\nAt the beginning of each player's upkeep, that player may pay {2}. If they do, they put a rope counter on a creature they control. Otherwise, exile this artifact and each creature without a rope counter on it, then remove all rope counters from all creatures.

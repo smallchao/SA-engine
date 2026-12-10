@@ -3,9 +3,11 @@ ManaCost:3 B R G
 Types:Legendary Creature Elder Dragon
 PT:6/6
 K:Flying
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever CARDNAME attacks, for each player, choose target permanent that player controls. Those players sacrifice those permanents. Each player who sacrificed a permanent this way reveals the top card of their library, then puts it onto the battlefield if it's a permanent card.
-SVar:TrigSac:DB$ Sacrifice | ValidTgts$ Permanent | TargetMin$ X | TargetMax$ X | TargetsForEachPlayer$ True | RememberSacrificed$ True | SubAbility$ DBFlip
-SVar:X:PlayerCountPlayers$Amount
-SVar:DBFlip:DB$ Dig | Defined$ RememberedController | DigNum$ 1 | ChangeNum$ 1 | ChangeValid$ Permanent | DestinationZone$ Battlefield | DestinationZone2$ Library | LibraryPosition2$ 0 | Reveal$ True | SubAbility$ DBCleanup
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigTarget | TriggerDescription$ Whenever CARDNAME attacks, for each player, choose target permanent that player controls. Those players sacrifice those permanents. Each player who sacrificed a permanent this way reveals the top card of their library, then puts it onto the battlefield if it's a permanent card.
+SVar:TrigTarget:DB$ Pump | ValidTgts$ Permanent | TgtPrompt$ Select target permanent a player controls to be sacrificed. | TargetMin$ OneEach | TargetMax$ OneEach | TargetsForEachPlayer$ True | SubAbility$ DBSacrificeAll
+SVar:DBSacrificeAll:DB$ SacrificeAll | Defined$ Targeted | RememberLKI$ True | SubAbility$ DBRepeatEach
+SVar:DBRepeatEach:DB$ RepeatEach | DefinedCards$ Remembered | UseImprinted$ True | RepeatSubAbility$ DBFlip | SubAbility$ DBCleanup
+SVar:DBFlip:DB$ Dig | Defined$ ImprintedController | DigNum$ 1 | ChangeNum$ All | ChangeValid$ Permanent | DestinationZone$ Battlefield | DestinationZone2$ Library | LibraryPosition2$ 0 | Reveal$ True
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:OneEach:PlayerCountPlayers$Amount
 Oracle:Flying\nWhenever Vaevictis Asmadi attacks, for each player, choose target permanent that player controls. Those players sacrifice those permanents. Each player who sacrificed a permanent this way reveals the top card of their library, then puts it onto the battlefield if it's a permanent card.

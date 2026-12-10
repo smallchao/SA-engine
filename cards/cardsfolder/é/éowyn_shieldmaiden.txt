@@ -4,7 +4,7 @@ Types:Legendary Creature Human Knight
 PT:5/4
 K:First Strike
 T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Entered | SVarCompare$ GE1 | Execute$ TrigTokens | TriggerDescription$ At the beginning of combat on your turn, if another Human entered the battlefield under your control this turn, create two 2/2 red Human Knight creature tokens with trample and haste. Then if you control six or more Humans, draw a card.
-SVar:Entered:Count$Valid Human.Other+YouCtrl+ThisTurnEntered_Battlefield
+SVar:Entered:Count$ThisTurnEntered_Battlefield_Creature.Human+StrictlyOther+YouCtrl
 SVar:TrigTokens:DB$ Token | TokenAmount$ 2 | TokenScript$ r_2_2_human_knight_trample_haste | TokenOwner$ You | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Humans | ConditionSVarCompare$ GE6
 SVar:Humans:Count$Valid Human.YouCtrl

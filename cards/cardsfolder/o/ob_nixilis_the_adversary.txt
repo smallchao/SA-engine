@@ -3,8 +3,9 @@ ManaCost:1 B R
 Types:Legendary Planeswalker Nixilis
 Loyalty:3
 K:Casualty:X:NonLegendary$ True | SetLoyalty$ Casualty:Casualty X. The copy isn't legendary and has starting loyalty X.
-A:AB$ LoseLife | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ Player.Opponent | LifeAmount$ 2 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Player.Opponent | SubAbility$ DBGain | SpellDescription$ Each opponent loses 2 life unless they discard a card. If you control a Demon or Devil, you gain 2 life.
-SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionPresent$ Demon.YouCtrl,Devil.YouCtrl | ConditionCompare$ GE1
+A:AB$ RepeatEach | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Opponent | RepeatSubAbility$ DBDrain | SubAbility$ DBGain | SpellDescription$ Each opponent loses 2 life unless they discard a card. If you control a Demon or Devil, you gain 2 life.
+SVar:DBDrain:DB$ LoseLife | Defined$ Player.IsRemembered | LifeAmount$ 2 | UnlessCost$ Discard<1/Card> | UnlessPayer$ Player.IsRemembered
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionPresent$ Demon.YouCtrl,Devil.YouCtrl | ConditionCompare$ GE1 | StackDescription$ None
 A:AB$ Token | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | TokenAmount$ 1 | TokenScript$ r_1_1_devil_dies_dmg | TokenOwner$ You | SpellDescription$ Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
 A:AB$ Draw | Cost$ SubCounter<7/LOYALTY> | Planeswalker$ True | ValidTgts$ Player | TgtPrompt$ Select target player | NumCards$ 7 | Defined$ Targeted | SubAbility$ DBLose7 | SpellDescription$ Target player draws seven cards and loses 7 life.
 SVar:DBLose7:DB$ LoseLife | Defined$ Targeted | LifeAmount$ 7

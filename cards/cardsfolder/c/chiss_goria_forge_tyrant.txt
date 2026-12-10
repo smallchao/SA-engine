@@ -7,8 +7,8 @@ K:Flying
 K:Haste
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDig | TriggerDescription$ Whenever Chiss-Goria attacks, exile the top five cards of your library. You may cast an artifact spell from among them this turn. If you do, it has affinity for artifacts.
 SVar:TrigDig:DB$ Dig | DigNum$ 5 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
-SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay,STAffinity | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
-SVar:STPlay:Mode$ Continuous | Affected$ Artifact.IsRemembered | AffectedZone$ Exile | MayPlay$ True | EffectZone$ Command | Description$ You may cast an artifact spell from among them this turn.
-SVar:STAffinity:Mode$ Continuous | Affected$ Artifact.IsRemembered | AffectedZone$ Exile | AddKeyword$ Affinity:Artifact | EffectZone$ Command | Description$ If you do, it has affinity for artifacts.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay,STAffinity | ForgetOnMoved$ Exile | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered+Artifact+nonLand | AffectedZone$ Exile,Stack | MayPlay$ True | MayPlayLimit$ 1 | EffectZone$ Command | Description$ You may cast an artifact spell from among them this turn.
+SVar:STAffinity:Mode$ Continuous | Affected$ Card.CastSa Spell.MayPlaySource | AffectedZone$ Stack | AddKeyword$ Affinity:Artifact | EffectZone$ Command | Description$ If you do, it has affinity for artifacts.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying, haste\nWhenever Chiss-Goria attacks, exile the top five cards of your library. You may cast an artifact spell from among them this turn. If you do, it has affinity for artifacts.

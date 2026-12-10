@@ -2,9 +2,11 @@ Name:Parallel Thoughts
 ManaCost:3 U U
 Types:Enchantment
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When this enchantment enters, search your library for seven cards, exile them in a face-down pile, and shuffle that pile. Then shuffle your library.
-SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 7 | ExileFaceDown$ True | Imprint$ True | Shuffle$ True
-R:Event$ Draw | ValidPlayer$ You | Optional$ True | IsPresent$ Card.IsImprinted | PresentZone$ Exile | ReplaceWith$ DBPut | Description$ If you would draw a card, you may instead put the top card of the pile you exiled into your hand.
-SVar:DBPut:DB$ ChooseCard | Choices$ Card.IsImprinted | ChoiceZone$ Exile | AtRandom$ True | RememberChosen$ True | SubAbility$ DBToHand
-SVar:DBToHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TrigSearch:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Card | ChangeNum$ 7 | Mandatory$ True | ExileFaceDown$ True | ShuffleChangedPile$ True | RememberChanged$ True | Shuffle$ True
+T:Mode$ ChangesZone | ValidCard$ Card.IsRemembered | Origin$ Exile | Destination$ Any | Static$ True | Execute$ TrigForget
+SVar:TrigForget:DB$ Pump | ForgetObjects$ TriggeredCard
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Static$ True | Execute$ TrigReset
+SVar:TrigReset:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ You | Optional$ True | OptionalDecider$ You | IsPresent$ Card.IsRemembered | PresentZone$ Exile | ReplaceWith$ DBPut | Description$ If you would draw a card, you may instead put the top card of the pile you exiled into your hand.
+SVar:DBPut:DB$ ChangeZone | Defined$ RememberedFirst | Origin$ Exile | Destination$ Hand
 Oracle:When this enchantment enters, search your library for seven cards, exile them in a face-down pile, and shuffle that pile. Then shuffle your library.\nIf you would draw a card, you may instead put the top card of the pile you exiled into your hand.

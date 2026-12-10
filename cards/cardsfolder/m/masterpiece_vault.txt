@@ -3,9 +3,9 @@ ManaCost:3
 Types:Artifact
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigDraft | TriggerDescription$ When this artifact is put into a graveyard from the battlefield, draft a card from Masterpiece Vault's spellbook and put it onto the battlefield. When an Equipment enters this way, attach it to up to one target creature you control.
 SVar:TrigDraft:DB$ Draft | Spellbook$ Champion's Helm,Lightning Greaves,Sword of Body and Mind,Sword of Feast and Famine,Sword of Fire and Ice,Sword of Light and Shadow,Sword of War and Peace | RememberDrafted$ True | SubAbility$ DBPut
-SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | RememberChanged$ True | SubAbility$ DBRefl
-SVar:DBRefl:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Equipment.IsRemembered | Execute$ DBAttach | ThisTurn$ True | SubAbility$ DBCleanup
-SVar:DBAttach:DB$ Attach | Object$ TriggeredCard | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control
+SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | RememberChanged$ True | ForgetOtherRemembered$ True | SubAbility$ DBRefl
+SVar:DBRefl:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.Equipment | RememberObjects$ Remembered | Execute$ DBAttach | TriggerDescription$ When an Equipment enters this way, attach it to up to one target creature you control. | SubAbility$ DBCleanup
+SVar:DBAttach:DB$ Attach | Object$ DelayTriggerRemembered | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 A:AB$ Sacrifice | Cost$ 5 | Defined$ You | SacValid$ Self | SpellDescription$ Sacrifice this artifact.
 Oracle:When this artifact is put into a graveyard from the battlefield, draft a card from Masterpiece Vault's spellbook and put it onto the battlefield. When an Equipment enters this way, attach it to up to one target creature you control.\n{5}: Sacrifice this artifact.

@@ -4,7 +4,7 @@ Types:Creature Drake
 PT:3/3
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExch | TriggerDescription$ When this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal.
-SVar:TrigExch:DB$ ExchangeControl | Defined$ Self | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature an opponent controls | RememberExchanged$ True | SubAbility$ DBSac
+SVar:TrigExch:DB$ ExchangeControl | Defined$ Self | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | CantFizzle$ True | TgtPrompt$ Select up to one target creature an opponent controls | RememberExchanged$ True | SubAbility$ DBSac
 SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionPresent$ Card.IsRemembered | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Flying\nWhen this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal.

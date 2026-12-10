@@ -3,7 +3,6 @@ ManaCost:3 B B
 Types:Enchantment
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDespair | TriggerDescription$ At the beginning of your upkeep, put a despair counter on this enchantment, then each player exiles X permanents they control and/or cards from their hand, where X is the number of despair counters on this enchantment.
 SVar:TrigDespair:DB$ PutCounter | Defined$ Self | CounterType$ DESPAIR | CounterNum$ 1 | SubAbility$ DBExile
-SVar:DBExile:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBExileEach
-SVar:DBExileEach:DB$ ChangeZone | Origin$ Battlefield,Hand | Destination$ Exile | ChangeType$ Permanent.ControlledBy Player.IsRemembered,Card.OwnedBy Player.IsRemembered+inZoneHand | ChangeNum$ X | Chooser$ Remembered | Mandatory$ True
+SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ Player | ChangeNum$ X | Hidden$ True | Origin$ Battlefield,Hand | Destination$ Exile | Mandatory$ True
 SVar:X:Count$CardCounters.DESPAIR
 Oracle:At the beginning of your upkeep, put a despair counter on this enchantment, then each player exiles X permanents they control and/or cards from their hand, where X is the number of despair counters on this enchantment.

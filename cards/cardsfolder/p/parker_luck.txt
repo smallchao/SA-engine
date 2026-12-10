@@ -1,14 +1,11 @@
 Name:Parker Luck
 ManaCost:2 B
 Types:Enchantment
-T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReveal1 | TriggerDescription$ At the beginning of your end step, two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand.
-SVar:TrigReveal1:DB$ PeekAndReveal | ValidTgts$ Player | TgtPrompt$ Select first target player | PeekAmount$ 1 | RememberRevealed$ True | SubAbility$ DBReveal2
-SVar:DBReveal2:DB$ PeekAndReveal | ValidTgts$ Player | TargetUnique$ True | TgtPrompt$ Select second target player | PeekAmount$ 1 | ImprintRevealed$ True | SubAbility$ DBLose1
-SVar:DBLose1:DB$ LoseLife | Defined$ ParentTarget | LifeAmount$ MV2 | SubAbility$ DBLose2
-SVar:MV2:Imprinted$CardManaCost
-SVar:DBLose2:DB$ LoseLife | Defined$ Targeted | LifeAmount$ MV1 | SubAbility$ DBHand1
-SVar:MV1:Remembered$CardManaCost
-SVar:DBHand1:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | SubAbility$ DBHand2
-SVar:DBHand2:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigReveal | TriggerDescription$ At the beginning of your end step, two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand.
+SVar:TrigReveal:DB$ PeekAndReveal | NoPeek$ True | ValidTgts$ Player | TgtPrompt$ Choose two target players | TargetMin$ 2 | TargetMax$ 2 | RememberRevealed$ True | SubAbility$ DBRepeatEach
+SVar:DBRepeatEach:DB$ RepeatEach | RepeatPlayers$ Targeted | RepeatSubAbility$ DBLoseLife | SubAbility$ DBChangeZoneAll
+SVar:DBLoseLife:DB$ LoseLife | Defined$ Player.IsRemembered | LifeAmount$ X
+SVar:DBChangeZoneAll:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$ValidLibrary Card.IsRemembered+!RememberedPlayerOwn$CardManaCost
 Oracle:At the beginning of your end step, two target players each reveal the top card of their library. They each lose life equal to the mana value of the card revealed by the other player. Then they each put the card they revealed into their hand.

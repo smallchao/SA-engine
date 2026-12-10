@@ -8,6 +8,6 @@ S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ This creature attac
 T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ At the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat.
 SVar:TrigRoll:DB$ RollDice | Defined$ Player | Sides$ 20 | RememberHighestPlayer$ True | SubAbility$ DBEff
 SVar:DBEff:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STNoAtk | Duration$ UntilEndOfCombat | SubAbility$ DBCleanup
-SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Card.Self | Target$ Player.IsRemembered+Opponent,Planeswalker.ControlledBy Remembered | EffectZone$ Command
+SVar:STNoAtk:Mode$ CantAttack | ValidCard$ Card.EffectSource | Target$ Player.IsRemembered+Opponent,Planeswalker.ControlledBy Remembered | EffectZone$ Command
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Flying, haste\nThis creature attacks each combat if able.\nAt the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat.

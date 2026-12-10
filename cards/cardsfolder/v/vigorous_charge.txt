@@ -2,9 +2,9 @@ Name:Vigorous Charge
 ManaCost:G
 Types:Instant
 K:Kicker:W
-A:SP$ Pump | ValidTgts$ Creature | KW$ Trample | RememberObjects$ Targeted | SubAbility$ DBDelTrig | SpellDescription$ Target creature gains trample until end of turn. Whenever that creature deals combat damage this turn, if this spell was kicked, you gain life equal to that damage.
-SVar:DBDelTrig:DB$ DelayedTrigger | Mode$ DamageDone | ValidSource$ Card.IsRemembered | CombatDamage$ True | Execute$ DBGain | ConditionCheckSVar$ K | ConditionSVarCompare$ GE1 | TriggerDescription$ Whenever that creature deals combat damage this turn, if this spell was kicked, you gain life equal to that damage.
+A:SP$ Pump | ValidTgts$ Creature | KW$ Trample | SubAbility$ DBEffect | SpellDescription$ Target creature gains trample until end of turn. Whenever that creature deals combat damage this turn, if this spell was kicked, you gain life equal to that damage.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigDamage | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | Condition$ Kicked
+SVar:TrigDamage:Mode$ DamageDealtOnce | CombatDamage$ True | ValidSource$ Creature.IsRemembered | Execute$ DBGain | TriggerDescription$ Whenever that creature deals combat damage this turn, you gain life equal to that damage.
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X
 SVar:X:TriggerCount$DamageAmount
-SVar:K:Count$Kicked.1.0
 Oracle:Kicker {W} (You may pay an additional {W} as you cast this spell.)\nTarget creature gains trample until end of turn. Whenever that creature deals combat damage this turn, if this spell was kicked, you gain life equal to that damage.

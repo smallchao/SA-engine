@@ -3,9 +3,9 @@ ManaCost:3 U R
 Types:Legendary Creature Time Lord Doctor
 PT:3/5
 T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ Allons-y! — Whenever you attack, exile cards from the top of your library until you exile a nonland card. Put three time counters on it. If it doesn't have suspend, it gains suspend.
-SVar:TrigDig:DB$ DigUntil | Valid$ Card.nonLand | FoundDestination$ Exile | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RememberFound$ True | SubAbility$ DBTime
+SVar:TrigDig:DB$ DigUntil | Valid$ Card.nonLand | FoundDestination$ Exile | RevealedDestination$ Exile | RememberFound$ True | SubAbility$ DBTime
 SVar:DBTime:DB$ PutCounter | Defined$ Remembered | CounterType$ TIME | CounterNum$ 3 | SubAbility$ DBSusp
-SVar:DBSusp:DB$ Pump | Defined$ Remembered | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:DBSusp:DB$ Pump | Defined$ Remembered.withoutSuspend | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 A:AB$ Repeat | Cost$ 7 | SorcerySpeed$ True | RepeatCount$ 3 | RepeatSubAbility$ DBTT | SpellDescription$ Timey-Wimey — Time travel three times. Activate only as a sorcery.
 SVar:DBTT:DB$ TimeTravel

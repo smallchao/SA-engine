@@ -4,8 +4,9 @@ Types:Legendary Creature Dinosaur Mutant
 PT:3/1
 K:Bloodthirst:X
 K:Menace
-T:Mode$ DamageDone | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEnrage | TriggerDescription$ Enrage — Whenever Indoraptor is dealt damage, choose an opponent at random. Indoraptor deals damage equal to its power to that player unless they sacrifice a nontoken creature of their choice.
+T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigEnrage | TriggerDescription$ Enrage — Whenever Indoraptor is dealt damage, choose an opponent at random. Indoraptor deals damage equal to its power to that player unless they sacrifice a nontoken creature of their choice.
 SVar:TrigEnrage:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | Random$ True | SubAbility$ DBDmg
-SVar:DBDmg:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ Y | UnlessCost$ Sac<1/Creature.nonToken> | UnlessPayer$ ChosenPlayer
+SVar:DBDmg:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ Y | UnlessCost$ Sac<1/Creature.!token/a nontoken creature> | UnlessPayer$ ChosenPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenPlayer$ True
 SVar:Y:Count$CardPower
 Oracle:Bloodthirst X (This creature enters with X +1/+1 counters on it, where X is the damage dealt to your opponents this turn.)\nMenace\nEnrage — Whenever Indoraptor is dealt damage, choose an opponent at random. Indoraptor deals damage equal to its power to that player unless they sacrifice a nontoken creature of their choice.

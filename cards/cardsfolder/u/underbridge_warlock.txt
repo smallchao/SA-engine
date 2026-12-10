@@ -9,7 +9,7 @@ SVar:TrigBoon:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones
 SVar:X:Count$ThisTurnEntered_Graveyard_from_Battlefield_Creature
 SVar:DBDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 5 | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 5
-T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Boon.YouCtrl | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, if you have a boon, you mill three cards, draw a card, and lose 2 life.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Boon.YouOwn | PresentZone$ Command | Execute$ TrigEnd | TriggerDescription$ At the beginning of your end step, if you have a boon, you mill three cards, draw a card, and lose 2 life.
 SVar:TrigEnd:DB$ Mill | Defined$ You | NumCards$ 3 | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2

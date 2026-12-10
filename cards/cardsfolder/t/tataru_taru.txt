@@ -4,7 +4,7 @@ Types:Legendary Creature Dwarf Advisor
 PT:0/3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When Tataru Taru enters, you draw a card and target opponent may draw a card.
 SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBOppDraw
-SVar:DBOppDraw:DB$ Draw | ValidTgts$ Opponent | NumCards$ 1 | Optional$ True
+SVar:DBOppDraw:DB$ Draw | ValidTgts$ Opponent | NumCards$ 1 | OptionalDecider$ Opponent
 T:Mode$ Drawn | ValidCard$ Card.OppOwn+!ActivePlayerCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigTreas | TriggerDescription$ Scions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.
 SVar:TrigTreas:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
 Oracle:When Tataru Taru enters, you draw a card and target opponent may draw a card.\nScions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.

@@ -4,9 +4,9 @@ Types:Enchantment Saga
 K:Chapter:4:SVarI,SVarI,SVarI,SVarIV
 SVar:SVarI:DB$ DigUntil | Defined$ You | Valid$ Card.Legendary | FoundDestination$ Exile | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | ImprintFound$ True | SpellDescription$ Exile cards from the top of your library until you exile a legendary card. You may play that card for as long as this Saga remains on the battlefield. Put the rest of those exiled cards on the bottom of your library in a random order.
 S:Mode$ Continuous | Affected$ Card.IsImprinted | AffectedZone$ Exile | MayPlay$ True | Description$ You may play that card for as long as this Saga remains on the battlefield.
-SVar:SVarIV:DB$ ChooseCard | Defined$ You | Choices$ Doctor | Amount$ 3 | RememberChosen$ True | SubAbility$ DBExile | SpellDescription$ Choose up to three Doctors. You may exile all other creatures. If you do, this Saga deals 13 damage to you.
-SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Creature.!IsRemembered | Origin$ Battlefield | Destination$ Exile | Optional$ You | SubAbility$ DBDamage
-SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 13 | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:Y:Count$Valid Creature.!IsRemembered
+SVar:SVarIV:DB$ ChooseCard | Defined$ You | MinAmount$ 0 | Amount$ 3 | Choices$ Doctor | ChoiceTitle$ Choose up to three Doctors | SubAbility$ DBGenericChoice | SpellDescription$ Choose up to three Doctors. You may exile all other creatures. If you do, this Saga deals 13 damage to you.
+SVar:DBGenericChoice:DB$ GenericChoice | Choices$ DBExileAll,DBCleanupBis
+SVar:DBExileAll:DB$ ChangeZoneAll | ChangeType$ Creature.nonChosenCard | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBDamage | SpellDescription$ Exile all other creatures. If you do, The Day of the Doctor deals 13 damage to you.
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 13 | SubAbility$ DBCleanupBis
+SVar:DBCleanupBis:DB$ Cleanup | ClearChosenCard$ True | SpellDescription$ Don't exile all other creatures.
 Oracle:(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II, III — Exile cards from the top of your library until you exile a legendary card. You may play that card for as long as this Saga remains on the battlefield. Put the rest of those exiled cards on the bottom of your library in a random order.\nIV — Choose up to three Doctors. You may exile all other creatures. If you do, this Saga deals 13 damage to you.

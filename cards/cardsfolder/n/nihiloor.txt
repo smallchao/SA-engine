@@ -3,13 +3,13 @@ ManaCost:2 W U B
 Types:Legendary Creature Horror
 PT:3/5
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When Nihiloor enters, for each opponent, tap up to one untapped creature you control. When you do, gain control of target creature that player controls with power less than or equal to the tapped creature's power for as long as you control Nihiloor.
-SVar:TrigTap:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBTapOne
-SVar:DBTapOne:DB$ ChooseCard | Choices$ Creature.YouCtrl+untapped | MinAmount$ 0 | Amount$ 1 | RememberChosen$ True | SubAbility$ DBTapIt
-SVar:DBTapIt:DB$ Tap | Defined$ Remembered | SubAbility$ DBRefl
-SVar:DBRefl:DB$ ImmediateTrigger | ConditionPresent$ Card.IsRemembered | Execute$ DBGainCtrl | SubAbility$ DBCleanup | TriggerDescription$ When you do, gain control of target creature that player controls with power less than or equal to the tapped creature's power for as long as you control Nihiloor.
-SVar:DBGainCtrl:DB$ GainControl | ValidTgts$ Creature.powerLEX+ControlledBy RememberedPlayer | TgtPrompt$ Select target creature that opponent controls | LoseControl$ LoseControl
-SVar:X:Remembered$CardPower
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TrigTap:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBTapOne | SubAbility$ DBCleanup
+SVar:DBTapOne:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl+untapped | MinAmount$ 0 | Amount$ 1 | SubAbility$ DBTapIt
+SVar:DBTapIt:DB$ Tap | Defined$ ChosenCard | SubAbility$ DBRefl
+SVar:DBRefl:DB$ ImmediateTrigger | RememberObjects$ ChosenCard & Player.IsRemembered | ConditionDefined$ ChosenCard | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBGainCtrl | TriggerDescription$ When you do, gain control of target creature that player controls with power less than or equal to the tapped creature's power for as long as you control Nihiloor.
+SVar:DBGainCtrl:DB$ GainControl | ValidTgts$ Creature.powerLEX+ControlledBy DelayTriggerRemembered | TgtPrompt$ Select target creature that opponent controls | LoseControl$ LeavesPlay,LoseControl
+SVar:X:TriggerRemembered$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 T:Mode$ Attacks | ValidCard$ Creature.YouCtrl+OppOwn | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever you attack with a creature an opponent owns, you gain 2 life and that player loses 2 life.
 SVar:TrigDrain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBLose
 SVar:DBLose:DB$ LoseLife | Defined$ TriggeredCardOwner | LifeAmount$ 2

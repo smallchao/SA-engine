@@ -5,7 +5,7 @@ PT:*/*
 S:Mode$ Continuous | EffectZone$ All | CharacteristicDefining$ True | SetPower$ X | SetToughness$ X | Description$ Roiling Horror's power and toughness are each equal to your life total minus the life total of an opponent with the most life.
 SVar:X:Count$YourLifeTotal/Minus.Y
 SVar:Y:PlayerCountOpponents$HighestLifeTotal
-K:Suspend:X:X B B B
+K:Suspend:X:XMin1 X B B B
 T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Exile | Execute$ TrigDrain | TriggerDescription$ Whenever a time counter is removed from this card while it's exiled, target player loses 1 life and you gain 1 life.
 SVar:TrigDrain:DB$ LoseLife | ValidTgts$ Player | TgtPrompt$ Select target player | LifeAmount$ 1 | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1

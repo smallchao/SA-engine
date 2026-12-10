@@ -3,14 +3,13 @@ ManaCost:B R
 Types:Legendary Creature Human Rogue
 PT:2/3
 T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of your first main phase, choose one that hasn't been chosen and you lose 2 life —
-SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBCounter,DBMana,DBExile | CanRepeatModes$ False | SubAbility$ DBLose
+SVar:TrigCharm:DB$ Charm | Choices$ DBDraw,DBCounter,DBMana,DBExile | ChoiceRestriction$ ThisGame | SubAbility$ DBLose
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
 SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on Zuko.
 SVar:DBMana:DB$ Mana | Produced$ R | SpellDescription$ Add {R}.
-SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile Zuko, then return him to the battlefield under an opponent's control.
-SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBChooseOpp
-SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | SubAbility$ DBGive
-SVar:DBGive:DB$ GainControl | Defined$ Remembered | NewController$ ChosenPlayer | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBChooseOpp | SpellDescription$ Exile Zuko, then return him to the battlefield under an opponent's control.
+SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ ChosenPlayer | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenPlayer$ True
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2
 Oracle:At the beginning of your first main phase, choose one that hasn't been chosen and you lose 2 life —\n• Draw a card.\n• Put a +1/+1 counter on Zuko.\n• Add {R}.\n• Exile Zuko, then return him to the battlefield under an opponent's control.

@@ -4,8 +4,10 @@ Types:Creature Cat Citizen
 PT:4/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigLock | TriggerDescription$ When this creature enters, target creature an opponent controls can't attack or block until your next turn.
 SVar:TrigLock:DB$ Pump | ValidTgts$ Creature.OppCtrl | KW$ HIDDEN CARDNAME can't attack or block. | Duration$ UntilYourNextTurn
-A:AB$ Effect | ActivationZone$ Hand | Cost$ 2 ExileFromHand<1/CARDNAME> | ValidTgts$ Land | RememberObjects$ Targeted | StaticAbilities$ STMana,STPlay | Duration$ Permanent | SpellDescription$ Target land gains "{T}: Add {G}, {W}, or {U}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
-SVar:STMana:Mode$ Continuous | Affected$ Card.IsRemembered | AddAbility$ ABMana | IsPresent$ Card.OriginalHost+inZoneExile | PresentZone$ Exile
-SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo G W U | SpellDescription$ Add {G}, {W}, or {U}.
-SVar:STPlay:Mode$ Continuous | Affected$ Card.OriginalHost | AffectedZone$ Exile | MayPlay$ True
+A:AB$ Effect | ActivationZone$ Hand | Cost$ 2 ExileFromHand<1/CARDNAME> | ValidTgts$ Land | TgtPrompt$ Select target land | RememberObjects$ Targeted & Self | StaticAbilities$ STMana,STPlay | Triggers$ Cast | ImprintCards$ Self | Duration$ Permanent | ForgetOnMoved$ Exile | SpellDescription$ Target land gains "{T}: Add {G}, {W}, or {U}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
+SVar:STMana:Mode$ Continuous | AffectedZone$ Battlefield | Affected$ Card.IsRemembered+!IsImprinted | AddAbility$ ABMana | Description$ Target land gains "{T}: Add {G}, {W}, or {U}" until this card is cast from exile.
+SVar:ABMana:AB$ Mana | Cost$ T | Produced$ Combo G W U | Amount$ 1 | SpellDescription$ Add {G}, {W}, or {U}.
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsImprinted+IsRemembered | AffectedZone$ Exile | MayPlay$ True | Secondary$ True | Description$ You may cast this card for as long as it remains exiled.
+SVar:Cast:Mode$ SpellCast | ValidCard$ Card.IsImprinted+IsRemembered+wasCastFromExile | Execute$ ExileSelf | Static$ True
+SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile | Defined$ Self
 Oracle:When this creature enters, target creature an opponent controls can't attack or block until your next turn.\n{2}, Exile this card from your hand: Target land gains "{T}: Add {G}, {W}, or {U}" until this card is cast from exile. You may cast this card for as long as it remains exiled.

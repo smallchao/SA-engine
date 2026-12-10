@@ -2,7 +2,7 @@ Name:Contest of Claws
 ManaCost:1 G
 Types:Sorcery
 A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +0 | SubAbility$ DBDamage | StackDescription$ None | SpellDescription$ Target creature you control deals damage equal to its power to another target creature. If excess damage was dealt this way, discover X, where X is that excess damage.
-SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature | DamageSource$ ParentTarget | NumDmg$ X | ExcessSVar$ Excess | SubAbility$ DBDiscover
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select another target creature | TargetUnique$ True | DamageSource$ ParentTarget | NumDmg$ X | ExcessSVar$ Excess | SubAbility$ DBDiscover
 SVar:X:ParentTargeted$CardPower
 SVar:DBDiscover:DB$ Discover | Num$ Excess | ConditionCheckSVar$ Excess | ConditionSVarCompare$ GE1
 Oracle:Target creature you control deals damage equal to its power to another target creature. If excess damage was dealt this way, discover X, where X is that excess damage. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)

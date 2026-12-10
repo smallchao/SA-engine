@@ -5,7 +5,6 @@ PT:2/2
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigMill | TriggerDescription$ Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E}.
 SVar:TrigMill:DB$ Mill | Defined$ TriggeredTarget | NumCards$ 2 | SubAbility$ DBEnergy
 SVar:DBEnergy:DB$ PutCounter | Defined$ You | CounterType$ ENERGY | CounterNum$ 2
-A:AB$ ChangeZone | Cost$ PayEnergy<2> | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Creature | SorcerySpeed$ True | SubAbility$ DBBrain | SpellDescription$ Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.
-SVar:DBBrain:DB$ PutCounter | Defined$ Targeted | CounterType$ BRAIN | CounterNum$ 1
+A:AB$ ChangeZone | Cost$ PayEnergy<2> | Origin$ Graveyard | Destination$ Exile | ValidTgts$ Creature | SorcerySpeed$ True | WithCountersType$ BRAIN | SpellDescription$ Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.
 S:Mode$ Continuous | Affected$ Card.Self | GainsAbilitiesOf$ Card.counters_GE1_BRAIN | GainsAbilitiesOfZones$ Exile | GainsValidAbilities$ Activated | Description$ Rex has all activated abilities of all cards in exile with brain counters on them.
 Oracle:Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E} (two energy counters).\nPay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.\nRex has all activated abilities of all cards in exile with brain counters on them.

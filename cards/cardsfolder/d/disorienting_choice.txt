@@ -1,13 +1,14 @@
 Name:Disorienting Choice
 ManaCost:3 G
 Types:Sorcery
-A:SP$ Pump | ValidTgts$ Artifact.OppCtrl,Enchantment.OppCtrl | TargetMin$ 0 | TargetMax$ Y | TargetsWithDifferentControllers$ True | TgtPrompt$ Select up to one target artifact or enchantment each opponent controls | RememberTargets$ True | SubAbility$ DBRepeat | SpellDescription$ For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
+A:SP$ Pump | ValidTgts$ Artifact.OppCtrl,Enchantment.OppCtrl | TargetMin$ 0 | TargetMax$ Y | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target artifact or enchantment each opponent controls | SubAbility$ DBRepeat | SpellDescription$ For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
 SVar:Y:PlayerCountOpponents$Amount
-SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBChoice | SubAbility$ DBSearch
-SVar:DBChoice:DB$ GenericChoice | Defined$ RememberedController | Choices$ DBExile,DBKeep
-SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile | SpellDescription$ Exile that permanent.
-SVar:DBKeep:DB$ Pump | Defined$ Remembered | SpellDescription$ Don't exile that permanent.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ TargetedController | RepeatSubAbility$ DBChoice | SubAbility$ DBExile
+SVar:DBChoice:DB$ GenericChoice | Defined$ Remembered | Choices$ DBDoNotKeep,DBIncrease | ShowChoice$ ExceptSelf
+SVar:DBDoNotKeep:DB$ Pump | Defined$ Targeted.RememberedPlayerCtrl | RememberPumped$ True | SpellDescription$ Exile targeted card
+SVar:DBIncrease:DB$ StoreSVar | SVar$ X | Type$ CountSVar | Expression$ X/Plus.1 | SpellDescription$ Keep targeted card
+SVar:DBExile:DB$ ChangeZoneAll | Origin$ Battlefield | Destination$ Exile | ChangeType$ Card.IsRemembered | SubAbility$ DBSearch
 SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Land | ChangeNum$ X | Tapped$ True | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:X:Count$Valid Permanent.IsRemembered
+SVar:X:Number$0
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.

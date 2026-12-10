@@ -1,8 +1,8 @@
 Name:Cruel Entertainment
 ManaCost:6 B
 Types:Sorcery
-A:SP$ Effect | ValidTgts$ Player | TgtPrompt$ Select first target player | RememberObjects$ Targeted | SubAbility$ DBOther | SpellDescription$ Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn.
-SVar:DBOther:DB$ ControlPlayer | ValidTgts$ Player.!IsRemembered | TgtPrompt$ Select another target player | Controller$ Remembered | SubAbility$ DBFirst
-SVar:DBFirst:DB$ ControlPlayer | Defined$ Remembered | Controller$ Targeted | SubAbility$ DBCleanup
+A:SP$ Effect | ValidTgts$ Player | TargetUnique$ True | TgtPrompt$ Select first target player | RememberObjects$ Targeted | SubAbility$ DBOther | SpellDescription$ Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn.
+SVar:DBOther:DB$ ControlPlayer | ValidTgts$ Player | TargetUnique$ True | TgtPrompt$ Select another target player | Controller$ Remembered | SubAbility$ DBFirst
+SVar:DBFirst:DB$ ControlPlayer | Defined$ Remembered | Controller$ ParentTarget | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn.

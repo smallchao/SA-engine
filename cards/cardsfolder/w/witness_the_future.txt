@@ -1,6 +1,7 @@
 Name:Witness the Future
 ManaCost:2 U
 Types:Sorcery
-A:SP$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TargetsWithSameController$ True | TgtPrompt$ Select up to four target cards from a graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDig | SpellDescription$ Target player shuffles up to four target cards from their graveyard into their library. You look at the top four cards of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.
+A:SP$ Pump | ValidTgts$ Player | SubAbility$ DBChangeZone | SpellDescription$ Target player shuffles up to four target cards from their graveyard into their library. You look at the top four cards of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.
+SVar:DBChangeZone:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 4 | TargetsWithDefinedController$ ParentTarget | TgtPrompt$ Select up to four target cards from that player's graveyard | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBDig
 SVar:DBDig:DB$ Dig | DigNum$ 4 | ChangeNum$ 1 | DestinationZone$ Hand | LibraryPosition2$ -1 | RestRandomOrder$ True
 Oracle:Target player shuffles up to four target cards from their graveyard into their library. You look at the top four cards of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.

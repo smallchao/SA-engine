@@ -2,10 +2,10 @@ Name:Vibrance
 ManaCost:3 RG RG
 Types:Creature Elemental Incarnation
 PT:4/4
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRed | TriggerDescription$ When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.
-SVar:TrigRed:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | ConditionManaSpent$ R R
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGreen | TriggerDescription$ When this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.
-SVar:TrigGreen:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land | ChangeNum$ 1 | ConditionManaSpent$ G G | SubAbility$ DBGain
-SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | ConditionManaSpent$ G G
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | CheckSVar$ CastSA>Count$Adamant_2.Red.2.0 | ValidCard$ Card.Self | Execute$ TrigRed | TriggerDescription$ When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.
+SVar:TrigRed:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | CheckSVar$ CastSA>Count$Adamant_2.Green.2.0 | ValidCard$ Card.Self | Execute$ TrigGreen | TriggerDescription$ When this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.
+SVar:TrigGreen:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Land | ChangeNum$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
 K:Evoke:RG RG
 Oracle:When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.\nWhen this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.\nEvoke {R/G}{R/G}

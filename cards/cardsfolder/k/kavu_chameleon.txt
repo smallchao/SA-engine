@@ -3,10 +3,6 @@ ManaCost:3 G G
 Types:Creature Kavu
 PT:4/4
 R:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.
-A:AB$ Charm | Cost$ G | Choices$ DBWhite,DBBlue,DBBlack,DBRed,DBGreen | CharmNum$ 1 | SpellDescription$ This creature becomes the color of your choice until end of turn.
-SVar:DBWhite:DB$ Animate | Defined$ Self | Colors$ White | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ White
-SVar:DBBlue:DB$ Animate | Defined$ Self | Colors$ Blue | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Blue
-SVar:DBBlack:DB$ Animate | Defined$ Self | Colors$ Black | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Black
-SVar:DBRed:DB$ Animate | Defined$ Self | Colors$ Red | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Red
-SVar:DBGreen:DB$ Animate | Defined$ Self | Colors$ Green | OverwriteColors$ True | Duration$ UntilEndOfTurn | SpellDescription$ Green
+A:AB$ ChooseColor | Cost$ G | Defined$ You | SubAbility$ DBAnimate | SpellDescription$ This creature becomes the color of your choice until end of turn.
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Colors$ ChosenColor | OverwriteColors$ True
 Oracle:This spell can't be countered.\n{G}: This creature becomes the color of your choice until end of turn.

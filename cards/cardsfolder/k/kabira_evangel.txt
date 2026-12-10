@@ -2,7 +2,6 @@ Name:Kabira Evangel
 ManaCost:2 W
 Types:Creature Human Cleric Ally
 PT:2/3
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Ally.YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigChoose | TriggerDescription$ Whenever this creature or another Ally you control enters, you may choose a color. If you do, Allies you control gain protection from the chosen color until end of turn.
-SVar:TrigChoose:DB$ ChooseColor | Defined$ You | SubAbility$ DBProt
-SVar:DBProt:DB$ PumpAll | ValidCards$ Ally.YouCtrl | KW$ Protection:Card.ChosenColor:Protection from the chosen color
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Ally.Other+YouCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigProt | TriggerDescription$ Whenever this creature or another Ally you control enters, you may choose a color. If you do, Allies you control gain protection from the chosen color until end of turn.
+SVar:TrigProt:DB$ ProtectionAll | ValidCards$ Card.Ally+YouCtrl | Gains$ Choice | Choices$ AnyColor
 Oracle:Whenever this creature or another Ally you control enters, you may choose a color. If you do, Allies you control gain protection from the chosen color until end of turn.

@@ -5,6 +5,6 @@ PT:1/1
 K:Morph:U
 T:Mode$ TurnFaceUp | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When this creature is turned face up, choose one —
 SVar:TrigCharm:DB$ Charm | Choices$ DBRemove,DBPut
-SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Permanent | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Remove two time counters from target permanent or suspended card.
-SVar:DBPut:DB$ PutCounter | ValidTgts$ Permanent.counters_GE1_TIME | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Put two time counters on target permanent with a time counter on it or suspended card.
+SVar:DBRemove:DB$ RemoveCounter | ValidTgts$ Permanent.inZoneBattlefield,Card.suspended | TgtZone$ Battlefield,Exile | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Remove two time counters from target permanent or suspended card.
+SVar:DBPut:DB$ PutCounter | ValidTgts$ Permanent.counters_GE1_TIME+inZoneBattlefield,Card.suspended | TgtZone$ Battlefield,Exile | CounterType$ TIME | CounterNum$ 2 | SpellDescription$ Put two time counters on target permanent with a time counter on it or suspended card.
 Oracle:Morph {U}\nWhen this creature is turned face up, choose one —\n• Remove two time counters from target permanent or suspended card.\n• Put two time counters on target permanent with a time counter on it or suspended card.

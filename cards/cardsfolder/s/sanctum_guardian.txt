@@ -2,9 +2,9 @@ Name:Sanctum Guardian
 ManaCost:1 W W
 Types:Creature Human Cleric
 PT:1/4
-A:AB$ ChooseSource | Cost$ Sac<1/CARDNAME> | ValidTgts$ Any | Choices$ Card | RememberChosen$ True | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to any target this turn, prevent that damage.
-SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
-SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Card.IsImprinted,Player.IsImprinted | ReplaceWith$ DBExpire | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to any target this turn, prevent that damage.
+A:AB$ ChooseSource | Cost$ Sac<1/CARDNAME> | ValidTgts$ Any | Choices$ Card,Emblem | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to any target this turn, prevent that damage.
+SVar:DBEffect:DB$ Effect | Duration$ UntilEndOfTurn | RememberObjects$ Targeted | ConditionDefined$ ChosenCard | ConditionPresent$ Card,Emblem | ConditionCompare$ GE1 | ReplacementEffects$ RPrevent | SubAbility$ DBCleanup
+SVar:RPrevent:Event$ DamageDone | ValidSource$ Card.ChosenCardStrict,Emblem.ChosenCard | ValidTarget$ Card.IsRemembered,Player.IsRemembered | ReplaceWith$ DBExpire | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to any target this turn, prevent that damage.
 SVar:DBExpire:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 Oracle:Sacrifice this creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.

@@ -4,7 +4,7 @@ Types:Creature Human Artificer
 PT:2/2
 K:Flying
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigAttack | TriggerDescription$ Whenever this creature attacks, choose one that wasn't chosen during your last combat — Create a tapped Powerstone token; or seek a nonland card with mana value equal to the number of Powerstones you control.
-SVar:TrigAttack:DB$ GenericChoice | Defined$ You | Choices$ DBPowerstone,DBSeek
+SVar:TrigAttack:DB$ Charm | Choices$ DBPowerstone,DBSeek | ChoiceRestriction$ YourLastCombat
 SVar:DBPowerstone:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_powerstone_mana | TokenOwner$ You | TokenTapped$ True | SpellDescription$ Create a tapped Powerstone token.
 SVar:DBSeek:DB$ Seek | Type$ Card.nonLand+cmcEQX | SpellDescription$ Seek a nonland card with mana value equal to the number of Powerstones you control.
 SVar:X:Count$Valid Powerstone.YouCtrl

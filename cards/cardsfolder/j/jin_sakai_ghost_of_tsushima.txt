@@ -4,9 +4,10 @@ Types:Legendary Creature Human Samurai
 PT:2/4
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDraw | TriggerDescription$ Whenever Jin Sakai deals combat damage to a player, draw a card.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
-T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ Whenever a creature you control attacks a player, if no other creatures are attacking that player, choose one — Standoff — It gains double strike until end of turn. Ghost — It can't be blocked this turn.
-SVar:TrigCharm:DB$ Charm | Choices$ DBStandoff,DBGhost
-SVar:DBStandoff:DB$ Pump | Defined$ TriggeredCard | KW$ Double Strike | SpellDescription$ Standoff — It gains double strike until end of turn.
-SVar:DBGhost:DB$ Effect | RememberObjects$ TriggeredCard | StaticAbilities$ STUnblockable | SpellDescription$ Ghost — It can't be blocked this turn.
+T:Mode$ AttackersDeclaredOneTarget | ValidAttackers$ Creature.YouCtrl | AttackedTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigCharm | ValidAttackersAmount$ EQ1 | TriggerDescription$ Whenever a creature you control attacks a player, if no other creatures are attacking that player, choose one — Standoff — It gains double strike until end of turn. Ghost — It can't be blocked this turn.
+SVar:TrigCharm:DB$ Charm | ConditionCheckSVar$ X | ConditionSVarCompare$ LE1 | Choices$ DBStandoff,DBGhost
+SVar:DBStandoff:DB$ Pump | Defined$ TriggeredAttackers | KW$ Double Strike | SpellDescription$ Standoff — It gains double strike until end of turn.
+SVar:DBGhost:DB$ Effect | RememberObjects$ TriggeredAttackers | ExileOnMoved$ Battlefield | StaticAbilities$ STUnblockable | SpellDescription$ Ghost — It can't be blocked this turn.
+SVar:X:TriggeredAttackers$Amount
 SVar:STUnblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ It can't be blocked this turn.
 Oracle:Whenever Jin Sakai deals combat damage to a player, draw a card.\nWhenever a creature you control attacks a player, if no other creatures are attacking that player, choose one —\n• Standoff — It gains double strike until end of turn.\n• Ghost — It can't be blocked this turn.

@@ -1,7 +1,8 @@
 Name:Rise and Shine
 ManaCost:1 U
 Types:Sorcery
-A:SP$ Animate | ValidTgts$ Artifact.nonCreature+YouCtrl | TgtPrompt$ Select target noncreature artifact you control | Power$ 0 | Toughness$ 0 | Types$ Creature | Duration$ Permanent | SubAbility$ DBCounters | SpellDescription$ Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.
-SVar:DBCounters:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 4
+A:SP$ Animate | ValidTgts$ Artifact.nonCreature+YouCtrl | TgtPrompt$ Select target noncreature artifact you control | Power$ 0 | Toughness$ 0 | Types$ Artifact,Creature | Duration$ Permanent | RememberAnimated$ True | SubAbility$ DBCounters | SpellDescription$ Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.
+SVar:DBCounters:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ 4 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 K:Overload:4 U U
 Oracle:Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.\nOverload {4}{U}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")

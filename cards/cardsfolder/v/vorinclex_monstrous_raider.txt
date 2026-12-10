@@ -4,10 +4,12 @@ Types:Legendary Creature Phyrexian Praetor
 PT:6/6
 K:Trample
 K:Haste
-R:Event$ AddCounter | ActiveZones$ Battlefield | ValidPlayer$ You | ReplaceWith$ DBDouble | Description$ If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidSource$ You | ValidObject$ Permanent.inZoneBattlefield | ReplaceWith$ DBDouble | Description$ If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidSource$ You | ValidPlayer$ Player | ReplaceWith$ DBDouble | Secondary$ True | Description$ If you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.
 SVar:DBDouble:DB$ ReplaceCounter | Amount$ D
 SVar:D:ReplaceCount$CounterNum/Twice
-R:Event$ AddCounter | ActiveZones$ Battlefield | ValidPlayer$ Opponent | ReplaceWith$ DBHalf | Description$ If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidSource$ Opponent | ValidObject$ Permanent.inZoneBattlefield | ReplaceWith$ DBHalf | Description$ If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidSource$ Opponent | ValidPlayer$ Player | ReplaceWith$ DBHalf | Secondary$ True | Description$ If an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.
 SVar:DBHalf:DB$ ReplaceCounter | Amount$ H
 SVar:H:ReplaceCount$CounterNum/HalfDown
 Oracle:Trample, haste\nIf you would put one or more counters on a permanent or player, put twice that many of each of those kinds of counters on that permanent or player instead.\nIf an opponent would put one or more counters on a permanent or player, they put half that many of each of those kinds of counters on that permanent or player instead, rounded down.

@@ -2,9 +2,9 @@ Name:King Solomon's Frogs
 ManaCost:3 W
 Types:Legendary Artifact
 K:Flash
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCast | Execute$ TrigExile | TriggerDescription$ When King Solomon's Frogs enters, if you cast it, for each opponent, exile up to one target permanent that player controls with mana value 3 or greater. For each permanent exiled this way, its controller draws a card.
-SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.OppCtrl+cmcGE3 | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target permanent with mana value 3 or greater for each opponent | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ RememberController | NumCards$ 1 | SubAbility$ DBCleanup
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+wasCastByYou | Execute$ TrigExile | TriggerDescription$ When King Solomon's Frogs enters, if you cast it, for each opponent, exile up to one target permanent that player controls with mana value 3 or greater. For each permanent exiled this way, its controller draws a card.
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Permanent.OppCtrl+cmcGE3 | TargetMin$ 0 | TargetMax$ X | TargetsForEachPlayer$ True | TgtPrompt$ Select up to one target permanent with mana value 3 or greater for each opponent | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ RememberedController | NumCards$ 1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:PlayerCountOpponents$Amount
 A:AB$ BecomeMonarch | Cost$ 3 T Exile<1/CARDNAME> | Defined$ You | SpellDescription$ You become the monarch.

@@ -1,9 +1,9 @@
 Name:Titania's Song
 ManaCost:3 G
 Types:Enchantment
-S:Mode$ Continuous | Affected$ Artifact.nonCreature | RemoveAllAbilities$ True | AddType$ Creature | SetPower$ X | SetToughness$ X | Description$ Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value.
-SVar:X:Count$CardManaCost
-T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLTB | TriggerDescription$ If this enchantment leaves the battlefield, this effect continues until end of turn.
-SVar:TrigLTB:DB$ Effect | StaticAbilities$ STSong | Duration$ End of Turn
-SVar:STSong:Mode$ Continuous | Affected$ Artifact.nonCreature | RemoveAllAbilities$ True | AddType$ Creature | SetPower$ X | SetToughness$ X | EffectZone$ Command | Description$ Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value.
+S:Mode$ Continuous | Affected$ Artifact.nonCreature | SetPower$ AffectedX | SetToughness$ AffectedX | AddType$ Artifact & Creature | RemoveCardTypes$ True | RemoveAllAbilities$ True | Description$ Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigLTB | Static$ True | TriggerDescription$ If this enchantment leaves the battlefield, this effect continues until end of turn.
+SVar:TrigLTB:DB$ Effect | StaticAbilities$ STSong | Duration$ UntilEndOfTurn
+SVar:STSong:Mode$ Continuous | Affected$ Artifact.nonCreature | RemoveAllAbilities$ True | AddType$ Artifact & Creature | RemoveCardTypes$ True | SetPower$ AffectedX | SetToughness$ AffectedX | EffectZone$ Command | Description$ Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value.
+SVar:AffectedX:Count$CardManaCost
 Oracle:Each noncreature artifact loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn.

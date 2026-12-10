@@ -3,7 +3,6 @@ ManaCost:3 G
 Types:Instant
 S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ 2 | EffectZone$ All | CheckSVar$ M | SVarCompare$ GE1 | Description$ This spell costs {2} less to cast if you control a permanent with mana value 4 or greater.
 SVar:M:Count$Valid Permanent.YouCtrl+cmcGE4
-A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select one or two target creatures you control | TargetMin$ 1 | TargetMax$ 2 | NumAtt$ +1 | SubAbility$ DBBite | SpellDescription$ One or two target creatures you control each get +1/+0 until end of turn. They each deal damage equal to their power to target creature an opponent controls.
-SVar:DBBite:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ X | DamageSource$ ParentTarget | DividedAsYouChoose$ 0
-SVar:X:ParentTargeted$CardPower
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select one or two target creatures you control | TargetMin$ 1 | TargetMax$ 2 | NumAtt$ +1 | AILogic$ PowerDmg | SubAbility$ DBBite | SpellDescription$ One or two target creatures you control each get +1/+0 until end of turn. They each deal damage equal to their power to target creature an opponent controls.
+SVar:DBBite:DB$ EachDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DefinedDamagers$ ParentTarget | NumDmg$ Count$CardPower
 Oracle:This spell costs {2} less to cast if you control a permanent with mana value 4 or greater.\nOne or two target creatures you control each get +1/+0 until end of turn. They each deal damage equal to their power to target creature an opponent controls.

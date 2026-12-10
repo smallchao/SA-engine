@@ -1,11 +1,10 @@
 Name:Honorable Passage
 ManaCost:1 W
 Types:Instant
-A:SP$ ChooseSource | Choices$ Card | RememberChosen$ True | ValidTgts$ Any | TgtPrompt$ Select any target | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.
-SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ImprintCards$ Targeted | ReplacementEffects$ RPrev | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
-SVar:RPrev:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Card.IsImprinted | Prevent$ True | ReplaceWith$ DBBack | Description$ The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.
-SVar:DBBack:DB$ DealDamage | Defined$ ReplacedSourceController | NumDmg$ X | ConditionDefined$ ReplacedSource | ConditionPresent$ Card.Red | SubAbility$ DBExile
+A:SP$ ChooseSource | Choices$ Card,Emblem | ValidTgts$ Any | TgtPrompt$ Select any target | SubAbility$ DBEffect | SpellDescription$ The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RPrev | ExileOnMoved$ Battlefield | Duration$ UntilEndOfTurn
+SVar:RPrev:Event$ DamageDone | ValidTarget$ Card.IsRemembered,Player.IsRemembered | ValidSource$ Card.ChosenCardStrict,Emblem.ChosenCard | ReplaceWith$ DBBack | PreventionEffect$ True | Description$ The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.
+SVar:DBBack:DB$ DealDamage | Defined$ ReplacedSourceController | DamageSource$ EffectSource | NumDmg$ X | ConditionDefined$ ReplacedSource | ConditionPresent$ Card.RedSource | SubAbility$ DBExile
 SVar:X:ReplaceCount$DamageAmount
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:The next time a source of your choice would deal damage to any target this turn, prevent that damage. If damage from a red source is prevented this way, Honorable Passage deals that much damage to the source's controller.

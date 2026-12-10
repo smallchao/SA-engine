@@ -2,8 +2,8 @@ Name:Necromentia
 ManaCost:1 B B
 Types:Sorcery
 A:SP$ NameCard | Defined$ You | ValidCards$ Card.nonLand,Land.nonBasic | SubAbility$ DBHand | SpellDescription$ Choose a card name other than a basic land card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then creates a 2/2 black Zombie creature token for each card exiled from their hand this way.
-SVar:DBHand:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.NamedCard | AnyNumber$ True | RememberChanged$ True | SubAbility$ DBRest
-SVar:DBRest:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.NamedCard | AnyNumber$ True | SubAbility$ DBShuffle
+SVar:DBHand:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Hand | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 99 | AnyNumber$ True | RememberChanged$ True | SubAbility$ DBRest
+SVar:DBRest:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Hidden$ True | Origin$ Graveyard,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 99 | AnyNumber$ True | SubAbility$ DBShuffle
 SVar:DBShuffle:DB$ Shuffle | Defined$ Targeted | SubAbility$ DBToken
 SVar:DBToken:DB$ Token | TokenAmount$ X | TokenScript$ b_2_2_zombie | TokenOwner$ Targeted | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

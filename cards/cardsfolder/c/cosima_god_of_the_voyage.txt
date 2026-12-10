@@ -9,11 +9,10 @@ SVar:TrigLand:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | Valid
 SVar:IsExiled:Count$ValidExile Card.IsRemembered
 SVar:DBChoose:DB$ GenericChoice | Defined$ You | Choices$ DBPutVoyage,DBReturn
 SVar:DBPutVoyage:DB$ PutCounter | Defined$ Remembered | CounterType$ VOYAGE | CounterNum$ 1 | SpellDescription$ Put a voyage counter on Cosima.
-SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBPutP1P1 | SpellDescription$ Return Cosima to the battlefield with X +1/+1 counters on it and draw X cards.
-SVar:DBPutP1P1:DB$ PutCounter | Defined$ Remembered | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBDraw
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | RememberLKI$ True | WithCountersType$ P1P1 | WithCountersAmount$ X | SubAbility$ DBDraw | SpellDescription$ Return Cosima to the battlefield with X +1/+1 counters on it and draw X cards.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBExileEff
 SVar:DBExileEff:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
-SVar:X:Remembered$CardCounters.VOYAGE
+SVar:X:RememberedLKI$CardCounters.VOYAGE
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 AlternateMode:Modal
 Oracle:At the beginning of your upkeep, you may exile Cosima. If you do, it gains "Whenever a land you control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage counters on it."

@@ -2,9 +2,9 @@ Name:Sawtooth Ogre
 ManaCost:2 R R
 Types:Creature Ogre
 PT:3/3
-T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ TrigDelayBlock | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDelayBlock | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.
 SVar:TrigDelayBlock:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBDmg | TriggerDescription$ This creature deals 1 damage to that creature at end of combat.
-T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | Execute$ TrigDelayBlocked | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.
 SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredBlockerLKICopy | Execute$ DBDmg | TriggerDescription$ This creature deals 1 damage to that creature at end of combat.
 SVar:DBDmg:DB$ DealDamage | Defined$ DelayTriggerRememberedLKI | NumDmg$ 1 | DamageSource$ Self
 Oracle:Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature at end of combat.

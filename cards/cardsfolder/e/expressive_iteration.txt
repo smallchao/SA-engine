@@ -1,7 +1,7 @@
 Name:Expressive Iteration
 ManaCost:U R
 Types:Sorcery
-A:SP$ Dig | DigNum$ 3 | DestinationZone$ Hand | ChangeNum$ 1 | Optional$ False | SubAbility$ DBDig2 | SpellDescription$ Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.
+A:SP$ Dig | DigNum$ 3 | DestinationZone$ Hand | ChangeNum$ 1 | Optional$ False | NoReveal$ True | LibraryPosition2$ 0 | SkipReorder$ True | NoLooking$ True | SubAbility$ DBDig2 | SpellDescription$ Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.
 SVar:DBDig2:DB$ Dig | DigNum$ 2 | DestinationZone$ Exile | ChangeNum$ 1 | Optional$ False | LibraryPosition2$ -1 | RememberChanged$ True | SubAbility$ DBMayPlay
 SVar:DBMayPlay:DB$ Effect | StaticAbilities$ STMayPlay | Duration$ UntilEndOfTurn | RememberObjects$ Remembered | SubAbility$ DBCleanup
 SVar:STMayPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play the exiled card this turn.

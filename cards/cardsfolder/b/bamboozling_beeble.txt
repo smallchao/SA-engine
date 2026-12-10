@@ -6,5 +6,6 @@ K:Protection:Robot
 A:AB$ Effect | Cost$ 1 T | ValidTgts$ Player | TgtPrompt$ Select target player | RememberObjects$ Targeted | ReplacementEffects$ RRoll | Duration$ EndOfTurn | SpellDescription$ The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose one of those rolls to ignore.
 SVar:RRoll:Event$ RollDice | ActiveZones$ Command | ValidPlayer$ Player.IsRemembered | ReplaceWith$ DBPlus | Description$ Instead they roll that many dice plus one and you choose one of those rolls to ignore.
 SVar:DBPlus:DB$ ReplaceEffect | VarName$ Number | VarValue$ ReplaceCount$Number/Plus.1 | SubAbility$ DBIgnore
-SVar:DBIgnore:DB$ ReplaceEffect | VarName$ Ignore | VarValue$ 1
+SVar:DBIgnore:DB$ ReplaceEffect | VarName$ IgnoreChosen | VarType$ Map | VarKey$ You | VarValue$ 1 | SubAbility$ DBExileEffect
+SVar:DBExileEffect:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
 Oracle:Protection from Robots\n{1}, {T}: The next time target player would roll one or more dice this turn, instead they roll that many dice plus one and you choose one of those rolls to ignore.

@@ -3,6 +3,6 @@ ManaCost:5 B B
 Types:Sorcery
 A:SP$ Mill | Defined$ Player | NumCards$ 10 | SubAbility$ DBRepeat | SpellDescription$ Each player mills ten cards. For each player, choose a creature or planeswalker card in that player's graveyard. Put those cards onto the battlefield under your control. Then each creature you control becomes a Phyrexian in addition to its other types.
 SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBReturn | SubAbility$ DBAnimate
-SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.RememberedPlayerOwn,Planeswalker.RememberedPlayerOwn | ChangeNum$ 1 | Chooser$ You | DefinedPlayer$ Player.IsRemembered | GainControl$ True | Hidden$ True
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.RememberedPlayerOwn,Planeswalker.RememberedPlayerOwn | ChangeNum$ 1 | Mandatory$ True | Chooser$ You | DefinedPlayer$ Player.IsRemembered | GainControl$ True | Hidden$ True
 SVar:DBAnimate:DB$ AnimateAll | ValidCards$ Creature.YouCtrl | Types$ Phyrexian | Duration$ Permanent
 Oracle:Each player mills ten cards. For each player, choose a creature or planeswalker card in that player's graveyard. Put those cards onto the battlefield under your control. Then each creature you control becomes a Phyrexian in addition to its other types.

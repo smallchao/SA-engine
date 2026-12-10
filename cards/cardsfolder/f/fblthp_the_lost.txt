@@ -2,11 +2,12 @@ Name:Fblthp, the Lost
 ManaCost:1 U
 Types:Legendary Creature Homunculus
 PT:1/1
-T:Mode$ ChangesZone | Origin$ Library | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw2 | TriggerDescription$ When Fblthp enters, draw a card. If it entered from your library or was cast from your library, draw two cards instead.
+T:Mode$ ChangesZone | Origin$ Library | Destination$ Battlefield | ValidCard$ Card.Self+YouOwn | Execute$ TrigDraw2 | TriggerDescription$ When Fblthp enters, draw a card. If it entered from your library or was cast from your library, draw two cards instead.
+T:Mode$ ChangesZone | Origin$ Library | Destination$ Battlefield | ValidCard$ Card.Self+!YouOwn | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ When Fblthp enters, draw a card. If it entered from your library or was cast from your library, draw two cards instead.
 T:Mode$ ChangesZone | Origin$ Hand,Graveyard,Exile,Stack,Command | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ When Fblthp enters, draw a card. If it entered from your library or was cast from your library, draw two cards instead.
 SVar:TrigDraw2:DB$ Draw | Defined$ You | NumCards$ 2
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
-SVar:X:Count$wasCastFromLibrary.2.1
+SVar:X:Count$wasCastFromYourLibrary.2.1
 T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Spell | TriggerZones$ Battlefield | Execute$ TrigShuffle | TriggerDescription$ When Fblthp becomes the target of a spell, shuffle Fblthp into its owner's library.
 SVar:TrigShuffle:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Library | Shuffle$ True
 Oracle:When Fblthp enters, draw a card. If it entered from your library or was cast from your library, draw two cards instead.\nWhen Fblthp becomes the target of a spell, shuffle Fblthp into its owner's library.

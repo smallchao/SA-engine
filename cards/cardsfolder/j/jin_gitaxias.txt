@@ -16,9 +16,10 @@ ManaCost:no cost
 Types:Enchantment Saga
 Colors:blue
 K:Chapter:3:DBDrawHand,DBBounce,DBCast
-SVar:DBDrawHand:DB$ Draw | Defined$ You | NumCards$ H | SpellDescription$ Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga.
+SVar:DBDrawHand:DB$ Draw | Defined$ You | NumCards$ H | SubAbility$ DBEffect | SpellDescription$ Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga.
 SVar:H:Count$ValidHand Card.YouOwn
-S:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size for as long as you control this Saga.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ STHandSize | Duration$ AsLongAsControl
+SVar:STHandSize:Mode$ Continuous | Affected$ You | SetMaxHandSize$ Unlimited | Description$ You have no maximum hand size for as long as you control this Saga.
 SVar:DBBounce:DB$ ChangeZoneAll | ChangeType$ Creature.nonPhyrexian | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return all non-Phyrexian creatures to their owners' hands.
 SVar:DBCast:DB$ Play | ValidZone$ Hand | Valid$ Card.nonLand | Amount$ All | WithoutManaCost$ True | Optional$ True | SubAbility$ DBExile | SpellDescription$ You may cast any number of spells from your hand without paying their mana costs. Exile this Saga, then return it to the battlefield (front face up).
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack

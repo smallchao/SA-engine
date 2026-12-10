@@ -1,8 +1,10 @@
 Name:Hand of Vecna
 ManaCost:3
 Types:Legendary Artifact Equipment
-T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ At the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.
-SVar:TrigPump:DB$ PumpAll | ValidCards$ Creature.EquippedBy,Creature.YouCtrl+namedVecna | NumAtt$ X | NumDef$ X
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ At the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.
+SVar:TrigChoose:DB$ ChooseCard | Choices$ Creature.EquippedBy,Creature.YouCtrl+namedVecna | Mandatory$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ ChosenCard | NumAtt$ +X | NumDef$ +X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 SVar:X:Count$ValidHand Card.YouOwn
 A:AB$ Attach | Cost$ PayLife<X> | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SorcerySpeed$ True | PrecostDesc$ Equip— | SpellDescription$ Pay 1 life for each card in your hand. Attach to target creature you control. Equip only as a sorcery.
 K:Equip:2

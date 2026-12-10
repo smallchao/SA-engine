@@ -1,9 +1,9 @@
 Name:Aladdin's Lamp
 ManaCost:10
 Types:Artifact
-A:AB$ Effect | Cost$ X T | XMin$ 1 | Duration$ EndOfTurn | ReplacementEffects$ RDraw | SpellDescription$ The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.
+A:AB$ Effect | Cost$ XMin1 X T | Name$ Aladdin's Wish | Duration$ EndOfTurn | ReplacementEffects$ RDraw | SetChosenNumber$ X | SpellDescription$ The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.
 SVar:RDraw:Event$ Draw | ValidPlayer$ You | ActiveZones$ Command | ReplaceWith$ DBDig | Description$ The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card.
-SVar:DBDig:DB$ Dig | DigNum$ X | ChangeNum$ 1 | Mandatory$ True | DestinationZone$ Library | LibraryPosition$ 0 | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SubAbility$ DBExile
+SVar:DBDig:DB$ Dig | DigNum$ Count$ChosenNumber | ChangeNum$ 1 | Mandatory$ True | DestinationZone$ Library | LibraryPosition$ 0 | DestinationZone2$ Library | LibraryPosition2$ -1 | RestRandomOrder$ True | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
 SVar:X:Count$xPaid

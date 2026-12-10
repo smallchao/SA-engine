@@ -2,10 +2,10 @@ Name:Flames of Moradin
 ManaCost:2 R R
 Types:Sorcery
 A:SP$ Destroy | ValidTgts$ Artifact | TargetMin$ 0 | TargetMax$ 3 | RememberDestroyed$ True | SubAbility$ DBConjure | SpellDescription$ Destroy up to three target artifacts. Conjure a duplicate of each nontoken artifact destroyed this way into your hand. The duplicates perpetually gain "You may pay {R} rather than pay this spell's mana cost" and "At the beginning of your end step, sacrifice this artifact."
-SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Remembered | Zone$ Hand | RememberMade$ True | SubAbility$ DBPerp
-SVar:DBPerp:DB$ AnimateAll | ValidCards$ Card.IsRemembered | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STAlt | Triggers$ TrigSac | SubAbility$ DBCleanup
+SVar:DBConjure:DB$ MakeCard | Conjure$ True | DefinedName$ Remembered.!token | Zone$ Hand | ImprintMade$ True | SubAbility$ DBPerp
+SVar:DBPerp:DB$ AnimateAll | ValidCards$ Card.IsImprinted | Zone$ Hand | Duration$ Perpetual | staticAbilities$ STAlt | Triggers$ TrigSac | SubAbility$ DBCleanup
 SVar:STAlt:Mode$ AlternativeCost | ValidCard$ Card.Self | ValidSA$ Spell | EffectZone$ All | Cost$ R | Description$ You may pay {R} rather than pay this spell's mana cost.
 SVar:TrigSac:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBSac | TriggerDescription$ At the beginning of your end step, sacrifice this artifact.
 SVar:DBSac:DB$ Sacrifice | Defined$ Self
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
 Oracle:Destroy up to three target artifacts. Conjure a duplicate of each nontoken artifact destroyed this way into your hand. The duplicates perpetually gain "You may pay {R} rather than pay this spell's mana cost" and "At the beginning of your end step, sacrifice this artifact."

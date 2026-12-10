@@ -6,8 +6,8 @@ K:Trample
 T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of combat on your turn, mill a card and choose an opponent at random. This creature attacks that player this combat if able. Until end of turn, this creature gains indestructible and gets +1/+1 for each card type among cards in your graveyard.
 SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 1 | SubAbility$ DBChooseOpp
 SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Opponent | Random$ True | RememberChosen$ True | SubAbility$ DBMustAttack
-SVar:DBMustAttack:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STMustAttack | SubAbility$ DBPump
-SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.Self | MustAttack$ Player.IsRemembered | EffectZone$ Command
+SVar:DBMustAttack:DB$ Effect | RememberObjects$ Self & Remembered | ExileOnMoved$ Battlefield | StaticAbilities$ STMustAttack | Duration$ UntilEndOfCombat | SubAbility$ DBPump
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Card.IsRemembered | MustAttack$ Player.IsRemembered | EffectZone$ Command
 SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X | KW$ Indestructible | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:Count$Valid Card.YouOwn+inZoneGraveyard$CardTypes

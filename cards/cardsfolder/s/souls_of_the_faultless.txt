@@ -3,8 +3,8 @@ ManaCost:W B B
 Types:Creature Spirit
 PT:0/4
 K:Defender
-T:Mode$ DamageDone | ValidTarget$ Card.Self | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever this creature is dealt combat damage, you gain that much life and attacking player loses that much life.
+T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever this creature is dealt combat damage, you gain that much life and attacking player loses that much life.
 SVar:TrigDrain:DB$ GainLife | Defined$ You | LifeAmount$ X | SubAbility$ DBLose
-SVar:DBLose:DB$ LoseLife | Defined$ TriggeredSourceController | LifeAmount$ X
+SVar:DBLose:DB$ LoseLife | Defined$ AttackingPlayer | LifeAmount$ X
 SVar:X:TriggerCount$DamageAmount
 Oracle:Defender (This creature can't attack.)\nWhenever this creature is dealt combat damage, you gain that much life and attacking player loses that much life.

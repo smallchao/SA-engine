@@ -6,7 +6,7 @@ K:Flying
 K:Warp:1 U
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw a card.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
-R:Event$ Draw | ValidPlayer$ You | CheckSVar$ HandCount | SVarCompare$ LE1 | ReplaceWith$ DBDrawMore | Description$ As long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead.
-SVar:DBDrawMore:DB$ Draw | Defined$ You | NumCards$ 2
+R:Event$ DrawCards | ActiveZones$ Battlefield | ValidPlayer$ You | CheckSVar$ HandCount | SVarCompare$ LE1 | ReplaceWith$ DBDrawMore | Description$ As long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead.
+SVar:DBDrawMore:DB$ Draw | Defined$ You | NumCards$ ReplaceCount$Number/Plus.1
 SVar:HandCount:PlayerCountPropertyYou$CardsInHand
 Oracle:Flying\nWhen this creature enters, draw a card.\nAs long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead.\nWarp {1}{U}

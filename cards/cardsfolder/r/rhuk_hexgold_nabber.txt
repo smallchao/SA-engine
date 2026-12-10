@@ -4,7 +4,8 @@ Types:Legendary Creature Goblin Rebel
 PT:2/2
 K:Trample
 K:Haste
-T:Mode$ Attacks | ValidCard$ Creature.Other+YouCtrl+equipped | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAttach | TriggerDescription$ Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.
+T:Mode$ Attacks | ValidCard$ Creature.Other+YouCtrl+equipped | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigAttackAttach | TriggerDescription$ Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.Other+YouCtrl+equipped | TriggerZones$ Battlefield | OptionalDecider$ You | Secondary$ True | Execute$ TrigAttach | TriggerDescription$ Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.
-SVar:TrigAttach:DB$ Attach | Defined$ Self | Object$ Valid Equipment.AttachedTo TriggeredCardLKICopy
+SVar:TrigAttackAttach:DB$ Attach | Object$ AttachedTo TriggeredAttackerLKICopy.Equipment | Defined$ Self
+SVar:TrigAttach:DB$ Attach | Object$ AttachedTo TriggeredCardLKICopy.Equipment | Defined$ Self
 Oracle:Trample, haste\nWhenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature to Rhuk.

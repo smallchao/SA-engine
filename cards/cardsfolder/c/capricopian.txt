@@ -4,10 +4,6 @@ Types:Creature Goat Hydra
 PT:0/0
 K:etbCounter:P1P1:X
 SVar:X:Count$xPaid
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRem | Static$ True
-SVar:TrigRem:DB$ Pump | Defined$ Self | RememberObjects$ TriggeredDefendingPlayer | ForgetOtherRemembered$ True
-T:Mode$ Phase | Phase$ EndCombat | TriggerZones$ Battlefield | Static$ True | Execute$ TrigClean
-SVar:TrigClean:DB$ Cleanup | ClearRemembered$ True
-A:AB$ PutCounter | Cost$ 2 | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | Activator$ Player.IsRemembered | ActivationPhases$ Declare Attackers | SubAbility$ DBReselect | SpellDescription$ Put a +1/+1 counter on this creature, then you may reselect which player this creature is attacking. Only the player this creature is attacking may activate this ability and only during the declare attackers step.
-SVar:DBReselect:DB$ ChangeCombatants | Defined$ Self | Optional$ True
+A:AB$ PutCounter | Cost$ 2 | Activator$ Player | IsPresent$ Card.Self+attackingYou | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ActivationPhases$ Declare Attackers | SubAbility$ DBReselect | SpellDescription$ Put a +1/+1 counter on this creature, then you may reselect which player this creature is attacking. Only the player this creature is attacking may activate this ability and only during the declare attackers step.
+SVar:DBReselect:DB$ ChangeCombatants | Defined$ Self | Optional$ True | Attacking$ Player.OpponentOf CardController
 Oracle:This creature enters with X +1/+1 counters on it.\n{2}: Put a +1/+1 counter on this creature, then you may reselect which player this creature is attacking. Only the player this creature is attacking may activate this ability and only during the declare attackers step. (It can't attack its controller.)

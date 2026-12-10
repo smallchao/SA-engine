@@ -1,7 +1,7 @@
 Name:Nefarious Lich
 ManaCost:B B B B
 Types:Enchantment
-R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$ DBLoseCheck | PreventionEffect$ True | Description$ If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ You | ReplaceWith$ DBLoseCheck | Description$ If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.
 SVar:DBLoseCheck:DB$ LosesGame | Defined$ You | ConditionCheckSVar$ G | ConditionSVarCompare$ LTX | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Exile | ChangeType$ Card.YouOwn | ChangeNum$ X | Mandatory$ True
 SVar:X:ReplaceCount$DamageAmount

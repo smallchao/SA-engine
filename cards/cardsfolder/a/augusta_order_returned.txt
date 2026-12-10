@@ -5,9 +5,9 @@ PT:1/3
 K:Flying
 K:Vigilance
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever Augusta attacks, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.
-SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | DefinedPlayer$ Player | Chooser$ Player | ChangeType$ Card | ChangeNum$ 1 | Hidden$ True | RememberChanged$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | Execute$ TrigCounter | RememberObjects$ Remembered | SubAbility$ DBCleanup | TriggerDescription$ When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | DefinedPlayer$ Player | ChangeType$ Card | Mandatory$ True | Hidden$ True | RememberChanged$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | Execute$ TrigCounter | RememberObjects$ Remembered.nonLand | SubAbility$ DBCleanup | TriggerDescription$ When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.
 SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.attacking | TgtPrompt$ Select target attacking creature | CounterType$ P1P1 | CounterNum$ Y
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:Y:Remembered$Valid Card.nonLand
+SVar:Y:TriggerRemembered$Amount
 Oracle:Flying, vigilance\nWhenever Augusta attacks, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.

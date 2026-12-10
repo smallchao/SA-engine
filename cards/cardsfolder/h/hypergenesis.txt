@@ -3,10 +3,10 @@ ManaCost:no cost
 Types:Sorcery
 Colors:green
 K:Suspend:3:1 G G
-A:SP$ Repeat | RepeatSubAbility$ DBRound | RepeatPresent$ Card.IsRemembered | SubAbility$ DBCleanup | SpellDescription$ Starting with you, each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.
-SVar:DBRound:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBEach
-SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
-SVar:DBChoose:DB$ ChooseCard | Defined$ RememberedPlayer | ChoiceZone$ Hand | Choices$ Artifact,Creature,Enchantment,Land | MinAmount$ 0 | Amount$ 1 | RememberChosen$ True | SubAbility$ DBPut
-SVar:DBPut:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Repeat | RepeatSubAbility$ DBRound | RepeatCheckSVar$ PutCount | SubAbility$ DBCleanup | SpellDescription$ Starting with you, each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.
+SVar:DBRound:DB$ Cleanup | ClearImprinted$ True | SubAbility$ DBEach
+SVar:DBEach:DB$ RepeatEach | StartingWith$ You | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose
+SVar:DBChoose:DB$ ChangeZone | DefinedPlayer$ Player.IsRemembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Artifact,Creature,Enchantment,Land | ChangeNum$ 1 | Imprint$ True
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:PutCount:Count$Valid Card.IsImprinted
 Oracle:Suspend 3—{1}{G}{G}\nStarting with you, each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield.

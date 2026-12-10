@@ -2,10 +2,10 @@ Name:Thieving Skydiver
 ManaCost:1 U
 Types:Creature Merfolk Rogue
 PT:2/1
-K:Kicker:X
+K:Kicker:XMin1 X
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+kicked | Execute$ TrigSteal | TriggerDescription$ When this creature enters, if it was kicked, gain control of target artifact with mana value X or less. If that artifact is an Equipment, attach it to this creature.
 SVar:TrigSteal:DB$ GainControl | ValidTgts$ Artifact.cmcLEX | TgtPrompt$ Select target artifact | SubAbility$ DBAttach
-SVar:DBAttach:DB$ Attach | Defined$ Targeted | Object$ Self | ConditionDefined$ Targeted | ConditionPresent$ Equipment | ConditionCompare$ GE1
+SVar:DBAttach:DB$ Attach | Object$ ParentTarget | Defined$ TriggeredCardLKICopy | ConditionDefined$ ParentTarget | ConditionPresent$ Card.Equipment | ConditionCompare$ GE1
 SVar:X:Count$xPaid
 Oracle:Kicker {X}. X can't be 0. (You may pay an additional {X} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, gain control of target artifact with mana value X or less. If that artifact is an Equipment, attach it to this creature.

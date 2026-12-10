@@ -1,10 +1,9 @@
 Name:Starlight Spectacular
 ManaCost:2 W W
 Types:Enchantment
-T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigParade | TriggerDescription$ Parade! — At the beginning of combat on your turn, choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it.
-SVar:TrigParade:DB$ Repeat | RepeatSubAbility$ DBChoose | RepeatPresent$ Creature.YouCtrl+!IsRemembered | RepeatCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBChoose:DB$ ChooseCard | Defined$ You | ChoiceZone$ Battlefield | Choices$ Creature.YouCtrl+!IsRemembered | RememberChosen$ True | SubAbility$ DBPump
-SVar:DBPump:DB$ Pump | Defined$ ChosenCard | NumAtt$ +X | NumDef$ +X
-SVar:X:Count$RememberedNumber/Minus.1
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLoop | TriggerDescription$ Parade! — At the beginning of combat on your turn, choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it.
+SVar:TrigLoop:DB$ RepeatEach | RepeatCards$ Creature.YouCtrl | ChooseOrder$ True | SubAbility$ DBCleanup | RepeatSubAbility$ ParadePump | ClearRemembered$ True | UseImprinted$ True
+SVar:ParadePump:DB$ Pump | Defined$ Imprinted | NumAtt$ +X | NumDef$ +X | RememberPumped$ True
+SVar:X:Remembered$Amount
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Parade! — At the beginning of combat on your turn, choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it. (Places everyone! The first creature in line gets +0/+0.)

@@ -5,7 +5,8 @@ PT:3/2
 K:Kicker:B
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigETB | TriggerDescription$ When Nantuko Slicer enters, return target card from your graveyard to your hand. If this spell was kicked, conjure a duplicate of target card in an opponent's graveyard into your hand. It perpetually gains "You may spend mana as though it were mana of any color to cast this spell."
 SVar:TrigETB:DB$ ChangeZone | ValidTgts$ Card.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBKicked
-SVar:DBKicked:DB$ MakeCard | ValidTgts$ Card.OppOwn | TgtZone$ Graveyard | TgtPrompt$ Select target card in an opponent's graveyard | Condition$ Kicked | Conjure$ True | DefinedName$ Targeted | Zone$ Hand | RememberMade$ True | SubAbility$ DBPerp
+SVar:DBKicked:DB$ MakeCard | ValidTgts$ Card.OppOwn | TargetMin$ Y | TargetMax$ Y | TgtZone$ Graveyard | TgtPrompt$ Select target card in an opponent's graveyard | Condition$ Kicked | Conjure$ True | DefinedName$ ThisTargetedCard | Zone$ Hand | RememberMade$ True | SubAbility$ DBPerp
+SVar:Y:Count$Kicked.1.0
 SVar:DBPerp:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STSpend | Duration$ Permanent | SubAbility$ DBCleanup
 SVar:STSpend:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command | Description$ You may spend mana as though it were mana of any color to cast this spell.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

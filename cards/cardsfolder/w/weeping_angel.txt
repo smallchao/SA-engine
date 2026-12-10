@@ -7,6 +7,6 @@ K:First Strike
 K:Vigilance
 T:Mode$ SpellCast | ValidCard$ Creature | ValidActivatingPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigNotCre | TriggerDescription$ Whenever an opponent casts a creature spell, this creature isn't a creature until end of turn.
 SVar:TrigNotCre:DB$ Animate | Defined$ Self | RemoveTypes$ Creature
-R:Event$ DamageDone | IsCombat$ True | ValidSource$ Card.Self | ValidTarget$ Creature | Prevent$ True | ReplaceWith$ DBShuffle | Description$ If this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library.
+R:Event$ DamageDone | ActiveZones$ Battlefield | IsCombat$ True | ValidSource$ Card.Self | ValidTarget$ Creature | ReplaceWith$ DBShuffle | AlwaysReplace$ True | PreventionEffect$ True | Description$ If this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library.
 SVar:DBShuffle:DB$ ChangeZone | Defined$ ReplacedTarget | Origin$ Battlefield | Destination$ Library | Shuffle$ True
 Oracle:Flash\nFirst strike, vigilance\nWhenever an opponent casts a creature spell, this creature isn't a creature until end of turn.\nIf this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library.

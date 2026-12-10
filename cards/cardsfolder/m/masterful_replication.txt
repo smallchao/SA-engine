@@ -1,10 +1,7 @@
 Name:Masterful Replication
 ManaCost:5 U
 Types:Instant
-A:SP$ Charm | Choices$ DBGolems,DBCopy | SpellDescription$ Choose one — Create two 3/3 colorless Golem artifact creature tokens; or choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn.
+A:SP$ Charm | Choices$ DBGolems,DBClone | SpellDescription$ Choose one — Create two 3/3 colorless Golem artifact creature tokens; or choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn.
 SVar:DBGolems:DB$ Token | TokenAmount$ 2 | TokenScript$ c_3_3_a_golem | SpellDescription$ Create two 3/3 colorless Golem artifact creature tokens.
-SVar:DBCopy:DB$ Pump | ValidTgts$ Artifact.YouCtrl | RememberTargets$ True | SubAbility$ DBRep | SpellDescription$ Choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn.
-SVar:DBRep:DB$ RepeatEach | RepeatCards$ Artifact.YouCtrl+!IsRemembered | RepeatSubAbility$ DBClone | SubAbility$ DBCleanup
-SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Targeted | Duration$ EndOfTurn
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBClone:DB$ Clone | Defined$ Targeted | CloneTarget$ Valid Artifact.YouCtrl+NotDefinedTargeted | Duration$ UntilEndOfTurn | ValidTgts$ Artifact.YouCtrl | TgtPrompt$ Select target artifact you control | SpellDescription$ Choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn.
 Oracle:Choose one —\n• Create two 3/3 colorless Golem artifact creature tokens.\n• Choose target artifact you control. Each other artifact you control becomes a copy of that artifact until end of turn.

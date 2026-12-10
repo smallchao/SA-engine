@@ -1,8 +1,8 @@
 Name:Martyr's Cry
 ManaCost:W W
 Types:Sorcery
-A:SP$ ChangeZoneAll | ChangeType$ Creature.White | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBRepeat | SpellDescription$ Exile all white creatures. For each creature exiled this way, its controller draws a card.
-SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBDraw | SubAbility$ DBCleanup
+A:SP$ ChangeZoneAll | ChangeType$ Creature.White | Origin$ Battlefield | Destination$ Exile | RememberLKI$ True | SubAbility$ DBRepeat | SpellDescription$ Exile all white creatures. For each creature exiled this way, its controller draws a card.
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ RememberedController | RepeatSubAbility$ DBDraw | SubAbility$ DBCleanup
 SVar:DBDraw:DB$ Draw | Defined$ Remembered | NumCards$ X
 SVar:X:Remembered$Valid Card.RememberedPlayerCtrl
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

@@ -1,8 +1,9 @@
 Name:Bounty of Skemfar
 ManaCost:2 G
 Types:Sorcery
-A:SP$ Dig | DigNum$ 6 | ChangeNum$ 1 | Optional$ True | ChangeValid$ Land | DestinationZone$ Battlefield | Tapped$ True | DestinationZone2$ Library | LibraryPosition2$ 0 | RememberRevealed$ True | SubAbility$ DBElf | SpellDescription$ Reveal the top six cards of your library. You may put up to one land card from among them onto the battlefield tapped and up to one Elf card from among them into your hand. Put the rest on the bottom of your library in a random order.
-SVar:DBElf:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Elf.IsRemembered | ChangeNum$ 1 | Optional$ True | SubAbility$ DBBot
-SVar:DBBot:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered+inZoneLibrary | Origin$ Library | Destination$ Library | LibraryPosition$ -1 | RandomOrder$ True | SubAbility$ DBCleanup
+A:SP$ Dig | DigNum$ 6 | Reveal$ True | ChangeNum$ 1 | Optional$ True | ChangeValid$ Land | DestinationZone$ Battlefield | Tapped$ True | DestinationZone2$ Library | LibraryPosition2$ 0 | RememberChanged$ True | SubAbility$ DBElf | SpellDescription$ Reveal the top six cards of your library. You may put up to one land card from among them onto the battlefield tapped and up to one Elf card from among them into your hand. Put the rest on the bottom of your library in a random order.
+SVar:DBElf:DB$ Dig | DigNum$ X | ChangeNum$ 1 | Optional$ True | ChangeValid$ Elf | RestRandomOrder$ True | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Compare Y GE1.5.6
+SVar:Y:Remembered$Amount
 Oracle:Reveal the top six cards of your library. You may put up to one land card from among them onto the battlefield tapped and up to one Elf card from among them into your hand. Put the rest on the bottom of your library in a random order.

@@ -3,7 +3,7 @@ ManaCost:2 U B
 Types:Legendary Planeswalker Kaito
 Loyalty:3
 T:Mode$ DamageDoneOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigChoose | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you do, you may activate loyalty abilities of Kaito twice this turn rather than only once.
-SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl+dealtCombatDamageThisCombat | Amount$ 1 | SubAbility$ DBBounce
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | DefinedCards$ TriggeredSources | Choices$ Card.inZoneBattlefield | Amount$ 1 | SubAbility$ DBBounce
 SVar:DBBounce:DB$ ChangeZone | Defined$ ChosenCard | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | StaticAbilities$ STTwice | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:STTwice:Mode$ NumLoyaltyAct | ValidCard$ Card.EffectSource | Twice$ True | EffectZone$ Command | Description$ You may activate loyalty abilities of Kaito twice this turn rather than only once.

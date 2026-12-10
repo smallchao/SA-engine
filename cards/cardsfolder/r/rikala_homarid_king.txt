@@ -6,7 +6,7 @@ T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | E
 SVar:TrigTide:DB$ PutCounter | Defined$ Self | CounterType$ TIDE | CounterNum$ 1 | SubAbility$ DBRemove
 SVar:DBRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ TIDE | CounterNum$ All | ConditionCheckSVar$ X | ConditionSVarCompare$ GE4
 S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ X | Description$ Creatures you control get +1/+0 for each tide counter on Rikala.
-T:Mode$ TapsForMana | ValidCard$ Island.YouCtrl | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE3 | Execute$ TrigMana | TriggerDescription$ Whenever you tap an Island for mana, if there are three or more tide counters on Rikala, add an additional {U}.
+T:Mode$ TapsForMana | ValidCard$ Island.YouCtrl | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE3 | Static$ True | Execute$ TrigMana | TriggerDescription$ Whenever you tap an Island for mana, if there are three or more tide counters on Rikala, add an additional {U}.
 SVar:TrigMana:DB$ Mana | Produced$ U
 SVar:X:Count$CardCounters.TIDE
 Oracle:At the beginning of your upkeep, put a tide counter on Rikala. Then if there are four or more tide counters on Rikala, remove them.\nCreatures you control get +1/+0 for each tide counter on Rikala.\nWhenever you tap an Island for mana, if there are three or more tide counters on Rikala, add an additional {U}.

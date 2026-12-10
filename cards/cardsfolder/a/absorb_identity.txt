@@ -1,6 +1,7 @@
 Name:Absorb Identity
 ManaCost:1 U
 Types:Instant
-A:SP$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBClone | SpellDescription$ Return target creature to its owner's hand. You may have Shapeshifters you control become copies of that creature until end of turn.
-SVar:DBClone:DB$ Clone | Defined$ Targeted | CloneTarget$ Valid Shapeshifter.YouCtrl | Optional$ True | Duration$ EndOfTurn
+A:SP$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Hand | RememberLKI$ True | SubAbility$ DBClone | SpellDescription$ Return target creature to its owner's hand. You may have Shapeshifters you control become copies of that creature until end of turn.
+SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Valid Shapeshifter.YouCtrl | Optional$ True | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Return target creature to its owner's hand. You may have Shapeshifters you control become copies of that creature until end of turn.

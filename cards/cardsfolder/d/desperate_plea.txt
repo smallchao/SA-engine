@@ -2,7 +2,7 @@ Name:Desperate Plea
 ManaCost:1 B
 Types:Sorcery Lesson
 A:SP$ Charm | Cost$ Sac<1/Creature> | Choices$ DBReturn,DBDestroy | CharmNum$ 2 | MinCharmNum$ 1 | SpellDescription$ Choose one or both —
-SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+powerLEX | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target creature card from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power.
+SVar:DBReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | ConditionDefined$ ThisTargetedCard | ConditionPresent$ Card.powerLEX | ConditionZone$ Graveyard | SpellDescription$ Return target creature card from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power.
 SVar:X:Sacrificed$CardPower
 SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SpellDescription$ Destroy target creature.
 Oracle:As an additional cost to cast this spell, sacrifice a creature.\nChoose one or both —\n• Return target creature card from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power.\n• Destroy target creature.

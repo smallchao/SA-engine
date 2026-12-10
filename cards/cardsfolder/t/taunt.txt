@@ -1,7 +1,8 @@
 Name:Taunt
 ManaCost:U
 Types:Sorcery
-A:SP$ DelayedTrigger | ValidTgts$ Opponent | Mode$ Phase | Phase$ Untap | ValidPlayer$ Targeted | Execute$ TrigTaunt | RememberObjects$ Targeted | SpellDescription$ During target player's next turn, creatures that player controls attack you if able.
-SVar:TrigTaunt:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STMustAtk
-SVar:STMustAtk:Mode$ MustAttack | ValidCreature$ Creature.ControlledBy Player.IsRemembered | MustAttack$ You
+A:SP$ DelayedTrigger | ValidTgts$ Player | Mode$ Phase | Phase$ Upkeep-> | DelayedTriggerDefinedPlayer$ Targeted | RememberObjects$ Targeted | Execute$ TrigTaunt | Static$ True | SpellDescription$ During target player's next turn, creatures that player controls attack you if able.
+SVar:TrigTaunt:DB$ Effect | RememberObjects$ DelayTriggerRemembered | StaticAbilities$ STMustAtk | SubAbility$ DBCleanup
+SVar:STMustAtk:Mode$ MustAttack | ValidCreature$ Creature.RememberedPlayerCtrl | MustAttack$ You | Description$ During target player's next turn, creatures that player controls attack you if able.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:During target player's next turn, creatures that player controls attack you if able.

@@ -3,7 +3,7 @@ ManaCost:5 B R
 Types:Enchantment
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Description$ This enchantment enters under the control of an opponent of your choice.
 SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBEnter
-SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Battlefield | GainControl$ ChosenPlayer
+SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Battlefield | GainControl$ ChosenPlayer
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ TrigCharm | TriggerDescription$ At the beginning of your upkeep, choose one that hasn't been chosen —
 SVar:TrigCharm:DB$ Charm | Choices$ DBLife,DBDiscard,DBZombies | ChoiceRestriction$ ThisGame
 SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 4 | SpellDescription$ Your life total becomes 4.

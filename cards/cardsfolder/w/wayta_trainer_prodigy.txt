@@ -3,8 +3,8 @@ ManaCost:R G W
 Types:Legendary Creature Human Warrior
 PT:1/5
 K:Haste
-A:AB$ Fight | Cost$ 2 G T | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights another target creature. This ability costs {2} less to activate if it targets two creatures you control.
-SVar:DBFight2:DB$ Fight | Defined$ Targeted | ValidTgts$ Creature.Other | TgtPrompt$ Select another target creature
+A:AB$ Pump | Cost$ 2 G T | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights another target creature. This ability costs {2} less to activate if it targets two creatures you control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature | TargetUnique$ True | TgtPrompt$ Select another target creature
 S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Ability | ValidTarget$ Creature.YouDontCtrl | UnlessValidTarget$ True | Amount$ 2 | Description$ This ability costs {2} less to activate if it targets two creatures you control.
 S:Mode$ Panharmonicon | ValidMode$ DamageDone,DamageDoneOnce,DamageDealtOnce,DamageAll | ValidCard$ Permanent.YouCtrl | ValidTarget$ Creature.YouCtrl | Description$ If a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
 Oracle:Haste\n{2}{G}, {T}: Target creature you control fights another target creature. This ability costs {2} less to activate if it targets two creatures you control.\nIf a creature you control being dealt damage causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.

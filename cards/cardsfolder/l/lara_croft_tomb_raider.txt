@@ -9,7 +9,7 @@ SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Artifact.Legendary,Land.Legendary | T
 SVar:DBCounter:DB$ PutCounter | Defined$ Remembered | CounterType$ DISCOVERY | CounterNum$ 1 | SubAbility$ DBCleanup2
 SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | StaticAbilities$ STPlay
-SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.counters_GE1_DISCOVERY | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play a card from exile with a discovery counter on it this turn.
+SVar:STPlay:Mode$ Continuous | MayPlayLimit$ 1 | MayPlay$ True | Affected$ Card.counters_GE1_DISCOVERY | AffectedZone$ Exile | EffectZone$ Command | Description$ You may play a card from exile with a discovery counter on it this turn.
 T:Mode$ Phase | Phase$ EndCombat | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Raid | SVarCompare$ GE1 | Execute$ TrigTreasure | TriggerDescription$ Raid — At end of combat on your turn, if you attacked this turn, create a Treasure token.
 SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
 SVar:Raid:Count$AttackersDeclared

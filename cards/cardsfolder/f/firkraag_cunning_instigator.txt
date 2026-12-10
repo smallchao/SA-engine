@@ -4,8 +4,8 @@ Types:Legendary Creature Dragon
 PT:3/3
 K:Flying
 K:Haste
-T:Mode$ AttackersDeclared | AttackingPlayer$ You | ValidAttackers$ Dragon.YouCtrl | AttackedTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever one or more Dragons you control attack an opponent, goad target creature that player controls.
-SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature that player controls
+T:Mode$ AttackersDeclaredOneTarget | ValidAttackers$ Dragon.YouCtrl | AttackedTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever one or more Dragons you control attack an opponent, goad target creature that player controls.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature | TargetsWithDefinedController$ TriggeredAttackedTarget | TgtPrompt$ Select target creature that player controls
 T:Mode$ DamageDone | ValidSource$ Creature.hadToAttackThisCombat | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a creature deals combat damage to one of your opponents, if that creature had to attack this combat, you put a +1/+1 counter on Firkraag and you draw a card.
 SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1

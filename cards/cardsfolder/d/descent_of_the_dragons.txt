@@ -1,9 +1,9 @@
 Name:Descent of the Dragons
 ManaCost:4 R R
 Types:Sorcery
-A:SP$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select any number of target creatures | TargetMin$ 0 | TargetMax$ X | RememberDestroyed$ True | SubAbility$ DBRepeat | SpellDescription$ Destroy any number of target creatures. For each creature destroyed this way, its controller creates a 4/4 red Dragon creature token with flying.
+A:SP$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select any number of target creatures | TargetMin$ 0 | TargetMax$ X | RememberLKI$ True | SubAbility$ DBRepeat | SpellDescription$ Destroy any number of target creatures. For each creature destroyed this way, its controller creates a 4/4 red Dragon creature token with flying.
 SVar:X:Count$Valid Creature
-SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBToken | SubAbility$ DBCleanup
-SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_flying | TokenOwner$ RememberedLKI
+SVar:DBRepeat:DB$ RepeatEach | UseImprinted$ True | DefinedCards$ DirectRemembered | RepeatSubAbility$ DBToken | SubAbility$ DBCleanup
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ r_4_4_dragon_flying | TokenOwner$ ImprintedController
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Destroy any number of target creatures. For each creature destroyed this way, its controller creates a 4/4 red Dragon creature token with flying.

@@ -5,8 +5,10 @@ PT:8/8
 K:Trample
 K:Haste
 K:Cycling:1 R
-T:Mode$ Cycled | ValidCard$ Card.Self | TriggerZones$ Graveyard | Execute$ TrigCycle | TriggerDescription$ When you cycle this card, shuffle it into your library from your graveyard. If you've cycled a card named Yidaro, Wandering Monster four or more times this game, put it onto the battlefield from your graveyard instead.
-SVar:TrigCycle:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | ConditionCheckSVar$ CycledCount | ConditionSVarCompare$ GE3 | SubAbility$ DBShuffle
-SVar:DBShuffle:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Library | Shuffle$ True | ConditionCheckSVar$ CycledCount | ConditionSVarCompare$ LT3
-SVar:CycledCount:Count$ActivatedThisGame
+T:Mode$ Cycled | ValidCard$ Card.Self | Execute$ DBEffect | TriggerDescription$ When you cycle this card, shuffle it into your library from your graveyard. If you've cycled a card named Yidaro, Wandering Monster four or more times this game, put it onto the battlefield from your graveyard instead.
+SVar:DBEffect:DB$ Effect | Duration$ Permanent | Name$ Wandering Effect | SubAbility$ DBBranch
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE4 | TrueSubAbility$ DBChangeZone1 | FalseSubAbility$ DBChangeZone2
+SVar:DBChangeZone1:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | Defined$ TriggeredCardLKICopy
+SVar:DBChangeZone2:DB$ ChangeZone | Origin$ Graveyard | Destination$ Library | Shuffle$ True | Defined$ TriggeredCardLKICopy
+SVar:X:Count$ValidCommand Effect.YouCtrl+namedWandering Effect
 Oracle:Trample, haste\nCycling {1}{R}\nWhen you cycle this card, shuffle it into your library from your graveyard. If you've cycled a card named Yidaro, Wandering Monster four or more times this game, put it onto the battlefield from your graveyard instead. (Do this before you draw.)

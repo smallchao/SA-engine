@@ -3,9 +3,9 @@ ManaCost:3 G
 Types:Creature Insect
 PT:1/1
 K:Flying
-T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.
-T:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDelayBlocks | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.
-SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredBlocker | TriggerDescription$ Destroy that creature at end of combat.
-SVar:TrigDelayBlocks:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | Execute$ DBDestroy | RememberObjects$ TriggeredAttacker | TriggerDescription$ Destroy that creature at end of combat.
-SVar:DBDestroy:DB$ Destroy | Defined$ Remembered
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | TriggerZones$ Battlefield | Execute$ TrigDelayBlocked | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDelayBlocks | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.
+SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ValidPlayer$ Player | Execute$ DBDestroy | RememberObjects$ TriggeredBlockerLKICopy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:TrigDelayBlocks:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ValidPlayer$ Player | Execute$ DBDestroy | RememberObjects$ TriggeredAttackerLKICopy | TriggerDescription$ Destroy that creature at end of combat.
+SVar:DBDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI
 Oracle:Flying\nWhenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat.

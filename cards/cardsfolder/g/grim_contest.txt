@@ -3,7 +3,7 @@ ManaCost:1 B G
 Types:Instant
 A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | RememberPumped$ True | SubAbility$ DBTheirs | SpellDescription$ Choose target creature you control and target creature an opponent controls. Each of those creatures deals damage equal to its toughness to the other.
 SVar:DBTheirs:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ X | DamageSource$ ParentTarget | SubAbility$ DBMine
-SVar:DBMine:DB$ DealDamage | Defined$ Remembered | NumDmg$ Y | DamageSource$ ParentTarget | SubAbility$ DBCleanup
+SVar:DBMine:DB$ DealDamage | Defined$ Remembered | NumDmg$ Y | DamageSource$ Targeted | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:ParentTargeted$CardToughness
 SVar:Y:Targeted$CardToughness

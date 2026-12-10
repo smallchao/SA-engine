@@ -5,6 +5,6 @@ PT:3/2
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever The Madcap Jester attacks, each opponent exiles the top card of their library.
 SVar:TrigExile:DB$ Dig | Defined$ Player.Opponent | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile
 T:Mode$ ChangesZoneAll | Origin$ Library | Destination$ Exile | ValidCards$ Card.OppOwn | ValidCause$ SpellAbility.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPlay | TriggerDescription$ Whenever a spell or ability you control causes one or more cards to be exiled from an opponent's library, you may play those cards until the end of your next turn. Mana of any type can be spent to cast spells this way.
-SVar:TrigPlay:DB$ Effect | RememberObjects$ TriggeredCards | StaticAbilities$ STPlay | Duration$ UntilYourNextEndStep
+SVar:TrigPlay:DB$ Effect | RememberObjects$ TriggeredCards | StaticAbilities$ STPlay | Duration$ UntilTheEndOfYourNextTurn
 SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayIgnoreType$ True | Description$ You may play those cards until the end of your next turn. Mana of any type can be spent to cast spells this way.
 Oracle:Whenever The Madcap Jester attacks, each opponent exiles the top card of their library.\nWhenever a spell or ability you control causes one or more cards to be exiled from an opponent's library, you may play those cards until the end of your next turn. Mana of any type can be spent to cast spells this way.

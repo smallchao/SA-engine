@@ -1,7 +1,7 @@
 Name:Consuming Tide
 ManaCost:2 U U
 Types:Sorcery
-A:SP$ ChooseCard | Defined$ Player | Choices$ Permanent.nonLand+YouCtrl | ChoiceZone$ Battlefield | ImprintChosen$ True | SubAbility$ DBReturn | SpellDescription$ Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.
+A:SP$ ChooseCard | Defined$ Player | Choices$ Permanent.nonLand | ControlledByPlayer$ Chooser | ChoiceZone$ Battlefield | ImprintChosen$ True | SubAbility$ DBReturn | SpellDescription$ Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.
 SVar:DBReturn:DB$ ChangeZoneAll | ChangeType$ Permanent.nonLand+!IsImprinted | Origin$ Battlefield | Destination$ Hand | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ X | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True

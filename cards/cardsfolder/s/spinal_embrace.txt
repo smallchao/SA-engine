@@ -3,8 +3,8 @@ ManaCost:3 U U B
 Types:Instant
 A:SP$ GainControl | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | Untap$ True | AddKWs$ Haste | ActivationPhases$ BeginCombat->EndCombat | SubAbility$ DBDelay | SpellDescription$ Cast this spell only during combat. Untap target creature you don't control and gain control of it. It gains haste until end of turn. At the beginning of the next end step, sacrifice it. If you do, you gain life equal to its toughness.
 SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | RememberObjects$ Targeted | Execute$ DBSac | TriggerDescription$ At the beginning of the next end step, sacrifice it. If you do, you gain life equal to its toughness.
-SVar:DBSac:DB$ Sacrifice | Defined$ DelayTriggerRemembered | RememberSacrificed$ True | SubAbility$ DBGain
+SVar:DBSac:DB$ SacrificeAll | Defined$ DelayTriggerRememberedLKI | Controller$ You | RememberSacrificed$ True | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ X | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:SacrificedLKI$CardToughness
+SVar:X:RememberedLKI$CardToughness
 Oracle:Cast this spell only during combat.\nUntap target creature you don't control and gain control of it. It gains haste until end of turn. At the beginning of the next end step, sacrifice it. If you do, you gain life equal to its toughness.

@@ -2,10 +2,12 @@ Name:Tempt with Vengeance
 ManaCost:X R
 Types:Sorcery
 A:SP$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.
-SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOpp | SubAbility$ DBRepeatYou
-SVar:DBOpp:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ Remembered | ImprintCards$ Remembered
-SVar:DBRepeatYou:DB$ RepeatEach | RepeatPlayers$ Imprinted | RepeatSubAbility$ DBYou | SubAbility$ DBCleanup
-SVar:DBYou:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ You
-SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatOptionalMessage$ Do you want to create X 1/1 red Elemental creature tokens with haste? | RepeatSubAbility$ DBOpp | SubAbility$ DBYou
+SVar:DBOpp:DB$ Token | TokenAmount$ X | TokenScript$ r_1_1_elemental_haste | TokenOwner$ Player.IsRemembered | SubAbility$ DBCount
+SVar:DBCount:DB$ StoreSVar | SVar$ Y | Type$ CountSVar | Expression$ Y/Plus.1
+SVar:DBYou:DB$ Token | TokenAmount$ Z | TokenScript$ r_1_1_elemental_haste | TokenOwner$ You | SubAbility$ DBReset
+SVar:DBReset:DB$ StoreSVar | SVar$ Y | Type$ Number | Expression$ 0
+SVar:Y:Number$0
 SVar:X:Count$xPaid
+SVar:Z:SVar$X/Times.Y
 Oracle:Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.

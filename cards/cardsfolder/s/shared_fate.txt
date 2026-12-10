@@ -1,8 +1,8 @@
 Name:Shared Fate
 ManaCost:4 U
 Types:Enchantment
-R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | ReplaceWith$ DBExileOpp | Description$ If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead.
-SVar:DBExileOpp:DB$ ChoosePlayer | Defined$ ReplacedPlayer | Choices$ Player.Other | SubAbility$ DBExTop
-SVar:DBExTop:DB$ Dig | Defined$ ChosenPlayer | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | FaceDown$ True | Imprint$ True
-S:Mode$ Continuous | Affected$ Card.IsImprinted | AffectedZone$ Exile | MayLookAt$ Player | MayPlay$ True | MayPlayPlayer$ Exiler | Description$ Each player may look at cards they exiled with this enchantment, and they may play lands and cast spells from among those cards.
+R:Event$ Draw | ActiveZones$ Battlefield | ReplaceWith$ DBChooseOpp | Description$ If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead.
+SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ ReplacedPlayer | ChoiceTitle$ Choose an opponent whose top library card to exile | Choices$ Player.OpponentOf ReplacedPlayer | SubAbility$ DBExile | DontNotify$ True
+SVar:DBExile:DB$ Dig | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | ExileFaceDown$ True | Defined$ Player.Chosen | DefinedExiler$ ReplacedPlayer
+S:Mode$ Continuous | MayPlayPlayer$ Exiler | MayLookAt$ True | MayPlay$ True | Affected$ Card.ExiledWithSource | AffectedZone$ Exile | Description$ Each player may look at cards they exiled with this enchantment, and they may play lands and cast spells from among those cards.
 Oracle:If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead.\nEach player may look at cards they exiled with this enchantment, and they may play lands and cast spells from among those cards.

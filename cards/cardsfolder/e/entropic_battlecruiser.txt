@@ -6,7 +6,10 @@ K:Station:8
 T:Mode$ Discarded | ValidPlayer$ Player.Opponent | ValidCard$ Card | IsPresent$ Card.Self+counters_GE1_CHARGE | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ Whenever an opponent discards a card, they lose 3 life.
 SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredPlayer | LifeAmount$ 3
 S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE8_CHARGE | AddType$ Creature | AddKeyword$ Flying & Deathtouch | Description$ 8+ | Flying, deathtouch
-T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+counters_GE8_CHARGE | TriggerZones$ Battlefield | Execute$ TrigLoss | TriggerDescription$ Whenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life.
-SVar:TrigLoss:DB$ LoseLife | Defined$ Player.Opponent+HasCardsInHand_Card_EQ0 | LifeAmount$ 3 | SubAbility$ DBDiscard
-SVar:DBDiscard:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Card.Self+counters_GE8_CHARGE | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ Whenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life.
+SVar:TrigDiscard:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ Remembered | LifeAmount$ 3 | ConditionCheckSVar$ D | ConditionSVarCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:D:Remembered$Amount
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n1+ | Whenever an opponent discards a card, they lose 3 life.\n8+ | Flying, deathtouch\nWhenever this Spacecraft attacks, each opponent discards a card. Each opponent who can't loses 3 life.

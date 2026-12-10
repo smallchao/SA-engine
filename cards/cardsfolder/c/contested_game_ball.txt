@@ -1,8 +1,8 @@
 Name:Contested Game Ball
 ManaCost:2
 Types:Artifact
-T:Mode$ DamageDone | ValidTarget$ You | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever you're dealt combat damage, the attacking player gains control of this artifact and untaps it.
-SVar:TrigControl:DB$ GainControl | Defined$ Self | NewController$ TriggeredSourceController | Untap$ True
+T:Mode$ DamageDoneOnce | CombatDamage$ True | ValidTarget$ You | ValidSource$ Card | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever you're dealt combat damage, the attacking player gains control of this artifact and untaps it.
+SVar:TrigControl:DB$ GainControl | Defined$ Self | NewController$ TriggeredAttackingPlayer | Untap$ True
 A:AB$ Draw | Cost$ 2 T | NumCards$ 1 | SubAbility$ DBCounter | SpellDescription$ Draw a card and put a point counter on this artifact. Then if it has five or more point counters on it, sacrifice it and create a Treasure token.
 SVar:DBCounter:DB$ PutCounter | Defined$ Self | CounterType$ POINT | CounterNum$ 1 | SubAbility$ DBSac
 SVar:DBSac:DB$ Sacrifice | Defined$ Self | ConditionDefined$ Self | ConditionPresent$ Card.counters_GE5_POINT | ConditionCompare$ GE1 | RememberSacrificed$ True | SubAbility$ DBTreasure

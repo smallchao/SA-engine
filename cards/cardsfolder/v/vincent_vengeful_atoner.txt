@@ -6,7 +6,7 @@ K:Menace
 T:Mode$ DamageDealtOnce | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.
 SVar:TrigPut:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player.Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDmg | TriggerDescription$ Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.
-SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent+Other | NumDmg$ X | ConditionCheckSVar$ P | ConditionSVarCompare$ GE7
+SVar:TrigDmg:DB$ DamageAll | ValidPlayers$ OppNonTriggeredTarget | NumDmg$ X | ConditionCheckSVar$ P | ConditionSVarCompare$ GE7
 SVar:X:TriggerCount$DamageAmount
 SVar:P:Count$CardPower
 Oracle:Menace\nWhenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.\nChaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.

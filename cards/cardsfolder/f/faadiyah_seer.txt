@@ -2,7 +2,8 @@ Name:Fa'adiyah Seer
 ManaCost:1 G
 Types:Creature Human Shaman
 PT:1/1
-A:AB$ Draw | Cost$ T | NumCards$ 1 | RememberDrawn$ True | SubAbility$ DBDiscard | SpellDescription$ Draw a card and reveal it. If it isn't a land card, discard it.
+A:AB$ Draw | Cost$ T | NumCards$ 1 | Reveal$ All | RememberDrawn$ True | SubAbility$ DBReveal | SpellDescription$ Draw a card and reveal it. If it isn't a land card, discard it.
+SVar:DBReveal:DB$ Reveal | Defined$ You | RevealDefined$ Remembered | SubAbility$ DBDiscard
 SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ Defined | DefinedCards$ Remembered.nonLand | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:{T}: Draw a card and reveal it. If it isn't a land card, discard it.

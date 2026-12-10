@@ -3,8 +3,8 @@ ManaCost:1 B B
 Types:Legendary Creature Human Warlock
 PT:3/3
 T:Mode$ CommitCrime | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever you commit a crime, exile up to one target black card from your graveyard and copy it. You may cast the copy. If you do, you lose 2 life.
-SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.Black+YouOwn | TargetMin$ 0 | TargetMax$ 1 | TgtZone$ Graveyard | TgtPrompt$ Select up to one target black card in your graveyard | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBCopy
-SVar:DBCopy:DB$ Play | Defined$ Remembered | CopyCard$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBLose
+SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card.Black+YouOwn | TargetMin$ 0 | TargetMax$ 1 | TgtZone$ Graveyard | TgtPrompt$ Select up to one target black card in your graveyard | Origin$ Graveyard | Destination$ Exile | Imprint$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Play | Valid$ Card.IsImprinted | ValidZone$ Exile | ValidSA$ Spell | CopyCard$ True | Optional$ True | RememberPlayed$ True | SubAbility$ DBLose
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
 Oracle:Whenever you commit a crime, exile up to one target black card from your graveyard and copy it. You may cast the copy. If you do, you lose 2 life. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime. Copies of permanent spells become tokens.)

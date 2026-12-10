@@ -1,11 +1,12 @@
 Name:Behold the Unspeakable
 ManaCost:3 U U
 Types:Enchantment Saga
-K:Chapter:3:DBPump,DBDraw,DBTransform
+K:Chapter:3:DBPump,DBDrawBranch,DBTransform
 SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouDontCtrl | NumAtt$ -2 | Duration$ UntilYourNextTurn | SpellDescription$ Creatures you don't control get -2/-0 until your next turn.
-SVar:DBDraw:DB$ Draw | NumCards$ 4 | ConditionCheckSVar$ H | ConditionSVarCompare$ LE1 | SubAbility$ DBScry | SpellDescription$ If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards.
-SVar:DBScry:DB$ Scry | ScryNum$ 2 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE2 | SubAbility$ DBDraw2
-SVar:DBDraw2:DB$ Draw | NumCards$ 2 | ConditionCheckSVar$ H | ConditionSVarCompare$ GE2
+SVar:DBDrawBranch:DB$ Branch | BranchConditionSVar$ H | BranchConditionSVarCompare$ LE1 | TrueSubAbility$ Draw4 | FalseSubAbility$ Scry2 | SpellDescription$ If you have one or fewer cards in hand, draw four cards. Otherwise, scry 2, then draw two cards.
+SVar:Draw4:DB$ Draw | NumCards$ 4
+SVar:Scry2:DB$ Scry | ScryNum$ 2 | SubAbility$ Draw2
+SVar:Draw2:DB$ Draw | NumCards$ 2
 SVar:H:Count$ValidHand Card.YouOwn
 SVar:DBTransform:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
 SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup

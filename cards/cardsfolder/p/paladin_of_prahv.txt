@@ -2,10 +2,10 @@ Name:Paladin of Prahv
 ManaCost:4 W W
 Types:Creature Human Knight
 PT:3/4
-T:Mode$ DamageDone | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever this creature deals damage, you gain that much life.
+T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever this creature deals damage, you gain that much life.
 SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ X
 SVar:X:TriggerCount$DamageAmount
 A:AB$ Effect | Cost$ 1 W Reveal<1/CARDNAME> | Forecast$ True | ValidTgts$ Creature | TgtPrompt$ Select target creature | RememberObjects$ Targeted | Triggers$ TDmg | SpellDescription$ Forecast — {1}{W}, Reveal this card from your hand: Whenever target creature deals damage this turn, you gain that much life. (Activate only during your upkeep and only once each turn.)
-SVar:TDmg:Mode$ DamageDone | ValidSource$ Card.IsRemembered | Execute$ TrigGain2 | TriggerDescription$ Whenever target creature deals damage this turn, you gain that much life.
+SVar:TDmg:Mode$ DamageDealtOnce | ValidSource$ Card.IsRemembered | Execute$ TrigGain2 | TriggerDescription$ Whenever target creature deals damage this turn, you gain that much life.
 SVar:TrigGain2:DB$ GainLife | Defined$ You | LifeAmount$ X
 Oracle:Whenever this creature deals damage, you gain that much life.\nForecast — {1}{W}, Reveal this card from your hand: Whenever target creature deals damage this turn, you gain that much life. (Activate only during your upkeep and only once each turn.)

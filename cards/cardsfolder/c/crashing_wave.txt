@@ -3,5 +3,5 @@ ManaCost:U U
 Types:Sorcery
 A:SP$ Tap | Cost$ U U Waterbend<X> | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select up to X target creatures | SubAbility$ DBStun | SpellDescription$ As an additional cost to cast this spell, waterbend {X}. Tap up to X target creatures, then distribute three stun counters among any number of tapped creatures your opponents control.
 SVar:X:Count$xPaid
-SVar:DBStun:DB$ PutCounter | ValidTgts$ Creature.OppCtrl+tapped | TargetMin$ 0 | TargetMax$ 3 | DividedAsYouChoose$ 3 | CounterType$ STUN
+SVar:DBStun:DB$ PutCounter | Choices$ Creature.tapped+OppCtrl | ChoiceTitle$ Choose any number of tapped creatures your opponents control to distribute counters to | CounterType$ STUN | CounterNum$ 3 | ChoiceAmount$ 3 | DividedAsYouChoose$ 3
 Oracle:As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)\nTap up to X target creatures, then distribute three stun counters among any number of tapped creatures your opponents control. (If a permanent with a stun counter would become untapped, remove one from it instead.)

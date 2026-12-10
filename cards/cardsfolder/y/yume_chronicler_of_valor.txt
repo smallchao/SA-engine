@@ -2,8 +2,8 @@ Name:Yume, Chronicler of Valor
 ManaCost:1 W
 Types:Legendary Creature Human Druid
 PT:1/2
-S:Mode$ Continuous | Affected$ Card.YouOwn | AffectedZone$ Hand,Stack,Library,Graveyard,Exile,Command | AddKeyword$ Assist | CheckSVar$ CastThisTurn | SVarCompare$ EQ0 | Condition$ PlayerTurn | Description$ The first spell you cast during each of your turns has assist.
+S:Mode$ Continuous | Affected$ Card.YouCtrl | Condition$ PlayerTurn | AffectedZone$ Stack | AddKeyword$ Assist | CheckSVar$ CastThisTurn | SVarCompare$ EQ0 | Description$ The first spell you cast during each of your turns has assist.
 SVar:CastThisTurn:Count$ThisTurnCast_Card.YouCtrl
-T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | PlayerTurn$ True | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ When you cast that spell, if another player spent mana to cast it, you and that player each draw a card.
-SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ1 | ValidSA$ Spell.ManaSpentBy Player.Other | PlayerTurn$ True | Execute$ TrigDraw | TriggerZones$ Battlefield | Secondary$ True | TriggerDescription$ When you cast that spell, if another player spent mana to cast it, you and that player each draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You & TriggeredSpellAbility>ManaSpender.Other | NumCards$ 1
 Oracle:The first spell you cast during each of your turns has assist. When you cast that spell, if another player spent mana to cast it, you and that player each draw a card. (As you cast a spell with assist, you may choose another player. They may pay some or all of the generic mana in the spell's cost.)

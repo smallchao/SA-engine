@@ -5,8 +5,9 @@ PT:6/7
 K:Reach
 K:Trample
 T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Enrage — Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.
-SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | Execute$ DBDamage | TriggerDescription$ When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.
-SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.Other,Player,Planeswalker,Battle | TgtPrompt$ Select any other target | NumDmg$ X
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | RememberPut$ True | SubAbility$ DBImm
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBDamage | SubAbility$ DBCleanup | TriggerDescription$ When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.Other,Player,Planeswalker.Other,Battle.Other | TgtPrompt$ Select any other target | NumDmg$ X
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:Count$CardCounters.P1P1
 Oracle:Reach, trample\nEnrage — Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.

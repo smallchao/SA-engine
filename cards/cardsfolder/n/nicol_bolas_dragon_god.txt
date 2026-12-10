@@ -3,11 +3,8 @@ ManaCost:U B B B R
 Types:Legendary Planeswalker Bolas
 Loyalty:4
 S:Mode$ Continuous | Affected$ Card.Self | GainsAbilitiesOf$ Planeswalker.Other | GainsValidAbilities$ Activated.Loyalty | Description$ Nicol Bolas has all loyalty abilities of all other planeswalkers on the battlefield.
-A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 1 | SubAbility$ DBExileEach | SpellDescription$ You draw a card. Each opponent exiles a card from their hand or a permanent they control.
-SVar:DBExileEach:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBExilePick
-SVar:DBExilePick:DB$ ChooseCard | Defined$ Remembered | Choices$ Card.OwnedBy Remembered+inZoneHand,Permanent.ControlledBy Remembered | Amount$ 1 | RememberChosen$ True | SubAbility$ DBExileDo
-SVar:DBExileDo:DB$ ChangeZone | Origin$ Hand,Battlefield | Destination$ Exile | Defined$ ChosenCard | SubAbility$ DBClean
-SVar:DBClean:DB$ Cleanup | ClearChosenCard$ True
+A:AB$ Draw | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | NumCards$ 1 | SubAbility$ DBChangeZone | SpellDescription$ You draw a card. Each opponent exiles a card from their hand or a permanent they control.
+SVar:DBChangeZone:DB$ ChangeZone | Origin$ Battlefield,Hand | Destination$ Exile | DefinedPlayer$ Player.Opponent | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True
 A:AB$ Destroy | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | ValidTgts$ Creature,Planeswalker | SpellDescription$ Destroy target creature or planeswalker.
 A:AB$ RepeatEach | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBLoseGame | SpellDescription$ Each opponent who doesn't control a legendary creature or planeswalker loses the game.
 SVar:DBLoseGame:DB$ LosesGame | Defined$ Remembered | ConditionPresent$ Creature.Legendary+ControlledBy Remembered,Planeswalker.ControlledBy Remembered | ConditionCompare$ EQ0

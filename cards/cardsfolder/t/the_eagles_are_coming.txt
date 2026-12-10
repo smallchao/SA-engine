@@ -2,8 +2,10 @@ Name:The Eagles Are Coming!
 ManaCost:1 W
 Types:Instant
 K:Kicker:2 W W
-A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TargetMin$ 1 | TargetMax$ X | TgtPrompt$ Select target creature you own | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Choose target creature you own. If this spell was kicked, instead choose any number of target creatures you own. Return each chosen creature to your hand. At the beginning of the next upkeep, create a 4/4 white Bird Soldier creature token with flying for each creature returned to your hand this way.
-SVar:X:Count$Kicked.99.1
+A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TargetMin$ MinX | TargetMax$ X | TgtPrompt$ Select target creature you own | Origin$ Battlefield | Destination$ Hand | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Choose target creature you own. If this spell was kicked, instead choose any number of target creatures you own. Return each chosen creature to your hand. At the beginning of the next upkeep, create a 4/4 white Bird Soldier creature token with flying for each creature returned to your hand this way.
+SVar:MinX:Count$Kicked.0.1
+SVar:X:Count$Kicked.Z.1
+SVar:Z:Count$Valid Creature.YouOwn
 SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | RememberObjects$ Remembered | Execute$ DBToken | TriggerDescription$ At the beginning of the next upkeep, create a 4/4 white Bird Soldier creature token with flying for each creature returned to your hand this way. | SubAbility$ DBCleanup
 SVar:DBToken:DB$ Token | TokenAmount$ Y | TokenScript$ w_4_4_bird_soldier_flying | TokenOwner$ You
 SVar:Y:DelayTriggerRemembered$Valid Card

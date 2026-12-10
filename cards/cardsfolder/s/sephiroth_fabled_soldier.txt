@@ -19,15 +19,12 @@ Types:Legendary Creature Angel Nightmare Avatar
 Colors:black
 PT:5/5
 K:Flying
-T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigEmblem | TriggerDescription$ Super Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."
-SVar:TrigEmblem:DB$ Effect | Name$ Emblem — Sephiroth | Triggers$ TrigEmblemDrain | Duration$ Permanent
+R:Event$ Transform | ValidCard$ Card.Self | ReplaceWith$ DBEffect | Description$ Super Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."
+SVar:DBEffect:DB$ Effect | Name$ Emblem — Sephiroth | Triggers$ TrigEmblemDrain | Duration$ Permanent
 SVar:TrigEmblemDrain:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigEmblemLose | TriggerDescription$ Whenever a creature dies, target opponent loses 1 life and you gain 1 life.
 SVar:TrigEmblemLose:DB$ LoseLife | ValidTgts$ Opponent | LifeAmount$ 1 | SubAbility$ TrigEmblemGain
 SVar:TrigEmblemGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSacMany | TriggerDescription$ Whenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.
-SVar:TrigSacMany:DB$ ChooseCard | Defined$ You | Choices$ Creature.Other+YouCtrl | Amount$ 100 | MinAmount$ 0 | RememberChosen$ True | SubAbility$ DBSacAll
-SVar:DBSacAll:DB$ SacrificeAll | ValidCards$ Creature.IsRemembered | SubAbility$ DBDrawMany
-SVar:DBDrawMany:DB$ Draw | Defined$ You | NumCards$ Y | SubAbility$ DBCleanup
-SVar:Y:Remembered$Amount
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigSacMany | TriggerDescription$ Whenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.
+SVar:TrigSacMany:AB$ Draw | Cost$ Sac<X/Creature.Other/another creature> | Defined$ You | NumCards$ X
+SVar:X:Count$xPaid
 Oracle:Flying\nSuper Nova — As this creature transforms into Sephiroth, One-Winged Angel, you get an emblem with "Whenever a creature dies, target opponent loses 1 life and you gain 1 life."\nWhenever Sephiroth attacks, you may sacrifice any number of other creatures. If you do, draw that many cards.

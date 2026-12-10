@@ -9,7 +9,7 @@ SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | Opti
 SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card.nonLand | ConditionCompare$ GE1 | RememberObjects$ Remembered | Execute$ DBDmg | TriggerDescription$ When you discard a nonland card this way, Narset deals damage equal to that card's mana value to target creature or planeswalker. | SubAbility$ DBCleanup
 SVar:DBDmg:DB$ DealDamage | ValidTgts$ Creature,Planeswalker | NumDmg$ X
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:X:Remembered$CardManaCost
+SVar:X:TriggerRemembered$CardManaCost
 A:AB$ Effect | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Narset of the Ancient Way | Triggers$ TrigEmblem | Duration$ Permanent | SpellDescription$ You get an emblem with "Whenever you cast a noncreature spell, this emblem deals 2 damage to any target."
 SVar:TrigEmblem:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigEmblemDmg | TriggerDescription$ Whenever you cast a noncreature spell, this emblem deals 2 damage to any target.
 SVar:TrigEmblemDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2

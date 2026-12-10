@@ -4,7 +4,10 @@ Types:Creature Human Citizen
 PT:1/1
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature dies, exile the top two cards of your library. Until your next end step, you may play one of those cards.
 SVar:TrigExile:DB$ Dig | DigNum$ 2 | DestinationZone$ Exile | ChangeNum$ 2 | Optional$ False | RememberChanged$ True | SubAbility$ DBPlay
-SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Duration$ UntilYourNextEndStep | ForgetOnCast$ Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBPlay:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Triggers$ Play1,Play2 | Duration$ UntilYourNextEndStep | SubAbility$ DBCleanup
 SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | Description$ Until your next end step, you may play one of those cards.
+SVar:Play1:Mode$ SpellCast | ValidCard$ Card.IsRemembered | ValidSA$ Spell.MayPlaySource | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ ExileSelf | Static$ True
+SVar:Play2:Mode$ LandPlayed | ValidCard$ Land.IsRemembered | ValidSA$ SpellAbility.MayPlaySource | TriggerZones$ Command | Execute$ ExileSelf | Static$ True
+SVar:ExileSelf:DB$ ChangeZone | Origin$ Command | Destination$ Exile | Defined$ Self
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When this creature dies, exile the top two cards of your library. Until your next end step, you may play one of those cards.

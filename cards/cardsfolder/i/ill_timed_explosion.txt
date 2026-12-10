@@ -1,10 +1,9 @@
 Name:Ill-Timed Explosion
 ManaCost:2 U R
 Types:Sorcery
-A:SP$ Draw | NumCards$ 2 | Defined$ You | SubAbility$ DBDiscard | SpellDescription$ Draw two cards. Then you may discard two cards. When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way.
-SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 2 | Mode$ TgtChoose | Optional$ True | RememberDiscarded$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBDmg | TriggerDescription$ When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way. | SubAbility$ DBCleanup
+A:SP$ Draw | NumCards$ 2 | Defined$ You | SubAbility$ DBImm | SpellDescription$ Draw two cards. Then you may discard two cards. When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way.
+SVar:DBImm:DB$ ImmediateTrigger | UnlessCost$ Discard<2/Card> | UnlessPayer$ You | RememberDiscarded$ True | RememberObjects$ Remembered | SubAbility$ DBCleanup | UnlessSwitched$ True | Execute$ DBDmg | TriggerDescription$ When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way.
 SVar:DBDmg:DB$ DamageAll | ValidCards$ Creature | NumDmg$ X
-SVar:X:Remembered$GreatestCardManaCost
+SVar:X:TriggerRemembered$GreatestCardManaCost
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Draw two cards. Then you may discard two cards. When you do, Ill-Timed Explosion deals X damage to each creature, where X is the greatest mana value among cards discarded this way.

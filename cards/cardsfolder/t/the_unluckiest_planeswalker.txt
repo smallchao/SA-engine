@@ -8,8 +8,9 @@ SVar:DBGremlin:DB$ Token | TokenAmount$ 1 | TokenScript$ r_1_1_gremlin | TokenOw
 A:AB$ Discard | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Defined$ You | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Discard your hand, then draw cards equal to twice the number of Auras you control. For each Aura attached to you, attach it to an opponent of your choice.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ AuraCount | SubAbility$ DBAttach
 SVar:AuraCount:Count$Valid Aura.YouCtrl/Twice
-SVar:DBAttach:DB$ RepeatEach | RepeatCards$ Aura.AttachedTo You | RepeatSubAbility$ DBMoveAura
-SVar:DBMoveAura:DB$ Attach | Defined$ Remembered | Object$ Player.Opponent
+SVar:DBAttach:DB$ RepeatEach | RepeatCards$ Aura.AttachedTo Player.You | RepeatSubAbility$ DBMoveAura | SubAbility$ DBCleanup
+SVar:DBMoveAura:DB$ Attach | Object$ Remembered | PlayerChoices$ Opponent | ChoiceTitle$ Choose an opponent to attach it to
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 K:CARDNAME can be your commander.
 DeckRule:ColorIdentity:Exempt$ Aura,Basic.Land | ActiveSection$ Commander | Description$ Rulebreaker — A deck with this commander can have Aura cards of any color identity and any basic land cards.
 Oracle:Rulebreaker — A deck with this commander can have Aura cards of any color identity and any basic land cards.\n[+1]: Add one mana of any color. When you spend this mana to cast an Aura spell this turn, create a 1/1 red Gremlin creature token.\n[−3]: Discard your hand, then draw cards equal to twice the number of Auras you control. For each Aura attached to you, attach it to an opponent of your choice.\nThe Unluckiest Planeswalker can be your commander.

@@ -4,8 +4,8 @@ Types:Creature Human Wizard
 PT:5/5
 K:Flying
 K:Ward:2
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPrep | TriggerDescription$ This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
-SVar:TrigPrep:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared
+K:ETBReplacement:Other:DBPrepare
+SVar:DBPrepare:DB$ AlterAttribute | Attributes$ Prepared | SpellDescription$ This creature enters prepared.
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.
 SVar:TrigExile:DB$ AlterAttribute | Defined$ Self | Attributes$ Prepared | UnlessCost$ ExileFromGrave<8/Card> | UnlessPayer$ You | UnlessSwitched$ True
 AlternateMode:Prepare

@@ -12,7 +12,6 @@ ManaCost:no cost
 Types:Legendary Enchantment
 Colors:green
 T:Mode$ TapsForMana | ValidCard$ Land.YouCtrl | Static$ True | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it.
-SVar:TrigMana:DB$ Repeat | RepeatCount$ Y | RepeatSubAbility$ DBMana1
-SVar:DBMana1:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced
-SVar:Y:Count$Valid Land.YouCtrl+Other+sharesNameWith TriggeredCard
+SVar:TrigMana:DB$ RepeatEach | RepeatCards$ Land.YouCtrl+!TriggeredCard+sharesNameWith TriggeredCard | RepeatSubAbility$ DBMana1
+SVar:DBMana1:DB$ ManaReflected | ColorOrType$ Type | ReflectProperty$ Produced | Defined$ You
 Oracle:Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it.

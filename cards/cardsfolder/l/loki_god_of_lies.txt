@@ -2,7 +2,7 @@ Name:Loki, God of Lies
 ManaCost:1 R R
 Types:Legendary Creature God Sorcerer Villain
 PT:3/3
-T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | IsSingleTarget$ True | TargetsValid$ Creature | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn. If it's your turn, untap that creature and it gains haste until end of turn.
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | IsSingleTarget$ True | TargetsValid$ Creature.inZoneBattlefield | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever you cast a spell that targets only a single creature, gain control of that creature until end of turn. If it's your turn, untap that creature and it gains haste until end of turn.
 SVar:TrigControl:DB$ GainControl | Defined$ TriggeredTargets | LoseControl$ EOT | SubAbility$ DBUntap
 SVar:DBUntap:DB$ Untap | Defined$ TriggeredTargets | Condition$ PlayerTurn | SubAbility$ DBHaste
 SVar:DBHaste:DB$ Pump | Defined$ TriggeredTargets | KW$ Haste | Condition$ PlayerTurn

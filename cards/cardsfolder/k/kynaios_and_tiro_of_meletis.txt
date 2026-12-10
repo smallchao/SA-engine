@@ -4,8 +4,10 @@ Types:Legendary Creature Human Soldier
 PT:2/8
 T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBRepeat
-SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLand
-SVar:DBLand:DB$ ChangeZone | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.RememberedPlayerOwn | Optional$ True | RememberChanged$ True | SubAbility$ DBDrawOpp
-SVar:DBDrawOpp:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Land | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBLand | SubAbility$ DBRepeatOpp
+SVar:DBLand:DB$ ChangeZone | Chooser$ Remembered | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.RememberedPlayerOwn | Optional$ True | RememberChanged$ True
+SVar:DBRepeatOpp:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBDrawOpp | SubAbility$ DBCleanup
+SVar:DBDrawOpp:DB$ Draw | Defined$ Remembered | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0
+SVar:X:Count$Valid Card.IsRemembered+RememberedPlayerCtrl
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.

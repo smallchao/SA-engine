@@ -4,7 +4,7 @@ Types:Legendary Creature Faerie Rogue
 PT:1/3
 K:Flying
 S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Lifelink & Haste | CheckSVar$ X | SVarCompare$ EQ0 | Description$ Rankle has lifelink and haste as long as an opponent controls no creatures.
-SVar:X:Count$Valid Creature.OppCtrl
+SVar:X:PlayerCountOpponents$LowestValid Creature.YouCtrl
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPay | TriggerDescription$ When Rankle enters, you may pay 1 life. When you do, each player discards a card and sacrifices a creature.
 SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ PayLife<1> | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigDiscard | TriggerDescription$ When you do, each player discards a card and sacrifices a creature.
 SVar:TrigDiscard:DB$ Discard | Defined$ Player | NumCards$ 1 | Mode$ TgtChoose | SubAbility$ DBSac

@@ -2,13 +2,8 @@ Name:Zur's Weirding
 ManaCost:3 U
 Types:Enchantment
 S:Mode$ Continuous | Affected$ Card | AffectedZone$ Hand | MayLookAt$ Player | Description$ Players play with their hands revealed.
-R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | ReplaceWith$ DBWeird | Description$ If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.
-SVar:DBWeird:DB$ Dig | Defined$ ReplacedPlayer | DigNum$ 1 | ChangeNum$ 1 | DestinationZone$ Library | LibraryPosition$ 0 | Reveal$ True | RememberChanged$ True | Optional$ False | SubAbility$ DBAsk
-SVar:DBAsk:DB$ RepeatEach | RepeatPlayers$ Player.Other | UseImprinted$ True | RepeatSubAbility$ DBPay | SubAbility$ DBDrawIfNot
-SVar:DBPay:DB$ GenericChoice | Defined$ Imprinted | Choices$ DBMill,DBPass | ConditionCheckSVar$ StillTop | ConditionSVarCompare$ GE1
-SVar:DBMill:AB$ ChangeZoneAll | Cost$ PayLife<2> | Origin$ Library | Destination$ Graveyard | ChangeType$ Card.IsRemembered | SpellDescription$ Pay 2 life to put that card into its owner's graveyard.
-SVar:DBPass:DB$ Pump | Defined$ Self | NumAtt$ 0 | NumDef$ 0 | SpellDescription$ Don't pay 2 life.
-SVar:DBDrawIfNot:DB$ Draw | Defined$ ReplacedPlayer | NumCards$ 1 | ConditionCheckSVar$ StillTop | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-SVar:StillTop:Count$ValidLibrary Card.IsRemembered
+R:Event$ Draw | ActiveZones$ Battlefield | ValidPlayer$ Player | ReplaceWith$ RevealTop | Description$ If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.
+SVar:RevealTop:DB$ PeekAndReveal | Defined$ ReplacedPlayer | NoPeek$ True | SubAbility$ DBMill
+SVar:DBMill:DB$ Dig | Defined$ ReplacedPlayer | DestinationZone$ Graveyard | DigNum$ 1 | ChangeNum$ All | SubAbility$ DBDraw | UnlessPayer$ NonReplacedPlayer | UnlessCost$ PayLife<2> | UnlessSwitched$ True | UnlessResolveSubs$ WhenNotPaid
+SVar:DBDraw:DB$ Draw | Defined$ ReplacedPlayer | NumCards$ 1
 Oracle:Players play with their hands revealed.\nIf a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.

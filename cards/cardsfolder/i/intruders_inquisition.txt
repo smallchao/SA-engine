@@ -1,9 +1,8 @@
 Name:Intruder's Inquisition
 ManaCost:B R
 Types:Sorcery
-A:SP$ DealDamage | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumDmg$ X | SubAbility$ DBTarget | SpellDescription$ Target creature you control deals damage equal to its power to target creature an opponent controls. If excess damage was dealt to a creature this way, its controller discards a card with the greatest mana value among cards in their hand.
-SVar:X:Targeted$CardPower
-SVar:DBTarget:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | DamageSource$ ParentTarget | NumDmg$ X | RememberTargets$ True | SubAbility$ DBDiscard
-SVar:DBDiscard:DB$ Discard | Defined$ TargetedController | NumCards$ 1 | Mode$ TgtChoose | DiscardValid$ Card.greatestCMC_Card | ConditionDefined$ Remembered | ConditionPresent$ Card.wasDealtExcessDamageThisTurn | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | AILogic$ PowerDmg | TgtPrompt$ Select target creature you control | SubAbility$ DBTarget | StackDescription$ None | SpellDescription$ Target creature you control deals damage equal to its power to target creature an opponent controls. If excess damage was dealt to a creature this way, its controller discards a card with the greatest mana value among cards in their hand.
+SVar:DBTarget:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | AILogic$ PowerDmg | NumDmg$ ParentTargeted$CardPower | ExcessSVar$ Excess | DamageSource$ ParentTarget | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | ConditionCheckSVar$ Excess | Defined$ ParentTargetedController | NumCards$ 1 | DiscardValid$ Card.cmcEQX | Mode$ TgtChoose
+SVar:X:Count$ValidHand Card.ControlledBy ParentTargetedController$GreatestCardManaCost
 Oracle:Target creature you control deals damage equal to its power to target creature an opponent controls. If excess damage was dealt to a creature this way, its controller discards a card with the greatest mana value among cards in their hand.

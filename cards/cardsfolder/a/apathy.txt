@@ -3,8 +3,8 @@ ManaCost:U
 Types:Enchantment Aura
 K:Enchant:Creature:creature
 R:Event$ Untap | ActiveZones$ Battlefield | ValidCard$ Creature.EnchantedBy | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ Enchanted creature doesn't untap during its controller's untap step.
-T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedController | TriggerZones$ Battlefield | Execute$ TrigDiscard | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, that player may discard a card at random. If the player does, untap that creature.
-SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredPlayer | Mode$ Random | NumCards$ 1 | Optional$ True | RememberDiscarded$ True | SubAbility$ DBUntap
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.EnchantedController | TriggerZones$ Battlefield | OptionalDecider$ TriggeredPlayer | Execute$ TrigDiscard | TriggerDescription$ At the beginning of the upkeep of enchanted creature's controller, that player may discard a card at random. If the player does, untap that creature.
+SVar:TrigDiscard:DB$ Discard | Defined$ TriggeredPlayer | Mode$ Random | NumCards$ 1 | RememberDiscarded$ True | SubAbility$ DBUntap
 SVar:DBUntap:DB$ Untap | Defined$ Enchanted | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted creature's controller, that player may discard a card at random. If the player does, untap that creature.

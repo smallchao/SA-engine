@@ -5,6 +5,7 @@ PT:4/4
 K:Vigilance
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSearch | TriggerDescription$ When Shaun & Rebecca enters, search your graveyard, hand, and library for a card named The Animus and put it onto the battlefield, then shuffle.
 SVar:TrigSearch:DB$ ChangeZone | Origin$ Graveyard,Hand,Library | Destination$ Battlefield | ChangeType$ Card.namedThe Animus | ChangeNum$ 1 | Shuffle$ True
-A:AB$ Mana | Cost$ T | Produced$ C | SubAbility$ DBMill | SpellDescription$ Add {C}. When you do, mill two cards.
+A:AB$ Mana | Cost$ T | Produced$ C | SubAbility$ DBImmediateTrig | SpellDescription$ Add {C}. When you do, mill two cards.
+SVar:DBImmediateTrig:DB$ ImmediateTrigger | Execute$ DBMill | TriggerDescription$ When you do, mill two cards.
 SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ 2
 Oracle:Vigilance\nWhen Shaun & Rebecca enters, search your graveyard, hand, and library for a card named The Animus and put it onto the battlefield, then shuffle.\n{T}: Add {C}. When you do, mill two cards.

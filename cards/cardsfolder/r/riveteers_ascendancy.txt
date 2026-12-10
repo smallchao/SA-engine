@@ -1,7 +1,7 @@
 Name:Riveteers Ascendancy
 ManaCost:B R G
 Types:Enchantment
-T:Mode$ Sacrificed | ValidPlayer$ You | ValidCard$ Creature | TriggerZones$ Battlefield | ActivationLimit$ 1 | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever you sacrifice a creature, you may return target creature card with lesser mana value from your graveyard to the battlefield tapped. Do this only once each turn.
+T:Mode$ Sacrificed | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | ResolvedLimit$ 1 | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever you sacrifice a creature, you may return target creature card with lesser mana value from your graveyard to the battlefield tapped. Do this only once each turn.
 SVar:TrigReturn:DB$ ChangeZone | ValidTgts$ Creature.YouOwn+cmcLTX | TgtZone$ Graveyard | TgtPrompt$ Select target creature card with lesser mana value in your graveyard | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
 SVar:X:TriggeredCard$CardManaCost
 Oracle:Whenever you sacrifice a creature, you may return target creature card with lesser mana value from your graveyard to the battlefield tapped. Do this only once each turn.

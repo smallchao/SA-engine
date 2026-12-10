@@ -5,8 +5,8 @@ PT:4/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ When Casey & Raph enter, choose one or both. Each mode must target a different player.
 SVar:TrigCharm:DB$ Charm | MinCharmNum$ 1 | CharmNum$ 2 | Choices$ DBExile,DBTreasure
 SVar:DBExile:DB$ Dig | ValidTgts$ Player | TgtPrompt$ Select target player | Defined$ Targeted | DigNum$ 1 | DestinationZone$ Exile | ChangeNum$ All | RememberChanged$ True | SubAbility$ DBMayPlay | SpellDescription$ Target player exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost.
-SVar:DBMayPlay:DB$ Effect | RememberObjects$ Remembered | Duration$ UntilNextEndStep | StaticAbilities$ STMayPlay | SubAbility$ DBCleanup
-SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayPlayer$ CardOwner | MayPlayAltManaCost$ 0 | Description$ Until that player's next end step, they may play that card without paying its mana cost.
+SVar:DBMayPlay:DB$ Effect | EffectOwner$ RememberedOwner | Duration$ UntilYourNextEndStep | ExileOnMoved$ Exile | RememberObjects$ Remembered | StaticAbilities$ STMayPlay | SubAbility$ DBCleanup
+SVar:STMayPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayWithoutManaCost$ True | Description$ Until that player's next end step, they may play that card without paying its mana cost.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:DBTreasure:DB$ Token | ValidTgts$ Player | TargetUnique$ True | TgtPrompt$ Select another target player | TokenAmount$ 2 | TokenScript$ c_a_treasure_sac | TokenOwner$ Targeted | SpellDescription$ Target player creates two Treasure tokens.
 Oracle:When Casey & Raph enter, choose one or both. Each mode must target a different player.\n• Target player exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost.\n• Target player creates two Treasure tokens.

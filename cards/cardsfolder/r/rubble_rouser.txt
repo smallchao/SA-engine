@@ -6,6 +6,7 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigDisc:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-A:AB$ Mana | Cost$ T ExileFromGrave<1/Card> | Produced$ R | SubAbility$ DBDmg | SpellDescription$ Add {R}. When you do, this creature deals 1 damage to each opponent.
-SVar:DBDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
+A:AB$ Mana | Cost$ T ExileFromGrave<1/Card> | Produced$ R | SubAbility$ DBImmediateTrig | SpellDescription$ Add {R}.
+SVar:DBImmediateTrig:DB$ ImmediateTrigger | Execute$ TrigDmg | SpellDescription$ When you do, this creature deals 1 damage to each opponent.
+SVar:TrigDmg:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
 Oracle:When this creature enters, you may discard a card. If you do, draw a card.\n{T}, Exile a card from your graveyard: Add {R}. When you do, this creature deals 1 damage to each opponent.

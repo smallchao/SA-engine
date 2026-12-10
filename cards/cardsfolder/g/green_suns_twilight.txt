@@ -4,8 +4,8 @@ Types:Sorcery
 A:SP$ Branch | BranchConditionSVar$ X | BranchConditionSVarCompare$ GE5 | TrueSubAbility$ DBDig5 | FalseSubAbility$ DBDig | SpellDescription$ Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.
 SVar:X:Count$xPaid
 SVar:XPlus1:Count$xPaid/Plus.1
-SVar:DBDig:DB$ DigMultiple | DigNum$ XPlus1 | ChangeValid$ Creature,Land | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition$ -1 | RestRandomOrder$ True | Reveal$ True | Optional$ True
-SVar:DBDig5:DB$ DigMultiple | DigNum$ XPlus1 | ChangeValid$ Creature,Land | DestinationZone$ Hand | DestinationZone2$ Library | LibraryPosition$ -1 | RestRandomOrder$ True | Reveal$ True | Optional$ True | ChangeLater$ True | RememberChanged$ True | SubAbility$ DBPutBF
+SVar:DBDig:DB$ DigMultiple | DigNum$ XPlus1 | ChangeValid$ Creature,Land | DestinationZone$ Hand | DestinationZone2$ Library | RestRandomOrder$ True | Reveal$ True | Optional$ True
+SVar:DBDig5:DB$ DigMultiple | DigNum$ XPlus1 | ChangeValid$ Creature,Land | DestinationZone$ Hand | DestinationZone2$ Library | RestRandomOrder$ True | Reveal$ True | Optional$ True | ChangeLater$ True | RememberChanged$ True | SubAbility$ DBPutBF
 SVar:DBPutBF:DB$ ChangeZone | Origin$ Library | Destination$ Battlefield | ChangeType$ Card.IsRemembered | ChangeNum$ 2 | Optional$ True | SubAbility$ DBToHand
 SVar:DBToHand:DB$ ChangeZoneAll | Origin$ Library | Destination$ Hand | ChangeType$ Card.IsRemembered | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

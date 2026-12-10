@@ -1,7 +1,7 @@
 Name:Turtles Forever
 ManaCost:3 W
 Types:Instant
-A:SP$ ChangeZone | Origin$ Library,Sideboard | Destination$ Exile | ChangeType$ Creature.Legendary+YouOwn | ChangeNum$ 4 | DifferentNames$ True | Imprint$ True | Reveal$ True | SubAbility$ DBChooseOpp | SpellDescription$ Search your library and/or outside the game for exactly four legendary creature cards you own with different names, then reveal those cards. An opponent chooses two of them. Put the chosen cards into your hand and shuffle the rest into your library.
+A:SP$ ChangeZone | Origin$ Library,Sideboard | Destination$ Exile | ChangeType$ Creature.Legendary+YouOwn | ChangeNum$ 4 | DifferentNames$ True | Exactly$ True | Imprint$ True | Reveal$ True | SubAbility$ DBChooseOpp | SpellDescription$ Search your library and/or outside the game for exactly four legendary creature cards you own with different names, then reveal those cards. An opponent chooses two of them. Put the chosen cards into your hand and shuffle the rest into your library.
 SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | RememberChosen$ True | SubAbility$ DBHand
 SVar:DBHand:DB$ ChangeZone | Origin$ Exile | Destination$ Hand | ChangeType$ Card.IsImprinted | ChangeNum$ 2 | Chooser$ Remembered | Mandatory$ True | SubAbility$ DBRest
 SVar:DBRest:DB$ ChangeZoneAll | Origin$ Exile | Destination$ Library | ChangeType$ Card.IsImprinted | Shuffle$ True | SubAbility$ DBCleanup

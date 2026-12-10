@@ -4,6 +4,6 @@ Types:Enchantment
 T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, sacrifice this enchantment and you lose 8 life.
 SVar:TrigSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBLose
 SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 8
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Card.Other+YouOwn | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever another card is put into your graveyard from anywhere, target opponent gains control of this enchantment.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Graveyard | ValidCard$ Card.!token+Other+YouOwn | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever another card is put into your graveyard from anywhere, target opponent gains control of this enchantment.
 SVar:TrigControl:DB$ GainControl | ValidTgts$ Opponent | Defined$ Self | NewController$ Targeted
 Oracle:At the beginning of your end step, sacrifice this enchantment and you lose 8 life.\nWhenever another card is put into your graveyard from anywhere, target opponent gains control of this enchantment.

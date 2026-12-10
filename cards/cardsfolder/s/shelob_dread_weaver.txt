@@ -4,7 +4,7 @@ Types:Legendary Creature Spider Demon
 PT:3/3
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.nonToken+OppCtrl | TriggerZones$ Battlefield | Execute$ TrigExile | TriggerDescription$ Whenever a nontoken creature an opponent controls dies, exile it.
 SVar:TrigExile:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Exile
-A:AB$ PutCounter | Cost$ 2 B ExiledMoveToGrave<1/Creature/creature card exiled with Shelob> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBDraw | SpellDescription$ Put two +1/+1 counters on Shelob. Draw a card.
+A:AB$ PutCounter | Cost$ 2 B ExiledMoveToGrave<1/Creature.ExiledWithSource/creature card exiled with Shelob> | Defined$ Self | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBDraw | SpellDescription$ Put two +1/+1 counters on Shelob. Draw a card.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
 A:AB$ ChangeZone | Cost$ X 1 B | ValidTgts$ Creature.ExiledWithSource+cmcEQX | TgtZone$ Exile | Origin$ Exile | Destination$ Battlefield | Tapped$ True | GainControl$ True | SpellDescription$ Put target creature card with mana value X exiled with Shelob onto the battlefield tapped under your control.
 SVar:X:Count$xPaid

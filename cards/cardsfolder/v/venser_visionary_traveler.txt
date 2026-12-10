@@ -5,8 +5,8 @@ Loyalty:4
 R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Creature.nonToken+YouCtrl+!wasCastFromHand | Destination$ Battlefield | ReplaceWith$ AddCounters | ReplacementResult$ Updated | Description$ Each nontoken creature you control that wasn't cast from your hand enters with two additional +1/+1 counters on it.
 SVar:AddCounters:DB$ PutCounter | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ 2 | ETB$ True
 A:AB$ ChangeZone | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.Other+YouCtrl | TgtPrompt$ Select up to one other target permanent you control | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Exile up to one other target permanent you control. At the beginning of the next end step, return that card to the battlefield under its owner's control.
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBReturn | RememberObjects$ Remembered | SubAbility$ DBCleanup
-SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ End of Turn | Execute$ DBReturn | RememberObjects$ RememberedLKI | SubAbility$ DBCleanup
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Exile | Destination$ Battlefield
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 A:AB$ ChangeZone | Cost$ SubCounter<2/LOYALTY> | Planeswalker$ True | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select up to one target nonland permanent each opponent controls | TargetMin$ 0 | TargetMax$ MaxTargets | TargetsWithDifferentControllers$ True | Origin$ Battlefield | Destination$ Hand | SpellDescription$ For each opponent, return up to one target nonland permanent that player controls to its owner's hand.
 SVar:MaxTargets:PlayerCountOpponents$Amount

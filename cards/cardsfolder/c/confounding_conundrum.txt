@@ -4,6 +4,6 @@ Types:Enchantment
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this enchantment enters, draw a card.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Land.OppCtrl | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE2 | Execute$ TrigBounce | TriggerDescription$ Whenever a land an opponent controls enters, if that player had another land enter the battlefield under their control this turn, they return a land they control to its owner's hand.
-SVar:TrigBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | DefinedPlayer$ TriggeredCardController | Chooser$ TriggeredCardController | ChangeType$ Land.YouCtrl | ChangeNum$ 1 | Mandatory$ True
+SVar:TrigBounce:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Hand | Chooser$ TriggeredCardController | ChangeType$ Land.ControlledBy TriggeredCardController | ChangeNum$ 1 | Mandatory$ True
 SVar:X:Count$ThisTurnEntered_Battlefield_Land.sharesControllerWith TriggeredCard
 Oracle:When this enchantment enters, draw a card.\nWhenever a land an opponent controls enters, if that player had another land enter the battlefield under their control this turn, they return a land they control to its owner's hand.

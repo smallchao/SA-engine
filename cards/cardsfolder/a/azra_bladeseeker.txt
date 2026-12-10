@@ -3,9 +3,6 @@ ManaCost:2 R
 Types:Creature Azra Warrior
 PT:3/2
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEach | TriggerDescription$ When this creature enters, each player on your team may discard a card, then each player who discarded a card this way draws a card.
-SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player.YourTeam | RepeatSubAbility$ DBDiscard | SubAbility$ DBDrawEach
-SVar:DBDiscard:DB$ Discard | Defined$ Remembered | NumCards$ 1 | Mode$ TgtChoose | Optional$ True | RememberDiscarded$ True
-SVar:DBDrawEach:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBDraw | SubAbility$ DBCleanup
-SVar:DBDraw:DB$ Draw | Defined$ RememberedOwner | NumCards$ 1
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player.YourTeam | RepeatSubAbility$ DBDiscardToDraw
+SVar:DBDiscardToDraw:DB$ Draw | Defined$ Player.IsRemembered | UnlessCost$ Discard<1/Card> | UnlessPayer$ Player.IsRemembered | UnlessSwitched$ True
 Oracle:When this creature enters, each player on your team may discard a card, then each player who discarded a card this way draws a card.

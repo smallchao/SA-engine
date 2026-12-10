@@ -2,8 +2,8 @@ Name:Yuna's Whistle
 ManaCost:1 G G
 Types:Instant
 A:SP$ DigUntil | Valid$ Creature | FoundDestination$ Hand | RevealedDestination$ Library | RevealedLibraryPosition$ -1 | RevealRandomOrder$ True | RememberFound$ True | SubAbility$ DBImm | SpellDescription$ Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order. When you reveal a creature card this way, put X +1/+1 counters on target creature you control, where X is the mana value of that card.
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBPutCounter | TriggerDescription$ When you reveal a creature card this way, put X +1/+1 counters on target creature you control, where X is the mana value of that card. | SubAbility$ DBCleanup
-SVar:DBPutCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ X
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ DBPutCounter | TriggerDescription$ When you reveal a creature card this way, put X +1/+1 counters on target creature you control, where X is the mana value of that card.
+SVar:DBPutCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
 SVar:X:Remembered$CardManaCost
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order. When you reveal a creature card this way, put X +1/+1 counters on target creature you control, where X is the mana value of that card.

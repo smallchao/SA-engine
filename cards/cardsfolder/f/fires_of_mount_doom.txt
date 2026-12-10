@@ -5,10 +5,10 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ 2 | SubAbility$ DBDestroy
 SVar:DBDestroy:DB$ Destroy | Defined$ AttachedTo Targeted.Equipment
 A:AB$ Dig | Cost$ 2 R | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect | SpellDescription$ Exile the top card of your library. You may play that card this turn. When you play a card this way, Fires of Mount Doom deals 2 damage to each player.
-SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Triggers$ TrigCast,TrigLand | ForgetOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay | Triggers$ TrigCast,TrigLand | SubAbility$ DBCleanup
 SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play that card this turn.
-SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.IsRemembered | Execute$ DBPlayDmg | TriggerDescription$ When you play a card this way, Fires of Mount Doom deals 2 damage to each player.
-SVar:TrigLand:Mode$ LandPlayed | ValidCard$ Card.IsRemembered | Execute$ DBPlayDmg | TriggerDescription$ When you play a card this way, Fires of Mount Doom deals 2 damage to each player.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.IsRemembered | ValidSA$ Spell.MayPlaySource | OneOff$ True | ValidActivatingPlayer$ You | Execute$ DBPlayDmg | TriggerDescription$ When you play a card this way, Fires of Mount Doom deals 2 damage to each player.
+SVar:TrigLand:Mode$ LandPlayed | ValidCard$ Land.IsRemembered | OneOff$ True | Execute$ DBPlayDmg | Secondary$ True | TriggerDescription$ When you play a card this way, Fires of Mount Doom deals 2 damage to each player.
 SVar:DBPlayDmg:DB$ DealDamage | Defined$ Player | NumDmg$ 2
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:When Fires of Mount Doom enters, it deals 2 damage to target creature an opponent controls. Destroy all Equipment attached to that creature.\n{2}{R}: Exile the top card of your library. You may play that card this turn. When you play a card this way, Fires of Mount Doom deals 2 damage to each player.

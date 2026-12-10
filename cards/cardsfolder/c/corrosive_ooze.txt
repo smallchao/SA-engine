@@ -2,9 +2,11 @@ Name:Corrosive Ooze
 ManaCost:1 G
 Types:Creature Ooze
 PT:2/2
-T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature.equipped | Execute$ TrigDelayBlock | TriggerDescription$ Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.
-SVar:TrigDelayBlock:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy all Equipment attached to that creature.
-T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature.equipped | Execute$ TrigDelayBlocked | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.
-SVar:TrigDelayBlocked:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredBlockerLKICopy | Execute$ DBDestroy | TriggerDescription$ Destroy all Equipment attached to that creature.
-SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Equipment.AttachedTo Card.IsRemembered
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.equipped | ValidBlocker$ Card.Self | Execute$ DelTrigAttacker | TriggerDescription$ Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature.equipped | Execute$ DelTrigBlocker | Secondary$ True | TriggerDescription$ Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.
+SVar:DelTrigAttacker:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredAttackerLKICopy | Execute$ TrigRem | TriggerDescription$ Destroy all Equipment attached to that creature.
+SVar:DelTrigBlocker:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | RememberObjects$ TriggeredBlockerLKICopy | Execute$ TrigRem | TriggerDescription$ Destroy all Equipment attached to that creature.
+SVar:TrigRem:DB$ Pump | RememberObjects$ DelayTriggerRememberedLKI | SubAbility$ TrigDestroy
+SVar:TrigDestroy:DB$ DestroyAll | ValidCards$ Remembered.Equipment+Attached | SpellDescription$ Destroy all Equipment attached to that creature. | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.

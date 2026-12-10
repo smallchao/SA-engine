@@ -6,8 +6,8 @@ K:Flying
 K:Vigilance
 K:Haste
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When Xho Cai enters, the next noncreature spell you cast costs {1} less to cast.
-SVar:TrigEffect:DB$ Effect | StaticAbilities$ STReduce | Duration$ Permanent
-SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.nonCreature | Type$ Spell | Activator$ You | Amount$ 1 | OnlyFirstSpell$ True | EffectZone$ Command
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ STReduce | ForgetOnCast$ Card.nonCreature+YouCtrl | Duration$ Permanent
+SVar:STReduce:Mode$ ReduceCost | ValidCard$ Card.nonCreature | Type$ Spell | Activator$ You | Amount$ 1 | EffectZone$ Command
 T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | CheckSVar$ CastNum | SVarCompare$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigBlink | TriggerDescription$ Flurry — Whenever you cast your second spell each turn, exile up to one target creature you control, then return it to the battlefield under its owner's control.
 SVar:TrigBlink:DB$ ChangeZone | ValidTgts$ Creature.YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
 SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup

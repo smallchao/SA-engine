@@ -2,6 +2,7 @@ Name:Fight or Flight
 ManaCost:3 W
 Types:Enchantment
 T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ Player.Opponent | TriggerZones$ Battlefield | Execute$ TrigPiles | TriggerDescription$ At the beginning of combat on each opponent's turn, separate all creatures that player controls into two piles. Only creatures in the pile of their choice can attack this turn.
-SVar:TrigPiles:DB$ TwoPiles | Defined$ TriggeredPlayer | Separator$ TriggeredPlayer | Chooser$ TriggeredPlayer | Zone$ Battlefield | ValidCards$ Creature.ControlledBy TriggeredPlayer | UnchosenPile$ DBCantAttack
-SVar:DBCantAttack:DB$ Pump | Defined$ Remembered | KW$ HIDDEN CARDNAME can't attack.
+SVar:TrigPiles:DB$ TwoPiles | Defined$ TriggeredPlayer | Separator$ You | Chooser$ TriggeredPlayer | Zone$ Battlefield | ValidCards$ Creature | ChosenPile$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STCantAttack
+SVar:STCantAttack:Mode$ CantAttack | ValidCard$ Creature.!IsRemembered | Description$ Only creatures in the pile of their choice can attack this turn.
 Oracle:At the beginning of combat on each opponent's turn, separate all creatures that player controls into two piles. Only creatures in the pile of their choice can attack this turn.

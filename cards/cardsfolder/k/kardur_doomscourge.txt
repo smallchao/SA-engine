@@ -3,7 +3,9 @@ ManaCost:2 B R
 Types:Legendary Creature Demon Berserker
 PT:4/3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigForce | TriggerDescription$ When Kardur enters, until your next turn, creatures your opponents control attack each combat if able and attack a player other than you if able.
-SVar:TrigForce:DB$ Goad | Defined$ Valid Creature.OppCtrl
+SVar:TrigForce:DB$ Effect | StaticAbilities$ AttackEach,AttackOther | Duration$ UntilYourNextTurn
+SVar:AttackEach:Mode$ MustAttack | ValidCreature$ Creature.OppCtrl | Description$ Creatures your opponents control attack each combat if able and attack a player other than you if able.
+SVar:AttackOther:Mode$ MustAttack | ValidCreature$ Creature.OppCtrl | MustAttack$ Player.Other | Secondary$ True | Description$ Creatures your opponents control attack each combat if able and attack a player other than you if able.
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.attacking | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever an attacking creature dies, each opponent loses 1 life and you gain 1 life.
 SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1

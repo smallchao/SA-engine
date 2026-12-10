@@ -5,8 +5,9 @@ PT:0/0
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBCopy | Optional$ True | Description$ You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.
 SVar:DBCopy:DB$ ChooseCard | Defined$ You | Choices$ Creature | Amount$ 1 | Mandatory$ True | RememberChosen$ True | SubAbility$ DBClone
 SVar:DBClone:DB$ Clone | Defined$ Remembered | AddTypes$ Wall | AddKeywords$ Defender | SubAbility$ DBTrig
-SVar:DBTrig:DB$ ImmediateTrigger | Execute$ TrigTap
-SVar:TrigTap:DB$ Tap | Defined$ Remembered | SubAbility$ DBEffect
-SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RFreeze | Duration$ AsLongAsControl
+SVar:DBTrig:DB$ ImmediateTrigger | RememberObjects$ Remembered | Execute$ TrigTap | SubAbility$ DBCleanup
+SVar:TrigTap:DB$ Tap | Defined$ DelayTriggerRemembered | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ DelayTriggerRemembered | ForgetOnMoved$ Battlefield | ReplacementEffects$ RFreeze | Duration$ AsLongAsControl
 SVar:RFreeze:Event$ Untap | ActiveZones$ Command | ValidCard$ Card.IsRemembered | ValidStepTurnToController$ You | Layer$ CantHappen | Description$ It doesn't untap during its controller's untap step for as long as you control this creature.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.

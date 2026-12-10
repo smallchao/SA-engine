@@ -6,7 +6,8 @@ K:Menace
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ Whenever Sheoldred's Assimilator enters or attacks, exile up to one target card from a graveyard. If a card is exiled this way, you may conjure a duplicate of that card into the top five cards of your library at random.
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigExile | Secondary$ True | TriggerDescription$ Whenever Sheoldred's Assimilator enters or attacks, exile up to one target card from a graveyard. If a card is exiled this way, you may conjure a duplicate of that card into the top five cards of your library at random.
 SVar:TrigExile:DB$ ChangeZone | ValidTgts$ Card | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 1 | Origin$ Graveyard | Destination$ Exile | RememberChanged$ True | SubAbility$ DBConj
-SVar:DBConj:DB$ MakeCard | DefinedName$ Remembered | Zone$ Library | Conjure$ True | Optional$ True | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBConj:DB$ MakeCard | DefinedName$ Remembered | Zone$ Library | LibraryPosition$ Z | Conjure$ True | Optional$ True | ConditionCheckSVar$ C | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:Z:Count$Random.0.4
 SVar:C:Count$RememberedSize
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Menace\nWhenever Sheoldred's Assimilator enters or attacks, exile up to one target card from a graveyard. If a card is exiled this way, you may conjure a duplicate of that card into the top five cards of your library at random.

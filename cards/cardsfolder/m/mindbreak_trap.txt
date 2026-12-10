@@ -1,8 +1,8 @@
 Name:Mindbreak Trap
 ManaCost:2 U U
 Types:Instant Trap
-S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 0 | CheckSVar$ Cast | SVarCompare$ GE3 | Description$ If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.
-SVar:Cast:Count$ThisTurnCast_Card.OppCtrl
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 0 | CheckSVar$ OppCastThisTurn | Description$ If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.
+SVar:OppCastThisTurn:PlayerCountOpponents$ConditionGE3 SpellsCastThisTurn
 A:SP$ ChangeZone | ValidTgts$ Card | TargetType$ Spell | TargetMin$ 0 | TargetMax$ X | TgtPrompt$ Select any number of target spells | Origin$ Stack | Destination$ Exile | SpellDescription$ Exile any number of target spells.
 SVar:X:Count$ValidStack Card
 Oracle:If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.\nExile any number of target spells.

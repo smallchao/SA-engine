@@ -6,7 +6,7 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ c_2_2_a_robot | TokenOwner$ You | TokenTapped$ True
 SVar:X:Count$Valid Permanent.MultiColor+YouCtrl
 K:Station:12
-S:Mode$ Continuous | Affected$ Card.Self | IsPresent$ Card.Self+counters_GE12_CHARGE | AddType$ Creature | AddKeyword$ Flying | Description$ 12+: Flying
-T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.
+S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Card.counters_GE12_CHARGE | AddType$ Creature | AddKeyword$ Flying | AddTrigger$ AttackTrig | Description$ 12+: Flying Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.
+SVar:AttackTrig:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ X
 Oracle:When Infinite Guideline Station enters, create a tapped 2/2 colorless Robot artifact creature token for each multicolored permanent you control.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 12+.)\n12+ | Flying\nWhenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control.

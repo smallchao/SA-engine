@@ -2,8 +2,10 @@ Name:Treefolk Mystic
 ManaCost:3 G
 Types:Creature Treefolk
 PT:2/4
-T:Mode$ Blocks | ValidCard$ Card.Self | ValidBlocked$ Creature | Execute$ TrigDestroyA | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature.
-SVar:TrigDestroyA:DB$ DestroyAll | ValidCards$ Aura.AttachedTo TriggeredAttacker
-T:Mode$ AttackerBlocked | ValidCard$ Card.Self | ValidBlocker$ Creature | Secondary$ True | Execute$ TrigDestroyB | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature.
-SVar:TrigDestroyB:DB$ DestroyAll | ValidCards$ Aura.AttachedTo TriggeredBlocker
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature | ValidBlocker$ Card.Self | Execute$ TrigDestroyBlocked | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature.
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | Secondary$ True | Execute$ TrigDestroyBlocker | TriggerDescription$ Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature.
+SVar:TrigDestroyBlocked:DB$ Pump | Defined$ TriggeredAttacker | RememberObjects$ TriggeredAttacker | SubAbility$ DBDestroy
+SVar:TrigDestroyBlocker:DB$ Pump | Defined$ TriggeredBlocker | RememberObjects$ TriggeredBlocker | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ DestroyAll | ValidCards$ Aura.AttachedTo Card.IsRemembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Whenever this creature blocks or becomes blocked by a creature, destroy all Auras attached to that creature.

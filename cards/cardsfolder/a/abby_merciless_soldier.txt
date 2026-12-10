@@ -5,8 +5,8 @@ PT:4/4
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ TrigToken | TriggerDescription$ When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named Cordyceps Infected equal to the amount of mana spent to cast it.
 SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ b_1_1_fungus_zombie_cordyceps_infected | TokenOwner$ You
 SVar:X:TriggeredCard$CastTotalManaSpent
-R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Description$ Abby enters under the control of an opponent of your choice.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ ChooseOpp | Layer$ Control | Description$ Abby enters under the control of an opponent of your choice.
 SVar:ChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBEnter
-SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Battlefield | GainControl$ ChosenPlayer
+SVar:DBEnter:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ All | Destination$ Battlefield | GainControl$ ChosenPlayer
 K:Partner:Survivors
 Oracle:When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named Cordyceps Infected equal to the amount of mana spent to cast it.\nAbby enters under the control of an opponent of your choice.\nPartner—Survivors (You can have two commanders if both have this ability.)

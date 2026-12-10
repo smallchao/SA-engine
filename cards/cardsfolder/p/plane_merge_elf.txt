@@ -3,7 +3,7 @@ ManaCost:4 G
 Types:Creature Elf Warrior
 PT:3/3
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | OptionalDecider$ You | Execute$ TrigLook | TriggerDescription$ Landship — At the beginning of your upkeep, you may look at the top card of your library. If it's a land, you may reveal it. If you do, create a 1/1 green Elf Warrior creature token.
-SVar:TrigLook:DB$ Dig | DigNum$ 1 | Optional$ True | ChangeValid$ Land | Reveal$ True | DestinationZone$ Library | LibraryPosition$ 0 | RememberChanged$ True | SubAbility$ DBToken
+SVar:TrigLook:DB$ PeekAndReveal | PeekAmount$ 1 | RevealValid$ Land | RevealOptional$ True | RememberRevealed$ True | SubAbility$ DBToken
 SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ g_1_1_elf_warrior | TokenOwner$ You | ConditionCheckSVar$ Found | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:Found:Count$RememberedSize

@@ -4,6 +4,7 @@ Types:Enchantment
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Creature.Legendary+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigFood | TriggerDescription$ Whenever this enchantment or a legendary creature you control enters, create a Food token.
 SVar:TrigFood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_food_sac | TokenOwner$ You
 T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSac | TriggerDescription$ Whenever you attack, you may sacrifice X Foods. When you do, up to X target attacking creatures each get +3/+3 and gain trample and indestructible until end of turn.
-SVar:TrigSac:AB$ Pump | Cost$ Sac<X/Food> | ValidTgts$ Creature.attacking | TargetMin$ 0 | TargetMax$ X | NumAtt$ 3 | NumDef$ 3 | KW$ Trample & Indestructible
+SVar:TrigSac:AB$ ImmediateTrigger | Cost$ Sac<X/Food> | Execute$ DBPump | TriggerDescription$ When you do, up to X target attacking creatures each get +3/+3 and gain trample and indestructible until end of turn.
+SVar:DBPump:DB$ Pump | ValidTgts$ Creature.attacking | TargetMin$ 0 | TargetMax$ X | NumAtt$ 3 | NumDef$ 3 | KW$ Trample & Indestructible
 SVar:X:Count$xPaid
 Oracle:Whenever this enchantment or a legendary creature you control enters, create a Food token.\nWhenever you attack, you may sacrifice X Foods. When you do, up to X target attacking creatures each get +3/+3 and gain trample and indestructible until end of turn.

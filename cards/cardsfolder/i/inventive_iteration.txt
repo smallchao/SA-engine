@@ -3,7 +3,7 @@ ManaCost:3 U
 Types:Enchantment Saga
 K:Chapter:3:DBBounce,DBReturn,DBFlip
 SVar:DBBounce:DB$ ChangeZone | ValidTgts$ Creature,Planeswalker | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Hand | SpellDescription$ Return up to one target creature or planeswalker to its owner's hand.
-SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Artifact.YouOwn | ChangeNum$ 1 | Hidden$ False | RememberChanged$ True | SubAbility$ DBDraw | SpellDescription$ Return an artifact card from your graveyard to your hand. If you can't, draw a card.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ChangeType$ Artifact.YouOwn | ChangeNum$ 1 | Mandatory$ True | Hidden$ False | RememberChanged$ True | SubAbility$ DBDraw | SpellDescription$ Return an artifact card from your graveyard to your hand. If you can't, draw a card.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:DBFlip:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBBack | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
@@ -19,7 +19,7 @@ Colors:blue
 PT:3/3
 K:Flying
 T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigLock | TriggerDescription$ Whenever you cast a spell, your opponents can't cast spells with the same mana value as that spell until your next turn.
-SVar:TrigLock:DB$ Effect | StaticAbilities$ STLock | Duration$ UntilYourNextTurn
+SVar:TrigLock:DB$ Effect | RememberObjects$ TriggeredCard | StaticAbilities$ STLock | Duration$ UntilYourNextTurn
 SVar:STLock:Mode$ CantBeCast | ValidCard$ Card.cmcEQY | Caster$ Opponent | EffectZone$ Command | Description$ Your opponents can't cast spells with the same mana value as that spell until your next turn.
-SVar:Y:TriggeredCard$CardManaCost
+SVar:Y:Remembered$CardManaCostLKI
 Oracle:Flying\nWhenever you cast a spell, your opponents can't cast spells with the same mana value as that spell until your next turn.

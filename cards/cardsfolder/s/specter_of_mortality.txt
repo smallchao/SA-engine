@@ -5,8 +5,8 @@ PT:3/3
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When this creature enters, you may exile one or more creature cards from your graveyard. When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way.
 SVar:TrigExile:DB$ ChangeZone | Hidden$ True | Origin$ Graveyard | Destination$ Exile | ChangeType$ Creature.YouOwn | ChangeNum$ 100 | AnyNumber$ True | Chooser$ You | RememberChanged$ True | SubAbility$ DBImm
-SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | Execute$ DBPump | TriggerDescription$ When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way. | SubAbility$ DBCleanup
+SVar:DBImm:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | RememberObjects$ Remembered | ConditionCompare$ GE1 | Execute$ DBPump | TriggerDescription$ When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way. | SubAbility$ DBCleanup
 SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.Other | NumAtt$ -X | NumDef$ -X
-SVar:X:Remembered$Amount
+SVar:X:TriggerRemembered$Amount
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Flying\nWhen this creature enters, you may exile one or more creature cards from your graveyard. When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way.

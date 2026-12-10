@@ -1,6 +1,7 @@
 Name:Public Execution
 ManaCost:5 B
 Types:Instant
-A:SP$ Destroy | ValidTgts$ Creature.OppCtrl | SubAbility$ DBPump | SpellDescription$ Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.
-SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.Other+ControlledBy TargetedController | NumAtt$ -2 | Duration$ UntilEndOfTurn
+A:SP$ Destroy | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | RememberLKI$ True | AlwaysRemember$ True | SubAbility$ DBPump | SpellDescription$ Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.ControlledBy RememberedController+!IsRemembered | NumAtt$ -2 | Duration$ UntilEndOfTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.

@@ -3,6 +3,6 @@ ManaCost:2 B
 Types:Sorcery
 A:SP$ Effect | StaticAbilities$ STPlay | ReplacementEffects$ RExile | Duration$ EndOfTurn | SpellDescription$ Until end of turn, you may play lands and cast spells from your graveyard. If a card would be put into your graveyard from anywhere this turn, exile that card instead.
 SVar:STPlay:Mode$ Continuous | Affected$ Card.YouOwn | AffectedZone$ Graveyard | MayPlay$ True | EffectZone$ Command | Description$ Until end of turn, you may play lands and cast spells from your graveyard.
-SVar:RExile:Event$ Moved | ValidCard$ Card.YouOwn | Destination$ Graveyard | ReplaceWith$ ExileInstead | Description$ If a card would be put into your graveyard from anywhere this turn, exile that card instead.
+SVar:RExile:Event$ Moved | ValidCard$ Card.!token+YouOwn | Destination$ Graveyard | ReplaceWith$ ExileInstead | Description$ If a card would be put into your graveyard from anywhere this turn, exile that card instead.
 SVar:ExileInstead:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Any | Destination$ Exile
 Oracle:Until end of turn, you may play lands and cast spells from your graveyard.\nIf a card would be put into your graveyard from anywhere this turn, exile that card instead.

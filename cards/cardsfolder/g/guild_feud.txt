@@ -2,8 +2,9 @@ Name:Guild Feud
 ManaCost:5 R
 Types:Enchantment
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDig | TriggerDescription$ At the beginning of your upkeep, target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.
-SVar:TrigDig:DB$ Dig | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | DigNum$ 3 | Reveal$ True | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Battlefield | DestinationZone2$ Graveyard | RememberChanged$ True | SubAbility$ DBDigYou
+SVar:TrigDig:DB$ Dig | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Defined$ Targeted | DigNum$ 3 | Reveal$ True | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Battlefield | DestinationZone2$ Graveyard | Choser$ Targeted | RememberChanged$ True | SubAbility$ DBDigYou
 SVar:DBDigYou:DB$ Dig | Defined$ You | DigNum$ 3 | Reveal$ True | ChangeNum$ 1 | Optional$ True | ChangeValid$ Creature | DestinationZone$ Battlefield | DestinationZone2$ Graveyard | RememberChanged$ True | SubAbility$ DBFight
-SVar:DBFight:DB$ Fight | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBFight:DB$ Fight | Defined$ Remembered | ConditionCheckSVar$ NumFighters | ConditionSVarCompare$ EQ2 | SubAbility$ DBCleanup
+SVar:NumFighters:Remembered$Amount
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:At the beginning of your upkeep, target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.

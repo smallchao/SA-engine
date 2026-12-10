@@ -5,8 +5,9 @@ K:Chapter:3:DBChap1,DBChap2,DBChap3
 SVar:DBChap1:DB$ DestroyAll | ValidCards$ Creature | SpellDescription$ Destroy all creatures.
 SVar:DBChap2:DB$ NameCard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | SubAbility$ DBExile | SpellDescription$ Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.
 SVar:DBExile:DB$ ChangeZone | DefinedPlayer$ Targeted | Chooser$ You | Origin$ Graveyard,Hand,Library | Destination$ Exile | ChangeType$ Card.NamedCard | ChangeNum$ 4 | Mandatory$ False | Shuffle$ True
-SVar:DBChap3:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
-SVar:DBReturn:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True
+SVar:DBChap3:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile this Saga, then return it to the battlefield transformed under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Transformed$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 AlternateMode:DoubleFaced
 Oracle:(As this Saga enters and after your draw step, add a lore counter.)\nI — Destroy all creatures.\nII — Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.
 ALTERNATE
@@ -18,7 +19,8 @@ PT:5/5
 K:Menace
 K:Firebending:3
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigPay | TriggerDescription$ Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.
-SVar:TrigPay:DB$ ImmediateTrigger | UnlessCost$ X | UnlessPayer$ You | UnlessSwitched$ True | Execute$ TrigRean | TriggerDescription$ When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.
-SVar:TrigRean:DB$ ChangeZone | ValidTgts$ Creature.OwnedBy TriggeredTarget | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ 99 | MaxTotalTargetCMC$ X | Origin$ Graveyard | Destination$ Battlefield | GainControl$ You
+SVar:TrigPay:AB$ ImmediateTrigger | Cost$ X | Execute$ TrigRean | TriggerDescription$ When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.
+SVar:TrigRean:DB$ ChangeZone | ValidTgts$ Creature.OwnedBy Spawner>TriggeredTarget | TgtZone$ Graveyard | TargetMin$ 0 | TargetMax$ Y | MaxTotalTargetCMC$ X | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True
 SVar:X:Count$xPaid
+SVar:Y:Count$ValidGraveyard Creature.OwnedBy Spawner>TriggeredTarget
 Oracle:Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts until end of combat.)\nWhenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do, put any number of target creature cards with total mana value X or less from that player's graveyard onto the battlefield under your control.

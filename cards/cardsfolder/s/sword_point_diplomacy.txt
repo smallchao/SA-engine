@@ -1,9 +1,9 @@
 Name:Sword-Point Diplomacy
 ManaCost:2 B
 Types:Sorcery
-A:SP$ PeekAndReveal | Defined$ You | PeekAmount$ 3 | RememberRevealed$ True | SubAbility$ DBRepeat | SpellDescription$ Reveal the top three cards of your library. For each of those cards, put that card into your hand unless any opponent pays 3 life. Then exile the rest.
-SVar:DBRepeat:DB$ RepeatEach | DefinedCards$ Remembered | Zone$ Library | RepeatSubAbility$ DBHand | SubAbility$ DBExile
-SVar:DBHand:DB$ ChangeZone | Defined$ Remembered | Origin$ Library | Destination$ Hand | UnlessCost$ PayLife<3> | UnlessPayer$ Player.Opponent
+A:SP$ PeekAndReveal | Defined$ You | PeekAmount$ 3 | NoPeek$ True | RememberRevealed$ True | SubAbility$ DBRepeat | SpellDescription$ Reveal the top three cards of your library. For each of those cards, put that card into your hand unless any opponent pays 3 life. Then exile the rest.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered | ChooseOrder$ True | Zone$ Library | UseImprinted$ True | RepeatSubAbility$ DBHand | SubAbility$ DBExile
+SVar:DBHand:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Hand | UnlessCost$ PayLife<3> | UnlessPayer$ Player.Opponent | ForgetChanged$ True
 SVar:DBExile:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Exile | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Reveal the top three cards of your library. For each of those cards, put that card into your hand unless any opponent pays 3 life. Then exile the rest.

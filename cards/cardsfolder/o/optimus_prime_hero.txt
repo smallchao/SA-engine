@@ -20,7 +20,7 @@ K:Trample
 T:Mode$ AttackersDeclared | AttackingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigBolster2 | TriggerDescription$ Whenever you attack, bolster 2. The chosen creature gains trample until end of turn. When that creature deals combat damage to a player this turn, convert Optimus Prime.
 SVar:TrigBolster2:DB$ PutCounter | Bolster$ 2 | RememberCountered$ True | SubAbility$ DBTrample
 SVar:DBTrample:DB$ Pump | Defined$ Remembered | KW$ Trample | Duration$ UntilEndOfTurn | SubAbility$ DBDelay
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Player | CombatDamage$ True | ThisTurn$ True | Execute$ DBConvert | SubAbility$ DBCleanup
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ DamageDone | RememberObjects$ Remembered | ValidSource$ Card.IsTriggerRemembered | ValidTarget$ Player | CombatDamage$ True | ThisTurn$ True | Execute$ DBConvert | SubAbility$ DBCleanup
 SVar:DBConvert:DB$ SetState | Defined$ Self | Mode$ Transform
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Living metal (During your turn, this Vehicle is also a creature.)\nTrample\nWhenever you attack, bolster 2. The chosen creature gains trample until end of turn. When that creature deals combat damage to a player this turn, convert Optimus Prime.

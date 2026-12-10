@@ -4,5 +4,6 @@ Types:Sorcery
 K:Kicker:1 G
 A:SP$ ChangeZone | ValidTgts$ Creature.YouOwn | TgtZone$ Graveyard | TgtPrompt$ Select target creature card in your graveyard | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBGain | SpellDescription$ Return target creature card from your graveyard to your hand. You gain 2 life. If this spell was kicked, return another target permanent card from your graveyard to your hand.
 SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBKicked
-SVar:DBKicked:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TargetUnique$ True | TgtZone$ Graveyard | TgtPrompt$ Select another target permanent card in your graveyard | Origin$ Graveyard | Destination$ Hand | Condition$ Kicked
+SVar:DBKicked:DB$ ChangeZone | ValidTgts$ Permanent.YouOwn | TargetUnique$ True | TargetMin$ Y | TargetMax$ Y | TgtZone$ Graveyard | TgtPrompt$ Select another target permanent card in your graveyard | Origin$ Graveyard | Destination$ Hand | Condition$ Kicked
+SVar:Y:Count$Kicked.1.0
 Oracle:Kicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)\nReturn target creature card from your graveyard to your hand. You gain 2 life. If this spell was kicked, return another target permanent card from your graveyard to your hand.

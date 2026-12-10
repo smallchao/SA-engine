@@ -4,7 +4,7 @@ Types:Creature Spirit
 PT:3/3
 K:Haste
 T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.
-SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.Other,Planeswalker.Other,Player | TgtPrompt$ Select any other target | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBEffect
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.Other,Player,Planeswalker.Other,Battle.Other | TgtPrompt$ Select any other target | NumDmg$ X | RememberDamaged$ True | SubAbility$ DBEffect
 SVar:X:TriggerCount$DamageAmount
 SVar:DBEffect:DB$ Effect | Duration$ Permanent | RememberObjects$ Remembered | StaticAbilities$ STNoGain | ConditionDefined$ Remembered | ConditionPresent$ Player | SubAbility$ DBCleanup
 SVar:STNoGain:Mode$ CantGainLife | ValidPlayer$ Player.IsRemembered | EffectZone$ Command | Description$ They can't gain life for the rest of the game.

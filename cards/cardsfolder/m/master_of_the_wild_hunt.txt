@@ -4,11 +4,11 @@ Types:Creature Human Shaman
 PT:3/3
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWolf | TriggerDescription$ At the beginning of your upkeep, create a 2/2 green Wolf creature token.
 SVar:TrigWolf:DB$ Token | TokenAmount$ 1 | TokenScript$ g_2_2_wolf
-A:AB$ TapAll | Cost$ T | ValidCards$ Creature.Wolf+untapped+YouCtrl | RememberTapped$ True | ValidTgts$ Creature | SubAbility$ DBEach | SpellDescription$ Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.
-SVar:DBEach:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBDmg | SubAbility$ DBBack
-SVar:DBDmg:DB$ DealDamage | DamageSource$ Remembered | Defined$ Targeted | NumDmg$ P
-SVar:P:Remembered$CardPower
-SVar:DBBack:DB$ DealDamage | DamageSource$ Targeted | ValidTgts$ Creature.IsRemembered | DividedAsYouChoose$ T | NumDmg$ T | SubAbility$ DBCleanup
-SVar:T:Targeted$CardPower
+A:AB$ TapAll | Cost$ T | ValidCards$ Creature.Wolf+untapped+YouCtrl | RememberTapped$ True | ValidTgts$ Creature | SubAbility$ WildHuntDamage | SpellDescription$ Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.
+SVar:WildHuntDamage:DB$ RepeatEach | RepeatSubAbility$ WolfStrike | UseImprinted$ True | RepeatCards$ Card.IsRemembered | DamageMap$ True | SubAbility$ HuntedDamage
+SVar:WolfStrike:DB$ DealDamage | DamageSource$ Imprinted | NumDmg$ X | Defined$ ParentTarget
+SVar:HuntedDamage:DB$ DealDamage | DamageSource$ ParentTarget | NumDmg$ Y | DividerOnResolution$ ParentTargetedController | Defined$ Remembered | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Imprinted$CardPower
+SVar:Y:Targeted$CardPower
 Oracle:At the beginning of your upkeep, create a 2/2 green Wolf creature token.\n{T}: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves.

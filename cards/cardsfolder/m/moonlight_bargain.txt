@@ -1,9 +1,9 @@
 Name:Moonlight Bargain
 ManaCost:3 B B
 Types:Instant
-A:SP$ Dig | DigNum$ 5 | DestinationZone$ Stack | RememberChanged$ True | SubAbility$ DBRepeat | SpellDescription$ Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand.
-SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Remembered | RepeatSubAbility$ DBGrave | SubAbility$ DBHand
-SVar:DBGrave:DB$ ChangeZone | Defined$ Remembered | Origin$ Stack | Destination$ Graveyard | UnlessCost$ PayLife<2> | UnlessPayer$ You
-SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Stack | Destination$ Hand | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:SP$ PeekAndReveal | PeekAmount$ 5 | NoReveal$ True | RememberPeeked$ True | SubAbility$ DBRepeat | SpellDescription$ Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand.
+SVar:DBRepeat:DB$ RepeatEach | RepeatCards$ Card.IsRemembered | Zone$ Library | UseImprinted$ True | RepeatSubAbility$ DBGrave | SubAbility$ DBHand
+SVar:DBGrave:DB$ ChangeZone | Defined$ Imprinted | Origin$ Library | Destination$ Graveyard | UnlessCost$ PayLife<2> | UnlessPayer$ You | ForgetChanged$ True
+SVar:DBHand:DB$ ChangeZoneAll | ChangeType$ Card.IsRemembered | Origin$ Library | Destination$ Hand | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
 Oracle:Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand.

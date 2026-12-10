@@ -2,13 +2,13 @@ Name:Shaman en-Kor
 ManaCost:1 W
 Types:Creature Kor Cleric Shaman
 PT:1/2
-A:AB$ Effect | Cost$ 0 | ValidTgts$ Creature.YouCtrl | RememberObjects$ Targeted | ReplacementEffects$ RSplit | SpellDescription$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
-SVar:RSplit:Event$ DamageDone | ValidTarget$ Card.OriginalHost | ReplaceWith$ DBSplit | Description$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+A:AB$ Effect | Cost$ 0 | ValidTgts$ Creature.YouCtrl | Duration$ UntilHostLeavesPlayOrEOT | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | ReplacementEffects$ RSplit | SpellDescription$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+SVar:RSplit:Event$ DamageDone | ValidTarget$ Creature.EffectSource | ReplaceWith$ DBSplit | DamageTarget$ Remembered | Description$ The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
 SVar:DBSplit:DB$ ReplaceSplitDamage | DamageTarget$ Remembered | VarName$ 1
-A:AB$ ChooseSource | Cost$ 1 W | Defined$ You | Choices$ Card | RememberChosen$ True | SubAbility$ DBTarget | SpellDescription$ The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.
-SVar:DBTarget:DB$ Effect | ValidTgts$ Creature | RememberObjects$ Remembered | ReplacementEffects$ RRedir | SubAbility$ DBCleanup
-SVar:RRedir:Event$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Targeted | ReplaceWith$ DBRedir | Description$ The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.
-SVar:DBRedir:DB$ ReplaceEffect | VarName$ Affected | VarValue$ OriginalHost | SubAbility$ DBExile
+A:AB$ ChooseSource | Cost$ 1 W | Choices$ Card,Emblem | SubAbility$ DBTarget | SpellDescription$ The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.
+SVar:DBTarget:DB$ Effect | ValidTgts$ Creature | Duration$ UntilHostLeavesPlayOrEOT | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | ReplacementEffects$ RRedir | SubAbility$ DBCleanup | ConditionDefined$ ChosenCard | ConditionPresent$ Card,Emblem | ConditionCompare$ GE1
+SVar:RRedir:Event$ DamageDone | ValidSource$ Card.ChosenCardStrict,Emblem.ChosenCard | ValidTarget$ Creature.IsRemembered | ReplaceWith$ DBRedir | DamageTarget$ EffectSource | Description$ The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.
+SVar:DBRedir:DB$ ReplaceEffect | VarName$ Affected | VarValue$ EffectSource | VarType$ Card | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 Oracle:{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.

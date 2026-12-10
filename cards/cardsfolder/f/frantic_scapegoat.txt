@@ -7,6 +7,7 @@ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.S
 SVar:TrigSuspect:DB$ AlterAttribute | Attributes$ Suspected | Defined$ Self
 T:Mode$ ChangesZoneAll | ValidCards$ Creature.Other+YouCtrl | Destination$ Battlefield | TriggerZones$ Battlefield | IsPresent$ Card.Self+IsSuspected | OptionalDecider$ You | Execute$ TrigMove | TriggerDescription$ Whenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected.
 SVar:TrigMove:DB$ ChooseCard | Defined$ You | Choices$ Card.TriggeredCards | ChoiceZone$ Battlefield | Mandatory$ True | SubAbility$ DBSuspect
-SVar:DBSuspect:DB$ AlterAttribute | Attributes$ Suspected | Defined$ ChosenCard | SubAbility$ DBUnsuspect
-SVar:DBUnsuspect:DB$ AlterAttribute | Attributes$ Suspected | Activate$ False | Defined$ Self
+SVar:DBSuspect:DB$ AlterAttribute | Attributes$ Suspected | Defined$ ChosenCard | RememberAltered$ True | SubAbility$ DBUnsuspect
+SVar:DBUnsuspect:DB$ AlterAttribute | Attributes$ Suspected | Activate$ False | Defined$ Self | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
 Oracle:Haste\nWhen this creature enters, suspect it. (It has menace and can't block.)\nWhenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected.

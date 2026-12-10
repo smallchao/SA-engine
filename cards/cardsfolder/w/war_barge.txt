@@ -1,8 +1,7 @@
 Name:War Barge
 ManaCost:4
 Types:Artifact
-A:AB$ Pump | Cost$ 3 | ValidTgts$ Creature | KW$ Landwalk:Island | RememberTargets$ True | SubAbility$ DBDelay | SpellDescription$ Target creature gains islandwalk until end of turn. When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated.
-SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | ThisTurn$ True | RememberObjects$ Remembered | Execute$ TrigDestroy | SubAbility$ DBCleanup | TriggerDescription$ When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated.
-SVar:TrigDestroy:DB$ Destroy | Defined$ Remembered | NoRegen$ True
-SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Pump | Cost$ 3 | ValidTgts$ Creature | KW$ Landwalk:Island | SubAbility$ DBDelay | SpellDescription$ Target creature gains islandwalk until end of turn. When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | ThisTurn$ True | RememberObjects$ Targeted | Execute$ TrigDestroy | TriggerDescription$ When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated.
+SVar:TrigDestroy:DB$ Destroy | Defined$ DelayTriggerRememberedLKI | NoRegen$ True
 Oracle:{3}: Target creature gains islandwalk until end of turn. When this artifact leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated. (A creature with islandwalk can't be blocked as long as defending player controls an Island.)
