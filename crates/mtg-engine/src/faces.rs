@@ -77,7 +77,7 @@ pub(crate) fn room_shell(def: &Arc<CardDef>) -> Option<Arc<CardDef>> {
     if !is_room(def) {
         return None;
     }
-    if def.keywords.is_empty() && def.activated.is_empty() && def.mana_abilities.is_empty() && def.statics.is_empty() && def.replacements.is_empty() && def.triggers.is_empty() {
+    if def.keywords.is_empty() && def.activated.is_empty() && def.mana_abilities.is_empty() && def.statics.is_empty() && def.replacements.is_empty() && def.triggers.is_empty() && def.seat.untap_other.is_empty() {
         return Some(def.clone());
     }
     let mut d = (**def).clone();
@@ -87,6 +87,7 @@ pub(crate) fn room_shell(def: &Arc<CardDef>) -> Option<Arc<CardDef>> {
     d.statics.clear();
     d.replacements.clear();
     d.triggers.clear();
+    d.seat.untap_other.clear();
     Some(Arc::new(d))
 }
 
@@ -103,6 +104,7 @@ fn room_def(card: &CardDef, unlocked: [bool; 2]) -> Arc<CardDef> {
     d.mana_cost = open.iter().fold(ManaCost::default(), |acc, (_, f)| acc.plus(&f.mana_cost));
     d.colors = vec![];
     d.faces = card.faces.clone();
+    d.seat.untap_other.clear();
     for (i, f) in open {
         for c in &f.colors {
             if !d.colors.contains(c) {
@@ -114,6 +116,7 @@ fn room_def(card: &CardDef, unlocked: [bool; 2]) -> Arc<CardDef> {
         d.mana_abilities.extend(f.mana_abilities.iter().cloned());
         d.statics.extend(f.statics.iter().cloned());
         d.replacements.extend(f.replacements.iter().cloned());
+        d.seat.untap_other.extend(f.seat.untap_other.iter().cloned());
         for t in &f.triggers {
             let mut t = t.clone();
             if let crate::card::TriggerMode::Form(FormTrigger::UnlockDoor { door, .. }) = &mut t.mode {

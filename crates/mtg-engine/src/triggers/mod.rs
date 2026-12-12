@@ -285,9 +285,10 @@ impl Game {
         ctx.more.as_ref().and_then(|m| m.cast_x).unwrap_or(self.obj(source).x)
     }
 
-    /// 「施放咒语」触发的上下文：带上那个咒语付的 X。
+    /// 「施放咒语」触发的上下文：带上那个咒语付的 X 与堆叠编号。
     pub(crate) fn spell_cast_ctx(&self, card: ObjectId, player: PlayerId) -> TriggerCtx {
-        let mut ctx = TriggerCtx { card: Some(card), player: Some(player), ..TriggerCtx::default() };
+        let stack_ref = self.stack.iter().rev().find(|s| s.card == Some(card)).map_or(0, |s| s.ctx.serial);
+        let mut ctx = TriggerCtx { card: Some(card), player: Some(player), stack_ref, ..TriggerCtx::default() };
         ctx.more_mut().cast_x = Some(self.obj(card).x);
         ctx
     }
