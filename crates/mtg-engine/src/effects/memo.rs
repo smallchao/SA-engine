@@ -273,8 +273,14 @@ impl Game {
         let got: Vec<Target> = match &op.what {
             // 记住目标：目标可能刚被这个效果挪走（Felidar Guardian「放逐目标，再放回记住的那张」），按目标位取会被当成失效滤掉：
             // 直接取当初选的目标，顺着换区找到它现在的那个对象（400.7 的例外：同一个效果找得到它挪走的牌）
+            // 开始结算时已经不合法的目标（被给了保护、辟邪……608.2b）不记
             RememberWhat::Objects(crate::card::Who::Slot(i)) => {
-                item.targets.get(*i).map(|ts| ts.iter().map(|t| match *t {
+                let lki = self.resolving.as_ref().filter(|r| r.item.source == item.source && r.item.ctx.serial == item.ctx.serial).and_then(|r| r.lki_targets.as_ref());
+                let picked = match lki {
+                    Some(l) => l.get(*i),
+                    None => item.targets.get(*i),
+                };
+                picked.map(|ts| ts.iter().map(|t| match *t {
                     Target::Object(o) => Target::Object(follow(self, o)),
                     other => other,
                 }).collect()).unwrap_or_default()

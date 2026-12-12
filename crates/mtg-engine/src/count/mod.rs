@@ -19,7 +19,8 @@ impl Game {
             CountExpr::InZones { zones, valid, per } => {
                 let cards: Vec<ObjectId> = self.cards_in_zones(zones).into_iter().filter(|&id| self.card_matches(valid, id, source, you)).collect();
                 match per {
-                    None => cards.len() as i32,
+                    // 只数个数时，筛选里写了牌手的（`Player.You+hasInitiative`）也把符合的牌手数进去
+                    None => cards.len() as i32 + self.count_valid_players(valid, source, you),
                     Some(q) => self.qty(&cards, q, source, you),
                 }
             }

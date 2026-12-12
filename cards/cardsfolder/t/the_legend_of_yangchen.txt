@@ -2,8 +2,8 @@ Name:The Legend of Yangchen
 ManaCost:3 W W
 Types:Enchantment Saga
 K:Chapter:3:DBChap1,DBChap2,DBChap3
-SVar:DBChap1:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | UseImprinted$ True | RepeatSubAbility$ DBChoose | SubAbility$ DBExile | SpellDescription$ Starting with you, each player chooses up to one permanent with mana value 3 or greater from among permanents your opponents control. Exile those permanents.
-SVar:DBChoose:DB$ ChooseCard | Defined$ Imprinted | Choices$ Permanent.OppCtrl+cmcGE3 | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ False | RememberChosen$ True
+SVar:DBChap1:DB$ RepeatEach | RepeatPlayers$ Player | StartingWith$ You | RepeatSubAbility$ DBChoose | SubAbility$ DBExile | SpellDescription$ Starting with you, each player chooses up to one permanent with mana value 3 or greater from among permanents your opponents control. Exile those permanents.
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Permanent.OppCtrl+cmcGE3 | ChoiceZone$ Battlefield | Amount$ 1 | Mandatory$ False | RememberChosen$ True
 SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:DBChap2:DB$ Draw | Defined$ You | ValidTgts$ Opponent | NumCards$ 3 | UnlessCost$ Draw<3/Player.targetedBy> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ You may have target opponent draw three cards. If you do, draw three cards.

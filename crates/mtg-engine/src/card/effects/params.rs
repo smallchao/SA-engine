@@ -147,6 +147,8 @@ pub enum RemWhat {
     LeaveExile,
     /// 换区进了这个区的牌（`RememberMovedToZone$`、刺探的 `RememberMoved$`）
     ChangedTo(Zone),
+    /// 挖掘挑中的那几张（两个去处是同一个区时，`RememberMovedToZone$ 1` 靠去处分不出来）
+    DigChosen,
     /// 找过牌库的牌手（找完会洗牌）
     Searchers,
     /// 重置了的永久物
@@ -1303,7 +1305,9 @@ pub fn prepare(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab_l
                     "1" => crate::card::effects::misc::parse_zone(p.peek("DestinationZone").unwrap_or("Hand"))?,
                     o => return Err(bad(format!("RememberMovedToZone {o}"))),
                 };
-                prep.rem.push(RawRem::What(RemWhat::ChangedTo(zone)));
+                let first = crate::card::effects::misc::parse_zone(p.peek("DestinationZone").unwrap_or("Hand"))?;
+                let second = crate::card::effects::misc::parse_zone(p.peek("DestinationZone2").unwrap_or("Library"))?;
+                prep.rem.push(RawRem::What(if first == second { if z == "1" { RemWhat::DigChosen } else { return Err(bad("RememberMovedToZone 2：两个去处相同".to_string())) } } else { RemWhat::ChangedTo(zone) }));
             }
         }
         "ChangeZone" => {

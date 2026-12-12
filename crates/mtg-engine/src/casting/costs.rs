@@ -1634,7 +1634,7 @@ impl Game {
             let who = run.payers[run.idx];
             let cap = max.map_or(i32::MAX, |a| self.eval_amount(a, item.source, item.controller, item.x, &item.ctx)).max(0);
             // 付得起的最大 X
-            let opts = crate::casting::variable_costs::cost_opts(cost);
+            let opts = self.gate_opts(cost, item.source);
             let mut hi = 0;
             if cost.mana.x == 0 && crate::casting::variable_costs::announces_x(cost) {
                 // X 在别的项里（「移去任意数量的指示物」「放逐任意数量的衍生物」）：最多到付得起的那么多
@@ -1823,7 +1823,7 @@ impl Game {
             }
             // 付
             let on_bf = self.picks_on_battlefield(&cost.parts, &run.picks);
-            let Some(payment) = self.plan_payment_opts(payer, &mana, &on_bf, &crate::casting::variable_costs::cost_opts(cost)) else {
+            let Some(payment) = self.plan_payment_opts(payer, &mana, &on_bf, &self.gate_opts(cost, src)) else {
                 self.note_gate_paid(payer, src, cost, &mana, false);
                 next_payer(self);
                 continue;
@@ -1864,7 +1864,17 @@ impl Game {
     fn gate_affordable(&self, cost: &Cost, payer: PlayerId, src: ObjectId, mana: &ManaCost) -> bool {
         let pickable = cost.parts.iter().filter_map(pick_spec).all(|s| self.pick_affordable(payer, src, &s));
         let simple = Cost { parts: cost.parts.iter().filter(|p| pick_spec(p).is_none()).cloned().collect(), ..cost.clone() };
-        pickable && self.can_pay_parts_ignoring_picks(payer, src, &simple) && self.plan_payment_opts(payer, mana, &[], &crate::casting::variable_costs::cost_opts(cost)).is_some()
+        pickable && self.can_pay_parts_ignoring_picks(payer, src, &simple) && self.plan_payment_opts(payer, mana, &[], &self.gate_opts(cost, src)).is_some()
+    }
+
+    /// 闸门付费的选项：在为结算中施放的咒语付时（`kw.gate_spell`），带上这张牌的召集、即兴、掘穴，并记下是哪个咒语
+    fn gate_opts(&self, cost: &Cost, src: ObjectId) -> PayOpts {
+        let base = crate::casting::variable_costs::cost_opts(cost);
+        if self.kw.gate_spell != Some(src) {
+            return base;
+        }
+        let c = self.chars(src);
+        PayOpts { convoke: c.has(&Keyword::Convoke), improvise: c.has(&Keyword::Improvise), delve: c.has(&Keyword::Delve), spell: Some(src), ..base }
     }
 
     /// 「你可以付 {X}」：X 取 0 时这笔费用付不付得起（X 以外的部分）。

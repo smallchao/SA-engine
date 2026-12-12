@@ -551,7 +551,12 @@ pub fn parse_count(rest: &str, op: Op, qty: &dyn Fn(&str) -> Result<Qty, Unsuppo
         }
     }
     if let Some(v) = rest.strip_prefix("CreaturesAttackedThisTurn ") {
-        return Ok(Some(Cnt::CreaturesAttacked(ValidExpr::parse(v)?)));
+        let valid = ValidExpr::parse(v)?;
+        // 数的是进攻过的生物：只写了牌手（`You`）就一张也对不上，判读不懂
+        if !valid.allows_cards() {
+            return Err(bad());
+        }
+        return Ok(Some(Cnt::CreaturesAttacked(valid)));
     }
     if let Some(v) = rest.strip_prefix("ThisTurnActivated_") {
         return Ok(Some(Cnt::Activated(act_filter(v).ok_or_else(bad)?)));

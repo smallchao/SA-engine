@@ -640,7 +640,11 @@ impl Game {
                         self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![] });
                     }
                     self.track.last_paid.clear();
+                    self.kw.gate_spell = Some(card);
                     let step = if has_x { self.run_gate_x(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? } else { self.run_gate(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? };
+                    if matches!(step, crate::casting::costs::GateStep::Done(_)) {
+                        self.kw.gate_spell = None;
+                    }
                     match step {
                         crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
                         crate::casting::costs::GateStep::Done(false) => {

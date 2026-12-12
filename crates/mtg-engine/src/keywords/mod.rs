@@ -170,6 +170,8 @@ pub struct KwState {
     pub gate: Option<GateRun>,
     /// 正在问「付不付」的那笔费用：(问谁, 来源, 费用)，界面把费用写进问题（[`Game::pay_question_cost`]）
     pub gate_ask: Option<(PlayerId, ObjectId, crate::card::Cost)>,
+    /// 闸门正在为施放这个咒语付费（结算中施放）：付费时认它的召集、即兴、掘穴，以及只能用于这类咒语的法术力
+    pub gate_spell: Option<ObjectId>,
     /// 堆叠上的咒语 → 连结到它上面的牌（「与连结到那个咒语上的牌同名」）
     pub spliced: BTreeMap<ObjectId, Vec<ObjectId>>,
     /// 施放窗口（疯狂、延缓……）：此刻这位牌手可以施放这张牌，或让过放弃

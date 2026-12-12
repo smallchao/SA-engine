@@ -584,6 +584,27 @@ fn head_expr_base(head: &str, cx: Cx, depth: usize) -> Result<CountExpr, Unsuppo
             Some((f, q)) => (f, Some(qty(q)?)),
             None => (filter, None),
         };
+        // 没写区、筛选里用 inZone 指了区的（塔莫耶夫 `Card+inZoneGraveyard`）：到那些区去数；
+        // 没写 inZone 的那几项仍只认战场上的（`Permanent.YouCtrl,Card.YouOwn+inZoneGraveyard`）
+        if zs.is_empty() && filter.contains("inZone") {
+            let alts = crate::card::filter::players_defined::split_alts(filter);
+            let mut zones = Vec::new();
+            let mut rewritten = Vec::new();
+            for a in &alts {
+                let a = a.trim();
+                let named: Vec<Zone> = a.split(['.', '+']).filter_map(|p| p.strip_prefix("inZone")).filter_map(|z| zone_word(z.trim())).collect();
+                if named.is_empty() {
+                    zones.push(Zone::Battlefield);
+                    rewritten.push(if a.contains('.') { format!("{a}+inZoneBattlefield") } else { format!("{a}.inZoneBattlefield") });
+                } else {
+                    zones.extend(named);
+                    rewritten.push(a.to_string());
+                }
+            }
+            let mut seen = Vec::new();
+            zones.retain(|z| if seen.contains(z) { false } else { seen.push(*z); true });
+            return Ok(CountExpr::InZones { zones, valid: ValidExpr::parse(&rewritten.join(","))?, per });
+        }
         return Ok(CountExpr::InZones { zones, valid: ValidExpr::parse(filter)?, per });
     }
     Err(bad())

@@ -519,7 +519,8 @@ impl Game {
                 _ => vec![],
             },
             (TriggerMode::Sacrificed { valid, player }, Event::Sacrificed { card, player: p }) if vm(valid, *card) && pm(player, *p) => {
-                one(TriggerCtx { card: Some(*card), player: Some(*p), ..TriggerCtx::default() })
+                // 献祭后它去的那个新对象（「把那张牌放进战场」认它）
+                one(TriggerCtx { card: Some(*card), new_card: self.obj(*card).moved_to, player: Some(*p), ..TriggerCtx::default() })
             }
             // 循环时这张牌已作为费用弃进坟场：认坟场里的那个新对象（「当你循环此牌时」在坟场里触发）
             (TriggerMode::Cycled { valid, player }, Event::Cycled { player: p, card }) if vm(valid, self.obj(*card).moved_to.unwrap_or(*card)) && pm(player, *p) => {

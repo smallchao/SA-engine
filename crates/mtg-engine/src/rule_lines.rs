@@ -43,12 +43,15 @@ fn align_as_written(oracle: &[String], desc: &str, name: &str) -> Option<usize> 
     if let Some(i) = lines.iter().position(|l| *l == d) {
         return Some(i);
     }
-    if let Some(i) = lines.iter().position(|l| (l.len() >= 12 && d.contains(l.as_str())) || (d.len() >= 12 && l.contains(d.as_str()))) {
-        return Some(i);
-    }
-    // 起动式异能的描述常只写效果（「Scry 2.」），Oracle 那行前面多了费用（「1, {T}: Scry 2.」）：冒号后的效果一样也算
+    // 起动式异能的描述常只写效果（「Scry 2.」），Oracle 那行前面多了费用（「1, {T}: Scry 2.」）：冒号后的效果一样也算。
+    // 先于「互相包含」判：「Tap target creature.」也被「Untap target creature.」包含，后判就对到重置那一行（支配法杖）
     let effect = |l: &str| l.split_once(['：', ':']).map(|(_, e)| norm(e, name));
     if let Some(i) = oracle.iter().position(|l| effect(l).as_deref() == Some(d.as_str())) {
+        return Some(i);
+    }
+    // 按整词包含（两头补空格再比）：「tap target creature」不算在「untap target creature」里
+    let words = |s: &str| format!(" {s} ");
+    if let Some(i) = lines.iter().position(|l| (l.len() >= 12 && words(&d).contains(&words(l))) || (d.len() >= 12 && words(l).contains(&words(&d)))) {
         return Some(i);
     }
     // 费用里也带冒号的（进展天际「{1}, {T}: Sacrifice Horizon of Progress: Draw a card.」）：按最后一个冒号再对一次

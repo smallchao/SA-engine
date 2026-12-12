@@ -880,10 +880,6 @@ pub fn take_extras(p: &mut Params, mode: &str, svars: &BTreeMap<String, String>)
     if mode == "Taps" && p.flag("Teamwork") {
         ext.while_paying = Some(PayingFor::Teamwork);
     }
-    // Forge 的横置触发不看 ValidActivatingPlayer（Tezzeret 的徽记写了也不限制谁横置的）
-    if mode == "Taps" && p.peek("ValidActivatingPlayer") == Some("You") {
-        p.take("ValidActivatingPlayer");
-    }
     if matches!(mode, "DiscardedAll" | "BecomesTargetOnce" | "FacesDilemma") {
         ext.random = p.flag("Random");
     }
@@ -1020,6 +1016,10 @@ pub fn take_extras(p: &mut Params, mode: &str, svars: &BTreeMap<String, String>)
     }
     if matches!(mode, "Drawn" | "Discarded" | "Taps" | "CounterRemoved") {
         ext.player = valid(p, "ValidPlayer")?;
+    }
+    // 「每当你横置……」：横置它的是谁的咒语、异能或费用（宣告进攻自己横置的不算谁横置的）
+    if mode == "Taps" && ext.player.is_none() {
+        ext.player = valid(p, "ValidActivatingPlayer")?;
     }
     if matches!(mode, "DamageDone" | "DamageDoneOnce") {
         if let Some(a) = p.take("DamageAmount") {

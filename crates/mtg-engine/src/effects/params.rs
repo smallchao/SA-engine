@@ -1847,6 +1847,10 @@ impl Game {
                     self.imprint(src, played.iter().map(|&(_, t)| t));
                 }
             }
+            RemWhat::DigChosen => {
+                let got: Vec<Target> = self.dig_chosen.iter().map(|&o| Target::Object(o)).collect();
+                self.remember(src, got);
+            }
             RemWhat::ChangedTo(z) => {
                 let got: Vec<Target> = events.iter().filter_map(|e| if let Event::ZoneChanged { to, to_zone, .. } = e { (to_zone == z).then_some(Target::Object(*to)) } else { None }).collect();
                 self.remember(src, got);
