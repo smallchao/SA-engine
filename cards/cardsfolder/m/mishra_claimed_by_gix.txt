@@ -10,3 +10,19 @@ SVar:MeldPair:Count$Valid Card.attacking+YouCtrl+YouOwn+namedMishra;_Claimed_by_
 SVar:X:Count$Valid Creature.attacking
 AlternateMode:Meld
 Oracle:Whenever you attack, each opponent loses X life and you gain X life, where X is the number of attacking creatures. If Mishra, Claimed by Gix and a creature named Phyrexian Dragon Engine are attacking, and you both own and control them, exile them, then meld them into Mishra, Lost to Phyrexia. It enters tapped and attacking.
+ALTERNATE
+Name:Mishra, Lost to Phyrexia
+ManaCost:no cost
+Types:Legendary Artifact Creature Phyrexian Artificer
+Colors:black,red
+PT:9/9
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigCharm | TriggerDescription$ Whenever Mishra enters or attacks, choose three —
+T:Mode$ Attacks | ValidCard$ Card.Self | Secondary$ True | Execute$ TrigCharm | TriggerDescription$ Whenever Mishra enters or attacks, choose three —
+SVar:TrigCharm:DB$ Charm | Choices$ DBDiscard,DBDamage,DBDestroy,DBPump,DBShrink,DBStones | CharmNum$ 3
+SVar:DBDiscard:DB$ Discard | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumCards$ 2 | Mode$ TgtChoose | SpellDescription$ Target opponent discards two cards.
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 3 | SpellDescription$ Mishra deals 3 damage to any target.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Artifact,Planeswalker | TgtPrompt$ Select target artifact or planeswalker | SpellDescription$ Destroy target artifact or planeswalker.
+SVar:DBPump:DB$ PumpAll | ValidCards$ Creature.YouCtrl | KW$ Menace & Trample | SpellDescription$ Creatures you control gain menace and trample until end of turn.
+SVar:DBShrink:DB$ PumpAll | ValidCards$ Creature.YouDontCtrl | NumAtt$ -1 | NumDef$ -1 | SpellDescription$ Creatures you don't control get -1/-1 until end of turn.
+SVar:DBStones:DB$ Token | TokenAmount$ 2 | TokenScript$ c_a_powerstone_mana | TokenTapped$ True | TokenOwner$ You | SpellDescription$ Create two tapped Powerstone tokens.
+Oracle:Whenever Mishra enters or attacks, choose three —\n• Target opponent discards two cards.\n• Mishra deals 3 damage to any target.\n• Destroy target artifact or planeswalker.\n• Creatures you control gain menace and trample until end of turn.\n• Creatures you don't control get -1/-1 until end of turn.\n• Create two tapped Powerstone tokens.

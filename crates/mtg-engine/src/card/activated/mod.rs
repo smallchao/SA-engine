@@ -67,6 +67,9 @@ pub struct ManaExt {
     /// 起动后要做的整条异能（选牌手、掷骰、掷硬币、除非任一牌手付费……），产多少由它当场定（produce 是 `Special Script`）。
     /// 结果事先不知道（随机、看别人付不付），自动付费不拿它
     pub script: Option<Ability>,
+    /// `then` 最前面几个节点是同一串符号里第一点之后的那几点（「加 {W}{U}{B}{R}{G}」的 {U}{B}{R}{G}）：
+    /// 也是这条异能产的法术力，「产几倍」的替代要一起乘（Game::replace_mana_ability）
+    pub extra_symbols: u32,
 }
 
 /// 第 6 层赋予的异能（「获得……」）。
@@ -254,6 +257,7 @@ pub fn compile_ability_line(line: &str, svars: &BTreeMap<String, String>) -> Res
         if ext.amount.is_some() && !extra.is_empty() {
             return Err(Unsupported(format!("产出数量 {produced}")));
         }
+        ext.extra_symbols = extra.len() as u32;
         let mut then_nodes: Vec<ability::Node> = extra
             .into_iter()
             .map(|m| ability::Node { effect: ability::Effect::AddMana { produce: m, amount: ability::Amount::Fixed(amount as i32), to: None }, condition: ext.produce_if.clone(), optional: false })

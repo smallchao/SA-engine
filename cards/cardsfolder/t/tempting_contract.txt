@@ -3,8 +3,9 @@ ManaCost:4
 Types:Artifact
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigRepeat | TriggerDescription$ At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent who does, you create a Treasure token.
 SVar:TrigRepeat:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatOptionalForEachPlayer$ True | RepeatSubAbility$ DBOpp | SubAbility$ DBYou
-SVar:DBOpp:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Remembered | ImprintCards$ Remembered
-SVar:DBYou:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ X | TokenOwner$ You | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
-SVar:X:Count$ImprintedSize
+SVar:DBOpp:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Remembered | SubAbility$ DBCount
+SVar:DBCount:DB$ StoreSVar | SVar$ Y | Type$ CountSVar | Expression$ Y/Plus.1
+SVar:DBYou:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ Y | TokenOwner$ You | SubAbility$ DBReset
+SVar:DBReset:DB$ StoreSVar | SVar$ Y | Type$ Number | Expression$ 0
+SVar:Y:Number$0
 Oracle:At the beginning of your upkeep, each opponent may create a Treasure token. For each opponent who does, you create a Treasure token.

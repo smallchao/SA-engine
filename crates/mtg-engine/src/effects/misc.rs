@@ -100,6 +100,9 @@ impl Game {
                     if reveal {
                         self.emit(Event::Revealed { player: p, cards: revealable.clone() });
                         self.store_revealed(src, *remember_revealed, &revealable);
+                    } else if let Some(v) = viewer.filter(|_| !peeked.is_empty() && (*no_reveal || revealable.is_empty())) {
+                        // 只看不展示：只给看的人摆出来（诞生仪式先看七张再问牺牲，不摆出来就像是先牺牲后看）
+                        self.emit(Event::LookedAtLibrary { viewer: v, player: p, cards: peeked.clone() });
                     }
                     if *remember_peeked {
                         self.remember(src, peeked.into_iter().map(Target::Object));

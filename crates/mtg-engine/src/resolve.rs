@@ -354,7 +354,8 @@ impl Game {
             Condition::Metalcraft => self.permanents_of(you).into_iter().filter(|&p| self.chars(p).is(crate::card::CardType::Artifact)).count() >= 3,
             Condition::Hellbent => self.player(you).hand.is_empty(),
             Condition::Present { valid, cmp, n } => {
-                let count = self.battlefield.iter().filter(|&&id| !self.tail.entering_now.contains(&id) && !self.tail.entry_peers.contains(&id) && self.card_matches(valid, id, source, you)).count() as i32;
+                let count = self.battlefield.iter().filter(|&&id| !self.tail.entering_now.contains(&id) && !self.tail.entry_peers.contains(&id) && self.card_matches(valid, id, source, you)).count() as i32
+                    + self.count_valid_players(valid, source, you);
                 cmp.test(count, *n)
             }
             Condition::Compare { amount, cmp, n } => cmp.test(self.eval_amount(amount, source, you, x, ctx), *n),

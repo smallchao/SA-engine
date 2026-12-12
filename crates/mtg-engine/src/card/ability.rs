@@ -1150,7 +1150,8 @@ fn take_slot(p: &mut Params, api: &str, svars: &BTreeMap<String, String>) -> Res
         }
         return Ok(None);
     };
-    let mut valid = ValidExpr::parse(&v)?;
+    // 指堆叠上的东西时，开头的 `Activated`／`Triggered` 是异能的种类，不是「触发它的那张牌」
+    let mut valid = if p.peek("TargetType").is_some() { crate::card::filter::defined::stack_valid(&v)? } else { ValidExpr::parse(&v)? };
     // 「那位牌手操控的目标生物」：目标还要由点名的牌手操控（card::seat）
     if let Some(d) = p.take("TargetsWithDefinedController") {
         valid = crate::card::seat::with_controller(valid, &d, None)?;

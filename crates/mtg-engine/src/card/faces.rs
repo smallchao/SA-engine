@@ -675,7 +675,8 @@ pub(crate) fn compile_effect(
                     ManifestFrom::Choose { valid: ValidExpr::parse(&v)?, zone }
                 }
                 (None, None) => ManifestFrom::Top,
-                (Some(d), None) if d == "TopOfLibrary" => ManifestFrom::Top,
+                // 「你显化」（`Defined$ You` 写的是谁来显化）：就是你牌库顶的那张
+                (Some(d), None) if d == "TopOfLibrary" || d == "You" => ManifestFrom::Top,
                 (Some(d), None) => match d.strip_prefix("ValidLibrary Card.TopLibrary+") {
                     // 某位牌手牌库顶的那张
                     Some(rest) => {

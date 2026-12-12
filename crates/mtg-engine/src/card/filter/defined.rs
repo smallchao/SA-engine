@@ -59,7 +59,7 @@ pub fn parse(d: &str, last_slot: Option<usize>) -> Option<Result<Defined, Unsupp
     Some(ValidExpr::parse(&format!("Card.{rest}")).map(|v| Defined::Filtered(Box::new(inner), v)))
 }
 
-fn stack_valid(v: &str) -> Result<ValidExpr, Unsupported> {
+pub(crate) fn stack_valid(v: &str) -> Result<ValidExpr, Unsupported> {
     use crate::card::filter::players_defined::XProp;
     use crate::card::filter::valid::Prop;
     // 开头写异能种类的（`Triggered.OppCtrl`）：「Triggered」在一般筛选里是「触发它的那张牌」，这里先换成 Card 再补上异能种类

@@ -324,7 +324,8 @@ impl Game {
                 }
                 if m.opts.until_host_leaves && self.obj(new).zone == Zone::Exile {
                     let ret = m.opts.return_ability.as_ref().map(|ab| (std::sync::Arc::new((**ab).clone()), item.controller));
-                    self.tail_link(src, new, ret, None);
+                    // 从手里、坟场放逐的，来源离场后回原来的区（610.3c），不是回战场
+                    self.tail_link(src, new, ret, (zone != Zone::Battlefield).then_some(zone));
                 }
                 if let Some(how) = &m.opts.attacking {
                     self.tail_join_attack(new, how, item);

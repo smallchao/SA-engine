@@ -1291,6 +1291,8 @@ impl Game {
                     break;
                 }
                 if let Some(rest) = left_cmc.as_mut() {
+                    // 没写 FoundDestination$ 时按亮出次序搬（mixed），这里也要记进次序，否则一张都不动
+                    seq.push(c);
                     revealed.push(c);
                     *rest -= self.mana_value_of(c) as i32;
                     if *rest <= 0 {

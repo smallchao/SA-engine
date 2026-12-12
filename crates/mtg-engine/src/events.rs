@@ -45,6 +45,8 @@ pub enum Event {
     Revealed { player: PlayerId, cards: Vec<ObjectId> },
     /// 检视某位牌手的手牌（只给 `viewer` 看，不是亮出）：吉塔夏探刺、窥视
     LookedAtHand { viewer: PlayerId, player: PlayerId, cards: Vec<ObjectId> },
+    /// 看了某位牌手牌库顶的几张、没展示：只有看的人知道是什么
+    LookedAtLibrary { viewer: PlayerId, player: PlayerId, cards: Vec<ObjectId> },
     /// 展示秘密做的选择（「展示你选的牌手／类别」这一费用）：选的牌手、类别
     ChoiceRevealed { player: PlayerId, source: ObjectId, chosen_player: Option<PlayerId>, types: Vec<String> },
     /// `heads`：硬币落下的那一面；`call`：掷之前猜的面（Some(true)＝猜正面），不猜的掷硬币为 None（正面当赢）

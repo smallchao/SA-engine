@@ -127,6 +127,18 @@ impl Game {
         })
     }
 
+    /// 在场条件、`Count$Valid` 里写的牌手筛选（`Player.Opponent+HasCardsInGraveyard_Card_GE8`）：数符合的牌手。
+    /// 只认写明是牌手的那几项，牌的那几项照旧数战场
+    pub(crate) fn count_valid_players(&self, v: &ValidExpr, source: ObjectId, you: PlayerId) -> i32 {
+        if !v.alts.iter().any(|a| a.base == Base::Player) {
+            return 0;
+        }
+        self.players
+            .iter()
+            .filter(|pl| !pl.lost && v.alts.iter().any(|a| a.base == Base::Player && a.props.iter().all(|prop| self.player_prop(prop, pl.id, you, Some(source)))))
+            .count() as i32
+    }
+
     fn player_prop(&self, prop: &Prop, p: PlayerId, you: PlayerId, source: Option<ObjectId>) -> bool {
         match prop {
             Prop::You => p == you,
@@ -274,7 +286,7 @@ impl Game {
             Amount::Neg(inner) => -self.eval_amount(inner, source, you, x, ctx),
             Amount::CardsInYourHand => self.player(you).hand.len() as i32,
             Amount::YourLife => self.player(you).life,
-            Amount::CountValid(v) => self.battlefield.iter().filter(|&&id| !self.tail.entering_now.contains(&id) && !self.tail.entry_peers.contains(&id) && self.card_matches(v, id, source, you)).count() as i32,
+            Amount::CountValid(v) => self.battlefield.iter().filter(|&&id| !self.tail.entering_now.contains(&id) && !self.tail.entry_peers.contains(&id) && self.card_matches(v, id, source, you)).count() as i32 + self.count_valid_players(v, source, you),
             Amount::TriggeredAmount => ctx.amount,
             Amount::SourcePower => self.chars(source).power.unwrap_or(0),
             Amount::SourceToughness => self.chars(source).toughness.unwrap_or(0),

@@ -373,6 +373,17 @@ impl Game {
                         }
                         // 饱和乘：好几份翻三倍（Doppelgang 复制一排 Nyxbloom Ancient）连乘会溢出回绕成几十亿；封顶见 mana_abilities_of
                         m.amount = m.amount.saturating_mul(*times);
+                        // 同一串符号里其余几点也是这条异能产的（「加 {W}{U}{B}{R}{G}」）：一起乘
+                        if *times != 1 && m.ext.extra_symbols > 0 {
+                            let k = m.ext.extra_symbols as usize;
+                            if let Some(then) = m.ext.then.as_mut() {
+                                for n in then.nodes.iter_mut().take(k) {
+                                    if let crate::card::ability::Effect::AddMana { amount: crate::card::ability::Amount::Fixed(a), .. } = &mut n.effect {
+                                        *a = a.saturating_mul(*times as i32);
+                                    }
+                                }
+                            }
+                        }
                     }
                     ReplAction::ManaSwap(s) => {
                         // 「选过的颜色」是这个替代效果的来源选的；还没选就不换
