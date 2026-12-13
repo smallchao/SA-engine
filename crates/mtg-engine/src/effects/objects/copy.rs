@@ -283,6 +283,18 @@ impl Game {
         // 「别的效果允许从这个区施放」只是施放许可、不是费用，不抄
         let alt = self.obj(original).ext.alt.filter(|a| *a != crate::decision::AltCast::Permitted);
         self.obj_mut(id).ext.alt = alt;
+        // 707.10：付过的附加费用同样照抄，加码、协力、子嗣、多重增幅的次数、赠礼许给了谁、用生命付的菲瑞克西亚符号。
+        // （恳求魔镜加码又付催命：复制品也算加码过。）花掉的法术力不抄：没有为复制品花过法术力，日光、递增按 0 算
+        let (kw_paid, optional_paid, times, gift_to, phyrexian_life) = {
+            let e = &self.obj(original).ext;
+            (e.kw_paid, e.optional_paid, e.times, e.gift_to, e.phyrexian_life)
+        };
+        let e = &mut self.obj_mut(id).ext;
+        e.kw_paid = kw_paid;
+        e.optional_paid = optional_paid;
+        e.times = times;
+        e.gift_to = gift_to;
+        e.phyrexian_life = phyrexian_life;
         // 707.10：复制品照抄施放时付的费用，「被牺牲的生物的力量」（甩击）、弃掉的牌，都按原咒语付费用时用的那些
         if let Some((sac, dis)) = self.memory(original).map(|m| (m.paid_sacrificed.clone(), m.paid_discarded.clone())) {
             if !sac.is_empty() || !dis.is_empty() {

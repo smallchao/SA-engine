@@ -1108,6 +1108,26 @@ impl Game {
         (add.len() > 1).then(|| add.get(choices.additional).cloned()).flatten()
     }
 
+    /// 这个施放动作选了付哪几笔有名字的可选费用（关键字英文名；卡面自己写的可选费用没有名字，给 None）。界面写选项用。
+    pub fn paid_optional_names(&self, a: &Action) -> Vec<Option<&'static str>> {
+        use crate::keywords::cast::OptKind;
+        let Action::Cast { card, choices } = a else { return vec![] };
+        let opts = self.optional_costs(*card);
+        let name = |k: &OptKind| match k {
+            OptKind::Buyback => Some("Buyback"),
+            OptKind::Entwine => Some("Entwine"),
+            OptKind::Offspring => Some("Offspring"),
+            OptKind::Bargain => Some("Bargain"),
+            OptKind::Casualty => Some("Casualty"),
+            OptKind::Gift => Some("Gift"),
+            OptKind::Conspire => Some("Conspire"),
+            OptKind::Teamwork => Some("Teamwork"),
+            OptKind::Kicker2 => Some("Kicker"),
+            OptKind::Optional | OptKind::FlashCost | OptKind::CostMod(_) => None,
+        };
+        choices.optional_costs.iter().map(|&i| opts.get(i).and_then(|(k, _)| name(k))).collect()
+    }
+
     /// 各挑牌项的几种挑法（每项最多 8 种，总数最多 16 种；真人点牌列全时每项 64、总数 256），用于列合法动作。
     pub(crate) fn enumerate_picks(&self, player: PlayerId, source: ObjectId, parts: &[CostPart]) -> Vec<Vec<Vec<ObjectId>>> {
         self.enumerate_picks_x(player, source, parts, None)
