@@ -48,7 +48,7 @@ pub fn trigger_wants(name: &str, p: &Params) -> bool {
     match name {
         "Always" | "Scry" | "Surveil" | "AttackersDeclaredOneTarget" | "BecomeMonstrous" | "CounterRemoved" | "Attached" | "Shuffled" | "Countered" | "TokenCreated" | "ChangesController" | "LosesGame" => true,
         "Attacks" => p.peek("Alone").is_some() || p.peek("Attacked").is_some(),
-        "AttackersDeclared" => p.peek("ValidAttackers").is_some() || p.peek("AttackedTarget").is_some(),
+        "AttackersDeclared" => p.peek("ValidAttackers").is_some() || p.peek("AttackedTarget").is_some() || p.peek("ValidAttackersAmount").is_some(),
         "AttackerBlocked" => p.peek("ValidBlocker").is_some(),
         _ => false,
     }

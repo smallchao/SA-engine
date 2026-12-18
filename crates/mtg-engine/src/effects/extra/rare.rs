@@ -85,7 +85,7 @@ impl Game {
         if !matches!(to_zone, Zone::Graveyard | Zone::Exile) {
             return;
         }
-        let back = Node { effect: Effect::Move { who: Who::Defined(Defined::Itself), to: Zone::Battlefield, tapped: true, bottom: false, shuffle: false }, condition: None, optional: false };
+        let back = Node { effect: Effect::Move { who: Who::Defined(Defined::Itself), origin: None, to: Zone::Battlefield, tapped: true, bottom: false, shuffle: false }, condition: None, optional: false };
         let ability = Ability { slots: vec![], nodes: vec![back], modes: None };
         self.pending_triggers.push(PendingTrigger { source: to, controller, ability: Arc::new(ability), optional: false, ctx: TriggerCtx { card: Some(to), ..TriggerCtx::default() } });
     }

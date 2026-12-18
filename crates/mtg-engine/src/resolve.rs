@@ -261,6 +261,7 @@ impl Game {
         if self.mid_inline() {
             return;
         }
+        self.tail.peek_subjects.clear();
         let item = r.item;
         if let Some(ti) = item.ctx.more.as_ref().and_then(|m| m.trigger_index) {
             if done {
@@ -836,9 +837,14 @@ impl Game {
                     self.destroy(id);
                 }
             }
-            Effect::Move { who, to, tapped, bottom, shuffle } => {
+            Effect::Move { who, origin, to, tapped, bottom, shuffle } => {
                 let mut shuffled = Vec::new();
-                for id in self.who_to_move(who, item, None) {
+                for id in self.who_to_move(who, item, origin.as_deref()) {
+                    if let Some(orig) = origin.as_deref() {
+                        if !orig.contains(&self.obj(id).zone) {
+                            continue;
+                        }
+                    }
                     let owner = self.obj(id).owner;
                     let controller = if *to == Zone::Battlefield { Some(self.fx.enter_controller.unwrap_or(owner)) } else { None };
                     if let Some(new) = self.move_object(id, *to, MoveOpts { tapped: *tapped, bottom: *bottom, controller, ..MoveOpts::default() }) {

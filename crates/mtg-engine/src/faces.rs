@@ -1090,7 +1090,15 @@ impl Game {
             let cards: Vec<ObjectId> = match &m.from {
                 ManifestFrom::Top => self.player(p).library.iter().rev().take(n).copied().collect(),
                 ManifestFrom::TopOf(w) => self.who_players(w, item).into_iter().filter_map(|q| self.player(q).library.last().copied()).take(1).collect(),
-                ManifestFrom::Cards(w) => self.who_objects(w, item).into_iter().filter(|&c| !matches!(self.obj(c).zone, Zone::Battlefield | Zone::Gone | Zone::Stack)).collect(),
+                ManifestFrom::Cards(w) => {
+                    let objs: Vec<ObjectId> = self.who_objects(w, item).into_iter().filter(|&c| !matches!(self.obj(c).zone, Zone::Battlefield | Zone::Gone | Zone::Stack)).collect();
+                    if !objs.is_empty() {
+                        objs
+                    } else {
+                        // 兼容脚本把 Defined$ 写成牌手（如 TriggeredTarget）的写法：改取该牌手牌库顶 N 张
+                        self.who_players(w, item).into_iter().flat_map(|q| self.player(q).library.iter().rev().take(n).copied().collect::<Vec<_>>()).collect()
+                    }
+                }
                 ManifestFrom::Choose { valid, zone } => {
                     let pool: Vec<ObjectId> = match zone {
                         Zone::Hand => self.player(p).hand.clone(),

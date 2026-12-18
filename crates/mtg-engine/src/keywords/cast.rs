@@ -527,7 +527,7 @@ impl Game {
         // 宣告了多付的法术力（合唱团，crate::casting::announce）
         mana.generic += Game::extra_mana_paid(&self.spell_announce(player, card, choices), &choices.announced);
         // 数量待定的费用项（`PayLife<X>`、`Sac<X/…>`）：X 由施放者宣告，按它落成具体数量
-        let has_x = has_x || crate::casting::variable_costs::announces_x(&Cost { parts: parts.clone(), ..Cost::default() });
+        let mut has_x = has_x || crate::casting::variable_costs::announces_x(&Cost { parts: parts.clone(), ..Cost::default() });
         let x_picks = parts
             .iter()
             // 只认「挑 X 张」：放 X 个指示物这类（衰萎，`More` 项）挑的是一个对象、X 是数量，不按挑得出的牌数封顶
@@ -559,6 +559,14 @@ impl Game {
         let _permit = self.cast_permit_host(player, card, choices).map(|host| crate::track::CastPermitGuard::enter(card, host));
         // 费用改变（601.2f）：加费、减费、另加费用，全在 crate::casting::cost_change；亲和与关键字减费在下面
         let mut delta = self.spell_cost_changes(player, card, choices, &def, &mut mana, &mut parts);
+        // 加费静态能力（如 S:Mode$ RaiseCost | Cost$ PayLife<X>）可能带出数量待定的 X 项：
+        // 补记 has_x 并按宣告的 choices.x 落定具体数量，避免 AI 估值与付费阶段看不到 X 生命费用
+        if crate::casting::variable_costs::announces_x(&Cost { parts: parts.clone(), ..Cost::default() }) {
+            has_x = true;
+            let concrete = self.concrete_cost(&Cost { mana: mana.clone(), parts, ..Cost::default() }, card, player, choices.x, &ctx);
+            mana = concrete.mana;
+            parts = concrete.parts;
+        }
         // 作为咒语获得的关键字（「你施放的神器咒语有召集」，效果长尾 crate::effects::extra）
         let granted = self.tail_spell_keywords(card, player);
         for k in self.chars(card).keywords.iter().chain(granted.iter()) {
@@ -1143,6 +1151,15 @@ impl Game {
         hi.max(mv_sum).min(crate::casting::announce::X_MAX)
     }
 
+    /// 这组费用能不能付得起（有菲瑞克西亚符号时，付生命也算）。
+    fn plan_any_phyrexian(&self, player: PlayerId, card: ObjectId, cc: &CastCost) -> bool {
+        let phy = cc.mana.shards.iter().filter(|s| s.is_phyrexian()).count() as u32;
+        (cc.opts.phyrexian_life..=phy).any(|life| {
+            let opts = if life == cc.opts.phyrexian_life { cc.opts.clone() } else { PayOpts { phyrexian_life: life, ..cc.opts.clone() } };
+            self.plan_payment_opts(player, &cc.mana, &[card], &opts).is_some()
+        })
+    }
+
     /// 从小往大的头 `n` 个付得起、又许可的 X。X 越大越难付，付不起就停；「牺牲 X 个、每个减费」不单调，照 [`Self::affordable_xs`]。
     #[allow(clippy::too_many_arguments)]
     fn first_affordable_xs(&self, player: PlayerId, card: ObjectId, base: &Choices, target_view: &Game, ab: &crate::card::Ability, whole: &crate::card::Ability, n: usize) -> Vec<u32> {
@@ -1152,7 +1169,7 @@ impl Game {
         }
         let mut out = Vec::new();
         if self.cast_mana_ignores_x(player, card, base) {
-            if self.plan_payment_opts(player, &cc0.mana, &[card], &cc0.opts).is_none() {
+            if !self.plan_any_phyrexian(player, card, &cc0) {
                 return out;
             }
             let (x_max, _) = self.x_limits(whole, card, player);
@@ -1183,7 +1200,7 @@ impl Game {
         for x in 0..=crate::casting::announce::X_MAX {
             let c = Choices { x, ..base.clone() };
             let Ok(cc) = self.cast_cost(player, card, &c) else { break };
-            if self.plan_payment_opts(player, &cc.mana, &[card], &cc.opts).is_none() {
+            if !self.plan_any_phyrexian(player, card, &cc) {
                 break;
             }
             if self.x_allowed(whole, card, player, x) && self.x_parts_payable(player, card, &cc.parts, x) && target_view.x_targets_possible(ab, card, player, x) {
@@ -1219,7 +1236,7 @@ impl Game {
                 .collect()
         };
         let ok = |x: u32| {
-            let pays = |c: &Choices| self.cast_cost(player, card, c).is_ok_and(|cc| self.plan_payment_opts(player, &cc.mana, &[card], &cc.opts).is_some());
+            let pays = |c: &Choices| self.cast_cost(player, card, c).is_ok_and(|cc| self.plan_any_phyrexian(player, card, &cc));
             pays(&Choices { x, ..base.clone() }) || (ab.is_some() && pays(&Choices { x, targets: fullest(x), ..base.clone() }))
         };
         // 「牺牲 X 个，每个减费」（托加、腐臭口毒蛇）：X 越大反而越便宜，不单调。

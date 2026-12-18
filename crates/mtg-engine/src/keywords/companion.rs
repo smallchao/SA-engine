@@ -38,12 +38,15 @@ impl Game {
         self.obj(id).zone == Zone::Command && self.kw.companions.get(&self.obj(id).owner) == Some(&id)
     }
 
-    /// 起始套牌（此刻的牌库）符不符合这张行侣的条件。
+    /// 起始套牌（此刻的牌库，指挥官赛制含命令区指挥官）符不符合这张行侣的条件。
     fn companion_fits(&self, p: PlayerId, companion: ObjectId, rule: &CompanionRule) -> bool {
         let deck = &self.player(p).library;
-        let nonland = || deck.iter().map(|&c| &self.obj(c).def).filter(|d| !d.types.has(CardType::Land));
+        let commanders: Vec<ObjectId> = self.seat.commanders.iter().filter(|&&(o, _)| o == p).map(|&(_, c)| c).collect();
+        let starting_len = deck.len() + commanders.len();
+        let all_cards = || deck.iter().chain(commanders.iter()).copied();
+        let nonland = || all_cards().map(|c| &self.obj(c).def).filter(|d| !d.types.has(CardType::Land));
         match rule {
-            CompanionRule::Each(valid) => deck.iter().all(|&c| self.card_matches(valid, c, companion, p)),
+            CompanionRule::Each(valid) => all_cards().all(|c| self.card_matches(valid, c, companion, p)),
             CompanionRule::UniqueNames => {
                 let mut names: Vec<&str> = nonland().map(|d| d.name.as_str()).collect();
                 let n = names.len();
@@ -51,13 +54,17 @@ impl Game {
                 names.dedup();
                 names.len() == n
             }
-            CompanionRule::UniqueManaSymbols => deck.iter().all(|&c| {
+            CompanionRule::UniqueManaSymbols => all_cards().all(|c| {
                 let d = &self.obj(c).def;
                 !repeats_symbol(&d.mana_cost) && d.faces.iter().all(|f| !repeats_symbol(&f.mana_cost))
             }),
             CompanionRule::SharesCardType => CORE_TYPES.iter().any(|&t| nonland().all(|d| d.types.has(t))),
-            // 指挥官套牌张数是定死的，多不出二十张
-            CompanionRule::DeckSizePlus20 => self.seat.rules.is_none() && deck.len() >= self.kw.min_deck.unwrap_or(60) + 20,
+            // 约力昂：起始套牌张数比赛制最少张数多至少 20 张（普通指挥官受 100 张上限所限凑不够，
+            // 但爱书狂瓦兹等解除上限的指挥官可以带 120+ 张并合法展示约力昂）
+            CompanionRule::DeckSizePlus20 => {
+                let min_deck = self.kw.min_deck.unwrap_or_else(|| if self.seat.rules.is_some() { 100 } else { 60 });
+                starting_len >= min_deck + 20
+            }
         }
     }
 

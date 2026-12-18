@@ -142,8 +142,14 @@ impl Game {
                             if loyalty.map_or(true, |l| a.is_loyalty() == l) {
                                 let mut a = a.clone();
                                 a.once_per_turn |= more.once_per_turn;
-                                c.gained_from.push((a.clone(), src, (o, i)));
-                                c.granted.push(crate::card::activated::Granted::Activated(a));
+                                let g = crate::card::activated::Granted::Activated(a.clone());
+                                // 忠诚异能（每回合只能起动一个）与非「每回合限一次」的起动式异能去重，
+                                // 防止多个龙神尼可波拉斯互相借用时异能列表呈指数膨胀
+                                if (!a.once_per_turn || a.is_loyalty()) && c.granted.contains(&g) {
+                                    continue;
+                                }
+                                c.gained_from.push((a, src, (o, i)));
+                                c.granted.push(g);
                             }
                         }
                         if more.triggers {
@@ -154,7 +160,10 @@ impl Game {
                     }
                     if *mana && (!removed || keep_mana) {
                         for m in &def.mana_abilities {
-                            c.granted.push(crate::card::activated::Granted::Mana(m.clone()));
+                            let g = crate::card::activated::Granted::Mana(m.clone());
+                            if !c.granted.contains(&g) {
+                                c.granted.push(g);
+                            }
                         }
                     }
                     if let Some(ch) = oc {
@@ -170,13 +179,22 @@ impl Game {
                                         }
                                     }
                                     a.once_per_turn |= more.once_per_turn;
-                                    c.granted.push(crate::card::activated::Granted::Activated(a));
+                                    let granted = crate::card::activated::Granted::Activated(a);
+                                    if !c.granted.contains(&granted) {
+                                        c.granted.push(granted);
+                                    }
                                 }
                                 crate::card::activated::Granted::Trigger(t) if more.triggers => {
-                                    c.granted.push(crate::card::activated::Granted::Trigger(t.clone()));
+                                    let granted = crate::card::activated::Granted::Trigger(t.clone());
+                                    if !c.granted.contains(&granted) {
+                                        c.granted.push(granted);
+                                    }
                                 }
                                 crate::card::activated::Granted::Mana(m) if *mana => {
-                                    c.granted.push(crate::card::activated::Granted::Mana(m.clone()));
+                                    let granted = crate::card::activated::Granted::Mana(m.clone());
+                                    if !c.granted.contains(&granted) {
+                                        c.granted.push(granted);
+                                    }
                                 }
                                 _ => {}
                             }

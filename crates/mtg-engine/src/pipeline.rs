@@ -92,6 +92,10 @@ impl Game {
         if let Some(res) = self.attraction_to_junkyard(id, from, to).or_else(|| self.contraption_to_scrapyard(id, from, to)) {
             return Some(res);
         }
+        // 同区移动不是换区（400.7/400.8，仅牌库内重排顶/底除外）：已在放逐区的牌不能再次被放逐并触发 RememberChanged
+        if from == to && to != Zone::Library {
+            return None;
+        }
         // 瞬间、法术牌不能进战场，留在原区（304.4、307.4）。按进场朝上的那一面看：
         // 正面是法术的转化双面牌（幻兽起源）被云移放回，正面朝上回不来，留在放逐区；转化着放回的照常进场
         if to == Zone::Battlefield && matches!(opts.face, crate::faces::EnterAs::Front) && {

@@ -87,15 +87,17 @@ impl Game {
                 for p in players {
                     let peeked: Vec<ObjectId> = self.player(p).library.iter().rev().take(n).copied().collect();
                     let revealable: Vec<ObjectId> = peeked.iter().copied().filter(|&c| reveal_valid.as_ref().map_or(true, |v| self.card_matches(v, c, src, you))).collect();
-                    // 先看后问（掘密师「检视……你可以展示」）：问之前看的人已经认得这几张，界面摆出来再问
+                    // 先看后问（掘密师「检视……你可以展示」、诞生仪式「看牌库顶七张，然后你可以牺牲一个生物」）：
+                    // 问之前看的人已经认得这几张，留到本条异能结算结束，供随后的确认／选牌提问摆出来
                     if let Some(v) = viewer {
                         self.note_seen(v, &peeked);
+                        if !peeked.is_empty() {
+                            self.tail.peek_subjects = peeked.clone();
+                        }
                     }
                     let mut reveal = !*no_reveal && !revealable.is_empty();
                     if reveal && *optional {
-                        self.tail.peek_subjects = peeked.clone();
                         reveal = self.mid_yes(you, src);
-                        self.tail.peek_subjects.clear();
                     }
                     if reveal {
                         self.emit(Event::Revealed { player: p, cards: revealable.clone() });

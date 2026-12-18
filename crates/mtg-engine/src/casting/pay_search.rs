@@ -144,7 +144,7 @@ impl Game {
         if SEARCHING.with(|s| s.get()) {
             return None;
         }
-        if self.mana_upper_bound(player, exclude) + self.alt_payment_upper_bound(player, exclude, opts) < cost.mana_value() {
+        if self.mana_upper_bound(player, exclude) + self.alt_payment_upper_bound(player, exclude, opts) < cost.min_mana(opts.phyrexian_life) {
             return None;
         }
         // 费用要的颜色场上根本产不出（手里的蓝咒语、桌上只有无色和绿）：不用开局面副本去试
@@ -469,25 +469,26 @@ impl Game {
                 taps.extend(g.float_step(player, s, cost));
             }
         }
-        let pays = |k: usize, cost: &ManaCost| Self::activate_after(g, player, &taps[..k], source, index, None, cost, exclude).is_some_and(|(t, _, _)| t.plan_payment_opts(player, cost, exclude, opts).is_some());
+        let pays = |k: usize, cost: &ManaCost, opts: &PayOpts| Self::activate_after(g, player, &taps[..k], source, index, None, cost, exclude).is_some_and(|(t, _, _)| t.plan_payment_opts(player, cost, exclude, opts).is_some());
         // 先看全横进池再翻倍够不够。横进池的越多、翻倍后总数越多：全横了连「同样点数、不挑颜色」都付不出，
         // 少横几个更付不出：不用一个个试（付不起的费用以前每次都把这一排地从一个试到全部，每试一个开一个局面副本）
         if taps.is_empty() {
             return Vec::new();
         }
-        if !pays(taps.len(), cost) {
-            let any_color = ManaCost { generic: cost.mana_value(), ..ManaCost::default() };
-            if !pays(taps.len(), &any_color) {
+        if !pays(taps.len(), cost, opts) {
+            let any_color = ManaCost { generic: cost.min_mana(opts.phyrexian_life), ..ManaCost::default() };
+            let any_opts = PayOpts { phyrexian_life: 0, ..opts.clone() };
+            if !pays(taps.len(), &any_color, &any_opts) {
                 return Vec::new();
             }
             // 点数够、颜色不对（任选颜色的来源全横成了同一色）：少横几个也许行，照旧一个个试
-            return (1..taps.len()).find(|&k| pays(k, cost)).map_or(Vec::new(), |k| taps[..k].to_vec());
+            return (1..taps.len()).find(|&k| pays(k, cost, opts)).map_or(Vec::new(), |k| taps[..k].to_vec());
         }
         // 全横付得起：二分找最少要横几个
         let (mut lo, mut hi) = (1usize, taps.len());
         while lo < hi {
             let mid = (lo + hi) / 2;
-            if pays(mid, cost) {
+            if pays(mid, cost, opts) {
                 hi = mid;
             } else {
                 lo = mid + 1;

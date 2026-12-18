@@ -1,7 +1,8 @@
 Name:Singularity Rupture
 ManaCost:3 U B B
 Types:Sorcery
-A:SP$ DestroyAll | ValidCards$ Creature | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target players | SubAbility$ DBRepeat | SpellDescription$ Destroy all creatures, then any number of target players each mill half their library, rounded down.
+A:SP$ DestroyAll | ValidCards$ Creature | SubAbility$ DBSelectPlayers | SpellDescription$ Destroy all creatures, then any number of target players each mill half their library, rounded down.
+SVar:DBSelectPlayers:DB$ Pump | ValidTgts$ Player | TargetMin$ 0 | TargetMax$ Y | TgtPrompt$ Select any number of target players | SubAbility$ DBRepeat
 SVar:Y:PlayerCountPlayers$Amount
 SVar:DBRepeat:DB$ RepeatEach | RepeatPlayers$ Targeted | RepeatSubAbility$ DBMill
 SVar:DBMill:DB$ Mill | Defined$ Remembered | NumCards$ X

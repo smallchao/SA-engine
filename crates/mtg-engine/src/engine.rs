@@ -391,6 +391,7 @@ impl Game {
                 let _t = mtg_meter::span("推进·接着结算");
                 if self.continue_resolution(None).is_err() {
                     self.resolving = None;
+                    self.tail.peek_subjects.clear();
                 }
                 continue;
             }

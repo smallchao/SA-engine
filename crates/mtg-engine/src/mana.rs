@@ -161,6 +161,29 @@ impl ManaCost {
         self.generic + self.colorless + self.colored.iter().sum::<u32>() + shards + self.snow
     }
 
+    /// 至少要付多少点法术力（算上用生命付的菲瑞克西亚符号；`{2/W}` 按有色付只要 1 点）。
+    pub fn min_mana(&self, phyrexian_life: u32) -> u32 {
+        let paid_by_life = phyrexian_life.min(self.shards.iter().filter(|s| s.is_phyrexian()).count() as u32);
+        self.generic + self.colorless + self.colored.iter().sum::<u32>() + (self.shards.len() as u32 - paid_by_life) + self.snow
+    }
+
+    /// 去掉用生命付掉的那几个菲瑞克西亚符号（剩余要付的法术力）。
+    pub fn without_phyrexian_life(&self, mut phyrexian_life: u32) -> ManaCost {
+        if phyrexian_life == 0 {
+            return self.clone();
+        }
+        let mut c = self.clone();
+        c.shards.retain(|s| {
+            if s.is_phyrexian() && phyrexian_life > 0 {
+                phyrexian_life -= 1;
+                false
+            } else {
+                true
+            }
+        });
+        c
+    }
+
     /// 是不是一个法术力也不用付（混血等符号也算要付）。
     pub fn is_free(&self) -> bool {
         self.generic == 0 && self.colorless == 0 && self.x == 0 && self.snow == 0 && self.shards.is_empty() && self.colored.iter().all(|&n| n == 0)

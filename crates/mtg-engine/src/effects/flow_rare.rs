@@ -1444,9 +1444,9 @@ impl Game {
             }
             let me = crate::card::Who::Defined(crate::card::Defined::Itself);
             let effect = match t.action {
-                EotAction::Exile => crate::card::Effect::Move { who: me, to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
-                EotAction::ReturnToHand => crate::card::Effect::Move { who: me, to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
-                EotAction::ShuffleIntoLibrary => crate::card::Effect::Move { who: me, to: Zone::Library, tapped: false, bottom: false, shuffle: true },
+                EotAction::Exile => crate::card::Effect::Move { who: me, origin: None, to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
+                EotAction::ReturnToHand => crate::card::Effect::Move { who: me, origin: None, to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
+                EotAction::ShuffleIntoLibrary => crate::card::Effect::Move { who: me, origin: None, to: Zone::Library, tapped: false, bottom: false, shuffle: true },
                 EotAction::Destroy => crate::card::Effect::Destroy { who: me },
                 EotAction::Sacrifice => crate::card::Effect::Sacrifice { valid: crate::card::ValidExpr::self_only(), amount: crate::card::Amount::Fixed(1), who: crate::card::Who::Defined(crate::card::Defined::You) },
             };

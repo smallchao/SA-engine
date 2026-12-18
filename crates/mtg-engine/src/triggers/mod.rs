@@ -387,6 +387,7 @@ impl Game {
                     .collect()
             }
             (TriggerMode::SpellCast { valid, activator, .. }, Event::SpellCast { player, card, .. }) => {
+                let _g = crate::track::TriggerMatchPlayerGuard::enter(src, *player);
                 if self.vmatch(valid, *card, src, you) && self.pmatch(activator, *player, you, src) {
                     one(self.spell_cast_ctx(*card, *player))
                 } else {
@@ -395,6 +396,7 @@ impl Game {
             }
             // 「施放或复制」：复制出来的咒语也算（707.10：复制品不是施放的，但 Magecraft 这类明写了复制）
             (TriggerMode::SpellCast { valid, activator, or_copy: true }, Event::SpellCopied { player, card }) => {
+                let _g = crate::track::TriggerMatchPlayerGuard::enter(src, *player);
                 if self.vmatch(valid, *card, src, you) && self.pmatch(activator, *player, you, src) {
                     one(self.spell_cast_ctx(*card, *player))
                 } else {

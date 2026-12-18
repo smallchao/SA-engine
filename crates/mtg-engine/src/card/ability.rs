@@ -283,7 +283,7 @@ pub enum Effect {
     Destroy { who: Who },
     DestroyAll { valid: ValidExpr },
     /// 已知对象换区（回手、放逐、从坟场回战场……）；进牌库的可以洗牌
-    Move { who: Who, to: Zone, tapped: bool, bottom: bool, shuffle: bool },
+    Move { who: Who, origin: Option<Vec<Zone>>, to: Zone, tapped: bool, bottom: bool, shuffle: bool },
     MoveAll { valid: ValidExpr, from: Vec<Zone>, to: Zone },
     /// 从隐藏区找牌（搜牌库）
     /// `reveal`：找到的牌亮给大家（分类循环、搭档等卡面写了「展示」的固定写法）
@@ -703,7 +703,7 @@ fn compile_node(mut p: Params, svars: &BTreeMap<String, String>, ab: &mut Abilit
                 if to == Zone::Battlefield && p.flag("GainControl") {
                     Effect::Obj(Box::new(crate::effects::objects::ObjEffect::MoveUnderYourControl { who: who(&mut p, None)?, tapped }))
                 } else {
-                    Effect::Move { who: who(&mut p, None)?, to, tapped, bottom, shuffle }
+                    Effect::Move { who: who(&mut p, None)?, origin, to, tapped, bottom, shuffle }
                 }
             } else {
                 let from = match origin.as_deref() {

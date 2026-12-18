@@ -369,6 +369,7 @@ impl Game {
         self.pending_triggers.clear();
         self.placing = None;
         self.resolving = None;
+        self.tail.peek_subjects.clear();
         self.awaiting = None;
         self.combat = None;
         // 先跳到写明的回合与步骤：召唤失调按新回合算

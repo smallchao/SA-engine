@@ -2029,7 +2029,7 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
                 list.push(Effect::MoveAll { valid: ValidExpr::parse(&rest.join(","))?, from, to });
             }
             if !with_target.is_empty() {
-                list.push(Effect::Move { who: Who::Slot(i), to, tapped: false, bottom: false, shuffle: false });
+                list.push(Effect::Move { who: Who::Slot(i), origin: None, to, tapped: false, bottom: false, shuffle: false });
             }
             FxpEffect::Seq(list)
         }
@@ -2472,7 +2472,7 @@ pub fn take_act(p: &mut Params, svars: &BTreeMap<String, String>) -> Result<Opti
         Ok(())
     };
     // 夸耀（702.142）：本回合这个生物进攻过才能起动，每回合一次
-    if p.flag("Boast") {
+    if p.flag("Boast") | p.flag("IsBoast") {
         if p.peek("IsPresent").is_some() {
             return Err(bad("夸耀又带 IsPresent"));
         }

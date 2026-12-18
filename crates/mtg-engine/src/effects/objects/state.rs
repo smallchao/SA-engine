@@ -329,7 +329,7 @@ impl Game {
                         }
                     }
                     let effect = match a.action {
-                        AtEot::Exile => Effect::Move { who: Who::Defined(Defined::Itself), to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
+                        AtEot::Exile => Effect::Move { who: Who::Defined(Defined::Itself), origin: None, to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
                         AtEot::Sacrifice => Effect::Sacrifice { valid: ValidExpr::self_only(), amount: Amount::Fixed(1), who: Who::Defined(Defined::You) },
                     };
                     let ability = Ability { slots: vec![], nodes: vec![Node { effect, condition: None, optional: false }], modes: None };

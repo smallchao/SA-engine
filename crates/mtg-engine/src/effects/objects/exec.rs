@@ -290,7 +290,7 @@ impl Game {
             }
             ObjEffect::MoveUnderYourControl { who, tapped } => {
                 let node = crate::card::ability::Node {
-                    effect: crate::card::Effect::Move { who: who.clone(), to: Zone::Battlefield, tapped: *tapped, bottom: false, shuffle: false },
+                    effect: crate::card::Effect::Move { who: who.clone(), origin: None, to: Zone::Battlefield, tapped: *tapped, bottom: false, shuffle: false },
                     condition: None,
                     optional: false,
                 };
@@ -356,6 +356,11 @@ impl Game {
                     def = std::sync::Arc::new(e.apply(&def));
                 }
                 let targets: Vec<ObjectId> = self.who_objects(target, item).into_iter().filter(|&t| self.is_on_battlefield(t) && !(opts.exclude_chosen && t == original)).collect();
+                // 603.2：成为复制品前先把此前同条异能已发生的换区/伤害/弃牌批次发出去，
+                // 避免「把某张牌置入坟场后变成它的复制品」（太初龙后裔 + 裂坟庞巨龙）反过来看到刚刚那次进坟。
+                if !*on_entry && !targets.is_empty() {
+                    self.flush_batches();
+                }
                 let until = self.until_now(*duration, you);
                 for &t in &targets {
                     let mut def = if *gain_this { self.keep_this_ability(t, &def) } else { def.clone() };

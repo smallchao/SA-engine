@@ -46,7 +46,7 @@ impl Game {
                     let hits: Vec<(ObjectId, Target)> = group.into_iter().filter(|(a, d)| vm(va, *a) && tm(attacked, *d)).collect();
                     if !*one_target {
                         let n = hits.len() as i32;
-                        let enough = if va.is_some() { amount.0.test(n, amount.1) } else { !hits.is_empty() };
+                        let enough = amount.0.test(n, amount.1);
                         let remembered = hits.iter().map(|h| Target::Object(h.0)).collect();
                         if enough {
                             out.push(TriggerCtx { player: Some(p), amount: n, target: hits.first().map(|h| h.1), remembered, ..TriggerCtx::default() });

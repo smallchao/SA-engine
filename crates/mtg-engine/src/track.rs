@@ -78,6 +78,29 @@ pub(crate) fn targeting_ability(id: ObjectId) -> Option<bool> {
 }
 
 thread_local! {
+    /// 正在判定触发条件时，事件携带的触发牌手（如 `OwnedBy TriggeredActivator`）：(触发来源, 牌手)。
+    static TRIGGER_MATCH_PLAYER: std::cell::Cell<Option<(ObjectId, PlayerId)>> = const { std::cell::Cell::new(None) };
+}
+
+/// 判定触发条件期间把事件牌手暴露给 `seat_ctx_item`，让 `ValidCard$ Card.!OwnedBy TriggeredActivator`
+/// 这类引用触发者的条件能读到当前事件的施放者，而不是空上下文或堆叠上旧触发的上下文。
+pub(crate) struct TriggerMatchPlayerGuard(Option<(ObjectId, PlayerId)>);
+impl TriggerMatchPlayerGuard {
+    pub(crate) fn enter(source: ObjectId, player: PlayerId) -> TriggerMatchPlayerGuard {
+        TriggerMatchPlayerGuard(TRIGGER_MATCH_PLAYER.with(|c| c.replace(Some((source, player)))))
+    }
+}
+impl Drop for TriggerMatchPlayerGuard {
+    fn drop(&mut self) {
+        TRIGGER_MATCH_PLAYER.with(|c| c.set(self.0));
+    }
+}
+
+pub(crate) fn trigger_match_player(source: ObjectId) -> Option<PlayerId> {
+    TRIGGER_MATCH_PLAYER.with(|c| c.get()).filter(|&(s, _)| s == source).map(|(_, p)| p)
+}
+
+thread_local! {
     /// 正在给这个来源依次选目标（601.2c）：前面的目标位已经选好的目标。
     static CHOOSING: std::cell::RefCell<Option<(ObjectId, Vec<Vec<Target>>)>> = const { std::cell::RefCell::new(None) };
     /// 上面这份有没有被筛选读过（读过＝这个目标位的候选跟着前面的目标变）。

@@ -396,6 +396,20 @@ impl Game {
 
     /// 在筛选条件里解析点名时用的「这一项」：正在结算的、正在放上堆叠的，或来源自己的空白上下文。
     pub(crate) fn seat_ctx_item(&self, source: ObjectId, you: PlayerId) -> StackItem {
+        // 正在判触发条件（如 `ValidCard$ Card.!OwnedBy TriggeredActivator`）：优先使用当前事件的触发牌手
+        if let Some(player) = crate::track::trigger_match_player(source) {
+            return StackItem {
+                card: None,
+                source,
+                controller: you,
+                ability: None,
+                targets: vec![],
+                x: self.obj(source).x,
+                kicked: self.obj(source).kicked,
+                ctx: TriggerCtx { player: Some(player), ..TriggerCtx::default() },
+                optional: false,
+            };
+        }
         // 正在依次选目标（601.2c；施放、起动、给复制品选新目标、换目标）：前面的目标位选好的看得到。
         // 排在最前：同一个来源可能正在结算（连锁闪电复制自己）、或还有上一次起动留在堆叠上
         if let Some(targets) = crate::track::choosing_targets(source) {

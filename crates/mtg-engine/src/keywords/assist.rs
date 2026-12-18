@@ -15,7 +15,38 @@ fn err(s: impl Into<String>) -> EngineError {
 
 impl Game {
     pub(crate) fn has_assist(&self, card: ObjectId) -> bool {
-        self.chars(card).has(&Keyword::Assist)
+        if self.chars(card).has(&Keyword::Assist) {
+            return true;
+        }
+        let player = self.obj(card).controller;
+        if self.tail_spell_keywords(card, player).contains(&Keyword::Assist) {
+            return true;
+        }
+        // 仅在堆叠生效的静态能力（如英勇巅史家悠梦：AffectedZone$ Stack | AddKeyword$ Assist）
+        // 在施放宣告前牌还在手牌/放逐区，也需认出这张牌作为咒语将具有协助
+        for (s, st) in self.stx_statics() {
+            let crate::card::statics::restrictions::StxStatic::InZones { zones, inner } = st else { continue };
+            if !zones.contains(&crate::state::Zone::Stack) {
+                continue;
+            }
+            let crate::card::StaticDef::Continuous { affected, mods, .. } = &inner.def else { continue };
+            if !mods.iter().any(|m| matches!(m, crate::card::Mod::AddKeyword(Keyword::Assist))) {
+                continue;
+            }
+            if !self.static_condition_ok(&inner, s) {
+                continue;
+            }
+            let ctl = self.obj(s).controller;
+            let hit = match (&affected.defined, &affected.valid) {
+                (None, Some(v)) => self.card_matches(v, card, s, ctl),
+                (Some(crate::card::Defined::Itself), v) => card == s && v.as_ref().map_or(true, |v| self.card_matches(v, card, s, ctl)),
+                _ => false,
+            };
+            if hit {
+                return true;
+            }
+        }
+        false
     }
 
     /// 协助的那位牌手最多能付几点通用法术力。

@@ -344,17 +344,22 @@ impl Game {
             PlayFrom::Random { .. } => self.fx.scratch.offered.iter().copied().filter(|&o| self.obj(o).zone == Zone::Exile).collect(),
         };
         let limit = pl.total_mv.as_ref().map(|a| self.amount(a, item).max(0) as u32);
+        let caster = pl.caster.as_ref().and_then(|w| self.first_player(w, item)).unwrap_or(you);
+        // 只有明确允许从游戏外（Zone::Gone）复制召现牌时才放行 Zone::Gone；
+        // 像永生煞神刻法涅这种 PlayFrom::Who 的触发，若牌已换区变成 Zone::Gone（如响应异能施放进坟），不能再选（400.7）
+        let conjured_gone = pl.copy && matches!(&pl.from, PlayFrom::Zone { zones, .. } if zones.contains(&Zone::Gone));
         let mut out: Vec<ObjectId> = Vec::new();
         for c in cards {
             let o = self.obj(c);
-            if (pl.zone_regardless || (pl.copy && o.zone == Zone::Gone) || matches!(o.zone, Zone::Hand | Zone::Graveyard | Zone::Exile | Zone::Library | Zone::Command | Zone::Sideboard))
+            let ways = self.play_ways_for(pl, c, item.source, you, caster);
+            if (pl.zone_regardless || (conjured_gone && o.zone == Zone::Gone) || matches!(o.zone, Zone::Hand | Zone::Graveyard | Zone::Exile | Zone::Library | Zone::Command | Zone::Sideboard))
                 && !self.is_phased_out(c)
-                && (!self.chars(c).is(CardType::Land) || pl.controlled_by.is_some() || (pl.lands && self.may_play_land_now(pl.caster.as_ref().and_then(|w| self.first_player(w, item)).unwrap_or(you), c)))
-                && self.play_face(pl, c, item.source, you).is_some()
-                // 「不能施放」照样管结算中施放（世间导径施放过后「本回合不能再施放咒语」，万知堂也不能再施放）
-                && (self.chars(c).is(CardType::Land) || {
-                    let caster = pl.caster.as_ref().and_then(|w| self.first_player(w, item)).unwrap_or(you);
-                    self.play_ways(pl, c, item.source, you).into_iter().any(|f| !self.cast_forbidden_way(caster, c, &crate::decision::Choices { face: f, ..Default::default() }))
+                && !ways.is_empty()
+                // 「不能施放」照样管结算中施放（世间导径施放过后「本回合不能再施放咒语」，万知堂也不能再施放）；
+                // 逐面判定：市镇历险牌正面是地但背面是历险咒语，只要至少有一面可用就保留
+                && ways.into_iter().any(|f| {
+                    let is_land = f.map_or_else(|| self.chars(c).is(CardType::Land), |i| self.obj(c).card.faces.get(i).is_some_and(|d| d.types.has(CardType::Land)));
+                    is_land || !self.cast_forbidden_way(caster, c, &crate::decision::Choices { face: f, ..Default::default() })
                 })
                 && limit.map_or(true, |l| self.mana_value_of(c) <= l)
                 && !out.contains(&c)
@@ -383,6 +388,10 @@ impl Game {
     /// 「你可以施放那张牌」施放的是那张牌的任一面（712.11b、715.3a）：模态双面牌的背面、冒险、预兆也可以选，
     /// 只要符合条件、不是地（Bring to Light 找到谎言神瓦尔基，可以施放背面提拔）。面朝下施放只有一种。
     fn play_ways(&self, pl: &Play, card: ObjectId, source: ObjectId, you: PlayerId) -> Vec<Option<usize>> {
+        self.play_ways_for(pl, card, source, you, you)
+    }
+
+    fn play_ways_for(&self, pl: &Play, card: ObjectId, source: ObjectId, you: PlayerId, caster: PlayerId) -> Vec<Option<usize>> {
         let zone_valid = match &pl.from {
             PlayFrom::Zone { valid, .. } => Some(valid),
             _ => None,
@@ -392,9 +401,13 @@ impl Game {
         if self.obj(card).card.layout == Layout::Split {
             return self.play_halves(pl, card, source, you).into_iter().map(Some).collect();
         }
+        let can_land = pl.controlled_by.is_some() || (pl.lands && self.may_play_land_now(caster, card));
         let front = |v: &ValidExpr| self.card_matches(v, card, source, you);
         let mut out = Vec::new();
-        if zone_valid.map_or(true, |v| front(v)) && pl.spell.as_ref().map_or(true, |v| front(v)) {
+        if (!self.chars(card).is(CardType::Land) || can_land)
+            && zone_valid.map_or(true, |v| front(v))
+            && pl.spell.as_ref().map_or(true, |v| front(v))
+        {
             out.push(None);
         }
         let o = self.obj(card);
@@ -404,8 +417,9 @@ impl Game {
         let front_ok = !out.is_empty();
         out.extend((0..o.card.faces.len()).filter(|&i| {
             let def = &o.card.faces[i];
-            // 背面是地的照正面施放（地不能施放）；正面也不符合时才退回按那一面判（老样子）
-            (!front_ok || !def.types.has(CardType::Land))
+            let face_is_land = def.types.has(CardType::Land);
+            // 背面是地的照正面施放（地不能施放，除非允许下地且正面不能用）
+            (!face_is_land || (can_land && !front_ok))
                 && zone_valid.map_or(true, |v| self.face_matches(v, def, card, source, you))
                 && pl.spell.as_ref().map_or(true, |v| self.face_matches(v, def, card, source, you))
         })
@@ -533,9 +547,10 @@ impl Game {
             self.progress = 1;
         }
         let you = self.fx.scratch.player.unwrap_or(item.controller);
+        let conjured_gone = pl.copy && matches!(&pl.from, PlayFrom::Zone { zones, .. } if zones.contains(&Zone::Gone));
         while let Some(&card) = self.fx.scratch.objects.first() {
             let o = self.obj(card);
-            if self.is_phased_out(card) || (!pl.zone_regardless && !(pl.copy && o.zone == Zone::Gone) && !matches!(o.zone, Zone::Hand | Zone::Graveyard | Zone::Exile | Zone::Library | Zone::Command | Zone::Sideboard)) {
+            if self.is_phased_out(card) || (!pl.zone_regardless && !(conjured_gone && o.zone == Zone::Gone) && !matches!(o.zone, Zone::Hand | Zone::Graveyard | Zone::Exile | Zone::Library | Zone::Command | Zone::Sideboard)) {
                 self.next_play_card();
                 continue;
             }
@@ -544,7 +559,7 @@ impl Game {
             let face = if let Some(f) = self.fx.scratch.face {
                 f
             } else {
-                let ways = self.play_ways(pl, card, item.source, you);
+                let ways = self.play_ways_for(pl, card, item.source, item.controller, you);
                 let f = match ways.len() {
                     0 if self.obj(card).card.layout == crate::card::Layout::Split => {
                         self.next_play_card();
@@ -571,8 +586,10 @@ impl Game {
             };
             let face_choices = crate::decision::Choices { face, ..Default::default() };
             let def = if face.is_some() { self.cast_def(card, &face_choices) } else { self.obj(card).def.clone() };
-            // 地：照规则下这张地（只在他的回合、还有下地次数时，305.2–305.3），不是施放
-            if self.chars(card).is(CardType::Land) {
+            // 地：照规则下这张地（只在他的回合、还有下地次数时，305.2–305.3），不是施放；
+            // 选了市镇的历险面（face = Some(i)）时看所选那一面，不能因为正面是地就当成下地
+            let playing_land = face.map_or_else(|| self.chars(card).is(CardType::Land), |_| def.types.has(CardType::Land));
+            if playing_land {
                 if self.may_play_land_now(you, card) {
                     self.play_land(you, card, false);
                 }

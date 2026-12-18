@@ -147,6 +147,7 @@ impl Game {
                 self.simul_answers = ordered.into_iter().map(|(p, _, a)| (p, a)).collect();
                 if self.continue_resolution(None).is_err() {
                     self.resolving = None;
+                    self.tail.peek_subjects.clear();
                 }
             }
             BatchKind::CleanupDiscard => {

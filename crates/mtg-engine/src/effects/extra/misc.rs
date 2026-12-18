@@ -275,12 +275,10 @@ impl Game {
         }
     }
 
-    /// 正在问「检视后你可以展示」时，看过的是哪几张；别的问题为空。看不看得到照 `knows` 自己藏。
+    /// 正在结算的这一项里「检视」过的牌（掘密师「检视后你可以展示」、诞生仪式「看牌库顶七张，然后你可以牺牲一个生物」）；
+    /// 结算结束即清。看不看得到照 `knows` 自己藏。
     pub fn peek_subjects(&self) -> &[ObjectId] {
-        match self.pending_raw() {
-            Decision::PickOptions { purpose: Purpose::Optional, .. } => &self.tail.peek_subjects,
-            _ => &[],
-        }
+        if self.resolving.is_some() { &self.tail.peek_subjects } else { &[] }
     }
 
     /// 正在问「你可以把它放到……」（可选的已知对象换区：腐败协定「可以将该牌置于你手上」）时，要动的是哪几张、去哪个区，
