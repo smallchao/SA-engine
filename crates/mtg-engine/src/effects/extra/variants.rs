@@ -1158,9 +1158,9 @@ impl Game {
             }
             let me = Who::Defined(Defined::Itself);
             let effect = match e.action {
-                EotAction::Exile => Effect::Move { who: me, origin: None, to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
-                EotAction::ReturnToHand => Effect::Move { who: me, origin: None, to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
-                EotAction::ShuffleIntoLibrary => Effect::Move { who: me, origin: None, to: Zone::Library, tapped: false, bottom: false, shuffle: true },
+                EotAction::Exile => Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
+                EotAction::ReturnToHand => Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
+                EotAction::ShuffleIntoLibrary => Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Library, tapped: false, bottom: false, shuffle: true },
                 EotAction::Destroy => Effect::Destroy { who: me },
                 EotAction::Sacrifice => Effect::Sacrifice { valid: ValidExpr::self_only(), amount: Amount::Fixed(1), who: Who::Defined(Defined::You) },
             };

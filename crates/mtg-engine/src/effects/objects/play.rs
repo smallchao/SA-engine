@@ -654,7 +654,7 @@ impl Game {
                 if self.fx.scratch.paid.is_none() && (!cost.mana.is_free() || !cost.parts.is_empty()) {
                     // 付费的是施放者：先把闸门的付费者定成他，run_gate 接着跑；费用里有 X 的由他选 X
                     if self.kw.gate.is_none() {
-                        self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![] });
+                        self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![], delve: None });
                     }
                     self.track.last_paid.clear();
                     self.kw.gate_spell = Some(card);
@@ -682,7 +682,7 @@ impl Game {
                 let kick_item = cast_item;
                 let open_gate = |g: &mut Game| {
                     if g.kw.gate.is_none() {
-                        g.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![] });
+                        g.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
                     }
                 };
                 if self.fx.scratch.kicked.is_none() {

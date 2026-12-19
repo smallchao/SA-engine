@@ -957,10 +957,12 @@ impl Game {
                 return Ok(r);
             }
             Flow3::ForgetThen(f) => {
-                if answer.is_none() {
-                    self.memory_mut(src).remembered.clear();
+                let r = self.exec_flow(f, item, answer)?;
+                if matches!(r, NodeResult::Done) {
+                    let chosen: Vec<Target> = self.memory(src).map(|m| m.chosen_cards.iter().copied().map(Target::Object).collect()).unwrap_or_default();
+                    self.memory_mut(src).remembered = chosen;
                 }
-                return self.exec_flow(f, item, answer);
+                return Ok(r);
             }
             Flow3::Dice { roller, sides, amount, modifier, more } => {
                 let Some(p) = self.one_player(roller, item) else { return Ok(NodeResult::Done) };
@@ -1444,9 +1446,9 @@ impl Game {
             }
             let me = crate::card::Who::Defined(crate::card::Defined::Itself);
             let effect = match t.action {
-                EotAction::Exile => crate::card::Effect::Move { who: me, origin: None, to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
-                EotAction::ReturnToHand => crate::card::Effect::Move { who: me, origin: None, to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
-                EotAction::ShuffleIntoLibrary => crate::card::Effect::Move { who: me, origin: None, to: Zone::Library, tapped: false, bottom: false, shuffle: true },
+                EotAction::Exile => crate::card::Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Exile, tapped: false, bottom: false, shuffle: false },
+                EotAction::ReturnToHand => crate::card::Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Hand, tapped: false, bottom: false, shuffle: false },
+                EotAction::ShuffleIntoLibrary => crate::card::Effect::Move { who: me, origin: Some(vec![Zone::Battlefield]), to: Zone::Library, tapped: false, bottom: false, shuffle: true },
                 EotAction::Destroy => crate::card::Effect::Destroy { who: me },
                 EotAction::Sacrifice => crate::card::Effect::Sacrifice { valid: crate::card::ValidExpr::self_only(), amount: crate::card::Amount::Fixed(1), who: crate::card::Who::Defined(crate::card::Defined::You) },
             };

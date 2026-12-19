@@ -115,7 +115,9 @@ impl Game {
     /// 这张牌在这个区的全部施放办法（还没看谁能施放、时机、费用）。
     fn cast_ways_in(&self, player: PlayerId, c: ObjectId, zone: Zone) -> Vec<Choices> {
         let mut out = self.cast_ways(player, c);
-        let split = self.obj(c).card.layout == crate::card::Layout::Split;
+        let layout = self.obj(c).card.layout;
+        let split = layout == crate::card::Layout::Split;
+        let modal = layout == crate::card::Layout::Modal;
         for a in self.alt_casts_from(c, zone) {
             if matches!(a, AltCast::Permitted | AltCast::PermitCost) {
                 // 分体牌没有「整张施放」，只有下面按半列的
@@ -131,6 +133,17 @@ impl Game {
                 }
             } else {
                 out.push(alt_way(a));
+            }
+        }
+        // 712.11b：模态双面牌用替代费用或区外关键字费用（全知全能、逃脱、重溯、谐颂……）施放时，也可以先选背面再套用该替代费用
+        if modal {
+            for f in self.permit_faces(c) {
+                let view = self.cast_view(c, &Choices { face: Some(f), ..Choices::default() });
+                for a in view.alt_casts_from(c, zone) {
+                    if !matches!(a, AltCast::Permitted | AltCast::PermitCost) {
+                        out.push(Choices { face: Some(f), ..alt_way(a) });
+                    }
+                }
             }
         }
         // 许可施放也能选另一面（历险、预兆、模态双面牌背面、分体牌的一半）：许可认不认，按那一面判
@@ -458,11 +471,12 @@ impl Game {
         let (from, base) = match (choices.flashback, choices.alt) {
             (true, None) => (Zone::Graveyard, self.flashback_cost(card).ok_or_else(|| err("这张牌没有返照"))?),
             (false, Some(a)) => {
-                // 许可施放可以选另一面（permit_faces），别的替代费用是正面那张牌自己的
+                // 许可施放可以选另一面（permit_faces），分体牌与模态双面牌套用替代费用时也可先选另一面（709.3a、712.11b）
                 let permit = matches!(a, AltCast::Permitted | AltCast::PermitCost);
+                let multi_face = matches!(self.obj(card).card.layout, crate::card::Layout::Split | crate::card::Layout::Modal);
                 // 施放窗口指定了那一面（攻城战被击败后施放背面，310.11b）
                 let window_face = self.kw.cast_window.as_ref().is_some_and(|w| w.card == card && w.alt == a && w.face.is_some() && w.face == choices.face);
-                if choices.face_down || choices.bestow || (!window_face && choices.face.is_some_and(|f| !permit || !self.permit_faces(card).contains(&f))) {
+                if choices.face_down || choices.bestow || (!window_face && choices.face.is_some_and(|f| !(permit || multi_face) || !self.permit_faces(card).contains(&f))) {
                     return Err(err("替代费用只用于正面施放"));
                 }
                 if permit && choices.face.is_none() && self.obj(card).card.layout == crate::card::Layout::Split {

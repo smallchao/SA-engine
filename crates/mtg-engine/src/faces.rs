@@ -332,6 +332,15 @@ impl Game {
                         }
                     } else {
                         out.push(way(|c| c.flashback = true));
+                        // 712.11b：模态双面牌以返照从坟场施放时也可以选背面
+                        if def.layout == Layout::Modal {
+                            for f in self.permit_faces(card) {
+                                out.push(way(|c| {
+                                    c.flashback = true;
+                                    c.face = Some(f);
+                                }));
+                            }
+                        }
                     }
                 }
                 // 「你可以用它的神授异能从坟场施放它」（crate::statics）

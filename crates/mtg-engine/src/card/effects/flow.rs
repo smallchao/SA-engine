@@ -1727,7 +1727,13 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
                 remember_revealed: p.flag("RememberRevealed"),
                 found_tapped: p.flag("Tapped"),
                 more,
-                who: who(p, "Defined", Some(Defined::You))?,
+                who: match p.take("Defined") {
+                    Some(d) => parse_defined(&d, last_slot)?,
+                    None => match own_slot.filter(|&i| slots[i].valid.is_players_only()) {
+                        Some(i) => Who::Slot(i),
+                        None => Who::Defined(Defined::You),
+                    },
+                },
             };
             FlowEffect::DigUntil(Box::new(spec))
         }

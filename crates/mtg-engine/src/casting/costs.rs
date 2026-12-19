@@ -1647,7 +1647,7 @@ impl Game {
         let mut answer = answer;
         if self.kw.gate.is_none() {
             let payers: Vec<PlayerId> = self.gate_payers(payer, item);
-            self.kw.gate = Some(crate::keywords::GateRun { payers, idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![] });
+            self.kw.gate = Some(crate::keywords::GateRun { payers, idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
         }
         let run = self.kw.gate.clone().expect("闸门在跑");
         if !run.x_chosen && run.idx < run.payers.len() {
@@ -1714,7 +1714,7 @@ impl Game {
         if self.kw.gate.is_none() {
             let payers: Vec<PlayerId> = self.gate_payers(&payer, item);
             let x = x.map_or(item.x as i32, |a| self.eval_amount(a, item.source, item.controller, item.x, &item.ctx)).max(0) as u32;
-            self.kw.gate = Some(crate::keywords::GateRun { payers, idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![] });
+            self.kw.gate = Some(crate::keywords::GateRun { payers, idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![], delve: None });
         }
         loop {
             let run = self.kw.gate.clone().expect("闸门在跑");
@@ -1742,6 +1742,7 @@ impl Game {
                 r.confirmed = false;
                 r.picks.clear();
                 r.partial.clear();
+                r.delve = None;
             };
             if !run.confirmed {
                 // 根本付不起就不问（118.3）
@@ -1841,14 +1842,44 @@ impl Game {
                 self.kw.gate.as_mut().unwrap().picks.push(chosen);
                 continue;
             }
+            // 结算中施放带掘穴的咒语（如深水城逸才盖尔）：先让牌手选择要从坟场放逐几张牌抵扣通用法术力，
+            // 再用剩余费用去规划横地，不再先自动横地再自动掘穴补差额。
+            let opts = self.gate_opts(cost, src);
+            if opts.delve && mana.generic > 0 && run.delve.is_none() {
+                let taken: Vec<ObjectId> = run.picks.iter().flatten().copied().collect();
+                let options: Vec<ObjectId> = self.player(payer).graveyard.iter().copied().filter(|&c| c != src && !taken.contains(&c)).collect();
+                if !options.is_empty() {
+                    let max = (mana.generic as usize).min(options.len());
+                    let on_bf = self.picks_on_battlefield(&cost.parts, &run.picks);
+                    let no_delve = PayOpts { delve: false, ..opts.clone() };
+                    let min = (0..=max)
+                        .find(|&k| self.plan_payment_opts(payer, &mana.reduce_generic(k as u32), &on_bf, &no_delve).is_some())
+                        .unwrap_or(0);
+                    match answer.take() {
+                        Some(Action::PickCards { cards }) => {
+                            if cards.len() < min || cards.len() > max || cards.iter().any(|c| !options.contains(c)) {
+                                return Err(EngineError::Illegal("掘穴放逐的牌选得不对".into()));
+                            }
+                            self.kw.gate.as_mut().unwrap().delve = Some(cards);
+                            continue;
+                        }
+                        Some(a) => return Err(EngineError::Illegal(format!("要选掘穴放逐的牌，不能 {a:?}"))),
+                        None => return Ok(GateStep::Ask(Decision::PickCards { player: payer, source: Some(src), purpose: Purpose::CostExile, options, min, max })),
+                    }
+                }
+            }
             // 付
             let on_bf = self.picks_on_battlefield(&cost.parts, &run.picks);
-            let Some(payment) = self.plan_payment_opts(payer, &mana, &on_bf, &self.gate_opts(cost, src)) else {
+            let delved = run.delve.clone().unwrap_or_default();
+            let pay_mana_cost = if delved.is_empty() { mana.clone() } else { mana.reduce_generic(delved.len() as u32) };
+            let pay_opts = if run.delve.is_some() { PayOpts { delve: false, ..opts } } else { opts };
+            let Some(mut payment) = self.plan_payment_opts(payer, &pay_mana_cost, &on_bf, &pay_opts) else {
                 self.note_gate_paid(payer, src, cost, &mana, false);
                 next_payer(self);
                 continue;
             };
-            self.pay_mana(payer, &mana, &payment);
+            payment.delve.extend(delved);
+            self.pay_mana(payer, &pay_mana_cost, &payment);
             self.cnt_note_gate_mana(&payment);
             self.pay_parts(payer, src, &cost, &run.picks, run.x);
             if cost.parts.iter().any(|p| matches!(p, CostPart::More(crate::card::cost::parts::MorePart::Waterbend(_) | crate::card::cost::parts::MorePart::Waterbent(_)))) {

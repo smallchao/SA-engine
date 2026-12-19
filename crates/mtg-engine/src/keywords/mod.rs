@@ -333,4 +333,6 @@ pub struct GateRun {
     pub x_chosen: bool,
     /// 搜集证据挑了一部分、法术力值还不够：先记下，接着问剩下的
     pub partial: Vec<ObjectId>,
+    /// 结算中施放带掘穴的咒语时，牌手手动挑出来抵扣通用法术力的坟场牌
+    pub delve: Option<Vec<ObjectId>>,
 }
