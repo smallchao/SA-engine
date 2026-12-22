@@ -101,6 +101,26 @@ pub(crate) fn parse_goals(text: &str, out: &mut Vec<SpendGoal>) {
     if text.contains("$Converge") {
         push(out, SpendGoal::Distinct);
     }
+    each_spent(text, out);
+}
+
+/// `SVar:XU:Count$EachSpentToCast.U` 加 `CheckSVar$ XU | SVarCompare$ GE2`：蓝色至少两点。「每支付过两点」（HalfDown、
+/// DivideEvenlyDown.2）也按两点算；没写比较的、写「一点没花就……」（EQ0）的按一点算。
+fn each_spent(text: &str, out: &mut Vec<SpendGoal>) {
+    for line in text.lines() {
+        let Some((head, body)) = line.split_once("EachSpentToCast.") else { continue };
+        let word: String = body.chars().take_while(|c| c.is_ascii_alphabetic()).collect();
+        let Some(color) = color_word(&word) else { continue };
+        let name = head.strip_prefix("SVar:").and_then(|h| h.split(':').next()).unwrap_or("");
+        let compared = text.lines().filter(|l| l.split('|').any(|p| p.trim().rsplit_once("CheckSVar$").is_some_and(|(_, v)| v.trim() == name)));
+        let wanted = compared.flat_map(|l| l.split('|')).filter_map(|p| p.trim().rsplit_once("SVarCompare$")).filter_map(|(_, v)| match v.trim().split_at_checked(2)? {
+            ("GE", n) => n.parse().ok(),
+            ("GT", n) => n.parse::<u32>().ok().map(|n| n + 1),
+            _ => None,
+        }).max();
+        let pairs = body.contains("/HalfDown") || body.contains("/DivideEvenlyDown.2");
+        push(out, SpendGoal::AtLeast(color, wanted.unwrap_or(if pairs { 2 } else { 1 }).max(1)));
+    }
 }
 
 /// 花掉的各色点数对这些目标的得分：达成一个目标 1000，未达成的按进度给一点（只用来在同样达成数里挑）。
@@ -136,6 +156,22 @@ mod tests {
         let mut g = Vec::new();
         parse_goals("A:SP$ Pump | ConditionManaSpent$ G | x", &mut g);
         assert_eq!(g, vec![SpendGoal::AtLeast(Color::G, 1)]);
+    }
+
+    #[test]
+    fn reads_each_spent_counts() {
+        let goals = |text: &str| {
+            let mut g = Vec::new();
+            parse_goals(text, &mut g);
+            g
+        };
+        assert_eq!(
+            goals("T:Mode$ ChangesZone | CheckSVar$ XU | SVarCompare$ GE2 | Execute$ A\nT:Mode$ ChangesZone | CheckSVar$ XB | SVarCompare$ GE2 | Execute$ B\nSVar:XU:Count$EachSpentToCast.U\nSVar:XB:Count$EachSpentToCast.B"),
+            vec![SpendGoal::AtLeast(Color::U, 2), SpendGoal::AtLeast(Color::B, 2)]
+        );
+        assert_eq!(goals("SVar:X:Count$EachSpentToCast.G/HalfDown/Times.3"), vec![SpendGoal::AtLeast(Color::G, 2)]);
+        assert_eq!(goals("SVar:TrigSac:DB$ Sacrifice | ConditionCheckSVar$ R | ConditionSVarCompare$ EQ0\nSVar:R:Count$EachSpentToCast.Red"), vec![SpendGoal::AtLeast(Color::R, 1)]);
+        assert_eq!(goals("SVar:C:Count$EachSpentToCast.C"), vec![], "无色不是颜色");
     }
 
     #[test]
