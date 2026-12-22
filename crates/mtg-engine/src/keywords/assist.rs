@@ -54,6 +54,17 @@ impl Game {
         (0..=generic).rev().find(|&k| self.plan_payment(helper, &ManaCost { generic: k, ..ManaCost::default() }, &[]).is_some()).unwrap_or(0)
     }
 
+    /// 列举、校验「请他协助」的选法时看的局面：当他全力协助（真付几点要等他答，见 [`Game::begin_assist`]）。
+    /// 不这样，自己付不起的咒语就列不出协助的办法，协助等于没有（英勇巅史家悠梦：两块地、对手有地，3 费牌施放不了）。
+    pub(crate) fn assist_view(&self, choices: &Choices) -> std::borrow::Cow<'_, Game> {
+        /// 他最多替你付这么多（再多的通用费用不必逐点试）
+        const MOST: u32 = 20;
+        let Some(helper) = choices.assist.filter(|_| self.kw.assist_paid.is_none()) else { return std::borrow::Cow::Borrowed(self) };
+        let mut g = self.clone();
+        g.kw.assist_paid = Some(self.assist_max(helper, MOST));
+        std::borrow::Cow::Owned(g)
+    }
+
     /// 以协助施放：先问那位牌手付几点，施放等他答了再做。
     pub(crate) fn begin_assist(&mut self, player: PlayerId, card: ObjectId, choices: Choices) -> Result<(), EngineError> {
         let helper = choices.assist.ok_or_else(|| err("没选协助的牌手"))?;

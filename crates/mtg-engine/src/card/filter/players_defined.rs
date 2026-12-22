@@ -1415,7 +1415,7 @@ pub fn defined_or_all_targets(d: &str, slot: Option<usize>) -> Result<Who, Unsup
 }
 
 /// 这个点名一定是牌手。
-fn is_player_defined(d: &Defined) -> bool {
+pub(crate) fn is_player_defined(d: &Defined) -> bool {
     use crate::card::seat::SeatDefined as S;
     match d {
         Defined::You | Defined::Opponents | Defined::EachPlayer | Defined::ActivePlayer | Defined::TriggeredPlayer | Defined::TriggeredCardController => true,

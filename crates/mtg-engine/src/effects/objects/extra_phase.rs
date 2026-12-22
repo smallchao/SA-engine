@@ -151,6 +151,9 @@ impl Game {
         let at = match spec.anchor {
             Anchor::ThisPhase => phase_end(self.step),
             Anchor::ThisStep => self.step,
+            // 重置步骤里触发的异能要到维持才放上堆叠（502.4）：结算时重置步骤已经过去，
+            // 「在此步骤之后」就插在眼下这一步之后，不然插进一个已经走过的位置、额外的维持静默没了（第九任博士）
+            Anchor::After(Step::Untap) if self.step != Step::Untap => self.step,
             Anchor::After(s) => s,
         };
         let n = self.amount(&spec.count, item).max(0);

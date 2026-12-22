@@ -693,7 +693,8 @@ impl Game {
         if answer.is_none() {
             if d.reveal {
                 self.emit(Event::Revealed { player: p, cards: looked.clone() });
-            } else {
+            } else if !(d.change.is_none() && d.valid.is_none() && d.to == Zone::Exile && d.opts.face_down && !d.opts.may_look) {
+                // 「将你的牌库顶牌面朝下放逐」没让任何人看（博默区讯使）：整叠直接放逐、没有挑的，不算看过
                 self.note_seen(viewer, &looked);
             }
         }

@@ -95,7 +95,9 @@ impl Game {
             Prop::Cmc(cmp, n) => cmp.test(self.mana_value_of(id) as i32, *n),
             // 效果变成的灵气（触手虫、云之形）也算
             Prop::EnchantedBy => (src.def.is_aura() || self.chars(source).types.has_subtype("Aura")) && self.attached_or_was(source, id),
-            Prop::EquippedBy => src.def.types.has_subtype("Equipment") && self.attached_or_was(source, id),
+            // 不看来源印刷的是不是武具：中途变成武具的（伊雷岩变成永炽剑）照样佩带着它、加成照给；
+            // 不再是武具的会自己解开（301.5c），结附着就说明它是
+            Prop::EquippedBy => self.attached_or_was(source, id),
             Prop::AttachedBy => self.attached_or_was(source, id),
             Prop::Kicked => o.kicked,
             Prop::TopLibrary => o.zone == Zone::Library && self.player(o.owner).library.last() == Some(&id),
@@ -148,6 +150,8 @@ impl Game {
             Prop::X(xp) => self.xprop_player(xp, p, you, source),
             Prop::Not(inner) => !self.player_prop(inner, p, you, source),
             Prop::F(f) => self.fxp_player_prop(f, p),
+            // 牌手没有类别、颜色，也不是衍生物：「不是龙／恐龙的任意一个目标」照样能指牌手（怨怒迅猛龙）
+            Prop::NonSubtype(_) | Prop::NonType(_) | Prop::NonSupertype(_) | Prop::NonColor(_) | Prop::NonToken => true,
             _ => false,
         }
     }

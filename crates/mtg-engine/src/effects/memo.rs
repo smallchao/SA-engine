@@ -201,7 +201,7 @@ impl Game {
                 }
             }
             FlowEffect::IterEnd { t, imprint } => {
-                let stash = if matches!(t, Target::Player(_)) && !*imprint { self.mem.iter_stash.pop() } else { None };
+                let stash = if *imprint { None } else { self.mem.iter_stash.pop() };
                 // 这一轮的牌被身体自己换了区，记忆已改记换区后的那张（remembered_moved_by）：连它一起忘掉，
                 // 不然下一轮还记着（以太涌泉把熊放顶后，巨人「放底」把熊也一起拿去底）
                 let mut gone = vec![*t];

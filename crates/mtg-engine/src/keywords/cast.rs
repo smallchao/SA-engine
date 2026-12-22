@@ -759,6 +759,10 @@ impl Game {
         if let std::borrow::Cow::Owned(g) = self.announced_view(card, &kinds, &choices.announced, choices) {
             return g.check_cast_full(player, card, choices);
         }
+        // 请人协助：当他全力协助来判付不付得起
+        if let std::borrow::Cow::Owned(g) = self.assist_view(choices) {
+            return g.check_cast_full(player, card, choices);
+        }
         // 增幅在选目标之前定（601.2b）：目标数随增幅变的按这次选的算
         if let std::borrow::Cow::Owned(g) = self.kicked_view(card, choices) {
             return g.check_cast_full(player, card, choices);
@@ -881,16 +885,31 @@ impl Game {
         Some(out)
     }
 
-    /// 增幅写进来源的局面：「若此咒语已增幅」的目标数（`TargetMin$ X`，X 为 `Count$Kicked.0.1`）在施放时按这次选不选增幅算，
-    /// 不按手里那张牌（还没增幅）算。目标数是定数的牌不用造视图。
+    /// 这次选的可选费用写进来源的局面：目标数随增幅、多重增幅的次数、许不许赠礼、付没付赌运、是不是按疯狂施放变的
+    /// （`TargetMin$ X`，X 为 `Count$Kicked.0.1`、`Count$TimesKicked/Plus.1`、`Count$PromisedGift.2.1`……），
+    /// 在施放时按这次的选择算（601.2b 先于 601.2c），不按手里那张牌（什么都还没付）算。目标数是定数的牌不用造视图。
     pub(crate) fn kicked_view(&self, card: ObjectId, choices: &Choices) -> std::borrow::Cow<'_, Game> {
         let o = self.obj(card);
         let var_count = o.def.spell.as_ref().is_some_and(|s| s.slots.iter().any(|t| t.count.as_ref().is_some_and(|c| c.min.is_some() || c.max.is_some())));
-        if o.kicked == choices.kicked || !var_count {
+        if !var_count {
+            return std::borrow::Cow::Borrowed(self);
+        }
+        use crate::keywords::paid;
+        let bits = self.kw_paid_bits(card, choices) | if choices.kicked { paid::KICKER1 } else { 0 };
+        let multi = choices.times > 0 && self.chars(card).keywords.iter().any(|k| matches!(k, Keyword::Multikicker(_)));
+        let kicked = choices.kicked || multi || bits & paid::KICKER2 != 0;
+        // 从放逐区按疯狂施放：「若付了疯狂费用」看的是这次的施放方式
+        let alt = if choices.alt == Some(crate::decision::AltCast::Madness) { choices.alt } else { o.ext.alt };
+        if (o.kicked, o.ext.times, o.ext.gift_to, o.ext.kw_paid, o.ext.alt) == (kicked, choices.times, choices.gift_to, bits, alt) {
             return std::borrow::Cow::Borrowed(self);
         }
         let mut g = self.clone();
-        g.obj_mut(card).kicked = choices.kicked;
+        let o = g.obj_mut(card);
+        o.kicked = kicked;
+        o.ext.times = choices.times;
+        o.ext.gift_to = choices.gift_to;
+        o.ext.kw_paid = bits;
+        o.ext.alt = alt;
         std::borrow::Cow::Owned(g)
     }
 
@@ -954,6 +973,12 @@ impl Game {
                     for additional in 0..n_add {
                         let first0 = Choices { modes: modes.clone(), kicked, optional_costs: opt.clone(), additional, ..base.clone() };
                         for first in this.kw_cast_variants(player, card, &first0) {
+                            // 付几次、许不许赠礼、付没付赌运也先于选目标定（601.2b）：目标数随它们变的在写好的局面上列
+                            let kv = this.kicked_view(card, &first);
+                            let this: &Game = &kv;
+                            // 请人协助的：当他全力协助来列（crate::keywords::assist）
+                            let av = this.assist_view(&first);
+                            let this: &Game = &av;
                             // 先宣告（crate::casting::announce）：每组宣告值在写好它的局面上各列一遍，名额平分
                             let kinds = this.spell_announce(player, card, &first);
                             let sets = if kinds.is_empty() { vec![vec![]] } else { this.announce_sets(player, card, &kinds, &first) };

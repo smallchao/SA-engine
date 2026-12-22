@@ -681,7 +681,8 @@ impl Game {
                     }
             }
             // 咒语看它的牌，堆叠上的异能看它的替身
-            XProp::IsTargeting(v) => self.stack_pos(id).map(|i| &self.stack[i]).into_iter().any(|s| {
+            // 已经离开堆叠的（被反击了）按离开前那一刻看（608.2h）：「若它指定了永久物或牌手为目标，复制它」
+            XProp::IsTargeting(v) => self.targeting_item(id).into_iter().any(|s| {
                 s.targets.iter().flatten().any(|t| match *t {
                     Target::Object(t) => matches(v, t),
                     Target::Player(p) => self.player_matches_from(v, p, you, Some(source)),
@@ -896,7 +897,7 @@ impl Game {
                 ActKind::Other => self.mana_abilities_of(id).len() > 1,
                 _ => false,
             },
-            XProp::IsTargetingPlayer => self.stack_pos(id).map(|i| &self.stack[i]).into_iter().any(|s| s.targets.iter().flatten().any(|t| matches!(t, Target::Player(_)))),
+            XProp::IsTargetingPlayer => self.targeting_item(id).into_iter().any(|s| s.targets.iter().flatten().any(|t| matches!(t, Target::Player(_)))),
             XProp::DefenderOfRememberedCtrl => {
                 let rem: Vec<ObjectId> = self.memory(source).map(|m| m.remembered.iter().filter_map(|t| if let Target::Object(o) = t { Some(*o) } else { None }).collect()).unwrap_or_default();
                 self.in_combat(|cb| cb.attackers.iter().any(|&(a, t)| rem.contains(&a) && self.defending_player(t) == o.controller))

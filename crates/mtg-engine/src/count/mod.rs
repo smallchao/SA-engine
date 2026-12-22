@@ -40,6 +40,12 @@ impl Game {
                         cards.len() as i32 + self.fxp_counted(source)
                     }
                     Qty::Amount => targets.len() as i32,
+                    // 点名的是牌手（`TriggeredCardController$Valid Land.YouCtrl`）：数的是战场上相对他符合的，
+                    // 不是拿牌手自己去对（古语术士地图「若该牌手操控的地比你多」永远不成立）
+                    Qty::Valid(v) if !v.is_players_only() && matches!(who, crate::card::Who::Defined(d) if crate::card::filter::players_defined::is_player_defined(d)) => {
+                        let players: Vec<PlayerId> = targets.iter().filter_map(|t| if let Target::Player(p) = t { Some(*p) } else { None }).collect();
+                        self.player_qty(&players, &crate::card::count::PlayerQty::Valid(v.clone()), source)
+                    }
                     q => self.qty(&cards, q, source, you),
                 }
             }

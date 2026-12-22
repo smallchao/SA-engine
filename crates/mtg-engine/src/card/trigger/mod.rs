@@ -198,7 +198,9 @@ impl TriggerDef {
         if !trx.is_empty() {
             ext.trx = Some(Box::new(trx));
         }
-        let recheck = !p.flag("NoResolvingCheck");
+        // 条件写在触发事件里的（「每当你施放本回合的第二个咒语」）不是插入式「如果」，触发了就照样结算
+        let in_event = mode_name != "Always" && p.peek("TriggerDescription").is_some_and(condition_in_event);
+        let recheck = !p.flag("NoResolvingCheck") && !in_event;
         ext.immediate = p.flag("Static");
         if let Some(c) = p.take("ActivatorThisTurnCast") {
             ext.nth_spell = Some(crate::card::filter::valid::Cmp::parse_with_number(&c).ok_or_else(|| Unsupported(format!("ActivatorThisTurnCast {c}")))?);
@@ -324,4 +326,46 @@ fn parse_phase(s: &str) -> Result<Step, Unsupported> {
         "EndCombat" => Step::EndCombat,
         other => return crate::card::trigger::params::step_of(other).ok_or_else(|| Unsupported(format!("阶段 {other}"))),
     })
+}
+
+/// 牌面把条件写在触发事件里，还是插入式「如果」（603.4）。脚本里两种都写成 `CheckSVar$`／`IsPresent$`，只能看牌文：
+/// 「每当你施放本回合的第二个咒语」「每当此生物和至少两个其他生物攻击」里的条件属于事件，触发后局面变了也照样结算；
+/// 「……，如果……，」和写在效果里的「如果」「除非」结算时还要查。有人响应着又施放一个咒语，
+/// 「第二个咒语」变成第三个，席科与娜尔施这些触发就静默落空。
+/// 「每回合只能如此作一次」也留着查：同时触发的几条，前一条做过了后面的就不能再做。
+fn condition_in_event(desc: &str) -> bool {
+    // 「乱舞 — 每当……」：去掉前面的能力词
+    let starts = |s: &str| ["When ", "Whenever ", "At "].iter().any(|w| s.starts_with(w));
+    let text = match [" — ", " -- "].iter().find_map(|d| desc.split_once(d)) {
+        Some((_, rest)) if !starts(desc) => rest,
+        _ => desc,
+    };
+    if !starts(text) || text.contains("Do this only once") {
+        return false;
+    }
+    let sentence = text.split(". ").next().unwrap_or(text);
+    let worded = |s: &str, w: &str| s.split(|c: char| !c.is_ascii_alphabetic()).any(|x| x == w);
+    if !worded(sentence, "if") && !worded(sentence, "unless") {
+        return true;
+    }
+    // 效果里另有「如果」，但脚本查的是「第几个咒语」：那是事件（席科与娜尔施）
+    let event = text.split(", ").next().unwrap_or(text);
+    event.contains(" cast your ") && ["first", "second", "third", "fourth"].iter().any(|n| worded(event, n))
+}
+
+#[cfg(test)]
+mod event_condition_tests {
+    use super::condition_in_event as f;
+
+    #[test]
+    fn tells_event_from_intervening_if() {
+        assert!(f("Flurry — Whenever you cast your second spell each turn, copy that spell if it targets a permanent or player. If you don't, draw a card."));
+        assert!(f("Battalion — Whenever this creature and at least two other creatures attack, this creature gains lifelink until end of turn."));
+        assert!(f("When Glorious Purpose gets its sixth plan counter, sacrifice it. If you do, exile the top four cards of your library."));
+        assert!(!f("At the beginning of your upkeep, if you control an artifact, draw a card."));
+        assert!(!f("At the beginning of your upkeep, sacrifice a creature if you don't control an Ogre."));
+        assert!(!f("Raid — When this creature enters, you lose 4 life unless you attacked this turn."));
+        assert!(!f("To solve — You have no cards in hand. (If unsolved, solve at the beginning of your end step.)"));
+        assert!(!f("Whenever a permanent you control transforms, you may draw a card. Do this only once each turn."));
+    }
 }

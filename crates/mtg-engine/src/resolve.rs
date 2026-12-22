@@ -584,7 +584,9 @@ impl Game {
                 if item.ctx.stack_ref != 0 {
                     // 异能不是对象：取它在堆叠上的替身（crate::filter::stack）
                     let serial = item.ctx.stack_ref;
-                    obj(self.stack.iter().find(|s| s.ctx.serial == serial).and_then(|s| s.card.or_else(|| self.cnt.stack_objs.iter().find(|&&(x, _)| x == serial).map(|&(_, o)| o))))
+                    let on_stack = self.stack.iter().find(|s| s.ctx.serial == serial).and_then(|s| s.card.or_else(|| self.cnt.stack_objs.iter().find(|&&(x, _)| x == serial).map(|&(_, o)| o)));
+                    // 那个咒语已经离开堆叠（被反击了）：按离开前的样子认（608.2h），「复制那个咒语」照样复制
+                    obj(on_stack.or_else(|| self.mem.spell_lki.iter().rev().find(|(_, s)| s.ctx.serial == serial).map(|&(c, _)| c)))
                 } else {
                     obj(item.ctx.card)
                 }

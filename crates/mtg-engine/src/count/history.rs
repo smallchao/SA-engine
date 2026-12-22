@@ -684,7 +684,7 @@ impl Game {
             Cnt::TriggeredSpellKicked => ctx.card.map_or(0, |c| self.obj(c).kicked as i32),
             Cnt::TriggeredSpellModes => ctx.card.and_then(|c| self.memory(c)).and_then(|m| m.stored.get(crate::casting::announce::MODES_CHOSEN).copied()).unwrap_or(0),
             Cnt::TriggeredSpellTargets(v) => {
-                let Some(item) = self.stack.iter().find(|s| ctx.card.is_some_and(|c| s.card == Some(c))) else { return 0 };
+                let Some(item) = ctx.card.and_then(|c| self.targeting_item(c)) else { return 0 };
                 let mut ts: Vec<Target> = item.targets.iter().flatten().copied().collect();
                 ts.sort();
                 ts.dedup();

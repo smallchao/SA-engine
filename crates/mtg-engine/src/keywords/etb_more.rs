@@ -246,6 +246,11 @@ impl Game {
             self.refresh();
         }
         let kws = self.chars(id).keywords.clone();
+        self.riot_unleash_ask(id, &kws);
+    }
+
+    /// 照这几个关键字各问一次（几个暴动各选各的，702.136b）。
+    pub(crate) fn riot_unleash_ask(&mut self, id: ObjectId, kws: &[Keyword]) {
         let controller = self.obj(id).controller;
         let ctx = TriggerCtx { replaced: Some(id), card: Some(id), ..TriggerCtx::default() };
         for k in kws {

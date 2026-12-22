@@ -254,6 +254,12 @@ impl Game {
         self.spell_item(spell).or_else(|| self.mem.spell_lki.iter().rev().find(|(c, _)| *c == spell).map(|(_, s)| s.clone()))
     }
 
+    /// 看「它指定了什么为目标」用的那一项：在堆叠上的取现在的，离开了的取离开前的。
+    pub(crate) fn targeting_item(&self, id: ObjectId) -> Option<&StackItem> {
+        let was = |c: ObjectId| c == id || self.obj(c).moved_to == Some(id);
+        self.stack_pos(id).map(|i| &self.stack[i]).or_else(|| self.mem.spell_lki.iter().rev().find(|(c, _)| was(*c)).map(|(_, s)| s))
+    }
+
     pub(crate) fn copy_spell(&mut self, original: ObjectId, controller: PlayerId, targets: Option<Vec<Vec<Target>>>, mods: &CopyMods) -> Option<ObjectId> {
         // 堆叠上的异能（替身）：复制那一项（crate::filter::stack）；自己说了不能被复制的不复制
         if self.is_stack_ability(original) {

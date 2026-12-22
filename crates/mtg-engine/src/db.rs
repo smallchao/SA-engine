@@ -115,6 +115,7 @@ impl CardDb {
             let token = self.load_token(&script).map_err(|e| format!("{name} 暂不支持：衍生物 {script}：{e}"))?;
             def.tokens.insert(script, Arc::new(token));
         }
+        self.add_named_tokens(&text, &mut def);
         // 多面牌的每一面上堆叠、进战场时都是独立的定义，衍生物表各给一份
         let tokens = def.tokens.clone();
         for f in &mut def.faces {
@@ -282,6 +283,18 @@ impl CardDb {
         self.load_token(script).map(Arc::new)
     }
 
+    /// 脚本里写了名字、按结构走没收到的衍生物（藏在防止伤害、延迟触发等效果深处的）也读进来：
+    /// 收不到的话结算时找不到它是什么，一个都不产生、也不报错（弄墨成盾）
+    fn add_named_tokens(&self, text: &str, def: &mut CardDef) {
+        for name in named_tokens(text) {
+            if !def.tokens.contains_key(name) {
+                if let Ok(t) = self.load_token(name) {
+                    def.tokens.insert(name.to_string(), Arc::new(t));
+                }
+            }
+        }
+    }
+
     fn load_token(&self, script: &str) -> Result<CardDef, String> {
         self.load_token_at(script, 0)
     }
@@ -315,6 +328,11 @@ impl CardDb {
         }
         Ok(def)
     }
+}
+
+/// 脚本原文里 `TokenScript$ 甲,乙` 写到的衍生物脚本名。
+fn named_tokens(text: &str) -> impl Iterator<Item = &str> {
+    text.split("TokenScript$").skip(1).flat_map(|rest| rest.split(['|', '\n']).next().unwrap_or("").split(',')).map(str::trim).filter(|s| !s.is_empty())
 }
 
 /// 联动牌在「宇宙内」重印时印的名字（如 Mind Flayer, the Shadow 的 Arvinox, the Mind Flail）。

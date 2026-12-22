@@ -85,7 +85,7 @@ impl Game {
                 if !self.card_matches(v, t, obj, self.obj(obj).controller) {
                     continue;
                 }
-            } else if def.types.has_subtype("Equipment") && !self.is_creature(t) {
+            } else if self.chars(obj).types.has_subtype("Equipment") && !self.is_creature(t) {
                 continue;
             }
             self.obj_mut(obj).attached_to = Some(t);

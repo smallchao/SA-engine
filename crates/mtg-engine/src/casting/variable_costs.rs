@@ -1093,6 +1093,8 @@ impl Game {
                 }
                 ManaRider::Keywords { keywords, until_eot, .. } => {
                     let timestamp = self.next_timestamp();
+                    // 给的是进场时要选的关键字（致乱多密的法术力：暴动）：这里就问，另外给的、自带的各问各的
+                    self.riot_unleash_ask(id, &keywords);
                     self.effects.push(crate::state::ContinuousEffect { source: self.resolving_source(), timestamp, affected: vec![id], mods: keywords.into_iter().map(crate::card::Mod::AddKeyword).collect(), until_end_of_turn: until_eot });
                 }
                 ManaRider::Uncounterable { .. } => {}

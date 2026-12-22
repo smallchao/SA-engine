@@ -400,10 +400,11 @@ impl Game {
         let count = |i: usize| votes.iter().filter(|(_, c)| *c == i).count() as i32;
         let mut nodes: Vec<Node> = Vec::new();
         if v.each {
-            // 每一票各做一次（选择与流程第三轮）
+            // 每一票各做一次（选择与流程第三轮），做的时候记住投这一票的牌手：
+            // 「每有一票金钱，选择一个由投票者拥有的永久物」（征用）、「投票者选择一个他操控的生物」（埃尔隆德）
             for (i, ch) in v.choices.iter().enumerate() {
-                for _ in 0..count(i) {
-                    nodes.extend(ch.iter().cloned());
+                for (voter, _) in votes.iter().filter(|(_, c)| *c == i) {
+                    nodes.push(Node { effect: Effect::Flow(Box::new(FlowEffect::Iterate { t: Target::Player(*voter), imprint: false, body: ch.clone(), ask: None })), condition: None, optional: false });
                 }
             }
         } else if v.store_num {

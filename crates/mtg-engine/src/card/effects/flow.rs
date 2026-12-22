@@ -1086,7 +1086,18 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
             // 余下的就是一条触发：Mode$ … | Execute$ …
             let keep = ["SubAbility", "SpellDescription", "StackDescription"];
             let rest = p.split_off_except(&keep);
-            let mut t = TriggerDef::compile(&normalize_trigger(&rest.to_line()), svars)?;
+            let mut line = rest.to_line();
+            // 同一行写了 RememberObjects$ 的：触发条件里「记住的那个」就是这条延迟触发记住的（`ValidCard$ Card.IsRemembered`、
+            // `ValidPlayer$ Player.IsRemembered`），不是来源牌名下记住的——来源名下没有它，永远对不上，触发静默落空
+            // （萝婉·肯理斯「目标牌手的下一个回合中，其生物若能攻击则必须攻击」）
+            if !remember.is_empty() {
+                line = line
+                    .split(" | ")
+                    .map(|kv| if kv.starts_with("Valid") || kv.starts_with("Attacked") { kv.replace(".IsRemembered", ".IsTriggerRemembered").replace("+IsRemembered", "+IsTriggerRemembered") } else { kv.to_string() })
+                    .collect::<Vec<_>>()
+                    .join(" | ");
+            }
+            let mut t = TriggerDef::compile(&normalize_trigger(&line), svars)?;
             t.zones = vec![Zone::Command];
             FlowEffect::Delayed(Box::new(DelayedSpec { trigger: t, remember, this_turn, next_turn, players, amount }))
         }

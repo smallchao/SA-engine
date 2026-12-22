@@ -37,7 +37,7 @@ impl Game {
             MoreCount::TopOfLibraryCmc => self.player(you).library.last().map_or(0, |&c| self.mana_value_of(c) as i32),
             MoreCount::TimesKicked => {
                 let kicked = self.resolving.as_ref().filter(|r| r.item.source == source).map_or(self.obj(source).kicked, |r| r.item.kicked);
-                kicked as i32
+                self.kw_count(&crate::card::keyword::rare::KwCount::TimesKicked, source).max(kicked as i32)
             }
             // 只在逐个对象取值的地方有意义（见 Game::own_amount）
             MoreCount::OwnPower | MoreCount::OwnToughness => 0,

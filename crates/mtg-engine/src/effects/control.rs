@@ -168,17 +168,20 @@ impl Game {
                         None => return Ok(NodeResult::Need(Decision::yes_no(*p, src))),
                     }
                 }
-                // 这一轮的对象放进记忆；轮到牌手时先把别的「记住的牌手」拿开，免得混在一起
+                // 这一轮的对象放进记忆；先把别的「记住的牌手」（轮到牌手时）或「记住的牌」（轮到牌时）拿开，免得混在一起：
+                // 「对每张这样施放的牌，其拥有者失去等同于它法术力值的生命」里「记住的牌」只是这一张（凯夫卡），
+                // 「对每个这样派出的衍生物……」只动这一个
                 match (t, imprint) {
                     (Target::Object(o), true) => self.imprint(src, [*o]),
-                    (Target::Player(_), false) => {
+                    (_, false) => {
+                        let same = |x: &Target| matches!(x, Target::Player(_)) == matches!(t, Target::Player(_));
                         let m = self.memory_mut(src);
-                        let others: Vec<Target> = m.remembered.iter().copied().filter(|x| matches!(x, Target::Player(_))).collect();
-                        m.remembered.retain(|x| !matches!(x, Target::Player(_)));
+                        let others: Vec<Target> = m.remembered.iter().copied().filter(|x| same(x) && x != t).collect();
+                        m.remembered.retain(|x| !same(x));
                         self.mem.iter_stash.push(others);
                         self.remember(src, [*t]);
                     }
-                    _ => self.remember(src, [*t]),
+                    (Target::Player(_), true) => self.remember(src, [*t]),
                 }
                 let mut nodes = body.clone();
                 nodes.push(flow_node(FlowEffect::IterEnd { t: *t, imprint: *imprint }));

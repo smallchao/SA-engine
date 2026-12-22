@@ -536,7 +536,12 @@ fn compile_node(mut p: Params, svars: &BTreeMap<String, String>, ab: &mut Abilit
     let condition = take_condition(&mut p, svars)?;
     let condition = crate::card::effects::params::with_conds(condition, &fxp);
     // Dig 的 Optional$ 是「可以一张都不挑」，不是「你可以执行这一步」
-    let dig_optional = api == "Dig" && (p.flag("Optional") | p.flag("AnyNumber"));
+    let any_number = api == "Dig" && p.flag("AnyNumber");
+    let dig_optional = api == "Dig" && p.flag("Optional") | any_number;
+    // 「任意数量」只写了 AnyNumber$、没写张数的（宾纳里亚国父托斯滕）：不是默认的一张
+    if any_number && p.peek("ChangeNum").is_none() {
+        p.map_insert("ChangeNum", "Any");
+    }
     // Play 的 Optional$ 由施放者在选牌时决定（effects/objects/play.rs），不是效果操控者先答「是否」
     // 结附一批（Object$ Valid ……）的 Optional$ 是「任意数量」：逐件挑，不是整条问一次（effects/params.rs 的 Attach）
     let attach_any = api == "Attach" && p.peek("Object").is_some_and(|o| o.starts_with("Valid "));
