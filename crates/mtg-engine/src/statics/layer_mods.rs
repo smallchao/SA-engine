@@ -396,15 +396,17 @@ impl Game {
 
     /// 这位牌手本回合已经施放够了这类咒语（「每回合只能施放一个咒语」）。
     pub(crate) fn tail_cast_limited(&self, player: PlayerId, card: ObjectId) -> bool {
-        self.tail_statics().into_iter().any(|(s, t)| {
-            let TailStatic::CastLimit { valid, caster, limit } = t else { return false };
-            let ctl = self.obj(s).controller;
-            if !self.card_matches(&valid, card, s, ctl) || !caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) {
-                return false;
-            }
-            let n = self.mem.turn.cast.iter().filter(|&&c| self.obj(c).controller == player && self.card_matches(&valid, c, s, ctl)).count() as u32;
-            n >= limit
-        })
+        self.tail_statics().into_iter().any(|(s, t)| self.tail_cast_limited_hit(s, &t, player, card))
+    }
+
+    pub(crate) fn tail_cast_limited_hit(&self, s: ObjectId, t: &TailStatic, player: PlayerId, card: ObjectId) -> bool {
+        let TailStatic::CastLimit { valid, caster, limit } = t else { return false };
+        let ctl = self.obj(s).controller;
+        if !self.card_matches(valid, card, s, ctl) || !caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) {
+            return false;
+        }
+        let n = self.mem.turn.cast.iter().filter(|&&c| self.obj(c).controller == player && self.card_matches(valid, c, s, ctl)).count() as u32;
+        n >= *limit
     }
 
     /// 别的牌手的重置步骤：带「也在别人的重置步骤重置」的永久物重置（502.3 之外的效果）。
@@ -505,12 +507,14 @@ impl Game {
     }
 
     pub(crate) fn tail_cant_play_land(&self, player: PlayerId, card: ObjectId) -> bool {
-        self.tail_statics().into_iter().any(|(s, t)| {
-            let TailStatic::CantPlayLand { player: vp, card: vc } = t else { return false };
-            let ctl = self.obj(s).controller;
-            !self.stx_ignored(s, player)
-                && vp.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && vc.as_ref().map_or(true, |v| self.card_matches(v, card, s, ctl))
-        })
+        self.tail_statics().into_iter().any(|(s, t)| self.tail_cant_play_land_hit(s, &t, player, card))
+    }
+
+    pub(crate) fn tail_cant_play_land_hit(&self, s: ObjectId, t: &TailStatic, player: PlayerId, card: ObjectId) -> bool {
+        let TailStatic::CantPlayLand { player: vp, card: vc } = t else { return false };
+        let ctl = self.obj(s).controller;
+        !self.stx_ignored(s, player)
+            && vp.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && vc.as_ref().map_or(true, |v| self.card_matches(v, card, s, ctl))
     }
 
     /// 这位牌手能不能看某人的牌库顶（「你可以随时检视你的牌库顶」「展示着牌库顶进行对局」）。

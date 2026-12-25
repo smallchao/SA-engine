@@ -596,13 +596,14 @@ impl Game {
         if !self.flow3_spell_timing_ok(player, card) {
             return true;
         }
-        self.statics().iter().any(|(s, st)| match st {
-            StaticDef::CantBeCast { valid, caster } => {
-                let ctl = self.obj(*s).controller;
-                self.card_matches(valid, card, *s, ctl) && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(*s))) && !self.stx_ignored(*s, player)
-            }
-            _ => false,
-        })
+        self.statics().iter().any(|(s, st)| self.cant_be_cast_hit(*s, st, player, card))
+    }
+
+    /// 来源 `s` 的这条「不能施放」管不管得到这位牌手施放这张牌。
+    pub(crate) fn cant_be_cast_hit(&self, s: ObjectId, st: &StaticDef, player: PlayerId, card: ObjectId) -> bool {
+        let StaticDef::CantBeCast { valid, caster } = st else { return false };
+        let ctl = self.obj(s).controller;
+        self.card_matches(valid, card, s, ctl) && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && !self.stx_ignored(s, player)
     }
 
     /// 施放的那一面作为咒语时的异能：瞬间／法术是卡面异能（选模式后），灵气是「结附谁」这个目标位，其他永久物没有。

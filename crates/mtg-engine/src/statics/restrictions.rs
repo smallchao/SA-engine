@@ -64,17 +64,19 @@ impl Game {
 
     /// 同上，给不带 TriggerMode 的换区触发（关键字：呼魂的牺牲、进化、利用、结缘、不死……）。
     pub(crate) fn stx_zone_trigger_disabled(&self, src: ObjectId, ev: &Event) -> bool {
+        matches!(ev, Event::ZoneChanged { .. }) && self.stx_any(|s, _, st| self.stx_mutes_zone_trigger(s, st, src, ev))
+    }
+
+    /// 来源 `s` 的这条「不会让异能触发」压不压得住 `src` 因这次换区的触发。
+    pub(crate) fn stx_mutes_zone_trigger(&self, s: ObjectId, st: &StxStatic, src: ObjectId, ev: &Event) -> bool {
         let Event::ZoneChanged { from, to, from_zone, to_zone, .. } = ev else { return false };
+        let StxStatic::DisableTriggers { cause, origin, destination, source } = st else { return false };
         let subject = if *from_zone == Zone::Battlefield { *from } else { *to };
-        self.stx_any(|s, ctl, st| match st {
-            StxStatic::DisableTriggers { cause, origin, destination, source } => {
-                origin.as_ref().map_or(true, |z| z.contains(from_zone))
-                    && destination.as_ref().map_or(true, |z| z.contains(to_zone))
-                    && self.card_matches(cause, subject, s, ctl)
-                    && source.as_ref().map_or(true, |v| self.card_matches(v, src, s, ctl))
-            }
-            _ => false,
-        })
+        let ctl = self.obj(s).controller;
+        origin.as_ref().map_or(true, |z| z.contains(from_zone))
+            && destination.as_ref().map_or(true, |z| z.contains(to_zone))
+            && self.card_matches(cause, subject, s, ctl)
+            && source.as_ref().map_or(true, |v| self.card_matches(v, src, s, ctl))
     }
 
     /// 这张牌现在从手上进场，「进场不会让异能触发」（Torpor Orb、索尔兽门卫）挡不挡得住它：给 AI 判进场牌下不下用。
@@ -144,17 +146,17 @@ impl Game {
         if self.stx_cast_above_cap(player, card) {
             return true;
         }
-        let from = self.obj(card).zone;
-        self.stx_any(|s, ctl, st| match st {
-            StxStatic::CantCast { valid, caster, steps, origin, sorcery_only } => {
-                caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s)))
-                    && self.card_matches(valid, card, s, ctl)
-                    && (steps.is_empty() || steps.contains(&self.step))
-                    && origin.as_ref().map_or(true, |z| z.contains(&from))
-                    && (!sorcery_only || !self.sorcery_timing(player))
-            }
-            _ => false,
-        })
+        self.stx_any(|s, _, st| self.stx_cant_cast_hit(s, st, player, card))
+    }
+
+    pub(crate) fn stx_cant_cast_hit(&self, s: ObjectId, st: &StxStatic, player: PlayerId, card: ObjectId) -> bool {
+        let StxStatic::CantCast { valid, caster, steps, origin, sorcery_only } = st else { return false };
+        let ctl = self.obj(s).controller;
+        caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s)))
+            && self.card_matches(valid, card, s, ctl)
+            && (steps.is_empty() || steps.contains(&self.step))
+            && origin.as_ref().map_or(true, |z| z.contains(&self.obj(card).zone))
+            && (!sorcery_only || !self.sorcery_timing(player))
     }
 
     /// 起动式异能可以在瞬间时机起动（忠诚异能、装备）。
@@ -306,7 +308,11 @@ impl Game {
 
     /// 此刻的步骤里这个来源的起动式异能被禁（`mana`：问的是法术力异能）。
     pub(crate) fn stx_cant_activate(&self, source: ObjectId, mana: bool) -> bool {
-        self.stx_any(|s, ctl, st| matches!(st, StxStatic::CantActivateDuring { valid, steps, mana: m } if (!mana || *m) && steps.contains(&self.step) && self.card_matches(valid, source, s, ctl)))
+        self.stx_any(|s, _, st| self.stx_cant_activate_hit(s, st, source, mana))
+    }
+
+    pub(crate) fn stx_cant_activate_hit(&self, s: ObjectId, st: &StxStatic, source: ObjectId, mana: bool) -> bool {
+        matches!(st, StxStatic::CantActivateDuring { valid, steps, mana: m } if (!mana || *m) && steps.contains(&self.step) && self.card_matches(valid, source, s, self.obj(s).controller))
     }
 
     pub(crate) fn stx_cant_sacrifice_for_cost(&self, id: ObjectId) -> bool {
@@ -371,23 +377,26 @@ impl Game {
 impl Game {
     /// 「某一类起动式异能不能起动」：`act` 是起动式异能，`mana_cost` 是法术力异能的费用（二选一）。
     pub(crate) fn stx_act_kind_blocked(&self, player: PlayerId, source: ObjectId, act: Option<&crate::card::Activated>, mana_cost: Option<&crate::card::Cost>) -> bool {
+        self.active_statics().iter().any(|(s, st)| self.stx_act_kind_hit(*s, st, player, source, act, mana_cost))
+    }
+
+    /// 来源 `s` 的这条「某一类起动式异能不能起动」管不管得到这一条异能。
+    pub(crate) fn stx_act_kind_hit(&self, s: ObjectId, st: &StaticDef, player: PlayerId, source: ObjectId, act: Option<&crate::card::Activated>, mana_cost: Option<&crate::card::Cost>) -> bool {
         use crate::card::statics::restrictions::ActKind;
-        self.active_statics().iter().any(|(s, st)| {
-            let crate::card::StaticDef::CantBeActivated { valid, activator, mana, kind: Some(k) } = st else { return false };
-            if mana_cost.is_some() && !mana {
-                return false;
-            }
-            let hit = match k {
-                ActKind::Loyalty => act.is_some_and(|a| a.is_loyalty()),
-                ActKind::NotLoyalty => act.is_some_and(|a| !a.is_loyalty()),
-                ActKind::TapCost => act.map(|a| a.cost.tap).or(mana_cost.map(|c| c.tap)).unwrap_or(false),
-                ActKind::Cycling => act.is_some_and(|a| crate::keywords::is_cycling(&a.ability)),
-                ActKind::PowerUp => act.is_some_and(|a| crate::card::activated::limits::restriction_of(&a.ability).is_some_and(|r| r.power_up)),
-                ActKind::NonLand => !self.chars(source).is(crate::card::CardType::Land),
-            };
-            let ctl = self.obj(*s).controller;
-            hit && self.card_matches(valid, source, *s, ctl) && activator.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(*s)))
-        })
+        let StaticDef::CantBeActivated { valid, activator, mana, kind: Some(k) } = st else { return false };
+        if mana_cost.is_some() && !mana {
+            return false;
+        }
+        let hit = match k {
+            ActKind::Loyalty => act.is_some_and(|a| a.is_loyalty()),
+            ActKind::NotLoyalty => act.is_some_and(|a| !a.is_loyalty()),
+            ActKind::TapCost => act.map(|a| a.cost.tap).or(mana_cost.map(|c| c.tap)).unwrap_or(false),
+            ActKind::Cycling => act.is_some_and(|a| crate::keywords::is_cycling(&a.ability)),
+            ActKind::PowerUp => act.is_some_and(|a| crate::card::activated::limits::restriction_of(&a.ability).is_some_and(|r| r.power_up)),
+            ActKind::NonLand => !self.chars(source).is(crate::card::CardType::Land),
+        };
+        let ctl = self.obj(s).controller;
+        hit && self.card_matches(valid, source, s, ctl) && activator.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s)))
     }
 }
 
@@ -481,18 +490,18 @@ impl Game {
 impl Game {
     /// 这张牌的法术力值超过了「不能施放法术力值大于……的咒语」的上限。
     pub(crate) fn stx_cast_above_cap(&self, player: PlayerId, card: ObjectId) -> bool {
+        self.stx_any(|s, _, st| self.stx_cast_above_cap_hit(s, st, player, card))
+    }
+
+    pub(crate) fn stx_cast_above_cap_hit(&self, s: ObjectId, st: &StxStatic, player: PlayerId, card: ObjectId) -> bool {
         use crate::card::statics::restrictions::MvCap;
-        let mv = self.mana_value_of(card) as i32;
-        self.stx_any(|s, ctl, st| match st {
-            StxStatic::CantCastAbove { valid, caster, cap } => {
-                let limit = match cap {
-                    MvCap::Turns => self.track.turns_taken.get(&player).copied().unwrap_or(0) as i32,
-                    MvCap::Count(v) => self.permanents_of(player).into_iter().filter(|&p| self.card_matches(v, p, s, ctl)).count() as i32,
-                };
-                mv > limit && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && self.card_matches(valid, card, s, ctl)
-            }
-            _ => false,
-        })
+        let StxStatic::CantCastAbove { valid, caster, cap } = st else { return false };
+        let ctl = self.obj(s).controller;
+        let limit = match cap {
+            MvCap::Turns => self.track.turns_taken.get(&player).copied().unwrap_or(0) as i32,
+            MvCap::Count(v) => self.permanents_of(player).into_iter().filter(|&p| self.card_matches(v, p, s, ctl)).count() as i32,
+        };
+        self.mana_value_of(card) as i32 > limit && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && self.card_matches(valid, card, s, ctl)
     }
 
     pub(crate) fn stx_wither_all(&self) -> bool {

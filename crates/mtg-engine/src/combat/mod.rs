@@ -38,6 +38,40 @@ impl Game {
         )
     }
 
+    /// 战场上被别的东西（效果、灵气、别的永久物）限制住的生物：(牌, 不能攻击, 不能阻挡)。界面在牌上挂锁链。
+    /// 牌面自己印着的「不能阻挡」和守军不算——那是它本来的样子，不是被锁住。
+    pub fn shackled(&self) -> Vec<(ObjectId, bool, bool)> {
+        let statics: Vec<(ObjectId, &StaticDef)> = self
+            .ability_sources()
+            .into_iter()
+            .flat_map(|s| self.live_statics(s).map(move |st| (s, &st.def)))
+            .filter(|(_, st)| matches!(st, StaticDef::CantAttack { .. } | StaticDef::CantBlock { .. }))
+            .collect();
+        self.battlefield
+            .iter()
+            .copied()
+            .filter(|&id| self.is_creature(id))
+            .filter_map(|id| {
+                let controller = self.obj(id).controller;
+                let hit = |want_attack: bool| {
+                    statics.iter().any(|&(s, st)| {
+                        let valid = match st {
+                            StaticDef::CantAttack { valid } if want_attack => valid,
+                            StaticDef::CantBlock { valid } if !want_attack => valid,
+                            _ => return false,
+                        };
+                        s != id && self.card_matches(valid, id, s, self.obj(s).controller) && !self.stx_ignored(s, controller)
+                    })
+                };
+                let given = |k: &Keyword| self.has_keyword(id, k) && !self.obj(id).def.keywords.contains(k);
+                let both = given(&Keyword::CantAttackOrBlock);
+                let attack = both || given(&Keyword::CantAttackKw) || hit(true);
+                let block = both || given(&Keyword::CantBlock) || hit(false);
+                (attack || block).then_some((id, attack, block))
+            })
+            .collect()
+    }
+
     /// 这只生物已经出不了力（给 AI 估值用，不是规则判定）：横置着又长久不能重置（被「不能重置」的灵气压住），
     /// 或者既不能攻击也不能阻挡（和平主义）。守军只是不能攻击、还能挡，不算；只管这一回合的限制多半只占一头，也不算。
     pub fn sidelined(&self, id: ObjectId) -> bool {

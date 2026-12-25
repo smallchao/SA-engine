@@ -114,17 +114,18 @@ impl Game {
 
     /// 同上；`mana` 为真时问的是法术力异能。
     pub(crate) fn activation_allowed(&self, player: PlayerId, source: ObjectId, mana: bool) -> bool {
-        !self.stx_cant_activate(source, mana) && !self.active_statics().iter().any(|(s, st)| match st {
-            StaticDef::CantBeActivated { valid, activator, mana: m, kind } => {
-                // 只管某一类异能的另按具体异能判（crate::statics::restrictions）
-                if kind.is_some() || mana && !m {
-                    return false;
-                }
-                let ctl = self.obj(*s).controller;
-                self.card_matches(valid, source, *s, ctl) && activator.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(*s))) && !self.stx_ignored(*s, self.obj(source).controller)
-            }
-            _ => false,
-        })
+        !self.stx_cant_activate(source, mana) && !self.active_statics().iter().any(|(s, st)| self.cant_be_activated_hit(*s, st, player, source, mana))
+    }
+
+    /// 来源 `s` 的这条「不能起动」（不分类别的那种）管不管得到 `source` 上的异能。
+    pub(crate) fn cant_be_activated_hit(&self, s: ObjectId, st: &StaticDef, player: PlayerId, source: ObjectId, mana: bool) -> bool {
+        let StaticDef::CantBeActivated { valid, activator, mana: m, kind } = st else { return false };
+        // 只管某一类异能的另按具体异能判（crate::statics::restrictions）
+        if kind.is_some() || mana && !m {
+            return false;
+        }
+        let ctl = self.obj(s).controller;
+        self.card_matches(valid, source, s, ctl) && activator.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(s))) && !self.stx_ignored(s, self.obj(source).controller)
     }
 
     /// 这个对象有来自 `source` 的保护（702.16）：反色保护与「来自某类」的保护。

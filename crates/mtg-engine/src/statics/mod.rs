@@ -3,6 +3,7 @@
 pub(crate) mod combat;
 pub(crate) mod layer_mods;
 pub mod layers;
+pub mod locks;
 pub(crate) mod permit;
 pub(crate) mod restrictions;
 pub(crate) mod view;

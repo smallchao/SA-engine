@@ -83,6 +83,7 @@ pub mod view;
 
 pub use crate::casting::announce::Announced;
 pub use crate::casting::actions::BarReason;
+pub use crate::statics::locks::LockKind;
 pub use crate::card::{CardDef, Unsupported};
 pub use crate::db::CardDb;
 pub use crate::dev::DevOp;
