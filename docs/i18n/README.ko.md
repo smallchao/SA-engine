@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="라이선스: MIT 또는 Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="라이선스: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT 카드" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
@@ -38,7 +38,7 @@
 
 **SA-engine**은 *매직: 더 개더링* 종합 규칙(Comprehensive Rules)을 Rust의 순수하고 결정론적인 상태 머신으로 구현합니다. 카드 스크립트와 플레이어 액션을 전달하면 게임을 진행시키고 다음 타입이 지정된 `Decision`과 순서가 보장된 `Event` 스트림을 반환합니다. 내부에 AI, 렌더러, 네트워크 코드가 전혀 없기 때문에 React/WebAssembly 브라우저 테이블, 네이티브 데스크톱/모바일 클라이언트, 권위형 멀티플레이어 서버, 규칙 테스트 하니스, 또는 강화 학습 / MCTS 탐색 루프 어디에나 동일한 용이성으로 통합할 수 있습니다.
 
-저장소에는 **33,563개의 클린룸 카드 스크립트와 865개의 토큰/던전 스크립트**가 `cards/` 아래에 기본 번들로 포함되어 있으며, 엔진 본체와 함께 **MIT / Apache-2.0** 듀얼 라이선스로 배포됩니다. 클론 후 단일 명령어로 전체 게임을 실행할 수 있습니다.
+저장소에는 **33,563개의 클린룸 카드 스크립트와 865개의 토큰/던전 스크립트**가 `cards/` 아래에 기본 번들로 포함되어 있으며, 엔진 본체와 함께 **MIT** 라이선스로 배포됩니다. 클론 후 단일 명령어로 전체 게임을 실행할 수 있습니다.
 
 ## 왜 SA-engine인가
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
 │   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
-│   │   ├── tests/          # pure unit tests (MIT / Apache-2.0)
+│   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT / Apache-2.0)
+├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
@@ -283,7 +283,7 @@ cargo run --release --example perf -- cards/cardsfolder                 # clone 
 ## FAQ
 
 **SA-engine은 Forge와 관련이 있나요?**  
-아니요. SA-engine은 Rust로 처음부터 독립적으로 작성되었습니다. 카드 스크립트 문법은 매직 시뮬레이터 생태계에서 익숙한 표기 관례를 따르지만, `cards/` 아래에 번들된 모든 카드 스크립트는 공식 오라클 텍스트와 종합 규칙을 바탕으로 대규모 클린룸 프로세스를 통해 독자적으로 작성되었으며 MIT / Apache-2.0 라이선스로 배포됩니다.
+아니요. SA-engine은 Rust로 처음부터 독립적으로 작성되었습니다. 카드 스크립트 문법은 매직 시뮬레이터 생태계에서 익숙한 표기 관례를 따르지만, `cards/` 아래에 번들된 모든 카드 스크립트는 공식 오라클 텍스트와 종합 규칙을 바탕으로 대규모 클린룸 프로세스를 통해 독자적으로 작성되었으며 MIT 라이선스로 배포됩니다.
 
 **Wizards of the Coast의 공식 제품인가요?**  
 아니요. SA-engine은 팬 콘텐츠 정책에 따라 허용되는 비공식 팬 콘텐츠이며, Wizards의 승인이나 보증을 받지 않았습니다. 사용된 자료의 일부는 Wizards of the Coast의 자산입니다. ©Wizards of the Coast LLC. 이 저장소에는 카드 이미지나 독점 클라이언트 자산이 전혀 포함되어 있지 않습니다.
@@ -294,4 +294,4 @@ cargo run --release --example perf -- cards/cardsfolder                 # clone 
 
 ## 라이선스
 
-엔진 소스 코드와 번들 클린룸 카드 스크립트(`cards/`) 모두 사용자의 선택에 따라 [MIT](../../LICENSE-MIT) 또는 [Apache 2.0](../../LICENSE-APACHE) 듀얼 라이선스가 적용됩니다. 자세한 내용은 [NOTICE](../../NOTICE)를 참조하세요.
+엔진 소스 코드와 번들 클린룸 카드 스크립트(`cards/`) 모두 [MIT](../../LICENSE) 라이선스가 적용됩니다. 자세한 내용은 [NOTICE](../../NOTICE)를 참조하세요.

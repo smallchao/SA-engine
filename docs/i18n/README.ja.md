@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="ライセンス: MIT または Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="ライセンス: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MITカード" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
@@ -38,7 +38,7 @@
 
 **SA-engine** は、*マジック：ザ・ギャザリング* 総合ルール（Comprehensive Rules）を Rust で純粋かつ決定論的なステートマシンとして実装したエンジンです。カードスクリプトとプレイヤーのアクションを渡すと、ゲームを進行させて次の型付き `Decision` と順序付き `Event` ストリームを返します。内部に AI・レンダラー・ネットワーク処理は一切含まれていないため、React/WebAssembly ブラウザ対戦卓、ネイティブのデスクトップ/モバイルクライアント、権威型マルチプレイヤーサーバー、ルールテストハーネス、あるいは強化学習 / MCTS 探索ループのいずれにも等しく容易に組み込めます。
 
-リポジトリには **33,563枚のクリーンルーム独自カードスクリプトと865種のトークン/ダンジョンスクリプト** が `cards/` に標準同梱されており、エンジン本体とともに **MIT / Apache-2.0** のデュアルライセンスで提供されます。クローン後、1コマンドでフルゲームを実行できます。
+リポジトリには **33,563枚のクリーンルーム独自カードスクリプトと865種のトークン/ダンジョンスクリプト** が `cards/` に標準同梱されており、エンジン本体とともに **MIT** ライセンスで提供されます。クローン後、1コマンドでフルゲームを実行できます。
 
 ## なぜ SA-engine なのか
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
 │   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
-│   │   ├── tests/          # pure unit tests (MIT / Apache-2.0)
+│   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT / Apache-2.0)
+├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
@@ -283,7 +283,7 @@ cargo run --release --example perf -- cards/cardsfolder                 # clone 
 ## FAQ
 
 **SA-engine は Forge と関係がありますか？**  
-いいえ。SA-engine は Rust でゼロから独立して書かれています。カードスクリプト構文はマジック・シミュレーター界隈で広く親しまれている記法を踏襲していますが、`cards/` に同梱されているすべてのカードスクリプトは公式オラクルテキストおよび総合ルールに基づき、大規模なクリーンルームプロセスで独自に執筆されたものであり、MIT / Apache-2.0 ライセンスの下で公開されています。
+いいえ。SA-engine は Rust でゼロから独立して書かれています。カードスクリプト構文はマジック・シミュレーター界隈で広く親しまれている記法を踏襲していますが、`cards/` に同梱されているすべてのカードスクリプトは公式オラクルテキストおよび総合ルールに基づき、大規模なクリーンルームプロセスで独自に執筆されたものであり、MIT ライセンスの下で公開されています。
 
 **これはウィザーズ・オブ・ザ・コーストの公式製品ですか？**  
 いいえ。SA-engine はファンコンテンツ・ポリシーの下で許可された非公式ファンコンテンツであり、ウィザーズ社の承認・推薦を受けたものではありません。使用されている素材の一部はウィザーズ・オブ・ザ・コースト社の財産です。©Wizards of the Coast LLC. 本リポジトリにはカード画像およびプロプライエタリなクライアント資産は一切含まれていません。
@@ -294,4 +294,4 @@ cargo run --release --example perf -- cards/cardsfolder                 # clone 
 
 ## ライセンス
 
-エンジン本体のソースコードおよび同梱クリーンルームカードスクリプト（`cards/`）の双方について、[MIT](../../LICENSE-MIT) または [Apache 2.0](../../LICENSE-APACHE) のデュアルライセンス（選択可）で提供されます。詳細は [NOTICE](../../NOTICE) を参照してください。
+エンジン本体のソースコードおよび同梱クリーンルームカードスクリプト（`cards/`）の双方について、[MIT](../../LICENSE) ライセンスで提供されます。詳細は [NOTICE](../../NOTICE) を参照してください。

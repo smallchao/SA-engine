@@ -28,5 +28,5 @@ or a Rust test under `crates/mtg-engine/tests/`. Test card scripts go in `crates
 
 ## License
 
-By contributing you agree that your contribution is dual-licensed under MIT or Apache-2.0, like the rest of the code.
-Card-script fixtures you add under `crates/mtg-engine/tests/` are GPL-3.0-or-later, see [NOTICE](NOTICE).
+By contributing you agree that your contribution is licensed under [MIT](LICENSE), like the rest of the code.
+Card scripts, including test fixtures, must be your own work: do not copy them from Forge or other GPL projects.

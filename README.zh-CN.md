@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="许可证：MIT 或 Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="许可证：MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT 牌脚本" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
@@ -38,7 +38,7 @@
 
 **SA-engine** 用 Rust 将威世智《万智牌综合规则》实现为纯确定性状态机。你给它牌脚本和玩家动作，它推进对局并返回下一个带类型的 `Decision` 与有序 `Event` 流。引擎内部没有 AI、没有渲染、没有网络代码——无论是 React/WebAssembly 浏览器牌桌、原生跨平台客户端、权威联机服务器、规则回归测试，还是强化学习 / MCTS 树搜索循环，都能干净接入。
 
-本仓库开箱自带 **33,563 张洁净室独立编写的牌张脚本与 865 个衍生物/地城脚本**（`cards/`），与引擎本体一同按 **MIT / Apache-2.0** 双许可开源。克隆后一条命令即可完整打完一局。
+本仓库开箱自带 **33,563 张洁净室独立编写的牌张脚本与 865 个衍生物/地城脚本**（`cards/`），与引擎本体一同按 **MIT** 许可开源。克隆后一条命令即可完整打完一局。
 
 ## 为什么重新写一个引擎
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # 引擎（card/ = 编译层，根下 = 规则层）
 │   │   ├── src/bin/        # card-coverage、card-index、scenario-run
 │   │   ├── examples/       # quickstart、fuzz、perf、loadcheck
-│   │   ├── tests/          # 纯单元测试（MIT / Apache-2.0）
+│   │   ├── tests/          # 纯单元测试（MIT）
 │   │   └── data/           # 编译器使用的类别清单
 │   └── mtg-meter/          # 确定性映射与工作量计数
-├── cards/                  # 33,563 洁净室牌脚本与 865 衍生物/地城（MIT / Apache-2.0）
+├── cards/                  # 33,563 洁净室牌脚本与 865 衍生物/地城（MIT）
 ├── wasm/                   # WebAssembly JSON 桥接
 ├── demo/                   # React + WASM 交互式浏览器牌桌与检视器
 └── docs/
@@ -283,7 +283,7 @@ cargo run --release --example perf -- cards/cardsfolder                 # 克隆
 ## 常见问题
 
 **SA-engine 和 Forge 有什么关系？**  
-没有关系。SA-engine 是用 Rust 从零独立编写的规则引擎；卡牌脚本仅在语法格式上参考了万智牌模拟器生态的通用写法，仓库自带的 `cards/` 牌张脚本全部基于官方牌面描述与《综合规则》通过大规模洁净室独立编写，并与引擎本体一同以 MIT / Apache-2.0 协议开源。
+没有关系。SA-engine 是用 Rust 从零独立编写的规则引擎；卡牌脚本仅在语法格式上参考了万智牌模拟器生态的通用写法，仓库自带的 `cards/` 牌张脚本全部基于官方牌面描述与《综合规则》通过大规模洁净室独立编写，并与引擎本体一同以 MIT 协议开源。
 
 **这是威世智（Wizards of the Coast）的官方项目吗？**  
 不是。SA-engine 是依据威世智《粉丝内容政策》制作的非官方粉丝作品，未经威世智认可或赞助。万智牌（Magic: The Gathering）及其相关名称归 Wizards of the Coast LLC 所有。本仓库不含任何卡图或专有客户端资源。
@@ -294,4 +294,4 @@ cargo run --release --example perf -- cards/cardsfolder                 # 克隆
 
 ## 许可证
 
-引擎代码与自带洁净室牌张脚本库（`cards/`）均按 [MIT](LICENSE-MIT) 或 [Apache 2.0](LICENSE-APACHE) 双许可开源，任选其一，见 [NOTICE](NOTICE)。
+引擎代码与自带洁净室牌张脚本库（`cards/`）均按 [MIT](LICENSE) 许可开源，见 [NOTICE](NOTICE)。

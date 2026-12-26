@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="Licence : MIT ou Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="Licence : MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32 800+ cartes MIT" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98,2 %" />
@@ -38,7 +38,7 @@
 
 **SA-engine** implémente les *Règles Complètes de Magic: The Gathering* sous la forme d'une machine à états pure et déterministe en Rust. Fournissez-lui des scripts de cartes et des actions de joueurs ; il fait progresser la partie et renvoie la prochaine `Decision` typée ainsi qu'un flux ordonné d'`Event`s. Il ne contient aucune IA, aucun moteur de rendu ni aucun code réseau — il peut donc alimenter tout aussi facilement une table navigateur React/WebAssembly, un client natif bureau/mobile, un serveur multijoueur faisant autorité, un banc de tests de règles ou une boucle d'apprentissage par renforcement / recherche MCTS.
 
-Prêt à l'emploi, le dépôt inclut **32 836 scripts de cartes écrits en salle blanche et 865 scripts de jetons/donjons** dans `cards/`, sous double licence **MIT / Apache-2.0** aux côtés du moteur lui-même. Clonez et lancez une partie complète en une seule commande.
+Prêt à l'emploi, le dépôt inclut **32 836 scripts de cartes écrits en salle blanche et 865 scripts de jetons/donjons** dans `cards/`, sous licence **MIT** aux côtés du moteur lui-même. Clonez et lancez une partie complète en une seule commande.
 
 ## Pourquoi SA-engine
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
 │   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
-│   │   ├── tests/          # pure unit tests (MIT / Apache-2.0)
+│   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT / Apache-2.0)
+├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
@@ -283,7 +283,7 @@ Les commentaires du code et les notes de conception sont rédigés en chinois. L
 ## FAQ
 
 **SA-engine est-il affilié à Forge ?**  
-Non. SA-engine a été écrit indépendamment en Rust à partir de zéro. Sa syntaxe de scripts de cartes adopte des conventions familières de l'écosystème des simulateurs Magic, tandis que tous les scripts inclus dans `cards/` ont été rédigés indépendamment dans le cadre d'un vaste processus en salle blanche à partir du texte Oracle officiel et des Règles Complètes, et sont publiés sous licence MIT / Apache-2.0.
+Non. SA-engine a été écrit indépendamment en Rust à partir de zéro. Sa syntaxe de scripts de cartes adopte des conventions familières de l'écosystème des simulateurs Magic, tandis que tous les scripts inclus dans `cards/` ont été rédigés indépendamment dans le cadre d'un vaste processus en salle blanche à partir du texte Oracle officiel et des Règles Complètes, et sont publiés sous licence MIT.
 
 **Est-ce un produit officiel de Wizards of the Coast ?**  
 Non. SA-engine est un Contenu de Fan non officiel autorisé par la Politique relative au Contenu de Fan. Non approuvé ni soutenu par Wizards. Certaines parties du matériel utilisé sont la propriété de Wizards of the Coast. ©Wizards of the Coast LLC. Ce dépôt ne contient aucune image de carte ni aucun actif client propriétaire.
@@ -294,4 +294,4 @@ Non. SA-engine est un Contenu de Fan non officiel autorisé par la Politique rel
 
 ## Licence
 
-Double licence [MIT](../../LICENSE-MIT) ou [Apache 2.0](../../LICENSE-APACHE), à votre choix, couvrant à la fois le code source du moteur et les scripts de cartes en salle blanche inclus (`cards/`). Voir [NOTICE](../../NOTICE).
+Licence [MIT](../../LICENSE), couvrant à la fois le code source du moteur et les scripts de cartes en salle blanche inclus (`cards/`). Voir [NOTICE](../../NOTICE).

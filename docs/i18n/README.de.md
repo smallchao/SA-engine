@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="Lizenz: MIT oder Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="Lizenz: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32.800+ MIT-Karten" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98,2 %" />
@@ -38,7 +38,7 @@
 
 **SA-engine** implementiert die *Magic: The Gathering* Comprehensive Rules als reine, deterministische Zustandsmaschine in Rust. Man übergibt Kartenskripte und Spieleraktionen; die Engine treibt die Partie voran und liefert die nächste typisierte `Decision` sowie einen geordneten Strom von `Event`s zurück. Es gibt weder KI noch Renderer oder Netzwerkcode darin — so betreibt sie mit gleicher Leichtigkeit einen React/WebAssembly-Browsertisch, einen nativen Desktop-/Mobile-Client, einen autoritativen Multiplayer-Server, eine Regel-Testumgebung oder eine Reinforcement-Learning-/MCTS-Suchschleife.
 
-Direkt ab Werk bündelt das Repository **32.836 Clean-Room-Kartenskripte und 865 Spielstein-/Gewölbe-Skripte** unter `cards/`, doppelt lizenziert unter **MIT / Apache-2.0** gemeinsam mit der Engine selbst. Klonen und eine komplette Partie mit einem einzigen Befehl starten.
+Direkt ab Werk bündelt das Repository **32.836 Clean-Room-Kartenskripte und 865 Spielstein-/Gewölbe-Skripte** unter `cards/`, lizenziert unter **MIT** gemeinsam mit der Engine selbst. Klonen und eine komplette Partie mit einem einzigen Befehl starten.
 
 ## Warum SA-engine
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
 │   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
-│   │   ├── tests/          # pure unit tests (MIT / Apache-2.0)
+│   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT / Apache-2.0)
+├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
@@ -283,7 +283,7 @@ Codekommentare und Designnotizen sind auf Chinesisch verfasst. Issues und Pull R
 ## FAQ
 
 **Ist SA-engine mit Forge verbunden?**  
-Nein. SA-engine wurde unabhängig von Grund auf in Rust geschrieben. Die Kartenskript-Syntax übernimmt Konventionen, die im breiteren Magic-Simulator-Ökosystem vertraut sind, während alle gebündelten Kartenskripte unter `cards/` unabhängig in einem groß angelegten Clean-Room-Verfahren aus dem offiziellen Oracle-Text und den Comprehensive Rules erstellt wurden und unter MIT / Apache-2.0 lizenziert sind.
+Nein. SA-engine wurde unabhängig von Grund auf in Rust geschrieben. Die Kartenskript-Syntax übernimmt Konventionen, die im breiteren Magic-Simulator-Ökosystem vertraut sind, während alle gebündelten Kartenskripte unter `cards/` unabhängig in einem groß angelegten Clean-Room-Verfahren aus dem offiziellen Oracle-Text und den Comprehensive Rules erstellt wurden und unter MIT lizenziert sind.
 
 **Ist dies ein offizielles Produkt von Wizards of the Coast?**  
 Nein. SA-engine ist inoffizieller Fan-Content gemäß der Fan-Content-Richtlinie und wird von Wizards weder genehmigt noch unterstützt. Teile der verwendeten Materialien sind Eigentum von Wizards of the Coast. ©Wizards of the Coast LLC. Dieses Repository enthält keine Kartenbilder und keine proprietären Client-Assets.
@@ -294,4 +294,4 @@ Nein. SA-engine ist inoffizieller Fan-Content gemäß der Fan-Content-Richtlinie
 
 ## Lizenz
 
-Doppelt lizenziert unter [MIT](../../LICENSE-MIT) oder [Apache 2.0](../../LICENSE-APACHE), nach eigener Wahl, sowohl für den Engine-Quellcode als auch für die gebündelten Clean-Room-Kartenskripte (`cards/`). Siehe [NOTICE](../../NOTICE).
+Lizenziert unter [MIT](../../LICENSE), sowohl für den Engine-Quellcode als auch für die gebündelten Clean-Room-Kartenskripte (`cards/`). Siehe [NOTICE](../../NOTICE).

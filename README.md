@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-c99a3e?style=for-the-badge" alt="License: MIT or Apache-2.0" />
+  <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="License: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
   <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT cards" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
@@ -38,7 +38,7 @@
 
 **SA-engine** implements the *Magic: The Gathering* Comprehensive Rules as a pure, deterministic state machine in Rust. Give it card scripts and player actions; it advances the game and returns the next typed `Decision` plus an ordered stream of `Event`s. There is no AI, no renderer, and no networking inside — so it powers a React/WebAssembly browser table, a native desktop/mobile client, an authoritative multiplayer server, a rules test harness, or a reinforcement-learning / MCTS search loop with equal ease.
 
-Out of the box, the repository bundles **33,563 clean-room card scripts and 865 token/dungeon scripts** under `cards/`, dual-licensed **MIT / Apache-2.0** alongside the engine itself. Clone and run a full game in one command.
+Out of the box, the repository bundles **33,563 clean-room card scripts and 865 token/dungeon scripts** under `cards/`, licensed under **MIT** alongside the engine itself. Clone and run a full game in one command.
 
 ## Why SA-engine
 
@@ -252,10 +252,10 @@ SA-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
 │   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
-│   │   ├── tests/          # pure unit tests (MIT / Apache-2.0)
+│   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT / Apache-2.0)
+├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
@@ -283,7 +283,7 @@ Code comments and design notes are written in Chinese. Issues and pull requests 
 ## FAQ
 
 **Is SA-engine affiliated with Forge?**  
-No. SA-engine is written independently in Rust from scratch. Its card-script syntax adopts conventions familiar to the broader Magic simulator ecosystem, while all bundled card scripts under `cards/` were written independently in a large-scale clean-room process from official Oracle text and the Comprehensive Rules, and are licensed under MIT / Apache-2.0.
+No. SA-engine is written independently in Rust from scratch. Its card-script syntax adopts conventions familiar to the broader Magic simulator ecosystem, while all bundled card scripts under `cards/` were written independently in a large-scale clean-room process from official Oracle text and the Comprehensive Rules, and are licensed under MIT.
 
 **Is this an official Wizards of the Coast product?**  
 No. SA-engine is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. This repository contains no card images and no proprietary client assets.
@@ -294,4 +294,4 @@ No. SA-engine is unofficial Fan Content permitted under the Fan Content Policy. 
 
 ## License
 
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your option, covering both the engine source code and the bundled clean-room card scripts (`cards/`). See [NOTICE](NOTICE).
+Licensed under [MIT](LICENSE), covering both the engine source code and the bundled clean-room card scripts (`cards/`). See [NOTICE](NOTICE).
