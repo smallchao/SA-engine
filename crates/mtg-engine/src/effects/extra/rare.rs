@@ -329,6 +329,9 @@ impl Game {
         if self.progress == 0 {
             let n = self.amount(amount, item).max(0) as usize;
             let cards: Vec<ObjectId> = self.player(p).library.iter().rev().take(n).copied().collect();
+            if answer.is_none() && !cards.is_empty() {
+                self.emit(Event::LookedAtLibrary { viewer: by, player: p, cards: cards.clone() });
+            }
             if cards.len() < 2 {
                 // 只有一张也看过了
                 self.note_seen(by, &cards);

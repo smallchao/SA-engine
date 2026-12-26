@@ -726,6 +726,12 @@ impl Game {
         } else {
             k
         };
+        // 看了几张是公开的。整叠直接翻到公开区（「放逐牌库顶三张」）、随机挑的不算看
+        let all_public = min == k && k == looked.len() && matches!(d.to, Zone::Exile | Zone::Graveyard | Zone::Battlefield) && !d.opts.face_down;
+        let blind = d.change.is_none() && d.valid.is_none() && d.to == Zone::Exile && d.opts.face_down && !d.opts.may_look;
+        if answer.is_none() && !d.reveal && !d.random && !looked.is_empty() && !all_public && !blind {
+            self.emit(Event::LookedAtLibrary { viewer, player: p, cards: looked.clone() });
+        }
         let chosen: Vec<ObjectId> = if d.random {
             let mut o = fits.clone();
             self.rng.shuffle(&mut o);
@@ -805,6 +811,9 @@ impl Game {
             self.imprint(item.source, moved.iter().copied().chain(rest_preview.iter().copied()));
         }
         if rest_stays {
+            for c in rest_preview {
+                self.emit_library_placed(c, false);
+            }
             return Ok(NodeResult::Done);
         }
         let mut rest: Vec<ObjectId> = looked.into_iter().filter(|c| !chosen.contains(c)).collect();
@@ -831,6 +840,7 @@ impl Game {
                 let lib = &mut self.player_mut(p).library;
                 lib.retain(|&x| x != c);
                 lib.push(c);
+                self.emit_library_placed(c, false);
                 continue;
             }
             self.move_object(c, d.rest_to, MoveOpts { bottom: !d.rest_top, ..MoveOpts::default() });

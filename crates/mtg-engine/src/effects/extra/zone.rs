@@ -569,6 +569,10 @@ impl Game {
                     None if min == k && k == options.len() && !f.different_names && each == 0 && f.rules.is_empty() && !first_look => options.clone(),
                     // 头一回看：一张都拿不了也问一次（候选是空的），摊开给他看，按确定继续
                     None => {
+                        // 自己的牌库也整副摊开。不记进「看过的牌」（note_seen）：那会把每张牌的位置也一起露出来
+                        if f.pool.is_none() && f.from.contains(&Zone::Library) && owners.contains(&decider) {
+                            looked.extend(self.searchable_library(decider, decider));
+                        }
                         self.dig_looked = looked;
                         let options = if k == 0 { vec![] } else { options };
                         return Ok(NodeResult::Need(Decision::PickCards { player: decider, source: Some(src), purpose: Purpose::Search, options, min, max: k }));

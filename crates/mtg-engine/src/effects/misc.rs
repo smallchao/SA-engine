@@ -198,6 +198,8 @@ impl Game {
                         Some(Action::Arrange { piles }) => {
                             if piles.get(1).is_some_and(|p| p.contains(&top)) {
                                 self.move_object(top, Zone::Graveyard, MoveOpts::default());
+                            } else {
+                                self.emit_library_placed(top, false);
                             }
                         }
                         Some(a) => return Err(EngineError::Illegal(format!("要回答留在牌库顶还是放进坟场，不能 {a:?}"))),

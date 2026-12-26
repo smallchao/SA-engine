@@ -119,7 +119,8 @@ pub enum Event {
     /// 占卜（或刺探）完了：看了 `looked` 张，其中 `away` 张没留在牌库顶（占卜放到底、刺探进坟场）
     Scried { player: PlayerId, surveil: bool, looked: u32, away: u32 },
     /// 一张牌放进牌库后落在哪：`from_top` 是它上面还有几张（0＝牌库顶），`bottom`：放的是牌库底。
-    /// 跟在它的换区事件后面发；「从顶数第 N 张」会再发一次，以后一次为准
+    /// 跟在它的换区事件后面发；「从顶数第 N 张」会再发一次，以后一次为准。
+    /// 没有换区也会发：比点、勘察、看顶之后决定留在顶上或挪到底（牌一直在牌库里），也是公开的
     LibraryPlaced { card: ObjectId, from_top: u32, bottom: bool },
     /// 起手调度的一次宣告生效：`keep` 留牌（`bottom` 张放到牌库底），否则是第 `taken` 次调度
     MulliganDone { player: PlayerId, keep: bool, bottom: u32, taken: u32 },

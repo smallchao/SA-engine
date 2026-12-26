@@ -325,11 +325,13 @@ impl Game {
                     if let Some(c) = card.filter(|c| self.player(p).library.last() == Some(c)) {
                         match answer.take() {
                             Some(Action::Arrange { piles }) => {
-                                if piles.get(1).is_some_and(|b| b.contains(&c)) {
+                                let bottom = piles.get(1).is_some_and(|b| b.contains(&c));
+                                if bottom {
                                     let lib = &mut self.player_mut(p).library;
                                     lib.retain(|x| *x != c);
                                     lib.insert(0, c);
                                 }
+                                self.emit_library_placed(c, bottom);
                             }
                             Some(a) => return Err(EngineError::Illegal(format!("要决定放顶还是放底，不能 {a:?}"))),
                             None => return Ok(NodeResult::Need(Decision::Arrange { player: p, source: Some(src), purpose: Purpose::Clash, cards: vec![c], piles: vec![Pile::LibraryTop, Pile::LibraryBottom] })),

@@ -692,6 +692,10 @@ impl Game {
         let looked: Vec<ObjectId> = self.player(p).library.iter().rev().take(n).copied().collect();
         let fits: Vec<ObjectId> = looked.iter().copied().filter(|&c| valid.as_ref().map_or(true, |v| self.card_matches(v, c, src, p))).collect();
         self.dig_looked.clear();
+        // 看了几张是公开的（是哪几张只有他知道）
+        if answer.is_none() && !looked.is_empty() {
+            self.emit(Event::LookedAtLibrary { viewer: p, player: p, cards: looked.clone() });
+        }
         let chosen: Vec<ObjectId> = match change {
             None => fits,
             Some(k) => {
@@ -914,6 +918,7 @@ impl Game {
                 if *from == Zone::Library && answer.is_none() {
                     self.emit(Event::LibrarySearched { player: chooser, owner: chooser });
                 }
+                self.dig_looked.clear();
                 let chosen = match answer {
                     Some(Action::PickCards { cards }) => {
                         check_pick(&cards, &options, min, max)?;
@@ -921,7 +926,13 @@ impl Game {
                     }
                     Some(a) => return Err(EngineError::Illegal(format!("要选牌，不能 {a:?}"))),
                     None if min == max && max == options.len() => options.clone(),
-                    None => return Ok(NodeResult::Need(Decision::PickCards { player: chooser, source: Some(src), purpose: Purpose::Search, options, min, max })),
+                    None => {
+                        // 搜自己的牌库：整副都翻看得到，不只是能拿的那几张
+                        if *from == Zone::Library {
+                            self.dig_looked = self.searchable_library(chooser, chooser);
+                        }
+                        return Ok(NodeResult::Need(Decision::PickCards { player: chooser, source: Some(src), purpose: Purpose::Search, options, min, max }));
+                    }
                 };
                 if *from == Zone::Library && chosen.is_empty() && n > 0 {
                     self.emit(Event::SearchFoundNothing { player: chooser, source: src, empty: options.is_empty() });
