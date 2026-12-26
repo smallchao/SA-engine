@@ -56,6 +56,8 @@ pub enum TrxReplEvent {
     Absent,
     /// 时空行走（改成别的事）；`die_only`：只管掷时空骰掷出来的（ValidCause$ PlanarDie）
     Planeswalk { player: Option<ValidExpr>, die_only: bool },
+    /// 启动诡局（改成别的事）
+    SetInMotion { player: Option<ValidExpr> },
     /// 时空骰掷出的空白都算混沌（混沌以太）
     PlanarBlankIsChaos,
     /// 增殖（改次数）
@@ -280,6 +282,7 @@ pub fn compile_replacement(name: &str, p: &mut Params, svars: &BTreeMap<String, 
             };
             TrxReplEvent::Planeswalk { player: valid(p, "ValidPlayer")?, die_only }
         }
+        "SetInMotion" => TrxReplEvent::SetInMotion { player: valid(p, "ValidPlayer")? },
         "PlanarDiceResult" => {
             let body = p.peek("ReplaceWith").and_then(|n| svars.get(n)).cloned().unwrap_or_default();
             if p.take("ValidRoll").as_deref() != Some("Blank") || !body.contains("VarName$ Result") || !body.contains("VarValue$ Chaos") {
@@ -388,7 +391,7 @@ pub fn compile_replacement(name: &str, p: &mut Params, svars: &BTreeMap<String, 
                     }
                     None => ReplAction::Instead(ab),
                 },
-                _ if ab.needs_decisions() && !matches!(event, TrxReplEvent::Destroy { .. } | TrxReplEvent::Explore { .. } | TrxReplEvent::Scry { .. } | TrxReplEvent::DrawCards { .. } | TrxReplEvent::Connive { .. } | TrxReplEvent::Planeswalk { .. }) => return Err(bad("替代效果里要做选择")),
+                _ if ab.needs_decisions() && !matches!(event, TrxReplEvent::Destroy { .. } | TrxReplEvent::Explore { .. } | TrxReplEvent::Scry { .. } | TrxReplEvent::DrawCards { .. } | TrxReplEvent::Connive { .. } | TrxReplEvent::Planeswalk { .. } | TrxReplEvent::SetInMotion { .. }) => return Err(bad("替代效果里要做选择")),
                 _ => ReplAction::Instead(ab),
             }
         }

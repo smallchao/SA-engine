@@ -2,5 +2,7 @@ Name:Demonic Attorney
 ManaCost:1 B B
 Types:Sorcery
 K:Remove CARDNAME from your deck before playing if you're not playing for ante.
-A:SP$ Dig | Defined$ Player | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | WithCountersType$ ANTE | SpellDescription$ Each player antes the top card of their library.
+A:SP$ Dig | Defined$ Player | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBMark | SpellDescription$ Each player antes the top card of their library.
+SVar:DBMark:DB$ PutCounter | Defined$ Remembered | CounterType$ ANTE | CounterNum$ 1 | SubAbility$ DBMarkEnd
+SVar:DBMarkEnd:DB$ Cleanup | ClearRemembered$ True
 Oracle:Remove this card from your deck before playing if you're not playing for ante.\nEach player antes the top card of their library.

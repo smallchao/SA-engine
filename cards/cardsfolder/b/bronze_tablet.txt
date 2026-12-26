@@ -4,8 +4,10 @@ Types:Artifact
 K:Remove CARDNAME from your deck before playing if you're not playing for ante.
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
 SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
-A:AB$ ChangeZone | Cost$ 4 T | ValidTgts$ Permanent.!token+OppOwn | TgtPrompt$ Select target nontoken permanent an opponent owns | Defined$ TargetedAndSelf | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBChoice | SpellDescription$ Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.
-SVar:DBChoice:DB$ GainOwnership | Defined$ Self | DefinedPlayer$ TargetedOwner | UnlessCost$ PayLife<10> | UnlessPayer$ TargetedOwner | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBOwnOther | UnlessAlternative$ DBGrave
-SVar:DBOwnOther:DB$ GainOwnership | Defined$ Targeted | DefinedPlayer$ You
-SVar:DBGrave:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Graveyard
+A:AB$ ChangeZone | Cost$ 4 T | ValidTgts$ Permanent.!token+OppOwn | TgtPrompt$ Select target nontoken permanent an opponent owns | Origin$ Battlefield | Destination$ Exile | Imprint$ True | SubAbility$ DBSelf | SpellDescription$ Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.
+SVar:DBSelf:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBChoice
+SVar:DBChoice:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Graveyard | UnlessCost$ PayLife<10> | UnlessPayer$ TargetedOwner | UnlessSwitched$ True | RememberChanged$ True | SubAbility$ DBOwnThis
+SVar:DBOwnThis:DB$ GainOwnership | Defined$ Self | DefinedPlayer$ TargetedOwner | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBOwnOther
+SVar:DBOwnOther:DB$ GainOwnership | Defined$ Imprinted | DefinedPlayer$ You | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
 Oracle:Remove this card from your deck before playing if you're not playing for ante.\nThis artifact enters tapped.\n{4}, {T}: Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.

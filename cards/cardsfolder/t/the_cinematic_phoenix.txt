@@ -1,0 +1,12 @@
+Name:The Cinematic Phoenix
+ManaCost:3 B R
+Types:Legendary Creature Phoenix
+PT:4/4
+K:Flying
+K:Haste
+K:Protection:Card.Red:Protection from red
+A:AB$ ChangeZone | Cost$ 1 T | ValidTgts$ Creature.Legendary+YouOwn | TgtPrompt$ Select target legendary creature card in your graveyard | Origin$ Graveyard | Destination$ Battlefield | SpellDescription$ Return target legendary creature card from your graveyard to the battlefield.
+A:AB$ ChangeZone | Cost$ tapXType<6/Creature> | ActivationZone$ Graveyard | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | SubAbility$ DBWin | SpellDescription$ Return The Cinematic Phoenix from your graveyard to the battlefield. If you tapped six legendary creatures this way, you win the game.
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ Stars | ConditionSVarCompare$ GE6
+SVar:Stars:Tapped$Valid Creature.Legendary
+Oracle:Flying, haste, protection from red\n{1}, {T}: Return target legendary creature card from your graveyard to the battlefield.\nTap six untapped creatures you control: Return The Cinematic Phoenix from your graveyard to the battlefield. If you tapped six legendary creatures this way, you win the game.

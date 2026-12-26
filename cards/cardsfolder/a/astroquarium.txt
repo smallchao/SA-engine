@@ -3,7 +3,8 @@ ManaCost:2 U
 Types:Artifact
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSticker | TriggerDescription$ When this artifact enters, you may put an art sticker on it.
 SVar:TrigSticker:DB$ PutSticker | Kind$ Art | Defined$ Self | Optional$ True
-A:AB$ Branch | Cost$ 1 T | SorcerySpeed$ True | ValidTgts$ Creature | BranchConditionDefined$ Self | BranchConditionPresent$ Card.Self+stickeredWith Art | TrueSubAbility$ DBOct | FalseSubAbility$ DBShark | SpellDescription$ Until end of turn, target creature becomes a blue Shark with base power and toughness 4/4, or an 8/8 blue Octopus if this artifact has an art sticker. Activate only as a sorcery.
-SVar:DBShark:DB$ Animate | Defined$ Targeted | Power$ 4 | Toughness$ 4 | Colors$ Blue | Types$ Shark | OverwriteColors$ True | OverwriteTypes$ True | KeepCardTypes$ True | KeepSupertypes$ True
-SVar:DBOct:DB$ Animate | Defined$ Targeted | Power$ 8 | Toughness$ 8 | Colors$ Blue | Types$ Octopus | OverwriteColors$ True | OverwriteTypes$ True | KeepCardTypes$ True | KeepSupertypes$ True
+A:AB$ Branch | Cost$ 1 T | SorcerySpeed$ True | ValidTgts$ Creature | BranchConditionSVar$ HasArt | TrueSubAbility$ DBOct | FalseSubAbility$ DBShark | SpellDescription$ Until end of turn, target creature becomes a blue Shark with base power and toughness 4/4, or an 8/8 blue Octopus if this artifact has an art sticker. Activate only as a sorcery.
+SVar:HasArt:Count$CardStickers.Art
+SVar:DBShark:DB$ Animate | Defined$ Targeted | Power$ 4 | Toughness$ 4 | Colors$ Blue | Types$ Shark | OverwriteColors$ True | RemoveCreatureTypes$ True
+SVar:DBOct:DB$ Animate | Defined$ Targeted | Power$ 8 | Toughness$ 8 | Colors$ Blue | Types$ Octopus | OverwriteColors$ True | RemoveCreatureTypes$ True
 Oracle:When this artifact enters, you may put an art sticker on it.\n{1}, {T}: Until end of turn, target creature becomes a blue Shark with base power and toughness 4/4. If the cracks in this artifact's art are completely covered, that creature becomes a blue Octopus with base power and toughness 8/8 instead. Activate only as a sorcery.

@@ -68,6 +68,21 @@ impl Game {
         id
     }
 
+    /// 对局中途让这张牌成为它拥有者的指挥官，税从 0 起；`replace`：他原来的指挥官不再是指挥官。
+    /// 不是指挥官对局的，照指挥官规则算伤害与命令区，生命不动。
+    pub(crate) fn make_commander(&mut self, card: ObjectId, replace: bool) {
+        if self.obj(card).token {
+            return;
+        }
+        let owner = self.obj(card).owner;
+        if self.seat.rules.is_none() {
+            self.seat.rules = Some(CommanderRules::COMMANDER);
+        }
+        let old = self.commander_root(card);
+        self.seat.commanders.retain(|(o, r)| Some(*r) != old && !(replace && *o == owner));
+        self.seat.commanders.push((owner, card));
+    }
+
     /// 先锋化身（先锋玩法）：放进命令区，按修正值改起始生命与手牌（起手、上限）。在 `start` 之前调。
     pub fn add_vanguard(&mut self, owner: PlayerId, def: Arc<CardDef>) -> ObjectId {
         let (hand, life) = def.seat.vanguard.unwrap_or((0, 0));

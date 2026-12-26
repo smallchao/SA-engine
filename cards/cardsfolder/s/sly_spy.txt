@@ -1,0 +1,8 @@
+Name:Sly Spy
+ManaCost:2 B
+Types:Creature Human Spy
+PT:2/2
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigRoll | TriggerDescription$ Whenever this creature deals combat damage to a player, roll a six-sided die. That player loses life equal to the result.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ Rolled | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ TriggeredTarget | LifeAmount$ Rolled
+Oracle:Whenever this creature deals combat damage to a player, roll a six-sided die. That player loses life equal to the result.

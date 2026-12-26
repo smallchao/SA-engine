@@ -1,0 +1,9 @@
+Name:Hold the Perimeter
+ManaCost:no cost
+Types:Conspiracy
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | CheckSVar$ First | SVarCompare$ EQ1 | Execute$ TrigSoldier | TriggerDescription$ At the beginning of your first upkeep, create a 1/2 white Soldier creature token with defender.
+SVar:TrigSoldier:DB$ Token | TokenScript$ w_1_2_soldier_defender
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player.Other | TriggerZones$ Command | CheckSVar$ First | SVarCompare$ EQ1 | Execute$ TrigGoblin | TriggerDescription$ At the beginning of each other player's first upkeep, that player creates a 1/1 red Goblin creature token with "This token can't block."
+SVar:TrigGoblin:DB$ Token | TokenOwner$ TriggeredPlayer | TokenScript$ r_1_1_goblin_cant_block
+SVar:First:Count$ActivePlayerTurns
+Oracle:(Start the game with this conspiracy face up in the command zone.)\nAt the beginning of your first upkeep, create a 1/2 white Soldier creature token with defender.\nAt the beginning of each other player's first upkeep, that player creates a 1/1 red Goblin creature token with "This token can't block."

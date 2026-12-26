@@ -1,0 +1,10 @@
+Name:Temp of the Damned
+ManaCost:2 B
+Types:Creature Zombie
+PT:3/3
+K:ETBReplacement:Other:DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 6 | ResultSVar$ Rolled | SubAbility$ DBFunk | SpellDescription$ As this creature enters, roll a six-sided die. This creature enters with a number of funk counters on it equal to the result.
+SVar:DBFunk:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ FUNK | CounterNum$ Rolled
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFunk | TriggerDescription$ At the beginning of your upkeep, remove a funk counter from this creature. If you can't, sacrifice it.
+SVar:TrigFunk:DB$ Sacrifice | UnlessCost$ Mandatory SubCounter<1/FUNK> | UnlessPayer$ You
+Oracle:As this creature enters, roll a six-sided die. This creature enters with a number of funk counters on it equal to the result.\nAt the beginning of your upkeep, remove a funk counter from this creature. If you can't, sacrifice it.

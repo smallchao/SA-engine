@@ -372,15 +372,23 @@ impl CardDef {
     }
 
     fn parse_face_inner(text: &str) -> Result<CardDef, Unsupported> {
-        let mut raw = RawCard::parse(text)?;
-        // 只在赌牌时用的牌：开局前就拿出套牌，异能不会上桌（card/keyword/rare.rs 的 ANTE_ONLY）
+        let raw = RawCard::parse(text)?;
+        // 只在赌牌时用的牌：开局前就拿出套牌（card/keyword/rare.rs 的 ANTE_ONLY），异能照读；读不懂的清空异能也不碍事
         let ante_only = raw.keywords.iter().any(|k| k.trim() == crate::card::keyword::rare::ANTE_ONLY);
-        if ante_only {
+        if !ante_only {
+            return Self::compile_face(raw, text);
+        }
+        Self::compile_face(raw, text).or_else(|_| {
+            let mut raw = RawCard::parse(text)?;
             raw.abilities.clear();
             raw.triggers.clear();
             raw.statics.clear();
             raw.replacements.clear();
-        }
+            Self::compile_face(raw, text)
+        })
+    }
+
+    fn compile_face(mut raw: RawCard, text: &str) -> Result<CardDef, Unsupported> {
         raw.abilities = crate::card::activated::split_extra_zones(std::mem::take(&mut raw.abilities));
         // `etbCounter:EACH P1P1,Flying,SHIELD:1:…`：带着这几种各 n 个进场，拆成每种一条（特工工具包）；
         // 不拆的话整串会被当成一种指示物的名字
@@ -521,6 +529,7 @@ impl CardDef {
         card_ext.opening_hand = std::mem::take(&mut kw_acc.opening_hand);
         card_ext.opening_deck = std::mem::take(&mut kw_acc.opening_deck);
         card_ext.mulligan_exile = kw_acc.mulligan_exile;
+        card_ext.setup = std::mem::take(&mut kw_acc.setup);
         card_ext.play_hints = Some(crate::card::play_hint::PlayHints::compile(svars)).filter(|h| !h.is_empty()).map(Box::new);
         card_ext.haunt = kw_acc.haunt.take();
         replacements.extend(std::mem::take(&mut kw_acc.replacements));
@@ -534,7 +543,7 @@ impl CardDef {
         statics.extend(std::mem::take(&mut kw_acc.statics));
         // 先锋化身、阴谋、时空与现象只待在命令区，它的异能都在那里起作用
         let planar = types.has_subtype("Plane") || types.has_subtype("Phenomenon");
-        let vanguard = types.has_subtype("Vanguard") || types.has_subtype("Scheme") || types.has_subtype("Identity") || planar;
+        let vanguard = types.has_subtype("Vanguard") || types.has_subtype("Conspiracy") || types.has_subtype("Scheme") || types.has_subtype("Identity") || planar;
         for s in &raw.statics {
             let line = if vanguard { s.replace("| EffectZone$ Command", "") } else { s.clone() };
             // 这个咒语自己的附加费用写成加费静态能力（card/cost/parts.rs），施放时与其他附加费用一起付
@@ -673,7 +682,8 @@ impl CardDef {
             spell = card_ext.haunt.clone();
         }
         if !types.is_permanent() && spell.is_none() {
-            if !ante_only {
+            // 赌注牌读不懂时清空了异能，留一条空的
+            if !raw.keywords.iter().any(|k| k.trim() == crate::card::keyword::rare::ANTE_ONLY) {
                 return Err(Unsupported("瞬间或法术没有咒语异能".into()));
             }
             spell = Some(Ability::default());

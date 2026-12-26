@@ -24,6 +24,8 @@ pub enum PStat {
     Type(String),
     /// 坟场里的生物牌
     CreaturesInYard,
+    /// 速度（没有速度算 0）
+    Speed,
 }
 
 /// 伤害从哪来。
@@ -465,6 +467,10 @@ pub enum XProp {
     Allies,
     /// 本回合施放过咒语
     CastSpellThisTurn,
+    /// 本回合施放过这种咒语（`castThisTurn Sorcery`）
+    CastThisTurn(ValidExpr),
+    /// 自己的上一个回合里既没施放咒语，也没有非衍生永久物在他操控下进战场（还没进行过回合的也算）
+    IdleLastTurn,
     /// 是这群牌手之一
     In(Box<XPlayers>),
     /// 堆叠上异能的替身（`Activated`：起动式；`Triggered`：触发式；None：都算）
@@ -1066,6 +1072,9 @@ pub fn parse_player(p: &str) -> Option<Prop> {
     if let Some(rest) = p.strip_prefix("wasAttackedThisTurnBy ") {
         return ValidExpr::parse(rest).ok().map(|v| x(XProp::WasAttackedBy(v)));
     }
+    if let Some(rest) = p.strip_prefix("castThisTurn ") {
+        return ValidExpr::parse(rest).ok().map(|v| x(XProp::CastThisTurn(v)));
+    }
     if let Some(rest) = p.strip_prefix("LostLifeThisTurn ") {
         let (cmp, n) = cmp_num(rest)?;
         return Some(x(XProp::LifeLostThisTurn(cmp, n)));
@@ -1093,6 +1102,7 @@ pub fn parse_player(p: &str) -> Option<Prop> {
         "IsCorrupted" => Some(x(XProp::Poison(Cmp::Ge, 3))),
         "withMostCardsInHand" => most(PStat::CardsInHand, false),
         "withLowestLife" => most(PStat::Life, true),
+        "withMostSpeed" => most(PStat::Speed, false),
         "withMostPermanentInPlay" => most(PStat::Permanents, false),
         "hasMoreLifeThanActive" => vs(PStat::Life, Cmp::Gt),
         "hasMoreCardsInHandThanActive" => vs(PStat::CardsInHand, Cmp::Gt),
@@ -1103,6 +1113,7 @@ pub fn parse_player(p: &str) -> Option<Prop> {
         "withMoreArtifactsThanYou" => Some(x(XProp::VsYou(PStat::Type("Artifact".into()), Cmp::Gt))),
         "withMoreEnchantmentsThanYou" => Some(x(XProp::VsYou(PStat::Type("Enchantment".into()), Cmp::Gt))),
         "castSpellThisTurn" => Some(x(XProp::CastSpellThisTurn)),
+        "idleLastTurn" => Some(x(XProp::IdleLastTurn)),
         "attackedBySourceThisTurn" => Some(x(XProp::AttackedBySource { combat: false })),
         "attackedBySourceThisCombat" => Some(x(XProp::AttackedBySource { combat: true })),
         "attackedWithCreaturesThisTurn" => Some(x(XProp::AttackedWithCreatures)),
@@ -1231,6 +1242,10 @@ pub enum XDefined {
     TriggeredTargets,
     /// 造成触发事件的咒语或异能的操控者（`TriggeredCauseController`，crate::triggers::cause）
     CauseController,
+    /// 让触发它的那颗骰子掷出来的咒语或异能（`TriggeredCause`，给复制用，见 Game::note_dice_cause）
+    DiceCause,
+    /// 本回合最后一个对你造成伤害的符合条件的来源的操控者（`LastSourceToDamageYou <筛选>`，已离场的按最后已知信息）
+    LastDamagedYou(ValidExpr),
     /// 触发它的那条异能付费时用掉的牌（`TriggeredSpellAbility>TappedCards`）
     TriggeredPaid(PaidKind),
     /// 触发那一刻的战场快照里符合条件的（`TriggeredLastStateBattlefieldLKICopy.Creature+ControlledBy TriggeredPlayer`）
@@ -1262,6 +1277,9 @@ pub fn parse_defined(d: &str, last_slot: Option<usize>) -> Option<Result<Defined
         Who::Defined(d) => Some(d),
         Who::Slot(_) => None,
     });
+    if let Some(v) = d.strip_prefix("LastSourceToDamageYou ") {
+        return Some(ValidExpr::parse(v).map(|v| Defined::X(Box::new(XDefined::LastDamagedYou(v)))));
+    }
     match d {
         "BottomOfLibrary" => return wrap(XDefined::BottomOfLibrary),
         "OriginalHost" => return wrap(XDefined::OriginalHost),
@@ -1310,6 +1328,7 @@ pub fn parse_defined(d: &str, last_slot: Option<usize>) -> Option<Result<Defined
         // 成为目标触发里被指定为目标的咒语：它那张牌就是触发上下文的 card
         "TriggeredTargetHostCard" => return Some(Ok(Defined::TriggeredCard)),
         "TriggeredCauseController" => return wrap(XDefined::CauseController),
+        "TriggeredCause" => return wrap(XDefined::DiceCause),
         "TriggeredSpellAbility>TappedCards" => return wrap(XDefined::TriggeredPaid(PaidKind::Tapped)),
         "TriggeredLastStateBattlefieldLKICopy" => return wrap(XDefined::TriggeredLki(None)),
         "TriggeredSourceSA" => return Some(Ok(Defined::TriggeredSpell)),

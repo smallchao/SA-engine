@@ -126,6 +126,8 @@ pub struct MemState {
     pub(crate) pending_etb: Vec<(ObjectId, PlayerId, Arc<Ability>, TriggerCtx)>,
     /// 最近被效果移出堆叠的咒语那一项（按它在堆叠上的牌），留给紧接着的「记住那个咒语」读（只留最近几项）
     pub(crate) spell_lki: Vec<(ObjectId, StackItem)>,
+    /// 最近几个让人掷骰的咒语与异能（见 Game::note_dice_cause）：(咒语的牌或异能的替身, 那一项)
+    pub(crate) dice_causes: Vec<(ObjectId, StackItem)>,
     /// 效果对象记住的咒语（RememberSpell$）：连同当时的目标、X、模式，之后能照原样放回堆叠
     pub(crate) remembered_spells: BTreeMap<ObjectId, StackItem>,
     /// 组牌／轮抓时记下的颜色与数（crate::deck_notes）

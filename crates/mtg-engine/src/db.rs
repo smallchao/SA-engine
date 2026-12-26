@@ -589,27 +589,22 @@ pub fn planar_script(t: &str) -> bool {
     t.lines().find_map(|l| l.strip_prefix("Types:")).is_some_and(|ty| ty.split_whitespace().any(|w| matches!(w, "Plane" | "Phenomenon")))
 }
 
-/// 覆盖统计与脚本校验计入的牌：普通支持范围内的牌，加上引擎已支持的时空/现象、魔王（Scheme）、贴纸（Stickers）与炼金重平衡（A-）。
+/// 覆盖统计与脚本校验计入的牌：普通支持范围内的牌，加上引擎已支持的时空/现象、魔王（Scheme）、诡局、游乐设施、奇械、贴纸（Stickers）与炼金重平衡（A-）。
 /// 这些额外类别仍由 `outside_simulator` 拦在随机造牌/补充包候选池之外，但引擎完整支持加载与结算。
 pub fn supported_in_coverage(t: &str) -> bool {
     if !outside_simulator(t) {
         return true;
     }
-    if conjure_by_choice(t)
-        || ["$ AssembleContraption", "$ OpenAttraction"].iter().any(|k| t.contains(k))
-        || (t.contains("ChooseFromList$") && t.contains("Booster Tutor"))
-    {
+    if conjure_by_choice(t) || (t.contains("ChooseFromList$") && t.contains("Booster Tutor")) {
         return false;
     }
     let types = t.lines().find_map(|l| l.strip_prefix("Types:")).unwrap_or("");
-    if types.split_whitespace().any(|w| matches!(w, "Conspiracy" | "Attraction" | "Contraption")) {
-        return false;
-    }
     let name = t.lines().find_map(|l| l.strip_prefix("Name:")).unwrap_or("");
     planar_script(t)
         || sticker_script(t)
         || name.starts_with("A-")
-        || types.split_whitespace().any(|w| w == "Scheme")
+        || ["$ AssembleContraption", "$ OpenAttraction"].iter().any(|k| t.contains(k))
+        || types.split_whitespace().any(|w| matches!(w, "Scheme" | "Conspiracy" | "Attraction" | "Contraption"))
 }
 
 /// 贴纸（Unfinity）牌：贴纸页、往永久物上贴贴纸的、看贴纸的。整套机制不做：对局里不收，牌库里也不列。

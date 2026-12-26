@@ -1,0 +1,14 @@
+Name:Dungeon Master
+ManaCost:2 W U
+Types:Legendary Planeswalker Dungeon Master
+Loyalty:0
+K:ETBReplacement:Other:DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 4 | ResultSVar$ Rolled | SubAbility$ DBLoyal | SpellDescription$ Dungeon Master enters with 1d4+1 loyalty counters on it.
+SVar:DBLoyal:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ LOYALTY | CounterNum$ N
+SVar:N:SVar$Rolled/Plus.1
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Opponent | TokenOwner$ Targeted | TokenScript$ b_1_1_skeleton_gift | SpellDescription$ Target opponent creates a 1/1 black Skeleton creature token with "When this creature dies, each opponent gains 2 life."
+A:AB$ RollDice | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Sides$ 20 | ResultSubAbilities$ 1-1:DBSkip,12-20:DBDraw | SpellDescription$ Roll a d20. If you roll a 1, skip your next turn. If you roll a 12 or higher, draw a card.
+SVar:DBSkip:DB$ SkipTurn | Defined$ You
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+A:AB$ Token | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | TokenScript$ r_3_3_fighter_first_strike,w_1_1_cleric_lifelink,b_2_2_rogue_hexproof,u_1_1_wizard_flying | SpellDescription$ You get an adventuring party.
+Oracle:+1: Target opponent creates a 1/1 black Skeleton creature token with "When this creature dies, each opponent gains 2 life."\n+1: Roll a d20. If you roll a 1, skip your next turn. If you roll a 12 or higher, draw a card.\n−6: You get an adventuring party. (Your party is a 3/3 red Fighter with first strike, a 1/1 white Cleric with lifelink, a 2/2 black Rogue with hexproof, and a 1/1 blue Wizard with flying.)

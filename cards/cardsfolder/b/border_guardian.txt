@@ -1,0 +1,12 @@
+Name:Border Guardian
+ManaCost:4
+Types:Artifact Creature Knight
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Card.BorderColorSilver | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGrow | TriggerDescription$ Whenever you cast a silver-bordered spell, put a +1/+1 counter on this creature.
+SVar:TrigGrow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ SpellCast | ValidCard$ Card.BorderColorBlack | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigSneak | TriggerDescription$ Whenever you cast a black-bordered spell, this creature can't be blocked this turn.
+SVar:TrigSneak:DB$ Effect | RememberObjects$ Self | StaticAbilities$ STSneak | ExileOnMoved$ Battlefield
+SVar:STSneak:Mode$ CantBlockBy | ValidAttacker$ Creature.IsRemembered | Description$ This creature can't be blocked this turn.
+T:Mode$ SpellCast | ValidCard$ Card.BorderColorWhite | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigStrike | TriggerDescription$ Whenever you cast a white-bordered spell, this creature gains double strike until end of turn.
+SVar:TrigStrike:DB$ Pump | Defined$ Self | KW$ Double Strike
+Oracle:Whenever you cast a silver-bordered spell, put a +1/+1 counter on this creature.\nWhenever you cast a black-bordered spell, this creature can't be blocked this turn.\nWhenever you cast a white-bordered spell, this creature gains double strike until end of turn.

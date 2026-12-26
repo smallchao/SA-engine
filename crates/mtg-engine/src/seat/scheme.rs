@@ -84,6 +84,9 @@ impl Game {
 
     /// 启动阴谋（701.31）：阴谋牌库顶那张翻成面朝上放进命令区，发「启动了阴谋」。牌库空了就什么都不做。
     pub(crate) fn set_in_motion(&mut self, p: PlayerId) -> Option<ObjectId> {
+        if self.trx_replace_set_in_motion(p) {
+            return None;
+        }
         let deck = self.seat.scheme_decks.get_mut(&p)?;
         if deck.is_empty() {
             return None;
@@ -136,13 +139,15 @@ impl Game {
         Ok(NodeResult::Done)
     }
 
-    pub(crate) fn exec_set_in_motion(&mut self, item: &StackItem, again: bool) -> Result<NodeResult, EngineError> {
+    pub(crate) fn exec_set_in_motion(&mut self, item: &StackItem, again: bool, times: i32) -> Result<NodeResult, EngineError> {
         if again {
             if let Some(s) = item.ctx.card {
                 self.set_in_motion_again(s);
             }
         } else {
-            self.set_in_motion(item.controller);
+            for _ in 0..times.max(0) {
+                self.set_in_motion(item.controller);
+            }
         }
         Ok(NodeResult::Done)
     }

@@ -1,0 +1,11 @@
+Name:Sword of Dungeons & Dragons
+ManaCost:3
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddToughness$ 2 | AddKeyword$ Protection:Rogue:Protection from Rogues & Protection:Cleric:Protection from Clerics | Description$ Equipped creature gets +2/+2 and has protection from Rogues and from Clerics.
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDragon | TriggerDescription$ Whenever equipped creature deals combat damage to a player, create a 4/4 gold Dragon creature token with flying and roll a d20. If you roll a 20, repeat this process.
+SVar:TrigDragon:DB$ Repeat | RepeatCheckSVar$ Rolled | RepeatSVarCompare$ EQ20 | RepeatSubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenScript$ gold_4_4_dragon_flying | SubAbility$ DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 20 | ResultSVar$ Rolled
+SVar:Rolled:Number$0
+K:Equip:2
+Oracle:Equipped creature gets +2/+2 and has protection from Rogues and from Clerics.\nWhenever equipped creature deals combat damage to a player, create a 4/4 gold Dragon creature token with flying and roll a d20 (a twenty-sided die). If you roll a 20, repeat this process.\nEquip {2}

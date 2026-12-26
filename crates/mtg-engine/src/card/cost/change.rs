@@ -65,6 +65,8 @@ pub enum AbilityWay {
     Boast,
     Embalm(bool),
     Outlast,
+    /// 专精（炼金）
+    Specialize,
     /// 费用里有（`true`）／没有横置符号
     TapCost(bool),
 }
@@ -83,6 +85,7 @@ impl AbilityWay {
             "Embalm" => AbilityWay::Embalm(false),
             "Eternalize" => AbilityWay::Embalm(true),
             "Outlast" => AbilityWay::Outlast,
+            "Specialize" => AbilityWay::Specialize,
             "hasTapCost" => AbilityWay::TapCost(true),
             "!hasTapCost" => AbilityWay::TapCost(false),
             _ => return None,

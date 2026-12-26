@@ -1,0 +1,7 @@
+Name:Wrath of Sod
+ManaCost:2 G W
+Types:Sorcery
+A:SP$ PutCounterAll | ValidCards$ Creature | CounterType$ MANABOND | CounterNum$ 1 | SubAbility$ DBSod | SpellDescription$ Put a manabond counter on all creatures.
+SVar:DBSod:DB$ AnimateAll | ValidCards$ Creature.counters_GE1_MANABOND | RemoveAllAbilities$ True | RemoveCardTypes$ True | RemoveSubTypes$ True | Types$ Land | Abilities$ ABMana | Duration$ Permanent
+SVar:ABMana:AB$ ManaReflected | Cost$ T | Valid$ Defined.Self | ColorOrType$ Color | ReflectProperty$ Is | SpellDescription$ Add one mana of this card's color.
+Oracle:Put a manabond counter on all creatures. (They lose all other abilities and become lands with "{T}: Add one mana of this card's color.")

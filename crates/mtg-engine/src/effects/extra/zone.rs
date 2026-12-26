@@ -393,6 +393,8 @@ impl Game {
             Zone::Battlefield => self.permanents_of(p),
             // 统帅区（「把你拥有的指挥官从统帅区放进战场」：龙骑残虐者）：按主人分
             Zone::Command => self.command_zone_of(p),
+            // 堆叠上的咒语按操控者分
+            Zone::Stack => self.cards_in_zones(&[Zone::Stack]).into_iter().filter(|&c| self.obj(c).controller == p).collect(),
             _ => vec![],
         }
     }

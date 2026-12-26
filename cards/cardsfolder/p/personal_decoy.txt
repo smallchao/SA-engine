@@ -1,0 +1,12 @@
+Name:Personal Decoy
+ManaCost:5 W U
+Types:Planeswalker Duck
+Loyalty:0
+K:etbCounter:LOYALTY:X:no Condition:Personal Decoy enters with a number of loyalty counters on it equal to your life total.
+SVar:X:Count$YourLifeTotal
+R:Event$ Moved | ActiveZones$ Battlefield | ValidCard$ Card.Self | Origin$ Battlefield | ReplaceWith$ DBExile | Description$ If it would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:DBExile:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Battlefield | Destination$ Exile
+S:Mode$ CantAttack | ValidCard$ Creature | Target$ You | Description$ You can't be attacked.
+A:AB$ GainLife | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | LifeAmount$ 1 | SpellDescription$ You gain 1 life.
+A:AB$ Draw | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Personal Decoy enters with a number of loyalty counters on it equal to your life total. If it would leave the battlefield, exile it instead of putting it anywhere else. You can't be attacked.\n+1: You gain 1 life.\n−4: Draw a card.

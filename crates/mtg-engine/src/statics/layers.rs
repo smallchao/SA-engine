@@ -348,6 +348,7 @@ impl Game {
             let _p = mtg_meter::span("套用·每层前的全场过一遍");
             if layer == Layer::Ability {
                 self.tail_keyword_counters(cur);
+                self.shared_counters(cur, false);
                 // 贴纸的异能（第 6 层，Unfinity CR 123）
                 self.sticker_abilities_layer(cur);
                 // 法力结：失去其他异能、只有那条法术力异能（crate::rule_counters）
@@ -445,6 +446,7 @@ impl Game {
                         }
                     }
                 }
+                self.shared_counters(cur, true);
                 // 武具上的磨练指示物（crate::rule_counters）
                 self.rc_hone_power(bf, cur);
             }

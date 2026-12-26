@@ -1,0 +1,14 @@
+Name:Strategy, Schmategy
+ManaCost:1 R
+Types:Sorcery
+A:SP$ Repeat | RepeatCheckSVar$ Left | RepeatSVarCompare$ GE1 | RepeatSubAbility$ DBSpend | SpellDescription$ Roll a six-sided die. Strategy, Schmategy has the indicated effect.
+SVar:Left:Number$1
+SVar:DBSpend:DB$ StoreSVar | SVar$ Left | Type$ CountSVar | Expression$ Left/Minus.1 | SubAbility$ DBRoll
+SVar:DBRoll:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 2-2:DBArt,3-3:DBLands,4-4:DBBurn,5-5:DBWheel,6-6:DBMore
+SVar:DBArt:DB$ DestroyAll | ValidCards$ Artifact
+SVar:DBLands:DB$ DestroyAll | ValidCards$ Land
+SVar:DBBurn:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ 3
+SVar:DBWheel:DB$ Discard | Defined$ Player | Mode$ Hand | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7
+SVar:DBMore:DB$ StoreSVar | SVar$ Left | Type$ CountSVar | Expression$ Left/Plus.2
+Oracle:Roll a six-sided die. Strategy, Schmategy has the indicated effect.\n1 — Do nothing.\n2 — Destroy all artifacts.\n3 — Destroy all lands.\n4 — Strategy, Schmategy deals 3 damage to each creature and each player.\n5 — Each player discards their hand and draws seven cards.\n6 — Repeat this process two more times.

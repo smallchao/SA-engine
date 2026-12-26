@@ -6,7 +6,7 @@ use mtg_engine::card::CounterKind;
 use mtg_engine::decision::{Action, Decision};
 use mtg_engine::ids::PlayerId;
 use mtg_engine::scenario::{self, Scenario};
-use mtg_engine::state::{Step, Target};
+use mtg_engine::state::{Step, Target, Zone};
 use mtg_engine::{CardDb, Game, ObjectId};
 
 const P0: PlayerId = PlayerId(0);
@@ -141,4 +141,89 @@ fn titan_pumps_one_of_two_identical_tokens() {
     let lands = g.battlefield.iter().filter(|&&c| g.obj(c).controller == P0 && g.characteristics(c).types.has_subtype("Forest") | g.characteristics(c).types.has_subtype("Island")).count() as i32;
     assert_eq!(g.characteristics(birds[0]).power, Some(2), "没被指的那只不变");
     assert_eq!(g.characteristics(birds[1]).power, Some(2 + lands));
+}
+
+const GROWTH: &str = "Name:Giant Growth\nManaCost:G\nTypes:Instant\nA:SP$ Pump | ValidTgts$ Creature | NumAtt$ +3 | NumDef$ +3 | SpellDescription$ Target creature gets +3/+3 until end of turn.\nOracle:Target creature gets +3/+3 until end of turn.";
+
+fn cast_named(g: &mut Game, p: PlayerId, name: &str) {
+    let c = *g.player(p).hand.iter().find(|&&c| g.obj(c).def.name == name).unwrap_or_else(|| panic!("手里没有 {name}"));
+    let a = g.legal_actions_of_card(p, c).into_iter().find(|a| matches!(a, Action::Cast { .. })).unwrap_or_else(|| panic!("不能施放 {name}"));
+    g.submit(p, a).unwrap();
+}
+
+fn can_cast(g: &Game, p: PlayerId, name: &str) -> bool {
+    let c = *g.player(p).hand.iter().find(|&&c| g.obj(c).def.name == name).unwrap();
+    g.legal_actions_of_card(p, c).iter().any(|a| matches!(a, Action::Cast { .. }))
+}
+
+fn game_with(extra: &[String], p0: &str, p1: &str) -> Game {
+    let mut texts = vec![ISLAND, FOREST, BEAR, GROWTH, "Name:Plains\nManaCost:no cost\nTypes:Basic Land Plains\nA:AB$ Mana | Cost$ T | Produced$ W | SpellDescription$ Add {W}.\nOracle:"];
+    texts.extend(extra.iter().map(String::as_str));
+    let mut db = CardDb::from_texts(texts);
+    let s: Scenario = serde_json::from_str(&format!(r#"{{ "name": "t", "players": [ {{ {p0} }}, {{ {p1} }} ], "start": {{ "turn": 4, "active": 0, "phase": "main1" }} }}"#)).unwrap();
+    scenario::run(&mut db, &s).unwrap()
+}
+
+/// 即决驳斥：放逐所有其他咒语（自己的、对手的）
+#[test]
+fn summary_dismissal_exiles_other_spells() {
+    let mut g = game_with(
+        &[card("s/summary_dismissal.txt")],
+        &format!(r#""battlefield":["Forest","Forest","Grizzly Bears"],"hand":["Giant Growth","Giant Growth"],{L}"#),
+        &format!(r#""battlefield":["Island","Island","Island","Island"],"hand":["Summary Dismissal"],{L}"#),
+    );
+    cast_named(&mut g, P0, "Giant Growth");
+    cast_named(&mut g, P0, "Giant Growth");
+    g.submit(P0, Action::Pass).unwrap();
+    cast_named(&mut g, P1, "Summary Dismissal");
+    assert_eq!(g.stack.len(), 3);
+    settle(&mut g);
+    let names = |v: &[ObjectId]| v.iter().map(|&c| g.obj(c).def.name.clone()).collect::<Vec<_>>();
+    let exiled: Vec<ObjectId> = g.objects.iter().filter(|o| o.moved_to.is_none() && o.zone == Zone::Exile).map(|o| o.id).collect();
+    assert_eq!(names(&exiled), ["Giant Growth", "Giant Growth"], "坟场 {:?}", names(&g.player(P0).graveyard));
+    assert_eq!(g.characteristics(all(&g, "Grizzly Bears")[0]).power, Some(2));
+}
+
+/// 反射法师：弹回去的生物，拥有者直到你的下一个回合都不能施放
+#[test]
+fn reflector_mage_locks_the_name() {
+    let mut g = game_with(
+        &[card("r/reflector_mage.txt")],
+        &format!(r#""battlefield":["Island","Island","Plains"],"hand":["Reflector Mage"],{L}"#),
+        &format!(r#""battlefield":["Forest","Forest","Grizzly Bears"],"hand":[],{L}"#),
+    );
+    cast_named(&mut g, P0, "Reflector Mage");
+    settle(&mut g);
+    assert!(g.player(P1).hand.iter().any(|&c| g.obj(c).def.name == "Grizzly Bears"), "弹回手");
+    for _ in 0..500 {
+        if g.turn == 5 && g.step == Step::Main1 && matches!(g.pending(), Decision::Priority { player } if player == P1) { break; }
+        step1(&mut g);
+    }
+    assert_eq!((g.turn, g.step), (5, Step::Main1));
+    assert!(!can_cast(&g, P1, "Grizzly Bears"), "对手回合里不能施放同名的");
+    for _ in 0..1500 {
+        if g.turn == 7 && g.step == Step::Main1 { break; }
+        step1(&mut g);
+    }
+    assert!(can_cast(&g, P1, "Grizzly Bears"), "过了你的下一个回合就能施放");
+}
+
+/// 即决驳斥的后半句：反击所有异能；不能被反击的咒语照样放逐
+#[test]
+fn summary_dismissal_counters_abilities() {
+    let monk = "Name:Life Monk\nManaCost:W\nTypes:Creature Monk\nPT:1/1\nT:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever you cast a spell, you gain 5 life.\nSVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 5\nOracle:Whenever you cast a spell, you gain 5 life.".to_string();
+    let bear = "Name:Sure Bear\nManaCost:G\nTypes:Creature Bear\nPT:2/2\nR:Event$ Counter | ValidCard$ Card.Self | ValidSA$ Spell | Layer$ CantHappen | ActiveZones$ Stack | Description$ This spell can't be countered.\nOracle:This spell can't be countered.".to_string();
+    let mut g = game_with(
+        &[card("s/summary_dismissal.txt"), monk, bear],
+        &format!(r#""battlefield":["Forest","Life Monk"],"hand":["Sure Bear"],{L}"#),
+        &format!(r#""battlefield":["Island","Island","Island","Island"],"hand":["Summary Dismissal"],{L}"#),
+    );
+    let life = g.player(P0).life;
+    cast_named(&mut g, P0, "Sure Bear");
+    g.submit(P0, Action::Pass).unwrap();
+    assert_eq!(g.stack.len(), 2, "咒语和触发都在堆叠上");
+    cast_named(&mut g, P1, "Summary Dismissal");
+    settle(&mut g);
+    assert_eq!(g.player(P0).life, life, "触发被反击");
+    assert!(g.objects.iter().any(|o| o.def.name == "Sure Bear" && o.zone == Zone::Exile && o.moved_to.is_none()));
 }

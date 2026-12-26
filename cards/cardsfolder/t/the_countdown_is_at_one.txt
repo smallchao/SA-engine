@@ -1,0 +1,10 @@
+Name:The Countdown Is at One
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ Subgame | StartingLife$ 1 | RememberPlayers$ NotWin | SubAbility$ DBHurt | SpellDescription$ Players play a Magic subgame, starting at 1 life and using their libraries as their decks. For the rest of the main game, if a source would deal damage to a player who didn't win the subgame, it deals double that damage to that player instead.
+SVar:DBHurt:DB$ Effect | RememberObjects$ Remembered | ReplacementEffects$ RDouble | Duration$ Permanent | SubAbility$ DBCleanup
+SVar:RDouble:Event$ DamageDone | ActiveZones$ Command | ValidTarget$ Player.IsRemembered | ReplaceWith$ DBDouble | Description$ If a source would deal damage to a player who didn't win the subgame, it deals double that damage to that player instead.
+SVar:DBDouble:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ Y
+SVar:Y:ReplaceCount$DamageAmount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Players play a Magic subgame, starting at 1 life and using their libraries as their decks. For the rest of the main game, if a source would deal damage to a player who didn't win the subgame, it deals double that damage to that player instead.

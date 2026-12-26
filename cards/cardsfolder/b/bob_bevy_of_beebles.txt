@@ -1,0 +1,12 @@
+Name:B.O.B. (Bevy of Beebles)
+ManaCost:3 U U
+Types:Legendary Planeswalker B.O.B.
+Loyalty:0
+K:ETBReplacement:Other:DBBeebles
+SVar:DBBeebles:DB$ Token | TokenAmount$ 4 | TokenScript$ u_1_1_beeble | SpellDescription$ As B.O.B. enters, create four 1/1 blue Beeble creature tokens.
+K:LoyaltyEquals:Beeble.YouCtrl:u_1_1_beeble
+A:AB$ Effect | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | ValidTgts$ Beeble | TgtPrompt$ Select up to X target Beebles | TargetMin$ 0 | TargetMax$ Y | RememberObjects$ Targeted | StaticAbilities$ STSneak | ExileOnMoved$ Battlefield | SpellDescription$ Up to X target Beebles can't be blocked this turn, where X is the number of cards in your hand.
+SVar:Y:Count$ValidHand Card.YouOwn
+SVar:STSneak:Mode$ CantBlockBy | ValidAttacker$ Creature.IsRemembered | Description$ Those Beebles can't be blocked this turn.
+A:AB$ Draw | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:As B.O.B. enters, create four 1/1 blue Beeble creature tokens.\nThe number of loyalty counters on B.O.B. is equal to the number of Beebles you control. (Create or sacrifice Beebles whenever B.O.B. gains or loses loyalty.)\n+1: Up to X target Beebles can't be blocked this turn, where X is the number of cards in your hand.\n−1: Draw a card.

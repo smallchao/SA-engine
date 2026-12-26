@@ -99,8 +99,16 @@ pub struct CntState {
     excess: BTreeMap<ObjectId, i32>,
     /// 最近一次结算中途付费付的各色法术力（W U B R G 无色）
     gate_mana: [u32; 6],
+    /// 预示的牌：预示那一刻牌主进行过的回合数
+    foretold_at: BTreeMap<ObjectId, u32>,
     /// 各牌手开局时的牌库张数（第一次重置步骤时的牌库加手牌）
     starting_library: BTreeMap<PlayerId, i32>,
+    /// 各牌手开局时的备牌张数
+    starting_side: BTreeMap<PlayerId, i32>,
+    /// 这位牌手自己的上一个回合里施放过咒语、或有非衍生永久物在他操控下进过战场
+    busy_last: BTreeMap<PlayerId, bool>,
+    /// 当前这个回合是谁的（回合切换时用来结上一回合的账）
+    turn_of: Option<PlayerId>,
 }
 
 impl Game {
@@ -114,7 +122,15 @@ impl Game {
                 let (first, end) = (self.track.turn_first, self.objects.len() as u32);
                 let life: BTreeMap<PlayerId, i32> = self.players.iter().map(|p| (p.id, p.life)).collect();
                 let decks: Vec<(PlayerId, i32)> = self.players.iter().map(|p| (p.id, (p.library.len() + p.hand.len()) as i32)).collect();
+                // 结上一回合的账：回合属于谁，他忙没忙
+                let last = self.cnt.turn_of.map(|p| {
+                    let cast = self.cnt.cast_log.iter().any(|(t, q, _)| *q == p && *t + 1 == *turn);
+                    let put = (first..end).map(ObjectId).any(|id| self.last_zone(id) == Zone::Battlefield && !self.obj(id).token && self.obj(id).controller == p);
+                    (p, cast || put)
+                });
                 let c = &mut self.cnt;
+                c.busy_last.extend(last);
+                c.turn_of = Some(*active);
                 for (p, n) in decks {
                     c.starting_library.entry(p).or_insert(n);
                 }
@@ -356,6 +372,34 @@ impl Game {
         for (p, n) in decks {
             self.cnt.starting_library.insert(p, n);
         }
+        self.cnt.starting_side = self.players.iter().map(|p| (p.id, p.sideboard.len() as i32)).collect();
+    }
+
+    pub(crate) fn cnt_starting_side(&self, p: PlayerId) -> i32 {
+        self.cnt.starting_side.get(&p).copied().unwrap_or(0)
+    }
+
+    pub(crate) fn cnt_busy_last_turn(&self, p: PlayerId) -> bool {
+        self.cnt.busy_last.get(&p).copied().unwrap_or(false)
+    }
+
+    /// 这位牌手本回合施放过符合条件的咒语。
+    pub(crate) fn cnt_cast_this_turn(&self, p: PlayerId, v: &crate::card::ValidExpr, source: ObjectId, you: PlayerId) -> bool {
+        self.cnt.cast_log.iter().any(|(t, q, c)| *t == self.turn && *q == p && self.card_matches(v, *c, source, you))
+    }
+
+    /// 预示时他已经进行过几个回合：记在预示的那张牌上。
+    pub(crate) fn cnt_note_foretold(&mut self, card: ObjectId, p: PlayerId) {
+        let n = self.track.turns_taken.get(&p).copied().unwrap_or(0);
+        self.cnt.foretold_at.insert(card, n);
+    }
+
+    /// 来源被预示之后你又开始过几个回合（不是从预示那张放逐牌来的为 0）。
+    pub(crate) fn cnt_turns_since_foretold(&self, source: ObjectId, you: PlayerId) -> i32 {
+        let next = |c: ObjectId| self.obj(c).moved_to;
+        let from = |c: ObjectId| c == source || next(c) == Some(source) || next(c).and_then(next) == Some(source);
+        let Some((_, &then)) = self.cnt.foretold_at.iter().rev().find(|(&c, _)| from(c)) else { return 0 };
+        self.track.turns_taken.get(&you).copied().unwrap_or(0).saturating_sub(then) as i32
     }
 
     /// 最近一次结算中途付费付的各色法术力点数。
@@ -595,6 +639,13 @@ impl Game {
                 match agg {
                     DmgAgg::Sum => hits.iter().map(|h| h.1).sum(),
                     DmgAgg::Max => hits.iter().map(|h| h.1).max().unwrap_or(0),
+                    DmgAgg::TopSource => {
+                        let mut by: BTreeMap<ObjectId, i32> = BTreeMap::new();
+                        for (s, n) in hits {
+                            *by.entry(s).or_insert(0) += n;
+                        }
+                        by.into_values().max().unwrap_or(0)
+                    }
                     DmgAgg::Sources => {
                         let mut s: Vec<ObjectId> = hits.iter().map(|h| h.0).collect();
                         s.sort();
@@ -1072,6 +1123,13 @@ impl Game {
                     .iter()
                     .filter(|&&id| self.chars(id).is(CardType::Land))
                     .flat_map(|&id| self.chars(id).types.subtypes.iter().filter(|s| crate::filter::players_defined::is_land_type(s)).cloned().collect::<Vec<_>>())
+                    .collect(),
+            ),
+            CntQty::NonBasicLandTypes => distinct(
+                cards
+                    .iter()
+                    .filter(|&&id| self.chars(id).is(CardType::Land))
+                    .flat_map(|&id| self.chars(id).types.subtypes.iter().filter(|s| crate::filter::players_defined::is_land_type(s) && !["Plains", "Island", "Swamp", "Mountain", "Forest"].contains(&s.as_str())).cloned().collect::<Vec<_>>())
                     .collect(),
             ),
             CntQty::PlaneswalkerTypes => distinct(

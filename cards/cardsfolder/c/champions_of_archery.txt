@@ -1,0 +1,17 @@
+Name:Champions of Archery
+ManaCost:3 R
+Types:Legendary Creature Human Archer
+PT:1/4
+K:Reach
+S:Mode$ Continuous | Affected$ Card.IsCommander+YouCtrl | AddPower$ X | Description$ Commanders you control get +X/+0, where X is the number of commanders you control.
+SVar:X:Count$Valid Card.IsCommander+YouCtrl
+AlternateMode:Adventure
+Oracle:Reach\nCommanders you control get +X/+0, where X is the number of commanders you control.
+ALTERNATE
+Name:Join the Group
+ManaCost:2 R
+Types:Sorcery Adventure
+A:SP$ ChangeZone | Origin$ Hand | Destination$ Command | ChangeType$ Creature.Legendary | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBLead | SpellDescription$ You may put a legendary creature card from your hand into the command zone. It's also your commander.
+SVar:DBLead:DB$ MakeCommander | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:You may put a legendary creature card from your hand into the command zone. It's also your commander.

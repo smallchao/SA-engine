@@ -295,6 +295,8 @@ pub enum Keyword {
     /// 掷骰后改点（Un 系列：Night Shift of the Living Dead、Xenosquirrels）：你掷骰之后可以付这笔费用把结果加减 1；
     /// `limit` 是每回合至多几次（None＝不限）
     DieModify { cost: Cost, limit: Option<u32> },
+    /// 掷骰后重掷（Monitor Monitor）：你掷骰之后可以付这笔费用，重掷其中任意几颗；`limit` 是每回合至多几次
+    DieReroll { cost: Cost, limit: Option<u32> },
     /// 太空雕塑家（Un 系列）：把战场分成阿尔法、贝塔、伽马三个扇区，没分的生物由操控者分（对手先分）
     SpaceSculptor,
     /// 潜行（702.190）：阻挡宣告后，另把一个未受阻挡的进攻生物移回手上，改付这笔费用施放；是生物就横置、进攻着进场

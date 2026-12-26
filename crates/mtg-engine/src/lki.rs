@@ -64,6 +64,29 @@ impl Game {
         }
     }
 
+    /// 正在结算的这一项让人掷骰：留一份，「复制让你掷出这颗骰子的咒语、异能」结算时它早已离开堆叠。
+    /// 异能没有牌，另造一个替身当编号（特征抄来源，与 crate::filter::stack 的替身同理）。
+    pub(crate) fn note_dice_cause(&mut self) {
+        let Some(item) = self.resolving.as_ref().map(|r| r.item.clone()) else { return };
+        if self.mem.dice_causes.iter().any(|(_, s)| s.ctx.serial == item.ctx.serial) {
+            return;
+        }
+        let id = match item.card {
+            Some(c) => c,
+            None => {
+                let def = self.obj(item.source).def.clone();
+                let id = self.create_card(item.controller, def, Zone::Gone);
+                self.obj_mut(id).controller = item.controller;
+                id
+            }
+        };
+        let kept = &mut self.mem.dice_causes;
+        if kept.len() >= 8 {
+            kept.remove(0);
+        }
+        kept.push((id, item));
+    }
+
     /// 堆叠上新的一项开始结算。
     pub(crate) fn begin_resolution(&mut self) {
         self.lki.returned.clear();
@@ -154,6 +177,11 @@ impl Game {
     /// 灵气／武具先走（实界销蚀离场时「所结附的永久物」）、宿主先走（被结附的生物死去时）两头都认。
     pub(crate) fn attached_or_was(&self, attacher: ObjectId, host: ObjectId) -> bool {
         self.attached_to_or_was(attacher) == Some(host) || (self.obj(host).zone == Zone::Gone && self.lki.attachers.get(&host).is_some_and(|v| v.contains(&attacher)))
+    }
+
+    /// 灵气、武具 `worn` 影响得到 `id`：结附在它身上，或结附的那个永久物把身上的东西分给它（索拉弗洛拉）。
+    pub(crate) fn worn_by(&self, worn: ObjectId, id: ObjectId) -> bool {
+        self.attached_or_was(worn, id) || self.obj(worn).attached_to.is_some_and(|h| self.worn_shared_with(h, id) && self.obj(worn).controller == self.obj(h).controller)
     }
 
     /// 结附在 `host` 身上的东西；`host` 已离场时按离场那一刻（换区当下它们的结附就解开了）。

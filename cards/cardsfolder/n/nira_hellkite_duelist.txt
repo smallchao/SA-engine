@@ -1,0 +1,15 @@
+Name:Nira, Hellkite Duelist
+ManaCost:W U B R G
+Types:Legendary Creature Dragon
+PT:6/6
+K:Flash
+K:Flying
+K:Trample
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigShield | TriggerDescription$ When Nira, Hellkite Duelist enters, the next time you would lose the game this turn, instead draw three cards and your life total becomes 5.
+SVar:TrigShield:DB$ Effect | ReplacementEffects$ RNotYet
+SVar:RNotYet:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ReplaceWith$ DBDraw | Description$ The next time you would lose the game this turn, instead draw three cards and your life total becomes 5.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 3 | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 5 | SubAbility$ DBDone
+SVar:DBDone:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Flash\nFlying, trample, haste\nWhen Nira, Hellkite Duelist enters, the next time you would lose the game this turn, instead draw three cards and your life total becomes 5.

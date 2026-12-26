@@ -1,0 +1,10 @@
+Name:Xyru Specter
+ManaCost:2 B B
+Types:Creature Specter
+PT:2/2
+K:Flying
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | TriggerZones$ Battlefield | Execute$ TrigDare | TriggerDescription$ Whenever Xyru Specter deals damage to an opponent, that player discards a card unless they challenge you. If challenged, and you show them two black cards in your hand, they must discard two cards.
+SVar:TrigDare:DB$ GenericChoice | Defined$ TriggeredTarget | Choices$ DBTake,DBDare
+SVar:DBTake:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Discard a card.
+SVar:DBDare:DB$ Discard | Defined$ TriggeredTarget | NumCards$ 2 | Mode$ TgtChoose | UnlessCost$ Reveal<2/Card.Black/black cards> | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ Challenge: discard two cards if that player shows you two black cards in their hand.
+Oracle:Flying\nWhenever Xyru Specter deals damage to an opponent, that player discards a card unless they challenge you. If challenged, and you show them two black cards in your hand, they must discard two cards.

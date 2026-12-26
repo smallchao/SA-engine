@@ -1,0 +1,12 @@
+Name:The Keeper of Dark Pacts
+ManaCost:4 B
+Types:Legendary Creature Human Wizard
+PT:4/4
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPact | TriggerDescription$ At the beginning of your upkeep, you lose 1 life and draw a card. Then, double the amount of life you lose and cards you draw for the rest of the game from this ability.
+SVar:TrigPact:DB$ LoseLife | Defined$ You | LifeAmount$ N | SubAbility$ DBDraw
+SVar:Pacts:Count$YourCountersPACT
+SVar:N:Count$Compare Pacts GE1.Pacts.1
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ N | SubAbility$ DBDouble
+SVar:DBDouble:DB$ PutCounter | Defined$ You | CounterType$ PACT | CounterNum$ More
+SVar:More:Count$Compare Pacts GE1.Pacts.2
+Oracle:At the beginning of your upkeep, you lose 1 life and draw a card. Then, double the amount of life you lose and cards you draw for the rest of the game from this ability. (This is true even if this leaves the battlefield and returns.)

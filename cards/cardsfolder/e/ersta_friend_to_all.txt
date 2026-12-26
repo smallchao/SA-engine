@@ -1,0 +1,13 @@
+Name:Ersta, Friend to All
+ManaCost:W U B R G
+Types:Legendary Planeswalker Ersta
+Loyalty:5
+A:AB$ Token | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | TokenScript$ wubrg_1_1_human_wizard | SpellDescription$ Create a 1/1 Human Wizard creature token that's all colors.
+A:AB$ MakeCard | Cost$ SubCounter<3/LOYALTY> | Planeswalker$ True | Spellbook$ Enlightened Tutor,Mystical Tutor,Booster Tutor,Imperial Recruiter,Worldly Tutor | Zone$ Exile | TokenCard$ True | RememberMade$ True | SubAbility$ DBPlay | SpellDescription$ Choose a card name from among Enlightened Tutor, Mystical Tutor, Booster Tutor, Imperial Recruiter, and Worldly Tutor. Create a copy of the card with the chosen name. You may cast the copy without paying its mana cost.
+SVar:DBPlay:DB$ Play | Defined$ Remembered | ValidSA$ Spell | Optional$ True | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Effect | Cost$ SubCounter<8/LOYALTY> | Planeswalker$ True | Ultimate$ True | Name$ Emblem — Ersta, Friend to All | Triggers$ TWin | Duration$ Permanent | SpellDescription$ You get an emblem with "At the beginning of your upkeep, if you control twenty or more Wizards, you win the game."
+SVar:TWin:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Wizard.YouCtrl | PresentCompare$ GE20 | Execute$ DBWin | TriggerDescription$ At the beginning of your upkeep, if you control twenty or more Wizards, you win the game.
+SVar:DBWin:DB$ WinsGame | Defined$ You
+K:CARDNAME can be your commander.
+Oracle:+1: Create a 1/1 Human Wizard creature token that's all colors.\n−3: Choose a card name from among Enlightened Tutor, Mystical Tutor, Booster Tutor, Imperial Recruiter, and Worldly Tutor. Create a copy of the card with the chosen name. You may cast the copy without paying its mana cost.\n−8: You get an emblem with "At the beginning of your upkeep, if you control twenty or more Wizards, you win the game."\nErsta, Friend to All can be your commander.

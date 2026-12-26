@@ -1,0 +1,11 @@
+Name:Mine, Mine, Mine!
+ManaCost:4 G G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGrab | TriggerDescription$ When this enchantment enters, each player puts their library into their hand.
+SVar:TrigGrab:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Library | Destination$ Hand
+S:Mode$ Continuous | Affected$ Player | SetMaxHandSize$ Unlimited | Description$ Players have no maximum hand size and don't lose the game for drawing from an empty library.
+R:Event$ GameLoss | ActiveZones$ Battlefield | ValidPlayer$ Player | ValidLoseReason$ Milled | Layer$ CantHappen | Secondary$ True | Description$ Players don't lose the game for drawing from an empty library.
+S:Mode$ CantBeCast | ValidCard$ Card | Caster$ Player | NumLimitEachTurn$ 1 | Description$ Each player can't cast more than one spell each turn.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigBack | TriggerDescription$ When this enchantment leaves the battlefield, each player shuffles their hand and graveyard into their library.
+SVar:TrigBack:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand,Graveyard | Destination$ Library | Shuffle$ True
+Oracle:When this enchantment enters, each player puts their library into their hand.\nPlayers have no maximum hand size and don't lose the game for drawing from an empty library.\nEach player can't cast more than one spell each turn.\nWhen this enchantment leaves the battlefield, each player shuffles their hand and graveyard into their library.

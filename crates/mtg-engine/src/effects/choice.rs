@@ -370,7 +370,12 @@ impl Game {
                 if let Some(f) = from {
                     let mut names: Vec<String> = f.list.clone();
                     if let Some(w) = &f.defined {
-                        for o in self.who_objects(w, item) {
+                        // 指的是目标时按最后已知信息取名（608.2h）：反射法师先把它弹回手，再说「与它同名的咒语」
+                        let objs: Vec<ObjectId> = match w {
+                            crate::card::Who::Slot(i) => item.targets.get(*i).into_iter().flatten().filter_map(|t| if let Target::Object(o) = t { Some(*o) } else { None }).collect(),
+                            w => self.who_objects(w, item),
+                        };
+                        for o in objs {
                             if valid.as_ref().map_or(true, |v| self.card_matches(v, o, src, you)) && !names.contains(&self.obj(o).def.name) {
                                 names.push(self.obj(o).def.name.clone());
                             }
@@ -386,6 +391,9 @@ impl Game {
                     }
                     let name = if *random {
                         names[self.rng.below(names.len() as u64) as usize].clone()
+                    } else if names.len() == 1 && f.defined.is_some() {
+                        // 只有一个名字可说：不问
+                        names.swap_remove(0)
                     } else {
                         match answer {
                             Some(Action::NameCard { name }) if names.contains(&name) => name,

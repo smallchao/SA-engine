@@ -1,0 +1,16 @@
+Name:Puresteel Angel
+ManaCost:8
+Types:Artifact Creature Angel
+PT:4/4
+K:Flying
+K:Indestructible
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigExile | TriggerDescription$ When Puresteel Angel enters, exile all artifacts that aren't colorless.
+SVar:TrigExile:DB$ ChangeZoneAll | ChangeType$ Artifact.nonColorless | Origin$ Battlefield | Destination$ Exile
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigEmblem | TriggerDescription$ Whenever Puresteel Angel deals combat damage to a player, you get an emblem with "If you would lose the game, instead your life total becomes 20, shuffle your graveyard into your library, you lose all poison counters, and you lose this emblem."
+SVar:TrigEmblem:DB$ Effect | Name$ Emblem — Puresteel Angel | ReplacementEffects$ RNotYet | Duration$ Permanent
+SVar:RNotYet:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ReplaceWith$ DBLife | Description$ If you would lose the game, instead your life total becomes 20, shuffle your graveyard into your library, you lose all poison counters, and you lose this emblem.
+SVar:DBLife:DB$ SetLife | Defined$ You | LifeAmount$ 20 | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ ChangeZoneAll | ChangeType$ Card.YouOwn | Origin$ Graveyard | Destination$ Library | Shuffle$ True | SubAbility$ DBCure
+SVar:DBCure:DB$ RemoveCounter | Defined$ You | CounterType$ POISON | CounterNum$ All | SubAbility$ DBDone
+SVar:DBDone:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:Flying, indestructible\nWhen Puresteel Angel enters, exile all artifacts that aren't colorless.\nWhenever Puresteel Angel deals combat damage to a player, you get an emblem with "If you would lose the game, instead your life total becomes 20, shuffle your graveyard into your library, you lose all poison counters, and you lose this emblem."

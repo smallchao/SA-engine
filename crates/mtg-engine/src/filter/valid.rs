@@ -102,11 +102,11 @@ impl Game {
             // 与筛选里其余的法术力值同一个口（转化双面牌背面、堆叠上的 X，crate::faces）
             Prop::Cmc(cmp, n) => cmp.test(self.mana_value_of(id) as i32, *n),
             // 效果变成的灵气（触手虫、云之形）也算
-            Prop::EnchantedBy => (src.def.is_aura() || self.chars(source).types.has_subtype("Aura")) && self.attached_or_was(source, id),
+            Prop::EnchantedBy => (src.def.is_aura() || self.chars(source).types.has_subtype("Aura")) && self.worn_by(source, id),
             // 不看来源印刷的是不是武具：中途变成武具的（伊雷岩变成永炽剑）照样佩带着它、加成照给；
             // 不再是武具的会自己解开（301.5c），结附着就说明它是
-            Prop::EquippedBy => self.attached_or_was(source, id),
-            Prop::AttachedBy => self.attached_or_was(source, id),
+            Prop::EquippedBy => self.worn_by(source, id),
+            Prop::AttachedBy => self.worn_by(source, id),
             Prop::Kicked => o.kicked,
             Prop::TopLibrary => o.zone == Zone::Library && self.player(o.owner).library.last() == Some(&id),
             Prop::Unblocked => {

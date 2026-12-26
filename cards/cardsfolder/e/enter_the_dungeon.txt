@@ -1,0 +1,7 @@
+Name:Enter the Dungeon
+ManaCost:B B
+Types:Sorcery
+A:SP$ Subgame | StartingLife$ 5 | RememberPlayers$ Win | SubAbility$ DBPrize | SpellDescription$ Players play a Magic subgame under the table, starting at 5 life and using their libraries as their decks. The winner searches their library for two cards, puts those cards into their hand, then shuffles.
+SVar:DBPrize:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Library | Destination$ Hand | ChangeType$ Card | ChangeNum$ 2 | Mandatory$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Players play a Magic subgame under the table, starting at 5 life and using their libraries as their decks. The winner searches their library for two cards, puts those cards into their hand, then shuffles.

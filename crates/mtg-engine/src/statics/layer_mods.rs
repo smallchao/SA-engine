@@ -230,6 +230,30 @@ impl Game {
         }
     }
 
+    /// 索拉弗洛拉身上的指示物也算在你操控的其他生物身上：关键字（`pt` 为假，第 6 层）或攻防（7c 层）。
+    pub(crate) fn shared_counters(&self, cur: &mut HashMap<ObjectId, Characteristics>, pt: bool) {
+        for host in self.worn_sharers() {
+            let counters: Vec<(CounterKind, i32)> = self.obj(host).counters.iter().filter(|(_, &n)| n > 0).map(|(k, &n)| (k.clone(), n)).collect();
+            for (&id, c) in cur.iter_mut() {
+                if !c.is(crate::card::CardType::Creature) || !self.worn_shared_with(host, id) {
+                    continue;
+                }
+                for (k, n) in &counters {
+                    if pt {
+                        if let (Some((dp, dt)), Some(p), Some(t)) = (k.pt_delta(), c.power.as_mut(), c.toughness.as_mut()) {
+                            *p = p.saturating_add(dp.saturating_mul(*n));
+                            *t = t.saturating_add(dt.saturating_mul(*n));
+                        }
+                    } else if let Some(kw) = counter_keyword(k) {
+                        if !c.keywords.contains(&kw) {
+                            c.keywords.push(kw);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /// 第 6 层末尾：比「失去所有异能」「失去某关键字」更晚放上的关键字指示物，给的关键字照样有（613.7：以放上指示物时为时间戳）。
     /// 先变麋鹿、再由导灵僧放飞行指示物：它有飞行。
     pub(crate) fn tail_late_keyword_counters(&self, cur: &mut HashMap<ObjectId, Characteristics>, stripped_at: &HashMap<ObjectId, u64>) {

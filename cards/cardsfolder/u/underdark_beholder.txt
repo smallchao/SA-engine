@@ -1,0 +1,15 @@
+Name:Underdark Beholder
+ManaCost:4 B B
+Types:Creature Beholder
+PT:6/6
+K:etbCounter:EYESTALK:10
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | ReplaceWith$ DBPluck | Description$ If Underdark Beholder would be dealt damage, remove that many eyestalk counters from it instead. If you can't, sacrifice it.
+SVar:DBPluck:DB$ Sacrifice | UnlessCost$ Mandatory SubCounter<X/EYESTALK> | UnlessPayer$ You
+SVar:X:ReplaceCount$DamageAmount
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigGaze | TriggerDescription$ Whenever Underdark Beholder attacks, reveal cards from the top of your library until you reveal an instant, sorcery, or enchantment card with converted mana cost less than the number of eyestalk counters on Underdark Beholder. You may cast it without paying its mana cost. Shuffle your library.
+SVar:TrigGaze:DB$ DigUntil | Defined$ You | Valid$ Instant.cmcLTEyes,Sorcery.cmcLTEyes,Enchantment.cmcLTEyes | FoundDestination$ Library | RevealedDestination$ Library | RememberFound$ True | SubAbility$ DBPlay
+SVar:Eyes:Count$CardCounters.EYESTALK
+SVar:DBPlay:DB$ Play | Defined$ Remembered | ValidSA$ Spell | Optional$ True | WithoutManaCost$ True | SubAbility$ DBShuffle
+SVar:DBShuffle:DB$ Shuffle | Defined$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Underdark Beholder enters the battlefield with ten eyestalk counters on it.\nIf Underdark Beholder would be dealt damage, remove that many eyestalk counters from it instead. If you can't, sacrifice it.\nWhenever Underdark Beholder attacks, reveal cards from the top of your library until you reveal an instant, sorcery, or enchantment card with converted mana cost less than the number of eyestalk counters on Underdark Beholder. You may cast it without paying its mana cost. Shuffle your library.

@@ -11,7 +11,7 @@ impl Game {
     pub(crate) fn check_state_based_actions(&mut self) {
         self.track.sba_checks += 1;
         // 牌的形态那一块（鹏洛客、章节、神授……）先查：神授的要先变回生物，免得被当成没结附的灵气
-        while self.game_over.is_none() && self.awaiting.is_none() && (self.form_state_actions() || self.state_based_actions_once() || self.kw_state_actions() || self.dungeon_state_actions() || self.commander_state_actions() || self.scheme_state_actions() || self.planar_state_actions() || self.objective_state_actions()) {
+        while self.game_over.is_none() && self.awaiting.is_none() && (self.loyalty_sync_actions() || self.form_state_actions() || self.state_based_actions_once() || self.kw_state_actions() || self.dungeon_state_actions() || self.commander_state_actions() || self.scheme_state_actions() || self.planar_state_actions() || self.objective_state_actions()) {
             self.refresh();
         }
     }

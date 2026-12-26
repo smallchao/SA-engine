@@ -1,0 +1,15 @@
+Name:The Magic Bandit
+ManaCost:3 B
+Types:Legendary Creature Human Rogue
+PT:3/2
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigSteal | TriggerDescription$ When The Magic Bandit deals combat damage to an opponent, exile the top card of that player's library. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
+SVar:TrigSteal:DB$ Dig | Defined$ TriggeredTarget | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Remembered | StaticAbilities$ STPlay,STMana | Duration$ Permanent | ExileOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | ValidSA$ Spell | EffectZone$ Command | Description$ You may cast that card.
+SVar:STMana:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command | Description$ Mana of any type can be spent to cast that spell.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ SpellCast | ValidCard$ Card.YouDontOwn | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopySpell | TriggerDescription$ Whenever you cast a spell or play a land you don't own, copy it.
+SVar:TrigCopySpell:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility
+T:Mode$ LandPlayed | ValidCard$ Land.YouDontOwn | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCopyLand | Secondary$ True | TriggerDescription$ Whenever you cast a spell or play a land you don't own, copy it.
+SVar:TrigCopyLand:DB$ CopyPermanent | Defined$ TriggeredCardLKICopy
+Oracle:When The Magic Bandit deals combat damage to an opponent, exile the top card of that player's library. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.\nWhenever you cast a spell or play a land you don't own, copy it.

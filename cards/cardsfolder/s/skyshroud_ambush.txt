@@ -2,6 +2,7 @@ Name:Skyshroud Ambush
 ManaCost:1 G
 Types:Instant
 A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBFight | SpellDescription$ Target creature you control fights target creature you don't control. When the creature you control wins the fight, draw a card.
-SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | WinnerSubAbility$ TrigDraw
-SVar:TrigDraw:DB$ Draw | NumCards$ 1
+SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | RememberWinner$ True | SubAbility$ DBPrize
+SVar:DBPrize:DB$ Draw | NumCards$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Creature.YouCtrl | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Target creature you control fights target creature you don't control. When the creature you control wins the fight, draw a card.

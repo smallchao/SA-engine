@@ -291,7 +291,8 @@ pub enum ObjEffect {
     },
     /// 复制堆叠上的咒语，可以选新目标
     CopySpell { who: Who, amount: Amount, new_targets: bool, controller: Option<Who>, spec: Box<CopySpellSpec> },
-    Fight { first: Option<Who>, second: Option<Who> },
+    /// `winner`：打完把赢家记在来源上（对方受到致命伤害、自己没有；`RememberWinner$`）
+    Fight { first: Option<Who>, second: Option<Who>, winner: bool },
     /// 获得保护：点名的（`who`）或群体的（`all`）永久物，以及符合 `players` 的牌手
     Protection { who: Who, all: Option<ValidExpr>, players: Option<ValidExpr>, from: ProtectionFrom, duration: Duration },
     /// 防止接下来的 N 点伤害（护盾，本回合）。`divided`：总数由你分给几个目标（601.2d）；`combat`：只防战斗伤害；
@@ -326,6 +327,8 @@ pub enum ObjEffect {
     /// 符合的永久物各放指示物，个数是它的操控者自己选定的第 `index` 张牌的力量（没选到就不放）
     /// （`PutCounterAll | AmountByChosenMap$ Count$CardPower INDEX n`，Human-Time Lord Meta-Crisis）
     CountersByMap { kind: crate::card::CounterKind, valid: ValidExpr, index: usize },
+    /// 成为你的指挥官，指挥官税从 0 起；`replace`：你原来的指挥官不再是指挥官（`MakeCommander`）
+    MakeCommander { who: Who, replace: bool },
 }
 
 /// 召现召哪些牌名。
@@ -340,6 +343,8 @@ pub enum MakeNames {
     /// 从牌表里挑（`Spellbook$`／`Choices$`）或随机（`AtRandom$`）召 `count` 张，不重复。
     /// `offer`：每次随机亮出几个供挑（轮抓 `Draft` 是 3），0＝整张牌表都列；`filter`：只认符合的（`Filter$`）
     Pick { pool: Vec<String>, offer: usize, count: Amount, random: bool, filter: Option<ValidExpr> },
+    /// 全卡池里随机一张符合条件的（`RandomCard$`）；`offer` 大于 0 时随机亮出这么多张，从中挑一张（`Offer$`，开一包补充包）
+    Random { valid: ValidExpr, offer: usize },
 }
 
 const APIS: &[&str] = &[
@@ -363,6 +368,7 @@ const APIS: &[&str] = &[
     "MakeCard",
     "Draft",
     "ChangeTargets",
+    "MakeCommander",
 ];
 
 pub fn handles(api: &str) -> bool {
@@ -787,7 +793,7 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, own_
             if first.is_none() && second.is_none() {
                 return Err(bad("Fight 没有作用对象"));
             }
-            ObjEffect::Fight { first, second }
+            ObjEffect::Fight { first, second, winner: p.flag("RememberWinner") }
         }
         "Protection" | "ProtectionAll" => {
             let all = p.take("ValidCards").map(|v| ValidExpr::parse(&v)).transpose()?;
@@ -929,18 +935,25 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, own_
                 names: MakeNames::Pick { pool, offer: 3, count: amount(p, "DraftNum", 1, svars)?, random: false, filter: None },
                 dup_of: None,
                 amount: Amount::Fixed(1),
-                zone: Zone::Hand,
+                // 抓到的不一定进手：放进战场、面朝下放逐
+                zone: match p.take("Zone").as_deref() {
+                    None | Some("Hand") => Zone::Hand,
+                    Some("Battlefield") => Zone::Battlefield,
+                    Some("Exile") => Zone::Exile,
+                    Some(z) => return Err(bad(format!("Draft 去处 {z}"))),
+                },
                 owner: who(p, None, last_slot, Some(Defined::You), api)?,
                 pos: None,
-                tapped: false,
+                tapped: p.flag("Tapped"),
                 remember: p.flag("RememberDrafted"),
                 imprint: false,
                 token_card: false,
                 counters: None,
-                face_down: false,
+                face_down: p.flag("FaceDown"),
                 attach: None,
             }
         }
+        "MakeCommander" => ObjEffect::MakeCommander { who: who(p, own_slot, last_slot, None, api)?, replace: p.flag("Replace") },
         // 每位牌手各随机挑几张记下（只认随机、从牌库、右手边那位或自己的）
         "ChooseMap" => {
             p.take("ChosenMap");
@@ -980,7 +993,14 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, own_
                 let count = amount(p, "SpellbookAmount", 1, svars)?;
                 Ok(Some(MakeNames::Pick { pool: spellbook_names(&list), offer: 0, count, random: p.flag("AtRandom"), filter }))
             };
-            let picked = match pick(p, "Spellbook")? {
+            let random = match p.take("RandomCard") {
+                Some(v) => {
+                    let offer = p.take("Offer").map(|n| n.trim().parse().map_err(|_| bad(format!("MakeCard 的 Offer {n}")))).transpose()?;
+                    Some(MakeNames::Random { valid: ValidExpr::parse(&v)?, offer: offer.unwrap_or(0) })
+                }
+                None => None,
+            };
+            let picked = match pick(p, "Spellbook")?.or(random) {
                 Some(n) => Some(n),
                 None => pick(p, "Choices")?,
             };
@@ -1272,7 +1292,7 @@ impl ObjEffect {
     /// 互斗的两方（701.12）：(先写的那只, 后写的那只)，没写的是来源自己。AI 读牌面用。
     pub fn fights(&self) -> Option<(Option<&Who>, Option<&Who>)> {
         match self {
-            ObjEffect::Fight { first, second } => Some((first.as_ref(), second.as_ref())),
+            ObjEffect::Fight { first, second, .. } => Some((first.as_ref(), second.as_ref())),
             _ => None,
         }
     }
@@ -1361,7 +1381,7 @@ impl ObjEffect {
                 fix_opt(copy_of);
                 fix(target);
             }
-            ObjEffect::Fight { first, second } => {
+            ObjEffect::Fight { first, second, .. } => {
                 fix_opt(first);
                 fix_opt(second);
             }
@@ -1392,6 +1412,7 @@ impl ObjEffect {
             | ObjEffect::BecomeMonarch { who }
             | ObjEffect::AddTurn { who, .. }
             | ObjEffect::MoveUnderYourControl { who, .. }
+            | ObjEffect::MakeCommander { who, .. }
             | ObjEffect::ChooseMap { who, .. } => fix(who),
             ObjEffect::MakeCard { owner, dup_of, .. } => {
                 fix(owner);

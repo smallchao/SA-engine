@@ -1,0 +1,68 @@
+Name:Imoen, Trickster Friend
+ManaCost:1 U
+Types:Legendary Creature Human Rogue Wizard
+PT:2/1
+K:Specialize:5
+S:Mode$ ReduceCost | ValidCard$ Card.Self | ValidSpell$ Activated.Specialize | Amount$ 3 | IsPresent$ Instant.YouOwn,Sorcery.YouOwn | PresentZone$ Graveyard | PresentCompare$ GE2 | Description$ Imoen's specialize ability costs {3} less to activate if there are two or more instant and/or sorcery cards in your graveyard.
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self+attackingAlone | Description$ Imoen can't be blocked as long as it's attacking alone.
+AlternateMode:Specialize
+Oracle:Specialize {5}. This ability costs {3} less to activate if there are two or more instant and/or sorcery cards in your graveyard.\nImoen can't be blocked as long as it's attacking alone.
+
+SPECIALIZE:WHITE
+
+Name:Imoen, Honorable Trickster
+ManaCost:1 W U
+Types:Legendary Creature Human Rogue Wizard
+PT:3/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | Description$ Imoen can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, put a +1/+1 counter on each creature you control.
+SVar:TrigExile:AB$ PutCounterAll | Cost$ ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Imoen can't be blocked.\nWhenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, put a +1/+1 counter on each creature you control.
+
+SPECIALIZE:BLUE
+
+Name:Imoen, Wily Trickster
+ManaCost:1 U U
+Types:Legendary Creature Human Rogue Wizard
+PT:3/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | Description$ Imoen can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. When you do, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.
+SVar:TrigExile:AB$ ImmediateTrigger | Cost$ ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | Execute$ TrigTap | TriggerDescription$ When you do, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBStay
+SVar:DBStay:DB$ Pump | Defined$ Targeted | KW$ HIDDEN This card doesn't untap during your next untap step. | Duration$ Permanent
+Oracle:Imoen can't be blocked.\nWhenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. When you do, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.
+
+SPECIALIZE:BLACK
+
+Name:Imoen, Occult Trickster
+ManaCost:1 U B
+Types:Legendary Creature Human Rogue Wizard
+PT:3/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | Description$ Imoen can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, create a 2/2 black Zombie creature token.
+SVar:TrigExile:AB$ Token | Cost$ ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | TokenScript$ b_2_2_zombie
+Oracle:Imoen can't be blocked.\nWhenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, create a 2/2 black Zombie creature token.
+
+SPECIALIZE:RED
+
+Name:Imoen, Chaotic Trickster
+ManaCost:1 U R
+Types:Legendary Creature Human Rogue Wizard
+PT:3/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | Description$ Imoen can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, Imoen deals 2 damage to each opponent.
+SVar:TrigExile:AB$ DealDamage | Cost$ ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | Defined$ Player.Opponent | NumDmg$ 2
+Oracle:Imoen can't be blocked.\nWhenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, Imoen deals 2 damage to each opponent.
+
+SPECIALIZE:GREEN
+
+Name:Imoen, Wise Trickster
+ManaCost:1 G U
+Types:Legendary Creature Human Rogue Wizard
+PT:3/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | Description$ Imoen can't be blocked.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Whenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, draw a card and you may play an additional land this turn.
+SVar:TrigExile:AB$ Draw | Cost$ ExileFromGrave<1/Instant;Sorcery/instant or sorcery card> | NumCards$ 1 | SubAbility$ DBLand
+SVar:DBLand:DB$ Effect | StaticAbilities$ STLand
+SVar:STLand:Mode$ Continuous | Affected$ You | AdjustLandPlays$ 1 | Description$ You may play an additional land this turn.
+Oracle:Imoen can't be blocked.\nWhenever Imoen deals combat damage to a player, you may exile an instant or sorcery card from your graveyard. If you do, draw a card and you may play an additional land this turn.

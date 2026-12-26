@@ -401,8 +401,8 @@ pub enum SeatEffect {
     RingTempts,
     /// 速度（702.179）加一
     SpeedUp,
-    /// 点名牌手的速度加一或减一（`ChangeSpeed$`）：加到 4 为止，减不到 1 以下
-    ChangeSpeed { who: Who, up: bool },
+    /// 点名牌手的速度加一或减一（`ChangeSpeed$`）：加到 4 为止，减不到 1 以下；`start`：只让没有速度的变成 1（启动引擎）
+    ChangeSpeed { who: Who, up: bool, start: bool },
     /// 驻站（702.184）：放等于横置生物力量数的充电指示物
     Station,
     /// 这些牌手各自决定要不要做，做的人以自己的名义做（「每位牌手可以抓一张」）；
@@ -422,7 +422,7 @@ pub enum SeatEffect {
     /// 放弃这个持续阴谋（701.32）：翻面放到阴谋牌库底；`remember`：把放弃的阴谋记在来源上（RememberAbandoned$）
     Abandon { remember: bool },
     /// 启动阴谋（701.31）：把阴谋牌库顶那张翻开；`again`：把触发它的那个阴谋再启动一次（Again$）
-    SetInMotion { again: bool },
+    SetInMotion { again: bool, amount: Amount },
     /// 时空行走（701.24）：时空操控者把面朝上的时空放到底、翻开新的一张
     Planeswalk,
     /// 混沌降临（901.9a）
@@ -847,12 +847,13 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
         "TakeInitiative" => SeatEffect::TakeInitiative { who: who(p, Defined::You)? },
         "RingTemptsYou" => SeatEffect::RingTempts,
         "ChangeSpeed" => {
-            let up = match p.take("Mode").as_deref() {
-                Some("Increase") | None => true,
-                Some("Decrease") => false,
+            let (up, start) = match p.take("Mode").as_deref() {
+                Some("Increase") | None => (true, false),
+                Some("Decrease") => (false, false),
+                Some("Start") => (true, true),
                 Some(m) => return Err(Unsupported(format!("ChangeSpeed 方式 {m}"))),
             };
-            SeatEffect::ChangeSpeed { who: who(p, Defined::You)?, up }
+            SeatEffect::ChangeSpeed { who: who(p, Defined::You)?, up, start }
         }
         "ControlPlayer" => {
             let controller = match p.take("Controller") {
@@ -869,11 +870,8 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
         }
         "Abandon" => SeatEffect::Abandon { remember: p.flag("RememberAbandoned") },
         "SetInMotion" => {
-            // 「下一次启动时改为启动三张」（RepeatNum$）只有一张牌用，没做
-            if p.peek("RepeatNum").is_some() {
-                return Err(Unsupported("SetInMotion 的 RepeatNum".into()));
-            }
-            SeatEffect::SetInMotion { again: p.flag("Again") }
+            let n = p.take("Amount").or_else(|| p.take("RepeatNum")).unwrap_or_else(|| "1".into());
+            SeatEffect::SetInMotion { again: p.flag("Again"), amount: Amount::parse(&n, svars)? }
         }
         "Planeswalk" => {
             // 「时空行走到记住的那张」（从时空牌库里挑出来的）没做
@@ -1408,6 +1406,8 @@ pub enum SeatTrigger {
     PlanarDice { face: Option<crate::seat::planechase::PlanarFace>, player: Option<ValidExpr> },
     /// 拜访游乐设施（K:Visit 与 T:Mode$ VisitAttraction）
     VisitAttraction { card: Option<ValidExpr>, player: Option<ValidExpr> },
+    /// 打开了游乐设施（`Mode$ OpenAttraction`；每张各触发一次）
+    OpenAttraction { card: Option<ValidExpr>, player: Option<ValidExpr> },
     /// 领取游乐设施奖品（T:Mode$ ClaimPrize）
     ClaimPrize { card: Option<ValidExpr> },
     /// 摇动奇械（T:Mode$ CrankContraption）
@@ -1482,6 +1482,7 @@ pub fn trigger_mode(name: &str, p: &mut Params) -> Result<Option<TriggerMode>, U
             p.take("ValidCard");
             SeatTrigger::DungeonCompleted { player: valid(p, "ValidPlayer")? }
         }
+        "OpenAttraction" => SeatTrigger::OpenAttraction { card: valid(p, "ValidCard")?, player: valid(p, "ValidPlayer")? },
         "VisitAttraction" => SeatTrigger::VisitAttraction { card: valid(p, "ValidCard")?, player: valid(p, "ValidPlayer")? },
         "ClaimPrize" => SeatTrigger::ClaimPrize { card: valid(p, "ValidCard")? },
         "CrankContraption" => SeatTrigger::CrankContraption { card: valid(p, "ValidCard")? },

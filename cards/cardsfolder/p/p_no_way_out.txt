@@ -1,0 +1,15 @@
+Name:P-No Way Out
+ManaCost:no cost
+Types:Plane Duskmourn
+K:etbCounter:DREAD:3
+R:Event$ Planeswalk | ActiveZones$ Command | IsPresent$ Card.Self+counters_GE1_DREAD | PresentZone$ Command | ReplaceWith$ DBChaos | Description$ You can never leave — If a player would planeswalk while this plane has dread counters, chaos ensues instead.
+SVar:DBChaos:DB$ ChaosEnsues
+T:Mode$ PlanarDice | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigDread | TriggerDescription$ Whenever you roll the planar die, manifest dread.
+SVar:TrigDread:DB$ ManifestDread
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigFlip | TriggerDescription$ Whenever chaos ensues, each player may turn a face-down permanent they control face up. Remove a dread counter from this plane.
+SVar:TrigFlip:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBChoose | SubAbility$ DBLess
+SVar:DBChoose:DB$ ChooseCard | Defined$ Remembered | Choices$ Permanent.faceDown+RememberedPlayerCtrl | SubAbility$ DBUp
+SVar:DBUp:DB$ SetState | Defined$ ChosenCard | Mode$ TurnFaceUp | SubAbility$ DBForget
+SVar:DBForget:DB$ Cleanup | ClearChosenCard$ True
+SVar:DBLess:DB$ RemoveCounter | Defined$ Self | CounterType$ DREAD | CounterNum$ 1
+Oracle:No Way Out enters with three dread counters.\nYou can never leave — If a player would planeswalk while this plane has dread counters, chaos ensues instead.\nWhenever you roll the planar die, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)\nWhenever chaos ensues, each player may turn a face-down permanent they control face up. Remove a dread counter from this plane.

@@ -159,6 +159,7 @@ impl Game {
                     && self.chars(source).keywords.iter().any(|k| matches!(k, crate::card::Keyword::Outlast(_)))
                     && matches!(act.ability.nodes.first().map(|n| &n.effect), Some(crate::card::Effect::PutCounter { kind: crate::card::CounterKind::P1P1, who: crate::card::Who::Defined(crate::card::Defined::Itself), .. }))
             }
+            AbilityWay::Specialize => act.ability.nodes.iter().any(|n| matches!(n.effect, crate::card::Effect::Keyword(crate::card::keyword::additions::KwEffect::Specialize))),
             AbilityWay::TapCost(t) => act.cost.tap == *t,
             AbilityWay::Plot => act.ability.nodes.iter().any(|n| matches!(n.effect, crate::card::Effect::Keyword(crate::card::keyword::additions::KwEffect::Plot))),
             // 法术力异能不走这里（mana_ability_extra）

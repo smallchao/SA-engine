@@ -867,6 +867,8 @@ impl Game {
                 for z in from {
                     match z {
                         Zone::Battlefield => ids.extend(self.matching_permanents(valid, item)),
+                        // 「放逐所有其他咒语」（Summary Dismissal）
+                        Zone::Stack => ids.extend(self.cards_in_zones(&[Zone::Stack]).into_iter().filter(|&id| self.card_matches(valid, id, src, item.controller))),
                         z => {
                             for p in &self.players {
                                 let list = match z {

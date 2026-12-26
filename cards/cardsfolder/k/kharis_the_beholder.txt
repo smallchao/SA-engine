@@ -1,0 +1,13 @@
+Name:Kharis & The Beholder
+ManaCost:1 G G W W
+Types:Legendary Creature Dragon Eye Wizard
+PT:1/20
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When Kharis & The Beholder enters and at the beginning of your upkeep, create a 1/1 white Human creature token and make a charisma check.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | Secondary$ True | TriggerDescription$ When Kharis & The Beholder enters and at the beginning of your upkeep, create a 1/1 white Human creature token and make a charisma check.
+SVar:TrigToken:DB$ Token | TokenScript$ w_1_1_human | SubAbility$ DBCheck
+SVar:DBCheck:DB$ RollDice | Sides$ 20 | ResultSVar$ Rolled | SubAbility$ DBGrow
+SVar:DBGrow:DB$ PutCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | ConditionCheckSVar$ Total | ConditionSVarCompare$ GT11 | SubAbility$ DBCopy
+SVar:Total:Count$Valid Creature.YouCtrl/Plus.Rolled
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Valid Creature.nonLegendary+YouCtrl | ConditionCheckSVar$ Rolled | ConditionSVarCompare$ EQ20
+Oracle:Flying\nWhen Kharis & The Beholder enters and at the beginning of your upkeep, create a 1/1 white Human creature token and make a charisma check. (Roll a d20.)\n• If the result plus the number of creatures you control is greater than 11, put a +1/+1 counter on each creature you control.\n• If the result is a natural 20, for each nonlegendary creature you control, create a token that's a copy of that creature.

@@ -147,6 +147,10 @@ impl Game {
                             None => return Ok(NodeResult::Need(self.conjure_question(owners[0], src))),
                         }
                     }
+                    crate::effects::objects::MakeNames::Random { valid, offer } => match self.conjure_random(valid, *offer, item, answer)? {
+                        Some(v) => v,
+                        None => return Ok(NodeResult::Need(self.conjure_question(owners[0], src))),
+                    },
                 };
                 // 轮抓亮出的是重平衡版（有 A- 版就用它，照 Forge 的 Draft）
                 let rebalanced = matches!(names, crate::effects::objects::MakeNames::Pick { offer, .. } if *offer > 0);
@@ -439,7 +443,13 @@ impl Game {
                 }
                 return self.copy_spell_step(&spells, times, you, *new_targets, &spec.mods, answer);
             }
-            ObjEffect::Fight { first, second } => {
+            ObjEffect::MakeCommander { who, replace } => {
+                let picked: Vec<ObjectId> = self.who_objects(who, item);
+                for c in picked {
+                    self.make_commander(c, *replace);
+                }
+            }
+            ObjEffect::Fight { first, second, winner } => {
                 let mut objs: Vec<ObjectId> = first.iter().flat_map(|w| self.who_objects(w, item)).collect();
                 objs.extend(second.iter().flat_map(|w| self.who_objects(w, item)));
                 objs.retain(|&o| self.is_on_battlefield(o) && self.is_creature(o));
@@ -452,6 +462,14 @@ impl Game {
                         self.deal_damage(a, Target::Object(b), pa, false);
                         self.deal_damage(b, Target::Object(a), pb, false);
                         self.emit(crate::events::Event::Fought { a, b });
+                        if *winner {
+                            // 赢＝对方受到致命伤害而自己没有
+                            match (self.lethally_damaged(a), self.lethally_damaged(b)) {
+                                (false, true) => self.remember(src, [Target::Object(a)]),
+                                (true, false) => self.remember(src, [Target::Object(b)]),
+                                _ => {}
+                            }
+                        }
                     }
                 }
             }
@@ -732,6 +750,32 @@ impl Game {
                 Some(a) => return Err(EngineError::Illegal(format!("要挑一张召现的牌，不能 {a:?}"))),
             }
         }
+    }
+
+    /// 从全卡池随机一张（或亮出 `offer` 张挑一张）：亮出的牌名记在 scratch，回答时不重抽。
+    fn conjure_random(&mut self, valid: &crate::card::ValidExpr, offer: usize, item: &StackItem, answer: Option<Action>) -> Result<Option<Vec<String>>, EngineError> {
+        match answer {
+            None => {
+                let names: Vec<String> = self.random_outside_cards(valid, offer.max(1), item.source, item.controller).iter().map(|d| d.name.clone()).collect();
+                if names.len() <= 1 {
+                    return Ok(Some(names));
+                }
+                self.fx.scratch.conjure_offer = names;
+                Ok(None)
+            }
+            Some(Action::PickOptions { picks }) if picks.len() == 1 && picks[0] < self.fx.scratch.conjure_offer.len() => {
+                let name = self.fx.scratch.conjure_offer.swap_remove(picks[0]);
+                self.fx.scratch.conjure_offer.clear();
+                Ok(Some(vec![name]))
+            }
+            Some(a) => Err(EngineError::Illegal(format!("要挑一张牌，不能 {a:?}"))),
+        }
+    }
+
+    /// 打完之后按伤害算输了没有：受到致命伤害、或受到死触伤害、或已经不在场。
+    fn lethally_damaged(&self, id: ObjectId) -> bool {
+        let o = self.obj(id);
+        !self.is_on_battlefield(id) || o.damage > 0 && (o.deathtouched || o.damage >= self.chars(id).toughness.unwrap_or(0))
     }
 
     /// 召现挑牌的问题：亮出的牌名（scratch 里记着）挑一个。

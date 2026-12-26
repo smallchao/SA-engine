@@ -1,0 +1,13 @@
+Name:Rainbow Dash
+ManaCost:1 R W
+Types:Legendary Creature Pegasus
+PT:2/2
+K:Flying
+K:Haste
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl+withFlying,Creature.YouCtrl+withHaste | TriggerZones$ Battlefield | Execute$ TrigCool | TriggerDescription$ Whenever a creature you control with flying and/or haste attacks, you get 20% cooler.
+SVar:TrigCool:DB$ PutCounter | Defined$ You | CounterType$ COOLNESS | CounterNum$ 20
+A:AB$ Mana | Cost$ T | Produced$ W U B R G | ConditionCheckSVar$ Cool | ConditionSVarCompare$ GE100 | SubAbility$ DBDraw | SpellDescription$ If you're at least 100% cool, add {W}{U}{B}{R}{G}, draw a card, and reset your coolness.
+SVar:Cool:Count$YourCountersCOOLNESS
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ Cool | ConditionSVarCompare$ GE100 | SubAbility$ DBReset
+SVar:DBReset:DB$ RemoveCounter | Defined$ You | CounterType$ COOLNESS | CounterNum$ All | ConditionCheckSVar$ Cool | ConditionSVarCompare$ GE100
+Oracle:Flying, haste\nWhenever a creature you control with flying and/or haste attacks, you get 20% cooler. (You start at 0% coolness.)\nSonic Rainboom — {T}: If you're at least 100% cool, add {W}{U}{B}{R}{G}, draw a card, and reset your coolness.

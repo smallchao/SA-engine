@@ -29,6 +29,12 @@ pub enum MoreCount {
     OppPoison,
     /// 你已经进行过的回合数
     YourTurns,
+    /// 主动牌手已经进行过的回合数（含这一个）
+    ActivePlayerTurns,
+    /// 来源被预示之后你又开始过几个回合
+    TurnsSinceForetold,
+    /// 你开局时备牌有几张（没有备牌＝卡池里的牌全在牌库与命令区）
+    StartingSideboardSize,
     /// 轮抓时为这个牌名记下的数里最大的（`DraftNotesHighest.牌名`；没记过为 0，见 crate::deck_notes）
     DraftNotesHighest(String),
     /// 轮抓时为这个牌名记了几笔（`DraftNotesCount.牌名`；没记过为 0）
@@ -144,6 +150,9 @@ pub fn parse(rest: &str, operand: &dyn Fn(&str) -> Result<CountExpr, Unsupported
         "ResolvedThisTurn" => Some(MoreCount::ResolvedThisTurn),
         "TotalOppPoisonCounters" => Some(MoreCount::OppPoison),
         "YourTurns" => Some(MoreCount::YourTurns),
+        "ActivePlayerTurns" => Some(MoreCount::ActivePlayerTurns),
+        "TurnsBegunSinceForetold" => Some(MoreCount::TurnsSinceForetold),
+        "StartingSideboardSize" => Some(MoreCount::StartingSideboardSize),
         "NotedNumber" => Some(MoreCount::NotedNumber),
         "Intensity" => Some(MoreCount::Intensity),
         "NumPiledGuessedSA" => Some(MoreCount::PiledGuessed),

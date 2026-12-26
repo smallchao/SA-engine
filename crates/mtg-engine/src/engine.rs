@@ -67,6 +67,8 @@ impl Game {
         self.seat_remove_ante_cards();
         // 魔王对局总是魔王先开始（904.7）；冒险里带邪计的首领也照这条
         let first = self.scheme_lead().unwrap_or(first);
+        // 诡局「你是先手」
+        let first = self.conspiracy_first_player().unwrap_or(first);
         // 身份局主公先开始
         let first = self.treachery_leader().unwrap_or(first);
         self.first_player = first;
@@ -77,6 +79,8 @@ impl Game {
         }
         // 「如果它是你的指挥官，开局前选一种颜色」
         self.choose_commander_colors();
+        // 隐秘议程：秘密说出牌名
+        self.choose_agendas();
         // 洗牌之前先展示行侣（103.2b，keywords/companion.rs），再做「从牌库里展示这张牌」的效果，然后洗牌抓起手
         if !self.begin_companions(opening_hand) {
             self.after_companions(opening_hand);
@@ -89,11 +93,12 @@ impl Game {
         for p in 0..self.players.len() {
             let p = PlayerId(p as u8);
             // 先锋化身改起手张数
-            let n = (opening_hand as i32 + self.hand_size_mod(p)).max(0);
-            self.shuffle_for_opening_hand(p, n as usize);
+            let n = self.opening_hand_of(p, opening_hand);
+            self.shuffle_for_opening_hand(p, n);
             for _ in 0..n {
                 self.draw(p);
             }
+            self.deal_backup_hands(p, n);
         }
         self.pending_triggers.clear();
         if !self.begin_mulligans(opening_hand) {

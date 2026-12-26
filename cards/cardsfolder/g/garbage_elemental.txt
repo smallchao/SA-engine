@@ -1,0 +1,11 @@
+Name:Garbage Elemental
+ManaCost:4 R
+Types:Creature Elemental
+PT:3/2
+K:Battle cry
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOne | TriggerDescription$ When this creature enters, roll two six-sided dice. Create a number of 1/1 red Goblin creature tokens equal to the difference between those results.
+SVar:TrigOne:DB$ RollDice | Sides$ 6 | ResultSVar$ One | SubAbility$ DBTwo
+SVar:DBTwo:DB$ RollDice | Sides$ 6 | ResultSVar$ Two | SubAbility$ DBGob
+SVar:DBGob:DB$ Token | TokenAmount$ Diff | TokenScript$ r_1_1_goblin
+SVar:Diff:SVar$One/Minus.Two/Abs
+Oracle:Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nWhen this creature enters, roll two six-sided dice. Create a number of 1/1 red Goblin creature tokens equal to the difference between those results.

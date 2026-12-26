@@ -204,6 +204,18 @@ impl Game {
         false
     }
 
+    /// 「将启动阴谋时，改为……」：套用了就返回 true。替代的内容里先把自己拿掉再启动，不会套第二遍。
+    pub(crate) fn trx_replace_set_in_motion(&mut self, p: PlayerId) -> bool {
+        let list = self.trx_repls(None, |e, src, you| matches!(e, TrxReplEvent::SetInMotion { player } if self.trx_pm(player, p, you, src)));
+        for (src, i, action) in list {
+            if let ReplAction::Instead(ab) = action {
+                self.trx_run_replacement(&ab, src, i, p, TriggerCtx { player: Some(p), ..TriggerCtx::default() });
+                return true;
+            }
+        }
+        false
+    }
+
     /// 时空骰掷出的空白算不算混沌（混沌以太）。
     pub(crate) fn trx_blank_is_chaos(&self, _p: PlayerId) -> bool {
         !self.trx_repls(None, |e, _, _| matches!(e, TrxReplEvent::PlanarBlankIsChaos)).is_empty()

@@ -1,0 +1,26 @@
+Name:Urza, Academy Headmaster
+ManaCost:W U B R G
+Types:Legendary Planeswalker Urza
+Loyalty:4
+A:AB$ GenericChoice | Cost$ AddCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | AtRandom$ True | Choices$ P1,P2,P3,P4,P5,P6 | SpellDescription$ Head to AskUrza.com and click +1.
+SVar:P1:DB$ Token | TokenScript$ r_1_1_goblin | TokenAmount$ 2 | SpellDescription$ Create two 1/1 red Goblin creature tokens.
+SVar:P2:DB$ Dig | DigNum$ 3 | ChangeNum$ 1 | DestinationZone$ Hand | LibraryPosition$ -1 | SpellDescription$ Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library.
+SVar:P3:DB$ Mana | Produced$ Any | Amount$ 2 | SpellDescription$ Add two mana of any one color.
+SVar:P4:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +2 | KW$ Haste | SpellDescription$ Creatures you control get +2/+0 and gain haste until end of turn.
+SVar:P5:DB$ GainLife | LifeAmount$ 4 | SpellDescription$ You gain 4 life.
+SVar:P6:DB$ Discard | Defined$ Player.Opponent | NumCards$ 1 | Mode$ TgtChoose | SpellDescription$ Each opponent discards a card.
+A:AB$ GenericChoice | Cost$ SubCounter<1/LOYALTY> | Planeswalker$ True | Defined$ You | AtRandom$ True | Choices$ M1,M2,M3,M4,M5,M6 | SpellDescription$ Head to AskUrza.com and click -1.
+SVar:M1:DB$ Draw | NumCards$ 3 | SubAbility$ M1b | SpellDescription$ Draw three cards, then discard a card.
+SVar:M1b:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+SVar:M2:DB$ DamageAll | ValidCards$ Creature.OppCtrl | ValidPlayers$ Player.Opponent | NumDmg$ 2 | SpellDescription$ Urza deals 2 damage to each opponent and each creature your opponents control.
+SVar:M3:DB$ Token | TokenScript$ g_3_3_beast | SpellDescription$ Create a 3/3 green Beast creature token.
+SVar:M4:DB$ SacrificeAll | ValidCards$ Artifact.OppCtrl | SpellDescription$ Each opponent sacrifices all artifacts they control.
+SVar:M5:DB$ ChangeZone | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Permanent.YouOwn+cmcLE3 | ChangeNum$ 1 | Hidden$ True | SpellDescription$ Return a permanent card with mana value 3 or less from your graveyard to the battlefield.
+SVar:M6:DB$ Sacrifice | Defined$ Player.Opponent | SacValid$ Creature | SpellDescription$ Each opponent sacrifices a creature.
+A:AB$ GenericChoice | Cost$ SubCounter<6/LOYALTY> | Planeswalker$ True | Ultimate$ True | Defined$ You | AtRandom$ True | Choices$ U1,U2,U3,U4,U5 | SpellDescription$ Head to AskUrza.com and click -6.
+SVar:U1:DB$ AddTurn | Defined$ You | NumTurns$ 1 | SpellDescription$ Take an extra turn after this one.
+SVar:U2:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 7 | SpellDescription$ Urza deals 7 damage to each opponent.
+SVar:U3:DB$ DestroyAll | ValidCards$ Permanent.OppCtrl+nonLand | SpellDescription$ Destroy all nonland permanents your opponents control.
+SVar:U4:DB$ Draw | Defined$ You | NumCards$ 7 | SpellDescription$ Draw seven cards.
+SVar:U5:DB$ Token | TokenScript$ r_4_4_dragon_flying | TokenAmount$ 6 | SpellDescription$ Create six 4/4 red Dragon creature tokens with flying.
+Oracle:+1: Head to AskUrza.com and click +1.\n−1: Head to AskUrza.com and click -1.\n−6: Head to AskUrza.com and click -6.

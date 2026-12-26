@@ -1,0 +1,9 @@
+Name:The Disciple of Vess
+ManaCost:2 B B
+Types:Legendary Creature Human Cleric
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigPut | TriggerDescription$ Whenever The Disciple of Vess attacks, you may put a planeswalker card from your hand onto the battlefield. If you don't, create a token that's a copy of a Liliana planeswalker chosen at random.
+SVar:TrigPut:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Planeswalker | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBCopy
+SVar:DBCopy:DB$ MakeCard | Spellbook$ Liliana; Death Mage,Liliana; Death's Majesty,Liliana; Death Wielder,Liliana; Dreadhorde General,Liliana; Defiant Necromancer,Liliana of the Dark Realms,Liliana of the Veil,Liliana; the Last Hope,Liliana; the Necromancer,Liliana; Untouched by Death,Liliana Vess,Liliana; Waker of the Dead,Professor Onyx | AtRandom$ True | Zone$ Battlefield | TokenCard$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ EQ0 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Whenever The Disciple of Vess attacks, you may put a planeswalker card from your hand onto the battlefield. If you don't, create a token that's a copy of a Liliana planeswalker chosen at random.\n(There are currently thirteen. Perhaps look up the list and roll a D20?)

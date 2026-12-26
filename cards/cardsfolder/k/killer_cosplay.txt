@@ -1,0 +1,8 @@
+Name:Killer Cosplay
+ManaCost:G
+Types:Artifact Equipment
+T:Mode$ Attached | ValidSource$ Card.Self | ValidTarget$ Creature | TriggerZones$ Battlefield | Execute$ TrigName | TriggerDescription$ Whenever this Equipment becomes attached to a creature, choose a creature card name with an identical mana cost. That creature becomes a copy of the card with the chosen name until this Equipment becomes unattached from it.
+SVar:TrigName:DB$ NameCard | Defined$ You | ValidCards$ Creature.ManaCost=TriggeredTarget | SubAbility$ DBCopy
+SVar:DBCopy:DB$ Clone | CopyFromChosenName$ True | CloneTarget$ TriggeredTarget | Duration$ UntilUnattached
+K:Equip:3
+Oracle:Whenever this Equipment becomes attached to a creature, choose a creature card name with an identical mana cost. That creature becomes a copy of the card with the chosen name until this Equipment becomes unattached from it.\nEquip {3}

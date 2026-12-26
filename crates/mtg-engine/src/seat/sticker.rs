@@ -281,11 +281,14 @@ impl Game {
         if self.seat.stickers.is_empty() {
             return;
         }
+        let sharers = self.worn_sharers();
         for (id, c) in cur.iter_mut() {
             if !c.is(CardType::Creature) {
                 continue;
             }
-            let Some(stks) = self.seat.stickers.get(id) else { continue };
+            // 自己身上没贴的，看索拉弗洛拉身上的
+            let host = std::iter::once(*id).chain(sharers.iter().copied().filter(|&h| self.worn_shared_with(h, *id))).find(|h| self.seat.stickers.get(h).is_some_and(|v| v.iter().any(|s| s.spec.kind == StickerKind::PT)));
+            let Some(stks) = host.and_then(|h| self.seat.stickers.get(&h)) else { continue };
             if let Some((pw, th)) = stks.iter().rev().find_map(|s| (s.spec.kind == StickerKind::PT).then_some(s.spec.pt).flatten()) {
                 c.power = Some(pw);
                 c.toughness = Some(th);

@@ -138,11 +138,8 @@ impl Game {
         for d in rolls {
             self.emit(Event::DiceRolled { player: p, sides: 6, result: d });
         }
+        // 每颗与整批的「掷了骰」事件由它发
         let kept = self.modify_rolls_now(p, 6, kept);
-        for &r in &kept {
-            self.emit(Event::DiceRolled { player: p, sides: 6, result: r });
-        }
-        self.emit(Event::DiceBatch { player: p, sides: 6, results: kept.clone() });
         self.seat.rolling_to_visit = false;
         for r in kept {
             self.visit_attractions_for_roll(p, r);

@@ -1,0 +1,11 @@
+Name:Shoe Tree
+ManaCost:4 G
+Types:Creature Treefolk
+PT:3/3
+K:ETBReplacement:Other:DBShoes
+SVar:DBShoes:DB$ ChooseNumber | Defined$ You | Min$ 0 | Max$ 2 | ListTitle$ shoe counters | SubAbility$ DBPut | SpellDescription$ This creature enters with up to two shoe counters on it. Use your shoes as counters.
+SVar:DBPut:DB$ PutCounter | Defined$ Self | ETB$ True | CounterType$ SHOE | CounterNum$ N
+SVar:N:Count$ChosenNumber
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ X | AddToughness$ X | Description$ This creature gets +1/+1 for each shoe counter on it.
+SVar:X:Count$CardCounters.SHOE
+Oracle:This creature enters with up to two shoe counters on it. Use your shoes as counters.\nThis creature gets +1/+1 for each shoe counter on it.

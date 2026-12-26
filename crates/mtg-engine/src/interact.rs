@@ -483,10 +483,10 @@ impl Game {
             let st = self.mulligan.as_mut().expect("在调度");
             *st.taken.entry(player).or_insert(0) += 1;
             let taken = st.taken[&player];
-            let opening = st.opening_hand as i32;
-            let n = (opening + self.hand_size_mod(player)).max(0);
+            let opening = st.opening_hand;
+            let n = self.opening_hand_of(player, opening);
             // 调度重抓也平滑（opening_hand.rs）
-            self.shuffle_for_opening_hand(player, n as usize);
+            self.shuffle_for_opening_hand(player, n);
             for _ in 0..n {
                 self.draw(player);
             }

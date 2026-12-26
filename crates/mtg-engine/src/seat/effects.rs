@@ -58,7 +58,10 @@ impl Game {
             SeatEffect::Venture { .. } | SeatEffect::TakeInitiative { .. } => return self.exec_venture(e, item, answer),
             SeatEffect::RingTempts => return self.ring_tempts(item.controller, src, answer),
             SeatEffect::Abandon { remember } => return self.exec_abandon(item, *remember),
-            SeatEffect::SetInMotion { again } => return self.exec_set_in_motion(item, *again),
+            SeatEffect::SetInMotion { again, amount } => {
+                let n = self.amount(amount, item);
+                return self.exec_set_in_motion(item, *again, n);
+            }
             SeatEffect::Planeswalk => return self.exec_planeswalk(item),
             SeatEffect::ChaosEnsues => return self.exec_chaos_ensues(item),
             SeatEffect::PlanarOp(op) => return self.exec_planar_op(item, *op, answer),
@@ -82,9 +85,12 @@ impl Game {
                     self.seat.speed.insert(p, s + 1);
                 }
             }
-            SeatEffect::ChangeSpeed { who, up } => {
+            SeatEffect::ChangeSpeed { who, up, start } => {
                 for p in self.who_players(who, item) {
                     let s = self.speed(p);
+                    if *start && s > 0 {
+                        continue;
+                    }
                     let n = if *up { (s + 1).min(4) } else if s > 1 { s - 1 } else { s };
                     self.seat.speed.insert(p, n);
                 }
@@ -570,7 +576,8 @@ impl Game {
             (SeatTrigger::PlanarDice { face, player }, Event::PlanarDieRolled { player: p, face: f }) if face.map_or(true, |x| x == *f) && (if player.is_some() { pm(player, *p) } else { *p == you }) => {
                 one(TriggerCtx { player: Some(*p), ..TriggerCtx::default() })
             }
-            (SeatTrigger::VisitAttraction { card, player }, Event::AttractionVisited { player: p, card: c })
+            (SeatTrigger::OpenAttraction { card, player }, Event::AttractionOpened { player: p, card: c })
+            | (SeatTrigger::VisitAttraction { card, player }, Event::AttractionVisited { player: p, card: c })
                 if pm(player, *p) && card.as_ref().map_or(true, |v| self.card_matches(v, *c, src, you)) =>
             {
                 one(TriggerCtx { player: Some(*p), card: Some(*c), ..TriggerCtx::default() })

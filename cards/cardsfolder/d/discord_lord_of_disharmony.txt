@@ -1,0 +1,13 @@
+Name:Discord, Lord of Disharmony
+ManaCost:2 B R
+Types:Legendary Creature Chimera
+PT:3/5
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigChaos | TriggerDescription$ At the beginning of your end step, choose a random nonland Magic card name. Until your next end step, you may cast a copy of a spell with that name, and mana of any type can be spent to cast it. If you cast a spell this way, copy this ability if Discord is on the battlefield.
+SVar:TrigChaos:DB$ MakeCard | RandomCard$ Card.nonLand | Zone$ Exile | TokenCard$ True | RememberMade$ True | ImprintMade$ True | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | RememberObjects$ Imprinted | StaticAbilities$ STPlay,STMana | Duration$ UntilYourNextEndStep | ExileOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:STPlay:Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | ValidSA$ Spell | EffectZone$ Command | Description$ You may cast that card.
+SVar:STMana:Mode$ ManaConvert | ManaConversion$ AnyType->AnyColor | ValidCard$ Card.IsRemembered | ValidSA$ Spell | ValidPlayer$ You | EffectZone$ Command | Description$ Mana of any type can be spent to cast that spell.
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+T:Mode$ SpellCast | ValidCard$ Card.IsRemembered | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Static$ True | Execute$ TrigChaos | Secondary$ True | TriggerDescription$ If you cast a spell this way, copy this ability if Discord is on the battlefield.
+Oracle:Flying\nAt the beginning of your end step, choose a random nonland Magic card name. Until your next end step, you may cast a copy of a spell with that name, and mana of any type can be spent to cast it. If you cast a spell this way, copy this ability if Discord is on the battlefield.

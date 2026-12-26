@@ -2,11 +2,11 @@ Name:Mojave Desert
 ManaCost:no cost
 Types:Plane Las Vegas
 T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEach | TriggerDescription$ Whenever you planeswalk here, each player searches their library for up to two basic land or Desert cards and puts them onto the battlefield tapped, then shuffles their library. If a Desert entered the battlefield under a player's control this way, they create a 1/1 black Snake creature token with deathtouch.
-SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBFetch
-SVar:DBFetch:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic,Desert | ChangeNum$ 2 | ImprintChanged$ True | SubAbility$ DBSnake
-SVar:DBSnake:DB$ Token | TokenScript$ b_1_1_snake_deathtouch | TokenOwner$ Remembered | ConditionDefined$ Imprinted | ConditionPresent$ Desert | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player | UseImprinted$ True | RepeatSubAbility$ DBFetch
+SVar:DBFetch:DB$ ChangeZone | DefinedPlayer$ Imprinted | Origin$ Library | Destination$ Battlefield | Tapped$ True | ChangeType$ Land.Basic,Desert | ChangeNum$ 2 | RememberChanged$ True | SubAbility$ DBSnake
+SVar:DBSnake:DB$ Token | TokenScript$ b_1_1_snake_deathtouch | TokenOwner$ Imprinted | ConditionDefined$ Remembered | ConditionPresent$ Desert | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigChaos | TriggerDescription$ Whenever Chaos ensues, create X 1/1 black Snake creature token with deathtouch, where X is 1 plus the number of nonbasic land types among lands that player controls.
 SVar:TrigChaos:DB$ Token | TokenScript$ b_1_1_snake_deathtouch | TokenAmount$ X
-SVar:X:Count$NonBasicLandTypes Land.YouCtrl/Plus.1
+SVar:X:Count$Valid Land.YouCtrl$NonBasicLandType/Plus.1
 Oracle:Whenever you planeswalk here, each player searches their library for up to two basic land or Desert cards and puts them onto the battlefield tapped, then shuffles their library. If a Desert entered the battlefield under a player's control this way, they create a 1/1 black Snake creature token with deathtouch.\nWhenever Chaos ensues, create X 1/1 black Snake creature token with deathtouch, where X is 1 plus the number of nonbasic land types among lands that player controls.

@@ -203,6 +203,8 @@ pub enum DmgAgg {
     /// 造成过这种伤害的来源个数
     Sources,
     Max,
+    /// 造成这种伤害最多的那一个来源一共造成了多少
+    TopSource,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -544,7 +546,7 @@ pub fn parse_count(rest: &str, op: Op, qty: &dyn Fn(&str) -> Result<Qty, Unsuppo
         let src = if v == "Any" { ValidExpr::parse("Card")? } else { ValidExpr::parse(v)? };
         return Ok(Some(Cnt::DamageToSourceFrom(src)));
     }
-    for (head, agg, combat) in [("NumCombatDamageThisTurn ", DmgAgg::Sources, Some(true)), ("NumDamageThisTurn ", DmgAgg::Sources, None), ("MaxDamageThisTurn ", DmgAgg::Max, None), ("DamageThisTurn ", DmgAgg::Sum, None)] {
+    for (head, agg, combat) in [("NumCombatDamageThisTurn ", DmgAgg::Sources, Some(true)), ("NumDamageThisTurn ", DmgAgg::Sources, None), ("MaxDamageThisTurn ", DmgAgg::Max, None), ("TopSourceDamageThisTurn ", DmgAgg::TopSource, None), ("DamageThisTurn ", DmgAgg::Sum, None)] {
         if let Some(v) = rest.strip_prefix(head) {
             let (s, t) = v.split_once(' ').ok_or_else(bad)?;
             let source = if s == "Any" { ValidExpr::parse("Card")? } else { ValidExpr::parse(s)? };
@@ -1011,6 +1013,8 @@ pub enum CntQty {
     ExcessReceived,
     /// 地类别种数（基本与非基本，`Remembered$LandType`）
     LandTypes,
+    /// 非基本的地类别种数（沙漠、洞窟、闸门……，`$NonBasicLandType`）
+    NonBasicLandTypes,
 }
 
 pub fn parse_qty(s: &str) -> Result<Option<CntQty>, Unsupported> {
@@ -1027,6 +1031,7 @@ pub fn parse_qty(s: &str) -> Result<Option<CntQty>, Unsupported> {
         "CommanderCastFromCommandZone" => CntQty::CommanderCasts,
         "ExcessDamageReceivedThisTurn" => CntQty::ExcessReceived,
         "LandType" => CntQty::LandTypes,
+        "NonBasicLandType" => CntQty::NonBasicLandTypes,
         s => {
             if let Some(v) = s.strip_prefix("CastTotalManaSpent ") {
                 return Ok(Some(CntQty::ManaSpentFrom(ValidExpr::parse(v)?)));

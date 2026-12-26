@@ -173,7 +173,12 @@ impl Game {
     /// 复制一条堆叠上的异能（707.10）：同一个来源、同样的选择，由新的操控者操控；可以换目标。
     pub(crate) fn copy_stack_ability(&mut self, id: ObjectId, controller: PlayerId, targets: Option<Vec<Vec<Target>>>) {
         let Some(pos) = self.stack_pos(id) else { return };
-        let mut item = self.stack[pos].clone();
+        let item = self.stack[pos].clone();
+        self.push_ability_copy(item, controller, targets);
+    }
+
+    /// 照这一份异能再放一条上堆叠。
+    pub(crate) fn push_ability_copy(&mut self, mut item: StackItem, controller: PlayerId, targets: Option<Vec<Vec<Target>>>) {
         let activated = self.cnt.activated_serials.contains(&item.ctx.serial);
         let serial = self.next_timestamp();
         self.cnt_copy_activation(item.ctx.serial, serial);

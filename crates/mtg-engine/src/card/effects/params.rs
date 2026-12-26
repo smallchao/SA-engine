@@ -254,7 +254,8 @@ pub enum FxpEffect {
     /// 起动附加项的标记（见 [`ActExtra`]）
     Act(Box<ActExtra>),
     /// 产生某张牌（按牌名）的衍生物复制品（`CopyPermanent | DefinedName$`）；衍生物表里的键见 [`card_token`]
-    CopyNamed { script: String, amount: Amount, controller: Option<Who>, tapped: bool, attach_to: Option<Who> },
+    /// `script` 为空＝来源说出的那个牌名；`remember`：造出来的记在来源上
+    CopyNamed { script: String, amount: Amount, controller: Option<Who>, tapped: bool, attach_to: Option<Who>, remember: bool },
     /// 产生随机一张符合条件的牌（从模拟器支持范围内的全卡池里抽，`ValidSupportedCopy$ | RandomCopied$`）的衍生物复制品
     CopyRandom { valid: ValidExpr, amount: Amount, controller: Option<Who>, attach_to: Option<Who> },
     Attach(Box<AttachSpec>),
@@ -483,7 +484,7 @@ impl FxpEffect {
     /// 里面带着的衍生物脚本。
     pub fn token_scripts(&self) -> Vec<String> {
         match self {
-            FxpEffect::CopyNamed { script, .. } => vec![script.clone()],
+            FxpEffect::CopyNamed { script, .. } if !script.is_empty() => vec![script.clone()],
             _ => vec![],
         }
     }
@@ -2360,7 +2361,8 @@ fn compile_copy(p: &mut Params, svars: &BTreeMap<String, String>, own: Option<us
         let controller = opt_defined(p, "Controller", own, last)?;
         let attach_to = opt_defined(p, "AttachedTo", own, last)?;
         let amount = amount_of(p, "NumCopies", 1, svars, own, last)?;
-        return Ok(fxp(FxpEffect::CopyNamed { script: card_token(name.trim()), amount, controller, tapped: p.flag("TokenTapped"), attach_to }));
+        let script = if name.trim() == "ChosenName" { String::new() } else { card_token(name.trim()) };
+        return Ok(fxp(FxpEffect::CopyNamed { script, amount, controller, tapped: p.flag("TokenTapped"), attach_to, remember: p.flag("RememberTokens") }));
     }
     let eot = p.take("AtEOTTrig");
     // 目标是牌手、点名的是那位牌手的永久物：点名里的 Targeted 指这个目标位

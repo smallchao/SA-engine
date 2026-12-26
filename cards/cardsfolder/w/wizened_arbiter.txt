@@ -1,0 +1,10 @@
+Name:Wizened Arbiter
+ManaCost:W W
+Types:Creature Human Soldier Wizard
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSwap | TriggerDescription$ When Wizened Arbiter enters, you may reveal a white card you own from outside the game. If you do, exchange that card with a card in your hand.
+SVar:TrigSwap:DB$ ChangeZone | Origin$ Sideboard | Destination$ Hand | ChangeType$ Card.White+YouOwn | ChangeNum$ 1 | RememberChanged$ True | ConditionCheckSVar$ Cards | ConditionSVarCompare$ GE1 | SubAbility$ DBBack
+SVar:Cards:Count$ValidHand Card.YouOwn
+SVar:DBBack:DB$ ChangeZone | Origin$ Hand | Destination$ Sideboard | ChangeType$ Card.!IsRemembered | ChangeNum$ 1 | Mandatory$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Wizened Arbiter enters, you may reveal a white card you own from outside the game. If you do, exchange that card with a card in your hand.

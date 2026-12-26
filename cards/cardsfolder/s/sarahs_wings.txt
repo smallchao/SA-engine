@@ -1,0 +1,7 @@
+Name:Sarah's Wings
+ManaCost:W
+Types:Kindred Instant Angel
+A:SP$ Pump | ValidTgts$ Creature,Player | TgtPrompt$ Select target creature or player | KW$ Flying | SubAbility$ DBPlayer | SpellDescription$ Target creature or player gains flying until end of turn.
+SVar:DBPlayer:DB$ Effect | RememberObjects$ Targeted | ReplacementEffects$ RFly
+SVar:RFly:Event$ DamageDone | ActiveZones$ Command | ValidSource$ Creature.withoutFlying | ValidTarget$ Player.IsRemembered | Prevent$ True | Description$ That player has flying: creatures without flying can't deal damage to them.
+Oracle:Target creature or player gains flying until end of turn. (Players with flying can't be dealt damage by creatures without flying.)

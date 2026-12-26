@@ -1,0 +1,10 @@
+Name:Frogkin Kidnapper
+ManaCost:1 B
+Types:Creature Frog Rogue
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRansom | TriggerDescription$ When Frogkin Kidnapper enters, target opponent reveals their hand. Choose a nonland card from it. Ransom that card.
+SVar:TrigRansom:DB$ ChangeZone | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | Origin$ Hand | Destination$ Exile | DefinedPlayer$ Targeted | Chooser$ You | ChangeType$ Card.nonLand | ChangeNum$ 1 | Hidden$ True | Reveal$ True | Mandatory$ True | RememberChanged$ True | SubAbility$ DBTerms
+SVar:DBTerms:DB$ Effect | EffectOwner$ RememberedOwner | RememberObjects$ Remembered | Abilities$ ABRansom | Duration$ Permanent | ExileOnMoved$ Exile | SubAbility$ DBCleanup
+SVar:ABRansom:AB$ ChangeZone | Cost$ 3 | ActivationZone$ Command | Defined$ Remembered | Origin$ Exile | Destination$ Hand | SpellDescription$ Pay the ransom: return that card to its owner's hand.
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When Frogkin Kidnapper enters, target opponent reveals their hand. Choose a nonland card from it. Ransom that card. (Exile it. Its owner may pay {3} at any time to return it to their hand.)

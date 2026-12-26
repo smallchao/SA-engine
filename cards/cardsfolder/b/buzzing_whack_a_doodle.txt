@@ -1,0 +1,16 @@
+Name:Buzzing Whack-a-Doodle
+ManaCost:4
+Types:Artifact
+K:ETBReplacement:Other:DBOpp
+SVar:DBOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | SubAbility$ DBMine | SpellDescription$ As this artifact enters, you and an opponent each secretly choose Whack or Doodle. Then those choices are revealed. If the choices match, this artifact has that ability. Otherwise, it has Buzz.
+SVar:DBMine:DB$ ChooseNumber | Defined$ You | Min$ 1 | Max$ 2 | Secretly$ True | ListTitle$ Whack (1) or Doodle (2) | SubAbility$ DBKeep
+SVar:DBKeep:DB$ StoreSVar | SVar$ Mine | Type$ Calculate | Expression$ Pick | SubAbility$ DBTheirs
+SVar:Pick:Count$ChosenNumber
+SVar:Mine:Number$0
+SVar:DBTheirs:DB$ ChooseNumber | Defined$ ChosenPlayer | Min$ 1 | Max$ 2 | Secretly$ True | ListTitle$ Whack (1) or Doodle (2) | SubAbility$ DBAdd
+SVar:DBAdd:DB$ StoreSVar | SVar$ Mine | Type$ Calculate | Expression$ Both
+SVar:Both:SVar$Mine/Plus.Pick
+A:AB$ LoseLife | Cost$ T | ValidTgts$ Player | LifeAmount$ 2 | CheckSVar$ Mine | SVarCompare$ EQ2 | SpellDescription$ • Whack — {T}: Target player loses 2 life.
+A:AB$ GainLife | Cost$ T | LifeAmount$ 3 | CheckSVar$ Mine | SVarCompare$ EQ4 | SpellDescription$ • Doodle — {T}: You gain 3 life.
+A:AB$ Draw | Cost$ 2 T | NumCards$ 1 | CheckSVar$ Mine | SVarCompare$ EQ3 | SpellDescription$ • Buzz — {2}, {T}: Draw a card.
+Oracle:As this artifact enters, you and an opponent each secretly choose Whack or Doodle. Then those choices are revealed. If the choices match, this artifact has that ability. Otherwise, it has Buzz.\n• Whack — {T}: Target player loses 2 life.\n• Doodle — {T}: You gain 3 life.\n• Buzz — {2}, {T}: Draw a card.

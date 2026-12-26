@@ -1,0 +1,9 @@
+Name:Goblin Bowling Team
+ManaCost:3 R
+Types:Creature Goblin
+PT:1/1
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.Self | ValidTarget$ Permanent,Player | ReplaceWith$ DBBowl | Description$ If this creature would deal damage to a permanent or player, it deals that much damage plus the result of a six-sided die roll to that permanent or player instead.
+SVar:DBBowl:DB$ RollDice | Sides$ 6 | ResultSVar$ Pins | SubAbility$ DBPlus
+SVar:DBPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ Y
+SVar:Y:ReplaceCount$DamageAmount/Plus.Pins
+Oracle:If this creature would deal damage to a permanent or player, it deals that much damage plus the result of a six-sided die roll to that permanent or player instead.

@@ -1,0 +1,24 @@
+Name:The Battle of Dragon Brothers
+ManaCost:7
+Types:Battle Siege
+Defense:6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ When The Battle of Dragon Brothers Enters, choose Bolas or Ugin.
+SVar:TrigChoose:DB$ Charm | Choices$ DBBolas,DBUgin | CharmNum$ 1
+SVar:DBBolas:DB$ DestroyAll | ValidCards$ Creature | SpellDescription$ • Bolas — Destroy all creatures.
+SVar:DBUgin:DB$ Manifest | Amount$ 3 | SpellDescription$ • Ugin — Manifest the top three cards of your library.
+AlternateMode:DoubleFaced
+Oracle:(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)\nWhen The Battle of Dragon Brothers Enters, choose Bolas or Ugin.\n• Bolas — Destroy all creatures.\n• Ugin — Manifest the top three cards of your library.
+ALTERNATE
+Name:Fate Reforged
+ManaCost:no cost
+Types:Enchantment Saga
+K:Chapter:3:DBFirst,DBElder,DBBack
+SVar:DBFirst:DB$ GenericChoice | Defined$ You | Choices$ DBBolas,DBUgin | SpellDescription$ (Bolas) Each opponent discards their hand. You draw seven cards. (Ugin) Manifest your hand, then draw seven cards.
+SVar:DBBolas:DB$ Discard | Defined$ Player.Opponent | Mode$ Hand | SubAbility$ DBDraw | SpellDescription$ Bolas — Each opponent discards their hand. You draw seven cards.
+SVar:DBUgin:DB$ Manifest | Defined$ ValidHand Card.YouOwn | SubAbility$ DBDraw | SpellDescription$ Ugin — Manifest your hand, then draw seven cards.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 7
+SVar:DBElder:DB$ MakeCard | Spellbook$ Arcades Sabboth,Chromium,Nicol Bolas,Palladia-Mors,Vaevictis Asmadi | Zone$ Battlefield | TokenCard$ True | SpellDescription$ II — Create a token that's a copy of any Elder Dragon from the Legends expansion.
+SVar:DBBack:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ III — Exile Fate Reforged, then return it to the battlefield.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:I — (Bolas) Each opponent discards their hand. You draw seven cards.\nI — (Ugin) Manifest your hand, then draw seven cards.\nII — (Both) Create a token that's a copy of any Elder Dragon from the Legends expansion.\nIII — (Both) Exile Fate Reforged, then return it to the battlefield (Front face up).

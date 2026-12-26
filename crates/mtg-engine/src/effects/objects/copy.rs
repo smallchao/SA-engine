@@ -251,7 +251,7 @@ impl Game {
     /// 喀勒克的裁定「抛赢时咒语已不在堆叠，复制品照样产生」，风暴、伤亡这些「施放时复制」同理。
     /// 以咒语为目标的复制不走这条：目标离开堆叠就是不合法目标（608.2b），见 exec.rs。
     pub(crate) fn spell_item_or_lki(&self, spell: ObjectId) -> Option<StackItem> {
-        self.spell_item(spell).or_else(|| self.mem.spell_lki.iter().rev().find(|(c, _)| *c == spell).map(|(_, s)| s.clone()))
+        self.spell_item(spell).or_else(|| self.mem.spell_lki.iter().rev().chain(self.mem.dice_causes.iter().rev()).find(|(c, _)| *c == spell).map(|(_, s)| s.clone()))
     }
 
     /// 看「它指定了什么为目标」用的那一项：在堆叠上的取现在的，离开了的取离开前的。
@@ -269,6 +269,11 @@ impl Game {
             if !uncopiable {
                 self.copy_stack_ability(original, controller, targets);
             }
+            return None;
+        }
+        // 让人掷骰的那条异能（已经结算完）：照留下的那一份再放一条上堆叠（[`Game::note_dice_cause`]）
+        if let Some(item) = self.mem.dice_causes.iter().find(|(c, s)| *c == original && s.card.is_none()).map(|(_, s)| s.clone()) {
+            self.push_ability_copy(item, controller, targets);
             return None;
         }
         // 「这个咒语不能被复制」（crate::statics）

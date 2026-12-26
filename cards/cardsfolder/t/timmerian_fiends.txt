@@ -4,7 +4,9 @@ Types:Creature Horror
 PT:1/1
 K:Remove CARDNAME from your deck before playing if you're not playing for ante.
 A:AB$ GenericChoice | Cost$ B B B Sac<1/CARDNAME> | ValidTgts$ Artifact | Defined$ TargetedOwner | Choices$ DBAnte,DBSwap | SpellDescription$ The owner of target artifact may ante the top card of their library. If that player doesn't, exchange ownership of that artifact and Timmerian Fiends. Put the artifact card into your graveyard and Timmerian Fiends from anywhere into that player's graveyard. This change in ownership is permanent.
-SVar:DBAnte:DB$ Dig | Defined$ TargetedOwner | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | WithCountersType$ ANTE | SpellDescription$ Ante the top card of your library.
+SVar:DBAnte:DB$ Dig | Defined$ TargetedOwner | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBMark | SpellDescription$ Ante the top card of your library.
+SVar:DBMark:DB$ PutCounter | Defined$ Remembered | CounterType$ ANTE | CounterNum$ 1 | SubAbility$ DBMarkEnd
+SVar:DBMarkEnd:DB$ Cleanup | ClearRemembered$ True
 SVar:DBSwap:DB$ GainOwnership | Defined$ Self | DefinedPlayer$ TargetedOwner | SubAbility$ DBMine | SpellDescription$ Exchange ownership of the artifact and Timmerian Fiends.
 SVar:DBMine:DB$ GainOwnership | Defined$ Targeted | DefinedPlayer$ You | SubAbility$ DBGraveArt
 SVar:DBGraveArt:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Graveyard | SubAbility$ DBGraveSelf

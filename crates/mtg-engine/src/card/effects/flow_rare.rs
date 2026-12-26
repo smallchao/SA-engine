@@ -1546,6 +1546,9 @@ pub fn extra_conditions(p: &mut Params, svars: &BTreeMap<String, String>) -> Res
 pub struct ChooseLimits {
     /// 力量各不相同（WithDifferentPowers$）
     pub different_powers: bool,
+    /// 法术力值各不相同（DifferentCMC$）
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub different_cmc: bool,
     /// 总力量不超过（WithTotalPower$）
     pub total_power: Option<Amount>,
     /// 每人选两次：一个自己操控的、一个不是自己操控的（ControlAndNot$）
@@ -1562,6 +1565,7 @@ pub struct ChooseLimits {
 pub fn take_choose_limits(p: &mut Params, svars: &BTreeMap<String, String>) -> Result<ChooseLimits, Unsupported> {
     Ok(ChooseLimits {
         different_powers: p.flag("WithDifferentPowers"),
+        different_cmc: p.flag("DifferentCMC"),
         total_power: p.take("WithTotalPower").map(|v| Amount::parse(&v, svars)).transpose()?,
         control_and_not: p.flag("ControlAndNot"),
         include_stack: p.flag("IncludeSpellsOnStack"),

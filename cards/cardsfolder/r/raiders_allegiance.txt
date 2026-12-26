@@ -6,8 +6,8 @@ SVar:X:PlayerCountPlayers$HasPropertywasDealtCombatDamageThisTurn
 SVar:TrigPoint:DB$ PutCounter | Defined$ You | CounterType$ POINT | CounterNum$ X | SubAbility$ DBPirate
 SVar:DBPirate:DB$ Token | TokenScript$ b_2_2_pirate_menace | TokenAmount$ X
 T:Mode$ PlaneswalkedFrom | ValidCard$ Card.Self | Execute$ TrigPrize | TriggerDescription$ Whenever you planeswalk away from here, each player with the most point counters or tied for the most point counters creates three Treasure tokens and draws three cards. Then remove all point counters from each player.
-SVar:TrigPrize:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ 3 | TokenOwner$ Player.withMostCountersPOINT | SubAbility$ DBDraw
-SVar:DBDraw:DB$ Draw | Defined$ Player.withMostCountersPOINT | NumCards$ 3 | SubAbility$ DBClear
+SVar:TrigPrize:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ 3 | TokenOwner$ Player.ConditionGEMaxPoints Counters.POINT | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player.ConditionGEMaxPoints Counters.POINT | NumCards$ 3 | SubAbility$ DBClear
 SVar:DBClear:DB$ RemoveCounter | Defined$ Player | CounterType$ POINT | CounterNum$ All
 T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigProlif | TriggerDescription$ Whenever Chaos ensues, proliferate for each Pirate you control.
 SVar:TrigProlif:DB$ Proliferate | Amount$ Y

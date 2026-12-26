@@ -219,10 +219,18 @@ impl Game {
             }
             FxpEffect::MustBlock(m) => self.fxp_must_block(m, item, answer),
             FxpEffect::Act(_) => Ok(NodeResult::Done),
-            FxpEffect::CopyNamed { script, amount, controller, tapped, attach_to } => {
-                let Some(def) = self.token_def(src, script) else { return Ok(NodeResult::Done) };
+            FxpEffect::CopyNamed { script, amount, controller, tapped, attach_to, remember } => {
+                let def = if script.is_empty() {
+                    self.memory(src).and_then(|m| m.named.last().cloned()).and_then(|n| self.outside_card(src, &n))
+                } else {
+                    self.token_def(src, script)
+                };
+                let Some(def) = def else { return Ok(NodeResult::Done) };
                 let n = self.amount(amount, item);
-                self.copy_tokens_of(&[def], n, controller.as_ref(), *tapped, attach_to.as_ref(), item);
+                let made = self.copy_tokens_of(&[def], n, controller.as_ref(), *tapped, attach_to.as_ref(), item);
+                if *remember {
+                    self.remember(src, made.into_iter().map(Target::Object));
+                }
                 Ok(NodeResult::Done)
             }
             FxpEffect::CopyRandom { valid, amount, controller, attach_to } => {

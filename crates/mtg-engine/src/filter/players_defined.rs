@@ -962,6 +962,7 @@ impl Game {
         let pl = self.player(q);
         match s {
             PStat::Life => pl.life,
+            PStat::Speed => self.speed(q) as i32,
             PStat::CardsInHand => pl.hand.len() as i32,
             PStat::Permanents => self.permanents_of(q).len() as i32,
             PStat::Type(t) => self.permanents_of(q).into_iter().filter(|&id| {
@@ -1109,6 +1110,8 @@ impl Game {
             XProp::HadCardsAtTurnStart => self.flt.hand_at_start.get(&q).copied().unwrap_or(0) > 0,
             XProp::Allies => q != you && self.same_team(you, q),
             XProp::CastSpellThisTurn => self.day_night.this_turn.get(q.index()).copied().unwrap_or(0) > 0,
+            XProp::CastThisTurn(v) => source.is_some_and(|s| self.cnt_cast_this_turn(q, v, s, you)),
+            XProp::IdleLastTurn => !self.cnt_busy_last_turn(q),
             XProp::In(set) => self.xplayers(set, source, you).contains(&q),
             XProp::DraftNote(n) => source.is_some_and(|s| self.draft_note_player(n, q, s, you)),
             _ => false,
@@ -1281,6 +1284,14 @@ impl Game {
                 .as_ref()
                 .map(|m| m.lki.iter().copied().filter(|&o| v.as_ref().map_or(true, |v| self.card_matches(v, o, item.source, item.controller))).map(Target::Object).collect())
                 .unwrap_or_default(),
+            XDefined::DiceCause => {
+                let Some(c) = item.ctx.cause() else { return vec![] };
+                self.mem.dice_causes.iter().rev().find(|(_, s)| s.ctx.serial == c.serial).map(|&(id, _)| Target::Object(id)).into_iter().collect()
+            }
+            XDefined::LastDamagedYou(v) => {
+                let you = Target::Player(item.controller);
+                self.track.damage.iter().rev().find(|(s, t, n, _)| *t == you && *n > 0 && self.card_matches(v, *s, item.source, item.controller)).map(|d| Target::Player(self.obj(d.0).controller)).into_iter().collect()
+            }
             XDefined::CauseController => item.ctx.cause().map(|c| Target::Player(c.controller)).into_iter().collect(),
             XDefined::TriggeredBlockers => match (item.ctx.attacker, self.combat.as_ref()) {
                 (Some(a), Some(cb)) => cb.blocks.iter().filter(|&&(_, x)| x == a).map(|&(b, _)| Target::Object(b)).collect(),

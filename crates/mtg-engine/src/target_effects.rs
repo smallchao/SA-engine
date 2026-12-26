@@ -193,7 +193,7 @@ fn classify(effect: &Effect, out: &mut Vec<(usize, TargetEffect)>) {
                 first.iter().for_each(|who| put(who, TargetEffect::Steal));
                 put(second, TargetEffect::Steal);
             }
-            ObjEffect::Fight { first, second } => first.iter().chain(second).for_each(|who| put(who, TargetEffect::Fight)),
+            ObjEffect::Fight { first, second, .. } => first.iter().chain(second).for_each(|who| put(who, TargetEffect::Fight)),
             ObjEffect::Protection { who, .. } | ObjEffect::PreventDamage { who, .. } | ObjEffect::MoveUnderYourControl { who, .. } => put(who, TargetEffect::Boon),
             ObjEffect::AddTurn { who, .. } => put(who, TargetEffect::Boon),
             // 逼它去攻击：身不由己，和困住一类

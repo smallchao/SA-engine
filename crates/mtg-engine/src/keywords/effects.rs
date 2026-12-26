@@ -345,6 +345,7 @@ impl Game {
             match what {
                 KwEffect::Foretell => {
                     self.obj_mut(id).ext.foretold_turn = Some(turn);
+                    self.cnt_note_foretold(id, self.obj(id).owner);
                     if let Some(k) = granted_foretell {
                         let timestamp = self.next_timestamp();
                         self.effects.push(ContinuousEffect { source: self.resolving_source(), timestamp, affected: vec![id], mods: vec![Mod::AddKeyword(k)], until_end_of_turn: false });

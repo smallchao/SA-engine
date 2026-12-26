@@ -1,0 +1,9 @@
+Name:Once More with Feeling
+ManaCost:W W W W
+Types:Sorcery
+A:SP$ ChangeZoneAll | ChangeType$ Card.inZoneGraveyard,Permanent.inZoneBattlefield | Origin$ Battlefield,Graveyard | Destination$ Exile | SubAbility$ DBHands | SpellDescription$ Exile all permanents and all cards from all graveyards. Each player shuffles their hand into their library, then draws seven cards. Each player's life total becomes 10. Exile Once More with Feeling.
+SVar:DBHands:DB$ ChangeZoneAll | ChangeType$ Card | Origin$ Hand | Destination$ Library | Shuffle$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ Player | LifeAmount$ 10 | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+Oracle:Exile all permanents and all cards from all graveyards. Each player shuffles their hand into their library, then draws seven cards. Each player's life total becomes 10. Exile Once More with Feeling.\nDCI ruling — A deck can have only one card named Once More with Feeling.

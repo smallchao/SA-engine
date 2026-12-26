@@ -1,0 +1,15 @@
+Name:Spark Fiend
+ManaCost:4 R
+Types:Creature Beast
+PT:5/6
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRoll | TriggerDescription$ When this creature enters, roll two six-sided dice. If you rolled 2, 3, or 12, sacrifice this creature. If you rolled 7 or 11, don't roll dice for this creature during any of your following upkeeps. If you rolled any other total, note that total.
+SVar:TrigRoll:DB$ RollDice | Sides$ 6 | Amount$ 2 | ResultSVar$ Rolled | ResultSubAbilities$ 2-3:DBSac,12-12:DBSac,7-7:DBDone,11-11:DBDone,Else:DBNote
+SVar:DBSac:DB$ Sacrifice
+SVar:DBDone:DB$ StoreSVar | SVar$ Noted | Type$ Number | Expression$ -1
+SVar:DBNote:DB$ StoreSVar | SVar$ Noted | Type$ Calculate | Expression$ Rolled
+SVar:Noted:Number$0
+SVar:Rolled:Number$0
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ Noted | SVarCompare$ GE0 | Execute$ TrigAgain | TriggerDescription$ At the beginning of your upkeep, roll two six-sided dice. If you rolled 7, sacrifice this creature. If you roll the noted total, don't roll dice for this creature during any of your following upkeeps. Otherwise, do nothing.
+SVar:TrigAgain:DB$ RollDice | Sides$ 6 | Amount$ 2 | ResultSVar$ Rolled | ResultSubAbilities$ 7-7:DBSac,Else:DBCompare
+SVar:DBCompare:DB$ StoreSVar | SVar$ Noted | Type$ Number | Expression$ -1 | ConditionCheckSVar$ Rolled | ConditionSVarCompare$ EQNoted
+Oracle:When this creature enters, roll two six-sided dice. If you rolled 2, 3, or 12, sacrifice this creature. If you rolled 7 or 11, don't roll dice for this creature during any of your following upkeeps. If you rolled any other total, note that total.\nAt the beginning of your upkeep, roll two six-sided dice. If you rolled 7, sacrifice this creature. If you roll the noted total, don't roll dice for this creature during any of your following upkeeps. Otherwise, do nothing.

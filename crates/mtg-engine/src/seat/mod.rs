@@ -8,6 +8,7 @@
 pub mod attraction;
 pub mod augment;
 pub mod commander;
+pub mod conspiracy;
 pub mod contraption;
 pub mod sticker;
 pub(crate) mod control;
@@ -107,6 +108,10 @@ pub struct SeatState {
     pub hand_mod: BTreeMap<PlayerId, i32>,
     /// 登临模式的遗物（命令区里的化身式脚本牌，见 add_relic）
     pub relics: Vec<ObjectId>,
+    /// 说出的牌名还没公开的诡局（隐秘议程，crate::seat::conspiracy）
+    pub(crate) hidden_agendas: Vec<ObjectId>,
+    /// 忠诚数随场面走的鹏洛客上一次对齐时的忠诚
+    pub(crate) loyalty_sync: BTreeMap<ObjectId, i32>,
     /// 开局时各牌手的起始生命（赛制、先锋化身、双头巨人都已算进去；103.4）
     pub starting_life: BTreeMap<PlayerId, i32>,
     /// 「由这些牌手各做一次」做到第几位
@@ -194,7 +199,7 @@ pub struct SeatMarkers {
 
 /// 整张牌只待在命令区、异能都在那里起作用的：先锋化身、阴谋、时空、现象。
 pub(crate) fn commandish(def: &CardDef) -> bool {
-    def.types.has_subtype("Vanguard") || scheme::is_scheme(def) || planechase::is_planar(def) || identity::is_identity(def)
+    def.types.has_subtype("Vanguard") || def.types.has_subtype("Conspiracy") || scheme::is_scheme(def) || planechase::is_planar(def) || identity::is_identity(def)
 }
 
 impl Game {
@@ -297,6 +302,7 @@ impl Game {
         self.dungeon_observe(ev);
         self.ring_observe(ev);
         self.speed_observe(ev);
+        self.agenda_observe(ev);
         self.harm_observe(ev);
         // 混战、无数是生物自己的进攻触发：同样过「多触发一次」与「异能触发了」（crate::triggers::modes）
         let from = self.pending_triggers.len();

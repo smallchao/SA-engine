@@ -38,6 +38,8 @@ pub struct CardExt {
     pub no_mana_cost: bool,
     /// 「你能调度的任何时候、它在你手上，你可以放逐整手再抓同样张数」（浆液粉末，`K:MayExileHandOnMulligan`）
     pub mulligan_exile: bool,
+    /// 开局前就生效的那几条（诡局），见 crate::seat::conspiracy
+    pub setup: crate::seat::conspiracy::SetupDef,
     /// 脚本作者给 AI 的出牌提示（`NeedsToPlay`／`NeedsToPlayVar`，见 card::play_hint）；不是规则
     #[serde(skip_serializing_if = "Option::is_none")]
     pub play_hints: Option<Box<crate::card::play_hint::PlayHints>>,

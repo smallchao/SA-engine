@@ -2,8 +2,9 @@ Name:Rebirth
 ManaCost:3 G G G
 Types:Sorcery
 K:Remove CARDNAME from your deck before playing if you're not playing for ante.
-A:SP$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBAnte | SpellDescription$ Each player may ante the top card of their library. If a player does, that player's life total becomes 20.
-SVar:DBAnte:DB$ Dig | Defined$ Remembered | Optional$ True | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | WithCountersType$ ANTE | ImprintChanged$ True | SubAbility$ DBLife
-SVar:DBLife:DB$ SetLife | Defined$ Remembered | LifeAmount$ 20 | ConditionDefined$ Imprinted | ConditionPresent$ Card | SubAbility$ DBCleanup
-SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True
+A:SP$ RepeatEach | RepeatPlayers$ Player | UseImprinted$ True | RepeatSubAbility$ DBAnte | SpellDescription$ Each player may ante the top card of their library. If a player does, that player's life total becomes 20.
+SVar:DBAnte:DB$ Dig | Defined$ Imprinted | Optional$ True | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBMark
+SVar:DBMark:DB$ PutCounter | Defined$ Remembered | CounterType$ ANTE | CounterNum$ 1 | SubAbility$ DBLife
+SVar:DBLife:DB$ SetLife | Defined$ Imprinted | LifeAmount$ 20 | ConditionDefined$ Remembered | ConditionPresent$ Card | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 Oracle:Remove this card from your deck before playing if you're not playing for ante.\nEach player may ante the top card of their library. If a player does, that player's life total becomes 20.

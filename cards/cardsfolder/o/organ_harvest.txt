@@ -1,0 +1,10 @@
+Name:Organ Harvest
+ManaCost:B
+Types:Sorcery
+A:SP$ RepeatEach | RepeatPlayers$ Player.YourTeam | UseImprinted$ True | RepeatSubAbility$ DBSac | SubAbility$ DBMana | SpellDescription$ Your team may sacrifice any number of creatures. For each creature sacrificed this way, you add {B}{B}.
+SVar:DBSac:DB$ Sacrifice | Defined$ Player.IsImprinted | SacValid$ Creature | Amount$ N | Optional$ True | RememberSacrificed$ True
+SVar:N:Count$Valid Creature.YourTeamCtrl
+SVar:DBMana:DB$ Mana | Produced$ B | Amount$ X | SubAbility$ DBCleanup
+SVar:X:Remembered$Amount/Twice
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Your team may sacrifice any number of creatures. For each creature sacrificed this way, you add {B}{B}.

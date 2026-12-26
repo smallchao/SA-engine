@@ -381,6 +381,8 @@ impl Game {
             Flow3::GainOwnership { who, player } => {
                 let Some(to) = self.one_player(player, item) else { return Ok(NodeResult::Done) };
                 for c in self.who_objects(who, item) {
+                    // 改的是那张实体牌归谁：同一条异能先把它放逐了，跟到它现在的那个对象
+                    let c = self.latest(c);
                     self.flow3_set_owner(c, to);
                 }
             }
@@ -2298,6 +2300,13 @@ impl Game {
             u.sort();
             u.dedup();
             if u.len() != pw.len() {
+                return false;
+            }
+        }
+        if l.different_cmc {
+            let mut mv: Vec<u32> = cards.iter().map(|&c| self.mana_value_of(c)).collect();
+            mv.sort();
+            if mv.windows(2).any(|w| w[0] == w[1]) {
                 return false;
             }
         }

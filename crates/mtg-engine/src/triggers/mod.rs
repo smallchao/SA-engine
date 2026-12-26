@@ -123,6 +123,12 @@ impl Game {
                 }
             }
         }
+        // 牌库里起作用的触发只认阶段、步骤开始（「在你的维持开始时，如果它在你的牌库里」）
+        if let Event::StepBegan { .. } = ev {
+            for p in &self.players {
+                sources.extend(p.library.iter().copied().filter(|&id| self.obj(id).def.triggers.iter().any(|t| t.zones.contains(&Zone::Library))));
+            }
+        }
         // 堆叠上的咒语自己的触发（「当你施放此咒语时」），获得的也算（永久获得的施放触发，炼金）
         for id in self.stack.iter().filter_map(|s| s.card) {
             let granted = || self.chars(id).granted.iter().any(|g| matches!(g, crate::card::activated::Granted::Trigger(t) if t.zones.contains(&Zone::Stack)));

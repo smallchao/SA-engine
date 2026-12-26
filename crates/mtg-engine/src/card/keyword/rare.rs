@@ -288,6 +288,8 @@ pub(crate) struct KwAcc {
     pub opening_deck: Vec<Ability>,
     /// 调度时可以放逐整手再抓（浆液粉末）
     pub mulligan_exile: bool,
+    /// 诡局开局前生效的那几条
+    pub setup: crate::seat::conspiracy::SetupDef,
     /// 萦绕的效果
     pub haunt: Option<Ability>,
 }
@@ -555,7 +557,7 @@ fn take_triggered(k: &str, svars: &BTreeMap<String, String>, acc: &mut KwAcc) ->
 
 /// 认领关键字行；认了返回 true（组牌规则类的直接吞掉）。
 pub(crate) fn take(k: &str, svars: &BTreeMap<String, String>, acc: &mut KwAcc) -> Result<bool, Unsupported> {
-    if deck_only(k) || text_only(k) {
+    if deck_only(k) || text_only(k) || acc.setup.take(k)? {
         return Ok(true);
     }
     match k {
@@ -613,7 +615,17 @@ pub(crate) fn take(k: &str, svars: &BTreeMap<String, String>, acc: &mut KwAcc) -
                 None | Some("None") => None,
                 Some(n) => Some(n.parse().map_err(|_| Unsupported(format!("掷骰改点次数 {n}")))?),
             };
-            acc.keywords.push(Keyword::DieModify { cost, limit });
+            // 「重掷一颗或数颗」是重掷，不是加减 1
+            if k.contains("reroll one or more dice") {
+                acc.keywords.push(Keyword::DieReroll { cost, limit: limit.or(Some(1)) });
+            } else {
+                acc.keywords.push(Keyword::DieModify { cost, limit });
+            }
+        }
+        // `DieReroll:费用:每回合几次`
+        k if k.starts_with("DieReroll:") => {
+            let (cost, limit) = k["DieReroll:".len()..].split_once(':').ok_or_else(|| Unsupported(format!("关键字 {k}")))?;
+            acc.keywords.push(Keyword::DieReroll { cost: Cost::parse(cost)?, limit: Some(limit.trim().parse().map_err(|_| Unsupported(format!("关键字 {k}")))?) });
         }
         "Spree" => acc.keywords.push(Keyword::Spree),
         "Tiered" => acc.keywords.push(Keyword::Tiered),
