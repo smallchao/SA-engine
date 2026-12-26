@@ -1,0 +1,9 @@
+Name:Whimsy
+ManaCost:X U U
+Types:Sorcery
+A:SP$ Repeat | MaxRepeat$ X | RepeatSubAbility$ DBMake | SpellDescription$ Play X random fast effects.
+SVar:X:Count$xPaid
+SVar:DBMake:DB$ MakeCard | RandomCard$ Instant | Zone$ Exile | RememberMade$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ Remembered | ValidSA$ Spell | WithoutManaCost$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Play X random fast effects.

@@ -1,0 +1,16 @@
+Name:Push Your Luck
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:2 3 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | Amount$ 2 | ResultSubAbilities$ 2-6:DBBear,7:DBBoth | SpellDescription$ Visit — Push your luck for total 7 (roll 2d6; 2-6 creates a Teddy Bear, 7 creates a Teddy Bear and claims the prize!).
+SVar:DBBear:DB$ Token | TokenAmount$ 1 | TokenScript$ c_2_2_teddy_bear | TokenOwner$ You
+SVar:DBBoth:DB$ Token | TokenAmount$ 1 | TokenScript$ c_2_2_teddy_bear | TokenOwner$ You | SubAbility$ DBClaim
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ PutCounter | Choices$ Creature.YouCtrl | CounterType$ P1P1 | CounterNum$ 5 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — Reveal cards from the top of your library until you decide to stop. If the total mana value of the cards revealed this way is 7 or less, create a 2/2 pink Teddy Bear creature token. If the total is exactly 7, claim the prize Shuffle the revealed cards into your library.\nPrize — Put five +1/+1 counters on a Teddy Bear you control. It gains haste. Sacrifice this Attraction and open an Attraction.
+Variant:A:Lights:2 3 6
+Variant:B:Lights:4 5 6

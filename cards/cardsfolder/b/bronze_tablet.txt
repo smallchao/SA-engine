@@ -1,0 +1,11 @@
+Name:Bronze Tablet
+ManaCost:6
+Types:Artifact
+K:Remove CARDNAME from your deck before playing if you're not playing for ante.
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This artifact enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ ChangeZone | Cost$ 4 T | ValidTgts$ Permanent.!token+OppOwn | TgtPrompt$ Select target nontoken permanent an opponent owns | Defined$ TargetedAndSelf | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBChoice | SpellDescription$ Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.
+SVar:DBChoice:DB$ GainOwnership | Defined$ Self | DefinedPlayer$ TargetedOwner | UnlessCost$ PayLife<10> | UnlessPayer$ TargetedOwner | UnlessResolveSubs$ WhenNotPaid | SubAbility$ DBOwnOther | UnlessAlternative$ DBGrave
+SVar:DBOwnOther:DB$ GainOwnership | Defined$ Targeted | DefinedPlayer$ You
+SVar:DBGrave:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Graveyard
+Oracle:Remove this card from your deck before playing if you're not playing for ante.\nThis artifact enters tapped.\n{4}, {T}: Exile this artifact and target nontoken permanent an opponent owns. That player may pay 10 life. If they do, put this card into its owner's graveyard. Otherwise, that player owns this card and you own the other exiled card.

@@ -1,0 +1,7 @@
+Name:Boomflinger
+ManaCost:no cost
+Types:Artifact Contraption
+T:Mode$ CrankContraption | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCrank | TriggerDescription$ Whenever you crank this Contraption, roll two six-sided dice. This Contraption deals damage to target player or planeswalker equal to the difference between those results.
+SVar:TrigCrank:DB$ RollDice | ValidTgts$ Player,Planeswalker | TgtPrompt$ Select target player or planeswalker | Sides$ 6 | Amount$ 2 | UseDifferenceBetweenRolls$ True | ResultSVar$ Diff | SubAbility$ DBDmg
+SVar:DBDmg:DB$ DealDamage | Defined$ Targeted | NumDmg$ Diff
+Oracle:Whenever you crank this Contraption, roll two six-sided dice. This Contraption deals damage to target player or planeswalker equal to the difference between those results.

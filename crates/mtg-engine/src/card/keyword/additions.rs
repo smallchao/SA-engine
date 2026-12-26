@@ -392,6 +392,20 @@ pub fn cost_with_x(text: &str, svars: &BTreeMap<String, String>) -> Result<(Cost
     Ok((cost, x))
 }
 
+/// `PlayerTurn$`／`OpponentTurn$`：写成 False 是反过来的条件（「除非是你的回合」，Horned Loch-Whale），不是没写。
+pub fn take_turn_conditions(p: &mut Params) -> Result<Vec<Condition>, Unsupported> {
+    let mut out = Vec::new();
+    for (key, yes, no) in [("PlayerTurn", Condition::YourTurn, Condition::NotYourTurn), ("OpponentTurn", Condition::NotYourTurn, Condition::YourTurn)] {
+        match p.take(key).as_deref() {
+            None => {}
+            Some("True") => out.push(yes),
+            Some("False") => out.push(no),
+            Some(x) => return Err(Unsupported(format!("{key} {x}"))),
+        }
+    }
+    Ok(out)
+}
+
 /// 触发的通用条件参数（`IsPresent$`、`CheckSVar$`、`PlayerTurn$`……）。
 pub fn take_trigger_condition(p: &mut Params, svars: &BTreeMap<String, String>) -> Result<Option<Condition>, Unsupported> {
     let mut conds: Vec<Condition> = Vec::new();
@@ -405,12 +419,7 @@ pub fn take_trigger_condition(p: &mut Params, svars: &BTreeMap<String, String>) 
             conds.push(crate::card::count::turn_stats::compare(Amount::parse(&v, svars)?, cmp, rhs));
         }
     }
-    if p.flag("PlayerTurn") {
-        conds.push(Condition::YourTurn);
-    }
-    if p.flag("OpponentTurn") {
-        conds.push(Condition::NotYourTurn);
-    }
+    conds.extend(take_turn_conditions(p)?);
     for (key, c) in [("Threshold", Condition::Threshold), ("Delirium", Condition::Delirium), ("Metalcraft", Condition::Metalcraft), ("Hellbent", Condition::Hellbent)] {
         if p.flag(key) {
             conds.push(c);

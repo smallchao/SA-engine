@@ -1,0 +1,21 @@
+Name:Pick-a-Beeble
+ManaCost:no cost
+Lights:2 3 6
+Types:Artifact Attraction
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | ResultSVar$ Result | SubAbility$ DBLuck | SpellDescription$ Visit — Roll a six-sided die. Put a number of luck counters on Pick-a-Beeble equal to the result and create a Treasure token. Then if there are six or more luck counters on Pick-a-Beeble, claim the prize!
+SVar:DBLuck:DB$ PutCounter | Defined$ Self | CounterType$ LUCK | CounterNum$ Result | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | SubAbility$ DBClaim
+SVar:DBClaim:DB$ ClaimThePrize | ConditionCheckSVar$ Luck | ConditionSVarCompare$ GE6
+SVar:Luck:Count$CardCounters.LUCK
+SVar:TrigPrize:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ 2 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — Roll a six-sided die. Put a number of luck counters on Pick-a-Beeble equal to the result and create a Treasure token. Then if there are six or more luck counters on Pick-a-Beeble, claim the prize!\nPrize — Create two Treasure tokens, then sacrifice Pick-a-Beeble and open an Attraction.
+Variant:A:Lights:2 3 6
+Variant:B:Lights:2 4 6
+Variant:C:Lights:2 5 6
+Variant:D:Lights:3 4 6
+Variant:E:Lights:3 5 6
+Variant:F:Lights:4 5 6

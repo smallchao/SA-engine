@@ -1,0 +1,17 @@
+Name:Cover the Spot
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:2 3 4 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 5-6:DBClaim | SpellDescription$ Visit — Drop three cards onto the playing area (roll a d6; on 5-6, claim the prize!).
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ PutCounter | Defined$ You | CounterType$ TICKET | CounterNum$ 4 | SubAbility$ DBStk
+SVar:DBStk:DB$ PutSticker | Choices$ Permanent.nonLand+YouOwn | Optional$ True | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — Drop three cards you own from outside the game one at a time onto the playing area from a height of at least one foot (about 0.3 meters). If those cards completely cover this Attraction, claim the prize!\nPrize — You get {TK}{TK}{TK}{TK}, then you may put a sticker on a nonland permanent you own. Sacrifice this Attraction, then open an Attraction.
+Variant:A:Lights:2 3 4 6
+Variant:B:Lights:2 3 5 6
+Variant:C:Lights:2 4 5 6
+Variant:D:Lights:3 4 5 6

@@ -1,0 +1,16 @@
+Name:Dart Throw
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:2 3 4 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 4-6:DBClaim | SpellDescription$ Visit — Throw a card onto the playing area (roll a d6; on 4-6, claim the prize!).
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ Token | TokenAmount$ 2 | TokenScript$ c_2_2_teddy_bear | TokenOwner$ You | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — Throw a card you own from outside the game onto the playing area from a distance of three feet (about one meter). If that card touches this Attraction, claim the prize!\nPrize — Create two 2/2 pink Teddy Bear creature tokens. Sacrifice this Attraction, then open an Attraction.
+Variant:A:Lights:2 3 4 6
+Variant:B:Lights:2 3 5 6
+Variant:C:Lights:2 4 5 6
+Variant:D:Lights:3 4 5 6

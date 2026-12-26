@@ -1,0 +1,11 @@
+Name:Caller of the Untamed
+ManaCost:3 G
+Types:Creature Elf Shaman
+PT:2/4
+T:Mode$ NewGame | TriggerZones$ Library | OptionalDecider$ You | Execute$ TrigExile | TriggerDescription$ Before you shuffle your deck to start the game, you may reveal this card from your deck and exile a creature card you drafted that isn't in your deck.
+SVar:TrigExile:DB$ ChangeZone | Origin$ Sideboard | Destination$ Exile | ChangeType$ Creature.YouOwn | ChangeNum$ 1
+A:AB$ ChooseCard | Cost$ X T | Defined$ You | ChoiceZone$ Exile | Choices$ Card.ExiledWithSource+cmcEQX | Mandatory$ True | RememberChosen$ True | SubAbility$ DBCopy | SpellDescription$ Create a token that's a copy of a card you exiled with cards named Caller of the Untamed. X is the mana value of that card.
+SVar:X:Count$xPaid
+SVar:DBCopy:DB$ CopyPermanent | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Before you shuffle your deck to start the game, you may reveal this card from your deck and exile a creature card you drafted that isn't in your deck.\n{X}, {T}: Create a token that's a copy of a card you exiled with cards named Caller of the Untamed. X is the mana value of that card.

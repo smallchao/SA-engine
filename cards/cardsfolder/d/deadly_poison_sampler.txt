@@ -1,0 +1,8 @@
+Name:Deadly Poison Sampler
+ManaCost:no cost
+Types:Artifact Contraption
+T:Mode$ CrankContraption | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCrank | TriggerDescription$ Whenever you crank this Contraption, until end of turn, target creature gains "Whenever this creature deals combat damage to a player, destroy target creature that player controls."
+SVar:TrigCrank:DB$ Animate | ValidTgts$ Creature | Triggers$ TDamage
+SVar:TDamage:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDestroy | TriggerDescription$ Whenever this creature deals combat damage to a player, destroy target creature that player controls.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.ControlledBy TriggeredTarget | TgtPrompt$ Select target creature that player controls
+Oracle:Whenever you crank this Contraption, until end of turn, target creature gains "Whenever this creature deals combat damage to a player, destroy target creature that player controls."

@@ -864,11 +864,8 @@ pub fn prepare(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab_l
     // 延迟触发的 IsPresent$／PlayerTurn$ 等是那条触发自己的条件（到时候判），Forge 原样交给触发，这里不收
     let delayed = api == "DelayedTrigger";
     // 结算中的「你的回合／对手的回合」
-    if !delayed && p.flag("PlayerTurn") {
-        prep.conds.push(Condition::YourTurn);
-    }
-    if !delayed && p.flag("OpponentTurn") {
-        prep.conds.push(Condition::NotYourTurn);
+    if !delayed {
+        prep.conds.extend(crate::card::keyword::additions::take_turn_conditions(p)?);
     }
     // 结算中的 IsPresent（起动、施放限制之外）：此刻存在
     if let Some(v) = (!delayed).then(|| p.take("IsPresent")).flatten() {

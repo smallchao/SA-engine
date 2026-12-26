@@ -1,0 +1,9 @@
+Name:Mondassian Colony Ship
+ManaCost:no cost
+Types:Plane Spacecraft
+T:Mode$ Attacks | ValidCard$ Creature | TriggerZones$ Command | Execute$ TrigPump | TriggerDescription$ Whenever a creature attacks, it gets +1/+1 until end of turn for each other creature its controller controls that shares a creature type with it.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttackerLKICopy | NumAtt$ +X | NumDef$ +X
+SVar:X:Count$Valid Creature.!TriggeredAttacker+sharesControllerWith TriggeredAttacker+sharesCreatureTypeWith TriggeredAttacker
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDown | TriggerDescription$ Whenever chaos ensues, turn target creature face down. It becomes a 2/2 Cyberman artifact creature.
+SVar:TrigDown:DB$ SetState | ValidTgts$ Creature | Mode$ TurnFaceDown | FaceDownPower$ 2 | FaceDownToughness$ 2 | FaceDownSetType$ Artifact Creature Cyberman
+Oracle:Whenever a creature attacks, it gets +1/+1 until end of turn for each other creature its controller controls that shares a creature type with it.\nWhenever chaos ensues, turn target creature face down. It becomes a 2/2 Cyberman artifact creature.

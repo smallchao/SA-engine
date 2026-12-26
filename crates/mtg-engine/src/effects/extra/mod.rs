@@ -342,6 +342,14 @@ impl Game {
         self.condition_at(c, source, o.controller, o.kicked, o.x, &crate::state::TriggerCtx::default())
     }
 
+    /// 触发式异能写明的条件（「如果你操控六个或更多地」）此刻成不成立；没写条件的算成立。
+    /// 只看条件，不看触发事件和每回合次数：给 AI 估「留它到下次会不会触发」。
+    pub fn trigger_condition_met(&self, source: ObjectId, t: &crate::card::TriggerDef) -> bool {
+        let Some(c) = t.ext.condition.as_ref() else { return true };
+        let o = self.obj(source);
+        self.condition_at(c, source, o.controller, o.kicked, o.x, &crate::state::TriggerCtx::default())
+    }
+
     /// 起动限制（602.5b）：这条起动式异能此刻能不能起动。
     pub(crate) fn tail_activation_ok(&self, player: PlayerId, source: ObjectId, index: usize, act: &crate::card::Activated) -> bool {
         let Some(r) = crate::card::activated::limits::restriction_of(&act.ability) else { return true };

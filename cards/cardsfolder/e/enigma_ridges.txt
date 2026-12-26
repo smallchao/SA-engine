@@ -1,0 +1,14 @@
+Name:Enigma Ridges
+ManaCost:no cost
+Types:Plane Echoir
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigSearch | TriggerDescription$ When you planeswalk to Enigma Ridges, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, reveals them, puts them into their hand, then shuffles.
+SVar:TrigSearch:DB$ StoreSVar | SVar$ Most | Type$ Count | Expression$ PlayerCountPlayers$HighestLandsInPlay | SubAbility$ DBEach
+SVar:Most:Number$0
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBFetch
+SVar:DBFetch:DB$ ChangeZone | DefinedPlayer$ Remembered | Origin$ Library | Destination$ Hand | ChangeType$ Land.Basic | ChangeNum$ Gap | ConditionCheckSVar$ Gap | ConditionSVarCompare$ GE1
+SVar:Gap:SVar$Most/Minus.Theirs
+SVar:Theirs:Count$Valid Land.RememberedPlayerCtrl
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ Whenever chaos ensues, draw a card, then you may put a land card from your hand onto the battlefield.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBLand
+SVar:DBLand:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Land.YouCtrl | ChangeNum$ 1 | Optional$ True
+Oracle:When you planeswalk to Enigma Ridges, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, reveals them, puts them into their hand, then shuffles.\nWhenever chaos ensues, draw a card, then you may put a land card from your hand onto the battlefield.

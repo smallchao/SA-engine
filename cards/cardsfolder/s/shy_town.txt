@@ -1,0 +1,11 @@
+Name:Shy Town
+ManaCost:no cost
+Types:Plane Chicago
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigShy | TriggerDescription$ Whenever you planeswalk here and whenever chaos ensues, for each opponent, put a shy counter on up to one target creature they control. That creature becomes a Coward in addition to its other types.
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigShy | Secondary$ True | TriggerDescription$ Whenever you planeswalk here and whenever chaos ensues, for each opponent, put a shy counter on up to one target creature they control. That creature becomes a Coward in addition to its other types.
+SVar:TrigShy:DB$ PutCounter | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select up to one target creature each opponent controls | TargetMin$ 0 | TargetMax$ OppCount | TargetsWithDifferentControllers$ True | CounterType$ SHY | CounterNum$ 1 | SubAbility$ DBCoward
+SVar:OppCount:PlayerCountOpponents$Amount
+SVar:DBCoward:DB$ Animate | Defined$ Targeted | Types$ Coward | Duration$ Permanent
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigWarrior | TriggerDescription$ At the beginning of your upkeep, create a 2/2 red Warrior creature token with haste and "Cowards can't block Warriors."
+SVar:TrigWarrior:DB$ Token | TokenScript$ r_2_2_warrior_haste_cowards
+Oracle:Whenever you planeswalk here and whenever chaos ensues, for each opponent, put a shy counter on up to one target creature they control. That creature becomes a Coward in addition to its other types.\nAt the beginning of your upkeep, create a 2/2 red Warrior creature token with haste and "Cowards can't block Warriors."

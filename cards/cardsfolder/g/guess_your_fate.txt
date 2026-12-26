@@ -1,0 +1,16 @@
+Name:Guess Your Fate
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:2 3 4 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ FlipACoin | WinSubAbility$ DBClaim | SpellDescription$ Visit — Ask a bystander to guess your bottom card (flip a coin; if you win, claim the prize!).
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — Look at the bottom card of your library, then give a person outside the game a one-word clue not on that card. They guess a word. If their guess appears in that card's name, claim the prize!\nPrize — Reveal the card, put it into your hand, then sacrifice this Attraction and open an Attraction.
+Variant:A:Lights:2 3 4 6
+Variant:B:Lights:2 3 5 6
+Variant:C:Lights:2 4 5 6
+Variant:D:Lights:3 4 5 6

@@ -1,0 +1,8 @@
+Name:Falling Star
+ManaCost:2 R
+Types:Sorcery
+A:SP$ FlipOntoBattlefield | SubAbility$ DBDamage | SpellDescription$ Flip Falling Star onto the playing area from a height of at least one foot. Falling Star deals 3 damage to each creature it lands on. Tap all creatures dealt damage by Falling Star. If Falling Star doesn't turn completely over at least once during the flip, it has no effect.
+SVar:DBDamage:DB$ DamageAll | ValidCards$ Creature.IsRemembered | NumDmg$ 3 | SubAbility$ DBTap
+SVar:DBTap:DB$ TapAll | ValidCards$ Creature.IsRemembered+wasDealtDamageThisTurn | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flip Falling Star onto the playing area from a height of at least one foot. Falling Star deals 3 damage to each creature it lands on. Tap all creatures dealt damage by Falling Star. If Falling Star doesn't turn completely over at least once during the flip, it has no effect.

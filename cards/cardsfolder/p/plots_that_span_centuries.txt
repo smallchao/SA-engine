@@ -1,0 +1,9 @@
+Name:Plots That Span Centuries
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEffect | TriggerDescription$ When you set this scheme in motion, the next time you would set a scheme in motion, set three schemes in motion instead.
+SVar:TrigEffect:DB$ Effect | ReplacementEffects$ RScheme | Duration$ Permanent
+SVar:RScheme:Event$ SetInMotion | ValidPlayer$ You | ReplaceWith$ DBThree | Description$ The next time you would set a scheme in motion, set three schemes in motion instead.
+SVar:DBThree:DB$ SetInMotion | Amount$ 3 | SubAbility$ DBEnd
+SVar:DBEnd:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+Oracle:When you set this scheme in motion, the next time you would set a scheme in motion, set three schemes in motion instead.

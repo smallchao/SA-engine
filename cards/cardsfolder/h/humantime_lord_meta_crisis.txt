@@ -1,0 +1,13 @@
+Name:Human—Time Lord Meta-Crisis
+ManaCost:no cost
+Types:Phenomenon
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigEach | TriggerDescription$ When you encounter Human—Time Lord Meta-Crisis, each player chooses one or two creatures they control. Each player creates a token that's a copy of the first creature they chose, except it isn't legendary. Then each player who chose a second creature puts a number of +1/+1 counters on the token they created equal to the power of the second creature they chose.
+SVar:TrigEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBFirst | SubAbility$ DBWalk
+SVar:DBFirst:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.RememberedPlayerCtrl | Mandatory$ True | ChoiceTitle$ Choose the creature to copy | SubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ ChosenCard | Controller$ Remembered | NonLegendary$ True | ImprintTokens$ True | SubAbility$ DBSecond
+SVar:DBSecond:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.RememberedPlayerCtrl+nonChosenCard+!IsImprinted | MinAmount$ 0 | Amount$ 1 | ChoiceTitle$ You may choose a second creature | SubAbility$ DBCounter
+SVar:DBCounter:DB$ PutCounter | Defined$ Imprinted | CounterType$ P1P1 | CounterNum$ X | SubAbility$ DBCleanup
+SVar:X:ChosenCard$CardPower
+SVar:DBCleanup:DB$ Cleanup | ClearImprinted$ True | ClearChosenCard$ True
+SVar:DBWalk:DB$ Planeswalk
+Oracle:When you encounter Human—Time Lord Meta-Crisis, each player chooses one or two creatures they control. Each player creates a token that's a copy of the first creature they chose, except it isn't legendary. Then each player who chose a second creature puts a number of +1/+1 counters on the token they created equal to the power of the second creature they chose. (Then planeswalk away from this phenomenon.)

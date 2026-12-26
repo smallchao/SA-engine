@@ -1,0 +1,11 @@
+Name:"Lifetime" Pass Holder
+ManaCost:B
+Types:Creature Zombie Guest
+PT:2/1
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This creature enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigOpen | TriggerDescription$ When this creature dies, open an Attraction.
+SVar:TrigOpen:DB$ OpenAttraction
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 6 | RolledToVisitAttractions$ True | TriggerZones$ Graveyard | OptionalDecider$ You | Execute$ TrigReturn | TriggerDescription$ Whenever you roll to visit your Attractions, if you roll a 6, you may return this card from your graveyard to the battlefield.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield
+Oracle:This creature enters tapped.\nWhen this creature dies, open an Attraction.\nWhenever you roll to visit your Attractions, if you roll a 6, you may return this card from your graveyard to the battlefield.

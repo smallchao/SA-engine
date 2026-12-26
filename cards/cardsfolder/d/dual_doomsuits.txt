@@ -1,0 +1,9 @@
+Name:Dual Doomsuits
+ManaCost:no cost
+Types:Artifact Contraption
+T:Mode$ CrankContraption | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCrank | TriggerDescription$ Whenever you crank this Contraption, each time a source you control would deal damage this turn, it deals double that damage instead.
+SVar:TrigCrank:DB$ Effect | ReplacementEffects$ RDouble | Duration$ UntilEndOfTurn
+SVar:RDouble:Event$ DamageDone | ValidSource$ Card.YouCtrl | ReplaceWith$ DmgTwice | Description$ Each time a source you control would deal damage this turn, it deals double that damage instead.
+SVar:DmgTwice:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ Y
+SVar:Y:ReplaceCount$DamageAmount/Twice
+Oracle:Whenever you crank this Contraption, each time a source you control would deal damage this turn, it deals double that damage instead.

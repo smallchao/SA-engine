@@ -1,0 +1,8 @@
+Name:Running Is Useless
+ManaCost:no cost
+Types:Scheme
+T:Mode$ SetInMotion | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigChoose | TriggerDescription$ When you set this scheme in motion, choose any number of creatures with different mana values. Destroy those creatures.
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature | Amount$ 99 | MinAmount$ 0 | DifferentCMC$ True | RememberChosen$ True | SubAbility$ DBDestroy
+SVar:DBDestroy:DB$ Destroy | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:When you set this scheme in motion, choose any number of creatures with different mana values. Destroy those creatures.

@@ -1,0 +1,9 @@
+Name:Jeweled Bird
+ManaCost:1
+Types:Artifact
+K:Remove CARDNAME from your deck before playing if you're not playing for ante.
+A:AB$ ChangeZone | Cost$ T | Defined$ Self | Origin$ Battlefield | Destination$ Exile | WithCountersType$ ANTE | RememberChanged$ True | SubAbility$ DBRest | SpellDescription$ Ante this artifact. If you do, put all other cards you own from the ante into your graveyard, then draw a card.
+SVar:DBRest:DB$ ChangeZoneAll | ConditionDefined$ Remembered | ConditionPresent$ Card | ChangeType$ Card.YouOwn+counters_GE1_ANTE+!IsRemembered | Origin$ Exile | Destination$ Graveyard | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | ConditionDefined$ Remembered | ConditionPresent$ Card | NumCards$ 1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Remove this card from your deck before playing if you're not playing for ante.\n{T}: Ante this artifact. If you do, put all other cards you own from the ante into your graveyard, then draw a card.

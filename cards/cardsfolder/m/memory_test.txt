@@ -1,0 +1,14 @@
+Name:Memory Test
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:4 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 5-6:DBClaim | SpellDescription$ Visit — Name the five face-down cards (roll a d6; on 5-6, claim the prize!).
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ Token | TokenAmount$ 3 | TokenScript$ r_1_1_balloon_flying | TokenOwner$ You | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:When this Attraction enters, target opponent exiles cards from the bottom of their library until they exile five nonland cards, then turns those nonland cards face down.\nVisit — Name the exiled face-down cards, then look at them. If you named them correctly, turn them face up, then claim the prize!\nPrize — Create three 1/1 red Balloon creature tokens with flying, then sacrifice this Attraction and open an Attraction.
+Variant:A:Lights:4 6
+Variant:B:Lights:5 6

@@ -1,0 +1,7 @@
+Name:Backdraft
+ManaCost:1 R
+Types:Instant
+A:SP$ ChoosePlayer | Defined$ You | Choices$ Player.castSorceryThisTurn | SubAbility$ DBDamage | SpellDescription$ Choose a player who cast one or more sorcery spells this turn. Backdraft deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down.
+SVar:DBDamage:DB$ DealDamage | Defined$ ChosenPlayer | NumDmg$ X
+SVar:X:Count$TopSourceDamageThisTurn Sorcery.wasCast+ControlledBy Player.Chosen Any/HalfDown
+Oracle:Choose a player who cast one or more sorcery spells this turn. Backdraft deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down.

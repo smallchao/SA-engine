@@ -1,0 +1,9 @@
+Name:Soul Swindler
+ManaCost:4 B
+Types:Creature Demon Employee
+PT:5/3
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | CheckSVar$ X | SVarCompare$ GE1 | Description$ As long as you've visited an Attraction this turn, this creature has indestructible.
+SVar:X:PlayerCountPropertyYou$AttractionsVisitedThisTurn
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOpen | TriggerDescription$ When this creature enters, open an Attraction.
+SVar:TrigOpen:DB$ OpenAttraction
+Oracle:As long as you've visited an Attraction this turn, this creature has indestructible. (Damage and effects that say "destroy" don't destroy it.)\nWhen this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)

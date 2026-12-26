@@ -1,0 +1,9 @@
+Name:Dictation Quillograph
+ManaCost:no cost
+Types:Artifact Contraption
+T:Mode$ CrankContraption | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCrank | TriggerDescription$ Whenever you crank this Contraption, until end of turn, target creature gains "Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card."
+SVar:TrigCrank:DB$ Animate | ValidTgts$ Creature | Triggers$ TDamage
+SVar:TDamage:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigDraw | TriggerDescription$ Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | NumCards$ 1 | Mode$ TgtChoose
+Oracle:Whenever you crank this Contraption, until end of turn, target creature gains "Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card."

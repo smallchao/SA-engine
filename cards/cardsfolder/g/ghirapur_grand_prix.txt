@@ -1,0 +1,11 @@
+Name:Ghirapur Grand Prix
+ManaCost:no cost
+Types:Plane Avishkar
+T:Mode$ PlaneswalkedTo | ValidCard$ Card.Self | TriggerZones$ Command | Execute$ TrigStart | TriggerDescription$ When you planeswalk here, all players start their engines!
+SVar:TrigStart:DB$ ChangeSpeed | Defined$ Player | Mode$ Start
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCounter | TriggerDescription$ At the beginning of your end step, put X +1/+1 counters on target creature you control, where X is your speed.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ X
+SVar:X:Count$YourSpeed
+T:Mode$ PlaneswalkedFrom | ValidCard$ Card.Self | Execute$ TrigPrize | TriggerDescription$ When you planeswalk away from Ghirapur Grand Prix, each player with the highest speed among players creates three Treasure tokens.
+SVar:TrigPrize:DB$ Token | TokenScript$ c_a_treasure_sac | TokenAmount$ 3 | TokenOwner$ Player.withMostSpeed
+Oracle:When you planeswalk here, all players start their engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nAt the beginning of your end step, put X +1/+1 counters on target creature you control, where X is your speed.\nWhen you planeswalk away from Ghirapur Grand Prix, each player with the highest speed among players creates three Treasure tokens.

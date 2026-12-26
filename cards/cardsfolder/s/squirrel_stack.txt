@@ -1,0 +1,18 @@
+Name:Squirrel Stack
+ManaCost:no cost
+Types:Artifact Attraction
+Lights:2 3 6
+K:Visit:TrigVisit
+K:Prize:TrigPrize
+SVar:TrigVisit:DB$ RollDice | Sides$ 6 | ResultSubAbilities$ 5-6:DBClaim | SpellDescription$ Visit — Five seconds to stack dice (roll a d6; on 5-6, claim the prize!).
+SVar:DBClaim:DB$ ClaimThePrize
+SVar:TrigPrize:DB$ Token | TokenAmount$ 2 | TokenScript$ g_1_1_squirrel | TokenOwner$ You | SubAbility$ DBSac
+SVar:DBSac:DB$ Sacrifice | Defined$ Self | SubAbility$ DBOpen
+SVar:DBOpen:DB$ OpenAttraction
+Oracle:Visit — You have five seconds to stack dice on top of one another. If you stack at least five dice, claim the prize\nPrize — Create a 1/1 green Squirrel creature token for each die you stacked above the fourth, then sacrifice this Attraction and open an Attraction.
+Variant:A:Lights:2 3 6
+Variant:B:Lights:2 4 6
+Variant:C:Lights:2 5 6
+Variant:D:Lights:3 4 6
+Variant:E:Lights:3 5 6
+Variant:F:Lights:4 5 6

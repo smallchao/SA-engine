@@ -1,0 +1,10 @@
+Name:Discourtesy Clerk
+ManaCost:3 B
+Types:Creature Vampire Employee
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOpen | TriggerDescription$ When this creature enters, open an Attraction.
+SVar:TrigOpen:DB$ OpenAttraction
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Attraction.YouCtrl | PresentCompare$ GE3 | Execute$ TrigDraw | TriggerDescription$ At the beginning of your end step, if you control three or more Attractions, you draw a card and you lose 1 life.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+Oracle:When this creature enters, open an Attraction. (Put the top card of your Attraction deck onto the battlefield.)\nAt the beginning of your end step, if you control three or more Attractions, you draw a card and you lose 1 life.

@@ -1,0 +1,7 @@
+Name:Art Appreciation
+ManaCost:1 R
+Types:Sorcery
+A:SP$ PutSticker | Kind$ Art | Choices$ Permanent.nonLand+YouOwn | SubAbility$ DBRoll | SpellDescription$ Put an art sticker on a nonland permanent you own. Roll a rating 1-5; up to that many target creatures can't block this turn.
+SVar:DBRoll:DB$ RollDice | Sides$ 5 | ResultSVar$ Rating | SubAbility$ DBNoBlock
+SVar:DBNoBlock:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ Rating | KW$ HIDDEN CARDNAME can't block.
+Oracle:Put an art sticker on a nonland permanent you own. Then ask a person outside the game to rate its new art on a scale from 1 to 5, where 5 is the best. When they rate the art, up to that many target creatures can't block this turn.

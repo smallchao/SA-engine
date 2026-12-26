@@ -1,0 +1,9 @@
+Name:Ordinary Pony
+ManaCost:2 W
+Types:Host Creature Horse
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigBlink | TriggerDescription$ When this creature enters, you may exile target non-Horse creature you control, then return it to the battlefield under its owner's control.
+SVar:TrigBlink:DB$ ChangeZone | ValidTgts$ Creature.nonHorse+YouCtrl | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:When this creature enters, you may exile target non-Horse creature you control that wasn't put onto the battlefield with this ability this turn, then return it to the battlefield under its owner's control.

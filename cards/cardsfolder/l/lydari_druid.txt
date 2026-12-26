@@ -1,0 +1,9 @@
+Name:Lydari Druid
+ManaCost:2 G
+Types:Creature Druid
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEach | TriggerDescription$ When Lydari Druid enters, for each land on the battlefield, choose a basic land type at random. Those lands become the land types chosen this way.
+SVar:TrigEach:DB$ RepeatEach | RepeatCards$ Land | Zone$ Battlefield | RepeatSubAbility$ DBType
+SVar:DBType:DB$ ChooseType | Defined$ You | Type$ Basic Land | AtRandom$ True | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Remembered | Types$ ChosenType | RemoveLandTypes$ True | Duration$ Permanent
+Oracle:When Lydari Druid enters, for each land on the battlefield, choose a basic land type at random. Those lands become the land types chosen this way. (This effect lasts indefinitely.)

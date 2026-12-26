@@ -1,0 +1,16 @@
+Name:Balloon Stand
+ManaCost:no cost
+Lights:2 6
+Types:Artifact Attraction
+K:Visit:TrigVisit
+SVar:TrigVisit:DB$ Charm | Choices$ DBToken,DBSac | SpellDescription$ Visit — Choose one.
+SVar:DBToken:DB$ Token | TokenScript$ r_1_1_balloon_flying | SpellDescription$ Create a 1/1 red Balloon creature token with flying.
+SVar:DBSac:DB$ Sacrifice | SacValid$ Balloon | RememberSacrificed$ True | SubAbility$ DBReflex | SpellDescription$ Sacrifice a Balloon. If you do, target creature gains flying until end of turn.
+SVar:DBReflex:DB$ ImmediateTrigger | ConditionDefined$ Remembered | ConditionPresent$ Card | Execute$ TrigFly | SubAbility$ DBCleanup | TriggerDescription$ If you do, target creature gains flying until end of turn.
+SVar:TrigFly:DB$ Pump | ValidTgts$ Creature | KW$ Flying
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Visit — Choose one.\n• Create a 1/1 red Balloon creature token with flying.\n• Sacrifice a Balloon. If you do, target creature gains flying until end of turn.
+Variant:A:Lights:2 6
+Variant:B:Lights:3 6
+Variant:C:Lights:4 6
+Variant:D:Lights:5 6

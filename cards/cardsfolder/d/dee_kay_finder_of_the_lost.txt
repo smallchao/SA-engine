@@ -1,0 +1,14 @@
+Name:Dee Kay, Finder of the Lost
+ManaCost:1 U B
+Types:Legendary Creature Zombie Employee
+PT:1/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigOpen | TriggerDescription$ When Dee Kay enters, open an Attraction.
+SVar:TrigOpen:DB$ OpenAttraction
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 2 | TriggerZones$ Battlefield | Execute$ TrigDrain | TriggerDescription$ Whenever you roll a 2, each opponent loses 1 life and you gain 1 life.
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 4 | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever you roll a 4, you may tap or untap target artifact or creature.
+T:Mode$ RolledDie | ValidPlayer$ You | ValidResult$ 6 | TriggerZones$ Battlefield | Execute$ TrigHand | TriggerDescription$ Whenever you roll a 6, return target creature card from your graveyard to your hand.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGain
+SVar:DBGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+SVar:TrigTap:DB$ TapOrUntap | ValidTgts$ Artifact,Creature | TgtPrompt$ Select target artifact or creature
+SVar:TrigHand:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature card in your graveyard
+Oracle:When Dee Kay enters, open an Attraction.\nWhenever you roll a 2, each opponent loses 1 life and you gain 1 life.\nWhenever you roll a 4, you may tap or untap target artifact or creature.\nWhenever you roll a 6, return target creature card from your graveyard to your hand.

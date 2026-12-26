@@ -1,0 +1,9 @@
+Name:Ferris Wheel
+ManaCost:no cost
+Lights:4 5 6
+Types:Artifact Attraction
+K:Visit:TrigVisit
+SVar:TrigVisit:DB$ Phases | ValidTgts$ Creature.!IsRemembered | TgtPrompt$ Select target creature that hasn't been phased out with this Attraction | WontPhaseInNormal$ True | RememberAffected$ True | SubAbility$ DBDelay | SpellDescription$ Visit — Choose target creature that hasn't been phased out with this Attraction. That creature phases out until you roll a 3 or less while rolling to visit your Attractions.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ RolledDie | ValidPlayer$ You | ValidResult$ LE3 | RolledToVisitAttractions$ True | Static$ True | RememberObjects$ Targeted | Execute$ DBPhaseIn
+SVar:DBPhaseIn:DB$ Phases | Defined$ DelayTriggerRemembered | PhaseInOrOut$ True
+Oracle:Visit — Choose target creature that hasn't been phased out with this Attraction. That creature phases out until you roll a 3 or less while rolling to visit your Attractions.

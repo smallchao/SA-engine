@@ -1,0 +1,12 @@
+Name:Sea of Sand
+ManaCost:no cost
+Types:Plane Rabiah
+T:Mode$ Drawn | ValidCard$ Land | TriggerZones$ Command | Execute$ TrigGain | TriggerDescription$ Whenever a player draws a land card, that player gains 3 life.
+SVar:TrigGain:DB$ GainLife | Defined$ TriggeredPlayer | LifeAmount$ 3
+T:Mode$ Drawn | ValidCard$ Card.nonLand | TriggerZones$ Command | Execute$ TrigLose | TriggerDescription$ Whenever a player draws a nonland card, that player loses 3 life.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredPlayer | LifeAmount$ 3
+T:Mode$ Drawn | ValidCard$ Card | TriggerZones$ Command | Static$ True | Execute$ TrigReveal | TriggerDescription$ Players reveal each card they draw.
+SVar:TrigReveal:DB$ Reveal | Defined$ TriggeredPlayer | RevealDefined$ TriggeredCard
+T:Mode$ ChaosEnsues | TriggerZones$ Command | Execute$ TrigTop | TriggerDescription$ Whenever chaos ensues, put target permanent on top of its owner's library.
+SVar:TrigTop:DB$ ChangeZone | ValidTgts$ Permanent | Origin$ Battlefield | Destination$ Library | LibraryPosition$ 0
+Oracle:Players reveal each card they draw.\nWhenever a player draws a land card, that player gains 3 life.\nWhenever a player draws a nonland card, that player loses 3 life.\nWhenever chaos ensues, put target permanent on top of its owner's library.

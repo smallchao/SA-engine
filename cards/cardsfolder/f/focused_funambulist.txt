@@ -1,0 +1,10 @@
+Name:Focused Funambulist
+ManaCost:1 U
+Types:Creature Human Performer
+PT:2/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigSticker | TriggerDescription$ When this creature enters, you may put an art sticker on it. If you do, flip a coin; if you win, you may tap or untap target creature.
+SVar:TrigSticker:DB$ PutSticker | Kind$ Art | Defined$ Self | Optional$ True | SubAbility$ DBCoin
+SVar:DBCoin:DB$ FlipACoin | ConditionCheckSVar$ StickersPlaced | ConditionSVarCompare$ GE1 | WinSubAbility$ DBTap
+SVar:DBTap:DB$ TapOrUntap | ValidTgts$ Creature | Optional$ True
+Oracle:Flash\nAs this creature enters, you may put an art sticker on the empty side of the balancing pole. When you do, ask a person outside the game "Does this look balanced?" If they say yes, you may tap or untap target creature.

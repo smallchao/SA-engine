@@ -1,0 +1,10 @@
+Name:Aswan Jaguar
+ManaCost:1 G G
+Types:Creature Jaguar
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPick | TriggerDescription$ When Aswan Jaguar comes into play, choose a random creature type from those in target opponent's deck.
+SVar:TrigPick:DB$ ChooseCard | ValidTgts$ Opponent | Defined$ You | ChoiceZone$ Library,Hand,Graveyard,Battlefield,Exile | Choices$ Creature.!token+TargetedPlayerOwn | AtRandom$ True | RememberChosen$ True | SubAbility$ DBType
+SVar:DBType:DB$ ChooseType | Defined$ You | Type$ Creature | TypesFromDefined$ Remembered | AtRandom$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Destroy | Cost$ G G T | ValidTgts$ Creature.ChosenType | TgtPrompt$ Select target creature of the chosen type | NoRegen$ True | SpellDescription$ Bury target creature of the chosen type.
+Oracle:When Aswan Jaguar comes into play, choose a random creature type from those in target opponent's deck.\n{G}{G}, {T}: Bury target creature of the chosen type.

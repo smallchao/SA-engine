@@ -1,0 +1,11 @@
+Name:Animate Object
+ManaCost:4 U
+Types:Sorcery
+A:SP$ PutCounter | Defined$ You | CounterType$ TICKET | CounterNum$ 7 | SubAbility$ DBTok | SpellDescription$ You get seven {TK}. Create a creature token and put a P/T sticker, and optionally a name, art, and/or ability sticker on it.
+SVar:DBTok:DB$ Token | TokenAmount$ 1 | TokenScript$ w_1_1_a_clown_robot | TokenOwner$ You | RememberTokens$ True | SubAbility$ DBPT
+SVar:DBPT:DB$ PutSticker | Kind$ PT | Defined$ Remembered | Optional$ True | SubAbility$ DBName
+SVar:DBName:DB$ PutSticker | Kind$ Name | Defined$ Remembered | Optional$ True | SubAbility$ DBArt
+SVar:DBArt:DB$ PutSticker | Kind$ Art | Defined$ Remembered | Optional$ True | SubAbility$ DBAb
+SVar:DBAb:DB$ PutSticker | Kind$ Ability | Defined$ Remembered | Optional$ True | SubAbility$ DBClean
+SVar:DBClean:DB$ Cleanup | ClearRemembered$ True
+Oracle:You get seven {TK}. Choose an inanimate object you own from outside the game. Put a power and toughness sticker on it. You may also put a name sticker, an art sticker, and/or an ability sticker on it. Put it onto the battlefield as a creature token.

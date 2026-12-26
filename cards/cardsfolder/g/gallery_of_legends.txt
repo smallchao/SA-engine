@@ -1,0 +1,13 @@
+Name:Gallery of Legends
+ManaCost:no cost
+Lights:3 6
+Types:Artifact Attraction
+K:Visit:TrigVisit
+SVar:TrigVisit:DB$ DigUntil | Valid$ Card.nonLand | FoundDestination$ Exile | RevealedDestination$ Exile | RememberFound$ True | SubAbility$ DBName | SpellDescription$ Visit — Exile cards from the top of your library until you exile a nonland card, then choose a legendary creature card name with the same mana value as that card. Create a token that's a copy of the card with the chosen name. That token gains haste. Exile it at the beginning of the next end step.
+SVar:DBName:DB$ NameCard | Defined$ You | ValidCards$ Creature.Legendary+cmcEQX | SubAbility$ DBCopy | ConditionDefined$ Remembered | ConditionPresent$ Card
+SVar:DBCopy:DB$ CopyPermanent | DefinedName$ ChosenName | PumpKeywords$ Haste | AtEOT$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearNamedCard$ True
+SVar:X:Remembered$CardManaCost
+Oracle:Visit — Exile cards from the top of your library until you exile a nonland card, then choose a legendary creature card name with the same mana value as that card. Create a token that's a copy of the card with the chosen name. That token gains haste. Exile it at the beginning of the next end step.
+Variant:A:Lights:3 6
+Variant:B:Lights:5 6

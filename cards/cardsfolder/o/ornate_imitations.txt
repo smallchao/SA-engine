@@ -1,0 +1,9 @@
+Name:Ornate Imitations
+ManaCost:X G U
+Types:Sorcery
+A:SP$ Repeat | XMin$ 1 | MaxRepeat$ X | RepeatSubAbility$ DBConjure | SpellDescription$ For each number between 1 and X, conjure a random creature card with that mana value onto the battlefield. X can't be 0.
+SVar:X:Count$xPaid
+SVar:DBConjure:DB$ StoreSVar | SVar$ Step | Type$ CountSVar | Expression$ Step/Plus.1 | SubAbility$ DBMake
+SVar:Step:Number$0
+SVar:DBMake:DB$ MakeCard | Conjure$ True | RandomCard$ Creature.cmcEQStep | Zone$ Battlefield
+Oracle:For each number between 1 and X, conjure a random creature card with that mana value onto the battlefield. X can't be 0.

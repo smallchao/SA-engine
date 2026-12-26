@@ -1,0 +1,9 @@
+Name:Anina, Natural Parallelist
+ManaCost:1 G U
+Types:Legendary Creature Human Wizard
+PT:1/3
+T:Mode$ SpellCast | ValidCard$ Card.hasXCost | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigConjure | TriggerDescription$ Whenever you cast a spell with {X} in its mana cost, conjure a random creature card with mana value X onto the battlefield.
+SVar:TrigConjure:DB$ MakeCard | Conjure$ True | RandomCard$ Creature.cmcEQX | Zone$ Battlefield
+SVar:X:Count$xPaid
+A:AB$ Mana | Cost$ T | Produced$ G U | RestrictValid$ Spell.hasXCost | SpellDescription$ Add {G}{U}. Spend this mana only to cast spells with {X} in their mana costs.
+Oracle:Whenever you cast a spell with {X} in its mana cost, conjure a random creature card with mana value X onto the battlefield.\n{T}: Add {G}{U}. Spend this mana only to cast spells with {X} in their mana costs.

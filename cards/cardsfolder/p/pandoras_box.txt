@@ -1,0 +1,9 @@
+Name:Pandora's Box
+ManaCost:5
+Types:Artifact
+A:AB$ ChooseCard | Cost$ 3 T | Defined$ You | ChoiceZone$ Library,Hand,Graveyard,Battlefield,Exile | Choices$ Creature.!token | AtRandom$ True | RememberChosen$ True | SubAbility$ DBEach | SpellDescription$ Choose a random summon card from all players' decks. For each player, flip a coin. If the flip ends up heads, put a token creature into play and treat it as though an exact copy of the chosen summon card were just played.
+SVar:DBEach:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBFlip | SubAbility$ DBCleanup
+SVar:DBFlip:DB$ FlipCoin | Flipper$ Remembered | NoCall$ True | WinSubAbility$ DBCopy
+SVar:DBCopy:DB$ CopyPermanent | Defined$ ChosenCard | Controller$ Player.IsRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True
+Oracle:{3}, {T}: Choose a random summon card from all players' decks. For each player, flip a coin. If the flip ends up heads, put a token creature into play and treat it as though an exact copy of the chosen summon card were just played.

@@ -1,0 +1,10 @@
+Name:Power Struggle
+ManaCost:2 U U U
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ Player | TriggerZones$ Battlefield | Execute$ TrigMine | TriggerDescription$ During each player's upkeep, that player exchanges control of random target artifact, creature or land he or she controls, for control of random target permanent of the same type that a random opponent controls.
+SVar:TrigMine:DB$ ChoosePlayer | Defined$ You | Choices$ Player.OpponentOf TriggeredPlayer | Random$ True | SubAbility$ DBMine
+SVar:DBMine:DB$ ChooseCard | Defined$ You | Choices$ Artifact.ActivePlayerCtrl,Creature.ActivePlayerCtrl,Land.ActivePlayerCtrl | AtRandom$ True | RememberChosen$ True | SubAbility$ DBTheirs
+SVar:DBTheirs:DB$ ChooseCard | Defined$ You | Choices$ Permanent.ControlledBy ChosenPlayer+sharesPermanentTypeWith Remembered | AtRandom$ True | RememberChosen$ True | SubAbility$ DBSwap
+SVar:DBSwap:DB$ ExchangeControl | Defined$ Remembered | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearChosenCard$ True | ClearChosenPlayer$ True
+Oracle:During each player's upkeep, that player exchanges control of random target artifact, creature or land he or she controls, for control of random target permanent of the same type that a random opponent controls.
