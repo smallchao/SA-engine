@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <strong>A standalone Magic: The Gathering Comprehensive Rules engine in Rust — shipping with 32,800+ clean-room MIT card scripts. Rules only: no AI, no UI.</strong>
+  <strong>A standalone Magic: The Gathering Comprehensive Rules engine in Rust — shipping with 34,700+ clean-room MIT card scripts. Rules only: no AI, no UI.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="License: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
-  <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT cards" />
+  <img src="https://img.shields.io/badge/cards-34%2C700%2B%20MIT-2e5a44?style=for-the-badge" alt="34,700+ MIT cards" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
   <img src="https://img.shields.io/badge/games-deterministic-46536a?style=for-the-badge" alt="Deterministic" />
   <img src="https://img.shields.io/badge/wasm-ready-654ff0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly ready" />
@@ -38,7 +38,7 @@
 
 **SA-engine** implements the *Magic: The Gathering* Comprehensive Rules as a pure, deterministic state machine in Rust. Give it card scripts and player actions; it advances the game and returns the next typed `Decision` plus an ordered stream of `Event`s. There is no AI, no renderer, and no networking inside — so it powers a React/WebAssembly browser table, a native desktop/mobile client, an authoritative multiplayer server, a rules test harness, or a reinforcement-learning / MCTS search loop with equal ease.
 
-Out of the box, the repository bundles **33,563 clean-room card scripts and 865 token/dungeon scripts** under `cards/`, licensed under **MIT** alongside the engine itself. Clone and run a full game in one command.
+Out of the box, the repository bundles **34,778 clean-room card scripts and 916 token/dungeon scripts** under `cards/`, licensed under **MIT** alongside the engine itself. Clone and run a full game in one command.
 
 ## Why SA-engine
 
@@ -55,7 +55,7 @@ Most Magic engines grew up tightly coupled to their UI and AI. Rules code ends u
 
 ### Format Coverage (Bundled MIT Card Library)
 
-Measured directly against MTGJSON format legalities (`33,558 / 33,558` in-scope bundled scripts compile cleanly with **0 errors**):
+Measured directly against MTGJSON format legalities (`34,778 / 34,778` in-scope bundled scripts compile cleanly with **0 errors**):
 
 | Format | Playable MIT Cards | Legal Pool | Coverage |
 |---|---:|---:|---:|
@@ -94,7 +94,22 @@ Reproduce locally with `cargo run --release --example perf -- cards/cardsfolder`
 | `Game::clone()` (134 objects) | **4.84 µs** (~206,000 /s) | Suitable for MCTS / look-ahead search |
 | Decision throughput | **16,755 decisions/sec** | 1,022,274 steps in 61.0 s (~59.7 µs/step) |
 | Full random legal games | **33 games/sec** | 2,000 complete games, byte-for-byte deterministic |
-| Full card-pool compilation | **7.38 s** (~4,548 cards/sec) | 33,558 / 33,558 bundled MIT cards pass (100.0%) |
+| Full random legal games, 24 threads | **~400 games/sec** | simple decks, `examples/bench.rs` |
+| Full card-pool compilation | **5.27 s** (~6,600 cards/sec) | 34,778 / 34,778 bundled MIT cards pass (100.0%) |
+
+### Compared with other engines
+
+<p align="center">
+  <img src="docs/assets/engine-comparison.svg" alt="Magic rules engines compared: cards, speed, formats" width="900" />
+</p>
+
+SA-engine plays about **400 full random games per second** on a 24-thread CPU, measured by [`examples/bench.rs`](crates/mtg-engine/examples/bench.rs) with simple decks: random players, every decision through the public API, no steps skipped. The other speeds are third-party measurements that we have not repeated. Machines, decks and thread counts differ, so the chart is for reference only. Sources: [`engines.json`](docs/benchmarks/engines.json).
+
+Reproduce it, thread scaling included:
+
+```bash
+cargo run --release --example bench -- --threads 1,8,24
+```
 
 ## Quick Start
 
@@ -183,6 +198,31 @@ const { state } = engine.newGame([redDeck, greenDeck], 42);
 const next = engine.act({ kind: 'pass' });
 ```
 
+### Python
+
+Native bindings for agents and search. Decisions, actions and events are plain dicts in the same shape as the JSON protocol; whole games can run on native threads with the GIL released.
+
+```bash
+pip install ./python        # needs Rust
+```
+
+```python
+import random, sa_engine
+
+lib = sa_engine.CardLibrary("cards/cardsfolder")
+red = ["Mountain"] * 17 + ["Lightning Bolt"] * 4 + ["Raging Goblin"] * 9 + ["Hill Giant"] * 10
+
+game = sa_engine.Game(lib, [red, red], seed=42)
+while not game.is_over:
+    actions = game.legal_actions()
+    game.submit(random.choice(actions) if actions else game.default_action())
+
+branch = game.clone()                                            # a search node
+results = sa_engine.random_games(lib, [red, red], 1000, threads=8)
+```
+
+API, examples and tests: [`python/`](python/).
+
 ### Clean-Room Card Script Example (`cards/cardsfolder/l/lightning_bolt.txt`)
 
 ```ini
@@ -251,12 +291,13 @@ SA-engine/
 │   ├── mtg-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
-│   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
+│   │   ├── examples/       # quickstart, fuzz, bench, perf, loadcheck
 │   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
+├── cards/                  # 34,778 clean-room card scripts & 916 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
+├── python/                 # Python bindings (PyO3), examples and tests
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
     ├── assets/             # SVG diagrams

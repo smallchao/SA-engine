@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <strong>用 Rust 编写的独立万智牌综合规则引擎——开箱自带 32,800+ 洁净室 MIT 牌张脚本。只管规则：不带 AI，不带界面。</strong>
+  <strong>用 Rust 编写的独立万智牌综合规则引擎——开箱自带 34,700+ 洁净室 MIT 牌张脚本。只管规则：不带 AI，不带界面。</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="许可证：MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
-  <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT 牌脚本" />
+  <img src="https://img.shields.io/badge/cards-34%2C700%2B%20MIT-2e5a44?style=for-the-badge" alt="34,700+ MIT 牌脚本" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
   <img src="https://img.shields.io/badge/games-deterministic-46536a?style=for-the-badge" alt="确定性" />
   <img src="https://img.shields.io/badge/wasm-ready-654ff0?style=for-the-badge&logo=webassembly&logoColor=white" alt="支持 WebAssembly" />
@@ -38,7 +38,7 @@
 
 **SA-engine** 用 Rust 将威世智《万智牌综合规则》实现为纯确定性状态机。你给它牌脚本和玩家动作，它推进对局并返回下一个带类型的 `Decision` 与有序 `Event` 流。引擎内部没有 AI、没有渲染、没有网络代码——无论是 React/WebAssembly 浏览器牌桌、原生跨平台客户端、权威联机服务器、规则回归测试，还是强化学习 / MCTS 树搜索循环，都能干净接入。
 
-本仓库开箱自带 **33,563 张洁净室独立编写的牌张脚本与 865 个衍生物/地城脚本**（`cards/`），与引擎本体一同按 **MIT** 许可开源。克隆后一条命令即可完整打完一局。
+本仓库开箱自带 **34,778 张洁净室独立编写的牌张脚本与 916 个衍生物/地城脚本**（`cards/`），与引擎本体一同按 **MIT** 许可开源。克隆后一条命令即可完整打完一局。
 
 ## 为什么重新写一个引擎
 
@@ -55,7 +55,7 @@
 
 ### 主流赛制覆盖率（自带 MIT 牌脚本库）
 
-按 MTGJSON 各赛制合法牌池实测（`33,558 / 33,558` 赛制内自带脚本 **100.0% 编译通过，0 报错**）：
+按 MTGJSON 各赛制合法牌池实测（`34,778 / 34,778` 赛制内自带脚本 **100.0% 编译通过，0 报错**）：
 
 | 赛制 | 已实现 MIT 牌数 | 赛制合法总数 | 覆盖率 |
 |---|---:|---:|---:|
@@ -94,7 +94,22 @@
 | `Game::clone()`（134 个对象） | **4.84 µs**（约 20.6 万次/秒） | 适合 MCTS / 前瞻分支推演 |
 | 决策吞吐量 | **16,755 决策/秒** | 61.0 秒跑完 1,022,274 步（约 59.7 µs/步） |
 | 随机合法整局对打 | **33 局/秒** | 连续 2,000 局完赛，逐字节确定性 |
-| 全卡池脚本编译 | **6.72 秒**（约 4,548 张/秒） | 33,558 / 33,558 自带 MIT 牌脚本 100.0% 通过 |
+| 随机合法整局对打（24 线程） | **~400 局/秒** | 简单套牌，`examples/bench.rs` |
+| 全卡池脚本编译 | **5.27 秒**（约 6,600 张/秒） | 34,778 / 34,778 自带 MIT 牌脚本 100.0% 通过 |
+
+### 与其他引擎对比
+
+<p align="center">
+  <img src="docs/assets/engine-comparison.svg" alt="Magic rules engines compared: cards, speed, formats" width="900" />
+</p>
+
+SA-engine 在 24 线程的 CPU 上每秒约跑 **400 局完整的随机对局**，由 [`examples/bench.rs`](crates/mtg-engine/examples/bench.rs) 用简单套牌实测：双方随机出招，每个决定都走公开接口，不跳步。其他引擎的速度来自第三方测试，我们没有复测；机器、套牌和线程数各不相同，仅供参考。来源见 [`engines.json`](docs/benchmarks/engines.json)。
+
+自己复现（含多线程扩展）：
+
+```bash
+cargo run --release --example bench -- --threads 1,8,24
+```
 
 ## 快速开始
 
@@ -183,6 +198,31 @@ const { state } = engine.newGame([redDeck, greenDeck], 42);
 const next = engine.act({ kind: 'pass' });
 ```
 
+### Python 接口
+
+给智能体和搜索用的原生接口。决定、动作、事件都是普通字典，格式与 JSON 协议相同；整局对打可以放开 GIL，在原生线程上跑。
+
+```bash
+pip install ./python        # needs Rust
+```
+
+```python
+import random, sa_engine
+
+lib = sa_engine.CardLibrary("cards/cardsfolder")
+red = ["Mountain"] * 17 + ["Lightning Bolt"] * 4 + ["Raging Goblin"] * 9 + ["Hill Giant"] * 10
+
+game = sa_engine.Game(lib, [red, red], seed=42)
+while not game.is_over:
+    actions = game.legal_actions()
+    game.submit(random.choice(actions) if actions else game.default_action())
+
+branch = game.clone()                                            # a search node
+results = sa_engine.random_games(lib, [red, red], 1000, threads=8)
+```
+
+接口说明、示例与测试见 [`python/`](python/)。
+
 ### 洁净室牌脚本示例（`cards/cardsfolder/l/lightning_bolt.txt`）
 
 ```ini
@@ -251,12 +291,13 @@ SA-engine/
 │   ├── mtg-engine/
 │   │   ├── src/            # 引擎（card/ = 编译层，根下 = 规则层）
 │   │   ├── src/bin/        # card-coverage、card-index、scenario-run
-│   │   ├── examples/       # quickstart、fuzz、perf、loadcheck
+│   │   ├── examples/       # quickstart、fuzz、bench、perf、loadcheck
 │   │   ├── tests/          # 纯单元测试（MIT）
 │   │   └── data/           # 编译器使用的类别清单
 │   └── mtg-meter/          # 确定性映射与工作量计数
-├── cards/                  # 33,563 洁净室牌脚本与 865 衍生物/地城（MIT）
+├── cards/                  # 34,778 洁净室牌脚本与 916 衍生物/地城（MIT）
 ├── wasm/                   # WebAssembly JSON 桥接
+├── python/                 # Python 接口（PyO3）、示例与测试
 ├── demo/                   # React + WASM 交互式浏览器牌桌与检视器
 └── docs/
     ├── assets/             # SVG 架构与基准图

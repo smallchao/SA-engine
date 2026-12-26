@@ -17,3 +17,19 @@ jobs:
         run: cargo test
       - name: Quickstart
         run: cargo run --example quickstart
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "./python[test]"
+      - name: Test
+        run: pytest python/tests

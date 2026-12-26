@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <strong>Rust로 작성된 독립형 매직: 더 개더링 종합 규칙 엔진 — 32,800장 이상의 클린룸 MIT 카드 스크립트 기본 포함. 규칙 전용: AI 없음, UI 없음.</strong>
+  <strong>Rust로 작성된 독립형 매직: 더 개더링 종합 규칙 엔진 — 34,700장 이상의 클린룸 MIT 카드 스크립트 기본 포함. 규칙 전용: AI 없음, UI 없음.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="라이선스: MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
-  <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32,800+ MIT 카드" />
+  <img src="https://img.shields.io/badge/cards-34%2C700%2B%20MIT-2e5a44?style=for-the-badge" alt="34,700+ MIT 카드" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98.2%" />
   <img src="https://img.shields.io/badge/games-deterministic-46536a?style=for-the-badge" alt="결정론적" />
   <img src="https://img.shields.io/badge/wasm-ready-654ff0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly 지원" />
@@ -38,7 +38,7 @@
 
 **SA-engine**은 *매직: 더 개더링* 종합 규칙(Comprehensive Rules)을 Rust의 순수하고 결정론적인 상태 머신으로 구현합니다. 카드 스크립트와 플레이어 액션을 전달하면 게임을 진행시키고 다음 타입이 지정된 `Decision`과 순서가 보장된 `Event` 스트림을 반환합니다. 내부에 AI, 렌더러, 네트워크 코드가 전혀 없기 때문에 React/WebAssembly 브라우저 테이블, 네이티브 데스크톱/모바일 클라이언트, 권위형 멀티플레이어 서버, 규칙 테스트 하니스, 또는 강화 학습 / MCTS 탐색 루프 어디에나 동일한 용이성으로 통합할 수 있습니다.
 
-저장소에는 **33,563개의 클린룸 카드 스크립트와 865개의 토큰/던전 스크립트**가 `cards/` 아래에 기본 번들로 포함되어 있으며, 엔진 본체와 함께 **MIT** 라이선스로 배포됩니다. 클론 후 단일 명령어로 전체 게임을 실행할 수 있습니다.
+저장소에는 **34,778개의 클린룸 카드 스크립트와 916개의 토큰/던전 스크립트**가 `cards/` 아래에 기본 번들로 포함되어 있으며, 엔진 본체와 함께 **MIT** 라이선스로 배포됩니다. 클론 후 단일 명령어로 전체 게임을 실행할 수 있습니다.
 
 ## 왜 SA-engine인가
 
@@ -55,7 +55,7 @@
 
 ### 포맷별 커버리지 (번들 MIT 카드 라이브러리)
 
-MTGJSON 포맷 적법성 기준 직접 측정(범위 내 번들 스크립트 `33,558 / 33,558`개 **0 오류**로 깔끔하게 컴파일):
+MTGJSON 포맷 적법성 기준 직접 측정(범위 내 번들 스크립트 `34,778 / 34,778`개 **0 오류**로 깔끔하게 컴파일):
 
 | 포맷 | 플레이 가능 MIT 카드 | 적법 카드 풀 | 커버리지 |
 |---|---:|---:|---:|
@@ -94,7 +94,22 @@ MTGJSON 포맷 적법성 기준 직접 측정(범위 내 번들 스크립트 `33
 | `Game::clone()` (134개 오브젝트) | **4.84 µs** (~206,000 /s) | MCTS / 선행 탐색에 적합 |
 | 의사결정 처리량 | **16,755 decisions/sec** | 61.0초 동안 1,022,274 스텝 (~59.7 µs/스텝) |
 | 무작위 합법 전체 게임 | **33 games/sec** | 2,000회 완전한 게임, 바이트 단위 결정론적 |
-| 전체 카드 풀 컴파일 | **7.38 s** (~4,548 cards/sec) | 33,558 / 33,558 번들 MIT 카드 통과 (100.0%) |
+| 무작위 합법 전체 게임(24스레드) | **~400 games/sec** | 단순한 덱, `examples/bench.rs` |
+| 전체 카드 풀 컴파일 | **5.27 s** (~6,600 cards/sec) | 34,778 / 34,778 번들 MIT 카드 통과 (100.0%) |
+
+### 다른 엔진과의 비교
+
+<p align="center">
+  <img src="../assets/engine-comparison.svg" alt="Magic rules engines compared: cards, speed, formats" width="900" />
+</p>
+
+SA-engine은 24스레드 CPU에서 초당 약 **400판**의 무작위 게임을 끝까지 진행합니다. [`examples/bench.rs`](../../crates/mtg-engine/examples/bench.rs)로 단순한 덱을 사용해 측정했으며, 모든 결정이 공개 API를 거치고 생략한 단계는 없습니다. 다른 엔진의 속도는 제3자가 측정한 값이며 직접 다시 측정하지는 않았습니다. 컴퓨터, 덱, 스레드 수가 서로 다르므로 참고용으로만 보세요. 출처: [`engines.json`](../benchmarks/engines.json).
+
+재현 방법(스레드 확장 포함):
+
+```bash
+cargo run --release --example bench -- --threads 1,8,24
+```
 
 ## 빠른 시작
 
@@ -183,6 +198,31 @@ const { state } = engine.newGame([redDeck, greenDeck], 42);
 const next = engine.act({ kind: 'pass' });
 ```
 
+### Python
+
+에이전트와 탐색을 위한 네이티브 바인딩입니다. 결정, 행동, 이벤트는 JSON 프로토콜과 같은 형태의 딕셔너리이며, 게임 전체를 GIL을 해제한 네이티브 스레드에서 실행할 수 있습니다.
+
+```bash
+pip install ./python        # needs Rust
+```
+
+```python
+import random, sa_engine
+
+lib = sa_engine.CardLibrary("cards/cardsfolder")
+red = ["Mountain"] * 17 + ["Lightning Bolt"] * 4 + ["Raging Goblin"] * 9 + ["Hill Giant"] * 10
+
+game = sa_engine.Game(lib, [red, red], seed=42)
+while not game.is_over:
+    actions = game.legal_actions()
+    game.submit(random.choice(actions) if actions else game.default_action())
+
+branch = game.clone()                                            # a search node
+results = sa_engine.random_games(lib, [red, red], 1000, threads=8)
+```
+
+API, 예제, 테스트: [`python/`](../../python/).
+
 ### 클린룸 카드 스크립트 예시 (`cards/cardsfolder/l/lightning_bolt.txt`)
 
 ```ini
@@ -251,12 +291,13 @@ SA-engine/
 │   ├── mtg-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
-│   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
+│   │   ├── examples/       # quickstart, fuzz, bench, perf, loadcheck
 │   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
+├── cards/                  # 34,778 clean-room card scripts & 916 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
+├── python/                 # Python 바인딩(PyO3), 예제, 테스트
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
     ├── assets/             # SVG diagrams

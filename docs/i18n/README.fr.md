@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <strong>Un moteur autonome des Règles Complètes de Magic: The Gathering en Rust — livré avec plus de 32 800 scripts de cartes MIT en salle blanche. Uniquement les règles : ni IA, ni interface.</strong>
+  <strong>Un moteur autonome des Règles Complètes de Magic: The Gathering en Rust — livré avec plus de 34 700 scripts de cartes MIT en salle blanche. Uniquement les règles : ni IA, ni interface.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-c99a3e?style=for-the-badge" alt="Licence : MIT" />
   <img src="https://img.shields.io/badge/rust-stable-1d2532?style=for-the-badge&logo=rust" alt="Rust stable" />
-  <img src="https://img.shields.io/badge/cards-32%2C800%2B%20MIT-2e5a44?style=for-the-badge" alt="32 800+ cartes MIT" />
+  <img src="https://img.shields.io/badge/cards-34%2C700%2B%20MIT-2e5a44?style=for-the-badge" alt="34 700+ cartes MIT" />
   <img src="https://img.shields.io/badge/pauper-98.2%25-3b6e52?style=for-the-badge" alt="Pauper 98,2 %" />
   <img src="https://img.shields.io/badge/games-deterministic-46536a?style=for-the-badge" alt="Déterministe" />
   <img src="https://img.shields.io/badge/wasm-ready-654ff0?style=for-the-badge&logo=webassembly&logoColor=white" alt="Prêt pour WebAssembly" />
@@ -38,7 +38,7 @@
 
 **SA-engine** implémente les *Règles Complètes de Magic: The Gathering* sous la forme d'une machine à états pure et déterministe en Rust. Fournissez-lui des scripts de cartes et des actions de joueurs ; il fait progresser la partie et renvoie la prochaine `Decision` typée ainsi qu'un flux ordonné d'`Event`s. Il ne contient aucune IA, aucun moteur de rendu ni aucun code réseau — il peut donc alimenter tout aussi facilement une table navigateur React/WebAssembly, un client natif bureau/mobile, un serveur multijoueur faisant autorité, un banc de tests de règles ou une boucle d'apprentissage par renforcement / recherche MCTS.
 
-Prêt à l'emploi, le dépôt inclut **32 836 scripts de cartes écrits en salle blanche et 865 scripts de jetons/donjons** dans `cards/`, sous licence **MIT** aux côtés du moteur lui-même. Clonez et lancez une partie complète en une seule commande.
+Prêt à l'emploi, le dépôt inclut **34 778 scripts de cartes écrits en salle blanche et 916 scripts de jetons/donjons** dans `cards/`, sous licence **MIT** aux côtés du moteur lui-même. Clonez et lancez une partie complète en une seule commande.
 
 ## Pourquoi SA-engine
 
@@ -55,7 +55,7 @@ La plupart des moteurs Magic se sont développés en couplage étroit avec leur 
 
 ### Couverture par format (bibliothèque de cartes MIT incluse)
 
-Mesurée directement par rapport aux légalités de formats MTGJSON (`33,558 / 33,558` scripts inclus dans le périmètre compilent proprement avec **0 erreur**) :
+Mesurée directement par rapport aux légalités de formats MTGJSON (`34,778 / 34,778` scripts inclus dans le périmètre compilent proprement avec **0 erreur**) :
 
 | Format | Cartes MIT jouables | Pool légal | Couverture |
 |---|---:|---:|---:|
@@ -94,7 +94,22 @@ Reproductible localement avec `cargo run --release --example perf -- cards/cards
 | `Game::clone()` (134 objets) | **4.84 µs** (~206,000 /s) | Adapté au MCTS / recherche anticipée |
 | Débit de décisions | **16,755 decisions/sec** | 1,022,274 étapes en 61.0 s (~59.7 µs/étape) |
 | Parties légales aléatoires complètes | **33 games/sec** | 2,000 parties complètes, déterministes au bit près |
-| Compilation du pool complet de cartes | **7.38 s** (~4,548 cards/sec) | 33,558 / 33,558 cartes MIT incluses validées (100.0%) |
+| Parties légales aléatoires complètes, 24 threads | **~400 games/sec** | decks simples, `examples/bench.rs` |
+| Compilation du pool complet de cartes | **5.27 s** (~6,600 cards/sec) | 34,778 / 34,778 cartes MIT incluses validées (100.0%) |
+
+### Comparaison avec d’autres moteurs
+
+<p align="center">
+  <img src="../assets/engine-comparison.svg" alt="Magic rules engines compared: cards, speed, formats" width="900" />
+</p>
+
+SA-engine joue environ **400 parties aléatoires complètes par seconde** sur un processeur à 24 threads, mesure faite par [`examples/bench.rs`](../../crates/mtg-engine/examples/bench.rs) avec des decks simples : chaque décision passe par l’API publique, aucune étape sautée. Les autres vitesses sont des mesures de tiers que nous n’avons pas refaites. Les machines, les decks et le nombre de threads diffèrent : le tableau est donné à titre indicatif. Sources : [`engines.json`](../benchmarks/engines.json).
+
+Pour reproduire la mesure, y compris avec plusieurs threads :
+
+```bash
+cargo run --release --example bench -- --threads 1,8,24
+```
 
 ## Démarrage rapide
 
@@ -183,6 +198,31 @@ const { state } = engine.newGame([redDeck, greenDeck], 42);
 const next = engine.act({ kind: 'pass' });
 ```
 
+### Python
+
+Liaison native pour les agents et la recherche. Décisions, actions et événements sont de simples dictionnaires, de la même forme que le protocole JSON ; des parties entières peuvent tourner sur des threads natifs, GIL libéré.
+
+```bash
+pip install ./python        # needs Rust
+```
+
+```python
+import random, sa_engine
+
+lib = sa_engine.CardLibrary("cards/cardsfolder")
+red = ["Mountain"] * 17 + ["Lightning Bolt"] * 4 + ["Raging Goblin"] * 9 + ["Hill Giant"] * 10
+
+game = sa_engine.Game(lib, [red, red], seed=42)
+while not game.is_over:
+    actions = game.legal_actions()
+    game.submit(random.choice(actions) if actions else game.default_action())
+
+branch = game.clone()                                            # a search node
+results = sa_engine.random_games(lib, [red, red], 1000, threads=8)
+```
+
+API, exemples et tests : [`python/`](../../python/).
+
 ### Exemple de script de carte en salle blanche (`cards/cardsfolder/l/lightning_bolt.txt`)
 
 ```ini
@@ -251,12 +291,13 @@ SA-engine/
 │   ├── mtg-engine/
 │   │   ├── src/            # engine (card/ = compile layer, root = rules layer)
 │   │   ├── src/bin/        # card-coverage, card-index, scenario-run
-│   │   ├── examples/       # quickstart, fuzz, perf, loadcheck
+│   │   ├── examples/       # quickstart, fuzz, bench, perf, loadcheck
 │   │   ├── tests/          # pure unit tests (MIT)
 │   │   └── data/           # type lists used by the compiler
 │   └── mtg-meter/          # deterministic maps & work counters
-├── cards/                  # 33,563 clean-room card scripts & 865 tokens (MIT)
+├── cards/                  # 34,778 clean-room card scripts & 916 tokens (MIT)
 ├── wasm/                   # WebAssembly JSON bridge
+├── python/                 # Liaison Python (PyO3), exemples et tests
 ├── demo/                   # React + WASM interactive browser table & inspector
 └── docs/
     ├── assets/             # SVG diagrams

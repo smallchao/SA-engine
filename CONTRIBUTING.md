@@ -12,10 +12,9 @@ Issues and pull requests in English or Chinese are both welcome.
 ## Verification
 
 ```bash
-sh scripts/fetch-forge-cards.sh        # once, card scripts into ../forge
 cargo test
-cargo run --release --bin card-coverage -- ../forge/forge-gui/res/cardsfolder
-cargo run --release --example fuzz -- ../forge/forge-gui/res/cardsfolder 100
+cargo run --release --bin card-coverage -- cards/cardsfolder
+cargo run --release --example fuzz -- cards/cardsfolder 100
 ```
 
 A rules fix should come with a test: a JSON scenario in the matching spec under `docs/开发者/引擎/规格/`,
