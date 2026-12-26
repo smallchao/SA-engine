@@ -1675,6 +1675,9 @@ impl Game {
     /// 这一块加的牌手属性。
     pub(crate) fn fxp_player_prop(&self, f: &crate::card::filter::props::FProp, p: PlayerId) -> bool {
         match f {
+            crate::card::filter::props::FProp::WasDealtDamage => {
+                self.track.damage.iter().any(|(_, t, n, _)| *t == Target::Player(p) && *n > 0)
+            }
             crate::card::filter::props::FProp::Fxp(x) => match x.as_ref() {
                 crate::card::effects::params::FxpProp::NotedFor(k) => self.fxp.notes.iter().any(|(q, x)| *q == p && x == k),
                 _ => false,

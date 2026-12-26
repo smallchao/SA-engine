@@ -432,9 +432,9 @@ impl Game {
     }
 
     pub fn legal_mana_actions(&self, player: PlayerId, keep: &dyn Fn(ObjectId) -> bool) -> Vec<Action> {
-        // 宣告进攻／阻挡时也能点（付攻击税、阻挡税，508.1g、509.1e）
-        let combat = matches!(self.pending(), Decision::DeclareAttackers { player: p, .. } | Decision::DeclareBlockers { player: p, .. } if p == player);
-        if (!combat && self.pending() != (Decision::Priority { player })) || self.kw.cast_window.is_some() {
+        // 宣告进攻／阻挡、结算中问付不付时也能点（508.1g、509.1e、605.3a）
+        let paying = self.pending().player() == Some(player) && self.mana_question();
+        if (!paying && self.pending() != (Decision::Priority { player })) || self.kw.cast_window.is_some() {
             return Vec::new();
         }
         let _cache = crate::casting::pay_search::FailCacheScope::enter();
@@ -843,6 +843,23 @@ impl Game {
     }
 
     // ---------- 起动式异能 ----------
+
+    /// 这张牌有没有起动式异能（法术力异能也是，605.1a）。看的是牌上有没有，不是此刻能不能用：
+    /// 搭乘、重组、职业升级平时只在战场上才列出来，异域果园此刻一种颜色都映不出来，牌上照样有这条异能——
+    /// 晨醒者泽尔达的行侣条件按牌库里的牌查，曾因此把带载具、职业、异域果园的套牌都判成不符合。
+    /// 预示、谋划、延缓、拿行侣这些是特殊动作（116.2），虽然借起动的路走，不算。
+    pub(crate) fn has_activated_ability(&self, id: ObjectId) -> bool {
+        use crate::card::faces::FormEffect::{TurnUpSpecial, UnlockDoor};
+        let special = |a: &Activated| {
+            crate::keywords::special_action(&a.ability).is_some() || matches!(a.ability.nodes.first().map(|n| &n.effect), Some(Effect::Form(TurnUpSpecial | UnlockDoor(_))))
+        };
+        if self.activated_of(id).iter().any(|a| !special(a)) || !self.mana_abilities_of(id).is_empty() {
+            return true;
+        }
+        let (o, c) = (self.obj(id), self.chars(id));
+        let d = &o.def;
+        !c.abilities_removed && (!d.mana_abilities.is_empty() || d.extra.crew.is_some() || d.extra.reconfigure.is_some() || !d.extra.class_levels.is_empty())
+    }
 
     /// 一个来源的全部起动式异能：卡面的在前，关键字给的（装备、循环）在后。
     pub fn activated_of(&self, source: ObjectId) -> Vec<Activated> {

@@ -571,7 +571,9 @@ impl Game {
         let spend_only = opts.spell.and_then(|c| self.stx_spend_only(c)).or_else(|| opts.mana_from.clone().map(Some));
         units.extend(self.pool_units(player, opts, spend_only.as_ref(), total_need));
         // (来源, 能用的法术力异能, 这个来源算几个单位)：一次产 n 点的（Tron 凑齐的 Urza 地、Sol Ring、Eldrazi Temple 给 Eldrazi 的那条）算 n 个
-        let mut sources: Vec<(ObjectId, Vec<(usize, ManaProduce)>, u32, Vec<(usize, u32)>)> = Vec::new();
+        // 「加 {B}{R}」这种一串不同符号的：最后一项写明每个单位各是哪一点（回手地、印记、三色地）
+        type Source = (ObjectId, Vec<(usize, ManaProduce)>, u32, Vec<(usize, u32)>, Vec<ManaProduce>);
+        let mut sources: Vec<Source> = Vec::new();
         // 「不能付通用」的法术力异能：(来源, 第几条)。规划时只拿它付有色要求
         let mut no_generic: Vec<(ObjectId, usize)> = Vec::new();
         let mut extra: Vec<Unit> = Vec::new();
@@ -623,9 +625,16 @@ impl Game {
             // 最用得上的那色落成固定颜色。几条里挑这笔费用付得最多的，一样多挑产得多的；付不完的留在池里（pay_mana）。
             // 原来只认固定颜色：虚空天梯蓄势满 20 以后还是横它产 {C}{C}{C}，二十点有色白白浪费
             let fixed_only = MULTI_FIXED_ONLY.with(|f| f.get());
+            let mixed = usable
+                .iter()
+                .filter_map(|(i, m)| m.symbols().map(|s| (*i, s)))
+                .max_by_key(|(_, s)| {
+                    let n: u32 = s.iter().map(|(_, n)| *n).sum();
+                    (n.min(s.iter().map(|(p, n)| (*n).min(reqs_fit(&reqs, p))).sum::<u32>() + generic), n)
+                });
             let multi = usable
                 .iter()
-                .filter(|(_, m)| m.amount > 1)
+                .filter(|(_, m)| m.amount > 1 && m.symbols().is_none())
                 .filter_map(|(i, m)| {
                     let p = match &m.produce {
                         ManaProduce::Color(_) | ManaProduce::Colorless => m.produce.clone(),
@@ -638,7 +647,18 @@ impl Game {
                     Some((*i, p, m.amount))
                 })
                 .max_by_key(|(_, p, n)| ((*n).min(reqs_fit(&reqs, p) + generic), *n));
+            // 单色多点的和一串符号的都有：挑这笔费用付得多的那条
+            let mixed = mixed.filter(|(_, s)| {
+                let n: u32 = s.iter().map(|(_, n)| *n).sum();
+                multi.as_ref().is_none_or(|(_, p, k)| {
+                    n.min(s.iter().map(|(p, n)| (*n).min(reqs_fit(&reqs, p))).sum::<u32>() + generic) > (*k).min(reqs_fit(&reqs, p) + generic)
+                })
+            });
+            let multi = if mixed.is_some() { None } else { multi };
+            // 每一点各算一个单位；同一色的份数照样不超过这笔费用的点数（下面 copies 的说明）
+            let points: Vec<ManaProduce> = mixed.iter().flat_map(|(_, s)| s.iter()).flat_map(|(p, n)| std::iter::repeat(p.clone()).take((*n).min(total_need.max(1)) as usize)).collect();
             let abilities: Vec<(usize, ManaProduce)> = match &multi {
+                _ if mixed.is_some() => mixed.iter().flat_map(|(i, s)| s.iter().map(|(p, _)| (*i, p.clone()))).collect(),
                 Some((i, p, _)) => vec![(*i, p.clone())],
                 None => usable.iter().filter(|(_, m)| m.amount == 1).map(|(i, m)| (*i, m.produce.clone())).collect(),
             };
@@ -648,7 +668,8 @@ impl Game {
             let c = self.chars(id);
             if !abilities.is_empty() {
                 let pains = usable.iter().map(|(i, m)| (*i, mana_pain(m))).collect();
-                sources.push((id, abilities, copies, pains));
+                let copies = if points.is_empty() { copies } else { points.len() as u32 };
+                sources.push((id, abilities, copies, pains, points));
             } else if opts.convoke && c.is(CardType::Creature) && !opts.convoke_keep.contains(&id) {
                 extra.push(Unit::Convoke { id, colors: c.colors.iter().fold(0, |m, &col| m | mask(col)) });
             } else if opts.improvise && c.is(CardType::Artifact) {
@@ -673,7 +694,7 @@ impl Game {
         //   不先用就白白浪费，还吃不到「不能被反击」这类好处，不限用途的留给后面；
         // - 疼的（痛苦地、真言之城、法术力汇流、初始市镇的有色那条）排在不疼的后面：付有色时能不掉血就不掉血
         let abilities_of = |id: ObjectId| -> Vec<crate::card::ManaAbility> { self.mana_abilities_of(id) };
-        sources.sort_by_cached_key(|(id, ab, _, _)| {
+        sources.sort_by_cached_key(|(id, ab, _, _, _)| {
             let utility_land = self.chars(*id).is(CardType::Land) && self.obj(*id).def.activated.iter().any(|a| a.zone == Zone::Battlefield);
             let all = abilities_of(*id);
             let used: Vec<&crate::card::ManaAbility> = ab.iter().filter_map(|(i, _)| all.get(*i)).collect();
@@ -694,14 +715,16 @@ impl Game {
             )
         });
         let mut pains: Vec<Vec<(usize, u32)>> = vec![Vec::new(); units.len()];
-        for (id, abilities, copies, pain) in sources {
+        for (id, abilities, copies, pain, points) in sources {
             let ch = self.chars(id);
             let snow = ch.types.has_supertype(Supertype::Snow);
             let has_riders = self.mana_abilities_of(id).iter().any(|m| !m.ext.riders.is_empty());
             let convoke = (opts.convoke && copies == 1 && !has_riders && self.obj(id).controller == player && ch.is(CardType::Creature) && !opts.convoke_keep.contains(&id))
                 .then(|| ch.colors.iter().fold(0, |m, &col| m | mask(col)));
-            for _ in 0..copies {
-                units.push(Unit::Tap { id, abilities: abilities.clone(), snow, convoke });
+            for k in 0..copies as usize {
+                // 一串符号里的第 k 点：只能当那一点用
+                let abilities = points.get(k).map_or_else(|| abilities.clone(), |p| vec![(abilities[0].0, p.clone())]);
+                units.push(Unit::Tap { id, abilities, snow, convoke });
                 pains.push(pain.clone());
             }
         }
@@ -995,14 +1018,33 @@ impl Game {
             }
             self.flow3.produced.insert(src, color);
             self.emit(Event::TappedForMana { card: src, player });
+            // 「加 {B}{R}」一串符号：方案里按点记的，每一点没用掉的各自进池；下面的附带效果就不再加这几点
+            let symbols = ma.as_ref().and_then(|m| m.symbols());
+            if let Some(list) = &symbols {
+                amount = list.iter().map(|(_, n)| *n).sum();
+                for (p, n) in list {
+                    let c = first_color(p);
+                    let spent = payment.tap.iter().filter(|(s, _, k)| *s == src && *k == c).count() as u32;
+                    if *n > spent {
+                        let m = self.tapped_mana(src, idx, c);
+                        self.player_mut(player).pool.add_n(m, *n - spent);
+                    }
+                }
+            }
             self.emit(Event::ManaAbilityResolved { source: src, player, amount });
-            if amount > used {
+            if symbols.is_none() && amount > used {
                 let m = self.tapped_mana(src, idx, color);
                 self.player_mut(player).pool.add_n(m, amount - used);
             }
             // 痛苦地这类：产法术力的同时对你造成伤害
             if let Some(m) = self.mana_abilities_of(src).get(idx).filter(|m| m.ext.then.is_some()).cloned() {
-                self.mana_then(m.ext.then.as_ref().expect("刚判过"), m.ext.then_asks, src, player);
+                let mut then = m.ext.then.clone().expect("刚判过");
+                if symbols.is_some() {
+                    then.nodes.drain(..(m.ext.extra_symbols as usize).min(then.nodes.len()));
+                }
+                if !then.nodes.is_empty() {
+                    self.mana_then(&then, m.ext.then_asks, src, player);
+                }
             }
         }
         for &id in &payment.tap_for_cost {
@@ -1112,7 +1154,7 @@ impl Game {
     pub fn paid_optional_names(&self, a: &Action) -> Vec<Option<&'static str>> {
         use crate::keywords::cast::OptKind;
         let Action::Cast { card, choices } = a else { return vec![] };
-        let opts = self.optional_costs(*card);
+        let opts = self.optional_costs_by(self.caster_of(*card), *card, choices);
         let name = |k: &OptKind| match k {
             OptKind::Buyback => Some("Buyback"),
             OptKind::Entwine => Some("Entwine"),
@@ -1392,7 +1434,8 @@ impl Game {
                 CostPart::DiscardSelf | CostPart::RevealSelf => o.zone == Zone::Hand,
                 CostPart::SubCounter { n, kind } => o.counters.get(kind).copied().unwrap_or(0) >= *n as i32,
                 CostPart::SubCounterX { kind } => o.counters.get(kind).copied().unwrap_or(0) >= x as i32,
-                CostPart::AddCounter { .. } => o.zone == Zone::Battlefield,
+                // 放不上指示物的（肃然致哀）这笔费用就付不了（118.3）：不然白重置、白起动，转成死循环
+                CostPart::AddCounter { kind, .. } => o.zone == Zone::Battlefield && !self.stx_cant_put_counter(source, kind),
                 CostPart::ExileSelf => matches!(o.zone, Zone::Battlefield | Zone::Graveyard | Zone::Hand | Zone::Library | Zone::Exile),
                 CostPart::ExileFromTop(n) | CostPart::Mill(n) => p.library.len() >= *n as usize,
                 CostPart::PayEnergy(n) => self.player_counter(player, &crate::card::CounterKind::Named("ENERGY".into())) >= *n as i32,
@@ -2081,6 +2124,11 @@ fn flexibility(p: &ManaProduce) -> usize {
 }
 
 impl Game {
+    /// 此刻这一问虽不是优先权，也能起动法术力异能来付：宣告进攻／阻挡的税，和结算中带法术力的「付不付」。
+    pub(crate) fn mana_question(&self) -> bool {
+        matches!(self.pending_raw(), Decision::DeclareAttackers { .. } | Decision::DeclareBlockers { .. }) || self.pay_question_cost().is_some_and(|c| c.mana.mana_value() > 0)
+    }
+
     /// 正在问「付不付这笔费用」时，问的是哪一笔（已算上增减费用）；别的问题返回 None。
     pub fn pay_question_cost(&self) -> Option<&Cost> {
         let (who, src, cost) = self.kw.gate_ask.as_ref()?;

@@ -258,6 +258,48 @@ pub struct ManaAbility {
     pub ext: crate::card::activated::ManaExt,
 }
 
+impl ManaAbility {
+    /// 「加 {B}{R}」这种一串不同符号的：每种产哪几点（第一点在 `produce`/`amount`，其余在附带效果最前面）。
+    /// 不是这种写法、此刻产不出或每位牌手各加的返回 None。要数「这条一共产几点」的都读它，别只看 `amount`。
+    pub fn symbols(&self) -> Option<Vec<(ManaProduce, u32)>> {
+        let k = self.ext.extra_symbols as usize;
+        if k == 0 || self.amount == 0 || self.ext.each_player || !matches!(self.produce, ManaProduce::Color(_) | ManaProduce::Colorless) {
+            return None;
+        }
+        let nodes = self.ext.then.as_ref()?.nodes.get(..k)?;
+        let mut out = vec![(self.produce.clone(), self.amount)];
+        for n in nodes {
+            let ability::Effect::AddMana { produce: produce @ (ManaProduce::Color(_) | ManaProduce::Colorless), amount: ability::Amount::Fixed(a), to: None } = &n.effect else { return None };
+            match out.iter_mut().find(|(p, _)| p == produce) {
+                Some((_, m)) => *m = m.saturating_add((*a).max(0) as u32),
+                None => out.push((produce.clone(), (*a).max(0) as u32)),
+            }
+        }
+        Some(out)
+    }
+
+    /// 起动一次产几点（一串符号的合起来数）。
+    pub fn total(&self) -> u32 {
+        self.symbols().map_or(self.amount, |s| s.iter().fold(0, |t: u32, (_, n)| t.saturating_add(*n)))
+    }
+
+    /// 一串符号整个换成一种产法（「改产……」的替代效果）：总点数并到 `amount`，附带的那几点去掉。
+    pub(crate) fn merge_symbols(&mut self) {
+        if self.symbols().is_none() {
+            return;
+        }
+        self.amount = self.total();
+        let k = self.ext.extra_symbols as usize;
+        if let Some(t) = self.ext.then.as_mut() {
+            t.nodes.drain(..k);
+            if t.nodes.is_empty() {
+                self.ext.then = None;
+            }
+        }
+        self.ext.extra_symbols = 0;
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct CardDef {
     pub name: String,

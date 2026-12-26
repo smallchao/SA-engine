@@ -338,6 +338,7 @@ impl Game {
     }
 
     pub(crate) fn condition_at(&self, c: &Condition, source: ObjectId, you: PlayerId, kicked: bool, x: u32, ctx: &crate::state::TriggerCtx) -> bool {
+        let _filter_ctx = crate::track::FilterCtxGuard::enter_if_nonempty(source, x, ctx);
         let gy = &self.player(you).graveyard;
         match c {
             Condition::Kicked => kicked,

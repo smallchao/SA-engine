@@ -36,6 +36,7 @@ impl Game {
             ..(*host).clone()
         });
         let id = self.create_card(item.controller, def, Zone::Command);
+        self.obj_mut(id).x = item.x;
         self.mem.command.push(id);
         let until = self.until_for(duration, item).unwrap_or_default();
         self.mem.effects.insert(id, EffectObj { host: src, until, exile_on_moved, forget_on_moved: None, follow_moves: false });
@@ -445,27 +446,42 @@ impl Game {
 
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn tail_move_counter(&mut self, from: &Who, to: &Who, kind: &Option<CounterKind>, all_kinds: bool, amount: &Option<Amount>, any_number: bool, item: &StackItem, answer: Option<Action>) -> Res {
-        self.tail_move_counter_min(from, to, kind, all_kinds, amount, any_number, 0, item, answer)
+        self.tail_move_counter_min(from, to, kind, all_kinds, amount, any_number, 0, false, item, answer)
     }
 
-    /// `min_n`：任选个数时至少移几个（「移一个或更多」）
-    #[allow(clippy::too_many_arguments)]
-    fn tail_move_counter_min(&mut self, from: &Who, to: &Who, kind: &Option<CounterKind>, all_kinds: bool, amount: &Option<Amount>, any_number: bool, min_n: i32, item: &StackItem, answer: Option<Action>) -> Res {
+    fn move_counter_src(&self, from: &Who, to: &Who, from_lki: bool, item: &StackItem) -> Option<ObjectId> {
+        let allow_lki = from_lki || matches!(from, Who::Defined(crate::card::Defined::TriggeredCard));
         // 来源和去处是同一个目标位（「从目标生物移到另一个目标生物」）：第一个目标是来源，它不在了就什么也不移
-        let src = if from == to {
+        if from == to {
             self.who_objects(from, item).into_iter().next().filter(|&o| self.is_on_battlefield(o))
+        } else if allow_lki {
+            self.who_objects(from, item).into_iter().next().map(|o| {
+                if !self.is_on_battlefield(o) && self.obj(o).counters.is_empty() {
+                    self.obj(o).moved_from.unwrap_or(o)
+                } else {
+                    o
+                }
+            })
         } else {
             self.who_objects(from, item).into_iter().find(|&o| self.is_on_battlefield(o))
-        };
-        let Some(src) = src else { return Ok(NodeResult::Done) };
+        }
+    }
+
+    /// `min_n`：任选个数时至少移几个（「移一个或更多」）；`from_lki`：允许读已离场对象的最后已知指示物
+    #[allow(clippy::too_many_arguments)]
+    fn tail_move_counter_min(&mut self, from: &Who, to: &Who, kind: &Option<CounterKind>, all_kinds: bool, amount: &Option<Amount>, any_number: bool, min_n: i32, from_lki: bool, item: &StackItem, answer: Option<Action>) -> Res {
+        let Some(src) = self.move_counter_src(from, to, from_lki, item) else { return Ok(NodeResult::Done) };
         let dests: Vec<ObjectId> = self.who_objects(to, item).into_iter().filter(|&o| self.is_on_battlefield(o) && o != src).collect();
         if dests.is_empty() {
             return Ok(NodeResult::Done);
         }
+        let src_live = self.is_on_battlefield(src);
         let have: Vec<(CounterKind, i32)> = self.obj(src).counters.iter().filter(|(_, &n)| n > 0).map(|(k, &n)| (k.clone(), n)).collect();
         if all_kinds {
             for (k, n) in have {
-                self.remove_counters(src, k.clone(), n);
+                if src_live {
+                    self.remove_counters(src, k.clone(), n);
+                }
                 self.add_counters(dests[0], k, n);
             }
             return Ok(NodeResult::Done);
@@ -504,7 +520,9 @@ impl Game {
         };
         self.tail.pick_kind = None;
         if n > 0 {
-            self.remove_counters(src, k.clone(), n);
+            if src_live {
+                self.remove_counters(src, k.clone(), n);
+            }
             self.add_counters(dests[0], k, n);
         }
         Ok(NodeResult::Done)
@@ -529,7 +547,8 @@ impl Game {
         }
         // 从一个来源任意分到多个去处：先选移几个，再分（crate::allocate）
         if let (Some(v), Some(k)) = (&m.to_valid, kind) {
-            let Some(src) = self.who_objects(from, item).into_iter().find(|&o| self.is_on_battlefield(o)) else { return Ok(NodeResult::Done) };
+            let Some(src) = self.move_counter_src(from, to, m.from_lki, item) else { return Ok(NodeResult::Done) };
+            let src_live = self.is_on_battlefield(src);
             let dests: Vec<ObjectId> = self.matching_permanents(v, item).into_iter().filter(|&o| o != src).collect();
             let have = self.obj(src).counters.get(k).copied().unwrap_or(0);
             if dests.is_empty() || have == 0 {
@@ -563,15 +582,17 @@ impl Game {
             self.tail.move_total = None;
             for (&o, a) in dests.iter().zip(amounts) {
                 if a > 0 {
-                    self.remove_counters(src, k.clone(), a);
+                    if src_live {
+                        self.remove_counters(src, k.clone(), a);
+                    }
                     self.add_counters(o, k.clone(), a);
                 }
             }
             return Ok(NodeResult::Done);
         }
         let Some(fv) = &m.from_valid else {
-            // 只有「至少移一个」：照普通的移，个数下限在选数时不给 0
-            return self.tail_move_counter_min(from, to, kind, all_kinds, amount, any_number, i32::from(m.non_zero), item, answer);
+            // 只有「至少移一个」或「来源看 LKI」：照普通的移
+            return self.tail_move_counter_min(from, to, kind, all_kinds, amount, any_number, i32::from(m.non_zero), m.from_lki, item, answer);
         };
         // 从多个来源各自移到一个去处：(来源, 种类) 在开始时数好，逐个问移几个
         let Some(dest) = self.who_objects(to, item).into_iter().find(|&o| self.is_on_battlefield(o)) else { return Ok(NodeResult::Done) };

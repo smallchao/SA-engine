@@ -114,6 +114,8 @@ impl Game {
 
     /// 这张牌在这个区的全部施放办法（还没看谁能施放、时机、费用）。
     fn cast_ways_in(&self, player: PlayerId, c: ObjectId, zone: Zone) -> Vec<Choices> {
+        // 从头就记着是谁在施放：许可、赋予的关键字都看施放者
+        let _casting = crate::track::CastingGuard::enter(c, player, self.obj(c).zone);
         let mut out = self.cast_ways(player, c);
         let layout = self.obj(c).card.layout;
         let split = layout == crate::card::Layout::Split;
@@ -325,16 +327,35 @@ impl Game {
         out
     }
 
-    /// 施放时这张牌有的关键字：它的特征值，加上在手里时作为咒语会获得的（「你施放的传奇咒语有蛛网摆荡」，601.3e 往前看）。
+    /// 施放时这张牌有的关键字：它的特征值，加上作为咒语会获得的（「你施放的传奇咒语有蛛网摆荡」，601.3e 往前看）。
+    /// 从哪个区施放都算：命令区的指挥官、坟场与放逐区里靠许可施放的、备法复制品、结算中施放的一样是咒语。
     pub(crate) fn cast_keywords(&self, card: ObjectId) -> Vec<Keyword> {
         let mut out = self.chars(card).keywords.clone();
-        if self.cast_zone(card) == Zone::Hand {
-            // 「你施放的刺客咒语有自由奔跑」写成 `wasCast`：往前看时当它正被主人从这里施放，不然手里的牌永远不算
-            let o = self.obj(card);
-            let _casting = crate::track::CastingGuard::enter(card, o.owner, o.zone);
-            out.extend(self.tail_spell_keywords(card, o.owner));
+        let zone = self.obj(card).zone;
+        if matches!(zone, Zone::Stack | Zone::Battlefield) || !self.tail_statics().iter().any(|(_, t)| matches!(t, crate::card::statics::layer_mods::TailStatic::SpellKeywords { .. })) {
+            return out;
         }
+        // 「你施放的刺客咒语有自由奔跑」写成 `wasCast`：往前看时当它正被施放者从这里施放，不然还没施放的牌永远不算
+        let who = self.caster_of(card);
+        let _casting = crate::track::CastingGuard::enter(card, who, zone);
+        out.extend(self.tail_spell_keywords(card, who));
         out
+    }
+
+    /// 还没施放的这张牌要由谁施放：正在算的那次施放的牌手；备法复制品看来源永久物的操控者；手里、命令区的是主人；
+    /// 坟场、放逐区、牌库里的是能靠许可施放它的那位（偷来的牌），没有许可就当主人。
+    pub(crate) fn caster_of(&self, card: ObjectId) -> PlayerId {
+        crate::track::casting_player(card).or_else(|| self.prepared_caster(card)).unwrap_or_else(|| match self.cast_zone(card) {
+            Zone::Hand | Zone::Command => self.obj(card).owner,
+            _ => self.stx_caster(card),
+        })
+    }
+
+    /// 这次施放（哪一面、谁施放）能付的可选附加费用；`Choices::optional_costs` 里的下标就是它的下标。
+    /// 模态双面牌背面、历险、神授……看的是施放的那一面：正面是生物、背面是瞬间的指挥官，施放背面照样有「你施放的瞬间咒语具有伤亡」。
+    pub(crate) fn optional_costs_by(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> Vec<(OptKind, Cost)> {
+        let _casting = crate::track::CastingGuard::enter(card, player, self.obj(card).zone);
+        self.cast_view(card, choices).optional_costs(card)
     }
 
     /// 某种替代施放方式要从哪个区、付什么（不含附加费用）。条件不满足返回 None。
@@ -462,6 +483,7 @@ impl Game {
 
     /// 一次施放的全部费用（601.2f）：基础费用（法术力费用、返照或替代费用）＋X＋增幅＋可选费用＋附加费用，再套费用改变。
     pub(crate) fn cast_cost(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> Result<CastCost, EngineError> {
+        let _casting = crate::track::CastingGuard::enter(card, player, self.obj(card).zone);
         // 加减费、咒语获得的关键字都按施放的那一面判（crate::faces 的 cast_view）
         if let std::borrow::Cow::Owned(view) = self.cast_view(card, choices) {
             return view.cast_cost(player, card, choices);
@@ -583,12 +605,7 @@ impl Game {
         }
         // 作为咒语获得的关键字（「你施放的神器咒语有召集」，效果长尾 crate::effects::extra）
         let granted = self.tail_spell_keywords(card, player);
-        for k in self.chars(card).keywords.iter().chain(granted.iter()) {
-            if let Keyword::Affinity(v) = k {
-                delta -= self.permanents_of(player).into_iter().filter(|&p| self.card_matches(v, p, card, player)).count() as i32;
-            }
-        }
-        delta += self.kw_cost_delta(player, card, choices);
+        delta += self.kw_reductions(player, card, choices);
         mana = if delta < 0 { mana.reduce_generic((-delta) as u32) } else { ManaCost { generic: mana.generic + delta as u32, ..mana } };
         self.kw_adjust_mana(card, choices, &mut mana);
         self.stx_adjust_mana(player, card, choices, &mut mana);
@@ -633,6 +650,17 @@ impl Game {
             mana = self.hand_tapped_mana(player, &[card], &choices.tap_to_pay, mana, &mut opts)?;
         }
         Ok(CastCost { from, mana, parts, opts, has_x, x_picks })
+    }
+
+    /// 咒语自己的关键字（共鸣、无惧……，被授予的也算）加减几点通用。照常施放与结算中施放（effects/objects/play.rs）共用。
+    pub(crate) fn kw_reductions(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> i32 {
+        let mut delta = 0;
+        for k in self.chars(card).keywords.iter().chain(self.tail_spell_keywords(card, player).iter()) {
+            if let Keyword::Affinity(v) = k {
+                delta -= self.permanents_of(player).into_iter().filter(|&p| self.card_matches(v, p, card, player)).count() as i32;
+            }
+        }
+        delta + self.kw_cost_delta(player, card, choices)
     }
 
     /// 施放者／起动者亲手横的召集生物／即兴神器／水弯永久物（Choices.tap_to_pay）逐个抵费：召集的生物先抵它颜色的
@@ -745,6 +773,7 @@ impl Game {
     }
 
     pub(crate) fn check_cast_full(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> Result<(Ability, CastCost, Payment, Vec<Vec<ObjectId>>), EngineError> {
+        let _casting = crate::track::CastingGuard::enter(card, player, self.obj(card).zone);
         let window = self.kw.cast_window.as_ref();
         if let Some(w) = window {
             if w.player != player || w.card != card || choices.alt != Some(w.alt) || choices.face != w.face {
@@ -919,6 +948,7 @@ impl Game {
 
     /// 列出一张牌用某种方式施放的各种选法（上限 enum_cap()）。
     pub(crate) fn enumerate_cast(&self, player: PlayerId, card: ObjectId, base: Choices) -> Vec<Choices> {
+        let _casting = crate::track::CastingGuard::enter(card, player, self.obj(card).zone);
         let def = self.cast_def(card, &base);
         // 模式数随 X 变时：先按付得起的最大 X 列全，到下面每个 X 再筛
         let x_modes = def.spell.as_ref().and_then(|s| s.modes.as_ref()).is_some_and(|m| self.modes_follow_x(m, card, player));
@@ -946,8 +976,9 @@ impl Game {
         if let Some(pin) = crate::casting::actions::pinned_modes() {
             mode_sets.retain(|s| *s == pin);
         }
-        let kick_opts: &[bool] = if self.kicker_cost(card).is_some() { &[false, true] } else { &[false] };
-        let n_opt = self.optional_costs(card).len();
+        // 能不能增幅、有几笔可选费用：看施放的那一面，由这位牌手施放
+        let kick_opts: &[bool] = if self.cast_view(card, &base).kicker_cost(card).is_some() { &[false, true] } else { &[false] };
+        let n_opt = self.optional_costs_by(player, card, &base).len();
         let mut opt_sets: Vec<Vec<usize>> = vec![vec![]];
         opt_sets.extend((0..n_opt).map(|i| vec![i]));
         if n_opt > 1 {
@@ -1324,8 +1355,8 @@ impl Game {
         let prepared_from = if self.prepared_source(card).is_some() { self.prepare_cast(card, player) } else { None };
         // 施放了，窗口就关了
         self.kw.cast_window = None;
-        let optional = self.optional_costs(card);
-        let bits = self.kw_paid_bits(card, &choices) | if choices.times > 0 && self.repeatable_is_replicate(card) { crate::keywords::paid::REPLICATE } else { 0 };
+        let optional = self.optional_costs_by(player, card, &choices);
+        let bits = self.kw_paid_bits_by(player, card, &choices) | if choices.times > 0 && self.repeatable_is_replicate(card, &choices) { crate::keywords::paid::REPLICATE } else { 0 };
         let suspend_haste = self.obj(card).ext.suspended && choices.alt == Some(AltCast::Free);
         let face = self.cast_def(card, &choices);
         let on_stack = self.move_card_raw(card, Zone::Stack);

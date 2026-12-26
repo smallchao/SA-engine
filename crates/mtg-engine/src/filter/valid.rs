@@ -58,12 +58,20 @@ impl Game {
         self.last_zone(id) == Zone::Battlefield
     }
 
+    fn controller_or_caster(o: &crate::state::Obj) -> PlayerId {
+        if matches!(o.zone, Zone::Battlefield | Zone::Stack) {
+            return o.controller;
+        }
+        crate::track::casting_player(o.id).unwrap_or(o.controller)
+    }
+
     pub(crate) fn prop_matches_card(&self, p: &Prop, id: ObjectId, c: &Characteristics, source: ObjectId, you: PlayerId, x: Option<u32>) -> bool {
         let o = self.obj(id);
         let src = self.obj(source);
         match p {
-            Prop::YouCtrl => o.controller == you,
-            Prop::OppCtrl => self.is_opponent(you, o.controller),
+            // 正要施放的牌（还没上堆叠）按施放者算：从别人的坟场、放逐区施放时，咒语是施放者操控的（601.2a）
+            Prop::YouCtrl => Self::controller_or_caster(o) == you,
+            Prop::OppCtrl => self.is_opponent(you, Self::controller_or_caster(o)),
             Prop::YouOwn => o.owner == you,
             Prop::OppOwn => self.is_opponent(you, o.owner),
             Prop::Itself => id == source,

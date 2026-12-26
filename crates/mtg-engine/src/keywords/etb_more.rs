@@ -143,18 +143,20 @@ impl Game {
                 // 效果给的动员：战士的脚本在给它的那张牌上（Waystone's Guidance）
                 let def = self.token_def(src, "r_1_1_warrior").or_else(|| self.objects.iter().find_map(|o| o.def.tokens.get("r_1_1_warrior").cloned()));
                 let Some(def) = def else { return Ok(None) };
-                let defender = self.combat.as_ref().and_then(|c| c.attackers.iter().find(|(a, _)| *a == src).map(|(_, d)| *d));
                 let n = self.replace_amount(crate::keywords::ReplQuery::Token { player: you, def: &def }, n);
+                let mut made = Vec::new();
                 let batch = self.begin_token_batch();
                 for _ in 0..n {
                     let Some(t) = self.create_token(you, def.clone(), true) else { break };
                     self.obj_mut(t).ext.end_due = Some(EndAction::Sacrifice);
                     self.obj_mut(t).ext.end_due_by = Some(you);
-                    if let (Some(d), Some(c)) = (defender, self.combat.as_mut()) {
-                        c.attackers.push((t, d));
-                    }
+                    made.push(t);
                 }
                 self.end_token_batch(batch);
+                // 702.181a / 508.4：动员派出的战士横置且进攻进场，未指定攻击对象，由操控者为每个衍生物各自选防御者（对手、鹏洛客或战役）。
+                for &t in &made {
+                    self.tail_join_attack(t, &crate::card::effects::variants::AttackAs::Auto, item);
+                }
             }
             KwEffect::Enlist => {
                 if !self.is_on_battlefield(src) {

@@ -241,8 +241,14 @@ pub fn compile_ability_line(line: &str, svars: &BTreeMap<String, String>) -> Res
                 }
             },
         };
-        // 「加 {B}{R}」：第一点是这条异能产的，其余几点作为附带效果加进池
+        // 「加 {C}{C}」：同一种符号写了几遍就是产几点；「加 {B}{R}」：第一点是这条异能产的，其余几点作为附带效果加进池
+        // （要数这条异能一共产哪几点一律用 ManaAbility::symbols）
+        let mut amount = amount;
         let (produce, extra) = match ManaProduce::parse_multi(&produced) {
+            Some(mut list) if ext.amount.is_none() && list.iter().all(|m| *m == list[0]) => {
+                amount *= list.len() as u32;
+                (list.swap_remove(0), vec![])
+            }
             Some(mut list) => {
                 let first = list.remove(0);
                 (first, list)

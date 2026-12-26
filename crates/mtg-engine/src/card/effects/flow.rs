@@ -1055,6 +1055,11 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
             if remember.is_empty() {
                 more.forget_on_cast = forget_on_cast.filter(|v| !v.eq_ignore_ascii_case("False")).map(|v| crate::card::filter::valid::ValidExpr::parse(&v)).transpose()?;
             }
+            // 只写了「记住谁」、里面什么能力都没有的效果对象：谁也不读它记的东西，多半是想记到来源上（该用 StoreSVar 之类）。
+            // 静悄悄编过去，牌就少了一截（沃诺格探查的对手永远数成 0），宁可报不支持
+            if name.is_none() && own_slot.is_none() && !remember.is_empty() && statics.is_empty() && triggers.is_empty() && replacements.is_empty() {
+                return Err(Unsupported("效果对象里没有任何能力，只记了对象".into()));
+            }
             FlowEffect::CreateEffect(Box::new(EffectSpec { name, statics, triggers, replacements, duration, remember, imprint, exile_on_moved, forget_on_moved, owner, chosen_number, unique, more }))
         }
         "DelayedTrigger" => {

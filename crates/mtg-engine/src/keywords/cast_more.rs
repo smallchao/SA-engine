@@ -65,21 +65,30 @@ impl Game {
 
     /// 这次施放付了哪些关键字的可选费用（位）。
     pub(crate) fn kw_paid_bits(&self, card: ObjectId, choices: &Choices) -> u16 {
-        let opts = self.optional_costs(card);
+        self.kw_paid_bits_by(self.caster_of(card), card, choices)
+    }
+
+    /// 同上，写明由谁施放。
+    pub(crate) fn kw_paid_bits_by(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> u16 {
+        if choices.optional_costs.is_empty() {
+            return 0;
+        }
+        let opts = self.optional_costs_by(player, card, choices);
         choices.optional_costs.iter().filter_map(|&i| opts.get(i)).fold(0, |acc, (k, _)| acc | k.bit())
     }
 
     /// 可重复的附加费用（多重增幅、复制、班组）。
-    fn repeatable_cost(&self, card: ObjectId) -> Option<Cost> {
-        self.chars(card).keywords.iter().find_map(|k| match k {
+    /// 被授予的也算（「你施放的瞬间与法术咒语具有复诵」，Djinn Illuminatus），看施放的那一面。
+    pub(crate) fn repeatable_cost(&self, card: ObjectId, choices: &Choices) -> Option<Cost> {
+        self.cast_view(card, choices).cast_keywords(card).iter().find_map(|k| match k {
             Keyword::Multikicker(c) | Keyword::PayTimes(c) | Keyword::Replicate(c) | Keyword::Squad(c) => Some(c.clone()),
             _ => None,
         })
     }
 
     /// 可重复的附加费用是不是复制（施放前、牌还在原区时看）。
-    pub(crate) fn repeatable_is_replicate(&self, card: ObjectId) -> bool {
-        self.chars(card).keywords.iter().find(|k| matches!(k, Keyword::Multikicker(_) | Keyword::PayTimes(_) | Keyword::Replicate(_) | Keyword::Squad(_))).is_some_and(|k| matches!(k, Keyword::Replicate(_)))
+    pub(crate) fn repeatable_is_replicate(&self, card: ObjectId, choices: &Choices) -> bool {
+        self.cast_view(card, choices).cast_keywords(card).iter().find(|k| matches!(k, Keyword::Multikicker(_) | Keyword::PayTimes(_) | Keyword::Replicate(_) | Keyword::Squad(_))).is_some_and(|k| matches!(k, Keyword::Replicate(_)))
     }
 
     /// 关键字按选择另加的费用：付几次的、按模式的、按目标数的、连结的（601.2f）。
@@ -92,10 +101,10 @@ impl Game {
             }
         };
         if choices.times > 0 {
-            let c = self.repeatable_cost(card).ok_or_else(|| err("这张牌没有可重复的附加费用"))?;
+            let c = self.repeatable_cost(card, choices).ok_or_else(|| err("这张牌没有可重复的附加费用"))?;
             add(&c, choices.times);
         }
-        let kws = &self.chars(card).keywords;
+        let kws = &self.cast_keywords(card);
         let extra_modes = choices.modes.len().saturating_sub(1) as u32;
         let targets: u32 = choices.targets.iter().map(|t| t.len() as u32).sum();
         for k in kws {
@@ -185,7 +194,7 @@ impl Game {
                 return Err(err("不能这样协助"));
             }
         }
-        if choices.times > 0 && self.repeatable_cost(card).is_none() {
+        if choices.times > 0 && self.repeatable_cost(card, choices).is_none() {
             return Err(err("这张牌没有可重复的附加费用"));
         }
         // 赠礼
@@ -370,7 +379,7 @@ impl Game {
         let bits = self.kw_paid_bits(card, base);
         // AI 的枚举各取头几种；真人点牌时（放宽上限）列全，不然排在后面的那些在界面上点不了
         let few = if crate::casting::actions::enum_wide() { usize::MAX } else { 3 };
-        if let Some(cost) = self.repeatable_cost(card) {
+        if let Some(cost) = self.repeatable_cost(card, base) {
             let mut more = Vec::new();
             for c in &out {
                 for t in self.repeat_times(player, card, &cost, c) {

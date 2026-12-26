@@ -885,12 +885,12 @@ impl Game {
                 None => true,
             },
             XProp::NonBasicLandType => c.types.subtypes.iter().any(|s| is_land_type(s) && !["Plains", "Island", "Swamp", "Mountain", "Forest"].contains(&s.as_str())),
+            XProp::HasActivated(ActKind::Any) => self.has_activated_ability(id),
             XProp::HasActivated(k) => self.activated_of(id).iter().any(|a| match k {
                 ActKind::TapCost => a.cost.tap,
                 ActKind::Exhaust => crate::card::activated::limits::restriction_of(&a.ability).is_some_and(|r| r.exhaust),
                 ActKind::Any | ActKind::Other => true,
             }) || match k {
-                ActKind::Any => !self.mana_abilities_of(id).is_empty(),
                 // 法术力异能也是起动式异能（605.1a）：「费用含 {T}」的也算它（领法师之石重置露西亚·凯恩）
                 ActKind::TapCost => self.mana_abilities_of(id).iter().any(|m| m.cost.tap),
                 // 「还有别的起动式异能」：法术力异能里除了正在起动的这条（赋予的那条）之外还有

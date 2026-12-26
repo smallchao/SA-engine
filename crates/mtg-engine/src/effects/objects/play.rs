@@ -296,6 +296,8 @@ impl Play {
 
 /// 结算中施放：卡面可选附加费用付了（借 kw_opts 的最高位，不进 kw_paid）
 const OPTIONAL_PAID: u16 = 1 << 15;
+/// 同上：付了购回
+const BUYBACK_PAID: u16 = 1 << 14;
 
 impl Game {
     /// 游戏外随机抽牌，造出复制品放在放逐区（算作衍生物；没被施放的由状态动作清掉，704.5d）。
@@ -322,12 +324,30 @@ impl Game {
             .collect()
     }
 
+    /// 「复制它代表的那张牌」而来源是面朝下的永久物（弦乐玛噶把法术牌面朝下放进战场）：面朝下时它的特征是空白 2/2，
+    /// 照它复制只会再出一个面朝下的 2/2。先照牌本身造一份放在放逐区（衍生物，没施放由状态动作清掉），施放的是这一份。
+    fn copy_hidden_sources(&mut self, pl: &Play, caster: PlayerId, item: &StackItem) {
+        let PlayFrom::Who(w) = &pl.from else { return };
+        let hidden: Vec<Arc<crate::card::CardDef>> = self.who_objects(w, item).into_iter().filter(|&c| self.obj(c).form.face_down).map(|c| self.obj(c).card.clone()).collect();
+        for def in hidden {
+            let id = self.create_card(caster, def, Zone::Exile);
+            self.obj_mut(id).token = true;
+            self.fx.scratch.offered.push(id);
+        }
+    }
+
     fn play_options(&self, pl: &Play, item: &StackItem) -> Vec<ObjectId> {
         let you = item.controller;
         if let Some(p) = pl.searching {
             return self.search_castable(p);
         }
         let cards: Vec<ObjectId> = match &pl.from {
+            // 面朝下的来源（玛噶）复制的是那张牌本身：换成亮出来的复制品（copy_hidden_sources）
+            PlayFrom::Who(w) if pl.copy && !pl.face_down => {
+                let mut cs: Vec<ObjectId> = self.who_objects(w, item).into_iter().filter(|&c| !self.obj(c).form.face_down).collect();
+                cs.extend(self.fx.scratch.offered.iter().copied().filter(|&o| self.obj(o).zone == Zone::Exile));
+                cs
+            }
             PlayFrom::Who(w) => self.who_objects(w, item),
             PlayFrom::Zone { zones, .. } => {
                 let mut cs = self.cards_in_zones(zones);
@@ -510,6 +530,9 @@ impl Game {
             if let (PlayFrom::Random { pool, num }, None) = (&pl.from, &answer) {
                 self.fx.scratch.offered = self.make_random_copies(pool, num, caster, item);
             }
+            if answer.is_none() && pl.copy && !pl.face_down {
+                self.copy_hidden_sources(pl, caster, item);
+            }
             let options = self.play_options(pl, item);
             if options.is_empty() {
                 return Ok(NodeResult::Done);
@@ -645,7 +668,7 @@ impl Game {
             }
             if self.fx.scratch.targets.len() == ab.slots.len() {
                 // 付费：有要付的就问施放者付不付（付不起就不施放）
-                let (cost, x) = self.play_cost(pl, you, card, &def, &modes);
+                let (cost, x) = self.play_cost(pl, you, card, &def, &modes, &face_choices);
                 let has_x = cost.mana.x > 0;
                 let mut spell_x = self.fx.scratch.paid.unwrap_or(0);
                 // 这笔费用是这个咒语的（601.2h）：来源是要施放的牌，不是让你施放它的那张。
@@ -685,9 +708,20 @@ impl Game {
                         g.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
                     }
                 };
+                // 每一笔可选费用实收多少＝加上它的总费用减去没加它的（601.2f：减费是对总费用减的，主费用用不完的减到附加费用上）
+                let way = |g: &Game| crate::decision::Choices { kicked: g.fx.scratch.kicked == Some(true), optional_costs: g.fx.scratch.opt_paid.clone(), times: g.fx.scratch.times, ..face_choices.clone() };
+                let extra = |g: &Game, own: &Cost, with: crate::decision::Choices| -> Cost {
+                    if own.mana.x > 0 {
+                        return own.clone();
+                    }
+                    let before = g.play_total(pl, you, card, &def, &modes, &way(g), spell_x).mana;
+                    let after = g.play_total(pl, you, card, &def, &modes, &with, spell_x).mana;
+                    Cost { mana: after.minus(&before), ..own.clone() }
+                };
                 if self.fx.scratch.kicked.is_none() {
                     let mut kicked = false;
-                    if let Some(k) = self.kicker_cost(card) {
+                    let k = self.cast_view(card, &face_choices).kicker_cost(card);
+                    if let Some(k) = k.map(|k| extra(self, &k, crate::decision::Choices { kicked: true, ..way(self) })) {
                         open_gate(self);
                         self.track.last_paid.clear();
                         match self.run_gate(&k, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
@@ -707,25 +741,59 @@ impl Game {
                 // 要另作选择的（赠礼选对手、共谋横置生物、连用改模式）结算中施放不问
                 // 卡面写的「你可以……作为附加费用」（致命掩盖搜集证据）也问，付了记成 OPTIONAL_PAID
                 let opts: Vec<_> = self
-                    .optional_costs(card)
+                    .optional_costs_by(you, card, &face_choices)
                     .into_iter()
-                    .filter(|(k, _)| matches!(k, crate::keywords::cast::OptKind::Optional | crate::keywords::cast::OptKind::Bargain | crate::keywords::cast::OptKind::Casualty | crate::keywords::cast::OptKind::Offspring | crate::keywords::cast::OptKind::Kicker2))
+                    .enumerate()
+                    .filter(|(_, (k, _))| matches!(k, crate::keywords::cast::OptKind::Buyback | crate::keywords::cast::OptKind::Optional | crate::keywords::cast::OptKind::Bargain | crate::keywords::cast::OptKind::Casualty | crate::keywords::cast::OptKind::Offspring | crate::keywords::cast::OptKind::Kicker2))
                     .collect();
-                while let Some((kind, c)) = opts.get(self.fx.scratch.kw_opts.0) {
+                while let Some((i, (kind, c))) = opts.get(self.fx.scratch.kw_opts.0) {
+                    let mut with = way(self);
+                    with.optional_costs.push(*i);
+                    let c = extra(self, c, with);
                     open_gate(self);
                     self.track.last_paid.clear();
-                    match self.run_gate(c, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
+                    match self.run_gate(&c, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
                         crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
                         crate::casting::costs::GateStep::Done(paid) => {
                             if paid {
                                 self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
-                                self.fx.scratch.kw_opts.1 |= if *kind == crate::keywords::cast::OptKind::Optional { OPTIONAL_PAID } else { kind.bit() };
+                                self.fx.scratch.kw_opts.1 |= match kind {
+                                    crate::keywords::cast::OptKind::Optional => OPTIONAL_PAID,
+                                    crate::keywords::cast::OptKind::Buyback => BUYBACK_PAID,
+                                    k => k.bit(),
+                                };
+                                self.fx.scratch.opt_paid.push(*i);
                             }
                             self.fx.scratch.kw_opts.0 += 1;
                         }
                     }
                 }
-                let kw_bits = self.fx.scratch.kw_opts.1;
+                // 多重增幅、复诵、班组：想付几次付几次，付一次再问下一次，不付就停
+                while !self.fx.scratch.times_done {
+                    let own = self.repeatable_cost(card, &face_choices);
+                    // 减费减到一点不收的付不完：最多照这么多次
+                    let Some(own) = own.filter(|_| self.fx.scratch.times < 20) else {
+                        self.fx.scratch.times_done = true;
+                        break;
+                    };
+                    let mut with = way(self);
+                    with.times += 1;
+                    let c = extra(self, &own, with);
+                    open_gate(self);
+                    self.track.last_paid.clear();
+                    match self.run_gate(&c, &Who::Defined(Defined::You), None, &kick_item, answer.take())? {
+                        crate::casting::costs::GateStep::Ask(d) => return Ok(NodeResult::Need(d)),
+                        crate::casting::costs::GateStep::Done(true) => {
+                            self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
+                            self.fx.scratch.times += 1;
+                        }
+                        crate::casting::costs::GateStep::Done(false) => self.fx.scratch.times_done = true,
+                    }
+                }
+                let mut kw_bits = self.fx.scratch.kw_opts.1;
+                if self.fx.scratch.times > 0 && self.repeatable_is_replicate(card, &face_choices) {
+                    kw_bits |= crate::keywords::paid::REPLICATE;
+                }
                 let targets = std::mem::take(&mut self.fx.scratch.targets);
                 self.cast_during_resolution(you, card, ab, targets, pl, spell_x, kicked, kw_bits, face.map(|_| (def.clone(), face_choices.clone())));
             }
@@ -735,9 +803,16 @@ impl Game {
     }
 
     /// 这样施放这张牌要付的费用，以及费用里 X 的值（「按它的法术力值付生命」）。
-    fn play_cost(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef, modes: &[usize]) -> (Cost, u32) {
-        let mv = def.mana_cost.mana_value();
-        let mut cost = match (&pl.alt_cost, pl.free) {
+    fn play_cost(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef, modes: &[usize], face: &crate::decision::Choices) -> (Cost, u32) {
+        // X 留着，付费时由施放者选
+        let mut cost = self.play_total(pl, you, card, def, modes, face, 0);
+        cost.mana.x = self.play_base(pl, def).mana.x;
+        (cost, def.mana_cost.mana_value())
+    }
+
+    /// 这样施放的主费用（还没加附加费用、没套加减费）。
+    fn play_base(&self, pl: &Play, def: &crate::card::CardDef) -> Cost {
+        match (&pl.alt_cost, pl.free) {
             (_, true) => Cost::default(),
             (Some(PlayCost::Fixed(c)), _) => c.clone(),
             (Some(PlayCost::Suspend), _) => def
@@ -747,7 +822,21 @@ impl Game {
                 .unwrap_or_default(),
             // 付它的法术力费用施放：X 留着，付费时由施放者选（不付法术力费用时 X 只能是 0，107.3）
             (None, false) => Cost { mana: def.mana_cost.clone(), ..Cost::default() },
-        };
+        }
+    }
+
+    /// 总费用（601.2f）：主费用＋必付的附加费用＋选了付的增幅、可选费用、付几次的那笔，再套加减费。
+    /// `way`：施放的那一面和选了付哪些；它们的非法术力部分由各自那一问收，这里只并法术力。`x`：主费用里 X 已选的值。
+    #[allow(clippy::too_many_arguments)]
+    fn play_total(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef, modes: &[usize], way: &crate::decision::Choices, x: u32) -> Cost {
+        if let std::borrow::Cow::Owned(view) = self.cast_view(card, way) {
+            return view.play_total(pl, you, card, def, modes, way, x);
+        }
+        let mut cost = self.play_base(pl, def);
+        let has_x = cost.mana.x > 0;
+        if has_x {
+            cost.mana = cost.mana.with_x(x);
+        }
         // 附加费用不是法术力费用，「不支付法术力费用」也照付（601.2b、118.8d）：分级、狂欢选的模式各自的费用，必付的附加费用
         if self.chars(card).keywords.iter().any(|k| matches!(k, crate::card::Keyword::Spree | crate::card::Keyword::Tiered)) || !def.ext.mode_costs.is_empty() {
             for c in modes.iter().filter_map(|&m| def.ext.mode_costs.get(m)) {
@@ -764,19 +853,36 @@ impl Game {
         if !pl.copy {
             cost.mana = cost.mana.plus(&self.commander_tax(card, self.obj(card).zone));
         }
+        if way.kicked {
+            if let Some(k) = self.kicker_cost(card) {
+                cost.mana = cost.mana.plus(&k.mana);
+            }
+        }
+        if !way.optional_costs.is_empty() {
+            let opts = self.optional_costs_by(you, card, way);
+            for (_, c) in way.optional_costs.iter().filter_map(|&i| opts.get(i)) {
+                cost.mana = cost.mana.plus(&c.mana);
+            }
+        }
+        if way.times > 0 {
+            if let Some(c) = self.repeatable_cost(card, way) {
+                cost.mana = cost.mana.plus(&c.times(way.times).mana);
+            }
+        }
         // 费用改变照套（601.2f）：结算中施放也是施放，「不支付法术力费用」时加费、三定法球的下限都还要付；施放者是 `you` 而非牌原拥有者
-        let choices = crate::decision::Choices { alt: pl.free.then_some(crate::decision::AltCast::Free), ..Default::default() };
+        let choices = crate::decision::Choices { alt: pl.free.then_some(crate::decision::AltCast::Free), ..way.clone() };
         let _casting = crate::track::CastingGuard::enter(card, you, self.obj(card).zone);
-        let delta = self.spell_cost_changes(you, card, &choices, def, &mut cost.mana, &mut cost.parts);
+        let mut delta = self.spell_cost_changes(you, card, &choices, def, &mut cost.mana, &mut cost.parts);
+        delta += self.kw_reductions(you, card, &choices);
         cost.mana = if delta < 0 { cost.mana.reduce_generic((-delta) as u32) } else { ManaCost { generic: cost.mana.generic + delta as u32, ..cost.mana } };
         // 带 X 的费用 X 付费时才选，这里算下限会按 X＝0 多收，留给付费那一步
-        if cost.mana.x == 0 {
+        if !has_x {
             self.stx_min_cost(card, 0, &mut cost.mana);
         }
         if let Some(any_type) = pl.any_mana {
             crate::statics::stx_any_mana(&mut cost.mana, any_type);
         }
-        (cost, mv)
+        cost
     }
 
     fn next_play_card(&mut self) {
@@ -791,11 +897,16 @@ impl Game {
         s.paid_mana.clear();
         s.kicked = None;
         s.kw_opts = (0, 0);
+        s.opt_paid.clear();
+        s.times = 0;
+        s.times_done = false;
     }
 
     /// 放上堆叠（费用已经付过）。算作施放了一个咒语：计入本回合施放数、触发「每当你施放」。
     fn cast_during_resolution(&mut self, player: PlayerId, card: ObjectId, ab: crate::card::Ability, targets: Vec<Vec<Target>>, pl: &Play, x: u32, kicked: bool, kw_bits: u16, face: Option<(Arc<crate::card::CardDef>, crate::decision::Choices)>) {
-        let kicked = kicked || kw_bits & crate::keywords::paid::KICKER2 != 0;
+        let times = self.fx.scratch.times;
+        let multi = times > 0 && self.cast_keywords(card).iter().any(|k| matches!(k, crate::card::Keyword::Multikicker(_)));
+        let kicked = kicked || multi || kw_bits & crate::keywords::paid::KICKER2 != 0;
         let from = self.obj(card).zone;
         let on_stack = if pl.copy || from == Zone::Gone {
             let def = self.obj(card).def.clone();
@@ -826,9 +937,11 @@ impl Game {
             o.controller = player;
             o.flashback = pl.exile_after;
             o.kicked = kicked;
-            o.ext.kw_paid |= kw_bits & !OPTIONAL_PAID;
+            o.ext.kw_paid |= kw_bits & !(OPTIONAL_PAID | BUYBACK_PAID);
+            o.ext.buyback = kw_bits & BUYBACK_PAID != 0;
+            o.ext.times = times;
             o.ext.optional_paid = kw_bits & OPTIONAL_PAID != 0;
-            if kicked {
+            if kicked && !multi {
                 o.ext.kw_paid |= crate::keywords::paid::KICKER1;
             }
             o.x = x;

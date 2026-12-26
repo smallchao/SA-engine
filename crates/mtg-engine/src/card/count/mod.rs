@@ -578,11 +578,13 @@ fn head_expr_base(head: &str, cx: Cx, depth: usize) -> Result<CountExpr, Unsuppo
     }
     if let Some(v) = rest.strip_prefix("Valid") {
         // Valid[区,区] <筛选>[$<量>]
-        let (zs, filter) = v.split_once(' ').ok_or_else(bad)?;
+        let (zs, raw_filter) = v.split_once(' ').ok_or_else(bad)?;
         let zones = if zs.is_empty() { vec![Zone::Battlefield] } else { zs.split(',').map(|z| zone_word(z).ok_or_else(bad)).collect::<Result<Vec<_>, _>>()? };
-        let (filter, per) = match filter.split_once('$') {
-            Some((f, q)) => (f, Some(qty(q)?)),
-            None => (filter, None),
+        // 筛选里本身可能带 `$`（如 `Creature.!TriggeredCard+powerGETriggeredCard$CardPower`），
+        // 只有把最后一个 `$` 拆成 `(<合法筛选>, <合法量>)` 都成立时，才当末尾的 `$<量>` 处理。
+        let (filter, per) = match raw_filter.rsplit_once('$') {
+            Some((f, q)) if ValidExpr::parse(f).is_ok() => (f, Some(qty(q)?)),
+            _ => (raw_filter, None),
         };
         // 没写区、筛选里用 inZone 指了区的（塔莫耶夫 `Card+inZoneGraveyard`）：到那些区去数；
         // 没写 inZone 的那几项仍只认战场上的（`Permanent.YouCtrl,Card.YouOwn+inZoneGraveyard`）

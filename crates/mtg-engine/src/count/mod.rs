@@ -11,6 +11,7 @@ use crate::state::{Game, Target, TriggerCtx};
 
 impl Game {
     pub(crate) fn eval_expr(&self, e: &CountExpr, source: ObjectId, you: PlayerId, x: u32, ctx: &TriggerCtx) -> i32 {
+        let _filter_ctx = crate::track::FilterCtxGuard::enter_if_nonempty(source, x, ctx);
         let ev = |e: &CountExpr| self.eval_expr(e, source, you, x, ctx);
         match e {
             CountExpr::Num(n) => *n,

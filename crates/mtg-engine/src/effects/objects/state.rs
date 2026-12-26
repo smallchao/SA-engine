@@ -102,6 +102,10 @@ pub(crate) struct Scratch {
     pub kicked: Option<bool>,
     /// 结算中施放：关键字可选费用（加码、伤亡、子嗣……）问到第几项、付了的记号位
     pub kw_opts: (usize, u16),
+    /// 结算中施放：付了哪几笔可选费用（[`Game::optional_costs_by`] 的下标）、可重复的附加费用（多重增幅、复诵……）付了几次、问完没有
+    pub opt_paid: Vec<usize>,
+    pub times: u32,
+    pub times_done: bool,
     /// 结算中施放：选定施放的那一面（`Some(None)` 正面；分体牌的一半、双面牌背面、冒险……是 `Some(Some(i))`）
     pub face: Option<Option<usize>>,
     /// 召现挑牌：这次亮出供挑的牌名、已经挑定的牌名（问人前记下，回答时不重抽）

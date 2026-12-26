@@ -363,12 +363,13 @@ impl Game {
                 if !card.as_ref().map_or(true, |v| self.card_matches(v, source, src, o.controller)) || !va.as_ref().map_or(true, |v| self.player_matches_from(v, activator, o.controller, Some(src))) {
                     continue;
                 }
-                if amount.as_ref().is_some_and(|(c, n)| !c.test(m.amount as i32, *n)) {
+                if amount.as_ref().is_some_and(|(c, n)| !c.test(m.total() as i32, *n)) {
                     continue;
                 }
                 match &r.action {
                     ReplAction::Mana { produce, times } => {
                         if let Some(p) = produce {
+                            m.merge_symbols();
                             m.produce = p.clone();
                         }
                         // 饱和乘：好几份翻三倍（Doppelgang 复制一排 Nyxbloom Ancient）连乘会溢出回绕成几十亿；封顶见 mana_abilities_of
@@ -388,10 +389,26 @@ impl Game {
                     ReplAction::ManaSwap(s) => {
                         // 「选过的颜色」是这个替代效果的来源选的；还没选就不换
                         let to = self.finalize_produce(src, &s.to);
-                        if to == crate::card::ManaProduce::Chosen
-                            || s.only.as_ref().is_some_and(|x| *x != m.produce)
-                            || (s.colored_only && m.produce == crate::card::ManaProduce::Colorless)
-                        {
+                        if to == crate::card::ManaProduce::Chosen {
+                            continue;
+                        }
+                        let hit = |p: &crate::card::ManaProduce| s.only.as_ref().is_none_or(|x| x == p) && !(s.colored_only && *p == crate::card::ManaProduce::Colorless);
+                        // 一串符号（「加 {B}{R}」）：每一点各看换不换；都换的并成一种
+                        if let Some(list) = m.symbols() {
+                            if list.iter().all(|(p, _)| hit(p)) {
+                                m.merge_symbols();
+                            } else if matches!(to, crate::card::ManaProduce::Color(_) | crate::card::ManaProduce::Colorless) {
+                                let k = m.ext.extra_symbols as usize;
+                                for n in m.ext.then.iter_mut().flat_map(|t| t.nodes.iter_mut().take(k)) {
+                                    if let crate::card::ability::Effect::AddMana { produce, .. } = &mut n.effect {
+                                        if hit(produce) {
+                                            *produce = to.clone();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if !hit(&m.produce) {
                             continue;
                         }
                         m.produce = to;

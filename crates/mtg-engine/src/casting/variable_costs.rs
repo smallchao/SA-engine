@@ -31,6 +31,8 @@ pub(crate) struct PickMore {
     pub total_exact: bool,
     /// 战场之外也从你放逐区里挑（暂停的牌、跃迁的牌）
     pub also_exile: bool,
+    /// 往挑的牌上放这种指示物：放不上的（「指示物不能放在……上」，肃然致哀）不能挑，这笔费用就付不了（118.3）
+    pub put: Option<CounterKind>,
 }
 
 /// 费用里有没有要宣告的 X（法术力里的 X、忠诚 −X、数量是 X 的项）。
@@ -52,7 +54,7 @@ pub(crate) fn more_pick_spec(m: &MorePart) -> Option<PickSpec> {
         x: None,
     };
     Some(match m {
-        MorePart::PutCounter { valid, .. } => spec(Zone::Battlefield, 1, valid, Purpose::CostCounter, PickMore { any_owner: true, ..PickMore::default() }),
+        MorePart::PutCounter { valid, kind, .. } => spec(Zone::Battlefield, 1, valid, Purpose::CostCounter, PickMore { any_owner: true, put: Some(kind.clone()), ..PickMore::default() }),
         MorePart::ExileAnyGrave { n, valid, same } => spec(Zone::Graveyard, *n, valid, Purpose::CostExile, PickMore { any_owner: true, same_owner: *same, ..PickMore::default() }),
         MorePart::RevealFromExile { n, valid } => spec(Zone::Exile, *n, valid, Purpose::CostReveal, PickMore::default()),
         MorePart::ExiledToGrave { n, valid } => spec(Zone::Exile, *n, valid, Purpose::CostMove, PickMore { any_owner: true, ..PickMore::default() }),
@@ -269,6 +271,9 @@ impl Game {
         if spec.more.tapped && !o.tapped || spec.untapped && o.tapped {
             return false;
         }
+        if spec.more.put.as_ref().is_some_and(|k| self.stx_cant_put_counter(id, k)) {
+            return false;
+        }
         if let Some(kind) = &spec.more.counters {
             if self.counters_for_cost(id, kind) == 0 {
                 return false;
@@ -437,12 +442,13 @@ impl Game {
             MorePart::ExileSelfFromStack => self.obj(source).zone == Zone::Stack,
             MorePart::RevealChosen { player } => self.memory(source).is_some_and(|m| if *player { m.chosen_player.is_some() } else { !m.chosen_types.is_empty() }),
             MorePart::SubCounterHost { n, kind, name } => self.unattach_host(source, name).is_some_and(|h| n.map_or(true, |n| self.obj(h).counters.get(kind).copied().unwrap_or(0) >= n as i32)),
-            MorePart::CounterOn { target, .. } => self.is_on_battlefield(*target),
+            MorePart::CounterOn { target, kind, .. } => self.is_on_battlefield(*target) && !self.stx_cant_put_counter(*target, kind),
             MorePart::UnattachSelf => self.is_on_battlefield(source) && self.obj(source).attached_to.is_some(),
             MorePart::OpponentGainsLife(_) => self.opponents(player).iter().any(|&o| !self.player(o).lost),
             // 宣告类别只是记下，掷骰总付得起
             MorePart::AnnounceCreatureType | MorePart::RollDice { .. } | MorePart::PickedManaCost => true,
-            MorePart::YouGetCounters { .. } | MorePart::Waterbent(_) | MorePart::OthersGainLife(_) => true,
+            MorePart::YouGetCounters { kind, .. } => !self.stx_cant_put_player_counter(player, kind),
+            MorePart::Waterbent(_) | MorePart::OthersGainLife(_) => true,
             // 「每点法术力都可以改为横置一个生物」只是多一种付法，付不付得起看法术力那边（cost_opts）。
             // 原来落到下面的 false：家传史诗这类整条异能永远起动不了
             MorePart::TapCreatures => true,

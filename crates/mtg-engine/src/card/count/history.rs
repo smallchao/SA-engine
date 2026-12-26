@@ -541,13 +541,15 @@ pub fn parse_count(rest: &str, op: Op, qty: &dyn Fn(&str) -> Result<Qty, Unsuppo
     }
     // (Num|Max)?DamageThisTurn <来源> <受伤者>；TotalDamageThisTurn <来源>（来源自己受的）
     if let Some(v) = rest.strip_prefix("TotalDamageThisTurn ") {
-        return Ok(Some(Cnt::DamageToSourceFrom(ValidExpr::parse(v)?)));
+        let src = if v == "Any" { ValidExpr::parse("Card")? } else { ValidExpr::parse(v)? };
+        return Ok(Some(Cnt::DamageToSourceFrom(src)));
     }
     for (head, agg, combat) in [("NumCombatDamageThisTurn ", DmgAgg::Sources, Some(true)), ("NumDamageThisTurn ", DmgAgg::Sources, None), ("MaxDamageThisTurn ", DmgAgg::Max, None), ("DamageThisTurn ", DmgAgg::Sum, None)] {
         if let Some(v) = rest.strip_prefix(head) {
             let (s, t) = v.split_once(' ').ok_or_else(bad)?;
+            let source = if s == "Any" { ValidExpr::parse("Card")? } else { ValidExpr::parse(s)? };
             let target = if t == "You" { ValidExpr::parse("You")? } else { ValidExpr::parse(t)? };
-            return Ok(Some(Cnt::Damage { agg, combat, source: ValidExpr::parse(s)?, target }));
+            return Ok(Some(Cnt::Damage { agg, combat, source, target }));
         }
     }
     if let Some(v) = rest.strip_prefix("CreaturesAttackedThisTurn ") {

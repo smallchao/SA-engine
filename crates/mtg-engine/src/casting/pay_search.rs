@@ -118,10 +118,11 @@ fn goal_score(goals: &[SpendGoal], p: &Payment) -> (i64, bool) {
     (spend_score(goals, &spent), met)
 }
 
-/// 快速方案直接用得上的法术力异能（和 `plan_once` 收来源的条件一致）。「加 {G}{W}」的 karoo 快速方案只数得到第一点，
-/// 附带加的那几点也要用时得先起动，所以不算。
+/// 快速方案直接用得上的法术力异能（和 `plan_once` 收来源的条件一致）。「加 {G}{W}」这种一串符号的每一点它都数得到
+/// （[`ManaAbility::symbols`]）；另写的附带加法术力（「……再加一点」）要用时得先起动，不算。
 pub(crate) fn fast_plan_handles(m: &ManaAbility) -> bool {
-    let adds_more = m.ext.then.as_ref().is_some_and(|t| t.nodes.iter().any(|n| matches!(n.effect, crate::card::Effect::AddMana { .. })));
+    let own = if m.symbols().is_some() { m.ext.extra_symbols as usize } else { 0 };
+    let adds_more = m.ext.then.as_ref().is_some_and(|t| t.nodes.iter().skip(own).any(|n| matches!(n.effect, crate::card::Effect::AddMana { .. })));
     !adds_more
         && m.cost.tap_and_life().is_some()
         && match m.amount {

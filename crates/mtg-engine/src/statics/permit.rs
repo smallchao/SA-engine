@@ -136,6 +136,11 @@ impl Game {
 
     /// 许可施放时算谁施放：主人能用就是主人，不然是第一位能用的牌手（偷来的牌）。
     pub(crate) fn stx_caster(&self, card: ObjectId) -> PlayerId {
+        // 正在算某位牌手的这次施放：就是他。主人和别人都有许可时（记忆皿让主人能用、疯帽小丑让你也能用），
+        // 不能一律当成主人施放，不然别人的那条许可永远用不上
+        if let Some(p) = crate::track::casting_player(card) {
+            return p;
+        }
         let owner = self.obj(card).owner;
         if !self.stx_permits(owner, card, true).is_empty() {
             return owner;

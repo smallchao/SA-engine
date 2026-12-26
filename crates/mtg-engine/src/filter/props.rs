@@ -10,6 +10,9 @@ impl Game {
     /// 筛选里的数值、点名在哪个「现场」取值：正在结算（或正在放上堆叠）的那一项是这个来源的就用它，
     /// 否则用来源对象身上的 X。`x` 给了就用它（施放、起动时还没上堆叠的 X）。
     pub(crate) fn filter_frame(&self, source: ObjectId, x: Option<u32>) -> (u32, TriggerCtx) {
+        if let Some((gx, ctx)) = crate::track::filter_ctx(source) {
+            return (x.unwrap_or(gx), ctx);
+        }
         if let Some(r) = self.resolving.as_ref().filter(|r| r.item.source == source) {
             return (x.unwrap_or(r.item.x), r.item.ctx.clone());
         }

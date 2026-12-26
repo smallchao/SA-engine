@@ -118,6 +118,9 @@ impl Game {
                             follow_moves: spec.more.note_counters.is_some(),
                         },
                     );
+                    // 效果里的 X 是造它的那个咒语／异能付的 X（「本回合你可以额外使用 X 个地」）：没人给效果对象付过费，
+                    // 不带上就一律算 0
+                    self.obj_mut(id).x = item.x;
                     // 效果带着来源选过的东西（颜色、牌、牌手、类别、牌名）
                     let m = self.memory_mut(id);
                     m.chosen_cards = host_mem.chosen_cards.clone();

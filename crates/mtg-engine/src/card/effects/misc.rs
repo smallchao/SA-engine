@@ -1148,6 +1148,8 @@ pub struct MoveMore {
     pub each_not_on: bool,
     /// 至少移一个（`NonZero$`）
     pub non_zero: bool,
+    /// 来源是离场前的最后已知信息（`Source$ TriggeredCardLKICopy` 等）：不在战场时按 LKI 放上而不移除
+    pub from_lki: bool,
 }
 
 /// 预处理拿走、要在效果节点前后补节点的参数。
@@ -1639,7 +1641,9 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
             // 「从目标生物移到另一个目标生物」：恰好两个目标，第一个是来源、第二个是去处（Forge MoveCounterEffect）。
             // 来源和去处都写成这个目标位，结算时按先后分（effects/extra/rare.rs）
             let pair = own.filter(|&i| ab.slots[i].min == 2 && ab.slots[i].max == 2 && p.peek("Defined").is_none());
-            let from = match p.take("Source") {
+            let source_raw = p.take("Source");
+            let from_lki = source_raw.as_deref().is_some_and(|s| s.contains("LKI"));
+            let from = match source_raw {
                 _ if swapped.is_some() => Who::Defined(Defined::Itself),
                 None if pair.is_some() => Who::Slot(pair.unwrap()),
                 None => Who::Defined(Defined::Itself),
@@ -1674,7 +1678,7 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
             if to_valid.is_some() && (kind.is_none() || !any_number) {
                 return Err(bad("MoveCounter 分到多个去处的写法"));
             }
-            let more = (from_valid.is_some() || to_valid.is_some() || each_not_on || non_zero).then(|| Box::new(MoveMore { from_valid, to_valid, each_not_on, non_zero }));
+            let more = (from_valid.is_some() || to_valid.is_some() || each_not_on || non_zero || from_lki).then(|| Box::new(MoveMore { from_valid, to_valid, each_not_on, non_zero, from_lki }));
             TailEffect::MoveCounter { from, to, kind, all_kinds, amount, any_number, more }
         }
         other => return Err(bad(format!("效果 {other}"))),

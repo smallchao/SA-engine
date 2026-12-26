@@ -226,6 +226,25 @@ impl ManaCost {
         c
     }
 
+    /// 比 `less` 多出来的那部分（逐项相减，不会到负）：「再付增幅要多付多少」＝带增幅的总费用减去不带的。
+    pub fn minus(&self, less: &ManaCost) -> ManaCost {
+        let mut c = self.clone();
+        c.generic = c.generic.saturating_sub(less.generic);
+        c.colorless = c.colorless.saturating_sub(less.colorless);
+        c.x = c.x.saturating_sub(less.x);
+        c.snow = c.snow.saturating_sub(less.snow);
+        c.x_part = c.x_part.saturating_sub(less.x_part);
+        for i in 0..5 {
+            c.colored[i] = c.colored[i].saturating_sub(less.colored[i]);
+        }
+        for s in &less.shards {
+            if let Some(k) = c.shards.iter().position(|t| t == s) {
+                c.shards.remove(k);
+            }
+        }
+        c
+    }
+
     /// 减费：只减通用部分，最少到 0（601.2f）。
     pub fn reduce_generic(&self, n: u32) -> ManaCost {
         ManaCost { generic: self.generic.saturating_sub(n), ..self.clone() }

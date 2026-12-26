@@ -319,7 +319,7 @@ impl Game {
         for (s, t) in self.tail_statics() {
             let TailStatic::SpellKeywords { cards, keywords } = t else { continue };
             let ctl = self.obj(s).controller;
-            if self.obj(card).controller == player && self.card_matches(&cards, card, s, ctl) {
+            if (crate::track::casting_player(card).unwrap_or(self.obj(card).controller) == player) && self.card_matches(&cards, card, s, ctl) {
                 out.extend(keywords);
             }
         }

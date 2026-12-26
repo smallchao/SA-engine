@@ -238,27 +238,20 @@ impl Game {
                 Action::ActivateManaPool { source, index, color, pool_picks } => self.activate_mana_pool(player, source, index, color, pool_picks)?,
                 other => return Err(EngineError::Illegal(format!("有优先权时不能 {other:?}"))),
             },
-            // 宣告进攻／阻挡时要付的费用：付之前可以起动法术力异能（508.1g、509.1e），手动挑来源付攻击税、阻挡税。
-            // 只许不用另外挑牌、不用另问的（那些会把战斗这一问顶掉）
-            (Decision::DeclareAttackers { .. } | Decision::DeclareBlockers { .. }, Action::ActivateMana { source, index, color }) => {
-                if !self.mana_ability_plain(source, index) {
-                    return Err(EngineError::Illegal("宣告进攻／阻挡时只能起动不用另外选择的法术力异能".into()));
+            // 问着付费用的时候可以起动法术力异能：宣告进攻／阻挡的税（508.1g、509.1e），以及结算中「要不要付这笔费用」（605.3a）。
+            // 只许不用另外挑牌、不用另问的（那些会把正在问的这一问顶掉）
+            (_, a @ (Action::ActivateMana { .. } | Action::ActivateManaPool { .. })) if self.mana_question() => {
+                let (Action::ActivateMana { source, index, .. } | Action::ActivateManaPool { source, index, .. }) = &a else { unreachable!() };
+                if !self.mana_ability_plain(*source, *index) {
+                    return Err(EngineError::Illegal("付这笔费用时只能起动不用另外选择的法术力异能".into()));
                 }
                 let saved = self.awaiting.clone();
-                self.activate_mana(player, source, index, color)?;
-                // 问颜色怎么分（滤色地、任意颜色组合）：问完再接回战斗那一问；其余情况战斗那一问原样挂着
-                if self.awaiting.is_none() {
-                    self.awaiting = saved;
-                } else if self.mana_choice_pending() {
-                    self.kw.cost.resume_combat = saved;
+                match a {
+                    Action::ActivateManaPool { source, index, color, pool_picks } => self.activate_mana_pool(player, source, index, color, pool_picks)?,
+                    Action::ActivateMana { source, index, color } => self.activate_mana(player, source, index, color)?,
+                    _ => unreachable!(),
                 }
-            }
-            (Decision::DeclareAttackers { .. } | Decision::DeclareBlockers { .. }, Action::ActivateManaPool { source, index, color, pool_picks }) => {
-                if !self.mana_ability_plain(source, index) {
-                    return Err(EngineError::Illegal("宣告进攻／阻挡时只能起动不用另外选择的法术力异能".into()));
-                }
-                let saved = self.awaiting.clone();
-                self.activate_mana_pool(player, source, index, color, pool_picks)?;
+                // 问颜色怎么分（滤色地、任意颜色组合）：问完再接回原来那一问；其余情况那一问原样挂着
                 if self.awaiting.is_none() {
                     self.awaiting = saved;
                 } else if self.mana_choice_pending() {

@@ -23,6 +23,10 @@ impl CastingGuard {
         CastingGuard(CASTING.with(|c| c.replace(Some((card, player, from)))))
     }
 }
+/// 正在算施放（费用、可选费用、赋予的关键字）的那张牌由谁施放；不在算这张牌时为 None。
+pub(crate) fn casting_player(card: ObjectId) -> Option<PlayerId> {
+    CASTING.with(|c| c.get()).filter(|&(c, _, _)| c == card).map(|(_, p, _)| p)
+}
 impl Drop for CastingGuard {
     fn drop(&mut self) {
         CASTING.with(|c| c.set(self.0));
@@ -98,6 +102,43 @@ impl Drop for TriggerMatchPlayerGuard {
 
 pub(crate) fn trigger_match_player(source: ObjectId) -> Option<PlayerId> {
     TRIGGER_MATCH_PLAYER.with(|c| c.get()).filter(|&(s, _)| s == source).map(|(_, p)| p)
+}
+
+thread_local! {
+    /// 判定条件或算计数期间的现场 `(source, x, ctx)`：让筛选里的 `TriggeredCard`、
+    /// `TriggeredCard$CardPower` 等在触发判定期（尚未放上堆叠或结算）也能读到当前事件上下文。
+    static FILTER_CTX: std::cell::RefCell<Vec<(ObjectId, u32, crate::state::TriggerCtx)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+pub(crate) struct FilterCtxGuard(bool);
+impl FilterCtxGuard {
+    pub(crate) fn enter_if_nonempty(source: ObjectId, x: u32, ctx: &crate::state::TriggerCtx) -> FilterCtxGuard {
+        let active = ctx.card.is_some()
+            || ctx.new_card.is_some()
+            || ctx.player.is_some()
+            || ctx.replaced.is_some()
+            || ctx.attacker.is_some()
+            || ctx.blocker.is_some()
+            || ctx.target.is_some()
+            || !ctx.remembered.is_empty();
+        if active {
+            FILTER_CTX.with(|c| c.borrow_mut().push((source, x, ctx.clone())));
+        }
+        FilterCtxGuard(active)
+    }
+}
+impl Drop for FilterCtxGuard {
+    fn drop(&mut self) {
+        if self.0 {
+            FILTER_CTX.with(|c| {
+                c.borrow_mut().pop();
+            });
+        }
+    }
+}
+
+pub(crate) fn filter_ctx(source: ObjectId) -> Option<(u32, crate::state::TriggerCtx)> {
+    FILTER_CTX.with(|c| c.borrow().iter().rev().find(|(s, _, _)| *s == source).map(|(_, x, ctx)| (*x, ctx.clone())))
 }
 
 thread_local! {

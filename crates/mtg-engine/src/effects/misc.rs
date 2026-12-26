@@ -28,6 +28,16 @@ impl Game {
                     self.first_player = you;
                     self.active = you;
                 }
+                // 「每位牌手展示其牌库顶牌」：各亮各的牌库顶。按来源操控者取的话，亮来亮去只有他自己那一张
+                // （斗法、林藤元素；12-25 玩家报告「斗法没法玩」）
+                if matches!(defined, Some(crate::card::Who::Defined(crate::card::Defined::Mem(m))) if matches!(m, crate::card::effects::flow::MemRef::TopOfLibrary)) {
+                    for p in self.who_players(who, item) {
+                        let cards: Vec<ObjectId> = self.player(p).library.last().copied().into_iter().collect();
+                        self.emit(Event::Revealed { player: p, cards: cards.clone() });
+                        self.store_revealed(src, *remember, &cards);
+                    }
+                    return Ok(NodeResult::Done);
+                }
                 if let Some(d) = defined {
                     let cards = self.who_objects(d, item);
                     self.emit(Event::Revealed { player: you, cards: cards.clone() });
