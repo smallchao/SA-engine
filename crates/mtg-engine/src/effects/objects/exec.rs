@@ -245,6 +245,11 @@ impl Game {
                         if *face_down {
                             self.tail.face_down.insert(id, vec![owner]);
                         }
+                        // 直接召进放逐区的也算这个来源放逐的（「放逐的牌移回手上」认得它）
+                        if *zone == Zone::Exile {
+                            let host = self.effect_host(src);
+                            self.track.exiled_with.insert(id, host);
+                        }
                     }
                     if *zone == Zone::Library && pos.is_none() && !here.is_empty() {
                         self.shuffle_library(owner);

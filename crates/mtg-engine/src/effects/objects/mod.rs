@@ -1348,6 +1348,9 @@ impl ObjEffect {
             ObjEffect::Play(_) | ObjEffect::ChangeTargets { .. } => true,
             ObjEffect::Protection { from, .. } => matches!(from, ProtectionFrom::Choice { .. }),
             ObjEffect::PreventDamage { divided, .. } => *divided,
+            // 抽选、从法术书里挑、亮出几张挑一张：放在进场替代里也要停下来问
+            ObjEffect::MakeCard { names: MakeNames::Pick { random: false, .. }, .. } => true,
+            ObjEffect::MakeCard { names: MakeNames::Random { offer, .. }, .. } => *offer > 0,
             _ => false,
         }
     }

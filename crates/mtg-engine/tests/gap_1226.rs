@@ -355,3 +355,60 @@ fn random_conjure_uses_the_whole_pool() {
     mv.sort();
     assert!([1, 2, 3].iter().all(|n| mv.contains(n)), "法术力值 1、2、3 各一只：{mv:?}");
 }
+
+#[test]
+fn mystical_archive_drafts_face_down_and_gives_it_back() {
+    let mut g = game(r#""battlefield":["Island","Island"],"hand":["The Mystical Archive","Shock"]"#, r#""battlefield":["Grizzly Bears"]"#, "main1");
+    g.set_card_library(library());
+    let land = hand(&g, P0, "The Mystical Archive");
+    g.submit(P0, Action::PlayLand { card: land, back: false }).unwrap();
+    let mut offered = 0;
+    settle(&mut g, |_, d| {
+        if let Decision::PickOptions { options, .. } = d {
+            offered = options.len();
+            // 种子固定，亮出的三张里有它
+            let at = options.iter().position(|o| format!("{o:?}").contains("Abrade")).expect("亮出磨损");
+            return Some(Action::PickOptions { picks: vec![at] });
+        }
+        None
+    });
+    assert_eq!(offered, 3, "三张里挑一张");
+    let a = on(&g, "The Mystical Archive")[0];
+    let exiled: Vec<ObjectId> = g.objects.iter().filter(|o| o.zone == Zone::Exile).map(|o| o.id).collect();
+    assert_eq!(exiled.len(), 1);
+    assert!(!g.knows(P1, exiled[0]), "面朝下：对手不知道是什么");
+    let name = g.obj(exiled[0]).card.name.clone();
+    // 拿回手上
+    g.dev(DevOp::Mana { player: P0, colors: vec![5], amount: 2 }).unwrap();
+    g.submit(P0, Action::Activate { source: a, index: 0, choices: Choices::default() }).unwrap();
+    settle(&mut g, |_, d| match d {
+        Decision::PickCards { options, .. } => Some(Action::PickCards { cards: vec![options[0]] }),
+        _ => None,
+    });
+    let back = hand(&g, P0, &name);
+    // 两点任意色只能施放不在起始套牌里的牌
+    g.dev(DevOp::Tap { card: a, tapped: false }).unwrap();
+    g.dev(DevOp::FreeSpells { player: P0, on: false }).unwrap();
+    g.dev(DevOp::Mana { player: P0, colors: vec![5], amount: 1 }).unwrap();
+    g.submit(P0, Action::ActivateMana { source: a, index: 1, color: Some(mtg_engine::mana::Color::R) }).unwrap();
+    settle(&mut g, |_, _| None);
+    let shock = hand(&g, P0, "Shock");
+    let castable = |g: &Game, c: ObjectId| g.legal_actions_of_card(P0, c).iter().any(|a| matches!(a, Action::Cast { .. }));
+    assert!(!castable(&g, shock), "电击在起始套牌里，付不了：{:?}", g.player(P0).pool.counts());
+    assert!(g.player(P0).pool.counts().iter().sum::<u32>() >= 2, "产两点");
+    assert!(castable(&g, back), "召来的不在起始套牌里，付得了");
+}
+
+#[test]
+fn limitless_rekindling_casts_what_it_conjures() {
+    let mut g = game(r#""hand":["Limitless Rekindling"]"#, r#""battlefield":["Grizzly Bears"]"#, "main1");
+    g.set_card_library(library());
+    let c = hand(&g, P0, "Limitless Rekindling");
+    g.submit(P0, Action::Cast { card: c, choices: Choices::default() }).unwrap();
+    settle(&mut g, |_, _| None);
+    g.dev(DevOp::FreeSpells { player: P0, on: false }).unwrap();
+    let made: Vec<ObjectId> = g.players.iter().flat_map(|p| p.exile.iter().copied()).collect();
+    assert_eq!(made.len(), 1);
+    // 没有法术力也能施放；要目标的可能此刻没有合法目标，看许可而不是看能不能放
+    assert!(!g.play_permits(P0, made[0]).is_empty(), "{}", g.obj(made[0]).card.name);
+}
