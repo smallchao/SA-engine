@@ -2,8 +2,10 @@ Name:Expel the Unworthy
 ManaCost:1 W
 Types:Sorcery
 K:Kicker:2 W
-A:SP$ ChangeZone | ValidTgts$ Creature.cmcLEX | TgtPrompt$ Select target creature | Origin$ Battlefield | Destination$ Exile | SubAbility$ DBGain | SpellDescription$ Choose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature. Exile the chosen creature, then its controller gains life equal to its mana value.
+A:SP$ ChangeZone | ValidTgts$ Creature.cmcLE3 | TgtPrompt$ Select target creature with mana value 3 or less | TargetMin$ X | TargetMax$ X | Origin$ Battlefield | Destination$ Exile | Condition$ NotKicked | SubAbility$ DBAny | SpellDescription$ Choose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature. Exile the chosen creature, then its controller gains life equal to its mana value.
+SVar:DBAny:DB$ ChangeZone | ValidTgts$ Creature | TgtPrompt$ Select target creature | TargetMin$ K | TargetMax$ K | Origin$ Battlefield | Destination$ Exile | Condition$ Kicked | SubAbility$ DBGain
 SVar:DBGain:DB$ GainLife | Defined$ TargetedController | LifeAmount$ Y
-SVar:X:Count$Kicked.100.3
+SVar:X:Count$Kicked.0.1
+SVar:K:Count$Kicked.1.0
 SVar:Y:TargetedLKICopy$CardManaCost
 Oracle:Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\nChoose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature. Exile the chosen creature, then its controller gains life equal to its mana value.

@@ -1007,6 +1007,7 @@ pub enum CntQty {
     IfAll { valid: ValidExpr, then: i32, els: i32 },
     /// 基础力量（可复制值里的力量，不算指示物与效果）
     BasePower,
+    BaseToughness,
     /// 这个指挥官从命令区施放过几次
     CommanderCasts,
     /// 本回合受到的超出致命的伤害
@@ -1028,6 +1029,7 @@ pub fn parse_qty(s: &str) -> Result<Option<CntQty>, Unsupported> {
         "TotalDamageReceivedThisTurn" => CntQty::DamageReceived,
         "AllTypes" => CntQty::AllTypes,
         "CardBasePower" => CntQty::BasePower,
+        "CardBaseToughness" => CntQty::BaseToughness,
         "CommanderCastFromCommandZone" => CntQty::CommanderCasts,
         "ExcessDamageReceivedThisTurn" => CntQty::ExcessReceived,
         "LandType" => CntQty::LandTypes,

@@ -11,7 +11,7 @@ impl Game {
     pub(crate) fn check_state_based_actions(&mut self) {
         self.track.sba_checks += 1;
         // 牌的形态那一块（鹏洛客、章节、神授……）先查：神授的要先变回生物，免得被当成没结附的灵气
-        while self.game_over.is_none() && self.awaiting.is_none() && (self.loyalty_sync_actions() || self.form_state_actions() || self.state_based_actions_once() || self.kw_state_actions() || self.dungeon_state_actions() || self.commander_state_actions() || self.scheme_state_actions() || self.planar_state_actions() || self.objective_state_actions()) {
+        while self.game_over.is_none() && self.awaiting.is_none() && (self.loyalty_sync_actions() || self.form_state_actions() || self.state_based_actions_once() || self.kw_state_actions() || self.dungeon_state_actions() || self.commander_state_actions() || self.scheme_state_actions() || self.horde_state_actions() || self.planar_state_actions() || self.objective_state_actions()) {
             self.refresh();
         }
     }
@@ -27,7 +27,9 @@ impl Game {
             .iter()
             .filter(|p| {
                 use crate::card::replacement::LossReason as R;
+                // 军团没有生命，只在牌库与生物都没了时输（crate::seat::horde）
                 !p.lost
+                    && !self.is_horde(p.id)
                     && ((p.life <= 0 && !self.loss_prevented(p.id, R::LifeZero))
                         || (p.drew_from_empty && !self.loss_prevented(p.id, R::Milled))
                         || (self.poisoned(p.id) && !self.loss_prevented(p.id, R::Other)))
@@ -113,6 +115,8 @@ impl Game {
             .filter(|o| o.token && !matches!(o.zone, Zone::Battlefield | Zone::Gone | Zone::Stack | Zone::PhasedOut))
             // 备法咒语的复制品是例外：永久物已备法期间一直留在放逐区（722.3）
             .filter(|o| !self.kw.prepared_copies.contains_key(&o.id))
+            // 军团牌库里的衍生物也是例外
+            .filter(|o| !self.horde_library_token(o.id))
             .map(|o| o.id)
             .collect();
         let legend = self.legend_conflict();

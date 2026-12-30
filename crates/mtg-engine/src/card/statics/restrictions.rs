@@ -308,6 +308,11 @@ pub fn cant_activate_kind(sa: Option<&str>) -> Result<(bool, Option<ActKind>), U
 
 /// 最先看的几种写法（早于 tailstatic 的预处理）：起动式异能的闪现。
 pub fn compile_early(p: &mut Params, svars: &BTreeMap<String, String>) -> Result<Option<Vec<StaticAbility>>, Unsupported> {
+    // 给自己的、又写明在哪个区受影响（「你可以从你的坟场施放此牌」）：异能就在那个区起作用（113.6b）
+    if p.peek("Mode") == Some("Continuous") && p.peek("EffectZone").is_none() && p.peek("Affected") == Some("Card.Self") && matches!(p.peek("AffectedZone"), Some("Graveyard" | "Exile")) {
+        let z = p.peek("AffectedZone").unwrap_or_default().to_string();
+        p.map_insert("EffectZone", &z);
+    }
     // 「付 {0} 而不付每回合第一次装备／循环／充能的费用」：脚本数的是「之前起动过几次」（`LT1`、`EQ0`＝这是第一次）；
     // 我们算起动费用时把正在起动的这一次也数进去（crate::count::history 的 Cnt::Activated），第一次时是 1，改成 `LE1`
     if p.peek("Mode") == Some("AlternativeCost")

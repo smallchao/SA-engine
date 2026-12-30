@@ -54,7 +54,13 @@ impl Game {
                     }
                 }
             }
-            TailMod::RemoveTypes(list) => c.types.types.retain(|x| !list.contains(x)),
+            // 去掉一种牌类别，只属于它的副类别也跟着没了（205.1b：持久好奇不再是生物，也就不再是猫）；部族牌仍可以有生物类别
+            TailMod::RemoveTypes(list) => {
+                c.types.types.retain(|x| !list.contains(x));
+                if list.contains(&crate::card::CardType::Creature) && !c.types.types.contains(&crate::card::CardType::Creature) && !c.types.types.contains(&crate::card::CardType::Kindred) {
+                    c.types.subtypes.retain(|s| !crate::filter::valid::is_creature_type(s));
+                }
+            }
             TailMod::RemoveSupertypes(list) => c.types.supertypes.retain(|x| !list.contains(x)),
             TailMod::RemoveNamedSubtypes(list) => c.types.subtypes.retain(|x| !list.contains(x)),
             TailMod::SetChosenName => {

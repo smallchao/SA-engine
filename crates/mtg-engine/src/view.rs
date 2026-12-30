@@ -241,7 +241,7 @@ impl Game {
         }
         // 「等于目标生物的力量」这类要看这一项的目标：在副本上把它当成正在结算的那一项来算，原局面不动
         let mut probe = self.clone();
-        probe.resolving = Some(crate::state::Resolving { item: item.clone(), next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        probe.resolving = Some(crate::state::Resolving { item: item.clone(), next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         out.into_iter().map(|(k, a)| (k, probe.amount(&a, item))).filter(|(_, v)| *v > 0).collect()
     }
 }

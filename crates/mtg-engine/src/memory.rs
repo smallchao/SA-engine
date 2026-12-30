@@ -215,7 +215,7 @@ impl Game {
         }
         let (source, controller, ability, ctx) = self.mem.pending_etb.remove(0);
         let item = StackItem { card: None, source, controller, ability: Some(ability), targets: vec![], x: self.obj(source).x, kicked: self.obj(source).kicked, ctx, optional: false };
-        self.resolving = Some(crate::state::Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        self.resolving = Some(crate::state::Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         self.progress = 0;
         self.node_confirmed = false;
         true
@@ -496,7 +496,8 @@ impl Game {
 
     /// ConditionDefined：点名的对象（或牌手）里符合条件的个数。
     pub(crate) fn defined_count(&self, who: &Who, valid: &ValidExpr, source: ObjectId, you: PlayerId, x: u32, ctx: &TriggerCtx) -> i32 {
-        self.who_at(who, source, you, x, ctx)
+        let hit: Vec<Target> = self
+            .who_at(who, source, you, x, ctx)
             .into_iter()
             .filter(|t| match *t {
                 // 刚离场的牌按离场前补看一眼；异能来源自己就是这个新对象（在放逐区起作用的异能问「它」）时只看现在，
@@ -504,7 +505,11 @@ impl Game {
                 Target::Object(o) => self.card_matches(valid, o, source, you) || (o != source && self.left_battlefield_as(o).is_some_and(|lki| self.card_matches(valid, lki, source, you))),
                 Target::Player(p) => self.player_matches_from(valid, p, you, Some(source)),
             })
-            .count() as i32
+            .collect();
+        let mut cards: Vec<ObjectId> = hit.iter().filter_map(|t| if let Target::Object(o) = t { Some(*o) } else { None }).collect();
+        let all = cards.len();
+        self.flt_same_name_only(valid, &mut cards);
+        (hit.len() - (all - cards.len())) as i32
     }
 
     /// `old` 顺着换区链走能到 `now`（含自己）。

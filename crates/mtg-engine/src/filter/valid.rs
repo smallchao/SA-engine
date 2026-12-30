@@ -158,6 +158,8 @@ impl Game {
             Prop::X(xp) => self.xprop_player(xp, p, you, source),
             Prop::Not(inner) => !self.player_prop(inner, p, you, source),
             Prop::F(f) => self.fxp_player_prop(f, p),
+            // 来源是永久物或咒语，牌手总是「另一个」（「任意一个其他目标」）
+            Prop::Other => true,
             // 牌手没有类别、颜色，也不是衍生物：「不是龙／恐龙的任意一个目标」照样能指牌手（怨怒迅猛龙）
             Prop::NonSubtype(_) | Prop::NonType(_) | Prop::NonSupertype(_) | Prop::NonColor(_) | Prop::NonToken => true,
             _ => false,

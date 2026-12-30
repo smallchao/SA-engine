@@ -38,6 +38,10 @@ impl CopyMods {
             d.types.subtypes.retain(|s| !crate::filter::valid::is_creature_type(s));
             d.types.subtypes.extend(list.iter().cloned());
         }
+        // 先去后加：「改为黑色的死灵」去掉原来的生物类别，再加上死灵
+        if self.remove_creature_types {
+            d.types.subtypes.retain(|s| !crate::filter::valid::is_creature_type(s));
+        }
         for s in &self.add_subtypes {
             if !d.types.has_subtype(s) {
                 d.types.subtypes.push(s.clone());
@@ -71,9 +75,6 @@ impl CopyMods {
                 d.colors.push(*c);
             }
         }
-        if self.remove_creature_types {
-            d.types.subtypes.retain(|s| !crate::filter::valid::is_creature_type(s));
-        }
         d.keywords.retain(|k| !self.remove_keywords.contains(k));
         if self.loyalty.is_some() {
             d.loyalty = self.loyalty;
@@ -83,6 +84,8 @@ impl CopyMods {
         }
         if self.drop_this {
             d.triggers.retain(|t| !drops_this(&t.ability));
+            // 「进场时，每位对手可以……没有此异能的复制品」写成进场替代的也算
+            d.replacements.retain(|r| !matches!(&r.action, crate::card::replacement::ReplAction::Updated(a) if drops_this(a)));
         }
         d
     }
@@ -405,6 +408,12 @@ impl Game {
         self.fx.scratch.copies_left.filter(|(s, _)| s == spell).map(|(_, n)| n)
     }
 
+    /// 这个咒语（或异能的来源）本身就是「复制目标咒语」。AI 据此不让复制品再指向同类：
+    /// 怒火风暴的复制品指着怒火风暴，结算又多一个同样的，永远复制不完。
+    pub fn copies_a_spell(&self, id: ObjectId) -> bool {
+        self.obj(id).def.spell.as_ref().is_some_and(|ab| ab.nodes.iter().any(|n| matches!(&n.effect, crate::card::Effect::Obj(e) if matches!(e.as_ref(), ObjEffect::CopySpell { .. }))))
+    }
+
     /// 复制品的目标由效果定（咒语只有一个目标）：能指定的其余每一个各一份、从中选一个、或点名的那个。
     pub(crate) fn copy_spell_retarget(&mut self, spells: &[ObjectId], controller: PlayerId, spec: &CopySpellSpec, item: &StackItem, answer: Option<Action>) -> Result<NodeResult, EngineError> {
         let Some(rt) = &spec.retarget else { return Ok(NodeResult::Done) };
@@ -590,7 +599,8 @@ impl Game {
             None => originals.iter().flat_map(|&o| owners.iter().map(move |&p| (o, p))).collect(),
         };
         for (orig, owner) in pairs {
-            if self.obj(orig).zone == Zone::Stack {
+            // 堆叠上的永久物咒语可以做衍生物复制品（「派出一个衍生物，此衍生物为该生物咒语的复制品」）；瞬间法术不行
+            if self.obj(orig).zone == Zone::Stack && !self.chars(orig).types.is_permanent() {
                 continue;
             }
             let def = self.copiable(orig, &self.concrete_copy_mods(mods, item));

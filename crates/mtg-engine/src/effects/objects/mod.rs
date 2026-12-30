@@ -1203,7 +1203,7 @@ impl ObjEffect {
     pub fn plays_from_zones(&self) -> Option<(&ValidExpr, &[Zone], Option<&ValidExpr>)> {
         match self {
             ObjEffect::Play(p) => match &p.from {
-                PlayFrom::Zone { valid, zones } => Some((valid, zones, p.spell.as_ref())),
+                PlayFrom::Zone { valid, zones, .. } => Some((valid, zones, p.spell.as_ref())),
                 _ => None,
             },
             _ => None,

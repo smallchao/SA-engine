@@ -576,15 +576,18 @@ impl Game {
                         continue;
                     }
                     let random = self.trx.random_discards.contains(&c);
+                    // 弃掉的是哪几张（TriggeredCards）：「你可以从坟场放逐其中一张」（阴谋论者）找弃进坟场后的那张
+                    let landed = Target::Object(if self.obj(c).zone == Zone::Gone { self.obj(c).moved_to.unwrap_or(c) } else { c });
                     match out.iter_mut().find(|x| x.player == Some(p)) {
                         Some(x) => {
                             x.amount += 1;
+                            x.remembered.push(landed);
                             if random {
                                 x.more_mut().random = true;
                             }
                         }
                         None => {
-                            let mut x = TriggerCtx { player: Some(p), amount: 1, ..TriggerCtx::default() };
+                            let mut x = TriggerCtx { player: Some(p), amount: 1, remembered: vec![landed], ..TriggerCtx::default() };
                             if random {
                                 x.more_mut().random = true;
                             }

@@ -293,9 +293,14 @@ impl Game {
 
     /// 「施放咒语」触发的上下文：带上那个咒语付的 X 与堆叠编号。
     pub(crate) fn spell_cast_ctx(&self, card: ObjectId, player: PlayerId) -> TriggerCtx {
-        let stack_ref = self.stack.iter().rev().find(|s| s.card == Some(card)).map_or(0, |s| s.ctx.serial);
+        let item = self.stack.iter().rev().find(|s| s.card == Some(card));
+        let stack_ref = item.map_or(0, |s| s.ctx.serial);
+        let targets = item.map_or_else(Vec::new, |s| s.targets.iter().flatten().copied().collect());
         let mut ctx = TriggerCtx { card: Some(card), player: Some(player), stack_ref, ..TriggerCtx::default() };
-        ctx.more_mut().cast_x = Some(self.obj(card).x);
+        let more = ctx.more_mut();
+        more.cast_x = Some(self.obj(card).x);
+        // 「获得那个生物的操控权」：触发它的咒语指定的那些目标（TriggeredTargets）
+        more.targets = targets;
         ctx
     }
 

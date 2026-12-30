@@ -935,12 +935,15 @@ pub fn compile(api: &str, p: &mut Params, svars: &BTreeMap<String, String>, ab: 
             None => Ok(Amount::Fixed(default)),
         }
     };
+    // 以牌为目标的（「目标永久物获得反你所选颜色的保护」）：做选择、掷骰的缺省是你，不是那个目标
+    let card_slot = own_slot.is_some_and(|i| !ab.slots[i].valid.is_players_only());
     let who = |p: &mut Params, key: &str, default: Option<Defined>| -> Result<Who, Unsupported> {
-        if let Some(i) = own_slot {
+        let you = matches!(default, Some(Defined::You));
+        if let Some(i) = own_slot.filter(|_| !(card_slot && you)) {
             return Ok(Who::Slot(i));
         }
         match p.take(key) {
-            Some(d) => parse_defined(&d, last_slot),
+            Some(d) => parse_defined(&d, own_slot.or(last_slot)),
             None => default.map(Who::Defined).ok_or_else(|| Unsupported(format!("{api} 没有作用对象"))),
         }
     };

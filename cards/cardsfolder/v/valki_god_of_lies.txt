@@ -5,9 +5,9 @@ PT:2/1
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigReveal | TriggerDescription$ When CARDNAME enters, each opponent reveals their hand. For each opponent, exile a creature card they revealed this way until CARDNAME leaves the battlefield.
 SVar:TrigReveal:DB$ RepeatEach | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBRev
 SVar:DBRev:DB$ RevealHand | Defined$ RememberedPlayer | SubAbility$ DBChoose
-SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.OwnedBy RememberedPlayer | ChoiceZone$ Hand | ChoiceTitle$ Choose a creature card to exile | RememberChosen$ True | SubAbility$ DBExile
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.OwnedBy RememberedPlayer | Mandatory$ True | ChoiceZone$ Hand | ChoiceTitle$ Choose a creature card to exile | RememberChosen$ True | SubAbility$ DBExile
 SVar:DBExile:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Exile | Duration$ UntilHostLeavesPlay | SubAbility$ DBCleanup
-A:AB$ ChooseCard | Cost$ X | Defined$ You | Choices$ Creature.ExiledWithSource+cmcEQX | ChoiceZone$ Exile | ChoiceTitle$ Choose a creature card exiled with CARDNAME with mana value X | RememberChosen$ True | SubAbility$ DBClone | SpellDescription$ Choose a creature card exiled with CARDNAME with mana value X. CARDNAME becomes a copy of that card.
+A:AB$ ChooseCard | Cost$ X | Defined$ You | Choices$ Creature.ExiledWithSource+cmcEQX | Mandatory$ True | ChoiceZone$ Exile | ChoiceTitle$ Choose a creature card exiled with CARDNAME with mana value X | RememberChosen$ True | SubAbility$ DBClone | SpellDescription$ Choose a creature card exiled with CARDNAME with mana value X. CARDNAME becomes a copy of that card.
 SVar:X:Count$xPaid
 SVar:DBClone:DB$ Clone | Defined$ Remembered | CloneTarget$ Self | Duration$ Permanent | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

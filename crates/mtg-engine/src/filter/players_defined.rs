@@ -153,6 +153,25 @@ impl Game {
         }
     }
 
+    /// 这张牌是不是靠这个来源给的许可施放（下）出来的（`MayPlaySource`）。
+    pub(crate) fn played_through(&self, id: ObjectId, source: ObjectId) -> bool {
+        let host = self.effect_host(source);
+        // 正在算费用的那张还没上堆叠：看这次施放靠的许可
+        if let Some(s) = crate::track::casting_permit_of(id) {
+            return s == host || s == source;
+        }
+        // 堆叠上的咒语看自己；进了战场（或别处）的沿换区链往回找那个咒语
+        let mut cur = Some(id);
+        for _ in 0..3 {
+            let Some(k) = cur else { break };
+            if let Some(&s) = self.flt.permitted_by.get(&k) {
+                return s == host || s == source;
+            }
+            cur = self.flt.prev.get(&k).copied();
+        }
+        false
+    }
+
     /// 施放前那个对象（`old`，还在原来的区）是凭哪个来源的「你可以施放」许可（照 may_play 的顺序找第一个）。
     fn permit_source(&self, card: ObjectId, old: ObjectId) -> Option<ObjectId> {
         use crate::card::statics::StaticDef;
@@ -659,36 +678,28 @@ impl Game {
                             s.sources.iter().any(|&m| if *treasure { self.chars(m).types.has_subtype("Treasure") } else { self.chars(m).is(CardType::Artifact) })
                         }),
                         CastSa::Alt(a) => o.ext.alt == Some(*a),
-                        CastSa::MayPlaySource => {
-                            // 堆叠上的咒语看自己；进了战场（或别处）的沿换区链往回找那个咒语
-                            let mut cur = Some(id);
-                            let host = self.effect_host(source);
-                            // 正在算费用的那张还没上堆叠：看这次施放靠的许可
-                            if let Some(s) = crate::track::casting_permit_of(id) {
-                                return s == host || s == source;
-                            }
-                            let mut hit = false;
-                            for _ in 0..3 {
-                                let Some(k) = cur else { break };
-                                if let Some(&s) = self.flt.permitted_by.get(&k) {
-                                    hit = s == host || s == source;
-                                    break;
-                                }
-                                cur = self.flt.prev.get(&k).copied();
-                            }
-                            hit
-                        }
+                        CastSa::MayPlaySource => self.played_through(id, source),
                     }
             }
             // 咒语看它的牌，堆叠上的异能看它的替身
             // 已经离开堆叠的（被反击了）按离开前那一刻看（608.2h）：「若它指定了永久物或牌手为目标，复制它」
-            XProp::IsTargeting(v) => self.targeting_item(id).into_iter().any(|s| {
-                s.targets.iter().flatten().any(|t| match *t {
+            XProp::IsTargeting(v) => {
+                let hit = |t: &Target| match *t {
                     Target::Object(t) => matches(v, t),
                     Target::Player(p) => self.player_matches_from(v, p, you, Some(source)),
-                })
-            }),
-            XProp::XCost(cmp, n) => cmp.test(o.x as i32, *n),
+                };
+                match (self.targeting_item(id), crate::faces::casting_try(id)) {
+                    (Some(s), _) => s.targets.iter().flatten().any(hit),
+                    (None, Some(crate::faces::CastTry::Listing)) => true,
+                    (None, Some(crate::faces::CastTry::With { targets, .. })) => targets.iter().flatten().any(hit),
+                    (None, None) => false,
+                }
+            }
+            XProp::XCost(cmp, n) => match crate::faces::casting_try(id) {
+                Some(crate::faces::CastTry::Listing) => cmp.test(0, *n) || cmp.test(crate::casting::announce::X_MAX as i32, *n) || cmp.test(*n, *n),
+                Some(crate::faces::CastTry::With { x, .. }) => cmp.test(x as i32, *n),
+                None => cmp.test(o.x as i32, *n),
+            },
             XProp::AttachedToWho(w) => self.attached_to_or_was(id).is_some_and(|h| self.xwho_objects(w, source, you, x).contains(&h)),
             XProp::EquippedByValid(v) => attached(id).any(|a| self.chars(a).types.has_subtype("Equipment") && matches(v, a)),
             XProp::EquippedByWho(w) => {
@@ -867,7 +878,11 @@ impl Game {
                 self.produces(id).iter().any(|k| mine.contains(k))
             }
             XProp::WasDealtExcess => self.flt.excess.contains(&id),
-            XProp::PaidTeamwork => o.ext.kw_paid & crate::keywords::paid::TEAMWORK != 0,
+            XProp::PaidTeamwork => match crate::faces::casting_try(id) {
+                Some(crate::faces::CastTry::Listing) => true,
+                Some(crate::faces::CastTry::With { paid, .. }) => paid & crate::keywords::paid::TEAMWORK != 0,
+                None => o.ext.kw_paid & crate::keywords::paid::TEAMWORK != 0,
+            },
             XProp::Worthy => {
                 c.is(CardType::Creature) && c.types.has_supertype(crate::card::Supertype::Legendary) && !c.types.has_subtype("Villain") && (c.has_color(Color::R) || c.has_color(Color::W))
             }
@@ -1379,6 +1394,16 @@ fn first_printed(code: &str, name: &str) -> bool {
 }
 
 impl Game {
+    /// 筛选写了「与其中另一张同名」（`WithSameName`）的：只留下这一堆里有同名伴的。
+    pub(crate) fn flt_same_name_only(&self, v: &crate::card::ValidExpr, set: &mut Vec<ObjectId>) {
+        use crate::card::filter::players_defined::GroupRule;
+        let asks = v.alts.iter().flat_map(|a| a.props.iter()).any(|p| matches!(p, crate::card::filter::valid::Prop::X(x) if matches!(**x, XProp::Group(GroupRule::SameName))));
+        if asks {
+            let all = set.clone();
+            set.retain(|&c| all.iter().any(|&o| o != c && self.share_name(self.chars(o), self.chars(c))));
+        }
+    }
+
     /// 作费用一起挑的几张满不满足筛选里的整体约束（名字各不相同、同色、坟场最上面的几张……）。
     pub(crate) fn flt_group_ok(&self, v: &crate::card::ValidExpr, pick: &[ObjectId], source: ObjectId, you: PlayerId) -> bool {
         use crate::card::filter::players_defined::GroupRule;

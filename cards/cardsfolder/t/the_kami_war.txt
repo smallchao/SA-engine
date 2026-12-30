@@ -20,7 +20,7 @@ S:Mode$ Continuous | CharacteristicDefining$ True | Affected$ Card.Self | SetCol
 K:Flying
 K:Trample
 T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever this creature attacks, defending player chooses a nonland card in your graveyard. Return that card to your hand. This creature gets +X/+0 until end of turn, where X is the mana value of that card.
-SVar:TrigChoose:DB$ ChooseCard | Defined$ TriggeredDefendingPlayer | Choices$ Card.nonLand+YouOwn | ChoiceZone$ Graveyard | RememberChosen$ True | SubAbility$ DBReturnCard
+SVar:TrigChoose:DB$ ChooseCard | Defined$ TriggeredDefendingPlayer | Choices$ Card.nonLand+YouOwn | Mandatory$ True | ChoiceZone$ Graveyard | RememberChosen$ True | SubAbility$ DBReturnCard
 SVar:DBReturnCard:DB$ ChangeZone | Defined$ Remembered | Origin$ Graveyard | Destination$ Hand | SubAbility$ DBPump
 SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ X | SubAbility$ DBCleanup2
 SVar:X:Remembered$CardManaCost

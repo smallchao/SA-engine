@@ -238,7 +238,7 @@ impl Game {
     /// - 许可施放：许可得是给这位牌手的，牌是不是他的都一样（实录：对手的勒格文放逐了我的肢解，我也能施放）
     /// - 别人的牌：只能靠许可施放，或 Shaman's Trance 当作自己坟场里的；逃脱、重走这类「从你的坟场」不算
     pub(crate) fn cast_permission_ok(&self, player: PlayerId, card: ObjectId, way: &Choices) -> bool {
-        if (matches!(way.alt, Some(AltCast::Permitted | AltCast::PermitCost)) || way.alt.is_some_and(|a| self.static_alt_off_zone(card, a))) && self.stx_select_way(player, card, way).is_none() {
+        if self.stx_way_alt(player, card, way).is_some() && self.stx_select_way(player, card, way).is_none() {
             return false;
         }
         // 备法：复制品归来源永久物的操控者施放（抢来的照样能用，722.3c）
@@ -257,10 +257,28 @@ impl Game {
         }
     }
 
-    /// 这是不是一条不限区的替代费用（`EffectZone$ All`），而牌此刻不在能照常施放的区：要靠许可才用得上，许可照许可施放那样认。
-    pub(crate) fn static_alt_off_zone(&self, card: ObjectId, alt: AltCast) -> bool {
-        let AltCast::Static(i) = alt else { return false };
-        self.cast_zone(card) != Zone::Hand && self.obj(card).def.statics.get(i).is_some_and(|s| matches!(s.def, StaticDef::AlternativeCost { any_zone: true, .. }))
+    /// 这张牌此刻不在能照常施放的地方（自己的手牌、命令区的指挥官）：别的区，或别人手里的（森氏三胞胎）。
+    pub(crate) fn off_zone(&self, card: ObjectId) -> bool {
+        self.cast_zone(card) != Zone::Hand || crate::track::casting_player(card).is_some_and(|p| p != self.obj(card).owner)
+    }
+
+    /// 牌自己让主人从放逐区照常施放：跃迁放逐后的之后回合（702.185）、历险结算后（715.3d）。
+    /// 不是许可类静态能力，但付哪种费用同样随施放者选：赫厉轧给的涌现、除灭那种「改付……」都能用。
+    pub(crate) fn own_exile_cast(&self, card: ObjectId, player: PlayerId) -> bool {
+        let o = self.obj(card);
+        o.zone == Zone::Exile && o.owner == player && (o.form.on_adventure || o.ext.warped_turn.is_some_and(|t| t < self.turn))
+    }
+
+    /// 这是不是一条不限区的替代费用（`EffectZone$ All`，或超载、呼魂这类关键字），而牌此刻不在能照常施放的地方：
+    /// 要靠许可才用得上，许可照许可施放那样认。许可点名只许用这种办法的（「可以用它的闪击从坟场施放」）另算。
+    pub(crate) fn alt_by_permit(&self, card: ObjectId, alt: AltCast) -> bool {
+        if !self.off_zone(card) {
+            return false;
+        }
+        match alt {
+            AltCast::Static(i) => self.obj(card).def.statics.get(i).is_some_and(|s| matches!(s.def, StaticDef::AlternativeCost { any_zone: true, .. })),
+            a => a.any_zone() && !self.stx_way_permitted(card, crate::card::statics::restrictions::PermitWay::Alt(a)),
+        }
     }
 
     /// 这张牌在这个区时能用的替代施放方式（不含只在施放窗口里给的）。
@@ -268,10 +286,12 @@ impl Game {
         // 命令区里的指挥官照手里的办法施放（903.8）：合变、冲锋、闪击、代价……这些替代费用都能用
         let zone = if zone == self.obj(card).zone { self.cast_zone(card) } else { zone };
         let mut out = Vec::new();
-        // 许可只让用某种办法从别的区施放（crate::statics）：按手里的办法找，再换到这个区
+        let castable = || self.own_exile_cast(card, self.caster_of(card)) || self.stx_permit_alts(card).contains(&AltCast::Permitted);
+        // 许可让从别的区施放（crate::statics），不管只许用某种办法的，还是照常施放的（那时付哪种费用随施放者选）：按手里的办法找，再换到这个区
         if zone != Zone::Hand {
             for a in self.alt_casts_from(card, Zone::Hand) {
-                if self.stx_way_permitted(card, crate::card::statics::restrictions::PermitWay::Alt(a)) && !out.contains(&a) {
+                let by_permit = || a.any_zone() && castable();
+                if (self.stx_way_permitted(card, crate::card::statics::restrictions::PermitWay::Alt(a)) || by_permit()) && !out.contains(&a) {
                     out.push(a);
                 }
             }
@@ -320,7 +340,7 @@ impl Game {
         for (i, s) in self.obj(card).def.statics.iter().enumerate() {
             if let StaticDef::AlternativeCost { zone: z, any_zone, .. } = &s.def {
                 // 「而不支付法术力费用」不限区：许可从别的区施放时照样能这样付（记忆叛离放逐的除灭、拒斥眩闪）
-                if *z == zone || (*any_zone && zone != Zone::Hand && self.stx_permit_alts(card).contains(&AltCast::Permitted)) {
+                if *z == zone || (*any_zone && zone != Zone::Hand && castable()) {
                     out.push(AltCast::Static(i));
                 }
             }
@@ -366,8 +386,9 @@ impl Game {
         // 许可让它从现在所在的区用这种办法施放（crate::statics）
         let here = self.obj(card).zone;
         // 不限区的替代费用（`EffectZone$ All`）：有许可从这里施放，就从这里付
-        if z != here && self.static_alt_off_zone(card, alt) {
-            return Some((here, cost));
+        if self.alt_by_permit(card, alt) {
+            let own = self.own_exile_cast(card, self.caster_of(card));
+            return Some((here, if own { cost } else { self.stx_plus_permit_extra(card, permit, cost) }));
         }
         // 命令区里的指挥官：「从手里」的替代费用就是从命令区付（还要另付指挥官税）
         if z == Zone::Hand && here == Zone::Command && self.cast_zone(card) == Zone::Hand {
@@ -422,14 +443,14 @@ impl Game {
             AltCast::Dash => (Zone::Hand, kw(|k| if let Keyword::Dash(c) = k { Some(c) } else { None })?),
             AltCast::Blitz => (Zone::Hand, kw(|k| if let Keyword::Blitz(c) = k { Some(c) } else { None })?),
             AltCast::Spectacle => {
-                let you = o.owner;
+                let you = self.caster_of(card);
                 if !self.opponents(you).iter().any(|p| self.kw.life_lost.get(p).copied().unwrap_or(0) > 0) {
                     return None;
                 }
                 (Zone::Hand, kw(|k| if let Keyword::Spectacle(c) = k { Some(c) } else { None })?)
             }
             AltCast::Surge => {
-                if self.kw.spells_cast.get(&o.owner).copied().unwrap_or(0) == 0 {
+                if self.kw.spells_cast.get(&self.caster_of(card)).copied().unwrap_or(0) == 0 {
                     return None;
                 }
                 (Zone::Hand, kw(|k| if let Keyword::Surge(c) = k { Some(c) } else { None })?)
@@ -788,6 +809,8 @@ impl Game {
         }
         // 许可「法术力值 ≥4 的咒语」按这次的 X 看（灾祸卜算师格拉布从牌库顶施放 X 咒语）
         let _x = (self.obj(card).def.mana_cost.x > 0).then(|| crate::faces::CastingX::enter(card, choices.x));
+        // 「若它指定……为目标，你可以如同它有闪现一般施放」按这次选的目标、X、付的附加费用判
+        let _try = crate::faces::CastingTry::enter(card, crate::faces::CastTry::With { targets: choices.targets.clone(), paid: self.kw_paid_bits_by(player, card, choices), x: choices.x });
         // 先宣告（crate::casting::announce）：宣告值写进局面后再算费用、目标数
         let kinds = self.spell_announce(player, card, choices);
         self.announce_ok(player, &kinds, &choices.announced, choices)?;
@@ -925,7 +948,9 @@ impl Game {
     /// 在施放时按这次的选择算（601.2b 先于 601.2c），不按手里那张牌（什么都还没付）算。目标数是定数的牌不用造视图。
     pub(crate) fn kicked_view(&self, card: ObjectId, choices: &Choices) -> std::borrow::Cow<'_, Game> {
         let o = self.obj(card);
-        let var_count = o.def.spell.as_ref().is_some_and(|s| s.slots.iter().any(|t| t.count.as_ref().is_some_and(|c| c.min.is_some() || c.max.is_some())));
+        // 选几个模式随付的费用变的（「若以联合施放，则改为选择两项」）、某个模式里目标数随它变的，也一样
+        let var_slots = |s: &Ability| s.slots.iter().any(|t| t.count.as_ref().is_some_and(|c| c.min.is_some() || c.max.is_some()));
+        let var_count = o.def.spell.as_ref().is_some_and(|s| var_slots(s) || s.modes.as_ref().is_some_and(|m| m.count.is_some() || m.choices.iter().any(var_slots)));
         if !var_count {
             return std::borrow::Cow::Borrowed(self);
         }
@@ -990,6 +1015,21 @@ impl Game {
         if n_opt > 1 {
             opt_sets.push((0..n_opt).collect());
         }
+        // 选几个模式随付没付这些费用变的：各种付法能选的都列上，到下面按每种付法筛
+        let paid_modes = def.spell.as_ref().and_then(|s| s.modes.as_ref()).filter(|m| m.count.is_some() && !x_modes);
+        if let Some(m) = paid_modes {
+            for &kicked in kick_opts {
+                for opt in &opt_sets {
+                    let kv = self.kicked_view(card, &Choices { kicked, optional_costs: opt.clone(), ..base.clone() });
+                    let (min, max) = kv.mode_bounds(m, card, player);
+                    for s in crate::card::effects::flow_rare::mode_sets(m, min, max) {
+                        if !mode_sets.contains(&s) && crate::casting::actions::pinned_modes().map_or(true, |p| p == s) {
+                            mode_sets.push(s);
+                        }
+                    }
+                }
+            }
+        }
         let n_add = def.ext.additional.len().max(1);
         let mut out = Vec::new();
         // 模式 × 增幅 × 可选费用 × 附加费用 × 关键字变体 × 宣告值层层相乘：每张牌最多试这么多种办法
@@ -1013,6 +1053,12 @@ impl Game {
                             // 付几次、许不许赠礼、付没付赌运也先于选目标定（601.2b）：目标数随它们变的在写好的局面上列
                             let kv = this.kicked_view(card, &first);
                             let this: &Game = &kv;
+                            if let Some(m) = paid_modes {
+                                let (min, max) = this.mode_bounds(m, card, player);
+                                if (modes.len() < min || modes.len() > max) && !(modes.len() == m.choices.len() && this.kw_modes_unbounded(card, &first)) {
+                                    continue;
+                                }
+                            }
                             // 请人协助的：当他全力协助来列（crate::keywords::assist）
                             let av = this.assist_view(&first);
                             let this: &Game = &av;
@@ -1189,7 +1235,7 @@ impl Game {
     }
 
     /// X 取 `x` 时，咒语的每个目标位是否至少有下限个合法目标（用于扫一眼跳过选不出目标的 X，如 `ValidTgts$ Creature.cmcEQX`）。
-    fn x_targets_possible(&self, ab: &crate::card::Ability, card: ObjectId, player: PlayerId, x: u32) -> bool {
+    pub(crate) fn x_targets_possible(&self, ab: &crate::card::Ability, card: ObjectId, player: PlayerId, x: u32) -> bool {
         ab.slots.iter().all(|slot| {
             let (min, _) = self.slot_bounds(slot, card, player, Some(x));
             if min == 0 {

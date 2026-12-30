@@ -371,7 +371,7 @@ impl Game {
     /// 开局抓完起手后开始调度；没人要问（没有牌手）返回 false。
     pub(crate) fn begin_mulligans(&mut self, opening_hand: usize) -> bool {
         // 关卡指定了起手的牌手不调度（opening_hand.rs）
-        let queue: Vec<PlayerId> = self.apnap_from(self.first_player).into_iter().filter(|&p| !self.has_fixed_opening_hand(p)).collect();
+        let queue: Vec<PlayerId> = self.apnap_from(self.first_player).into_iter().filter(|&p| !self.has_fixed_opening_hand(p) && !self.is_horde(p)).collect();
         self.mulligan = Some(MulliganState { queue, taken: BTreeMap::new(), opening_hand, declared: Vec::new() });
         self.ask_next_mulligan()
     }

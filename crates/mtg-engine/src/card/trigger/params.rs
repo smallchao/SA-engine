@@ -280,10 +280,11 @@ pub struct PlayedAlt {
     pub land: bool,
     pub spell: bool,
     pub player: Option<ValidExpr>,
+    /// 只认靠这个来源给的许可下的（MayPlaySource）：「如果你以此法施放咒语」不能管到照常施放的
+    pub via_permit: bool,
 }
 
 /// 读 `LandAbility…`／`Spell…`／`SpellAbility.MayPlaySource` 这类「被下出来」的起因；不是这类返回 None。
-/// 「靠来源给的许可」（MayPlaySource）不另查：这些替代管的牌本来就只能靠那份许可下。
 pub fn played_by(c: &str) -> Result<Option<Vec<PlayedAlt>>, Unsupported> {
     if !c.split(',').all(|a| a.trim().starts_with("LandAbility") || a.trim().starts_with("Spell")) || !c.contains("LandAbility") && !c.contains("MayPlaySource") && !c.contains("wasCast") {
         return Ok(None);
@@ -299,15 +300,17 @@ pub fn played_by(c: &str) -> Result<Option<Vec<PlayedAlt>>, Unsupported> {
             x => return Err(bad(format!("ValidCause {x}"))),
         };
         let mut player = None;
+        let mut via_permit = false;
         for t in rest.split(|ch| ch == '+' || ch == ' ') {
             match t {
-                "" | "wasCast" | "Permanent" | "MayPlaySource" | "CastSa" => {}
+                "" | "wasCast" | "Permanent" | "CastSa" => {}
+                "MayPlaySource" | "Spell.MayPlaySource" => via_permit = true,
                 "OppCtrl" | "Spell.OppCtrl" => player = Some(ValidExpr::parse("Opponent")?),
                 "YouCtrl" | "Spell.YouCtrl" => player = Some(ValidExpr::parse("You")?),
                 x => return Err(bad(format!("ValidCause {alt} 的 {x}"))),
             }
         }
-        out.push(PlayedAlt { land, spell, player });
+        out.push(PlayedAlt { land, spell, player, via_permit });
     }
     Ok(Some(out))
 }

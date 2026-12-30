@@ -131,7 +131,7 @@ impl Game {
             SpellWay::Buyback => choices.optional_costs.iter().any(|&i| i < self.buyback_costs(card).len()),
             SpellWay::Bargain => self.kw_paid_bits(card, choices) & crate::keywords::paid::BARGAIN != 0,
             SpellWay::FaceDown => choices.face_down,
-            SpellWay::Permit => matches!(choices.alt, Some(AltCast::Permitted | AltCast::PermitCost)),
+            SpellWay::Permit => self.stx_way_alt(player, card, choices).is_some(),
             SpellWay::Filter(v) => self.card_matches(v, card, s, ctl),
         }
     }
@@ -333,10 +333,17 @@ impl Game {
             .collect()
     }
 
+    /// 改起动费用的：场上的，加上来源自己带的「这个异能减费」（来源在坟场、手牌、放逐区里起动时；在场的已经算在前面）。
+    fn ability_cost_mods(&self, player: PlayerId, source: ObjectId, ctx: &TriggerCtx) -> Vec<(ObjectId, CostMod)> {
+        let o = self.obj(source);
+        let own = (o.zone != crate::state::Zone::Battlefield).then(|| (source, &*o.def));
+        self.cost_mods_in(own, own.map(|_| player), ctx)
+    }
+
     /// 起动费用的法术力整个改成 {0}（「付 {0} 而不付充能费用」）。
     pub(crate) fn ability_mana_free(&self, player: PlayerId, source: ObjectId, act: &Activated, choices: &Choices) -> bool {
         let ctx = self.activating_ctx(player, source, act, choices);
-        self.cost_mods_in(None, None, &ctx).into_iter().any(|(s, m)| m.free && m.ability.as_ref().is_some_and(|w| self.ability_way_ok(w, source, act)) && self.cost_mod_applies_in(&m, s, player, source, choices, &ctx))
+        self.ability_cost_mods(player, source, &ctx).into_iter().any(|(s, m)| m.free && m.ability.as_ref().is_some_and(|w| self.ability_way_ok(w, source, act)) && self.cost_mod_applies_in(&m, s, player, source, choices, &ctx))
     }
 
     /// 起动费用通用部分的增减，以及减费后至少还要付几点（`MinMana$`）。
@@ -344,7 +351,7 @@ impl Game {
         let mut delta = 0;
         let mut floor = 0;
         let ctx = self.activating_ctx(player, source, act, choices);
-        for (s, m) in self.cost_mods_in(None, None, &ctx) {
+        for (s, m) in self.ability_cost_mods(player, source, &ctx) {
             let Some(way) = &m.ability else { continue };
             if m.free || m.mana.is_some() || m.parts.is_some() || !self.ability_way_ok(way, source, act) || !self.cost_mod_applies_in(&m, s, player, source, choices, &ctx) {
                 continue;
@@ -366,7 +373,7 @@ impl Game {
     pub(crate) fn ability_extra_costs(&self, player: PlayerId, source: ObjectId, act: &mut Activated) {
         let base = act.cost.mana.clone();
         let ctx = self.activating_ctx(player, source, act, &Choices::default());
-        for (s, m) in self.cost_mods_in(None, None, &ctx) {
+        for (s, m) in self.ability_cost_mods(player, source, &ctx) {
             let Some(way) = &m.ability else { continue };
             if !m.raise || (m.mana.is_none() && m.parts.is_none()) || !self.ability_way_ok(way, source, act) {
                 continue;

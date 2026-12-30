@@ -57,7 +57,13 @@ impl Game {
                     }
                     _ => false,
                 };
-                if hit && r.condition.as_ref().map_or(true, |c| self.condition_at(c, src, ctl, o.kicked, o.x, &self.trx_query_ctx(q))) {
+                // 条件看数量的（「如果将造成 4 点或更多伤害」）这时还不知道数量：量小或量大时成立就先列上，
+                // 真套之前按当时的数量再查一次（trx_repl_guard）
+                let may_hold = |c: &crate::card::ability::Condition| {
+                    let ctx = self.trx_query_ctx(q);
+                    self.condition_at(c, src, ctl, o.kicked, o.x, &ctx) || self.condition_at(c, src, ctl, o.kicked, o.x, &TriggerCtx { amount: i32::MAX / 4, ..ctx })
+                };
+                if hit && r.condition.as_ref().map_or(true, may_hold) {
                     out.push((src, i, o.timestamp));
                 }
             }

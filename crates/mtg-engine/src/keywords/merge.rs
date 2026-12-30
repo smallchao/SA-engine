@@ -303,7 +303,7 @@ impl Game {
         }
         let (source, controller, ab) = self.kw.opening_pending.remove(0);
         let item = crate::state::StackItem { card: None, source, controller, ability: Some(std::sync::Arc::new(ab)), targets: vec![], x: 0, kicked: false, ctx: TriggerCtx::default(), optional: false };
-        self.resolving = Some(crate::state::Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        self.resolving = Some(crate::state::Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         self.progress = 0;
         self.node_confirmed = false;
         self.kw.opening_active = true;

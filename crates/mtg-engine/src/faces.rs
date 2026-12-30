@@ -279,8 +279,11 @@ impl Game {
             return if self.prepared_caster(card) == Some(player) { vec![Choices::default()] } else { vec![] };
         }
         let o = self.obj(card);
+        // 神授也是一种替代费用：有许可从别的区施放时照样能选，许可认不认按神授的样子（灵气）判
+        let bestow = Choices { bestow: true, ..Choices::default() };
+        let permit_bestow = o.card.extra.bestow.is_some() && self.stx_any_permit_for(card) && self.stx_select_way(player, card, &bestow).is_some();
         if o.owner != player && !self.trance_card(player, card) {
-            return vec![];
+            return if permit_bestow { vec![bestow] } else { vec![] };
         }
         let def = o.card.clone();
         fn way(f: impl FnOnce(&mut Choices)) -> Choices {
@@ -360,6 +363,9 @@ impl Game {
             }
             Zone::Exile if o.form.on_adventure => out.push(Choices::default()),
             _ => {}
+        }
+        if permit_bestow && !out.contains(&bestow) {
+            out.push(bestow);
         }
         // 地不能施放（305.9）
         out.retain(|w| !self.cast_def(card, w).types.has(CardType::Land));
@@ -1352,12 +1358,17 @@ impl Game {
 
     // ---------- 回合动作与状态动作 ----------
 
+    /// 换回合：各人施放了几个咒语的账结到「上一回合」，返回上一回合主动牌手施放了几个。
+    pub(crate) fn roll_day_night_counts(&mut self) -> u32 {
+        self.day_night.last_turn = std::mem::take(&mut self.day_night.this_turn);
+        std::mem::take(&mut self.day_night.spells_this_turn)
+    }
+
     /// 步骤开始时这一块的回合动作：重置步骤定昼夜（726.3a），行动前主阶段给章节加传说指示物（714.3b）。
     pub(crate) fn form_step_actions(&mut self, step: crate::state::Step) {
         match step {
             crate::state::Step::Untap => {
-                self.day_night.last_turn = std::mem::take(&mut self.day_night.this_turn);
-                let spells = std::mem::take(&mut self.day_night.spells_this_turn);
+                let spells = self.roll_day_night_counts();
                 match self.day_night.day {
                     Some(true) if spells == 0 && self.turn > 1 => self.set_day(false),
                     Some(false) if spells >= 2 => self.set_day(true),
@@ -1536,6 +1547,44 @@ fn lore() -> CounterKind {
 
 fn defense() -> CounterKind {
     CounterKind::Named("DEFENSE".into())
+}
+
+/// 正在考虑、还没放上堆叠的那次施放。
+#[derive(Clone, Debug)]
+pub(crate) enum CastTry {
+    /// 只问「有没有可能」（列哪些牌能施放）：看目标、X、付没付附加费用的要求都先当成能满足。
+    Listing,
+    /// 选法已经定了：照选的判。
+    With { targets: Vec<Vec<crate::Target>>, paid: u16, x: u32 },
+}
+
+thread_local! {
+    static CASTING_TRY: std::cell::RefCell<Option<(ObjectId, CastTry)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// 这张牌正在考虑的那次施放；已经在堆叠上的、没在施放的都是 None。
+pub(crate) fn casting_try(id: ObjectId) -> Option<CastTry> {
+    CASTING_TRY.with(|c| c.borrow().as_ref().filter(|(c, _)| *c == id).map(|(_, t)| t.clone()))
+}
+
+/// 「按这种选法施放这张牌」的作用域，离开时还原。
+pub(crate) struct CastingTry(Option<(ObjectId, CastTry)>);
+
+impl CastingTry {
+    pub(crate) fn enter(card: ObjectId, how: CastTry) -> CastingTry {
+        CastingTry(CASTING_TRY.with(|c| c.replace(Some((card, how)))))
+    }
+
+    /// 选法还没定的先按「有可能」看；已经在按某种选法校验的不动。
+    pub(crate) fn listing(card: ObjectId) -> Option<CastingTry> {
+        casting_try(card).is_none().then(|| CastingTry::enter(card, CastTry::Listing))
+    }
+}
+
+impl Drop for CastingTry {
+    fn drop(&mut self) {
+        CASTING_TRY.with(|c| *c.borrow_mut() = self.0.take());
+    }
 }
 
 thread_local! {

@@ -400,6 +400,10 @@ impl Game {
         }
         // 施放窗口开着时只能施放那张牌或让过（放弃）
         if self.kw.cast_window.is_some() {
+            // 军团翻出来的牌必须施放（crate::seat::horde）
+            if self.is_horde(player) && out.len() > 1 {
+                out.retain(|a| *a != Action::Pass);
+            }
             return out;
         }
         for (source, index) in self.activation_candidates_of(player, keep) {
@@ -554,7 +558,7 @@ impl Game {
         }
         // 这张牌自己的「你可以如同它有闪现一般施放」（带条件，在各区起作用）：施放另一面时看那一面自己的
         let own_flash = def.statics.iter().any(|st| {
-            st.anywhere && self.static_condition_ok(st, card) && matches!(&st.def, StaticDef::CastWithFlash { valid, caster } if valid.is_self_only() && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, player, Some(card))))
+            st.anywhere && self.static_condition_ok(st, card) && matches!(&st.def, StaticDef::CastWithFlash { valid, spell, caster } if valid.is_self_only() && self.flash_spell_fits(valid, spell.as_ref(), card, card, player) && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, player, Some(card))))
         });
         if own_flash {
             return true;
@@ -568,12 +572,19 @@ impl Game {
             return view.cast_timing_ok(player, card, way);
         }
         statics.iter().any(|(s, st)| match st {
-            StaticDef::CastWithFlash { valid, caster } => {
+            StaticDef::CastWithFlash { valid, spell, caster } => {
                 let ctl = self.obj(*s).controller;
-                self.card_matches(valid, card, *s, ctl) && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(*s)))
+                self.flash_spell_fits(valid, spell.as_ref(), card, *s, ctl) && caster.as_ref().map_or(true, |v| self.player_matches_from(v, player, ctl, Some(*s)))
             }
             _ => false,
         })
+    }
+
+    /// 「你可以如同有闪现一般施放」管不管得到这次施放：牌要合格，对目标、X、附加费用的要求也要满足。
+    /// 选法还没定（列能施放的牌）时那些要求先当成能满足，提交时照选的判。
+    fn flash_spell_fits(&self, valid: &crate::card::ValidExpr, spell: Option<&crate::card::ValidExpr>, card: ObjectId, source: ObjectId, you: PlayerId) -> bool {
+        let _try = crate::faces::CastingTry::listing(card);
+        self.card_matches(valid, card, source, you) && spell.map_or(true, |v| self.card_matches(v, card, source, you))
     }
 
     /// 按这种施放办法判禁止施放：施放分体牌的一半、历险、模态双面牌背面、面朝下……时，堆叠上的咒语只有那一面的特征
@@ -826,6 +837,8 @@ impl Game {
     }
 
     pub(crate) fn play_land(&mut self, player: PlayerId, card: ObjectId, back: bool) {
+        // 靠哪条许可下的要在用掉次数、换区之前看：进场那一刻「如果你以此法下地」就要认
+        let permit = self.stx_land_permit(player, card).map(|p| if p.source == card { card } else { self.effect_host(p.source) });
         // 靠有次数限制的许可从备牌／放逐区／牌库顶下地时（如愿望术），先消耗许可次数
         self.stx_note_land(player, card);
         self.player_mut(player).lands_played += 1;
@@ -834,8 +847,10 @@ impl Game {
         let face = if back && self.land_back_choosable(card) { crate::faces::EnterAs::Back } else { self.land_face(card) };
         // 换区替代「作为地下出的」（crate::triggers::params）
         self.trx.playing_land = Some(player);
+        self.trx.playing_permit = permit;
         let moved = self.move_object(card, Zone::Battlefield, MoveOpts { controller: Some(player), face, ..MoveOpts::default() });
         self.trx.playing_land = None;
+        self.trx.playing_permit = None;
         if let Some(id) = moved {
             self.trx.played_lands.push(id);
             self.emit(Event::LandPlayed { player, card: id });

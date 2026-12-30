@@ -666,7 +666,7 @@ impl Game {
                 }
             }
             Cnt::CreaturesAttacked(v) => {
-                let mut a: Vec<ObjectId> = self.track.attacks.iter().map(|(a, _)| *a).filter(|&a| self.obj(a).controller == you && self.card_matches(v, a, source, you)).collect();
+                let mut a: Vec<ObjectId> = self.track.attacks.iter().map(|(a, _)| *a).filter(|&a| self.card_matches(v, a, source, you)).collect();
                 a.sort();
                 a.dedup();
                 a.len() as i32
@@ -1175,7 +1175,8 @@ impl Game {
                 })
                 .sum(),
             CntQty::ExcessReceived => cards.iter().map(|id| self.cnt.excess.get(id).copied().unwrap_or(0)).sum(),
-            CntQty::BasePower =>cards.iter().map(|&id| self.obj(id).def.pt.map_or(0, |p| p.0)).sum(),
+            CntQty::BasePower => cards.iter().map(|&id| self.obj(id).def.pt.map_or(0, |p| p.0)).sum(),
+            CntQty::BaseToughness => cards.iter().map(|&id| self.obj(id).def.pt.map_or(0, |p| p.1)).sum(),
             CntQty::CommanderCasts => cards.iter().map(|&id| self.commander_root(id).and_then(|r| self.seat.tax.get(&r)).copied().unwrap_or(0) as i32).sum(),
             CntQty::IfAll { valid, then, els } => {
                 if !cards.is_empty() && cards.iter().all(|&id| self.card_matches(valid, id, source, you)) {

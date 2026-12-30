@@ -450,6 +450,14 @@ fn head_expr_base(head: &str, cx: Cx, depth: usize) -> Result<CountExpr, Unsuppo
         "TriggeredSpellAbility" if rest == "AmountManaProduced" => return Ok(CountExpr::Simple(Amount::TriggeredAmount)),
         // 宣告进攻触发里的进攻者数（触发上下文记了数量）
         "TriggerObjectsAttackers" if rest == "Amount" => return Ok(CountExpr::Simple(Amount::TriggeredAmount)),
+        // 触发它的那一批进攻者（「每当一个或数个树妖攻击」只有树妖），不是那位牌手受到的全部进攻者
+        "TriggeredAttackers" => {
+            let who = Who::Defined(Defined::Mem(MemRef::TriggerRemembered));
+            if let Some(r) = crate::card::filter::players_defined::count_where(&who, rest) {
+                return r;
+            }
+            return Ok(CountExpr::Of { who, qty: qty(rest)? });
+        }
         // 目标的操控者：落到目标位上；没有目标位可落时是整项目标的操控者
         "TargetedController" => {
             let who = match cx.own.or(cx.last) {
@@ -495,6 +503,7 @@ fn head_expr_base(head: &str, cx: Cx, depth: usize) -> Result<CountExpr, Unsuppo
         "TriggeredCardManaCost" => return Ok(CountExpr::Of { who: Who::Defined(Defined::TriggeredCard), qty: Qty::ManaValue }),
         "TriggeredManaCostGeneric" => return Ok(CountExpr::Of { who: Who::Defined(Defined::TriggeredCard), qty: Qty::GenericMana }),
         "CardBasePower" => return Ok(CountExpr::Of { who: Who::Defined(Defined::Itself), qty: Qty::Cnt(crate::card::count::history::CntQty::BasePower) }),
+        "CardBaseToughness" => return Ok(CountExpr::Of { who: Who::Defined(Defined::Itself), qty: Qty::Cnt(crate::card::count::history::CntQty::BaseToughness) }),
         _ => {}
     }
     if let Some(r) = rest.strip_prefix("ThisTurnCast_").and_then(crate::card::filter::players_defined::count_cast_this_turn) {

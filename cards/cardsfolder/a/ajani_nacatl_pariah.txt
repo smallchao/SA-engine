@@ -23,10 +23,10 @@ SVar:DBDmg:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target | NumD
 SVar:DBCleanup2:DB$ Cleanup | ClearRemembered$ True
 SVar:Y:Count$Valid Creature.YouCtrl
 A:AB$ RepeatEach | Cost$ SubCounter<4/LOYALTY> | Planeswalker$ True | RepeatPlayers$ Player.Opponent | RepeatSubAbility$ DBChooseArt | SpellDescription$ Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
-SVar:DBChooseArt:DB$ ChooseCard | Defined$ Remembered | Choices$ Artifact.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseCre
-SVar:DBChooseCre:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseEnc
-SVar:DBChooseEnc:DB$ ChooseCard | Defined$ Remembered | Choices$ Enchantment.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChoosePW
-SVar:DBChoosePW:DB$ ChooseCard | Defined$ Remembered | Choices$ Planeswalker.nonLand | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBSac
+SVar:DBChooseArt:DB$ ChooseCard | Defined$ Remembered | Choices$ Artifact.nonLand | Mandatory$ True | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseCre
+SVar:DBChooseCre:DB$ ChooseCard | Defined$ Remembered | Choices$ Creature.nonLand | Mandatory$ True | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChooseEnc
+SVar:DBChooseEnc:DB$ ChooseCard | Defined$ Remembered | Choices$ Enchantment.nonLand | Mandatory$ True | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBChoosePW
+SVar:DBChoosePW:DB$ ChooseCard | Defined$ Remembered | Choices$ Planeswalker.nonLand | Mandatory$ True | ControlledByPlayer$ Remembered | ImprintChosen$ True | SubAbility$ DBSac
 SVar:DBSac:DB$ SacrificeAll | ValidCards$ Permanent.nonLand+ControlledBy Player.IsRemembered+!IsImprinted | SubAbility$ DBClean
 SVar:DBClean:DB$ Cleanup | ClearImprinted$ True
 Oracle:[+2]: Put a +1/+1 counter on each Cat you control.\n[0]: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.\n[−4]: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.

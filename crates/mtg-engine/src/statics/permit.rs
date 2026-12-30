@@ -78,6 +78,7 @@ impl Game {
                 return;
             }
             if let Some(v) = ext.spell.as_ref().filter(|_| spell) {
+                let _try = crate::faces::CastingTry::listing(card);
                 // 费用里有 X 的：没在按某个 X 校验时（列哪些牌能施放）只要有一个 X 合格就算；真施放时按选的 X 判（check_cast_full）
                 let fits = if o.def.mana_cost.x > 0 && crate::faces::casting_x(card).is_none() {
                     [0, crate::casting::announce::X_MAX].into_iter().any(|x| {
@@ -175,13 +176,30 @@ impl Game {
 
     /// 按这种施放办法选许可：选了另一面（历险、模态双面牌背面……）时，许可认不认按那一面判（crate::faces 的 cast_view）。
     pub(crate) fn stx_select_way(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> Option<Permit> {
-        // 不限区的替代费用（除灭付 4 命）借许可从别的区施放：许可照「许可施放」挑
-        let alt = match choices.alt {
-            Some(a @ (AltCast::Permitted | AltCast::PermitCost)) => a,
-            Some(a) if self.static_alt_off_zone(card, a) => AltCast::Permitted,
-            _ => return None,
-        };
+        let alt = self.stx_way_alt(player, card, choices)?;
         self.cast_view(card, choices).stx_select(player, card, Some(alt), choices.permit)
+    }
+
+    /// 这样施放算哪种许可施放；不靠许可的返回 None。
+    /// 许可只管「能从那里施放」，付哪种费用照样由施放者选（601.2b）：不限区的替代费用（除灭付 4 命、超载、呼魂……）
+    /// 和神授借许可施放时，许可照「许可施放」挑。
+    pub(crate) fn stx_way_alt(&self, player: PlayerId, card: ObjectId, choices: &Choices) -> Option<AltCast> {
+        match choices.alt {
+            Some(a @ (AltCast::Permitted | AltCast::PermitCost)) => Some(a),
+            // 跃迁、历险放逐后主人本来就能施放，不用（也不耗）别的许可
+            Some(a) if self.alt_by_permit(card, a) && !self.own_exile_cast(card, player) => Some(AltCast::Permitted),
+            None if choices.bestow && self.off_zone(card) && !self.stx_way_permitted(card, crate::card::statics::restrictions::PermitWay::Bestow) => Some(AltCast::Permitted),
+            _ => None,
+        }
+    }
+
+    /// 许可写的「还须另付……」：选了别的替代费用也照样要付（118.9d）。
+    pub(crate) fn stx_plus_permit_extra(&self, card: ObjectId, permit: Option<ObjectId>, mut cost: Cost) -> Cost {
+        if let Some(extra) = self.stx_select(self.stx_caster(card), card, Some(AltCast::Permitted), permit).and_then(|p| p.extra) {
+            cost.mana = cost.mana.plus(&extra.mana);
+            cost.parts.extend(extra.parts);
+        }
+        cost
     }
 
     /// 这次施放靠的许可来自谁（效果对象算到它的来源上）；不是靠许可施放的返回 None。
@@ -288,8 +306,9 @@ impl Game {
     pub(crate) fn stx_adjust_mana(&self, player: PlayerId, card: ObjectId, choices: &Choices, mana: &mut ManaCost) {
         // 「少于三点的按三点付」
         self.stx_min_cost(card, choices.x, mana);
-        let permitted = matches!(choices.alt, Some(AltCast::Permitted | AltCast::PermitCost));
-        let selected = if permitted { self.stx_select(player, card, choices.alt, choices.permit) } else { None };
+        let way = self.stx_way_alt(player, card, choices);
+        let permitted = way.is_some();
+        let selected = way.and_then(|a| self.stx_select(player, card, Some(a), choices.permit));
         let via = selected.as_ref().map(|p| p.source);
         if selected.as_ref().is_some_and(|p| p.ext.snow_any) {
             mana.snow_any = true;
@@ -336,20 +355,24 @@ impl Game {
         }
     }
 
-    /// 靠许可从非手牌区下地成功（如愿望术从备牌下地）：记下用掉的有次数限制的许可（MayPlayLimit$）。
-    pub(crate) fn stx_note_land(&mut self, player: PlayerId, card: ObjectId) {
+    /// 从手以外的区下这张地靠的是哪条许可；从手里下的不靠许可。
+    pub(crate) fn stx_land_permit(&self, player: PlayerId, card: ObjectId) -> Option<Permit> {
         if self.obj(card).zone == Zone::Hand {
-            return;
+            return None;
         }
-        let p = if self.land_face(card) != crate::faces::EnterAs::Back {
+        if self.land_face(card) != crate::faces::EnterAs::Back {
             self.stx_permits(player, card, false).into_iter().find(|p| !p.ext.no_zone)
         } else {
             self.cast_view(card, &Choices { face: Some(0), ..Choices::default() })
                 .stx_permits(player, card, false)
                 .into_iter()
                 .find(|p| !p.ext.no_zone)
-        };
-        if let Some(p) = p.filter(|p| p.ext.limit.is_some()) {
+        }
+    }
+
+    /// 靠许可从非手牌区下地成功（如愿望术从备牌下地）：记下用掉的有次数限制的许可（MayPlayLimit$）。
+    pub(crate) fn stx_note_land(&mut self, player: PlayerId, card: ObjectId) {
+        if let Some(p) = self.stx_land_permit(player, card).filter(|p| p.ext.limit.is_some()) {
             let turn = self.turn;
             self.stx.permit_used.retain(|u| u.2 == turn);
             self.stx.permit_used.push((p.source, p.key, turn));

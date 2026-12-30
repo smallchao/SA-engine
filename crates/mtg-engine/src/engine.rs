@@ -93,7 +93,7 @@ impl Game {
         for p in 0..self.players.len() {
             let p = PlayerId(p as u8);
             // 先锋化身改起手张数
-            let n = self.opening_hand_of(p, opening_hand);
+            let n = if self.is_horde(p) { 0 } else { self.opening_hand_of(p, opening_hand) };
             self.shuffle_for_opening_hand(p, n);
             for _ in 0..n {
                 self.draw(p);
@@ -194,6 +194,8 @@ impl Game {
             && self.pending_triggers.is_empty()
             && self.placing.is_none()
             && self.game_over.is_none()
+            // 军团对局：交出去的优先权要引擎接着替它让过（crate::seat::horde）
+            && self.seat.horde.is_none()
             && self.priority.is_some()
             && self.pending() == (Decision::Priority { player })
             && (self.passes as usize + 1) < self.alive().len()
@@ -217,7 +219,10 @@ impl Game {
         self.knowledge_on_answer(&pending);
         match (pending, action) {
             (Decision::Priority { .. }, action) if self.kw.cast_window.is_some() => match action {
-                Action::Pass => self.decline_cast_window(),
+                Action::Pass => match self.horde_must_cast(player) {
+                    Some(Action::Cast { card, choices }) => self.cast(player, card, choices)?,
+                    _ => self.decline_cast_window(),
+                },
                 Action::Cast { card, choices } => self.cast(player, card, choices)?,
                 other => return Err(EngineError::Illegal(format!("施放窗口里只能施放那张牌或让过，不能 {other:?}"))),
             },
@@ -344,6 +349,8 @@ impl Game {
             if self.flow3_game_switch() {
                 continue;
             }
+            // 军团受到的伤害换成磨牌（crate::seat::horde）
+            self.horde_settle();
             // 同时发生的一批伤害、换区、弃牌，发一个「一批」事件（「一个或数个……时」的触发）
             {
                 let _t = mtg_meter::span("推进·发一批事件");
@@ -420,6 +427,9 @@ impl Game {
                 if !self.pending_triggers.is_empty() {
                     continue;
                 }
+                if self.horde_priority() {
+                    continue;
+                }
                 self.settled = true;
                 return;
             }
@@ -428,7 +438,7 @@ impl Game {
         panic!("引擎推进十万步还没停下来");
     }
 
-    fn pass_priority(&mut self, player: PlayerId) {
+    pub(crate) fn pass_priority(&mut self, player: PlayerId) {
         self.passes += 1;
         if self.passes as usize >= self.alive().len() {
             // 全员连续让过：堆叠空就进下一步，否则结算顶上那个，结算完优先权回到主动牌手（117.4）
@@ -533,12 +543,17 @@ impl Game {
         let active = self.active;
         // 「跳过你的抓牌步骤」一类（614.1b）；「跳过你的下一个……」（效果长尾）
         if self.tail_take_skip(step, active) || self.step_skipped(step, active) || self.step_replaced(step, active) {
+            if step == Step::Untap && !self.fx_in_extra_phase() {
+                self.turn_began_without_untap();
+            }
             return;
         }
         self.form_step_actions(step);
         self.flow3_step_actions(step);
         // 魔王启动阴谋（crate::seat::scheme）
         self.scheme_step_actions(step);
+        // 军团翻牌（crate::seat::horde）
+        self.horde_step_actions(step);
         // 游乐设施拜访（crate::seat::attraction）
         self.attraction_step_actions(step);
         // 奇械维持步骤推进曲柄（crate::seat::contraption）
@@ -560,6 +575,10 @@ impl Game {
             Step::Draw => {
                 // 双人对局先手第一回合不抓（103.8a）；双头巨人是先手的整队（103.8b）
                 for p in self.turn_team() {
+                    // 军团不抓牌
+                    if self.is_horde(p) {
+                        continue;
+                    }
                     // 抓牌步骤这一张也是「抓牌」事件：先套「一次抓几张」的替代（量子设谜者改成抓两张，
                     // 那两张各自走 draw() 照样能挖掘）；没被改掉才问挖掘、照常抓（同 Pipeline::draw_cards）
                     if !self.skips_first_draw(p) && self.trx_draw_cards(p, 1) == 1 && !self.dredge_prompt(p) {

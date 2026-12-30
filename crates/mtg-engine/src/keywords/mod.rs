@@ -287,8 +287,6 @@ pub struct KwState {
     pub assist_pay: Option<(PlayerId, crate::mana::ManaCost, crate::casting::costs::Payment)>,
     /// 正在做的特殊动作的 X（延缓 X）
     pub special_x: u32,
-    /// 最近一次「结算中途付 {X}」选的 X（结算中施放的咒语带上它）
-    pub last_gate_x: u32,
     /// 忍术：付费时移回手上的那个进攻生物原本在攻击的对象，按忍者的牌记（702.49c）
     pub ninja_defender: BTreeMap<ObjectId, crate::state::Target>,
     /// 费用、法术力这一块的状态（crate::casting::variable_costs）

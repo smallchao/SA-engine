@@ -2,6 +2,7 @@ Name:Provoke
 ManaCost:1 G
 Types:Instant
 A:SP$ Untap | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | SubAbility$ DBMustBlock | SpellDescription$ Untap target creature you don't control. That creature blocks this turn if able.
-SVar:DBMustBlock:DB$ MustBlock | Defined$ Targeted | SubAbility$ DBDraw
+SVar:DBMustBlock:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STMustBlock | ExileOnMoved$ Battlefield | SubAbility$ DBDraw
+SVar:STMustBlock:Mode$ MustBlock | ValidCreature$ Card.IsRemembered | Description$ This creature blocks this turn if able.
 SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
 Oracle:Untap target creature you don't control. That creature blocks this turn if able.\nDraw a card.

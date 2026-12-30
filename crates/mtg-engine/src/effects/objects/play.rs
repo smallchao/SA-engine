@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use crate::card::script::Params;
-use crate::card::{Amount, CardType, Cost, Defined, Unsupported, ValidExpr, Who};
+use crate::card::{Amount, CardType, Cost, CostPart, Defined, Unsupported, ValidExpr, Who};
 use crate::decision::{Action, Decision, EngineError, Opt, Purpose};
 use crate::events::Event;
 use crate::ids::{ObjectId, PlayerId};
@@ -21,7 +21,8 @@ pub enum PlayFrom {
     /// 点名或目标
     Who(Who),
     /// 这些区里符合条件的牌
-    Zone { valid: ValidExpr, zones: Vec<Zone> },
+    /// `any_hand`：写明了手牌是谁的；没写时只算施放者自己的。
+    Zone { valid: ValidExpr, zones: Vec<Zone>, any_hand: bool },
     /// 来源最近说出的牌名造出的复制品（707.12；牌已随说出牌名那一步读进衍生物表）
     ChosenName,
     /// 游戏外随机抽 `num` 张牌造出的复制品（`AnySupportedCard$ | RandomCopied$`，effects/card_pool.rs）
@@ -97,7 +98,7 @@ impl Play {
     /// 搜寻者可以（不是必须）施放自己牌库里「搜寻途中可以施放」的牌，照付费用、不看时机。
     pub(crate) fn while_searching(searcher: PlayerId) -> Play {
         Play {
-            from: PlayFrom::Zone { valid: ValidExpr { alts: vec![] }, zones: vec![Zone::Library] },
+            from: PlayFrom::Zone { valid: ValidExpr { alts: vec![] }, zones: vec![Zone::Library], any_hand: false },
             spell: None,
             free: false,
             amount: None,
@@ -172,7 +173,9 @@ pub(super) fn compile(p: &mut Params, svars: &BTreeMap<String, String>, own_slot
                     })
                     .collect::<Result<Vec<_>, _>>()?,
             };
-            PlayFrom::Zone { valid: ValidExpr::parse(&v)?, zones }
+            // 「你可以从你手上施放……」：没写归属时只算施放者自己的手牌；点名了归属的照写的
+            let any_hand = ["Own", "Ctrl", "OwnedBy", "ControlledBy", "IsRemembered"].iter().any(|w| v.contains(w));
+            PlayFrom::Zone { valid: ValidExpr::parse(&v)?, zones, any_hand }
         }
         // 没点名也没目标：施放这张牌自己（「你可以从坟场施放本牌」）
         None => PlayFrom::Who(super::who(p, own_slot, last_slot, Some(Defined::Itself), "Play")?),
@@ -349,12 +352,14 @@ impl Game {
                 cs
             }
             PlayFrom::Who(w) => self.who_objects(w, item),
-            PlayFrom::Zone { zones, .. } => {
+            PlayFrom::Zone { zones, any_hand, .. } => {
                 let mut cs = self.cards_in_zones(zones);
                 // 游戏外（召现的牌，只能施放它们的复制品）
                 if pl.copy && zones.contains(&Zone::Gone) {
                     cs.extend(self.objects.iter().filter(|o| o.zone == Zone::Gone).map(|o| o.id));
                 }
+                let hand_of = pl.caster.as_ref().and_then(|w| self.first_player(w, item)).unwrap_or(you);
+                cs.retain(|&c| *any_hand || self.obj(c).zone != Zone::Hand || self.obj(c).owner == hand_of);
                 cs.into_iter().filter(|&c| self.play_face(pl, c, item.source, you).is_some()).collect()
             }
             PlayFrom::ChosenName => {
@@ -643,11 +648,40 @@ impl Game {
             }
             let modes = self.fx.scratch.modes.clone().unwrap_or_default();
             let ab = self.spell_ability(&def, &modes).unwrap_or_default();
+            // 付费：有要付的就问施放者付不付（付不起就不施放）
+            let cost = self.play_cost(pl, you, card, &def, &modes, &face_choices);
+            // 费用里要宣告的 X：主费用带 X 的（付它的法术力费用施放），和附加费用里的「付 X 点生命」「弃 X 张牌」（毒雨倾盆，
+            // 「不支付法术力费用」时照样由施放者选）。法术力费用里有 {X}、这次又不付它的，X 只能是 0（107.3b）
+            let has_x = crate::casting::variable_costs::announces_x(&cost) && (cost.mana.x > 0 || def.mana_cost.x == 0);
+            let payer = Who::Defined(Defined::You);
+            // 这笔费用是这个咒语的（601.2h）：来源是要施放的牌，不是让你施放它的那张。
+            // 付的「牺牲了谁」才记在它自己名下（燔祭读 Sacrificed$CardManaCost），问句和战报也写它的名字；
+            // 数量按目标算的（搜集证据 X，X 是目标的总法术力值）读它自己的目标
+            let cast_item = |g: &Game| StackItem { source: card, controller: you, x: 0, ctx: TriggerCtx::for_cost(&g.fx.scratch.targets, None), ..item.clone() };
+            // 先宣告 X 再选目标（601.2b、601.2c）：目标数、能指谁都可能随 X 变（火风暴「X 个目标」）
+            if has_x && self.fx.scratch.paid.is_none() {
+                if self.kw.gate.is_none() {
+                    self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
+                }
+                self.kw.gate_spell = Some(card);
+                let limit = def.spell.as_ref().and_then(|s| self.x_limits(s, card, you).0);
+                let it = cast_item(self);
+                let fits = |g: &Game, x: u32| limit.map_or(true, |m| x <= m) && g.x_targets_possible(&ab, card, you, x);
+                match self.gate_pick_x(&cost, &payer, None, &it, &mut answer, &fits)? {
+                    Some(crate::casting::costs::GateStep::Ask(d)) => return Ok(NodeResult::Need(d)),
+                    Some(crate::casting::costs::GateStep::Done(_)) => {
+                        self.next_play_card();
+                        continue;
+                    }
+                    None => {}
+                }
+            }
+            let cast_x = if has_x { self.fx.scratch.paid.or(self.kw.gate.as_ref().map(|r| r.x)) } else { None };
             // 目标
             while self.fx.scratch.targets.len() < ab.slots.len() {
                 let slot = &ab.slots[self.fx.scratch.targets.len()];
-                let options = self.legal_targets_after(&ab, self.fx.scratch.targets.len(), card, you, None, &self.fx.scratch.targets);
-                let (min, max) = self.slot_bounds(slot, card, you, None);
+                let options = self.legal_targets_after(&ab, self.fx.scratch.targets.len(), card, you, cast_x, &self.fx.scratch.targets);
+                let (min, max) = self.slot_bounds(slot, card, you, cast_x);
                 let max = max.min(options.len());
                 if options.len() < min {
                     break;
@@ -661,27 +695,24 @@ impl Game {
                         targets
                     }
                     Some(a) => return Err(EngineError::Illegal(format!("要选目标，不能 {a:?}"))),
+                    // X＝0 的「X 个目标」：没有要选的
+                    None if max == 0 && cast_x.is_some() => Vec::new(),
                     None if options.len() == min && min == max => options,
                     None => return Ok(NodeResult::Need(Decision::PickTargets { player: you, source: Some(card), purpose: Purpose::CastTargets, options, min, max })),
                 };
                 self.fx.scratch.targets.push(pick);
             }
             if self.fx.scratch.targets.len() == ab.slots.len() {
-                // 付费：有要付的就问施放者付不付（付不起就不施放）
-                let (cost, x) = self.play_cost(pl, you, card, &def, &modes, &face_choices);
-                let has_x = cost.mana.x > 0;
-                let mut spell_x = self.fx.scratch.paid.unwrap_or(0);
-                // 这笔费用是这个咒语的（601.2h）：来源是要施放的牌，不是让你施放它的那张。
-                // 付的「牺牲了谁」才记在它自己名下（燔祭读 Sacrificed$CardManaCost），问句和战报也写它的名字
-                let cast_item = StackItem { source: card, controller: you, ..item.clone() };
+                let spell_x = cast_x.unwrap_or(0);
+                let cast_item = StackItem { x: spell_x, ..cast_item(self) };
                 if self.fx.scratch.paid.is_none() && (!cost.mana.is_free() || !cost.parts.is_empty()) {
-                    // 付费的是施放者：先把闸门的付费者定成他，run_gate 接着跑；费用里有 X 的由他选 X
+                    // 付费的是施放者：先把闸门的付费者定成他，run_gate 接着跑（要选 X 的上面已经开好、选好了）
                     if self.kw.gate.is_none() {
-                        self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x, paid: false, x_chosen: false, partial: vec![], delve: None });
+                        self.kw.gate = Some(crate::keywords::GateRun { payers: vec![you], idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
                     }
                     self.track.last_paid.clear();
                     self.kw.gate_spell = Some(card);
-                    let step = if has_x { self.run_gate_x(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? } else { self.run_gate(&cost, &Who::Defined(Defined::You), None, &cast_item, answer.take())? };
+                    let step = self.run_gate(&cost, &payer, None, &cast_item, answer.take())?;
                     if matches!(step, crate::casting::costs::GateStep::Done(_)) {
                         self.kw.gate_spell = None;
                     }
@@ -693,9 +724,6 @@ impl Game {
                         }
                         crate::casting::costs::GateStep::Done(true) => {
                             self.fx.scratch.paid_mana.extend(std::mem::take(&mut self.track.last_paid));
-                            if has_x {
-                                spell_x = self.kw.last_gate_x;
-                            }
                         }
                     }
                 }
@@ -802,19 +830,30 @@ impl Game {
         Ok(NodeResult::Done)
     }
 
-    /// 这样施放这张牌要付的费用，以及费用里 X 的值（「按它的法术力值付生命」）。
-    fn play_cost(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef, modes: &[usize], face: &crate::decision::Choices) -> (Cost, u32) {
+    /// 这样施放这张牌要付的费用。
+    fn play_cost(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef, modes: &[usize], face: &crate::decision::Choices) -> Cost {
         // X 留着，付费时由施放者选
         let mut cost = self.play_total(pl, you, card, def, modes, face, 0);
-        cost.mana.x = self.play_base(pl, def).mana.x;
-        (cost, def.mana_cost.mana_value())
+        cost.mana.x = self.play_base(pl, you, card, def).mana.x;
+        cost
     }
 
     /// 这样施放的主费用（还没加附加费用、没套加减费）。
-    fn play_base(&self, pl: &Play, def: &crate::card::CardDef) -> Cost {
+    fn play_base(&self, pl: &Play, you: PlayerId, card: ObjectId, def: &crate::card::CardDef) -> Cost {
         match (&pl.alt_cost, pl.free) {
             (_, true) => Cost::default(),
-            (Some(PlayCost::Fixed(c)), _) => c.clone(),
+            // 替代费用里的 X 是这张牌的法术力值（「按它的法术力值付生命」），在这里落成具体数量；附加费用里的 X 是另一回事，由施放者选
+            (Some(PlayCost::Fixed(c)), _) => {
+                let mv = def.mana_cost.mana_value();
+                let mut out = Cost { parts: vec![], ..c.clone() };
+                for p in &c.parts {
+                    match p {
+                        CostPart::Scaled { n: Some(Amount::X), .. } => out.parts.extend(self.concrete_cost(&Cost { parts: vec![p.clone()], ..Cost::default() }, card, you, mv, &TriggerCtx::default()).parts),
+                        _ => out.parts.push(p.clone()),
+                    }
+                }
+                out
+            }
             (Some(PlayCost::Suspend), _) => def
                 .keywords
                 .iter()
@@ -832,7 +871,7 @@ impl Game {
         if let std::borrow::Cow::Owned(view) = self.cast_view(card, way) {
             return view.play_total(pl, you, card, def, modes, way, x);
         }
-        let mut cost = self.play_base(pl, def);
+        let mut cost = self.play_base(pl, you, card, def);
         let has_x = cost.mana.x > 0;
         if has_x {
             cost.mana = cost.mana.with_x(x);
@@ -885,6 +924,11 @@ impl Game {
         cost
     }
 
+    /// 正在为结算中施放的哪张牌付费（选 X、付附加费用）：AI 按「这张咒语 X 取几最好」来答。
+    pub fn paying_to_cast(&self) -> Option<ObjectId> {
+        self.kw.gate_spell.filter(|_| self.kw.gate.is_some())
+    }
+
     fn next_play_card(&mut self) {
         let s = &mut self.fx.scratch;
         if !s.objects.is_empty() {
@@ -900,6 +944,9 @@ impl Game {
         s.opt_paid.clear();
         s.times = 0;
         s.times_done = false;
+        // 选了 X 却没施放成的，闸门别留给下一张
+        self.kw.gate = None;
+        self.kw.gate_spell = None;
     }
 
     /// 放上堆叠（费用已经付过）。算作施放了一个咒语：计入本回合施放数、触发「每当你施放」。

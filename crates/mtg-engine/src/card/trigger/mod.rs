@@ -146,6 +146,13 @@ impl TriggerDef {
                 },
             },
         };
+        // 「这张牌进坟场时」明写了在坟场触发、来路又含战场的：离场那次要回头看（603.10a），和没写一样推断
+        if p.peek("TriggerZones") == Some("Graveyard")
+            && matches!(&mode, TriggerMode::ChangesZone { origin, destination: Some(d), valid: Some(v), .. }
+                if d.as_slice() == [Zone::Graveyard] && origin.as_ref().map_or(true, |o| o.contains(&Zone::Battlefield)) && crate::card::keyword::additions::valid_is_self(v))
+        {
+            p.take("TriggerZones");
+        }
         let zones = match p.take("TriggerZones") {
             // 筛选是「这张牌自己」就按下面几条推断，附带条件的也算（`Card.Self+kicked`：茂生孽菌体增幅后的施放触发）
             // 「当你弃掉这张牌时」：弃掉之后它在坟场里触发

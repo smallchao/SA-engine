@@ -33,7 +33,7 @@ impl Game {
         self.mutate_fallback(&mut item);
         // 复核目标时，筛选里的数值（「法术力值不大于弃掉那张的」TriggerRemembered$、X）按这一项的现场取，
         // 跟放上堆叠时一样（crate::filter::props::filter_frame 认正在结算的那一项）
-        let outer = self.resolving.replace(Resolving { item: item.clone(), next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        let outer = self.resolving.replace(Resolving { item: item.clone(), next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         // 取目标的，目标全都不合法就不结算（608.2b）
         if let Some(ab) = &item.ability {
             // 「就算目标不合法也照样结算」的不算（CantFizzle$）
@@ -61,7 +61,7 @@ impl Game {
                 .collect()
         });
         drop(outer);
-        self.resolving = Some(Resolving { item, next: 0, optional_answered: false, lki_targets, intervening: None });
+        self.resolving = Some(Resolving { item, next: 0, optional_answered: false, lki_targets, intervening: None, gate_held: None });
         self.fix_intervening_if();
         self.begin_resolution();
         self.progress = 0;
@@ -107,6 +107,9 @@ impl Game {
 
     /// 节点的条件成立吗：其中插入式「如果」那一段用开始结算时记下的结果。
     fn node_condition_holds(&self, c: &Condition, item: &StackItem) -> bool {
+        if self.resolving.as_ref().is_some_and(|r| r.gate_held.as_ref().is_some_and(|(held, until)| r.next < *until && held == c)) {
+            return true;
+        }
         match self.resolving.as_ref().and_then(|r| r.intervening.as_ref()) {
             Some((fixed, holds)) if c == fixed => *holds,
             Some(_) => match c {
@@ -198,6 +201,11 @@ impl Game {
             if node.condition.as_ref().is_some_and(|c| !self.node_condition_holds(c, &item)) {
                 step(self, false);
                 continue;
+            }
+            if let (Some(c), crate::card::Effect::Keyword(crate::card::keyword::additions::KwEffect::Gate(g))) = (&node.condition, &node.effect) {
+                if let crate::card::keyword::additions::GateKind::Branch { main, .. } = g.kind {
+                    self.resolving.as_mut().unwrap().gate_held = Some((c.clone(), next + 1 + main));
+                }
             }
             // 「你可以时空行走」（塔迪斯）：不是时空竞逐的对局走不了，不用问
             if node.optional && !self.is_planechase() && matches!(&node.effect, crate::card::Effect::Seat(e) if matches!(**e, crate::card::seat::SeatEffect::Planeswalk)) {

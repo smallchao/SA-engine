@@ -328,7 +328,8 @@ impl Game {
                         None => return Ok(NodeResult::Done),
                     }
                 } else if let Some((valid, zone)) = choose {
-                    let options = self.copy_candidates(valid, *zone, src, you);
+                    // 进场时选复制谁：正在进场的它自己还不在战场上（614.12）
+                    let options: Vec<ObjectId> = self.copy_candidates(valid, *zone, src, you).into_iter().filter(|c| !self.tail.entering_now.contains(c) && !self.tail.entry_peers.contains(c)).collect();
                     match answer {
                         Some(Action::PickCards { cards }) => match cards.first() {
                             Some(&c) => c,

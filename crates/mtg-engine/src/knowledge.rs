@@ -118,7 +118,10 @@ impl Game {
             Zone::Command => o.owner == viewer,
             // 预示面朝下放逐：主人随时可以看自己预示的牌（702.143）。以前从手里放逐过去知识没跟上，主人自己也只看到牌背
             // 「面朝下放逐，你可以随时看」（WithMayLook$）：登记过可以看的人，不管当时是谁翻的
-            Zone::Exile => (o.ext.foretold_turn.is_some() && o.owner == viewer) || self.tail_exile_hidden(id, viewer) == Some(true),
+            // 许可他使用这张牌的（疯帽小丑「你可以使用那些牌」管到魔异盒面朝下放逐的）：看不到就用不了，一并看得到
+            Zone::Exile => {
+                (o.ext.foretold_turn.is_some() && o.owner == viewer) || self.tail_exile_hidden(id, viewer) == Some(true) || [true, false].into_iter().any(|spell| !self.stx_permits(viewer, id, spell).is_empty())
+            }
             _ => false,
         };
         own || self.knowledge.mask(id) & bit(viewer) != 0

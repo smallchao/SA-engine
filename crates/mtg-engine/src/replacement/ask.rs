@@ -58,7 +58,7 @@ impl Game {
             self.trx.active_repl = Some((d.source, index));
         }
         let item = StackItem { card: None, source: d.source, controller: d.controller, ability: Some(d.ability), targets: vec![], x: self.obj(d.source).x, kicked: self.obj(d.source).kicked, ctx: d.ctx, optional: d.optional };
-        self.resolving = Some(Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        self.resolving = Some(Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         self.progress = 0;
         self.node_confirmed = false;
         true

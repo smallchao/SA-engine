@@ -309,7 +309,7 @@ impl Game {
                     }
                 }
             }
-            Event::Damage { source, target: Target::Player(p), amount, combat: true } => {
+            Event::Damage { source, target: Target::Player(p), amount, combat: true } if !self.is_horde(*p) => {
                 if let Some(r) = self.commander_root(*source) {
                     *self.seat.commander_damage.entry((r, *p)).or_insert(0) += amount;
                 }

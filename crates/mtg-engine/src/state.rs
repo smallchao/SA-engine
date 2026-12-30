@@ -376,6 +376,9 @@ pub struct Resolving {
     /// 触发的插入式「如果」在开始结算时的结果（603.4）：只查这一次，后面各步沿用，
     /// 不因这次结算自己的前几步（付费移掉了最后一个指示物）改口。
     pub intervening: Option<(crate::card::ability::Condition, bool)>,
+    /// 付费闸门放行时成立的条件，和它管到第几个节点（不含）：「若其上有四个或更多指示物，你可以移去它们，若如此作便转化」
+    /// 条件问在付费之前，付掉了指示物之后的那几步不再重查。
+    pub gate_held: Option<(crate::card::ability::Condition, usize)>,
 }
 
 /// 正在放上堆叠、等人选目标的触发。

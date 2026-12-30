@@ -63,7 +63,8 @@ impl Game {
         let o = self.obj(id);
         let in_combat = |f: &dyn Fn(&crate::state::Combat) -> bool| self.combat.as_ref().is_some_and(f);
         match f {
-            FProp::InZone(z) => self.last_zone(id) == *z,
+            // 正在施放、还没放上堆叠的那张照咒语看：「反咒语保护」列目标时就得挡住它
+            FProp::InZone(z) => self.last_zone(id) == *z || (*z == Zone::Stack && crate::track::casting_player(id).is_some()),
             // 问的是这张实体牌此刻在哪：点名的是换区前的旧对象（记住的目标）时顺着换区链看现在那个
             FProp::InRealZone(z) => self.obj(self.latest(id)).zone == *z,
             FProp::Stat { stat, cmp, rhs } => {
@@ -114,7 +115,11 @@ impl Game {
                     || self.attached_things(id).any(|a| self.is_equipment_obj(a) || (self.is_aura_obj(a) && self.obj(a).controller == o.controller))
             }
             FProp::AttachedToSource => self.attached_or_was(id, source),
-            FProp::AttachedTo(v) => self.attached_to_or_was(id).is_some_and(|t| self.card_matches_x(v, t, source, you, x)),
+            // 结附在牌手身上的（诅咒）看那位牌手：「结附于该牌手的诅咒数量」
+            FProp::AttachedTo(v) => match self.seat.curses.get(&id) {
+                Some(&p) => self.player_matches_from(v, p, you, Some(source)),
+                None => self.attached_to_or_was(id).is_some_and(|t| self.card_matches_x(v, t, source, you, x)),
+            },
             FProp::EnteredThisTurn(z) => self.entered_this_turn(id) && z.map_or(true, |z| self.last_zone(id) == z),
             FProp::EnteredFrom(z) => self.entered_this_turn(id) && self.track.came_from.get(&id) == Some(z),
             FProp::WasCast { from, by_you, whose } => match self.cast_info(id) {

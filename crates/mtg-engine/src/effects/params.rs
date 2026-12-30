@@ -1624,10 +1624,10 @@ impl Game {
                 for p in players {
                     let hand = self.player(p).hand.clone();
                     self.emit(Event::Revealed { player: p, cards: hand.clone() });
-                    for c in hand {
-                        if self.card_matches(v, c, src, item.controller) {
-                            self.discard_card(p, c);
-                        }
+                    let mut hit: Vec<ObjectId> = hand.into_iter().filter(|&c| self.card_matches(v, c, src, item.controller)).collect();
+                    self.flt_same_name_only(v, &mut hit);
+                    for c in hit {
+                        self.discard_card(p, c);
                     }
                 }
             }

@@ -238,7 +238,7 @@ impl Game {
     /// 同上，堆叠项由调用处给（起动时宣告的 X……）。
     pub(crate) fn exec_asking_item(&mut self, item: StackItem) -> bool {
         let source = item.source;
-        let outer = self.resolving.replace(Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None });
+        let outer = self.resolving.replace(Resolving { item, next: 0, optional_answered: false, lki_targets: None, intervening: None, gate_held: None });
         let saved = (self.progress, self.node_confirmed, self.priority, self.awaiting.take(), self.kw.repl_order.take(), self.kw.opening_active, self.kw.gate.take());
         self.progress = 0;
         self.node_confirmed = false;

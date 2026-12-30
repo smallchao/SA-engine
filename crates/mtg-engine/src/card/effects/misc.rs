@@ -600,7 +600,8 @@ pub fn zone_wants(api: &str, p: &Params, own: Option<&TargetSlot>) -> bool {
     // 交给这里的 all_players（致命掩盖「从对手的坟场放逐一张」、Drake Familiar「移回战场上一个结界」原来只能找自己的）
     // 放进牌库的也不收：老写法的搜寻不认牌库底、先洗再放顶（Vampiric Tutor 放顶后又洗、放牌库底的放成了顶）；
     // 手牌来的也不收：老写法不看 Mandatory$，没写就是「你可以」（Sneak Attack 原来被逼着放）
-    origin != "Library" || p.peek("Destination") == Some("Library") || p.peek("Transformed").is_some() || p.peek("GainControl").is_some()
+    // 「搜寻一张牌」不限条件的必须找到（701.19b，Mandatory$）：老写法一律当成可以找不到
+    origin != "Library" || p.peek("Mandatory").is_some() || p.peek("Destination") == Some("Library") || p.peek("Transformed").is_some() || p.peek("GainControl").is_some()
 }
 
 pub fn parse_zone(s: &str) -> Result<Zone, Unsupported> {
@@ -973,8 +974,8 @@ pub fn prepare(api: &str, p: &mut Params) -> Result<Prep, Unsupported> {
         prep.relate = Some(Relate::SharesType(types));
     }
     // 「另一个目标」：从筛选里拿掉，改成与父目标的关系
-    if let Some(v) = p.peek("ValidTgts").filter(|v| v.contains("NotDefinedParentTarget")).map(str::to_string) {
-        let v = v.replace(".NotDefinedParentTarget+", ".").replace("+NotDefinedParentTarget", "").replace(".NotDefinedParentTarget", "");
+    if let Some(v) = p.peek("ValidTgts").filter(|v| v.contains("NotDefinedParentTarget") || v.contains("NotDefinedTargeted")).map(str::to_string) {
+        let v = v.replace("NotDefinedTargeted", "NotDefinedParentTarget").replace(".NotDefinedParentTarget+", ".").replace("+NotDefinedParentTarget", "").replace(".NotDefinedParentTarget", "");
         p.map_insert("ValidTgts", &v);
         prep.relate = Some(Relate::Other);
     }

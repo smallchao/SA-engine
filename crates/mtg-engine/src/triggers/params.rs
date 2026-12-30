@@ -47,6 +47,8 @@ pub struct TrxState {
     pub(crate) found_searching: bool,
     /// 正在作为地下出的那位牌手（换区替代「被下出来的」看它）
     pub(crate) playing_land: Option<PlayerId>,
+    /// 这张地靠谁给的许可从手以外的区下（效果对象算到它的来源上）；从手里下的是 None
+    pub(crate) playing_permit: Option<ObjectId>,
     /// 本回合作为地下出来的（进场后的对象）
     pub(crate) played_lands: Vec<ObjectId>,
     /// 正在付的费用（「付突现／工艺／协力费用时」的触发看它）
@@ -623,6 +625,17 @@ impl Game {
                     } else {
                         None
                     };
+                    // 「如果你以此法施放／下出」：只认靠这个来源的许可下的，照常施放的、别人施放的都不算
+                    if a.via_permit {
+                        let through = if a.land && self.trx.playing_land.is_some() {
+                            self.trx.playing_permit.is_some_and(|s| s == source || s == self.effect_host(source))
+                        } else {
+                            self.played_through(c, source)
+                        };
+                        if !through {
+                            return false;
+                        }
+                    }
                     by.is_some_and(|p| a.player.as_ref().map_or(true, |v| self.player_matches_from(v, p, you, Some(source))))
                 })
             }

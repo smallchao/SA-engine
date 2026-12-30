@@ -79,7 +79,8 @@ impl Amount {
             "Count$CardToughness" => Amount::SourceToughness,
             "TriggerCount$DamageAmount" | "TriggerCount$LifeAmount" => Amount::TriggeredAmount,
             b => match b.strip_prefix("Count$Valid ") {
-                Some(v) if !v.contains('/') => Amount::CountValid(ValidExpr::parse(v)?),
+                // 筛选里指了区的（`Card.YouOwn+inZoneGraveyard`）要到那个区去数，交给完整的解析
+                Some(v) if !v.contains('/') && !v.contains("inZone") => Amount::CountValid(ValidExpr::parse(v)?),
                 _ => return Err(bad()),
             },
         })
@@ -1154,6 +1155,13 @@ fn take_slot(p: &mut Params, api: &str, svars: &BTreeMap<String, String>) -> Res
             return Err(Unsupported("TargetMin 没有 ValidTgts".into()));
         }
         return Ok(None);
+    };
+    // `TgtZone$ Stack | ValidTgts$ Activated.YouCtrl,Triggered.YouCtrl`：说的是异能的种类，等于写了 TargetType
+    let v = if p.peek("TargetType").is_none() && p.peek("TgtZone") == Some("Stack") && v.split(',').all(|a| matches!(a.trim().split('.').next(), Some("Activated" | "Triggered" | "Ability" | "SpellAbility"))) {
+        p.map_insert("TargetType", &v);
+        "Card".to_string()
+    } else {
+        v
     };
     // 指堆叠上的东西时，开头的 `Activated`／`Triggered` 是异能的种类，不是「触发它的那张牌」
     let mut valid = if p.peek("TargetType").is_some() { crate::card::filter::defined::stack_valid(&v)? } else { ValidExpr::parse(&v)? };

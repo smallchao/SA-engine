@@ -14,6 +14,8 @@ pub mod sticker;
 pub(crate) mod control;
 pub(crate) mod dungeon;
 pub(crate) mod effects;
+/// 军团：没有手牌和生命、自己翻牌出牌的牌库
+pub mod horde;
 /// 身份局：主公、忠臣、反贼、内奸
 pub mod identity;
 /// 先锋化身「把有色的牌当作基本地下」
@@ -146,6 +148,8 @@ pub struct SeatState {
     pub scheme_decks: BTreeMap<PlayerId, Vec<Arc<CardDef>>>,
     /// 这个回合已经在行动阶段开始时启动过阴谋（记回合数）
     pub(crate) main1_set_in_motion: Option<u32>,
+    /// 军团对局；None＝不是军团对局
+    pub horde: Option<horde::Horde>,
     /// 身份局；None＝不是身份局
     pub identity: Option<Box<identity::Identities>>,
     /// 时空竞逐（901）；None＝不是时空竞逐对局
@@ -296,6 +300,7 @@ impl Game {
             _ => {}
         }
         self.team_observe(ev);
+        self.horde_observe(ev);
         self.treachery_observe(ev);
         self.control_observe(ev);
         self.commander_observe(ev);
@@ -402,6 +407,16 @@ impl Game {
 
     /// 在筛选条件里解析点名时用的「这一项」：正在结算的、正在放上堆叠的，或来源自己的空白上下文。
     pub(crate) fn seat_ctx_item(&self, source: ObjectId, you: PlayerId) -> StackItem {
+        let mut item = self.seat_ctx_base(source, you);
+        // 正在判这个来源的触发条件（「由触发它的牌手操控的……」）：触发信息用正在判的这一次的，
+        // 不是同一来源正在结算、还在堆叠上的上一次的
+        if let Some((_, ctx)) = crate::track::filter_ctx(source) {
+            item.ctx = ctx;
+        }
+        item
+    }
+
+    fn seat_ctx_base(&self, source: ObjectId, you: PlayerId) -> StackItem {
         // 正在判触发条件（如 `ValidCard$ Card.!OwnedBy TriggeredActivator`）：优先使用当前事件的触发牌手
         if let Some(player) = crate::track::trigger_match_player(source) {
             return StackItem {
@@ -629,6 +644,8 @@ impl Game {
             SeatDefined::TriggeredAttackerController => ply(item.ctx.attacker.map(|c| self.obj(c).controller)),
             SeatDefined::TriggeredSourceController => ply(item.ctx.card.map(|c| self.obj(c).controller)),
             SeatDefined::TriggeredBlockerController => ply(item.ctx.blocker.map(|c| self.obj(c).controller)),
+            // 宣告进攻触发记着是哪一批（只收符合条件的）；没记的按被攻击的对象找
+            SeatDefined::TriggeredAttackers if !item.ctx.remembered.is_empty() => item.ctx.remembered.clone(),
             SeatDefined::TriggeredAttackers => match (item.ctx.target, self.combat.as_ref()) {
                 (Some(t), Some(c)) => c.attackers.iter().filter(|(_, d)| *d == t).map(|(a, _)| Target::Object(*a)).collect(),
                 _ => vec![],

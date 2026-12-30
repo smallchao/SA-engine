@@ -29,6 +29,23 @@ impl Game {
     /// 先记账、后触发：本回合统计（施放、抓牌、得失生命、进坟场……）在收集触发之前记上，
     /// 「本回合第二个咒语」「第一次失去生命」这类条件数得到正在发生的这一件（Forge 同样先记后触发）。
     /// 关系类状态（记住的牌、效果到期）在触发之后改：离场触发要按改之前的样子回头看。
+    /// 重置步骤被跳过：新的回合照样开始了，各处按回合清的统计（本回合攻击过、施放过、异能用过几次……）照清，
+    /// 「本回合第一次」之类才数得对。步骤没有发生，所以不收集触发，也不进事件流。
+    pub(crate) fn turn_began_without_untap(&mut self) {
+        let ev = Event::StepBegan { turn: self.turn, step: crate::state::Step::Untap, active: self.active };
+        self.flt_observe(&ev);
+        self.cnt_observe(&ev);
+        self.track_event(&ev);
+        self.log_turn(&ev);
+        self.fx_observe(&ev);
+        self.memory_on_event(&ev);
+        self.tail_observe(&ev);
+        self.seat_observe(&ev);
+        self.trx_observe(&ev);
+        self.flow3_observe(&ev);
+        self.roll_day_night_counts();
+    }
+
     pub(crate) fn emit(&mut self, ev: Event) {
         // 有重配的武具不管被什么挂上去（佩带、席嘉妲的援助、亚德恩），都不再是生物（301.5c、702.151b）
         if let Event::Attached { card, to } = ev {
@@ -762,7 +779,8 @@ impl Game {
     }
 
     pub(crate) fn gain_life(&mut self, p: PlayerId, n: i32) {
-        if n <= 0 || self.player(p).lost || self.cant_gain_life(p) || self.stx_life_locked(p, true) {
+        // 军团没有生命可加（crate::seat::horde）
+        if n <= 0 || self.player(p).lost || self.is_horde(p) || self.cant_gain_life(p) || self.stx_life_locked(p, true) {
             return;
         }
         let n = self.replace_amount(crate::keywords::ReplQuery::Life { player: p }, n);

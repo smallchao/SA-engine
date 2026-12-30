@@ -2,5 +2,6 @@ Name:Targeting Rocket
 ManaCost:no cost
 Types:Artifact Contraption
 T:Mode$ CrankContraption | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigCrank | TriggerDescription$ Whenever you crank this Contraption, target creature blocks this turn if able.
-SVar:TrigCrank:DB$ MustBlock | ValidTgts$ Creature
+SVar:TrigCrank:DB$ Effect | RememberObjects$ Targeted | StaticAbilities$ STMustBlock | ExileOnMoved$ Battlefield | ValidTgts$ Creature
+SVar:STMustBlock:Mode$ MustBlock | ValidCreature$ Card.IsRemembered | Description$ This creature blocks this turn if able.
 Oracle:Whenever you crank this Contraption, target creature blocks this turn if able.

@@ -1688,68 +1688,93 @@ impl Game {
     /// 选好的 X 写回正在结算的这一项，后面的效果（`Count$xPaid`）读它。
     pub(crate) fn run_gate_x(&mut self, cost: &Cost, payer: &Who, max: Option<&crate::card::Amount>, item: &StackItem, answer: Option<Action>) -> Result<GateStep, EngineError> {
         let mut answer = answer;
+        if let Some(step) = self.gate_pick_x(cost, payer, max, item, &mut answer, &|_, _| true)? {
+            return Ok(step);
+        }
+        let n = self.kw.gate.as_ref().map_or(0, |r| r.x);
+        let item = StackItem { x: n, ..item.clone() };
+        self.run_gate(cost, payer, Some(&crate::card::Amount::Fixed(n as i32)), &item, answer)
+    }
+
+    /// [`Self::run_gate_x`] 的前一半：问付不付、选 X。选好了回 None，闸门留着（X 记在里面），接着用 `run_gate` 付。
+    /// 结算中施放的咒语要先定 X 再选目标（601.2b、601.2c），所以拆开。`fits`：费用之外对 X 的要求（这个 X 选得出目标）。
+    pub(crate) fn gate_pick_x(&mut self, cost: &Cost, payer: &Who, max: Option<&crate::card::Amount>, item: &StackItem, answer: &mut Option<Action>, fits: &dyn Fn(&Game, u32) -> bool) -> Result<Option<GateStep>, EngineError> {
         if self.kw.gate.is_none() {
             let payers: Vec<PlayerId> = self.gate_payers(payer, item);
             self.kw.gate = Some(crate::keywords::GateRun { payers, idx: 0, confirmed: false, picks: vec![], x: 0, paid: false, x_chosen: false, partial: vec![], delve: None });
         }
         let run = self.kw.gate.clone().expect("闸门在跑");
-        if !run.x_chosen && run.idx < run.payers.len() {
-            let who = run.payers[run.idx];
-            let cap = max.map_or(i32::MAX, |a| self.eval_amount(a, item.source, item.controller, item.x, &item.ctx)).max(0);
-            // 付得起的最大 X
-            let opts = self.gate_opts(cost, item.source);
-            let mut hi = 0;
-            if cost.mana.x == 0 && crate::casting::variable_costs::announces_x(cost) {
-                // X 在别的项里（「移去任意数量的指示物」「放逐任意数量的衍生物」）：最多到付得起的那么多
-                while hi < cap.min(60) && self.gate_parts_payable(cost, who, item, (hi + 1) as u32) {
-                    hi += 1;
+        if run.x_chosen || run.idx >= run.payers.len() {
+            return Ok(None);
+        }
+        let who = run.payers[run.idx];
+        let cap = max.map_or(i32::MAX, |a| self.eval_amount(a, item.source, item.controller, item.x, &item.ctx)).max(0);
+        // 付得起（又合 `fits`）的 X
+        let xs: Vec<i32> = if crate::casting::variable_costs::announces_x(cost) {
+            self.gate_xs(cost, who, item, cap.min(60) as u32).into_iter().filter(|&x| fits(self, x)).map(|x| x as i32).collect()
+        } else {
+            // X 在生命这一项里（「付任意多的生命」）：最多付到现有生命
+            (0..=cap.min(self.player(who).life.max(0)).min(60)).collect()
+        };
+        // X 取几都付不起（X 以外的部分：{X}{R} 没有红、要牺牲的没有）：不问，当没付（118.3）
+        let (Some(&lo), Some(&hi)) = (xs.first(), xs.last()) else {
+            self.kw.gate = None;
+            return Ok(Some(GateStep::Done(false)));
+        };
+        // 「必须付」（付任意多，可以是 0）：不问付不付，直接选数
+        let mandatory = cost.parts.iter().any(|p| matches!(p, crate::card::CostPart::Mandatory));
+        if !run.confirmed && !mandatory {
+            match answer.take() {
+                Some(Action::PickOptions { picks }) if picks == [0] => self.kw.gate.as_mut().unwrap().confirmed = true,
+                Some(Action::PickOptions { .. }) => {
+                    self.kw.gate = None;
+                    return Ok(Some(GateStep::Done(false)));
                 }
-            } else if cost.mana.x == 0 {
-                // X 在生命这一项里（「付任意多的生命」）：最多付到现有生命
-                hi = cap.min(self.player(who).life.max(0)).min(60);
-            }
-            while hi < cap && hi < 60 && cost.mana.x > 0 && self.plan_payment_opts(who, &cost.mana.with_x((hi + 1) as u32), &[], &opts).is_some() {
-                hi += 1;
-            }
-            // 「必须付」（付任意多，可以是 0）：不问付不付，直接选数
-            let mandatory = cost.parts.iter().any(|p| matches!(p, crate::card::CostPart::Mandatory));
-            if !run.confirmed && !mandatory {
-                match answer.take() {
-                    Some(Action::PickOptions { picks }) if picks == [0] => self.kw.gate.as_mut().unwrap().confirmed = true,
-                    Some(Action::PickOptions { .. }) => {
-                        self.kw.gate = None;
-                        return Ok(GateStep::Done(false));
-                    }
-                    Some(a) => return Err(EngineError::Illegal(format!("要回答付不付，不能 {a:?}"))),
-                    // X 以外的部分就付不起（{X}{R} 没有红、要牺牲的没有）：不问，当没付（118.3）
-                    // 一点 X 也付不出、费用里又只有 X：付 0 等于没付，也不问
-                    None if !self.gate_x_affordable(cost, who, item) || (hi == 0 && cost.mana.x > 0 && cost.parts.is_empty() && cost.mana.with_x(0).mana_value() == 0) => {
-                        self.kw.gate = None;
-                        return Ok(GateStep::Done(false));
-                    }
-                    None => {
-                        self.kw.gate_ask = Some((who, item.source, cost.clone()));
-                        return Ok(GateStep::Ask(Decision::PickOptions { player: who, source: Some(item.source), purpose: Purpose::PayCost, options: vec![crate::decision::Opt::Yes, crate::decision::Opt::No], min: 1, max: 1 }));
-                    }
+                Some(a) => return Err(EngineError::Illegal(format!("要回答付不付，不能 {a:?}"))),
+                // 一点 X 也付不出、费用里又只有 X：付 0 等于没付，也不问
+                None if !self.gate_x_affordable(cost, who, item, lo as u32) || (hi == 0 && cost.mana.x > 0 && cost.parts.is_empty() && cost.mana.with_x(0).mana_value() == 0) => {
+                    self.kw.gate = None;
+                    return Ok(Some(GateStep::Done(false)));
+                }
+                None => {
+                    self.kw.gate_ask = Some((who, item.source, cost.clone()));
+                    return Ok(Some(GateStep::Ask(Decision::PickOptions { player: who, source: Some(item.source), purpose: Purpose::PayCost, options: vec![crate::decision::Opt::Yes, crate::decision::Opt::No], min: 1, max: 1 })));
                 }
             }
-            let n = match answer.take() {
-                _ if hi == 0 => 0,
-                Some(Action::PickNumber { n }) if (0..=hi).contains(&n) => n,
-                Some(a) => return Err(EngineError::Illegal(format!("要选 X，不能 {a:?}"))),
-                None => return Ok(GateStep::Ask(Decision::PickNumber { player: who, source: Some(item.source), purpose: Purpose::PayCost, min: 0, max: hi })),
-            };
-            let r = self.kw.gate.as_mut().unwrap();
-            r.x = n as u32;
-            r.x_chosen = true;
-            self.kw.last_gate_x = n as u32;
+        }
+        let n = match answer.take() {
+            None if lo == hi => lo,
+            Some(Action::PickNumber { n }) if xs.contains(&n) => n,
+            Some(Action::PickNumber { n }) => return Err(EngineError::Illegal(format!("X 不能是 {n}"))),
+            Some(a) => return Err(EngineError::Illegal(format!("要选 X，不能 {a:?}"))),
+            None => return Ok(Some(GateStep::Ask(Decision::PickNumber { player: who, source: Some(item.source), purpose: Purpose::PayCost, min: lo, max: hi }))),
+        };
+        let r = self.kw.gate.as_mut().unwrap();
+        r.x = n as u32;
+        r.x_chosen = true;
+        // 为结算中施放的咒语付的，X 是那个咒语的，不是正在结算的这一项的
+        if self.kw.gate_spell.is_none() {
             if let Some(res) = self.resolving.as_mut() {
                 res.item.x = n as u32;
             }
         }
-        let n = self.kw.gate.as_ref().map_or(0, |r| r.x);
-        let item = StackItem { x: n, ..item.clone() };
-        self.run_gate(cost, payer, Some(&crate::card::Amount::Fixed(n as i32)), &item, answer)
+        Ok(None)
+    }
+
+    /// 0..=`cap` 里付得起的 X，从小到大。X 越大越难付，付不起就停；「牺牲一个法术力值为 X 的」这类中间会有空档，全试。
+    fn gate_xs(&self, cost: &Cost, payer: PlayerId, item: &StackItem, cap: u32) -> Vec<u32> {
+        let from = cost.parts.iter().filter_map(|p| if let CostPart::MinX(n) = p { Some(*n) } else { None }).max().unwrap_or(0);
+        let scaled = cost.mana.x > 0 || cost.parts.iter().any(|p| matches!(p, CostPart::Scaled { .. } | CostPart::SubCounterX { .. }));
+        let gaps = !scaled && cost.parts.iter().any(|p| pick_spec(p).is_some());
+        let mut out = Vec::new();
+        for x in from..=cap {
+            if self.gate_x_affordable(cost, payer, item, x) {
+                out.push(x);
+            } else if !gaps {
+                break;
+            }
+        }
+        out
     }
 
     pub(crate) fn run_gate(&mut self, cost: &Cost, payer: &Who, x: Option<&crate::card::Amount>, item: &StackItem, answer: Option<Action>) -> Result<GateStep, EngineError> {
@@ -1777,7 +1802,9 @@ impl Game {
             if let Some(any_type) = self.stx_mana_convert_any_cost(payer) {
                 crate::statics::stx_any_mana(&mut mana, any_type);
             }
-            let specs: Vec<PickSpec> = cost.parts.iter().filter_map(pick_spec).collect();
+            // 选定了 X 的：挑的牌按这个 X 看（「牺牲一个法术力值为 X 的生物」）
+            let picked_x = run.x_chosen.then_some(run.x);
+            let specs: Vec<PickSpec> = cost.parts.iter().filter_map(pick_spec).map(|s| PickSpec { x: picked_x, ..s }).collect();
             let src = item.source;
             let next_payer = |g: &mut Game| {
                 let r = g.kw.gate.as_mut().unwrap();
@@ -1789,7 +1816,7 @@ impl Game {
             };
             if !run.confirmed {
                 // 根本付不起就不问（118.3）
-                let affordable = self.gate_affordable(cost, payer, src, &mana);
+                let affordable = self.gate_affordable(cost, payer, src, &mana, picked_x);
                 if !affordable {
                     self.note_gate_paid(payer, src, cost, &mana, false);
                     next_payer(self);
@@ -1951,14 +1978,12 @@ impl Game {
         }
     }
 
-    /// 不挑牌的那些项付不付得起（生命、指示物、能量……）。
-    /// X 取 `x` 时，费用里法术力以外的项付不付得起（挑牌的项看候选够不够）。
     /// 结算中途这笔（已落成具体数量的）费用，这位付费者此刻付不付得起：要挑的牌够、其余各项付得起、法术力凑得出。
-    /// 问「付不付」之前都先过这一道，付不起就不问。
-    fn gate_affordable(&self, cost: &Cost, payer: PlayerId, src: ObjectId, mana: &ManaCost) -> bool {
-        let pickable = cost.parts.iter().filter_map(pick_spec).all(|s| self.pick_affordable(payer, src, &s));
+    /// 问「付不付」之前都先过这一道，付不起就不问。`x`：付费者选定（或正在试）的 X；不由他选时 None。
+    fn gate_affordable(&self, cost: &Cost, payer: PlayerId, src: ObjectId, mana: &ManaCost, x: Option<u32>) -> bool {
+        let pickable = cost.parts.iter().filter_map(pick_spec).all(|s| self.pick_affordable(payer, src, &PickSpec { x, ..s }));
         let simple = Cost { parts: cost.parts.iter().filter(|p| pick_spec(p).is_none()).cloned().collect(), ..cost.clone() };
-        pickable && self.can_pay_parts_ignoring_picks(payer, src, &simple) && self.plan_payment_opts(payer, mana, &[], &self.gate_opts(cost, src)).is_some()
+        pickable && self.can_pay_parts(payer, src, &Cost { tap: false, untap: false, ..simple }, &[], x.unwrap_or(0)) && self.plan_payment_opts(payer, mana, &[], &self.gate_opts(cost, src)).is_some()
     }
 
     /// 闸门付费的选项：在为结算中施放的咒语付时（`kw.gate_spell`），带上这张牌的召集、即兴、掘穴，并记下是哪个咒语
@@ -1971,28 +1996,15 @@ impl Game {
         PayOpts { convoke: c.has(&Keyword::Convoke), improvise: c.has(&Keyword::Improvise), delve: c.has(&Keyword::Delve), spell: Some(src), ..base }
     }
 
-    /// 「你可以付 {X}」：X 取 0 时这笔费用付不付得起（X 以外的部分）。
-    fn gate_x_affordable(&self, cost: &Cost, payer: PlayerId, item: &StackItem) -> bool {
-        let concrete = self.resolve_draw_by(self.concrete_cost_as(cost, item.source, payer, item.controller, 0, &item.ctx), payer, item);
-        let mut mana = concrete.mana.with_x(0);
+    /// 「你可以付 {X}」：X 取 `x` 时这笔费用付不付得起。
+    fn gate_x_affordable(&self, cost: &Cost, payer: PlayerId, item: &StackItem, x: u32) -> bool {
+        let concrete = self.resolve_draw_by(self.concrete_cost_as(cost, item.source, payer, item.controller, x, &item.ctx), payer, item);
+        let mut mana = concrete.mana.with_x(x);
         self.life_for_colors(payer, &mut mana);
         if let Some(any_type) = self.stx_mana_convert_any_cost(payer) {
             crate::statics::stx_any_mana(&mut mana, any_type);
         }
-        self.gate_affordable(&concrete, payer, item.source, &mana)
-    }
-
-    fn gate_parts_payable(&self, cost: &Cost, payer: PlayerId, item: &StackItem, x: u32) -> bool {
-        let concrete = self.concrete_cost_as(cost, item.source, payer, item.controller, x, &item.ctx);
-        let picks_ok = concrete.parts.iter().filter_map(pick_spec).all(|s| self.pick_affordable(payer, item.source, &s));
-        let simple = Cost { parts: concrete.parts.iter().filter(|p| pick_spec(p).is_none()).cloned().collect(), ..concrete.clone() };
-        picks_ok && self.can_pay_parts(payer, item.source, &Cost { tap: false, untap: false, ..simple }, &[], x)
-    }
-
-    fn can_pay_parts_ignoring_picks(&self, player: PlayerId, source: ObjectId, cost: &Cost) -> bool {
-        let picks: Vec<Vec<ObjectId>> = vec![];
-        let simple = Cost { tap: false, untap: false, ..cost.clone() };
-        self.can_pay_parts(player, source, &simple, &picks, 0)
+        self.gate_affordable(&concrete, payer, item.source, &mana, Some(x))
     }
 
     fn gate_payers(&self, payer: &Who, item: &StackItem) -> Vec<PlayerId> {

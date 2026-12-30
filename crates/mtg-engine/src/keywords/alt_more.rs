@@ -35,7 +35,7 @@ impl Game {
                 // 潜行只在阻挡宣告之后（宣告阻挡步骤里）
                 (Keyword::Sneak(_), Zone::Hand) if self.step == Step::DeclareBlockers && self.combat.is_some() => AltCast::Sneak,
                 (Keyword::WebSlinging(_), Zone::Hand) => AltCast::WebSlinging,
-                (Keyword::Freerunning(_), Zone::Hand) if self.kw.hits.iter().any(|h| h.player == o.owner && h.assassin) => AltCast::Freerunning,
+                (Keyword::Freerunning(_), Zone::Hand) if self.kw.hits.iter().any(|h| h.player == self.caster_of(card) && h.assassin) => AltCast::Freerunning,
                 (Keyword::Emerge(_), Zone::Hand) => AltCast::Emerge,
                 (Keyword::Prowl(_), Zone::Hand) if self.prowl_ok(card) => AltCast::Prowl,
                 (Keyword::Awaken(..), Zone::Hand) => AltCast::Awaken,
@@ -58,7 +58,7 @@ impl Game {
 
     /// 潜伏：本回合你的一个与它有共同生物类别的生物对牌手造成过战斗伤害（702.76a）。
     fn prowl_ok(&self, card: ObjectId) -> bool {
-        let owner = self.obj(card).owner;
+        let owner = self.caster_of(card);
         let c = self.chars(card);
         let changeling = c.has(&Keyword::Changeling);
         let mine: Vec<&String> = c.types.subtypes.iter().filter(|s| crate::filter::valid::is_creature_type(s)).collect();

@@ -61,8 +61,9 @@ impl Game {
                         }
                     }
                     out.extend(defenders.into_iter().filter_map(|d| {
-                        let n = hits.iter().filter(|h| h.1 == d).count() as i32;
-                        amount.0.test(n, amount.1).then(|| TriggerCtx { player: Some(self.defending_player(d)), amount: n, target: Some(d), ..TriggerCtx::default() })
+                        let remembered: Vec<Target> = hits.iter().filter(|h| h.1 == d).map(|h| Target::Object(h.0)).collect();
+                        let n = remembered.len() as i32;
+                        amount.0.test(n, amount.1).then(|| TriggerCtx { player: Some(self.defending_player(d)), amount: n, target: Some(d), remembered, ..TriggerCtx::default() })
                     }));
                 }
                 out

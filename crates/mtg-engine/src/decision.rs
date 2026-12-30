@@ -527,6 +527,16 @@ impl AltCast {
             a => a,
         }
     }
+
+    /// 「你可以付 [费用] 来施放它，而不付其法术力费用」这类关键字：没写从哪个区施放，有许可从别的区施放时照样能用（601.2b）。
+    /// 跃迁写明「从你的手牌」（702.185a），逃脱、乱斗、预示这些只在它们自己的区，都不算。
+    pub fn any_zone(self) -> bool {
+        use AltCast as A;
+        matches!(
+            self,
+            A::Evoke | A::EvokeNth(_) | A::Dash | A::Blitz | A::Spectacle | A::Surge | A::Prowl | A::Emerge | A::Overload | A::Sneak | A::WebSlinging | A::Freerunning | A::Awaken | A::Impending | A::Offering | A::Prototype | A::Mutate | A::Cleave
+        )
+    }
 }
 
 impl Choices {

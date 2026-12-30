@@ -128,6 +128,8 @@ impl Game {
                             if spec.zones.contains(&Zone::Gone) {
                                 cs.extend(self.objects.iter().filter(|o| o.zone == Zone::Gone && o.moved_to.is_none()).map(|o| o.id));
                             }
+                            // 「进场时选一个生物」：正在进场的它自己还不在战场上，不能选（614.12）
+                            cs.retain(|c| !self.tail.entering_now.contains(c) && !self.tail.entry_peers.contains(c));
                             cs
                         }
                     };

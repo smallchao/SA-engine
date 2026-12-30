@@ -101,7 +101,13 @@ impl Game {
             Flag::Night => self.day_night.day == Some(false),
             Flag::AllFourBend => self.mem.turn.bends.get(&you).copied().unwrap_or(0) == 0b1111,
             Flag::OptionalPaid => self.obj(source).ext.optional_paid || crate::track::casting_optional_paid(source),
-            Flag::AltCost => matches!(self.obj(source).ext.alt, Some(crate::decision::AltCast::Static(_))),
+            // 「若付了它的潜行／潜伏费用」：付的是牌自己写的那种替代费用。卡面静态写的（「你可以改付 {1}{B}」）只认那一条，
+            // 别的办法（别人给的闪击……）不算
+            Flag::AltCost => {
+                let o = self.obj(source);
+                let printed = o.def.statics.iter().any(|s| matches!(s.def, crate::card::StaticDef::AlternativeCost { .. }));
+                o.ext.alt.is_some_and(|a| matches!(a, crate::decision::AltCast::Static(_)) || !printed && a.any_zone())
+            }
             Flag::UrzaLands => ["Mine", "Power-Plant", "Tower"].iter().all(|t| self.permanents_of(you).into_iter().any(|p| self.chars(p).is(CardType::Land) && self.chars(p).types.has_subtype(t))),
             Flag::Adamant(c, n) => self.track.spent.get(&source).is_some_and(|s| s.colors[c.index()] >= *n),
             // 进战场后不再记得施放的时机：只认还在堆叠上的

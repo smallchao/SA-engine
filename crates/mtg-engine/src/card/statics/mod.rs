@@ -106,7 +106,8 @@ pub enum StaticDef {
     CantBlockBy { attacker: Option<ValidExpr>, blocker: Option<ValidExpr> },
     /// 费用改变（601.2f、602.2b），全部写法都落成这一种（card/cost/change.rs），规则层在 crate::casting::cost_change
     CostChange(Box<crate::card::cost::change::CostMod>),
-    CastWithFlash { valid: ValidExpr, caster: Option<ValidExpr> },
+    /// `spell`：另对这次施放的要求（「若它指定由你操控的永久物为目标」「若 X 为 3 或更少」）。
+    CastWithFlash { valid: ValidExpr, spell: Option<ValidExpr>, caster: Option<ValidExpr> },
     CantBeCast { valid: ValidExpr, caster: Option<ValidExpr> },
     MustAttack { valid: ValidExpr },
     /// 「你可以改为付……来施放这个咒语」（118.9）：从哪个区施放、付什么
@@ -459,12 +460,12 @@ impl StaticAbility {
                         Some(v) if v == "Spell" || v.starts_with("Spell.") => p.take("ValidSA").map(|v| ValidExpr::parse(&v)).transpose()?,
                         _ => None,
                     };
-                    let valid = match (card_valid.clone(), sa) {
-                        (Some(v), _) => v,
-                        (None, Some(v)) => v,
-                        (None, None) => need(None, "ValidCard")?,
+                    let (valid, spell) = match (card_valid.clone(), sa) {
+                        (Some(v), sa) => (v, sa),
+                        (None, Some(v)) => (v, None),
+                        (None, None) => (need(None, "ValidCard")?, None),
                     };
-                    StaticDef::CastWithFlash { valid, caster: valid_p(&mut p, "Caster")? }
+                    StaticDef::CastWithFlash { valid, spell, caster: valid_p(&mut p, "Caster")? }
                 }
                 "CantBeCast" if p.peek("Phases").is_none() && p.peek("Origin").is_none() && p.peek("OnlySorcerySpeed").is_none() && p.peek("cmcGT").is_none() => StaticDef::CantBeCast { valid: card_valid.clone().map_or_else(|| ValidExpr::parse("Card"), Ok)?, caster: valid(&mut p, "Caster")? },
                 "CantBeActivated" if p.peek("Phases").is_none() => {
