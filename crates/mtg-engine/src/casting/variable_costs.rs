@@ -1091,10 +1091,11 @@ impl Game {
         let used: Vec<ObjectId> = mine.iter().map(|(c, _, _)| *c).collect();
         self.kw.cost.riders.retain(|(c, _, _)| !used.contains(c));
         let ctl = self.obj(id).controller;
-        for (_, src, r) in mine {
+        for (_, _, r) in mine {
             match r {
                 ManaRider::Counters { kind, amount, .. } => {
-                    let n = self.eval_amount(&amount, src, ctl, 0, &TriggerCtx::default());
+                    // 数量说的是进场的这个永久物（清辉宫殿「等同于它从统帅区施放过的次数」），不是产法术力的那块地
+                    let n = self.eval_amount(&amount, id, ctl, 0, &TriggerCtx::default());
                     self.add_entering_counters(id, kind, n);
                 }
                 ManaRider::Keywords { keywords, until_eot, .. } => {

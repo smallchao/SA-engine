@@ -75,6 +75,8 @@ pub(crate) struct CastCost {
     pub has_x: bool,
     /// 费用里有「挑 X 张」（`Sac<X/…>`）时，X 最多到挑得出的牌数
     pub x_picks: Option<u32>,
+    /// 通用部分一共加减了几点（负数是减）
+    pub delta: i32,
 }
 
 impl Game {
@@ -594,7 +596,11 @@ impl Game {
         // 靠许可施放的：牌还没上堆叠，「靠这条许可施放的咒语」（Spell.MayPlaySource）也要认得出
         let _permit = self.cast_permit_host(player, card, choices).map(|host| crate::track::CastPermitGuard::enter(card, host));
         // 费用改变（601.2f）：加费、减费、另加费用，全在 crate::casting::cost_change；亲和与关键字减费在下面
-        let mut delta = self.spell_cost_changes(player, card, choices, &def, &mut mana, &mut parts);
+        // 「法术力值 ≥4 的咒语减费」按这次宣告的 X 看（202.3e；绯红女巫下的贾雅的焚身炼狱）
+        let mut delta = {
+            let _x = (self.obj(card).def.mana_cost.x > 0).then(|| crate::faces::CastingX::enter(card, choices.x));
+            self.spell_cost_changes(player, card, choices, &def, &mut mana, &mut parts)
+        };
         // 加费静态能力（如 S:Mode$ RaiseCost | Cost$ PayLife<X>）可能带出数量待定的 X 项：
         // 补记 has_x 并按宣告的 choices.x 落定具体数量，避免 AI 估值与付费阶段看不到 X 生命费用
         if crate::casting::variable_costs::announces_x(&Cost { parts: parts.clone(), ..Cost::default() }) {
@@ -649,7 +655,7 @@ impl Game {
         if !choices.tap_to_pay.is_empty() {
             mana = self.hand_tapped_mana(player, &[card], &choices.tap_to_pay, mana, &mut opts)?;
         }
-        Ok(CastCost { from, mana, parts, opts, has_x, x_picks })
+        Ok(CastCost { from, mana, parts, opts, has_x, x_picks, delta })
     }
 
     /// 咒语自己的关键字（共鸣、无惧……，被授予的也算）加减几点通用。照常施放与结算中施放（effects/objects/play.rs）共用。
@@ -1267,11 +1273,17 @@ impl Game {
             }
             return out;
         }
-        for x in 0..=crate::casting::announce::X_MAX {
+        // X 大了反而便宜的那几处（`x_dips`）：付不起时不能停，跳到下一处再试。没碰到付不起的就不必算
+        let mut dips: Option<Vec<u32>> = None;
+        let mut x = 0;
+        while x <= crate::casting::announce::X_MAX {
             let c = Choices { x, ..base.clone() };
             let Ok(cc) = self.cast_cost(player, card, &c) else { break };
             if !self.plan_any_phyrexian(player, card, &cc) {
-                break;
+                let next = dips.get_or_insert_with(|| self.x_dips(player, card, base, &cc0)).iter().copied().find(|&d| d > x);
+                let Some(next) = next else { break };
+                x = next;
+                continue;
             }
             if self.x_allowed(whole, card, player, x) && self.x_parts_payable(player, card, &cc.parts, x) && target_view.x_targets_possible(ab, card, player, x) {
                 out.push(x);
@@ -1279,8 +1291,23 @@ impl Game {
                     break;
                 }
             }
+            x += 1;
         }
         out
+    }
+
+    /// 总费用在哪几个 X 上比前一个 X 还便宜（从小到大）：减费只认法术力值够大的咒语（「法术力值 ≥4 的减 {X}」），
+    /// X 加到那个数，减费才开始算。通常一处都没有，费用只随 X 变贵。
+    fn x_dips(&self, player: PlayerId, card: ObjectId, base: &Choices, cc0: &CastCost) -> Vec<u32> {
+        // 牌面上这类门槛没有超过它的
+        const LAST: u32 = 20;
+        let at = |x: u32| self.cast_cost(player, card, &Choices { x, ..base.clone() }).ok();
+        // 两头减得一样多就没有门槛（绝大多数时候），不逐个算
+        if self.obj(card).def.mana_cost.x == 0 || at(LAST).is_none_or(|cc| cc.delta == cc0.delta && cc.mana.colored == cc0.mana.colored) {
+            return Vec::new();
+        }
+        let total: Vec<u32> = (0..=LAST).map(|x| at(x).map_or(u32::MAX, |cc| cc.mana.mana_value())).collect();
+        (1..=LAST).filter(|&x| total[x as usize] < total[x as usize - 1]).collect()
     }
 
     fn affordable_xs(&self, player: PlayerId, card: ObjectId, base: &Choices) -> Vec<u32> {
@@ -1326,10 +1353,17 @@ impl Game {
                 .filter(|&x| self.cast_cost(player, card, &Choices { x, ..base.clone() }).is_ok_and(|cc| self.x_parts_payable(player, card, &cc.parts, x)))
                 .collect();
         }
-        if !ok(0) {
-            return Vec::new();
+        // 按「X 越大越贵」分段：平时只有从 0 开始的一段；有减费门槛时每个门槛起一段，各段分别找付得起的最大值
+        let mut starts = vec![0];
+        starts.extend(cc0.as_ref().map(|cc| self.x_dips(player, card, base, cc)).unwrap_or_default());
+        let mut out = Vec::new();
+        for (i, &from) in starts.iter().enumerate() {
+            let hi = starts.get(i + 1).map_or(crate::casting::announce::X_MAX, |next| next - 1);
+            if ok(from) {
+                out.extend(from..=crate::casting::announce::max_payable(from, hi, &ok));
+            }
         }
-        (0..=crate::casting::announce::max_payable(0, crate::casting::announce::X_MAX, ok)).collect()
+        out
     }
 
     /// 601.2：移上堆叠 → 定模式、目标、X → 算总费用 → 付费 → 成为已施放。施放者保有优先权（117.3c）。

@@ -21,7 +21,8 @@ use crate::effects::Res;
 enum TextFx {
     /// 把一个词换成另一个
     Word { from: String, to: String, kind: WordKind },
-    /// 换上另一个对象的规则文字框。`snapshot`：另一方（文字改变之前的）定义，它离场后照这份继续换着
+    /// 换上另一个对象的规则文字框。`snapshot`：交换那一刻另一方的定义（它的文字已经改过就是改过的样子）。
+    /// 之后另一方的文字再怎么变、离不离场，都不影响这一份（交换文字的裁定，2022-10-07）
     Box { other: ObjectId, snapshot: Arc<CardDef> },
     /// 有另一张牌的全部文字（名字、费用、颜色、类别、异能、攻防），另加几条起动式异能（crate::statics）
     Full { other: ObjectId, extra: Vec<crate::card::Activated> },
@@ -120,7 +121,8 @@ impl Game {
     /// 一方离场另一方也不复原（集换卡牌死侍）。
     pub(crate) fn text_exchange(&mut self, a: ObjectId, b: ObjectId, while_present: Option<ObjectId>) {
         let timestamp = self.next_timestamp();
-        let (sa, sb) = (self.text_base(a), self.text_base(b));
+        // 换的是此刻各自的文字框：和已经换过文字的死侍交换，拿到的是它换来的那一份
+        let (sa, sb) = (self.pre_cost(a), self.pre_cost(b));
         self.flow3.text.entries.push(TextEntry { timestamp, obj: a, fx: TextFx::Box { other: b, snapshot: sb }, until_eot: false, while_present });
         self.flow3.text.entries.push(TextEntry { timestamp, obj: b, fx: TextFx::Box { other: a, snapshot: sa }, until_eot: false, while_present });
         self.refresh();
@@ -171,18 +173,10 @@ impl Game {
         }
         let here = |g: &Game, id: ObjectId| matches!(g.obj(id).zone, Zone::Battlefield | Zone::Stack);
         // 对象离开了（换区就是新对象，400.7），或「只要来源在场」的来源离开了：效果结束。
-        // 交换的另一方离开不结束（611.2a：没说到何时为止就一直有效），之后照它离场前的文字框换着
+        // 交换的另一方离开不结束（611.2a：没说到何时为止就一直有效）
         let entries: Vec<TextEntry> = std::mem::take(&mut self.flow3.text.entries)
             .into_iter()
             .filter(|e| here(self, e.obj) && e.while_present.map_or(true, |s| here(self, s)))
-            .map(|mut e| {
-                if let TextFx::Box { other, snapshot } = &mut e.fx {
-                    if here(self, *other) {
-                        *snapshot = self.text_base(*other);
-                    }
-                }
-                e
-            })
             .collect();
         // 底子：上次换进去的还在就沿用原来的底子，否则（别的效果换了定义）以现在的为底子
         let stored = entries;
@@ -215,9 +209,9 @@ impl Game {
             mine.sort_by_key(|e| e.timestamp);
             // 「全部文字」换了哪张牌也算进记账（换了就重来）
             let applied: Vec<u64> = mine.iter().map(|e| match e.fx { TextFx::Full { other, .. } => e.timestamp ^ ((other.0 as u64) << 40), _ => e.timestamp }).collect();
-            // 底子与效果都没变、也没有交换（另一方可能变了）：上次的结果照用，不重编
+            // 底子与效果都没变：上次的结果照用，不重编
             if let Some((b, last, a)) = self.flow3.text.base.get(&id) {
-                if Arc::ptr_eq(b, &base) && *a == applied && Arc::ptr_eq(last, &self.pre_cost(id)) && mine.iter().all(|e| !matches!(e.fx, TextFx::Box { .. })) {
+                if Arc::ptr_eq(b, &base) && *a == applied && Arc::ptr_eq(last, &self.pre_cost(id)) {
                     new_base.insert(id, (base, last.clone(), applied));
                     continue;
                 }
@@ -226,10 +220,7 @@ impl Game {
             for e in mine {
                 def = match &e.fx {
                     TextFx::Word { from, to, kind } => rewrite(&def, from, to, *kind).unwrap_or(def),
-                    TextFx::Box { other, snapshot } => {
-                        let theirs = if here(self, *other) { bases.get(other).cloned().unwrap_or_else(|| self.pre_cost(*other)) } else { snapshot.clone() };
-                        Arc::new(swap_box(&def, &theirs))
-                    }
+                    TextFx::Box { snapshot, .. } => Arc::new(swap_box(&def, snapshot)),
                     TextFx::Full { other, extra } => {
                         let mut d = (*self.pre_cost(*other)).clone();
                         d.activated.extend(extra.iter().cloned());
